@@ -82,19 +82,20 @@
     #var apiPost[room_exits] {$room_exits};
 };
 
-#NOP -- This is used by feeding the item short received in the room;
+#NOP -- This is used by feeding the item line received in the room, like -w-A sword with a count of 2;
+#NOP -- Pass the line without braces around it. This reads %0, and %0 keeps any braces it's given;
 #alias jsonFormatRoomItem {
     #unvar apiPost;
     #map get roomvnum roomID;
     #map get roomarea parent_area;
     #local parent_area @sanitizePayload{$parent_area};
     #local short @sanitizePayload{%0};
-    #replace short {_w_} {};
-    #replace short {_a_} {};
-    #replace short {_i_} {};
-    #replace short {_o_} {};
-    #format itemType {%.3s} {%0};
-    #regex {$itemType} {-%w-} {#var itemType &1};
+    #local itemType {};
+    #NOP -- The -w- at the start is the type (w, a, i or o), not part of the name;
+    #regex {$short} {^-%w-%*} {#local itemType {&1};#local short {&2}};
+    #NOP -- Drop the count in braces and the closing period, the way room.tin cleans item_long;
+    #replace short { \\x7B%*} {};
+    #regex {$short} {^%*.$} {#local short {&1}};
     #var apiPost[roomID] {$roomID};
     #var apiPost[parent_area] {$parent_area};
     #var apiPost[short] {$short};
@@ -170,7 +171,8 @@
     #var _3kpiMob {$_3kpiMobQueue[1]};
     #list _3kpiMobQueue delete 1;
     #var _3kpiLooking 1;
-    .lookAtMob {$_3kpiMob[target]};
+    #NOP -- No braces around the target: .lookAtMob sends %0, which would keep them;
+    .lookAtMob $_3kpiMob[target];
     #NOP -- If the look never comes back (lag, a disconnect), give up on it and go on;
     #delay {_3kpiMobGuard} {
         #class {tmpCapture} {kill};
@@ -189,7 +191,7 @@
     } {
         #var _3kpiMobName {$_3kpiMob[name]};
         #if {"$_3kpiMobName" == ""} {#var _3kpiMobName {$mob[long]}};
-        jsonFormatMonster {$_3kpiMobName};
+        jsonFormatMonster $_3kpiMobName;
         _3kpiStage monster;
         #if {&mob[items][] > 0} {
             #loop 1 &mob[items][] _3kpiJ {
@@ -271,10 +273,21 @@
 #alias apiPostAll {
     jsonFormatRoom;
     _3kpiStage room;
+    #NOP -- room[items] can list a line twice (a look shows the room again without clearing it), so each line goes once;
+    #list _3kpiFloorSent clear;
     #if {&room[items][] > 0} {
         #loop 1 &room[items][] _3kpiI {
-            jsonFormatRoomItem {$room[items][$_3kpiI]};
-            _3kpiStage item;
+            #var _3kpiDup 0;
+            #if {&_3kpiFloorSent[] > 0} {
+                #loop 1 &_3kpiFloorSent[] _3kpiJ {
+                    #if {"$_3kpiFloorSent[$_3kpiJ]" == "$room[items][$_3kpiI]"} {#var _3kpiDup 1};
+                };
+            };
+            #if {!$_3kpiDup} {
+                #list _3kpiFloorSent add {$room[items][$_3kpiI]};
+                jsonFormatRoomItem $room[items][$_3kpiI];
+                _3kpiStage item;
+            };
         };
     };
     _3kpiFlush;
