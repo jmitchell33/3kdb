@@ -33,6 +33,17 @@
 #var _3kpiSeq 0;
 #var _3kpiLooking 0;
 #var _3kpiMobsPosted 0;
+
+#NOP -- Things that show in a room like items but are spell and fight effects, so they're never posted to 3kpi;
+#NOP -- Each is matched against the whole cleaned item name, and %* matches anything (the monster's name, say);
+#NOP -- Add a line to skip more;
+#list _3kpiSkipItems clear;
+#list _3kpiSkipItems add {An unkindness of dark ravens};
+#list _3kpiSkipItems add {A cloud of noxious vapors surrounding %*};
+#list _3kpiSkipItems add {A pool of blood beneath %*};
+#list _3kpiSkipItems add {A swirling vortex of lightning};
+#list _3kpiSkipItems add {Rift to a nether plane of %*};
+#list _3kpiSkipItems add {Acid rain};
 #NOP -- The old apiPostAll left a ticker running forever, so stop it if this is a reload;
 #unticker {checkPost};
 
@@ -89,17 +100,23 @@
     #map get roomvnum roomID;
     #map get roomarea parent_area;
     #local parent_area @sanitizePayload{$parent_area};
-    #local short @sanitizePayload{%0};
-    #local itemType {};
+    #NOP -- Plain variables here, not #local: #regex and #replace didn't change the #local copy, so the name went up uncleaned;
+    #var _3kpiShort @sanitizePayload{%0};
+    #var _3kpiType {};
     #NOP -- The -w- at the start is the type (w, a, i or o), not part of the name;
-    #regex {$short} {^-%w-%*} {#local itemType {&1};#local short {&2}};
+    #regex {$_3kpiShort} {^-%w-%*} {#var _3kpiType {&1};#var _3kpiShort {&2}};
     #NOP -- Drop the count in braces and the closing period, the way room.tin cleans item_long;
-    #replace short { \\x7B%*} {};
-    #regex {$short} {^%*.$} {#local short {&1}};
+    #replace _3kpiShort { \\x7B%*} {};
+    #regex {$_3kpiShort} {^%*.$} {#var _3kpiShort {&1}};
+    #NOP -- _3kpiSkip is 1 when the name is on the skip list, then the caller doesn't post it;
+    #var _3kpiSkip 0;
+    #foreach {$_3kpiSkipItems[%*]} {_3kpiPat} {
+        #regex {$_3kpiShort} {^$_3kpiPat$} {#var _3kpiSkip 1};
+    };
     #var apiPost[roomID] {$roomID};
     #var apiPost[parent_area] {$parent_area};
-    #var apiPost[short] {$short};
-    #var apiPost[type] {$itemType};
+    #var apiPost[short] {$_3kpiShort};
+    #var apiPost[type] {$_3kpiType};
 };
 
 #NOP -- This is used by feeding the monster short received in the room;
@@ -136,15 +153,16 @@
     #map get roomarea parent_area;
     #local parent_area @sanitizePayload{$parent_area};
     #local monster @sanitizePayload{%1};
-    #local short @sanitizePayload{%3};
-    #format short {%p} {$short};
-    #NOP -- The carried list can show a leading underscore and a closing period, neither is part of the name;
-    #regex {$short} {^_%*} {#local short {&1}};
-    #regex {$short} {^%*.$} {#local short {&1}};
+    #var _3kpiShort @sanitizePayload{%3};
+    #format _3kpiShort {%p} {$_3kpiShort};
+    #NOP -- The carried list can show a leading underscore, a count in braces and a closing period, none part of the name;
+    #regex {$_3kpiShort} {^_%*} {#var _3kpiShort {&1}};
+    #replace _3kpiShort { \\x7B%*} {};
+    #regex {$_3kpiShort} {^%*.$} {#var _3kpiShort {&1}};
     #var apiPost[roomID] {$roomID};
     #var apiPost[parent_area] {$parent_area};
     #var apiPost[monster_short] {$monster};
-    #var apiPost[short] {$short};
+    #var apiPost[short] {$_3kpiShort};
     #var apiPost[type] {%2};
 };
 
@@ -174,10 +192,14 @@
     #NOP -- No braces around the target: .lookAtMob sends %0, which would keep them;
     .lookAtMob $_3kpiMob[target];
     #NOP -- If the look never comes back (lag, a disconnect), give up on it and go on;
+    #NOP -- It only acts if this look is still waiting, so a late timer after the look finished does nothing;
     #delay {_3kpiMobGuard} {
-        #class {tmpCapture} {kill};
-        #echo {3kpi: no answer to look at $_3kpiMob[target], skipped};
-        _3kpiNextMob;
+        #if {$_3kpiLooking} {
+            #var _3kpiLooking 0;
+            #class {tmpCapture} {kill};
+            #echo {3kpi: no answer to look at $_3kpiMob[target], skipped};
+            _3kpiNextMob;
+        };
     } {6};
 };
 
@@ -257,8 +279,13 @@
 
 #alias apiPostRoomItem {
     jsonFormatRoomItem %0;
-    #echo {Posting item to 3kpi...};
-    _3kpiSend item;
+    #if {$_3kpiSkip} {
+        #unvar apiPost;
+        #echo {3kpi: $_3kpiShort is on the skip list, not posted};
+    } {
+        #echo {Posting item to 3kpi...};
+        _3kpiSend item;
+    };
 };
 
 #alias apiPostRoom {
@@ -286,14 +313,16 @@
             #if {!$_3kpiDup} {
                 #list _3kpiFloorSent add {$room[items][$_3kpiI]};
                 jsonFormatRoomItem $room[items][$_3kpiI];
-                _3kpiStage item;
+                #if {$_3kpiSkip} {#unvar apiPost} {_3kpiStage item};
             };
         };
     };
     _3kpiFlush;
     #echo {Posting room to 3kpi...};
     _3kpiQueueMobs;
-    _3kpiNextMob;
+    #NOP -- apiPostAll runs from the room's prompt action, so start the looks a moment later. Started right away, the;
+    #NOP -- first look's prompt action could catch the prompt line still being handled, before the look is answered;
+    #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
 };
 
 #alias apiPostEternal {
