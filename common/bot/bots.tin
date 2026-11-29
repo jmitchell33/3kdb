@@ -39,6 +39,26 @@
     #if {"$bot[alias]" == "sectionz" || "$bot[alias]" == "sectionz-fast" || "$bot[alias]" == "sectionz-20" || "$bot[alias]" == "sectionz-40"} {
         #return;
     };
+    #NOP -- The Borg Cubes are behind the Midway shuttle, which a map walk can't wait for, so go-midway (in;
+    #NOP -- modules/map/maphelper.tin) waits for it and walks on. Already on Midway (the arcade, the station);
+    #NOP -- the map walks there as for any bot. Either way the arcade's enter puts you in a holo pod first;
+    #NOP -- (not on the map) and only some seconds later in the cube, at You gaze about as the room;
+    #NOP -- solidifies. The bot_start every caller sets right after this would start the bot in the pod, so;
+    #NOP -- it goes a moment later and is set again at that line;
+    #map get roomarea bot_here_area;
+    #map get roomvnum bot_here_vnum;
+    #if {"$bot[alias]" == "borg" && "$bot_here_area" != "Borg Cubes"} {
+        #line oneshot #action {^You gaze about as the room solidifies} {
+            #delay {bot_start} {#read common/bot/bots/$bot[file].tin;update_xp start;.pre_bot_check;..} {2};
+        };
+        #if {$bot_here_vnum < 8053 || $bot_here_vnum > 8200} {
+            go-midway {#map run $bot[start_vnum]};
+        } {
+            #map run $bot[start_vnum];
+        };
+        #delay {bot_start_hold} {#undelay {bot_start}} {0.1};
+        #return;
+    };
     #map run $bot[start_vnum];
 };
 
@@ -61,6 +81,9 @@
     #if {"$bot[active]" != "1"} {
         #alias {.stop} {
             #undelay {bot_start};
+            #NOP -- and a wait for the Midway shuttle on the way (go-midway, the Borg Cubes);
+            #if {"$midway[state]" != ""} {.midwayStop {bot start cancelled}};
+            #unaction {^You gaze about as the room solidifies};
             #unalias {.stop};
             #echo {Bot start cancelled.};
         };
@@ -367,7 +390,10 @@
 .add_bot {serinth-castle} {serinth-castle} {Serinth: Keyloncia Castle} {28110} {1} {1};
 .add_bot {serinth-castle-easy} {serinth-castle-easy} {Serinth: Keyloncia Castle - No Salinsha} {28110} {1} {1};
 .add_bot {serinth-wex} {serinth-wex} {Serinth: Wexsmuk - No Poritha} {28213} {1} {1};
+.add_bot {lucanus} {lucanus} {Serinth 2.0: Lucanus gear, every room (luc for the pieces)} {27784} {1} {1};
 .add_bot {heaven} {heaven} {Heaven} {21185} {1} {1};
+.add_bot {harfain} {harfain} {Harfain} {23305} {1} {1};
+.add_bot {borg} {borg} {Borg Cubes} {29250} {1} {1};
 .add_bot {murus2} {murus1} {Murus Faralain 1.0} {20345} {1} {1};
 .add_bot {murus2} {murus2} {Murus Faralain 2.0} {30808} {1} {1};
 .add_bot {crystals_all} {crystals-all} {Ant Hole: Crystals} {10812} {1} {1};

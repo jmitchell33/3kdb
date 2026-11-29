@@ -33,8 +33,23 @@
 		#list chat[${chatCategory}] del 1;
 	};
 	#list chat[${chatCategory}] ins -1 ${discordText};
-	#math chat[unread][${chatCategory}] {$chat[unread][${chatCategory}] + 1};
+	#NOP -- Your own tells, emotes and channel lines go in the list but are not unread and do not light the header;
+	#NOP -- Back to general so the draw_chat that follows has no category to light;
+	#if {$chat[outgoing]} {
+		#var chatCategory general;
+	} {
+		#math chat[unread][${chatCategory}] {$chat[unread][${chatCategory}] + 1};
+	};
 };
+
+#NOP -- .chatOutgoing <name>: sets chat[outgoing] to 1 when the name is you (or You), otherwise 0;
+#NOP -- Callers set it right before posting and set it back to 0 right after;
+#alias .chatOutgoing {
+	#format _chat_out_name {%l} {%0};
+	#format _chat_out_me {%l} {$user_cap};
+	#if {"$_chat_out_name" == "$_chat_out_me" || "$_chat_out_name" == "you"} {#var chat[outgoing] 1} {#var chat[outgoing] 0};
+};
+#var chat[outgoing] 0;
 
 #alias postDiscord {
 	#NOP -- first paramater is webook destination, second is payload;
@@ -354,6 +369,7 @@
 			#if {"$mip[comm][cdata]" != "$lastData"} {
 				#line log {$chatlogDir/$datestamp} {$timestamp\};
 				#line log {$chatlogDir/$datestamp} {$mip[comm][cdata]};
+				.chatOutgoing {$mip[comm][source]};
 				_mip_chat_sender_blacklisted;
 				#if {$_mip_blacklist_hit == 1} {
 					#NOP Blacklisted: still log and Discord, only skip chat window;
@@ -363,6 +379,7 @@
 				} {
 					update_chat {$mip[comm][cdata]};
 				};
+				#var chat[outgoing] 0;
 			};
 		};
 	};
@@ -399,12 +416,14 @@
 #action {^You project to %w: %*} {
 	#var mip[comm][twoway] {to};
 	#var mip[comm][data] {%2};
+	#var chat[outgoing] 1;
 	_mip_chat_sender_blacklisted;
 	#if {$_mip_blacklist_hit == 1} {
 		#var discordText ${mip[comm][source]}: ${mip[comm][data]};
 		#if {$discordPost && !$mipgag} {postDiscord ${discordText}};
 		#if {"$chatCategory" != "general"} {postChatCategory};
 	} {update_chat <178>To %1<088>: $mip[comm][data]};
+	#var chat[outgoing] 0;
 } {2};
 
 #NOP -- Fremen bat;
@@ -509,6 +528,7 @@
 	#var mipgag 0;
 	#var discordChannel $webhook[url][tells];
 	#var chatCategory tells;
+	.tellhdrMark {alt $chat[alt][type] from $chat[alt][from] via $chat[alt][via]};
 	#var mip[comm][twoway] {from};
 	#var mip[comm][source] {$chat[alt][from]};
 	#var mip[comm][data] {$chat[alt][data]};
@@ -772,8 +792,8 @@
 	#REGEX {%1} {{(.*)\~(.*)\~(.*)}} {
 		#IF {"&3" != "0"} {
 			#var lastData $mip[comm][data];
-			#var discordChannel $webhook[url][tells];
-			#var chatCategory tells;
+			#NOP -- chatCategory is set to tells only in the branches below that post the message. Emotes that are not;
+			#NOP -- posted used to leave it on tells, so the next draw_chat lit the TELLS header with nothing new;
 			#NOP -- Keep backslashes, braces and dollars as look-alikes, see .mipProcessCAA;
 			#var mip[comm][data]	{&4};
 			#replace {mip[comm][data]} {$mipBackslashPair} {\uFF3C};
@@ -797,9 +817,14 @@
 				#IF {"&2" == "x"} {
 					#NOP Message to another player;
 					#var mip[comm][twoway] {to};
+					#var discordChannel $webhook[url][tells];
+					#var chatCategory tells;
+					.tellhdrMark {MIP BAB to flag=&2 source=&3 data=&4};
 					#line log {$chatlogDir/$datestamp} {$timestamp_save\};
 					#line log {$chatlogDir/$datestamp} {<ead>To &3<088>: &4};
+					#var chat[outgoing] 1;
 					update_chat <178>To $mip[comm][source]<088>: $mip[comm][data];
+					#var chat[outgoing] 0;
 				} {
 					#NOP Message from another player;
 					#NOP -- If the MIP data source matches the tell source registered by the action, we log the chat;
@@ -807,6 +832,9 @@
 					#if {"$mip[comm][source]" != ""} {
 						#if {$chat[log][emotes]} {
 							#var mip[comm][twoway] {from};
+							#var discordChannel $webhook[url][tells];
+							#var chatCategory tells;
+							.tellhdrMark {MIP BAB emote flag=&2 source=&3 data=&4};
 							#line log {$chatlogDir/$datestamp} {$timestamp_save\};
 							#line log {$chatlogDir/$datestamp} {<ead>&3<088>: &4};
 							_mip_chat_sender_blacklisted;
@@ -825,6 +853,9 @@
 						} {
 							#if {"$chat[act_tell][from]" == "$mip[comm][source]"} {
 								#var mip[comm][twoway] {from};
+								#var discordChannel $webhook[url][tells];
+								#var chatCategory tells;
+								.tellhdrMark {MIP BAB tell flag=&2 source=&3 tellaction=$chat[act_tell][from] data=&4};
 								#line log {$chatlogDir/$datestamp} {$timestamp_save\};
 								#line log {$chatlogDir/$datestamp} {<ead>&3<088>: &4};
 								_mip_chat_sender_blacklisted;
@@ -873,10 +904,57 @@
 
 .messagesMarkRead;
 
+#NOP -- TELLS header debug: .tellhdr_debug turns it on and off. Each place that sets chatCategory to;
+#NOP -- tells calls .tellhdrMark with what it saw, and when draw_chat lights the header the line says;
+#NOP -- who set it, how long ago, and whether a message was really posted to the tells list since.;
+#NOP -- Shown on screen and kept in tmp/tellhdr.log;
+#if {&{debug[tellhdr]} == 0} {#var debug[tellhdr] 0};
+
+#alias .tellhdr_debug {
+	#if {$debug[tellhdr]} {
+		#var debug[tellhdr] 0;
+		#echo {<efb> TELLS HEADER DEBUG OFF <088>};
+	} {
+		#var debug[tellhdr] 1;
+		#echo {<efb> TELLS HEADER DEBUG ON, logging to tmp/tellhdr.log <088>};
+	};
+};
+
+#NOP -- .tellhdrMark <what set it>: called right after chatCategory is set to tells;
+#alias .tellhdrMark {
+	#if {!$debug[tellhdr]} {#return};
+	#format chat[tdbg][at] {%U};
+	#format chat[tdbg][time] {%t} {%H:%M:%S};
+	#var chat[tdbg][src] {%0};
+	#var chat[tdbg][unread] {$chat[unread][tells]};
+	#var chat[tdbg][shown] 0;
+	#echo {<efb>TELLHDR set <088>$chat[tdbg][time] by %0};
+	#line log {tmp/tellhdr.log} {$chat[tdbg][time] SET  by %0};
+};
+
+#NOP -- .tellhdrLit: draw_chat is lighting the header, once per mark;
+#alias .tellhdrLit {
+	#if {!$debug[tellhdr]} {#return};
+	#if {"$chat[tdbg][shown]" == "1"} {#return};
+	#var chat[tdbg][shown] 1;
+	#format chat[tdbg][now] {%U};
+	#format chat[tdbg][nowtime] {%t} {%H:%M:%S};
+	#if {"$chat[tdbg][src]" == ""} {
+		#var chat[tdbg][why] {nothing marked it, another place set chatCategory to tells};
+	} {
+		#math chat[tdbg][age] {($chat[tdbg][now] - $chat[tdbg][at]) / 1000000};
+		#if {$chat[unread][tells] > $chat[tdbg][unread]} {#var chat[tdbg][post] {a tell was posted}} {#var chat[tdbg][post] {NOTHING was posted to tells}};
+		#var chat[tdbg][why] {set $chat[tdbg][age]s ago by $chat[tdbg][src], $chat[tdbg][post]};
+	};
+	#echo {<efb>TELLHDR lit <088>$chat[tdbg][nowtime]: $chat[tdbg][why]};
+	#line log {tmp/tellhdr.log} {$chat[tdbg][nowtime] LIT  $chat[tdbg][why]};
+	#var chat[tdbg][src] {};
+};
+
 #alias updateChatCategory {
 	#switch {"$chatCategory"} {
 		#case {"party"} {#var partyString @formatHeader{PARTY}};
-		#case {"tells"} {#var tellString @formatHeader{TELLS}};
+		#case {"tells"} {#var tellString @formatHeader{TELLS};.tellhdrLit};
 		#case {"clan"} {#var clanString @formatHeader{CLAN}};
 		#case {"guild"} {#var guildString @formatHeader{GUILD}};
 		#case {"high_mortal"} {#var hmString @formatHeader{HM}};

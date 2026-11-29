@@ -1,0 +1,622 @@
+#class {area_lucanus} {kill};
+#class {area_lucanus} {open};
+
+#var luc_version {2026-11-27p};
+
+#NOP -- Serinth 2.0 Lucanus gear for the bot in common/bot/bots/lucanus.tin. Two modes:;
+#NOP --   luc pieces  walks only the sections with a wanted piece, to its boss, no fights between them;
+#NOP --   luc xp      walks the sections that are on and every boss in them, the overworld too when on;
+#NOP -- luc shows it all on one screen, luc help lists the commands.;
+
+#NOP -------------------------------------------------------------------;
+#NOP  THE BOSSES AND THE PIECES;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- long: start of the boss's name in the room, a regex. target: what to kill and examine;
+#NOP -- kb: a word of its name in the killing blow line. pieces: what it can carry;
+#var luc_boss {
+    {salinsha}{{long}{Salinsha Maduric}{target}{salinsha}{kb}{Salinsha}{pieces}{gloves}}
+    {syrena}{{long}{Syrena the Queen}{target}{syrena}{kb}{Syrena}{pieces}{sash}}
+    {satarus}{{long}{Satarus the Lizardmen King}{target}{satarus}{kb}{Satarus}{pieces}{ring}}
+    {tanary}{{long}{Tanary Treeheart}{target}{tanary}{kb}{Tanary}{pieces}{helmet}}
+    {durantalist}{{long}{Durantalist}{target}{durantalist}{kb}{Durantalist}{pieces}{cloak}}
+    {byrontic}{{long}{Byrontic}{target}{byrontic}{kb}{Byrontic}{pieces}{amulet}}
+    {poritha}{{long}{Poritha}{target}{poritha}{kb}{Poritha}{pieces}{shield}}
+    {dorthinick}{{long}{Dorthinick}{target}{dorthinick}{kb}{Dorthinick}{pieces}{boots}}
+    {warlord}{{long}{Skeletal Warrior Lord}{target}{lord}{kb}{Warrior Lord}{pieces}{breastplate;greaves}}
+};
+
+#NOP -- name: as the game shows it. get: the word used to get and keep it;
+#var luc_pieces {
+    {gloves}{{name}{Gloves of Lucanus}{get}{gloves}{boss}{salinsha}}
+    {sash}{{name}{Sash of Lucanus}{get}{sash}{boss}{syrena}}
+    {ring}{{name}{Ring of Lucanus}{get}{ring}{boss}{satarus}}
+    {helmet}{{name}{Helmet of Lucanus}{get}{helmet}{boss}{tanary}}
+    {cloak}{{name}{Cloak of Lucanus}{get}{cloak}{boss}{durantalist}}
+    {amulet}{{name}{Amulet of Lucanus}{get}{amulet}{boss}{byrontic}}
+    {shield}{{name}{Shield of Lucanus}{get}{shield}{boss}{poritha}}
+    {boots}{{name}{Boots of Lucanus}{get}{boots}{boss}{dorthinick}}
+    {breastplate}{{name}{Breastplate of Lucanus}{get}{breastplate}{boss}{warlord}}
+    {greaves}{{name}{Greaves of Lucanus}{get}{greaves}{boss}{warlord}}
+};
+
+#NOP -- Other monsters worth naming next to a section, with why. Shown by luc and the bot's caption;
+#var luc_secnote {
+    {razorin}{{Lizardman Warrior}{Oil 2.0}}
+    {raric}{{Hurinteon}{}}
+};
+
+#NOP -- The sections, the boss rooms and the walks: luc_reg, luc_order, luc_route, luc_inpath;
+#read common/bot/bots/lucanus_paths.tin;
+
+#NOP -- The colours. The bot's caption uses place, punct and mob too;
+#var luc_col {
+    {rule}{<g10>}{title}{<fda>}{head}{<g18>}{punct}{<g13>}{num}{<g18>}
+    {info}{<eee>}{cmd}{<fda>}{key}{<eee>}{mob}{<fdb>}{place}{<bee>}
+    {on}{<bfb>}{have}{<fea>}{off}{<g12>}
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  SAVED STATE;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- luc_state[mode] pieces or xp, empty is xp. luc_state[want][piece] 1 or 0,;
+#NOP -- luc_state[have][piece] 1 once looted. luc_state[on][section] 0 when off in xp mode, else on,;
+#NOP -- luc_state[order] your own section order or empty, luc_state[boot] the reboot the pieces are from.;
+#NOP -- Kept in vars/lucanus.tin under each character's name, and kept when this file is read again;
+#if {&{luc_state} == 0} {
+    #var luc_state {};
+    #var luc[loaded] 0;
+};
+#var luc[boot_checked] 0;
+#if {&{luc_unknown} == 0} {#var luc_unknown {}};
+#if {&{luc_debug} == 0} {#var luc_debug 0};
+
+#alias {.lucLoad} {
+    #if {"$luc[loaded]" == "1"} {#return};
+    #var luc[loaded] 1;
+    #class {luc_save} {kill};
+    #unvar luc_saveall;
+    #line quiet #read vars/lucanus.tin;
+    #if {&{luc_saveall[$user]}} {#var luc_state {$luc_saveall[$user]}};
+    #class {luc_save} {kill};
+    #unvar luc_saveall;
+    #NOP -- The old luc pieces only setting is dropped, the mode starts as xp until luc pieces;
+    #if {&{luc_state[focus]}} {#unvar luc_state[focus]};
+    #foreach {*luc_pieces[]} {luc_p} {
+        #if {"$luc_state[want][$luc_p]" == ""} {#var luc_state[want][$luc_p] 1};
+        #if {"$luc_state[have][$luc_p]" == ""} {#var luc_state[have][$luc_p] 0};
+    };
+};
+
+#NOP -- Read the file first so what other characters saved is kept, then write it back with ours;
+#alias {.lucSave} {
+    #class {luc_save} {kill};
+    #unvar luc_saveall;
+    #line quiet #read vars/lucanus.tin;
+    #var luc_all {};
+    #if {&{luc_saveall}} {#var luc_all {$luc_saveall}};
+    #class {luc_save} {kill};
+    #unvar luc_saveall;
+    #var luc_all[$user] {$luc_state};
+    #class {luc_save} {open};
+    #var luc_saveall {$luc_all};
+    #class {luc_save} {close};
+    #class {luc_save} {write} {vars/lucanus.tin};
+    #class {luc_save} {kill};
+    #unvar luc_all;
+};
+
+#NOP -- .lucBootQuery <command>: once a session, learn the reboot number, then run the command.;
+#NOP -- A new reboot wants every piece again. No answer in 6 seconds runs it anyway;
+#alias {.lucBootQuery} {
+    #var luc[after] {%1};
+    #if {$luc[boot_checked]} {
+        .lucAfter;
+        #return;
+    };
+    #NOP -- boot_start is only set when the mud answered this session, so boot_number is this boot's;
+    #if {&{boot_start} && "$boot_number" != ""} {
+        .lucBootCheck $boot_number;
+        .lucAfter;
+        #return;
+    };
+    #class {luc_boot} {kill};
+    #class {luc_boot} {open};
+    #action {Current Reboot : \#%d} {
+        #undelay {luc_boot};
+        #class {luc_boot} {kill};
+        .lucBootCheck %%1;
+        .lucAfter;
+    } {9};
+    #class {luc_boot} {close};
+    #send {!uptime};
+    #delay {luc_boot} {
+        #class {luc_boot} {kill};
+        #echo {<fab>LUCANUS: no reboot number from uptime, keeping the saved pieces.<088>};
+        .lucAfter;
+    } {6};
+};
+
+#alias {.lucAfter} {
+    #var luc_run {$luc[after]};
+    #var luc[after] {};
+    $luc_run;
+};
+
+#alias {.lucBootCheck} {
+    #var luc[boot_checked] 1;
+    #if {"$luc_state[boot]" != "" && "$luc_state[boot]" != "%1"} {
+        #foreach {*luc_pieces[]} {luc_p} {
+            #var luc_state[want][$luc_p] 1;
+            #var luc_state[have][$luc_p] 0;
+        };
+        #echo {<afb>LUCANUS: new boot #%1, every piece is wanted again.<088>};
+    };
+    #if {"$luc_state[boot]" != "%1"} {
+        #var luc_state[boot] {%1};
+        .lucSave;
+    };
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  LOOKUPS;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- @lucWanted{boss}: 1 when any piece that boss carries is wanted;
+#function {lucWanted} {
+    #var result 0;
+    #foreach {$luc_boss[%1][pieces]} {luc_wp} {
+        #if {"$luc_state[want][$luc_wp]" == "1"} {#var result 1};
+    };
+};
+
+#NOP -- @lucPiece{word}: the piece for a word typed or seen, Helmet or helmet, empty if none;
+#function {lucPiece} {
+    #format result {%l} {%1};
+    #if {"$luc_pieces[$result]" == ""} {#var result {}};
+};
+
+#NOP -- .lucNeed: luc_need[section] 1 for each section a wanted piece needs, its boss's section and the;
+#NOP -- ones that section sits in;
+#alias {.lucNeed} {
+    #var luc_need {};
+    #foreach {*luc_boss[]} {luc_b} {
+        #if {@lucWanted{$luc_b}} {
+            #if {"$luc_inpath[$luc_b]" != ""} {#var luc_s {$luc_inpath[$luc_b]}} {#var luc_s {$luc_reg[b_$luc_b][parent]}};
+            #while {"$luc_s" != "" && "$luc_s" != "overworld"} {
+                #var luc_need[$luc_s] 1;
+                #var luc_s {$luc_reg[$luc_s][parent]};
+            };
+        };
+    };
+};
+
+#NOP -- .lucMode: luc[mode_now] is the mode this loop walks in. Pieces mode with nothing wanted has;
+#NOP -- nothing to walk, so it walks for xp until a piece is wanted again;
+#alias {.lucMode} {
+    .lucNeed;
+    #if {"$luc_state[mode]" == "pieces" && &luc_need[] > 0} {#var luc[mode_now] pieces} {#var luc[mode_now] xp};
+};
+
+#NOP -- @lucOwFights{}: 1 when the overworld rooms are walked and fought, 0 when the walk only goes;
+#NOP -- between sections. The bot asks this too;
+#function {lucOwFights} {
+    #if {"$luc[mode_now]" == "xp" && "$luc_state[on][overworld]" != "0"} {#var result 1} {#var result 0};
+};
+
+#NOP -- @lucOn{region}: 1 when it is walked. In pieces mode: a section a wanted piece needs, a boss with a;
+#NOP -- wanted piece. In xp mode: a section that is on and sits in sections that are on, every boss;
+#function {lucOn} {
+    #if {"$luc_reg[%1][type]" == "boss"} {
+        #if {"$luc[mode_now]" == "xp"} {#var result 1} {#var result @lucWanted{$luc_reg[%1][name]}};
+        #return;
+    };
+    #if {"$luc[mode_now]" == "pieces"} {
+        #if {"$luc_need[%1]" == "1"} {#var result 1} {#var result 0};
+        #return;
+    };
+    #var luc_ov 1;
+    #var luc_oa {%1};
+    #while {"$luc_oa" != "" && "$luc_oa" != "overworld"} {
+        #if {"$luc_state[on][$luc_oa]" == "0"} {#var luc_ov 0};
+        #var luc_oa {$luc_reg[$luc_oa][parent]};
+    };
+    #var result $luc_ov;
+};
+
+#NOP -- @lucTop{section or piece}: the section straight off the overworld that it is in, keyloncia for;
+#NOP -- castle or sash, porih for dragon. Empty if there is none;
+#function {lucTop} {
+    #format luc_x {%l} {%1};
+    #if {"$luc_pieces[$luc_x][boss]" != ""} {#var luc_x {$luc_pieces[$luc_x][boss]}};
+    #if {"$luc_boss[$luc_x][long]" != ""} {
+        #if {"$luc_inpath[$luc_x]" != ""} {#var luc_x {$luc_inpath[$luc_x]}} {#var luc_x {b_$luc_x}};
+    };
+    #if {"$luc_reg[$luc_x][type]" == "" || "$luc_x" == "overworld"} {
+        #var result {};
+        #return;
+    };
+    #while {"$luc_reg[$luc_x][parent]" != "overworld"} {#var luc_x {$luc_reg[$luc_x][parent]}};
+    #var result {$luc_x};
+};
+
+#NOP -- @lucNotable{section}: the bosses and named monsters in a section, plain, for the bot's caption;
+#function {lucNotable} {
+    #var luc_nr {};
+    #foreach {*luc_reg[]} {luc_nk} {
+        #if {"$luc_reg[$luc_nk][type]" == "boss" && "$luc_reg[$luc_nk][parent]" == "%1"} {
+            #format luc_nn {%n} {$luc_reg[$luc_nk][name]};
+            #var luc_nr {$luc_nr, $luc_nn};
+        };
+    };
+    #foreach {*luc_inpath[]} {luc_nk} {
+        #if {"$luc_inpath[$luc_nk]" == "%1"} {
+            #format luc_nn {%n} {$luc_nk};
+            #var luc_nr {$luc_nr, $luc_nn};
+        };
+    };
+    #foreach {*luc_secnote[%1][]} {luc_nk} {#var luc_nr {$luc_nr, $luc_nk}};
+    #replace luc_nr {^, } {};
+    #var result {$luc_nr};
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  BUILDING THE WALK;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- .lucOrder: luc_ord is the sections straight off the overworld in the order they are walked.;
+#NOP -- luc_ord_map is the overworld's own order, read from its walk. Your order from luc++ goes first,;
+#NOP -- anything it doesn't name follows in the map's order;
+#alias {.lucOrder} {
+    #list luc_ord_map clear;
+    #list luc_ow_steps create {$luc_reg[overworld][path]};
+    #foreach {$luc_ow_steps[%*]} {luc_st} {
+        #regexp {$luc_st} {^SEC:%w$} {
+            #if {"$luc_reg[&1][type]" != "boss"} {#list luc_ord_map add {&1}};
+        };
+    };
+    #unvar luc_ow_steps;
+    #list luc_ord clear;
+    #foreach {$luc_state[order]} {luc_ok} {.lucOrderAdd {$luc_ok}};
+    #foreach {$luc_ord_map[%*]} {luc_ok} {.lucOrderAdd {$luc_ok}};
+};
+
+#NOP -- .lucOrderAdd <section or piece>: its top section onto luc_ord, once;
+#alias {.lucOrderAdd} {
+    #var luc_ot @lucTop{%1};
+    #if {"$luc_ot" == ""} {#return};
+    #list luc_ord find {$luc_ot} {luc_of};
+    #if {$luc_of == 0} {#list luc_ord add {$luc_ot}};
+};
+
+#NOP -- .lucBuild: luc_path is the walk for one loop, luc[rooms] its rooms. The bot calls it each loop.;
+#NOP -- The walk has a SEC:key token where each section or boss room goes. A walked one is swapped for;
+#NOP -- its own walk, between .lucSec and .lucSecEnd for the bot's caption, and the rest are dropped.;
+#NOP -- luc_order lists parents first, so a section's tokens are in the path by the time they come up.;
+#NOP -- The overworld's own walk is the shortest. With the overworld off, or an order of your own, the;
+#NOP -- sections are joined by the short luc_route walks instead, from the tear and back, and the;
+#NOP -- overworld, when on, is walked after them without its sections;
+#alias {.lucBuild} {
+    .lucMode;
+    .lucOrder;
+    #var luc[rooms] 0;
+    #var luc[marks] 0;
+    #var luc_ow {$luc_reg[overworld][path]};
+    #foreach {$luc_ord_map[%*]} {luc_k} {#replace luc_ow {SEC:$luc_k;} {}};
+    #if {"$luc_state[order]" == "" && @lucOwFights{}} {
+        #var luc_path {$luc_reg[overworld][path]};
+    } {
+        #var luc_path {};
+        #var luc_at {tear};
+        #foreach {$luc_ord[%*]} {luc_k} {
+            #if {@lucOn{$luc_k}} {
+                #cat luc_path {$luc_route[$luc_at][$luc_k]SEC:$luc_k;};
+                #var luc_at {$luc_k};
+            };
+        };
+        #if {"$luc_at" != "tear"} {#cat luc_path {$luc_route[$luc_at][tear]}};
+        #if {@lucOwFights{}} {#cat luc_path {$luc_ow}};
+    };
+    #if {@lucOwFights{}} {#math luc[rooms] {$luc[rooms] + $luc_reg[overworld][rooms]}};
+    #foreach {$luc_order[%*]} {luc_k} {
+        #var luc_in 0;
+        #regexp {$luc_path} {SEC:$luc_k;} {#var luc_in 1};
+        #if {!$luc_in} {#continue};
+        #if {!@lucOn{$luc_k}} {
+            #replace luc_path {SEC:$luc_k;} {};
+            #continue;
+        };
+        #if {"$luc_reg[$luc_k][type]" == "boss"} {
+            #replace luc_path {SEC:$luc_k;} {$luc_reg[$luc_k][path]};
+        } {
+            #replace luc_path {SEC:$luc_k;} {.lucSec $luc_k;$luc_reg[$luc_k][path].lucSecEnd;};
+            #math luc[marks] {$luc[marks] + 2};
+        };
+        #math luc[rooms] {$luc[rooms] + $luc_reg[$luc_k][rooms]};
+    };
+    #NOP -- Everything off leaves nothing to walk and the bot would loop on nothing;
+    #if {"$luc_path" == ""} {
+        #echo {<fab>LUCANUS: everything is off, so the overworld is walked anyway. luc on <section> for more.<088>};
+        #var luc_path {$luc_ow};
+        #var luc[rooms] $luc_reg[overworld][rooms];
+    };
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  COMMANDS;
+#NOP -------------------------------------------------------------------;
+
+#alias {luc} {
+    .lucLoad;
+    #if {"%1" == ""} {
+        .lucBootQuery {.lucShow};
+        #return;
+    };
+    #if {"%1" == "help"} {
+        .lucHelp;
+        #return;
+    };
+    #if {"%1" == "get" || "%1" == "skip" || "%1" == "have"} {
+        #if {"%2" != "all" && "@lucPiece{%2}" == ""} {
+            #echo {<fab>LUCANUS: no piece called %2. The pieces: *luc_pieces[]<088>};
+            #return;
+        };
+        #if {"%1" == "get"} {.lucBootQuery {.lucSetPiece {%2} 1 0}};
+        #if {"%1" == "skip"} {.lucBootQuery {.lucSetPiece {%2} 0 {}}};
+        #if {"%1" == "have"} {.lucBootQuery {.lucSetPiece {%2} 0 1}};
+        #return;
+    };
+    #if {"%1" == "on" || "%1" == "off"} {
+        #if {"%2" != "all" && ("$luc_reg[%2][type]" == "" || "$luc_reg[%2][type]" == "boss")} {
+            #echo {<fab>LUCANUS: no section called %2. luc shows them in the Section column.<088>};
+            #return;
+        };
+        #if {"%1" == "on"} {#var luc_v 1} {#var luc_v 0};
+        #foreach {*luc_reg[]} {luc_k} {
+            #if {"$luc_reg[$luc_k][type]" != "boss" && ("%2" == "all" || "%2" == "$luc_k")} {
+                #var luc_state[on][$luc_k] $luc_v;
+            };
+        };
+        .lucSave;
+        .lucShow;
+        #if {"$luc_state[mode]" == "pieces"} {
+            #echo {<fab>LUCANUS: saved, but on and off are for xp mode. Pieces mode picks its sections from the wanted pieces. luc xp to use them.<088>};
+        };
+        #return;
+    };
+    #if {"%1" == "pieces" || "%1" == "xp"} {
+        #var luc_state[mode] {%1};
+        .lucSave;
+        .lucBootQuery {.lucShow};
+        #return;
+    };
+    #if {"%1" == "order" && "%2" == "reset"} {
+        #var luc_state[order] {};
+        .lucSave;
+        .lucShow;
+        #return;
+    };
+    #if {"%1" == "mobs"} {
+        #if {&luc_unknown[] == 0} {
+            #echo {<afb>LUCANUS: every monster seen is on the bot's list.<088>};
+        } {
+            #echo {<afb>LUCANUS: monsters seen that the bot leaves alone. Add them to botmobs in common/bot/bots/lucanus.tin:<088>};
+            #foreach {*luc_unknown[]} {luc_u} {#echo {  $luc_unknown[$luc_u]x  $luc_u}};
+        };
+        #return;
+    };
+    #if {"%1" == "debug"} {
+        #if {"$luc_debug" == "1"} {#var luc_debug 0} {#var luc_debug 1};
+        #var debug[bot] $luc_debug;
+        #if {$luc_debug} {#echo {<afb>LUCANUS: debug on.<088>}} {#echo {<afb>LUCANUS: debug off.<088>}};
+        #return;
+    };
+    #echo {<fab>LUCANUS: no luc command %1. Type luc help.<088>};
+};
+
+#NOP -- .lucSetPiece <piece|all> <want> <have>. An empty have leaves it as it is;
+#alias {.lucSetPiece} {
+    #foreach {*luc_pieces[]} {luc_p} {
+        #if {"%1" == "all" || "@lucPiece{%1}" == "$luc_p"} {
+            #var luc_state[want][$luc_p] {%2};
+            #if {"%3" != ""} {#var luc_state[have][$luc_p] {%3}};
+        };
+    };
+    .lucSave;
+    .lucShow;
+};
+
+#NOP -- luc++ <section or piece> walks its section one place earlier, luc-- one later;
+#alias {luc++} {.lucMove {%1} -1};
+#alias {luc--} {.lucMove {%1} 1};
+
+#alias {.lucMove} {
+    .lucLoad;
+    #var luc_mk @lucTop{%1};
+    #if {"$luc_mk" == ""} {
+        #echo {<fab>LUCANUS: no section or piece called %1.<088>};
+        #return;
+    };
+    .lucOrder;
+    #list luc_ord find {$luc_mk} {luc_mi};
+    #math luc_mj {$luc_mi + %2};
+    #if {$luc_mj < 1 || $luc_mj > &luc_ord[]} {
+        #echo {<fab>LUCANUS: $luc_mk can't move further, it is $luc_mi of &luc_ord[].<088>};
+        #return;
+    };
+    #list luc_ord set {$luc_mi} {$luc_ord[$luc_mj]};
+    #list luc_ord set {$luc_mj} {$luc_mk};
+    #var luc_mnew {};
+    #foreach {$luc_ord[%*]} {luc_k} {#var luc_mnew {$luc_mnew$luc_k;}};
+    #var luc_mmap {};
+    #foreach {$luc_ord_map[%*]} {luc_k} {#var luc_mmap {$luc_mmap$luc_k;}};
+    #NOP -- Back in the map's own order is the shortest walk, so it isn't kept as yours;
+    #if {"$luc_mnew" == "$luc_mmap"} {#var luc_state[order] {}} {#var luc_state[order] {$luc_mnew}};
+    .lucSave;
+    .lucShow;
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  SHOWING IT;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- .lucRule <title> <width>: a thin rule with the title in it;
+#alias {.lucRule} {
+    #format luc_tl {%L} {%1};
+    #math luc_pad {%2 - $luc_tl - 4};
+    #format luc_rule {%-${luc_pad}s} {};
+    #replace luc_rule { } {─};
+    #echo {$luc_col[rule]  ── $luc_col[title]%1 $luc_col[rule]$luc_rule<088>};
+};
+
+#NOP -- @lucHead{text}: an underlined column header;
+#function {lucHead} {
+    #var result {<488>$luc_col[head]%1<088>};
+};
+
+#NOP -- @lucBosses{section}: its bosses with their pieces, green wanted, gold had, grey skipped, then;
+#NOP -- its named monsters. Salinsha: gloves;
+#function {lucBosses} {
+    #list luc_bl clear;
+    #foreach {*luc_reg[]} {luc_bk} {
+        #if {"$luc_reg[$luc_bk][type]" == "boss" && "$luc_reg[$luc_bk][parent]" == "%1"} {#list luc_bl add {$luc_reg[$luc_bk][name]}};
+    };
+    #foreach {*luc_inpath[]} {luc_bk} {
+        #if {"$luc_inpath[$luc_bk]" == "%1"} {#list luc_bl add {$luc_bk}};
+    };
+    #var luc_br {};
+    #var luc_sep {};
+    #foreach {$luc_bl[%*]} {luc_bk} {
+        #format luc_bn {%n} {$luc_bk};
+        #var luc_bp {};
+        #foreach {$luc_boss[$luc_bk][pieces]} {luc_p} {
+            #if {"$luc_state[want][$luc_p]" == "1"} {#var luc_pc {$luc_col[on]}};
+            #elseif {"$luc_state[have][$luc_p]" == "1"} {#var luc_pc {$luc_col[have]}};
+            #else {#var luc_pc {$luc_col[off]}};
+            #var luc_bp {$luc_bp $luc_pc$luc_p};
+        };
+        #var luc_br {$luc_br$luc_sep$luc_col[mob]$luc_bn$luc_col[punct]:$luc_bp};
+        #var luc_sep {$luc_col[punct], };
+    };
+    #foreach {*luc_secnote[%1][]} {luc_bk} {
+        #var luc_why {$luc_secnote[%1][$luc_bk]};
+        #if {"$luc_why" != ""} {#var luc_why { $luc_col[punct]($luc_why)}};
+        #var luc_br {$luc_br$luc_sep$luc_col[mob]$luc_bk$luc_why};
+        #var luc_sep {$luc_col[punct], };
+    };
+    #var result {$luc_br};
+};
+
+#NOP -- .lucRow <number> <section> <indent>: one row of the table. %+2s and %+5s align right;
+#alias {.lucRow} {
+    #format luc_c0 {%+2s} {%1};
+    #format luc_c1 {%-16s} {%3%2};
+    #format luc_c2 {%-24s} {$luc_reg[%2][name]};
+    #format luc_c3 {%+5s} {$luc_reg[%2][rooms]};
+    #if {@lucOn{%2}} {
+        #echo {  $luc_col[on]on   $luc_col[num]$luc_c0 $luc_col[key]$luc_c1 $luc_col[place]$luc_c2 $luc_col[num]$luc_c3  @lucBosses{%2}<088>};
+    };
+    #elseif {"$luc[mode_now]" == "xp" && "$luc_state[on][%2]" != "0"} {
+        #echo {  $luc_col[off]off  $luc_c0 $luc_c1 $luc_c2 $luc_c3  on, but $luc_reg[%2][parent] is off<088>};
+    };
+    #else {
+        #echo {  $luc_col[off]off  $luc_c0 $luc_c1 $luc_c2 $luc_c3  @lucBosses{%2}<088>};
+    };
+};
+
+#NOP -- luc: one table, walk order top to bottom, then the pieces and the walk's size;
+#alias {.lucShow} {
+    .lucBuild;
+    #echo {};
+    .lucRule {Lucanus: what the bot walks} 86;
+    #if {"$luc[mode_now]" == "pieces"} {
+        #echo {  $luc_col[info]Mode: $luc_col[cmd]pieces$luc_col[info]. To the bosses with a wanted piece, through their sections. $luc_col[cmd]luc xp$luc_col[info] to switch.<088>};
+    };
+    #elseif {"$luc_state[mode]" == "pieces"} {
+        #echo {  $luc_col[info]Mode: $luc_col[cmd]pieces$luc_col[info], but no piece is wanted, so it walks for xp. $luc_col[cmd]luc get <piece>$luc_col[info] to go back.<088>};
+    };
+    #else {
+        #echo {  $luc_col[info]Mode: $luc_col[cmd]xp$luc_col[info]. The sections that are on and every boss in them. $luc_col[cmd]luc pieces$luc_col[info] to switch.<088>};
+    };
+    #echo {};
+    #echo {  @lucHead{Walk}  @lucHead{#} @lucHead{Section}          @lucHead{Name}                     @lucHead{Rooms}  @lucHead{Bosses: pieces}};
+    #format luc_c1 {%-16s} {overworld};
+    #format luc_c2 {%-24s} {Between the sections};
+    #format luc_c3 {%+5s} {$luc_reg[overworld][rooms]};
+    #if {@lucOwFights{}} {
+        #echo {  $luc_col[on]on      $luc_col[key]$luc_c1 $luc_col[place]$luc_c2 $luc_col[num]$luc_c3  $luc_col[info]fights on the way between sections<088>};
+    } {
+        #echo {  $luc_col[off]off     $luc_c1 $luc_c2 $luc_c3  only travels between sections, no fights<088>};
+    };
+    #var luc_n 0;
+    #foreach {$luc_ord[%*]} {luc_k} {
+        #math luc_n {$luc_n + 1};
+        .lucRow {$luc_n} {$luc_k} {};
+        #foreach {$luc_order[%*]} {luc_ck} {
+            #if {"$luc_reg[$luc_ck][parent]" == "$luc_k" && "$luc_reg[$luc_ck][type]" != "boss"} {
+                .lucRow {} {$luc_ck} {  };
+            };
+        };
+    };
+    #echo {};
+    #var luc_sw {};
+    #var luc_sh {};
+    #var luc_ss {};
+    #foreach {*luc_pieces[]} {luc_p} {
+        #if {"$luc_state[want][$luc_p]" == "1"} {#var luc_sw {$luc_sw $luc_p}};
+        #elseif {"$luc_state[have][$luc_p]" == "1"} {#var luc_sh {$luc_sh $luc_p}};
+        #else {#var luc_ss {$luc_ss $luc_p}};
+    };
+    #if {"$luc_sw" == ""} {#var luc_sw { none}};
+    #var luc_t {$luc_col[info]Wanted:$luc_col[on]$luc_sw};
+    #if {"$luc_sh" != ""} {#var luc_t {$luc_t  $luc_col[info]Had:$luc_col[have]$luc_sh}};
+    #if {"$luc_ss" != ""} {#var luc_t {$luc_t  $luc_col[info]Skipped:$luc_col[off]$luc_ss}};
+    #echo {  $luc_t<088>};
+    #list luc_steps create {$luc_path};
+    #math luc_nsteps {&luc_steps[] - $luc[marks]};
+    #unvar luc_steps;
+    #echo {  $luc_col[info]A loop: $luc_col[cmd]$luc[rooms]$luc_col[info] rooms in $luc_col[cmd]$luc_nsteps$luc_col[info] steps. Changes start on the next loop. $luc_col[punct]boot #$luc_state[boot] · luc $luc_version<088>};
+    #if {"$luc_state[order]" != ""} {
+        #echo {  $luc_col[info]Your own order: the sections first, then the overworld. $luc_col[cmd]luc order reset$luc_col[info] for the shortest walk.<088>};
+    };
+    #echo {  $luc_col[cmd]luc help$luc_col[info] for the commands.<088>};
+    #echo {};
+};
+
+#NOP -- .lucHelpLine <command> <what it does>;
+#alias {.lucHelpLine} {
+    #format luc_hc {%-26s} {%1};
+    #echo {  $luc_col[cmd]$luc_hc $luc_col[info]%2<088>};
+};
+
+#alias {.lucHelp} {
+    #echo {};
+    .lucRule {Lucanus bot} 86;
+    .lucHelpLine {+lucanus} {start the bot, at the tear (27784). .stop ends it};
+    .lucHelpLine {luc} {what the bot walks, and the pieces};
+    #echo {};
+    .lucHelpLine {luc pieces} {mode: only to the bosses with a wanted piece};
+    .lucHelpLine {luc xp} {mode: the sections that are on, every boss in them};
+    #echo {};
+    .lucHelpLine {luc get <piece|all>} {want a piece};
+    .lucHelpLine {luc skip <piece|all>} {don't want it. Xp mode still kills its boss};
+    .lucHelpLine {luc have <piece>} {you got it yourself: skipped and shown as had};
+    #echo {};
+    #echo {  $luc_col[info]For xp mode:<088>};
+    .lucHelpLine {luc on <section|all>} {walk a section};
+    .lucHelpLine {luc off <section|all>} {don't walk it, or the sections inside it};
+    .lucHelpLine {luc off overworld} {travel between sections without fighting};
+    #echo {};
+    .lucHelpLine {luc++ <section|piece>} {walk that section earlier, luc-- later};
+    .lucHelpLine {luc order reset} {back to the map's order, the shortest walk};
+    #echo {};
+    .lucHelpLine {luc mobs} {monsters seen that the bot leaves alone};
+    .lucHelpLine {luc debug} {show what the bot decides, again to stop};
+    #echo {};
+    #echo {  $luc_col[info]A looted piece turns to had. A new boot wants every piece again.<088>};
+    #echo {  $luc_col[info]Changes start on the next loop. Saved per character in vars/lucanus.tin.<088>};
+    #echo {};
+};
+
+#class {area_lucanus} {close};
