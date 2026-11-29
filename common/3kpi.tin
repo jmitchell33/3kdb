@@ -17,8 +17,32 @@
     };
 };
 
+#NOP -- Rooms, monsters and items go through scripts/3kpiPost.py. The jsonFormat aliases fill the apiPost table,;
+#NOP -- _3kpiSend writes it to a temp file (one field TAB value line each, with #line log) and the script builds;
+#NOP -- the JSON and posts it with the 3kpi token. No game text goes through a shell or hand-built JSON, so quotes,;
+#NOP -- apostrophes and semicolons in descs and shorts can't break a post or run anything;
+#NOP -- The token goes in .3kpi_token in the 3kdb folder (gitignored) or the THREEKPI_TOKEN env var, see scripts/threekpi.py;
+#NOP -- Posts run in the background one at a time, in order. Replies and errors go to $_3kpiDir/3kpiPost.log;
+#script {_3kpiUser} {whoami};
+#var _3kpiUser $_3kpiUser[1];
+#var _3kpiDir {logs/$_3kpiUser/3kpi};
+#script {_3kpiTmp} {mkdir -p '$_3kpiDir'};
+#format _3kpiTab {%a} {9};
+
+#NOP -- _3kpiSend <endpoint>: posts the fields in the apiPost table to that 3kpi endpoint (room, monster, item), then clears the table;
+#alias _3kpiSend {
+    #format _3kpiFile {$_3kpiDir/post-%U.txt};
+    #foreach {*apiPost[]} {_3kpiKey} {
+        #var _3kpiVal {$apiPost[$_3kpiKey]};
+        #replace _3kpiVal {$_3kpiTab} { };
+        #line log {$_3kpiFile} {$_3kpiKey$_3kpiTab$_3kpiVal};
+    };
+    #system {python3 scripts/3kpiPost.py %1 '$_3kpiFile' >> '$_3kpiDir/3kpiPost.log' 2>&1 &};
+    #unvar apiPost;
+};
+
 #alias jsonFormatRoom {
-    #unvar apiPayLoad;
+    #unvar apiPost;
     #map get roomvnum roomID;
     #map get roomarea parent_area;
     #map get roomname room_short;
@@ -28,12 +52,16 @@
     #var room_short @sanitizePayload{$room_short};
     #var room_long @sanitizePayload{$room_long};
     #var room_exits @sanitizePayload{$room_exits};
-    #var apiPayload "roomID" : "$roomID", "parent_area" : "$parent_area", "room_short": "$room_short", "room_long" : "$room_long", "room_exits" : "$room_exits";
+    #var apiPost[roomID] {$roomID};
+    #var apiPost[parent_area] {$parent_area};
+    #var apiPost[room_short] {$room_short};
+    #var apiPost[room_long] {$room_long};
+    #var apiPost[room_exits] {$room_exits};
 };
 
 #NOP -- This is used by feeding the item short received in the room;
 #alias jsonFormatRoomItem {
-    #unvar apiPayLoad;
+    #unvar apiPost;
     #map get roomvnum roomID;
     #map get roomarea parent_area;
     #local parent_area @sanitizePayload{$parent_area};
@@ -44,56 +72,66 @@
     #replace short {_o_} {};
     #format itemType {%.3s} {%0};
     #regex {$itemType} {-%w-} {#var itemType &1};
-    #var apiPayload "roomID" : $roomID, "parent_area" : "$parent_area", "short": "$short", "type": "$itemType";
+    #var apiPost[roomID] {$roomID};
+    #var apiPost[parent_area] {$parent_area};
+    #var apiPost[short] {$short};
+    #var apiPost[type] {$itemType};
 };
 
 #NOP -- This is used by feeding the monster short received in the room;
 #alias jsonFormatMonster {
-    #unvar apiPayLoad;
+    #unvar apiPost;
     #map get roomvnum roomID;
     #map get roomarea parent_area;
     #local parent_area @sanitizePayload{$parent_area};
     #local short @sanitizePayload{%0};
-    #var size 0;
-    #var scaler 0;
-    #var description $mob[desc];
-    #var notes None;
-    #var apiPayload "roomID" : $roomID, "parent_area" : "$parent_area", "short": "$short", "size": $size, "notes": "$notes", "scaler": $scaler, "description": "$description";
+    #var apiPost[roomID] {$roomID};
+    #var apiPost[parent_area] {$parent_area};
+    #var apiPost[short] {$short};
+    #var apiPost[size] 0;
+    #var apiPost[scaler] 0;
+    #var apiPost[notes] None;
+    #var apiPost[description] {@sanitizePayload{$mob[desc]}};
 };
 
 #NOP -- This is used by the .lookAtItem alias and is for adding armours (ac values), weapons, etc.;
+#NOP -- Every field .lookAtItem fills is sent, desc goes as description. The server skips the ones it has no column for;
 #alias jsonFormatItem {
     #var apiItem[desc] @sanitizePayload{$apiItem[desc]};
     #var apiItem[short] @sanitizePayload{$apiItem[short]};
-    #unvar apiPayLoad;
-    #var apiPayload "short" : "$apiItem[short]", "description" : "$apiItem[desc]", "type" : "$apiItem[type]", "weapon_type" : "$apiItem[weapon_type]", "slot" : "$apiItem[slot]", "edged" : "$apiItem[edged]", "blunt" : "$apiItem[blunt]", "fire" : "$apiItem[fire]", "ice" : "$apiItem[ice]", "acid" : "$apiItem[acid]", "electricity" : "$apiItem[electricity]", "mind" : "$apiItem[mind]", "energy" : "$apiItem[energy]", "poison" : "$apiItem[poison]", "radiation" : "$apiItem[radiation]", "smd" : "$apiItem[smd]", "block" : "$apiItem[block]", "legendary" : "$apiItem[legendary]", "standard_resist_range" : "$apiItem[standard_resist_range]", "weight" : "$apiItem[weight]", "bind_on_equip" : "$apiItem[bind_on_equip]", "classification" : "$apiItem[classification]", "level_required" : "$apiItem[level_required]", "exceptionally_balanced" : "$apiItem[exceptionally_balanced]", "standard_damage_range" : "$apiItem[standard_damage_range]";
+    #unvar apiPost;
+    #var apiPost {$apiItem};
+    #var apiPost[description] {$apiItem[desc]};
+    #unvar apiPost[desc];
 };
 
+#NOP -- The format and the post happen together after the look, so when several monsters post at once each;
+#NOP -- one sends its own short and not the last monster's;
 #alias apiPostMonster {
     .lookAtMob %0;
-    #delay .5 {jsonFormatMonster %0};
     #delay 1 {
-        #echo {Posting monster to 3kdb...};
-        #system {curl -X POST https://www.3kpi.icu/api/monster/ -H "Content-Type: application/json" -d '{$apiPayload}'};
+        jsonFormatMonster %0;
+        #echo {Posting monster to 3kpi...};
+        _3kpiSend monster;
     };
 };
 
 #alias apiPostItem {
     jsonFormatItem;
-    #echo {Posting item to 3kdb...};
-    #system {curl -X POST https://www.3kpi.icu/api/item/ -H "Content-Type: application/json" -d '{$apiPayload}'};
+    #echo {Posting item to 3kpi...};
+    _3kpiSend item;
 };
 
 #alias apiPostRoomItem {
     jsonFormatRoomItem %0;
-    #echo {Posting item to 3kdb...};
-    #system {curl -X POST https://www.3kpi.icu/api/item/ -H "Content-Type: application/json" -d '{$apiPayload}'};
+    #echo {Posting item to 3kpi...};
+    _3kpiSend item;
 };
 
 #alias apiPostRoom {
     jsonFormatRoom;
-    #echo {Posting room to 3kdb...};
-    #system {curl -X POST https://www.3kpi.icu/api/room/ -H "Content-Type: application/json" -d '{"roomID" : "$roomID", "parent_area" : "$parent_area", "room_short": "$room_short", "room_long" : "$room_long", "room_exits" : "$room_exits"}'};
+    #echo {Posting room to 3kpi...};
+    _3kpiSend room;
 };
 
 #alias apiPostAll {

@@ -1,5 +1,7 @@
 import sys, requests, time, json
 
+import threekpi
+
 url = str(sys.argv[1])
 raw = " ".join(sys.argv[2:]).strip()
 
@@ -20,7 +22,7 @@ for record in raw.split("~"):
         "quantity": int(quantity),
     }))
 
-headers = {'Content-Type': "application/json", 'Accept': "application/json"}
+headers = threekpi.headers()
 
 try:
     res = requests.post(url, json=data, headers=headers)
