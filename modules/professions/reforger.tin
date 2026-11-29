@@ -46,4 +46,37 @@
     reforge %1 on ground with little from %2 to defense
 };
 
+#NOP -- reforge_notify: a new charge sends reforge, which shows the count;
+#action {You adjust your reforger's kit slightly, ready to do more business.}
+{
+        #if {"$toggles[reforge_notify]" == "1"}
+        {
+                reforge;
+        };
+};
+
+#NOP -- Always saves the count, the NOTE and Discord post only with reforge_notify on;
+#NOP -- No reforger webhook: post to general only;
+#action {You can currently reforge %d items.}
+{
+        #var my[reforger] %1;
+        #if {"$toggles[reforge_notify]" != "1"}
+        {
+                #return;
+        };
+        .notify {<fcb>REFORGER<ddd> You can currently reforge %1 items.};
+        #if {&webhook[url][reforger] || &webhook[url][general]}
+        {
+                #if {&webhook[url][reforger]}
+                {
+                        #var discordChannel $webhook[url][reforger];
+                };
+                #else
+                {
+                        #var discordChannel $webhook[url][general];
+                };
+                postDiscord REFORGER: $user_cap can currently reforge %1 items;
+        };
+};
+
 #class {reforger} {close}
