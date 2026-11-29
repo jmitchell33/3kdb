@@ -227,12 +227,50 @@
     #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
 };
 
-#NOP -- apiPostMonster <keyword>: look at one monster and post it, for example apiPostMonster zombie 2;
+#NOP -- _3kpiNameFor <keyword> [number]: finds that monster's name in the room list, the first one with the keyword as a;
+#NOP -- word in its name, or the numbered one (turkey 2 is the second). Sets _3kpiFoundName, empty if there's no match;
+#alias _3kpiNameFor {
+    #var _3kpiFoundName {};
+    #format _3kpiWant {%l} {%1};
+    #var _3kpiNth {%2};
+    #if {"$_3kpiNth" == ""} {#var _3kpiNth 1};
+    #var _3kpiCount 0;
+    #if {&room[mobs][] > 0} {
+        #loop 1 &room[mobs][] _3kpiI {
+            #if {"$_3kpiFoundName" == ""} {
+                #format _3kpiLower {%l} {$room[mobs][$_3kpiI][name]};
+                #var _3kpiHit 0;
+                #regex {$_3kpiLower} {{^|[^a-z]}$_3kpiWant{[^a-z]|$}} {#var _3kpiHit 1};
+                #if {$_3kpiHit} {
+                    #math _3kpiCount {$_3kpiCount + 1};
+                    #if {$_3kpiCount == $_3kpiNth} {#var _3kpiFoundName {$room[mobs][$_3kpiI][name]}};
+                };
+            };
+        };
+    };
+};
+
+#NOP -- apiPostMob is a shorter name for apiPostMonster;
+#alias apiPostMob {apiPostMonster %0};
+
+#NOP -- apiPostMonster <keyword> [number]: look at that monster and post it, for example apiPostMonster turkey 2;
+#NOP -- The look goes to exactly what you type. The name posted is that monster's name from the room list, or the;
+#NOP -- first line of the look if it isn't in the list. Nothing is posted if the look doesn't end in a health line;
 #alias apiPostMonster {
+    #if {"%1" == ""} {
+        #echo {Usage: apiPostMonster <keyword> [number], for example apiPostMonster turkey or apiPostMonster turkey 2};
+        #return;
+    };
     #list _3kpiMobQueue clear;
     #map get roomvnum _3kpiMobRoom;
     #var _3kpiMobsPosted 0;
-    #list _3kpiMobQueue add {{{target} {%0} {name} {}}};
+    _3kpiNameFor {%1} {%2};
+    #if {"$_3kpiFoundName" == ""} {
+        #echo {3kpi: no %0 in the room list, the look's first line will be the name};
+    } {
+        #echo {3kpi: looking at %0 ($_3kpiFoundName)};
+    };
+    #list _3kpiMobQueue add {{{target} {%0} {name} {$_3kpiFoundName}}};
     _3kpiNextMob;
 };
 
