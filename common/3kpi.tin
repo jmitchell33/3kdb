@@ -166,11 +166,22 @@
     #var apiPost[type] {%2};
 };
 
-#NOP -- Monsters are looked at one at a time, so each look is captured on its own. Sending every look at once (the old;
-#NOP -- way) mixed their lines together, and every monster in the room was posted with the first one's description;
-#NOP -- _3kpiMobQueue holds the looks still to do. Each has a target (what to look at, like zombie 2) and a name (its short);
-#NOP -- _3kpiNextMob sends the next look, and when its prompt comes back .lookAtMob calls _3kpiMobLooked, which posts;
-#NOP -- that monster and what it carries, then starts the next look;
+#NOP -- Monsters are examined one at a time, so each one's lines are captured on their own. Sending every look at once;
+#NOP -- (the old way) mixed their lines together, and every monster in the room was posted with the first one's description;
+#NOP -- _3kpiMobQueue holds the monsters still to do. Each entry has its name from the room list, pos (its place in;
+#NOP -- room mobs), copies (how many of it are in the room), and either a target typed by hand or cands, the words of;
+#NOP -- its name to try as the keyword. When a word misses, the next one is tried, so A turkey pecking at the ground;
+#NOP -- tries ground and then turkey, with a number when other monsters before it share the word, like turkey 2;
+
+#NOP -- The lines that end a monster's description, its health. A health line also ends a look at the wrong monster;
+#list _3kpiHealthLines clear;
+#list _3kpiHealthLines add {%* must be on drugs to look that healthy.};
+#list _3kpiHealthLines add {%* is in perfect health.};
+#list _3kpiHealthLines add {%* has a few scratches and bruises.};
+#list _3kpiHealthLines add {%* is bleeding from numerous wounds.};
+#list _3kpiHealthLines add {%* is destined for the emergency ward.};
+#list _3kpiHealthLines add {%* is waiting for Death to take %* into his arms.};
+
 #alias _3kpiNextMob {
     #undelay {_3kpiMobGuard};
     #if {&_3kpiMobQueue[] == 0} {
@@ -178,7 +189,7 @@
         #if {$_3kpiMobsPosted > 0} {#echo {3kpi: posted $_3kpiMobsPosted monster(s) from this room}};
         #return;
     };
-    #NOP -- A look from another room would see the wrong monsters, so stop if we've moved;
+    #NOP -- An examine from another room would see the wrong monsters, so stop if we've moved;
     #map get roomvnum _3kpiHere;
     #if {"$_3kpiHere" != "$_3kpiMobRoom"} {
         #echo {3kpi: left the room, &_3kpiMobQueue[] monster(s) not posted};
@@ -188,42 +199,142 @@
     };
     #var _3kpiMob {$_3kpiMobQueue[1]};
     #list _3kpiMobQueue delete 1;
+    #if {"$_3kpiMob[target]" == ""} {
+        #var _3kpiWord {$_3kpiMob[cands][1]};
+        _3kpiOrdinal $_3kpiWord $_3kpiMob[pos];
+        #if {$_3kpiOrd == 1} {#var _3kpiMob[tgt] {$_3kpiWord}} {#var _3kpiMob[tgt] {$_3kpiWord $_3kpiOrd}};
+    } {
+        #var _3kpiMob[tgt] {$_3kpiMob[target]};
+    };
     #var _3kpiLooking 1;
-    #NOP -- No braces around the target: .lookAtMob sends %0, which would keep them;
-    .lookAtMob $_3kpiMob[target];
-    #NOP -- If the look never comes back (lag, a disconnect), give up on it and go on;
-    #NOP -- It only acts if this look is still waiting, so a late timer after the look finished does nothing;
-    #delay {_3kpiMobGuard} {
-        #if {$_3kpiLooking} {
-            #var _3kpiLooking 0;
-            #class {tmpCapture} {kill};
-            #echo {3kpi: no answer to look at $_3kpiMob[target], skipped};
-            _3kpiNextMob;
-        };
-    } {6};
+    _3kpiLook;
+    #NOP -- No answer in 6 seconds (lag, a disconnect) counts as a miss. It only acts if this look is still waiting;
+    #delay {_3kpiMobGuard} {#if {$_3kpiLooking} {_3kpiCapFail}} {6};
 };
 
-#alias _3kpiMobLooked {
-    #undelay {_3kpiMobGuard};
-    #var _3kpiLooking 0;
-    #NOP -- A real look at a monster ends with its health line, which turns mobDescCap off. If it's still on, the;
-    #NOP -- monster wasn't there (it left, or the keyword was wrong), so there's nothing to post;
-    #if {$mobDescCap} {
-        #echo {3kpi: couldn't look at $_3kpiMob[target], not posted};
-    } {
-        #var _3kpiMobName {$_3kpiMob[name]};
-        #if {"$_3kpiMobName" == ""} {#var _3kpiMobName {$mob[long]}};
-        jsonFormatMonster $_3kpiMobName;
-        _3kpiStage monster;
-        #if {&mob[items][] > 0} {
-            #loop 1 &mob[items][] _3kpiJ {
-                jsonFormatMobItem {$_3kpiMobName} {$mob[items][$_3kpiJ][type]} {$mob[items][$_3kpiJ][name]};
-                _3kpiStage item;
+#NOP -- _3kpiOrdinal <word> <pos>: which one of that word the monster at pos is, counting the monsters before it in the;
+#NOP -- room list with the word in their name. Sets _3kpiOrd;
+#alias _3kpiOrdinal {
+    #var _3kpiOrd 1;
+    #if {%2 > 1} {
+        #math _3kpiUpTo {%2 - 1};
+        #loop 1 $_3kpiUpTo _3kpiK {
+            #format _3kpiLow {%l} {$room[mobs][$_3kpiK][name]};
+            #regex {$_3kpiLow} {{^|[^a-z]}%1{[^a-z]|$}} {#math _3kpiOrd {$_3kpiOrd + 1}};
+        };
+    };
+};
+
+#NOP -- _3kpiLook: examine the monster in _3kpiMob. The capture skips lines (combat and the like) until the one with the;
+#NOP -- monster's name, keeps the description after it, stops at the health line, then takes the carried list if one;
+#NOP -- follows. It doesn't wait for a prompt. state is name, then desc, then after, then items;
+#alias _3kpiLook {
+    #var _3kpiCap[state] name;
+    #var _3kpiCap[desc] {};
+    #list _3kpiCap[items] clear;
+    #format _3kpiCap[want] {%l} {$_3kpiMob[name]};
+    #format _3kpiCap[key] {%l} {$_3kpiMob[key]};
+    #class {_3kpiCapture} {kill};
+    #class {_3kpiCapture} {open};
+    #event {PROCESSED LINE} {
+        #line strip #format _3kpiCapLine {%p} {%%1};
+        _3kpiCapLine;
+    };
+    #class {_3kpiCapture} {close};
+    #send {examine $_3kpiMob[tgt]};
+};
+
+#NOP -- _3kpiCleanName: the line in _3kpiCapLine without a tag like wounded in brackets or a closing period, into;
+#NOP -- _3kpiClean, and in lower case into _3kpiLow;
+#alias _3kpiCleanName {
+    #var _3kpiClean {$_3kpiCapLine};
+    #replace _3kpiClean { \[%*\]%*} {};
+    #regex {$_3kpiClean} {^%*.$} {#var _3kpiClean {&1}};
+    #format _3kpiLow {%l} {$_3kpiClean};
+};
+
+#alias _3kpiCapLine {
+    #var _3kpiHealth 0;
+    #foreach {$_3kpiHealthLines[%*]} {_3kpiPat} {
+        #regex {$_3kpiCapLine} {^$_3kpiPat$} {#var _3kpiHealth 1};
+    };
+
+    #if {"$_3kpiCap[state]" == "name"} {
+        #NOP -- Not there, or a health line before the right name (it examined a different monster): a miss;
+        #var _3kpiMiss $_3kpiHealth;
+        #regex {$_3kpiCapLine} {^That is not here or it is uninteresting} {#var _3kpiMiss 1};
+        #if {$_3kpiMiss} {_3kpiCapFail;#return};
+        _3kpiCleanName;
+        #if {"$_3kpiCap[want]" != ""} {
+            #if {"$_3kpiLow" == "$_3kpiCap[want]"} {#var _3kpiCap[state] desc};
+        } {
+            #NOP -- Typed by hand for a monster not in the room list: the first line with the keyword is its name;
+            #regex {$_3kpiLow} {{^|[^a-z]}$_3kpiCap[key]{[^a-z]|$}} {
+                #var _3kpiCap[state] desc;
+                #var _3kpiMob[name] {$_3kpiClean};
             };
         };
-        _3kpiFlush;
-        #math _3kpiMobsPosted {$_3kpiMobsPosted + 1};
+        #return;
     };
+
+    #if {"$_3kpiCap[state]" == "desc"} {
+        #if {$_3kpiHealth} {
+            #var _3kpiCap[state] after;
+            #NOP -- If no carried list follows, finish once the lines stop;
+            #delay {_3kpiCapEnd} {_3kpiCapDone} {1.5};
+        } {
+            #var _3kpiCap[desc] {$_3kpiCap[desc] $_3kpiCapLine};
+        };
+        #return;
+    };
+
+    #NOP -- After the health line: a carried list, or else the examine is over;
+    #var _3kpiMore 0;
+    #regex {$_3kpiCapLine} {%* is carrying:} {#var _3kpiCap[state] items;#var _3kpiMore 1};
+    #if {"$_3kpiCap[state]" == "items" && !$_3kpiMore} {
+        #regex {$_3kpiCapLine} {-%w-%*} {
+            #list _3kpiCap[items] add {{{type} {&1} {name} {&2}}};
+            #var _3kpiMore 1;
+        };
+    };
+    #if {!$_3kpiMore} {_3kpiCapDone};
+};
+
+#NOP -- The examine missed. Try the next word of the name if there is one, or give up on this monster;
+#alias _3kpiCapFail {
+    #undelay {_3kpiMobGuard};
+    #undelay {_3kpiCapEnd};
+    #class {_3kpiCapture} {kill};
+    #if {!$_3kpiLooking} {#return};
+    #var _3kpiLooking 0;
+    #if {&_3kpiMob[cands][] > 1} {
+        #list _3kpiMob[cands] delete 1;
+        #list _3kpiMobQueue insert 1 {$_3kpiMob};
+    } {
+        #echo {3kpi: couldn't find $_3kpiMob[name] to examine (last tried $_3kpiMob[tgt]), not posted};
+    };
+    #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
+};
+
+#NOP -- The examine worked: post the monster, with what it carries, then go on to the next;
+#alias _3kpiCapDone {
+    #undelay {_3kpiMobGuard};
+    #undelay {_3kpiCapEnd};
+    #class {_3kpiCapture} {kill};
+    #if {!$_3kpiLooking} {#return};
+    #var _3kpiLooking 0;
+    #format mob[desc] {%p} {$_3kpiCap[desc]};
+    jsonFormatMonster $_3kpiMob[name];
+    #var apiPost[copies] {$_3kpiMob[copies]};
+    _3kpiStage monster;
+    #if {&_3kpiCap[items][] > 0} {
+        #loop 1 &_3kpiCap[items][] _3kpiJ {
+            jsonFormatMobItem {$_3kpiMob[name]} {$_3kpiCap[items][$_3kpiJ][type]} {$_3kpiCap[items][$_3kpiJ][name]};
+            _3kpiStage item;
+        };
+    };
+    _3kpiFlush;
+    #math _3kpiMobsPosted {$_3kpiMobsPosted + 1};
     #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
 };
 
@@ -250,12 +361,22 @@
     };
 };
 
+#NOP -- _3kpiCopies <name>: how many monsters in the room list have exactly that name. Sets _3kpiCopyCount;
+#alias _3kpiCopies {
+    #var _3kpiCopyCount 0;
+    #if {&room[mobs][] > 0} {
+        #loop 1 &room[mobs][] _3kpiK {
+            #if {"$room[mobs][$_3kpiK][name]" == "%0"} {#math _3kpiCopyCount {$_3kpiCopyCount + 1}};
+        };
+    };
+};
+
 #NOP -- apiPostMob is a shorter name for apiPostMonster;
 #alias apiPostMob {apiPostMonster %0};
 
-#NOP -- apiPostMonster <keyword> [number]: look at that monster and post it, for example apiPostMonster turkey 2;
-#NOP -- The look goes to exactly what you type. The name posted is that monster's name from the room list, or the;
-#NOP -- first line of the look if it isn't in the list. Nothing is posted if the look doesn't end in a health line;
+#NOP -- apiPostMonster <keyword> [number]: examine that monster and post it, for example apiPostMonster turkey 2;
+#NOP -- The examine goes to exactly what you type. The name posted is that monster's name from the room list, or the;
+#NOP -- first line with the keyword if it isn't in the list. Nothing is posted if the examine misses;
 #alias apiPostMonster {
     #if {"%1" == ""} {
         #echo {Usage: apiPostMonster <keyword> [number], for example apiPostMonster turkey or apiPostMonster turkey 2};
@@ -266,31 +387,56 @@
     #var _3kpiMobsPosted 0;
     _3kpiNameFor {%1} {%2};
     #if {"$_3kpiFoundName" == ""} {
-        #echo {3kpi: no %0 in the room list, the look's first line will be the name};
+        #echo {3kpi: no %0 in the room list, the first line naming %1 will be the name};
+        #var _3kpiCopyCount 1;
     } {
-        #echo {3kpi: looking at %0 ($_3kpiFoundName)};
+        #echo {3kpi: examining %0 ($_3kpiFoundName)};
+        _3kpiCopies $_3kpiFoundName;
     };
-    #list _3kpiMobQueue add {{{target} {%0} {name} {$_3kpiFoundName}}};
+    #list _3kpiMobQueue add {{{name} {$_3kpiFoundName} {key} {%1} {target} {%0} {pos} {0} {copies} {$_3kpiCopyCount}}};
     _3kpiNextMob;
 };
 
-#NOP -- One look per monster name in the room. Copies of a monster are one record on 3kpi anyway, so the second;
-#NOP -- zombie isn't looked at. The target counts every monster in the room with the same keyword, so the third;
-#NOP -- thing called zombie is zombie 3 even if the first two have other names;
+#NOP -- _3kpiWords <pos>: the words to try as the keyword for the monster at pos, into _3kpiCands. Its autoName (the;
+#NOP -- last word, the bot's choice) first, then the other words from last to first. Small words, words ending in ing;
+#NOP -- and words with anything but letters are left out, so A turkey pecking at the ground gives ground and turkey;
+#alias _3kpiWords {
+    #list _3kpiCands clear;
+    #format _3kpiW {%l} {$room[mobs][%1][autoName]};
+    #if {"$_3kpiW" != ""} {#list _3kpiCands add {$_3kpiW}};
+    #format _3kpiTmpW {%l} {$room[mobs][%1][name]};
+    #replace _3kpiTmpW { \[%*\]%*} {};
+    #replace _3kpiTmpW { \(%*\)%*} {};
+    #list _3kpiTmpW explode { };
+    #if {&_3kpiTmpW[] > 0} {
+        #loop &_3kpiTmpW[] 1 _3kpiK {
+            #var _3kpiW {$_3kpiTmpW[$_3kpiK]};
+            #regex {$_3kpiW} {^%*{,|\.|!}$} {#var _3kpiW {&1}};
+            #format _3kpiLen {%L} {$_3kpiW};
+            #var _3kpiOk 1;
+            #if {$_3kpiLen < 3} {#var _3kpiOk 0};
+            #regex {$_3kpiW} {^{the|and|from|with|its|his|her|their|some|this|that|into|onto|over|near}$} {#var _3kpiOk 0};
+            #regex {$_3kpiW} {ing$} {#var _3kpiOk 0};
+            #regex {$_3kpiW} {{[^a-z]}} {#var _3kpiOk 0};
+            #if {$_3kpiOk && &_3kpiCands[] > 0} {
+                #loop 1 &_3kpiCands[] _3kpiJ {
+                    #if {"$_3kpiCands[$_3kpiJ]" == "$_3kpiW"} {#var _3kpiOk 0};
+                };
+            };
+            #if {$_3kpiOk} {#list _3kpiCands add {$_3kpiW}};
+        };
+    };
+};
+
+#NOP -- One examine per monster name in the room. Copies of a monster are one record on 3kpi anyway, so the second;
+#NOP -- zombie isn't examined, but how many there were is sent along as copies;
 #alias _3kpiQueueMobs {
     #list _3kpiMobQueue clear;
-    #unvar _3kpiSeen;
     #map get roomvnum _3kpiMobRoom;
     #var _3kpiMobsPosted 0;
     #if {&room[mobs][] > 0} {
         #loop 1 &room[mobs][] _3kpiI {
             #var _3kpiName {$room[mobs][$_3kpiI][name]};
-            #var _3kpiKey {$room[mobs][$_3kpiI][autoName]};
-            #if {&_3kpiSeen[$_3kpiKey]} {
-                #math _3kpiSeen[$_3kpiKey] {$_3kpiSeen[$_3kpiKey] + 1};
-            } {
-                #var _3kpiSeen[$_3kpiKey] 1;
-            };
             #var _3kpiDup 0;
             #if {&_3kpiMobQueue[] > 0} {
                 #loop 1 &_3kpiMobQueue[] _3kpiJ {
@@ -298,38 +444,14 @@
                 };
             };
             #if {!$_3kpiDup} {
-                #if {$_3kpiSeen[$_3kpiKey] == 1} {
-                    #var _3kpiTarget {$_3kpiKey};
-                } {
-                    #var _3kpiTarget {$_3kpiKey $_3kpiSeen[$_3kpiKey]};
+                _3kpiWords $_3kpiI;
+                _3kpiCopies $_3kpiName;
+                #if {&_3kpiCands[] > 0} {
+                    #list _3kpiMobQueue add {{{name} {$_3kpiName} {key} {} {target} {} {pos} {$_3kpiI} {copies} {$_3kpiCopyCount} {cands} {$_3kpiCands}}};
                 };
-                #list _3kpiMobQueue add {{{target} {$_3kpiTarget} {name} {$_3kpiName}}};
             };
         };
     };
-};
-
-#alias apiPostItem {
-    jsonFormatItem;
-    #echo {Posting item to 3kpi...};
-    _3kpiSend item;
-};
-
-#alias apiPostRoomItem {
-    jsonFormatRoomItem %0;
-    #if {$_3kpiSkip} {
-        #unvar apiPost;
-        #echo {3kpi: $_3kpiShort is on the skip list, not posted};
-    } {
-        #echo {Posting item to 3kpi...};
-        _3kpiSend item;
-    };
-};
-
-#alias apiPostRoom {
-    jsonFormatRoom;
-    #echo {Posting room to 3kpi...};
-    _3kpiSend room;
 };
 
 #NOP -- Posts the room, the items on its floor, then each monster (with what it carries) as its look comes back;
@@ -448,8 +570,6 @@
             };
         };
         #CLASS {tmpCapture} {kill};
-        #NOP -- The look came from the 3kpi queue, so post this monster and go on to the next;
-        #if {$_3kpiLooking} {_3kpiMobLooked};
     };
 };
 
