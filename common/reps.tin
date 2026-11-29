@@ -177,38 +177,41 @@
 #NOP -- The MUD splits a line across packets often enough to matter and a split;
 #NOP -- inside the opening word has been seen, which an anchored Your cannot survive;
 #action {reputation with %* has %*.} {
-    #format tmpRepKey {%p} {%1};
-    #list repData indexate rep_key;
-    #NOP -- Seed the result so a lookup that misses cannot leave the index from;
-    #NOP -- the previous message in place and credit the wrong faction;
-    #var tmpRepIx 0;
-    #list repData find {$tmpRepKey} {tmpRepIx};
-    #if $tmpRepIx {
-        #math repData[$tmpRepIx][rep_moves] {$repData[$tmpRepIx][rep_moves] + 1};
-        #math rep_hits_total {$rep_hits_total + 1};
-        #if {"$repBurst[$tmpRepKey]" == ""} {
-            #var repBurst[$tmpRepKey] 1;
+    #NOP -- toggle reps off: the message just shows, nothing is tallied or sent;
+    #if {"$toggles[reps]" != "0"} {
+        #format tmpRepKey {%p} {%1};
+        #list repData indexate rep_key;
+        #NOP -- Seed the result so a lookup that misses cannot leave the index from;
+        #NOP -- the previous message in place and credit the wrong faction;
+        #var tmpRepIx 0;
+        #list repData find {$tmpRepKey} {tmpRepIx};
+        #if $tmpRepIx {
+            #math repData[$tmpRepIx][rep_moves] {$repData[$tmpRepIx][rep_moves] + 1};
+            #math rep_hits_total {$rep_hits_total + 1};
+            #if {"$repBurst[$tmpRepKey]" == ""} {
+                #var repBurst[$tmpRepKey] 1;
+            } {
+                #math repBurst[$tmpRepKey] {$repBurst[$tmpRepKey] + 1};
+            };
+            #if {$debug[reps]} {#echo {<ffa>debug reps - hit on $tmpRepKey, burst count $repBurst[$tmpRepKey], running total $rep_hits_total<088>}};
         } {
-            #math repBurst[$tmpRepKey] {$repBurst[$tmpRepKey] + 1};
+            #echo {<fab>REPS - unknown faction <efc>$tmpRepKey<fab> is not in repData so its rep is not tracked<088>};
         };
-        #if {$debug[reps]} {#echo {<ffa>debug reps - hit on $tmpRepKey, burst count $repBurst[$tmpRepKey], running total $rep_hits_total<088>}};
-    } {
-        #echo {<fab>REPS - unknown faction <efc>$tmpRepKey<fab> is not in repData so its rep is not tracked<088>};
-    };
 
-    #NOP -- Debouncer for rapid events to not check reps multiple times if you get a burst of messages;
-    #math rep_burst_seq {$rep_burst_seq + 1};
-    .reps_combat_test {rep_burst_fast};
-    #if {$rep_burst_fast} {
-        #delay {$rep_burst_window} {.reps_fire $rep_burst_seq};
-    } {
-        #delay {$rep_burst_window_slow} {.reps_fire $rep_burst_seq};
+        #NOP -- Debouncer for rapid events to not check reps multiple times if you get a burst of messages;
+        #math rep_burst_seq {$rep_burst_seq + 1};
+        .reps_combat_test {rep_burst_fast};
+        #if {$rep_burst_fast} {
+            #delay {$rep_burst_window} {.reps_fire $rep_burst_seq};
+        } {
+            #delay {$rep_burst_window_slow} {.reps_fire $rep_burst_seq};
+        };
     };
 } {2};
 
 #NOP -- Fires one reps -short only if no further messages arrived;
 #alias {.reps_fire} {
-    #if {%1 == $rep_burst_seq} {
+    #if {%1 == $rep_burst_seq && "$toggles[reps]" != "0"} {
         #if {$rep_hits_total > $rep_hits_queried} {
             .check_reps;
         } {

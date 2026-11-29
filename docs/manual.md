@@ -7,6 +7,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
 - [faq.md](faq.md): short answers to common questions and problems
 - [github.md](github.md): updates, forks and sending in changes
 - [tmux.md](tmux.md): optional, for playing on a server and switching between devices
+- [ssh.md](ssh.md): connecting to a server, or your own PC, from another PC or a phone
 
 **How to read this manual:**
 - Anything in a grey box is something to type, paste or put in a file.
@@ -150,7 +151,7 @@ tt++ startmenu.tin
 
 Don't install TinTin++ with `apt-get`, because that version is very far behind. Use the instructions at https://tintin.mudhalla.net/install.php instead.
 
-**Playing on a server you SSH into?** Run 3kdb inside **tmux**, so it keeps running when your connection drops and you can carry on from another device. It's optional. See [tmux.md](tmux.md).
+**Playing on a server you SSH into?** Run 3kdb inside **tmux**, so it keeps running when your connection drops and you can carry on from another device. It's optional. See [tmux.md](tmux.md). To set up SSH and connect, see [ssh.md](ssh.md).
 
 [Back to top](#3kdb-manual)
 
@@ -460,6 +461,8 @@ If a bot is running, `go` pauses it first. With a bot loaded, `go_back` goes to 
 
 Inside the Section Z game, `go` leaves by pausing the game, which doesn't work in a fight, so in a fight it waits until the fight is over. `go_back` takes you back in through the title screen with `unpause game`.
 
+In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.
+
 ### Search the map
 
 - `mapfind <text>` lists rooms matching your text.
@@ -681,7 +684,7 @@ It reloads its scripts once the game confirms, and remembers your guild for next
 - `reset_xp` resets the XP tracker on the data panel.
 - After each kill, 3kdb checks `xp` and `coins` (and `(cstats` for Eternals with `toggle 3kreport` on) to track what the kill gave. `toggle kill_stats` turns those checks off. Kills still count, but the XP tracker, bot stats and `3kReport` show 0 xp and coins earned while it's off. Mages still check `coins`, since their familiar fetches need it. Turning it back on starts counting from your xp at that moment.
 - `reset_gxp` resets guild experience tracking.
-- `.reps` is the reputation tracker.
+- `.reps` is the reputation tracker. After a rep message it checks `reps -short` once to see how much changed. `toggle reps` turns that off: nothing is sent or tracked, and the rep messages just show.
 
 Some guilds have more. Check `dblib trackers` and `dblib <your guild>`. For example, necromancers can turn on `toggle circle_tracker` to add their Next Circle progress to the health bar, and `circle_tracker` shows a table of guild experience by Comtrance mode and power.
 
@@ -805,6 +808,8 @@ To put every toggle back to how it started, use `toggle-reset`. It lists what wo
 ```text
 toggle-reset confirm
 ```
+
+Some toggles let other 3kdb players ask you for things with a soul, like `jc <name>` for an hmheal or `tap <name>` to have you follow and assist. They're the `emote_` toggles: `toggle-list emote` shows yours. `emotes` lists every soul, who answers it and the toggle that goes with it. A few have no toggle, and nobody answers while their deadman has timed out.
 
 ### Hide spam (gags)
 
@@ -1343,6 +1348,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `dblog`: recent 3kdb changes from GitHub, 10 at a time. dblog more, dblog all, dblog <words>, file, by, since, show <hash>, new. dblog help explains. Usage: `dblog [more|all|<count>|<words>|file <part>|by <name>|since <when>|show <hash>|new|help]`
 - `dung_reset`: announce dungeon resets. Usage: `dung_reset <mj/sz/aegis/dungeonname>`
 - `speedruns`: displays all available speedruns.
+- `emotes`: lists the souls (tap, jc, acp, club and the guild ones) that make other 3kdb players do something for you, which guild answers, and the toggle they need on.
 - `ld`: go linkdead saving certain variable values.
 - `th`: check tellhist.
 - `exa`: examine & search stuff. Usage: `exa <thing>`
@@ -1421,6 +1427,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `.set_scaler`: set your preferred scaler for one dungeon or all of them, 0 clears it. Usage: `.set_scaler <key|all> <scaler>`
 - `.clear_scalers`: clear every dungeon scaler preference back to 0.
 - `.reset_scalers`: rebuild the dungeon scaler list from scratch, clears all preferences.
+- `toggle dungeons_clear`: at a dungeon entrance, check `dungeons` and run `dungeons clear all` when one says it can reset `now`, before your preferred scaler is set. Off by default.
 - `3kdb_dungeon_data`: dungeon mob class sizes by scaler with filters. Usage: `3kdb_dungeon_data <dungeon|scaler n|class size|town name|jumps|fixed|help>`
 - `ddata`: short form of 3kdb_dungeon_data. Usage: `ddata help`
 
@@ -1467,7 +1474,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `mapfind`: list rooms matching pattern in desc name and note. Usage: `mapfind pattern text`
 - `mappath`: map find path to pattern then path show. Usage: `mappath pattern text`
 - `mapicons`: echo unicode icon palette for map symbols.
-- `go_back`: map run back to vnum saved by go alias (with a bot loaded, the room the bot was paused in).
+- `go_back`: map run back to vnum saved by go alias (with a bot loaded, the room the bot was paused in). In the Catacombs it walks one step at a time and kills statues that block the way.
 
 ### Bot commands
 
@@ -1687,6 +1694,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `banshee_fear`: fear guardians.
 - `banshee_dispel`: dispel magic.
 - `banshee_jar`: reads runes for code word.
+- `winaxe`: Throwing axe game - plays, starts and throws 5 axes.
 - `get-floaties`: Ganderei Cae: picks up floaties potion.
 - `startfishing`: start fishing.
 - `stopfishing`: stop fishing.
@@ -1881,7 +1889,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `gc_armor`: setup armor with greater contingency.
 - `gc_pfg`: setup protection from good with greater contingency.
 - `gc_pfe`: setup protection from evil with greater contingency.
-- `gc_mantle`: setup mantle with greater contingency.
+- `gc_mantle`: setup mantle with greater contingency, with your mantle_cmd focus if set (see `maint-help`).
 - `gc_ps`: setup prismatic sphere with greater contingency.
 - `c_rs`: setup rhino skin with contingency.
 - `c_mg`: setup minor globe with contingency.
@@ -1916,7 +1924,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `check_chest`: necromancer chest check helper.
 - `power`: send mud power and parse levels into client tables.
 - `powers`: send mud powers and parse levels into client tables.
-- `dsave_report`: necromancer dsave mob report.
+- `dsave_report`: necromancer death save report: how many kills needed a death save and how many did not, then NP and death saves for each mob that needed one, most NP first.
 - `iprime_tracker`: invoke prime success/fail counts. Usage: `iprime_tracker or iprime_tracker reset`
 - `circle_tracker`: next circle % per round by attack, up to circle 59. Turn on with toggle circle_tracker. Usage: `circle_tracker or circle_tracker reset`
 - `comt`: switch invoke damage types with comtrance. Usage: `comt <damage type>`

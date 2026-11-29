@@ -1,0 +1,268 @@
+#class {stepwalk} {kill};
+#class {stepwalk} {open};
+
+#NOP -- Step walk: some rooms have a mob that blocks a move until it is killed. A speedwalk sends every move;
+#NOP -- at once, so the ones after the block run from the wrong room and the map ends up lost. So go_back to a;
+#NOP -- room in one of the zones below (modules/map/maphelper.tin) speedwalks to the zone's start room, then;
+#NOP -- walks one step at a time, kills the mob that blocks the way and goes on.;
+#NOP --   Catacombs: the dwarven statue in an archway blocks the way down (The statue moves to block your way).;
+#NOP --   The Land, Doriendor Corishev and Doom's Retreat: the four winds and the vortexes block exits;
+#NOP --   (The Westron Wind takes you and throws you violently to the ground).;
+#NOP --   Chaos Sewers: a slip on the wet floor (You lose your footing) loses the move, so it is sent again.;
+#NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
+#NOP -- speedwalks the rest.;
+#NOP --;
+#NOP -- .swalk_back <vnum>: walk to that room. .swalk_stop: stop where you are.;
+#NOP -- swalk_zone: the map area, the start room (empty when it can't be walked into), the room names (a regex,;
+#NOP -- empty for every room) and out (1 to step on the way out too) of each zone;
+#var swalk_zone {
+    {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
+    {Catacombs 2}{{area}{Catacombs 2}{start}{20967}{names}{}{out}{0}}
+    {Doriendor}{{area}{The Land}{start}{3644}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
+    {Doriendor 2}{{area}{The Land v2.0}{start}{3798}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
+    {Chaos Sewers}{{area}{Chaotic Sewers}{start}{}{names}{}{out}{1}}
+};
+#var swalk[zone] {};
+#var swalk[area] {};
+#var swalk[start] 0;
+#var swalk[state] idle;
+#NOP -- ticks (0.2 seconds each) for the speedwalk to the start room, then for the walk. Fights don't count;
+#var swalk[start_max] 450;
+#var swalk[walk_max] 3000;
+#NOP -- blocks to fight before giving up;
+#var swalk[block_max] 10;
+
+#alias {.swalk_echo} {
+    #echo {<ceb>Walk back:<088> %1};
+};
+
+#alias {.swalk_stop} {
+    #undelay {swalk};
+    #var swalk[state] idle;
+};
+
+#alias {.swalk_abort} {
+    .swalk_stop;
+    .swalk_echo {<faa>%1 - stopped.<088>};
+};
+
+#NOP -- @swalk_zone{<vnum>}: the zone that room is in, or nothing;
+#function {swalk_zone} {
+    #var result {};
+    #map get roomarea swz_area {%1};
+    #map get roomname swz_name {%1};
+    #foreach {*swalk_zone[]} {swz_one} {
+        #if {"$result" == "" && "$swz_area" != "" && "$swz_area" == "$swalk_zone[$swz_one][area]"} {
+            #if {"$swalk_zone[$swz_one][names]" == ""} {
+                #var result {$swz_one};
+            } {
+                #regex {$swz_name} {^{$swalk_zone[$swz_one][names]}} {
+                    #var result {$swz_one};
+                };
+            };
+        };
+    };
+};
+
+#NOP -- @swalk_exits{<room line>}: the exits in the room line, sorted. The Catacombs shuffle their room names;
+#NOP -- and descriptions, so most differ from the map (findhere can pick the wrong room too), but the exits stay;
+#function {swalk_exits} {
+    #var result {};
+    #regex {%0} {{\(([a-z,]+)\)}} {
+        #var swx_list {&2};
+        #replace swx_list {,} {;};
+        #list swx_list create {$swx_list};
+        #list swx_list sort;
+        #foreach {$swx_list[%*]} {swx_one} {
+            #cat result {,$swx_one};
+        };
+    };
+};
+
+#NOP -- @swalk_map_ok{}: 1 when the map is in the zone's area and the room line has the same exits;
+#function {swalk_map_ok} {
+    #var swo_ok 0;
+    #map get roomarea swo_area;
+    #map get roomname swo_name;
+    #if {"$swo_area" == "$swalk[area]" && "@swalk_exits{$swo_name}" == "@swalk_exits{$room_short}"} {
+        #var swo_ok 1;
+    };
+    #var result $swo_ok;
+};
+
+#NOP -- @swalk_needed{<vnum>}: 1 when a walk from here to that room has to step: the room is in a zone that;
+#NOP -- can be walked into, or you are in a zone with out 1;
+#NOP -- @swalk_zone sets result too, so both zones are looked up before result is set;
+#function {swalk_needed} {
+    #var swn_to {@swalk_zone{%1}};
+    #map get roomvnum swn_vnum;
+    #var swn_here {@swalk_zone{$swn_vnum}};
+    #var result 0;
+    #if {"$swn_to" != "" && "$swalk_zone[$swn_to][start]" != ""} {
+        #var result 1;
+    };
+    #elseif {"$swn_here" != "" && "$swn_here" != "$swn_to" && "$swalk_zone[$swn_here][out]" == "1"} {
+        #var result 1;
+    };
+    #elseif {"$swn_here" != "" && "$swn_here" == "$swn_to"} {
+        #var result 1;
+    };
+};
+
+#alias {.swalk_back} {
+    .swalk_stop;
+    #var swalk[target] {%1};
+    #var swalk[zone] {@swalk_zone{%1}};
+    #map get roomvnum swalk[here];
+    #var swalk[here_zone] {@swalk_zone{$swalk[here]}};
+    #var swalk[mode] in;
+    #if {"$swalk[here_zone]" != "" && "$swalk[here_zone]" != "$swalk[zone]" && "$swalk_zone[$swalk[here_zone]][out]" == "1"} {
+        #NOP -- on the way out of a zone: step until the room is outside it, then speedwalk the rest;
+        #var swalk[mode] out;
+        #var swalk[zone] {$swalk[here_zone]};
+    };
+    #elseif {"$swalk[zone]" == "" || ("$swalk_zone[$swalk[zone]][start]" == "" && "$swalk[here_zone]" != "$swalk[zone]")} {
+        .run_to {%1};
+        #return;
+    };
+    #var swalk[area] {$swalk_zone[$swalk[zone]][area]};
+    #var swalk[start] {$swalk_zone[$swalk[zone]][start]};
+    #var swalk[ticks] 0;
+    #var swalk[step_wait] 0;
+    #var swalk[stepping] 0;
+    #var swalk[blocked] 0;
+    #var swalk[blocks] 0;
+    #var swalk[calm] 0;
+    #NOP -- a bot that is started, resumed or stopped on the way ends the walk;
+    #var swalk[bot] {$bot[active]};
+    #if {"$swalk[here_zone]" == "$swalk[zone]"} {
+        #var swalk[state] walk;
+    } {
+        #var swalk[state] to_start;
+        #map run $swalk[start];
+    };
+    #delay {swalk} {.swalk_tick} {0.2};
+};
+
+#alias {.swalk_tick} {
+    #if {"$swalk[state]" == "idle"} {
+        #return;
+    };
+    #if {"$bot[active]" != "$swalk[bot]" || ("$bot[active]" == "1" && "$bot[paused]" != "1")} {
+        .swalk_stop;
+        #return;
+    };
+    #switch {"$swalk[state]"} {
+        #case {"to_start"} {
+            #math swalk[ticks] {$swalk[ticks] + 1};
+            #NOP -- the map is there as soon as the speedwalk is sent, so the room line has to be too;
+            #map get roomvnum swalk[vnum];
+            #if {"$swalk[vnum]" == "$swalk[start]" && @swalk_map_ok{}} {
+                #var swalk[state] walk;
+                #var swalk[ticks] 0;
+            };
+            #elseif {$swalk[ticks] > $swalk[start_max]} {
+                .swalk_abort {never reached the start room $swalk[start]};
+                #return;
+            };
+        };
+        #case {"walk"} {
+            #math swalk[ticks] {$swalk[ticks] + 1};
+            .swalk_walk;
+        };
+        #case {"fight"} {
+            .swalk_fight;
+        };
+    };
+    #if {"$swalk[state]" != "idle"} {
+        #delay {swalk} {.swalk_tick} {0.2};
+    };
+};
+
+#NOP -- One step, then wait for its room (room[updated] is set at the prompt), the block line or 3 seconds. Mobs;
+#NOP -- that attack on the way are walked past like a speedwalk does;
+#alias {.swalk_walk} {
+    #if {$swalk[blocked]} {
+        .swalk_kill_blocker;
+        #return;
+    };
+    #if {$swalk[stepping]} {
+        #math swalk[step_wait] {$swalk[step_wait] + 1};
+        #if {!$room[updated] && $swalk[step_wait] < 15} {
+            #return;
+        };
+        #var swalk[stepping] 0;
+    };
+    #map get roomvnum swalk[vnum];
+    #if {"$swalk[mode]" == "out" && "@swalk_zone{$swalk[vnum]}" != "$swalk[zone]"} {
+        #NOP -- out of the zone, start again from here: a speedwalk, or a step walk into the target's zone;
+        #var swalk[state] idle;
+        .swalk_back {$swalk[target]};
+        #return;
+    };
+    #if {!@swalk_map_ok{}} {
+        .swalk_abort {the exits here don't match the map, so it has lost track. Set the map to the right room first};
+        #return;
+    };
+    #if {"$swalk[vnum]" == "$swalk[target]"} {
+        #var swalk[state] idle;
+        #return;
+    };
+    #if {$swalk[ticks] > $swalk[walk_max]} {
+        .swalk_abort {never walked to room $swalk[target]};
+        #return;
+    };
+    #var room[updated] 0;
+    #var swalk[step_wait] 0;
+    #var swalk[stepping] 1;
+    #map find {$swalk[target]};
+    #path walk;
+};
+
+#NOP -- .swalk_blocked <mob>: runs from the block lines in modules/map/maphelper.tin, after mapUndo has put the;
+#NOP -- map back;
+#alias {.swalk_blocked} {
+    #if {"$swalk[state]" == "walk"} {
+        #var swalk[blocked] 1;
+        #format swalk[blocker] {%l} {%1};
+    };
+};
+
+#NOP -- Runs from .mapSlip (maphelper.tin) after mapUndo: the move was lost, so send it again without waiting;
+#alias {.swalk_slipped} {
+    #if {"$swalk[state]" == "walk"} {
+        #var swalk[stepping] 0;
+    };
+};
+
+#alias {.swalk_kill_blocker} {
+    #var swalk[blocked] 0;
+    #var swalk[stepping] 0;
+    #math swalk[blocks] {$swalk[blocks] + 1};
+    #if {$swalk[blocks] > $swalk[block_max]} {
+        .swalk_abort {$swalk[blocker] still blocks the way};
+        #return;
+    };
+    .swalk_echo {$swalk[blocker] blocks the way, killing it first.};
+    #var swalk[state] fight;
+    #var swalk[calm] 0;
+    #if {"$mob_kill_action" == "1"} {
+        mka $swalk[blocker];
+    } {
+        kill $swalk[blocker];
+    };
+};
+
+#NOP -- 3 seconds out of combat before going on, which also covers the fight not having started yet;
+#alias {.swalk_fight} {
+    #if {"$incombat" == "1"} {
+        #var swalk[calm] 0;
+    } {
+        #math swalk[calm] {$swalk[calm] + 1};
+    };
+    #if {$swalk[calm] >= 15} {
+        #var swalk[state] walk;
+    };
+};
+
+#class {stepwalk} {close};

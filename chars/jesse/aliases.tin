@@ -184,6 +184,8 @@
     .bag_gag;
     #var bagsFull 1;
     #var bag1_active 1;
+    #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
+    .smug_bagged;
     #format tmpBagCount {%d} $bagcount;
     #loop $tmpBagCount 1 tmpBag {
         put all in bag $tmpBag;
@@ -340,6 +342,10 @@
     #var jdonate[coin_on] 1;
     #var jdonate[coin_last] 0;
     #echo {<ceb>Auto coins:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {coins};
+    };
 };
 
 #alias {acoinsoff} {
@@ -353,6 +359,10 @@
     } {
         #echo {<ceb>Auto coins:<088> off};
     };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {coins};
+    };
 };
 
 #NOP -- reagent trip on/off: while a bot runs, a reagent at 0 on the hpbar pauses it for topup at;
@@ -361,6 +371,10 @@
     #var jdonate[reag_on] 1;
     #var jdonate[reag_last] 0;
     #echo {<ceb>Auto reagents:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {reagents};
+    };
 };
 
 #alias {areagoff} {
@@ -374,6 +388,10 @@
     } {
         #echo {<ceb>Auto reagents:<088> off};
     };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {reagents};
+    };
 };
 
 #NOP -- bags full trip on/off: while a bot runs, full bags pause it for gypsyid, the necro box and back.;
@@ -381,6 +399,10 @@
 #alias {agypsyon} {
     #var jdonate[gypsy_on] 1;
     #echo {<ceb>Auto gypsy:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {gypsy};
+    };
 };
 
 #alias {agypsyoff} {
@@ -397,12 +419,20 @@
     } {
         #echo {<ceb>Auto gypsy:<088> off};
     };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {gypsy};
+    };
 };
 
 #NOP -- auto donate on/off, the run itself is in heartbeat.tin. Turning it off mid run stops it there, bot still paused;
 #alias {adonateon} {
     #var jdonate[on] 1;
     #echo {<ceb>Auto donate:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {donate};
+    };
 };
 
 #alias {adonateoff} {
@@ -411,6 +441,10 @@
         .jdonate_abort {turned off};
     } {
         #echo {<ceb>Auto donate:<088> off};
+    };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {donate};
     };
 };
 
@@ -642,19 +676,6 @@
     #map run %0;
 };
 
-#NOP -- knight tour games;
-#alias {knight6} {
-    play;
-    start;
-    #script {python3 common/bot/bots/knight-tour-solver-6.py %1 %2}
-};
-
-#alias {knight8} {
-    play;
-    start;
-    #script {python3 common/bot/bots/knight-tour-solver-8.py %1 %2}
-};
-
 #NOP -- challenge all mobs in arena;
 #alias {challenge_all} {
     challenge grundar;
@@ -698,10 +719,18 @@
 #if {&{auto_beloch} == 0} {#var auto_beloch 0};
 #alias {belochboton} {
     #var auto_beloch 1;
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {beloch};
+    };
 };
 
 #alias {belochbotoff} {
     #var auto_beloch 0;
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {beloch};
+    };
 };
 
 #NOP -- amy: steps to get to freeway bear;
@@ -721,6 +750,20 @@
 };
 
 #alias {amy5} {crack;u;n;u;n;u;s;s;sw;se;s;w;d;s;s;s;sw;w;n};
+
+#NOP -- Add catacombs, pol and the chaos bots to the bot cycle;
+#alias {jcycle}
+{
+    bcy+ catacombs;
+    bcy+ catacombs2;
+    bcy+ pol;
+    bcy+ pol2;
+    bcy+ pol3;
+    bcy+ sewers;
+    bcy+ land;
+    bcy+ land2;
+    nextarea;
+};
 
 #NOP -- jesse's 3kdb aliases;
 
@@ -850,8 +893,6 @@
 #list jesse3kdb add {{{name} {set3kreport} {type} {combat} {desc} {Set 3kReport columns: killer, rounds, class, xp, coins}}};
 
 #NOP -- misc;
-#list jesse3kdb add {{{name} {knight6} {type} {misc} {desc} {Knight tour game - 6x6: knight6 <row> <col>}}};
-#list jesse3kdb add {{{name} {knight8} {type} {misc} {desc} {Knight tour game - 8x8: knight8 <row> <col>}}};
 #list jesse3kdb add {{{name} {numoff} {type} {misc} {desc} {Turn numpad macros off}}};
 #list jesse3kdb add {{{name} {numon} {type} {misc} {desc} {Turn numpad macros on}}};
 #list jesse3kdb add {{{name} {x} {type} {misc} {desc} {Examining & searching: x <thing>}}};
@@ -873,6 +914,9 @@
 #list jesse3kdb add {{{name} {bagcount} {type} {misc} {desc} {Count your bags and bagset the total (drops, gets and keeps the satchel first)}}};
 #list jesse3kdb add {{{name} {abagson} {type} {misc} {desc} {Bag count at login on}}};
 #list jesse3kdb add {{{name} {abagsoff} {type} {misc} {desc} {Bag count at login off}}};
+#list jesse3kdb add {{{name} {healtrack} {type} {misc} {desc} {Heal tracker: HP/SP/NP from each heal and NP per corpse size, healtrack reset}}};
+#list jesse3kdb add {{{name} {asmuggleon} {type} {misc} {desc} {Smuggle world drops and artifacts when picked up}}};
+#list jesse3kdb add {{{name} {asmuggleoff} {type} {misc} {desc} {Stop smuggling world drops and artifacts}}};
 
 #NOP -- areas;
 #list jesse3kdb add {{{name} {pryout} {type} {areas} {desc} {Exit Prysmyia room}}};
@@ -887,6 +931,7 @@
 #list jesse3kdb add {{{name} {amy3} {type} {areas} {desc} {Freeway bear (amy): walk part 3}}};
 #list jesse3kdb add {{{name} {amy4} {type} {areas} {desc} {Freeway bear (amy): smash the grate, squeeze through, pry the crack}}};
 #list jesse3kdb add {{{name} {amy5} {type} {areas} {desc} {Freeway bear (amy): go through the crack and walk the last part}}};
+#list jesse3kdb add {{{name} {jcycle} {type} {areas} {desc} {Bot cycle add: catacombs, catacombs2, pol, pol2, pol3, sewers, land, land2}}};
 
 #nop -- guild;
 #list jesse3kdb add {{{name} {reup} {type} {guild} {desc} {after dying you need to re envision your globes til tier 3}}};
@@ -900,3 +945,9 @@
 
 #NOP -- bagcount: count the bags and bagset, see bagcount.tin;
 #read chars/$user/bagcount.tin;
+
+#NOP -- healtrack: what each heal gives and the NP per absorbed corpse, see healtrack.tin;
+#read chars/$user/healtrack.tin;
+
+#NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
+#read chars/$user/smuggle.tin;

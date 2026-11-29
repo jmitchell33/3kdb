@@ -37,6 +37,13 @@
         #var bot[foundobject] 0;
         #var bot[foundplayer] 0;
         #var bot[aggro-mob] 0;
+        #NOP -- Any other room, by bot step or a walk away (rest, donate), ends the fight room for the player check;
+        #map get roomvnum bot_here_vnum;
+        #if {"$bot_here_vnum" != "$bot[fight_vnum]"} {
+            #var bot[fight_vnum] 0;
+        };
+        #var bot[tickled] 0;
+        #var bot[tickled_n] {};
         #NOP -- Set a delay that if no new room is received for 10 seconds, assume bot is not walking;
         #delay botWalkCheck {#var bot[walking] 0} {10};
     };
@@ -52,8 +59,17 @@
 
 #NOP -- Update if there is a player in the room not in friends list;
 #act {{^-P-_(.*)}} {
+    #NOP -- A glance (bot start, resume, after a kill) has no step, so the player would count as coming in;
+    #NOP -- after us. That's only true in the room the bot started a fight in. Anywhere else, like a room;
+    #NOP -- it walks back to after resting or donating, the player was there first;
     #if $bot_first_in_room_check {
         #var first_in_room 0;
+    };
+    #elseif {$first_in_room && "$bot[active]" == "1"} {
+        #map get roomvnum bot_here_vnum;
+        #if {"$bot_here_vnum" != "$bot[fight_vnum]"} {
+            #var first_in_room 0;
+        };
     };
 
     #NOP -- If the player is in the room/players list, use that name.  Otherwise use the string from the room;
@@ -239,17 +255,17 @@
     #if {"$cassist[status]" == "1"} {
         #NOP -- fremen;
         #if {"$guild" == "fremen"} {
-            #if {"$toggles[fremen][hold]" == "0"} {
-                #var toggles[fremen][hold] 1;
-                #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: cassist active - hold toggle set to 1:<088> $toggles[fremen][hold]}};
+            #if {"$fremen_ready[hold]" == "0"} {
+                #var fremen_ready[hold] 1;
+                #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: cassist active - hold ready set to 1:<088> $fremen_ready[hold]}};
             };
-            #if {"$toggles[fremen][stun]" == "0"} {
-                #var toggles[fremen][stun] 1;
-                #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: cassist active - stun toggle set to 1:<088> $toggles[fremen][stun]}};
+            #if {"$fremen_ready[stun]" == "0"} {
+                #var fremen_ready[stun] 1;
+                #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: cassist active - stun ready set to 1:<088> $fremen_ready[stun]}};
             };
-            #if {"$toggles[fremen][enfeeblement]" == "0"} {
-                #var toggles[fremen][enfeeblement] 1;
-                #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: cassist active - enfeeblement toggle set to 1:<088> $toggles[fremen][enfeeblement]}};
+            #if {"$fremen_ready[enfeeblement]" == "0"} {
+                #var fremen_ready[enfeeblement] 1;
+                #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: cassist active - enfeeblement ready set to 1:<088> $fremen_ready[enfeeblement]}};
             };
         };
     };
@@ -257,17 +273,17 @@
     #if {"$bot[aggro-mob]" == "1"} {
         #NOP -- fremen;
         #if {"$guild" == "fremen"} {
-            #if {"$toggles[fremen][hold]" == "0"} {
-                #var toggles[fremen][hold] 1;
-                #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: aggro mob - hold toggle set to 1:<088> $toggles[fremen][hold]}};
+            #if {"$fremen_ready[hold]" == "0"} {
+                #var fremen_ready[hold] 1;
+                #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: aggro mob - hold ready set to 1:<088> $fremen_ready[hold]}};
             };
-            #if {"$toggles[fremen][stun]" == "0"} {
-                #var toggles[fremen][hold] 1;
-                #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: aggro mob - stun toggle set to 1:<088> $toggles[fremen][stun]}};
+            #if {"$fremen_ready[stun]" == "0"} {
+                #var fremen_ready[hold] 1;
+                #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: aggro mob - stun ready set to 1:<088> $fremen_ready[stun]}};
             };
-            #if {"$toggles[fremen][enfeeblement]" == "0"} {
-                #var toggles[fremen][enfeeblement] 1;
-                #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: aggro mob - enfeeblement toggle set to 1:<088> $toggles[fremen][enfeeblement]}};
+            #if {"$fremen_ready[enfeeblement]" == "0"} {
+                #var fremen_ready[enfeeblement] 1;
+                #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: aggro mob - enfeeblement ready set to 1:<088> $fremen_ready[enfeeblement]}};
             };
         };
         #NOP -- reset corpsetrigfailed variable to 1 if aggro mob;
@@ -357,24 +373,31 @@
         } {
             #NOP -- THIS SECTION HANDLES BOT MOBS AND MOBS OTHER THAN MAGE SUMMONS;
             #if $bot[active] {
+                #var tickler_mobhp 100;
+                #regex {%1} {[%d%]} {#var tickler_mobhp &1};
+                #var tickler_low 0;
                 #foreach $bot[mobs][%*] botmob {
-                    #if !$bot[foundmob] {
+                    #if {!$bot[foundmob] && !$tickler_low} {
                         #regexp {$mob[long]} {%i$botmob[long]} {
-                            #if $debug[bot] {#echo {<cfa>DEBUG BOT: MOB FOUND $mob[long] MATCHED $botmob[long]}};
-                            #if $debug[bot] {#echo {<cfa>DEBUG BOT: SETTING TARGET TO $botmob[target]}};
-                            #var bot[foundmob] 1;
-                            #var mob[target] $botmob[target];
-                            #var botTarget 1;
+                            checkStrategy {tickler} {.ticklerRoomCheck};
+                            #if {$tickler_low} {
+                                #math bot[tickled_n][$botmob[target]] {$bot[tickled_n][$botmob[target]] + $foundTimes};
+                            } {
+                                #if $debug[bot] {#echo {<cfa>DEBUG BOT: MOB FOUND $mob[long] MATCHED $botmob[long]}};
+                                #if $debug[bot] {#echo {<cfa>DEBUG BOT: SETTING TARGET TO $botmob[target]}};
+                                #var bot[foundmob] 1;
+                                #var mob[target] $botmob[target];
+                                #if {$bot[tickled_n][$botmob[target]] > 0} {
+                                    #math tmpTickledN {$bot[tickled_n][$botmob[target]] + 1};
+                                    #var mob[target] {$botmob[target] $tmpTickledN};
+                                };
+                                #var botTarget 1;
+                            };
                         };
                     };
                 };
                 #undelay {bot_kick};
                 #undelay {bot_restart};
-                #if {$botTarget} {
-                    #var tickler_mobhp 100;
-                    #regex {%1} {[%d%]} {#var tickler_mobhp &1};
-                    checkStrategy {tickler} {.ticklerRoomCheck};
-                };
             } {
                 #var mob[target] $mob[autoName];
             };

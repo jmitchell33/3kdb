@@ -95,6 +95,8 @@
         #if {$bot[active] && !$bot[paused]} {#echo {Bot Paused!};.pause};
         #NOP -- a heartbeat resting the bot mustn't start it again while you're off somewhere;
         #if {"$bot[active]" == "1"} {#var bot[autopause] 0};
+        #NOP -- another go ends a step walk back (common/areas/stepwalk.tin);
+        #if {&{swalk}} {.swalk_stop};
         #map get roomarea go_area;
         #map get roomvnum go_vnum;
         #if {"$go_area" == "Section Z" && "$go_vnum" != "24785" && "$go_vnum" != "24786" && "$incombat" == "1"} {
@@ -116,7 +118,12 @@
 			#if {"%1" == "$speedruns_name[$tmpItem]"} {
 				#var roomfound 1;
                 #if {"$toggles[go_echo]" != "0"} {#echo {Found room %1 - here we go!}};
-                #map run $speedruns_vnum[$tmpItem];
+                #NOP -- in or out of a step walk zone it walks one room at a time (common/areas/stepwalk.tin);
+                #if {@swalk_needed{$speedruns_vnum[$tmpItem]}} {
+                    .swalk_back $speedruns_vnum[$tmpItem];
+                } {
+                    #map run $speedruns_vnum[$tmpItem];
+                };
 			};
 		};
         #if !$roomfound {#echo {Unable to find %1}};
@@ -146,7 +153,33 @@
 	#map run {{roomnote} {%0%*}};
 };
 
-#alias {go_back} {#map run $go_back};
+#NOP -- .run_to <vnum>: walk back to a room you were in. The map never paths into a room flagged avoid, so a;
+#NOP -- plain map run to one says no path found. That flag is lifted for this one walk and put back at once;
+#alias {.run_to} {
+    #var run_to_avoid 0;
+    #map get roomvnum run_to_vnum {%1};
+    #if {"$run_to_vnum" == "{[0-9]+}" && "$run_to_vnum" != "0"} {
+        #map at {%1} {#map roomflag avoid get run_to_avoid};
+    };
+    #if {"$run_to_avoid" == "1"} {
+        #map at {%1} {#map roomflag avoid off};
+        #map run {%1};
+        #map at {%1} {#map roomflag avoid on};
+    } {
+        #map run {%1};
+    };
+};
+
+#NOP -- A mob can block a speedwalk into the Catacombs or Doriendor Corishev, so those walks are in;
+#NOP -- common/areas/stepwalk.tin;
+#alias {go_back} {
+    #if {@swalk_needed{$go_back}} {
+        .swalk_back $go_back;
+    } {
+        #if {&{swalk}} {.swalk_stop};
+        .run_to $go_back;
+    };
+};
 
 #alias {mapgo} {
 	#var roomfound 0;
@@ -171,7 +204,19 @@
 };
 
 #alias {mapsave} { #map write common/map/3k_shared.map force;#echo {Map saved.};.map_restore_static_if_not_mapping;};
-#alias {mapload} { #map read common/map/3k_shared.map;#echo {Map loaded.};.map_restore_static_if_not_mapping;};
+#NOP -- #map read also reads the display flags and offset saved in the map file, so put back what;
+#NOP -- postload (common/config.tin) sets and redraw the map panel, or it draws plain symbols at the bottom;
+#alias {mapload}
+{
+    #map read common/map/3k_shared.map;
+    #echo {Map loaded.};
+    #map flag vtmap on;
+    #map flag unicodegraphics on;
+    #map flag terrain on;
+    #map flag direction on;
+    .map_restore_static_if_not_mapping;
+    init_map;
+};
 
 
 /* Modify/extend the map helpers: */
@@ -391,8 +436,29 @@
 #action {You lose your footing and wind up flat on your butt!} {.mapSlip} {2};
 
 #NOP Catacombs;
-#action {The ancient statue comes to life and bars your path.} {mapUndo} {2};
-#action {The statue moves to block your way.} {mapUndo} {2};
+#action {The ancient statue comes to life and bars your path.}
+{
+    mapUndo;
+    .swalk_blocked {statue};
+} {2};
+#action {The statue moves to block your way.}
+{
+    mapUndo;
+    .swalk_blocked {statue};
+} {2};
+
+#NOP The Land, Doriendor Corishev: the winds and the vortexes stop a move until they are killed;
+#action {^The %* takes you and throws you violently to the ground.$}
+{
+    mapUndo;
+    .swalk_blocked {%1};
+} {2};
+#NOP -- squeeze crack fails while a vortex is in the room (the game spells it manuever);
+#action {^The winds are just too strong for that manuever.$}
+{
+    mapUndo;
+    .swalk_blocked {vortex};
+} {2};
 
 #NOP Kyoto;
 #action {^-R-_A Poorly-lit Street} {
@@ -693,6 +759,7 @@
 		};
 	} {
 		mapUndo;
+		#if {&{swalk}} {.swalk_slipped};
 	};
 };
 

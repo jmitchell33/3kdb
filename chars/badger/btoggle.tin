@@ -1,0 +1,144 @@
+#NOP -- btoggle: badger's own on/off switches, kept apart from the common toggle command.;
+#NOP --   btoggle                  list them, on or off and the default;
+#NOP --   btoggle <name>           flip one, btoggle <name> on or btoggle <name> off to set it;
+#NOP --   btoggle defaults         put every one back to its default;
+#NOP -- Each switch still works through its own alias (aboxoff, spshelter off and the rest), so a trip that is running is;
+#NOP -- stopped the same way. The values are saved to btoggle_saved.tin the moment one changes, typed through;
+#NOP -- btoggle or its own alias (each one calls .bt_save with its name), so a disconnect keeps them. tickers.tin reads this;
+#NOP -- file, after heartbeat.tin and bagcount.tin have set the defaults, and the saved values go on top.;
+
+#class {btoggle} {kill};
+#class {btoggle} {open};
+
+#var bt_file {chars/$user/btoggle_saved.tin};
+
+#NOP -- name: the variable it sets, its default, the on and off aliases, what it does;
+#var bt_list {
+    {bagcount} {{var} {bags_login_on} {def} {1} {on} {abagson} {off} {abagsoff} {desc} {Count the bags and bagset at login}}
+    {golemtank} {{var} {golem_tank_switch} {def} {1} {on} {golemtank on} {off} {golemtank off} {desc} {Low SP with no heals left: the golem tanks before the SP shelter}}
+    {magebox} {{var} {bbox[on]} {def} {1} {on} {aboxon} {off} {aboxoff} {desc} {Full bags during a bot go to the mage box}}
+    {satshelter} {{var} {secure_shelter_switch} {def} {1} {on} {shelter on} {off} {shelter off} {desc} {Secure shelter when sat is high}}
+    {smuggle} {{var} {smug[on]} {def} {1} {on} {asmuggleon} {off} {asmuggleoff} {desc} {Smuggle world drops and artifacts when picked up}}
+    {spshelter} {{var} {sp_shelter_switch} {def} {1} {on} {spshelter on} {off} {spshelter off} {desc} {Heals, then secure shelter, when SP is low}}
+};
+
+#NOP -- The party code (heartbeat.tin) turns these off while partying and puts your saved choice back after;
+#var bt_party_keys {golemtank;satshelter;spshelter};
+
+#NOP -- .bt_get <name>: the switch's value in bt_val, 1 or 0 (anything not 0 counts as on);
+#alias {.bt_get} {
+    #var bt_val {};
+    #format bt_cmd {#var bt_val {$%s}} {$bt_list[%1][var]};
+    $bt_cmd;
+    #if {"$bt_val" == "0"} {
+        #var bt_val 0;
+    } {
+        #var bt_val 1;
+    };
+};
+
+#NOP -- .bt_save <name>: save that one switch as it is now. Only the switch that was changed is saved, so;
+#NOP -- something else changing a variable for a while is never stored as your choice. A switch the file;
+#NOP -- doesn't have yet is added as it is now. The file is only written when something changed;
+#alias {.bt_save} {
+    #if {"%1" != "" && &bt_list[%1]} {
+        .bt_get {%1};
+        #var {bt_saved[%1]} {$bt_val};
+    };
+    #foreach {*bt_list[]} {bt_n} {
+        #if {!&bt_saved[$bt_n]} {
+            .bt_get {$bt_n};
+            #var {bt_saved[$bt_n]} {$bt_val};
+        };
+    };
+    #if {"$bt_saved" != "$bt_last"} {
+        #var bt_last {$bt_saved};
+        #NOP -- Only a bt_saved made inside the class is written, so make it new in there;
+        #class {btoggle_saved} {kill};
+        #unvar bt_saved;
+        #class {btoggle_saved} {open};
+        #var bt_saved {$bt_last};
+        #class {btoggle_saved} {close};
+        #class {btoggle_saved} {write} {$bt_file};
+    };
+};
+
+#alias {btoggle} {
+    #if {"%1" == ""} {
+        .bt_show;
+    };
+    #elseif {"%1" == "defaults"} {
+        #foreach {*bt_list[]} {bt_n} {
+            .bt_set {$bt_n} {$bt_list[$bt_n][def]};
+            .bt_save {$bt_n};
+        };
+        .bt_show;
+    };
+    #elseif {!&bt_list[%1]} {
+        #echo {<faa>btoggle: no switch called %1, btoggle lists them<088>};
+    };
+    #else {
+        #if {"%2" == "on"} {
+            .bt_set {%1} {1};
+        };
+        #elseif {"%2" == "off"} {
+            .bt_set {%1} {0};
+        };
+        #else {
+            .bt_get {%1};
+            #if {$bt_val} {
+                .bt_set {%1} {0};
+            } {
+                .bt_set {%1} {1};
+            };
+        };
+        .bt_save {%1};
+    };
+};
+
+#NOP -- .bt_set <name> <1 or 0>: through its own alias, so whatever it stops or starts still happens;
+#alias {.bt_set} {
+    #if {"%2" == "1"} {
+        $bt_list[%1][on];
+    } {
+        $bt_list[%1][off];
+    };
+};
+
+#alias {.bt_show} {
+    #echo {<ceb>----  BADGER TOGGLES  ----<088>  btoggle <name> to flip, btoggle defaults};
+    #foreach {*bt_list[]} {bt_n} {
+        .bt_get {$bt_n};
+        #if {$bt_val} {
+            #var bt_state {<afa>on <088>};
+        } {
+            #var bt_state {<faa>off<088>};
+        };
+        #if {"$bt_list[$bt_n][def]" == "1"} {
+            #var bt_def {on};
+        } {
+            #var bt_def {off};
+        };
+        #format bt_row {  %-10s %s  (default %-3s)  %s} {$bt_n} {$bt_state} {$bt_def} {$bt_list[$bt_n][desc]};
+        #echo {$bt_row};
+    };
+};
+
+#class {btoggle} {close};
+
+#NOP -- Put the saved values on. A switch missing from the file (a new one) keeps its default;
+#var bt_saved {};
+#read $bt_file;
+#foreach {*bt_list[]} {bt_n} {
+    #if {&bt_saved[$bt_n]} {
+        #var {$bt_list[$bt_n][var]} {$bt_saved[$bt_n]};
+    };
+};
+#NOP -- Still in a party from before the relog: the party switches stay off until the party check says;
+#if {"$party_shelter_mode" == "1"} {
+    #foreach {$bt_party_keys} {bt_n} {
+        #var {$bt_list[$bt_n][var]} {0};
+    };
+};
+#var bt_last {};
+.bt_save;
