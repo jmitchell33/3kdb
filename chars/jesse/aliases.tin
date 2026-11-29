@@ -184,6 +184,8 @@
     .bag_gag;
     #var bagsFull 1;
     #var bag1_active 1;
+    #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
+    .smug_bagged;
     #format tmpBagCount {%d} $bagcount;
     #loop $tmpBagCount 1 tmpBag {
         put all in bag $tmpBag;
@@ -340,6 +342,10 @@
     #var jdonate[coin_on] 1;
     #var jdonate[coin_last] 0;
     #echo {<ceb>Auto coins:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {coins};
+    };
 };
 
 #alias {acoinsoff} {
@@ -353,6 +359,10 @@
     } {
         #echo {<ceb>Auto coins:<088> off};
     };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {coins};
+    };
 };
 
 #NOP -- reagent trip on/off: while a bot runs, a reagent at 0 on the hpbar pauses it for topup at;
@@ -361,6 +371,10 @@
     #var jdonate[reag_on] 1;
     #var jdonate[reag_last] 0;
     #echo {<ceb>Auto reagents:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {reagents};
+    };
 };
 
 #alias {areagoff} {
@@ -374,6 +388,10 @@
     } {
         #echo {<ceb>Auto reagents:<088> off};
     };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {reagents};
+    };
 };
 
 #NOP -- bags full trip on/off: while a bot runs, full bags pause it for gypsyid, the necro box and back.;
@@ -381,6 +399,10 @@
 #alias {agypsyon} {
     #var jdonate[gypsy_on] 1;
     #echo {<ceb>Auto gypsy:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {gypsy};
+    };
 };
 
 #alias {agypsyoff} {
@@ -397,12 +419,20 @@
     } {
         #echo {<ceb>Auto gypsy:<088> off};
     };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {gypsy};
+    };
 };
 
 #NOP -- auto donate on/off, the run itself is in heartbeat.tin. Turning it off mid run stops it there, bot still paused;
 #alias {adonateon} {
     #var jdonate[on] 1;
     #echo {<ceb>Auto donate:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {donate};
+    };
 };
 
 #alias {adonateoff} {
@@ -411,6 +441,10 @@
         .jdonate_abort {turned off};
     } {
         #echo {<ceb>Auto donate:<088> off};
+    };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {donate};
     };
 };
 
@@ -685,10 +719,18 @@
 #if {&{auto_beloch} == 0} {#var auto_beloch 0};
 #alias {belochboton} {
     #var auto_beloch 1;
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {beloch};
+    };
 };
 
 #alias {belochbotoff} {
     #var auto_beloch 0;
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {beloch};
+    };
 };
 
 #NOP -- amy: steps to get to freeway bear;
@@ -872,6 +914,9 @@
 #list jesse3kdb add {{{name} {bagcount} {type} {misc} {desc} {Count your bags and bagset the total (drops, gets and keeps the satchel first)}}};
 #list jesse3kdb add {{{name} {abagson} {type} {misc} {desc} {Bag count at login on}}};
 #list jesse3kdb add {{{name} {abagsoff} {type} {misc} {desc} {Bag count at login off}}};
+#list jesse3kdb add {{{name} {healtrack} {type} {misc} {desc} {Heal tracker: HP/SP/NP from each heal and NP per corpse size, healtrack reset}}};
+#list jesse3kdb add {{{name} {asmuggleon} {type} {misc} {desc} {Smuggle world drops and artifacts when picked up}}};
+#list jesse3kdb add {{{name} {asmuggleoff} {type} {misc} {desc} {Stop smuggling world drops and artifacts}}};
 
 #NOP -- areas;
 #list jesse3kdb add {{{name} {pryout} {type} {areas} {desc} {Exit Prysmyia room}}};
@@ -900,3 +945,9 @@
 
 #NOP -- bagcount: count the bags and bagset, see bagcount.tin;
 #read chars/$user/bagcount.tin;
+
+#NOP -- healtrack: what each heal gives and the NP per absorbed corpse, see healtrack.tin;
+#read chars/$user/healtrack.tin;
+
+#NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
+#read chars/$user/smuggle.tin;

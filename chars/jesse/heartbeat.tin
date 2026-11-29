@@ -592,9 +592,17 @@
                 };
             };
             #case {"to_back"} {
-                #if {"$jdonate[vnum]" == "$go_back"} {
+                #NOP -- the map is there as soon as a speedwalk is sent, and a blocked move leaves you short of it,;
+                #NOP -- so the exits in the room line have to match the room too;
+                #map get roomname jdonate[back_name] {$go_back};
+                #if {"$jdonate[vnum]" == "$go_back" && "$swalk[state]" == "idle" && "@swalk_exits{$room_short}" == "@swalk_exits{$jdonate[back_name]}"} {
                     .jdonate_back_done;
-                } {
+                };
+                #elseif {"$swalk[state]" != "idle"} {
+                    #NOP -- still stepping or fighting a blocker on the way (common/areas/stepwalk.tin);
+                    #var jdonate[timer] 0;
+                };
+                #else {
                     #math jdonate[timer] {$jdonate[timer] + 1};
                     #if {$jdonate[timer] > $jdonate[timeout]} {
                         .jdonate_abort {never got back to room $go_back};
@@ -646,8 +654,10 @@
 eq;
 
 #NOP -- Kill report trim: at report_reset_kills kills, clear the 3kReport so it doesn't grow all session.;
-#NOP -- 3kReport-clear misses a few lists, so those are cleared here too. No #return, this runs from the heartbeat;
+#NOP -- 3kReport-clear misses a few lists, so those are cleared here too. At dstats_reset_rounds rounds;
+#NOP -- dstats (numbers perk) is reset too, like badger. No #return, this runs from the heartbeat;
 #var report_reset_kills 500;
+#var dstats_reset_rounds 3000;
 #alias {_report_trim_tick}
 {
     #if {&deathSummary_mob[] >= $report_reset_kills}
@@ -658,6 +668,11 @@ eq;
         #list deathSummary_summons_killed clear;
         #list deathSummary_songs_lost clear;
         #echo {<ffa>Kill report reset after $report_reset_kills kills.<088>};
+    };
+    #if {"$cmbt[category][total][rnd]" != "" && $cmbt[category][total][rnd] >= $dstats_reset_rounds}
+    {
+        dreset;
+        #echo {<ffa>dstats reset after $dstats_reset_rounds rounds.<088>};
     };
 };
 

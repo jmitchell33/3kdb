@@ -1,0 +1,86 @@
+#class {emotes} {kill};
+#class {emotes} {open};
+
+#NOP -- emotes: the souls that make another 3kdb player do something for you, who answers and the toggle.;
+#NOP -- The actions are in common/actions.tin, common/party.tin and each guild's actions.tin. Only jc and acp;
+#NOP -- have a "From afar" action, the rest need you both in the same room. One row per soul, the text is;
+#NOP -- wrapped at emote_wrap characters and the wrapped lines sit under their own column;
+#var emote_wrap 42;
+#var emote_rows {
+    {1} {{who} {Anyone} {soul} {tap <name>} {toggle} {emote_follow} {does} {they follow you and assist you in fights (cassist)}}
+    {2} {{who} {Anyone} {soul} {comrade <name>} {toggle} {emote_corpse} {does} {they drop 10 corpses on the floor for you, from their coffin first, then freezer, cooler and golem}}
+    {3} {{who} {Anyone} {soul} {toke <name>} {toggle} {emote_rally} {does} {they rally you, which adds you to their party}}
+    {4} {{who} {Anyone} {soul} {alien <name>} {toggle} {emote_dungeon_clear} {does} {they leave all their dungeon IDs (dungeons clear all) so they can join yours}}
+    {5} {{who} {Anyone} {soul} {beg <name>} {toggle} {-} {does} {they give you their blue and orange capsules (Section Z)}}
+    {6} {{who} {Highmortals and eternals, from anywhere} {soul} {jc <name>} {toggle} {emote_heal} {does} {a highmortal hmheals you, once a reset. Healing others needs Crusader, from afar Inquisitor}}
+    {7} {{who} {Highmortals and eternals, from anywhere} {soul} {acp <name>} {toggle} {emote_eheal} {does} {an eternal uses (heal on you}}
+    {8} {{who} {Necromancer} {soul} {club <name>} {toggle} {emote_aid} {does} {they aid you with half their NP, 50,000 at most, when they are over half full}}
+    {9} {{who} {Fremen} {soul} {tug <name>} {toggle} {-} {does} {they offer you 200 water, only of use to another fremen}}
+    {10} {{who} {Priest} {soul} {tug <name>} {toggle} {-} {does} {they cast radiance on you}}
+    {11} {{who} {Priest} {soul} {pull <name>} {toggle} {-} {does} {they cast invigorate on you}}
+    {12} {{who} {Bard} {soul} {rock <name>} {toggle} {-} {does} {they say the songs they can play, then say select <song> and they perform it for you}}
+    {13} {{who} {Bard} {soul} {grovel <name>} {toggle} {-} {does} {they cast soothe on you}}
+    {14} {{who} {Bard} {soul} {ack <name>} {toggle} {-} {does} {they do a heartening laugh}}
+    {15} {{who} {Bard} {soul} {brandish <name>} {toggle} {-} {does} {they identify everything in the room}}
+    {16} {{who} {Bard} {soul} {whisper <name>} {toggle} {-} {does} {lore <item> as the whisper: they lore that item for you}}
+};
+
+#alias {emotes} {
+    #echo {<ffa>Souls other 3kdb players answer. Same room unless it says from anywhere.<088>};
+    #echo {<ffa>The toggle is the other player's, they type it to turn that answer on or off.<088>};
+    #echo {<ffa>Nobody answers while they are idle (deadman timed out).<088>};
+    #format emote_out {  <fff>%-16s %-44s %s<088>} {Soul} {What you get} {Their toggle};
+    #echo {$emote_out};
+    #var emote_group {};
+    #foreach {*emote_rows[]} {emote_i} {
+        #if {"$emote_rows[$emote_i][who]" != "$emote_group"} {
+            #var emote_group {$emote_rows[$emote_i][who]};
+            #echo {<ccf>$emote_group<088>};
+        };
+        .emote_row {$emote_i};
+    };
+};
+
+#NOP -- .emote_row <n>: one soul, the text word wrapped, the toggle on the first line only;
+#alias {.emote_row} {
+    #var emote_text {$emote_rows[%1][does]};
+    #list emote_words create {};
+    #replace emote_text { } {;};
+    #list emote_words create {$emote_text};
+    #var emote_line {};
+    #var emote_first 1;
+    #foreach {$emote_words[%*]} {emote_w} {
+        #if {"$emote_line" == ""} {
+            #var emote_line {$emote_w};
+        } {
+            #format emote_try {%s %s} {$emote_line} {$emote_w};
+            #format emote_len {%L} {$emote_try};
+            #if {$emote_len > $emote_wrap} {
+                .emote_print {%1} {$emote_line};
+                #var emote_line {$emote_w};
+            } {
+                #var emote_line {$emote_try};
+            };
+        };
+    };
+    .emote_print {%1} {$emote_line};
+};
+
+#NOP -- .emote_print <n> <text>: the first line has the soul and the toggle command (no toggle when there is;
+#NOP -- none), later lines only the text;
+#alias {.emote_print} {
+    #if {$emote_first} {
+        #if {"$emote_rows[%1][toggle]" == "-"} {
+            #var emote_tog {no toggle};
+        } {
+            #var emote_tog {toggle $emote_rows[%1][toggle]};
+        };
+        #format emote_out {  <afa>%-16s<088> %-44s %s} {$emote_rows[%1][soul]} {%2} {$emote_tog};
+        #var emote_first 0;
+    } {
+        #format emote_out {  %-16s %s} {} {%2};
+    };
+    #echo {$emote_out};
+};
+
+#class {emotes} {close};

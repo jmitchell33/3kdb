@@ -1,0 +1,111 @@
+#NOP -- Smuggle world drops and artifacts as soon as they are picked up, so bag1 never puts them in a bag.;
+#NOP -- Only new pickups are smuggled. Anything already in your inventory, like a kept kitten, is left alone.;
+#NOP -- Artifacts for your own guild are left in your inventory too.;
+#NOP -- A world drop says "<item> flashes brilliantly when picked up!", but so do some Section Z items, so;
+#NOP -- only names in worldDropNames (common/eq/item_checker.tin) count.;
+#NOP -- Artifacts: "<name>: Taken." from a get, "<name>: Ok." from a get all. The Ok line belongs to the;
+#NOP -- artifacts_watch action (common/eq/artifacts.tin), so this one runs first and passes it on to .artifactSeen.;
+#NOP -- If bag1 went out in the last few seconds the item may already be in a bag, so it is taken back out first.;
+#NOP -- asmuggleoff and asmuggleon turn it off and on.;
+
+#class {char_smuggle} {kill};
+#class {char_smuggle} {open};
+
+#if {"$smug[on]" != "0"} {
+    #var smug[on] 1;
+};
+#var smug[bag_time] 0;
+#var smug[fetching] 0;
+#NOP -- Seconds after bag1 that a pickup counts as maybe already bagged;
+#var smug[bag_window] 5;
+
+#alias {asmuggleon} {
+    #var smug[on] 1;
+    #echo {<ceb>Smuggle drops:<088> on, world drops and artifacts are smuggled when picked up.};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {smuggle};
+    };
+};
+
+#alias {asmuggleoff} {
+    #var smug[on] 0;
+    #echo {<ceb>Smuggle drops:<088> off.};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {smuggle};
+    };
+};
+
+#NOP -- bag1 calls this so a pickup right after it knows to look in the bags;
+#alias {.smug_bagged} {
+    #format {smug[bag_time]} {%T};
+};
+
+#NOP -- .smug_item <name>: smuggle it, from the bags first if bag1 just ran;
+#alias {.smug_item} {
+    #if {"$smug[on]" != "1" || "$smug[fetching]" == "1"} {
+        #NOP;
+    } {
+        #var smug_key {@worldDropBaseName{%1}};
+        #format smug_now {%T};
+        #math smug_age {$smug_now - $smug[bag_time]};
+        #if {$smug_age <= $smug[bag_window]} {
+            #var smug[fetching] 1;
+            #echo {<ceb>Smuggle drops:<088> $smug_key may be in a bag, getting it back out.};
+            #line substitute variables {#delay {2} {.smug_fetch {$smug_key}}};
+        } {
+            #send {smuggle $smug_key};
+        };
+    };
+};
+
+#NOP -- Bags are got from one at a time, a bag without it just says so;
+#alias {.smug_fetch} {
+    #format smug_bags {%d} {$bagcount};
+    #loop 1 $smug_bags smug_bag {
+        #send {get %1 from bag $smug_bag};
+    };
+    #send {smuggle %1};
+    #delay {3} {#var smug[fetching] 0};
+};
+
+#NOP -- World drops;
+#action {^%* flashes brilliantly when picked up!$} {
+    #var smug_name {@worldDropBaseName{%1}};
+    #regex {$smug_name} {{(?i)^(?:$worldDropNames)}} {
+        .smug_item {%1};
+    };
+};
+
+#NOP -- Artifacts. Made after artifacts.tin has built artifactNames;
+#alias {.smug_artifact_actions} {
+    #class {char_smuggle_art} {kill};
+    #class {char_smuggle_art} {open};
+    #line substitute variables {#action {^{(?i)((?:(?:a|an|the) )?(?:$artifactNames)(?: [(<\[][^:]*)?): Ok\.$}} {.smug_artifact {%%2} {ok}} {1}};
+    #line substitute variables {#action {^{(?i)((?:(?:a|an|the) )?(?:$artifactNames)(?: [(<\[][^:]*)?): Taken\.$}} {.smug_artifact {%%2} {taken}} {1}};
+    #class {char_smuggle_art} {close};
+};
+
+#alias {.smug_artifact} {
+    #var smug_guild {};
+    #foreach {*artifactTable[]} {smug_ix} {
+        #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$artifactTable[$smug_ix][pattern])}} {
+            #format smug_guild {%l} {$artifactTable[$smug_ix][guild]};
+        };
+    };
+    #if {"$smug_guild" != "$guild"} {
+        .smug_item {%1};
+    };
+    #NOP -- What artifacts_watch would have done with the Ok line. Last and on a delay, since its #return;
+    #NOP -- would change how the rest of this alias looks up variables;
+    #if {"%2" == "ok" && "$toggles[artifacts]" == "1"} {
+        #delay {0} {.artifactSeen {%1} {0}};
+    };
+};
+
+#class {char_smuggle} {close};
+
+#if {&artifactNames} {
+    .smug_artifact_actions;
+};
