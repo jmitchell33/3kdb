@@ -29,16 +29,50 @@
 #script {_3kpiTmp} {mkdir -p '$_3kpiDir'};
 #format _3kpiTab {%a} {9};
 
-#NOP -- _3kpiSend <endpoint>: posts the fields in the apiPost table to that 3kpi endpoint (room, monster, item), then clears the table;
-#alias _3kpiSend {
-    #format _3kpiFile {$_3kpiDir/post-%U.txt};
+#var _3kpiBatch {};
+#var _3kpiSeq 0;
+#var _3kpiLooking 0;
+#var _3kpiMobsPosted 0;
+
+#NOP -- Things that show in a room like items but are spell and fight effects, so they're never posted to 3kpi;
+#NOP -- Each is matched against the whole cleaned item name, and %* matches anything (the monster's name, say);
+#NOP -- Add a line to skip more;
+#list _3kpiSkipItems clear;
+#list _3kpiSkipItems add {An unkindness of dark ravens};
+#list _3kpiSkipItems add {A cloud of noxious vapors surrounding %*};
+#list _3kpiSkipItems add {A pool of blood beneath %*};
+#list _3kpiSkipItems add {A swirling vortex of lightning};
+#list _3kpiSkipItems add {Rift to a nether plane of %*};
+#list _3kpiSkipItems add {Acid rain};
+#NOP -- The old apiPostAll left a ticker running forever, so stop it if this is a reload;
+#unticker {checkPost};
+
+#NOP -- _3kpiStage <endpoint>: writes the fields in the apiPost table to a temp file for that endpoint (room, monster, item),;
+#NOP -- adds it to the batch and clears the table. _3kpiFlush then posts the whole batch in the order it was staged,;
+#NOP -- so a room goes before the items on its floor, and a monster before the items it carries (they link to it);
+#alias _3kpiStage {
+    #math _3kpiSeq {$_3kpiSeq + 1};
+    #format _3kpiFile {$_3kpiDir/post-%U-$_3kpiSeq.txt};
     #foreach {*apiPost[]} {_3kpiKey} {
         #var _3kpiVal {$apiPost[$_3kpiKey]};
         #replace _3kpiVal {$_3kpiTab} { };
         #line log {$_3kpiFile} {$_3kpiKey$_3kpiTab$_3kpiVal};
     };
-    #system {python3 scripts/3kpiPost.py %1 '$_3kpiFile' >> '$_3kpiDir/3kpiPost.log' 2>&1 &};
+    #var _3kpiBatch {$_3kpiBatch %1 '$_3kpiFile'};
     #unvar apiPost;
+};
+
+#alias _3kpiFlush {
+    #if {"$_3kpiBatch" != ""} {
+        #system {python3 scripts/3kpiPost.py $_3kpiBatch >> '$_3kpiDir/3kpiPost.log' 2>&1 &};
+    };
+    #var _3kpiBatch {};
+};
+
+#NOP -- _3kpiSend <endpoint>: posts the fields in the apiPost table on their own;
+#alias _3kpiSend {
+    _3kpiStage %1;
+    _3kpiFlush;
 };
 
 #alias jsonFormatRoom {
@@ -59,23 +93,30 @@
     #var apiPost[room_exits] {$room_exits};
 };
 
-#NOP -- This is used by feeding the item short received in the room;
+#NOP -- This is used by feeding the item line received in the room, like -w-A sword with a count of 2;
+#NOP -- Pass the line without braces around it. This reads %0, and %0 keeps any braces it's given;
 #alias jsonFormatRoomItem {
     #unvar apiPost;
     #map get roomvnum roomID;
     #map get roomarea parent_area;
     #local parent_area @sanitizePayload{$parent_area};
-    #local short @sanitizePayload{%0};
-    #replace short {_w_} {};
-    #replace short {_a_} {};
-    #replace short {_i_} {};
-    #replace short {_o_} {};
-    #format itemType {%.3s} {%0};
-    #regex {$itemType} {-%w-} {#var itemType &1};
+    #NOP -- Plain variables here, not #local: #regex and #replace didn't change the #local copy, so the name went up uncleaned;
+    #var _3kpiShort @sanitizePayload{%0};
+    #var _3kpiType {};
+    #NOP -- The -w- at the start is the type (w, a, i or o), not part of the name;
+    #regex {$_3kpiShort} {^-%w-%*} {#var _3kpiType {&1};#var _3kpiShort {&2}};
+    #NOP -- Drop the count in braces and the closing period, the way room.tin cleans item_long;
+    #replace _3kpiShort { \\x7B%*} {};
+    #regex {$_3kpiShort} {^%*.$} {#var _3kpiShort {&1}};
+    #NOP -- _3kpiSkip is 1 when the name is on the skip list, then the caller doesn't post it;
+    #var _3kpiSkip 0;
+    #foreach {$_3kpiSkipItems[%*]} {_3kpiPat} {
+        #regex {$_3kpiShort} {^$_3kpiPat$} {#var _3kpiSkip 1};
+    };
     #var apiPost[roomID] {$roomID};
     #var apiPost[parent_area] {$parent_area};
-    #var apiPost[short] {$short};
-    #var apiPost[type] {$itemType};
+    #var apiPost[short] {$_3kpiShort};
+    #var apiPost[type] {$_3kpiType};
 };
 
 #NOP -- This is used by feeding the monster short received in the room;
@@ -105,54 +146,362 @@
     #unvar apiPost[desc];
 };
 
-#NOP -- The format and the post happen together after the look, so when several monsters post at once each;
-#NOP -- one sends its own short and not the last monster's;
-#alias apiPostMonster {
-    .lookAtMob %0;
-    #delay 1 {
-        jsonFormatMonster %0;
-        #echo {Posting monster to 3kpi...};
-        _3kpiSend monster;
+#NOP -- An item a monster is carrying, from its look. %1 the monster's short, %2 the item type (w, a, i, o), %3 the item;
+#alias jsonFormatMobItem {
+    #unvar apiPost;
+    #map get roomvnum roomID;
+    #map get roomarea parent_area;
+    #local parent_area @sanitizePayload{$parent_area};
+    #local monster @sanitizePayload{%1};
+    #var _3kpiShort @sanitizePayload{%3};
+    #format _3kpiShort {%p} {$_3kpiShort};
+    #NOP -- The carried list can show a leading underscore, a count in braces and a closing period, none part of the name;
+    #regex {$_3kpiShort} {^_%*} {#var _3kpiShort {&1}};
+    #replace _3kpiShort { \\x7B%*} {};
+    #regex {$_3kpiShort} {^%*.$} {#var _3kpiShort {&1}};
+    #var apiPost[roomID] {$roomID};
+    #var apiPost[parent_area] {$parent_area};
+    #var apiPost[monster_short] {$monster};
+    #var apiPost[short] {$_3kpiShort};
+    #var apiPost[type] {%2};
+};
+
+#NOP -- Monsters are examined one at a time, so each one's lines are captured on their own. Sending every look at once;
+#NOP -- (the old way) mixed their lines together, and every monster in the room was posted with the first one's description;
+#NOP -- _3kpiMobQueue holds the monsters still to do. Each entry has its name from the room list, pos (its place in;
+#NOP -- room mobs), copies (how many of it are in the room), and either a target typed by hand or cands, the words of;
+#NOP -- its name to try as the keyword. When a word misses, the next one is tried, so A turkey pecking at the ground;
+#NOP -- tries ground and then turkey, with a number when other monsters before it share the word, like turkey 2;
+
+#NOP -- The lines that end a monster's description, its health. A health line also ends a look at the wrong monster;
+#list _3kpiHealthLines clear;
+#list _3kpiHealthLines add {%* must be on drugs to look that healthy.};
+#list _3kpiHealthLines add {%* is in perfect health.};
+#list _3kpiHealthLines add {%* has a few scratches and bruises.};
+#list _3kpiHealthLines add {%* is bleeding from numerous wounds.};
+#list _3kpiHealthLines add {%* is destined for the emergency ward.};
+#list _3kpiHealthLines add {%* is waiting for Death to take %* into his arms.};
+
+#alias _3kpiNextMob {
+    #undelay {_3kpiMobGuard};
+    #if {&_3kpiMobQueue[] == 0} {
+        #var _3kpiLooking 0;
+        #if {$_3kpiMobsPosted > 0} {#echo {3kpi: posted $_3kpiMobsPosted monster(s) from this room}};
+        #return;
+    };
+    #NOP -- An examine from another room would see the wrong monsters, so stop if we've moved;
+    #map get roomvnum _3kpiHere;
+    #if {"$_3kpiHere" != "$_3kpiMobRoom"} {
+        #echo {3kpi: left the room, &_3kpiMobQueue[] monster(s) not posted};
+        #list _3kpiMobQueue clear;
+        #var _3kpiLooking 0;
+        #return;
+    };
+    #var _3kpiMob {$_3kpiMobQueue[1]};
+    #list _3kpiMobQueue delete 1;
+    #if {"$_3kpiMob[target]" == ""} {
+        #var _3kpiWord {$_3kpiMob[cands][1]};
+        _3kpiOrdinal $_3kpiWord $_3kpiMob[pos];
+        #if {$_3kpiOrd == 1} {#var _3kpiMob[tgt] {$_3kpiWord}} {#var _3kpiMob[tgt] {$_3kpiWord $_3kpiOrd}};
+    } {
+        #var _3kpiMob[tgt] {$_3kpiMob[target]};
+    };
+    #var _3kpiLooking 1;
+    _3kpiLook;
+    #NOP -- No answer in 6 seconds (lag, a disconnect) counts as a miss. It only acts if this look is still waiting;
+    #delay {_3kpiMobGuard} {#if {$_3kpiLooking} {_3kpiCapFail}} {6};
+};
+
+#NOP -- _3kpiOrdinal <word> <pos>: which one of that word the monster at pos is, counting the monsters before it in the;
+#NOP -- room list with the word in their name. Sets _3kpiOrd;
+#alias _3kpiOrdinal {
+    #var _3kpiOrd 1;
+    #if {%2 > 1} {
+        #math _3kpiUpTo {%2 - 1};
+        #loop 1 $_3kpiUpTo _3kpiK {
+            #format _3kpiLow {%l} {$room[mobs][$_3kpiK][name]};
+            #regex {$_3kpiLow} {{^|[^a-z]}%1{[^a-z]|$}} {#math _3kpiOrd {$_3kpiOrd + 1}};
+        };
     };
 };
 
-#alias apiPostItem {
-    jsonFormatItem;
-    #echo {Posting item to 3kpi...};
-    _3kpiSend item;
+#NOP -- _3kpiLook: examine the monster in _3kpiMob. The capture skips lines (combat and the like) until the one with the;
+#NOP -- monster's name, keeps the description after it, stops at the health line, then takes the carried list if one;
+#NOP -- follows. It doesn't wait for a prompt. state is name, then desc, then after, then items;
+#alias _3kpiLook {
+    #var _3kpiCap[state] name;
+    #var _3kpiCap[desc] {};
+    #list _3kpiCap[items] clear;
+    #format _3kpiCap[want] {%l} {$_3kpiMob[name]};
+    #format _3kpiCap[key] {%l} {$_3kpiMob[key]};
+    #class {_3kpiCapture} {kill};
+    #class {_3kpiCapture} {open};
+    #event {PROCESSED LINE} {
+        #format _3kpiCapLine {%p} {%%1};
+        _3kpiCapLine;
+    };
+    #class {_3kpiCapture} {close};
+    #send {examine $_3kpiMob[tgt]};
 };
 
+#NOP -- _3kpiCleanName: the line in _3kpiCapLine without a tag like wounded in brackets or a closing period, into;
+#NOP -- _3kpiClean, and in lower case into _3kpiLow;
+#alias _3kpiCleanName {
+    #var _3kpiClean {$_3kpiCapLine};
+    #replace _3kpiClean { \[%*\]%*} {};
+    #regex {$_3kpiClean} {^%*.$} {#var _3kpiClean {&1}};
+    #format _3kpiLow {%l} {$_3kpiClean};
+};
+
+#alias _3kpiCapLine {
+    #var _3kpiHealth 0;
+    #foreach {$_3kpiHealthLines[%*]} {_3kpiPat} {
+        #regex {$_3kpiCapLine} {^$_3kpiPat$} {#var _3kpiHealth 1};
+    };
+
+    #if {"$_3kpiCap[state]" == "name"} {
+        #NOP -- Not there, or a health line before the right name (it examined a different monster): a miss;
+        #var _3kpiMiss $_3kpiHealth;
+        #regex {$_3kpiCapLine} {^That is not here or it is uninteresting} {#var _3kpiMiss 1};
+        #if {$_3kpiMiss} {_3kpiCapFail;#return};
+        _3kpiCleanName;
+        #if {"$_3kpiCap[want]" != ""} {
+            #if {"$_3kpiLow" == "$_3kpiCap[want]"} {#var _3kpiCap[state] desc};
+        } {
+            #NOP -- Typed by hand for a monster not in the room list: the first line with the keyword is its name;
+            #regex {$_3kpiLow} {{^|[^a-z]}$_3kpiCap[key]{[^a-z]|$}} {
+                #var _3kpiCap[state] desc;
+                #var _3kpiMob[name] {$_3kpiClean};
+            };
+        };
+        #return;
+    };
+
+    #if {"$_3kpiCap[state]" == "desc"} {
+        #if {$_3kpiHealth} {
+            #var _3kpiCap[state] after;
+            #NOP -- If no carried list follows, finish once the lines stop;
+            #delay {_3kpiCapEnd} {_3kpiCapDone} {1.5};
+        } {
+            #var _3kpiCap[desc] {$_3kpiCap[desc] $_3kpiCapLine};
+        };
+        #return;
+    };
+
+    #NOP -- After the health line: a carried list, or else the examine is over;
+    #var _3kpiMore 0;
+    #regex {$_3kpiCapLine} {%* is carrying:} {#var _3kpiCap[state] items;#var _3kpiMore 1};
+    #if {"$_3kpiCap[state]" == "items" && !$_3kpiMore} {
+        #regex {$_3kpiCapLine} {-%w-%*} {
+            #list _3kpiCap[items] add {{{type} {&1} {name} {&2}}};
+            #var _3kpiMore 1;
+        };
+    };
+    #if {!$_3kpiMore} {_3kpiCapDone};
+};
+
+#NOP -- The examine missed. Try the next word of the name if there is one, or give up on this monster;
+#alias _3kpiCapFail {
+    #undelay {_3kpiMobGuard};
+    #undelay {_3kpiCapEnd};
+    #class {_3kpiCapture} {kill};
+    #if {!$_3kpiLooking} {#return};
+    #var _3kpiLooking 0;
+    #if {&_3kpiMob[cands][] > 1} {
+        #list _3kpiMob[cands] delete 1;
+        #list _3kpiMobQueue insert 1 {$_3kpiMob};
+    } {
+        #echo {3kpi: couldn't find $_3kpiMob[name] to examine (last tried $_3kpiMob[tgt]), not posted};
+    };
+    #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
+};
+
+#NOP -- The examine worked: post the monster, with what it carries, then go on to the next;
+#alias _3kpiCapDone {
+    #undelay {_3kpiMobGuard};
+    #undelay {_3kpiCapEnd};
+    #class {_3kpiCapture} {kill};
+    #if {!$_3kpiLooking} {#return};
+    #var _3kpiLooking 0;
+    #format mob[desc] {%p} {$_3kpiCap[desc]};
+    jsonFormatMonster $_3kpiMob[name];
+    #var apiPost[copies] {$_3kpiMob[copies]};
+    _3kpiStage monster;
+    #if {&_3kpiCap[items][] > 0} {
+        #loop 1 &_3kpiCap[items][] _3kpiJ {
+            jsonFormatMobItem {$_3kpiMob[name]} {$_3kpiCap[items][$_3kpiJ][type]} {$_3kpiCap[items][$_3kpiJ][name]};
+            _3kpiStage item;
+        };
+    };
+    _3kpiFlush;
+    #math _3kpiMobsPosted {$_3kpiMobsPosted + 1};
+    #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
+};
+
+#NOP -- _3kpiNameFor <keyword> [number]: finds that monster's name in the room list, the first one with the keyword as a;
+#NOP -- word in its name, or the numbered one (turkey 2 is the second). Sets _3kpiFoundName, empty if there's no match;
+#alias _3kpiNameFor {
+    #var _3kpiFoundName {};
+    #format _3kpiWant {%l} {%1};
+    #var _3kpiNth {%2};
+    #if {"$_3kpiNth" == ""} {#var _3kpiNth 1};
+    #var _3kpiCount 0;
+    #if {&room[mobs][] > 0} {
+        #loop 1 &room[mobs][] _3kpiI {
+            #if {"$_3kpiFoundName" == ""} {
+                #format _3kpiLower {%l} {$room[mobs][$_3kpiI][name]};
+                #var _3kpiHit 0;
+                #regex {$_3kpiLower} {{^|[^a-z]}$_3kpiWant{[^a-z]|$}} {#var _3kpiHit 1};
+                #if {$_3kpiHit} {
+                    #math _3kpiCount {$_3kpiCount + 1};
+                    #if {$_3kpiCount == $_3kpiNth} {#var _3kpiFoundName {$room[mobs][$_3kpiI][name]}};
+                };
+            };
+        };
+    };
+};
+
+#NOP -- _3kpiCopies <name>: how many monsters in the room list have exactly that name. Sets _3kpiCopyCount;
+#alias _3kpiCopies {
+    #var _3kpiCopyCount 0;
+    #if {&room[mobs][] > 0} {
+        #loop 1 &room[mobs][] _3kpiK {
+            #if {"$room[mobs][$_3kpiK][name]" == "%0"} {#math _3kpiCopyCount {$_3kpiCopyCount + 1}};
+        };
+    };
+};
+
+#NOP -- apiPostMob is a shorter name for apiPostMonster;
+#alias apiPostMob {apiPostMonster %0};
+
+#NOP -- apiPostMonster <keyword> [number]: examine that monster and post it, for example apiPostMonster turkey 2;
+#NOP -- The examine goes to exactly what you type. The name posted is that monster's name from the room list, or the;
+#NOP -- first line with the keyword if it isn't in the list. Nothing is posted if the examine misses;
+#alias apiPostMonster {
+    #if {"%1" == ""} {
+        #echo {Usage: apiPostMonster <keyword> [number], for example apiPostMonster turkey or apiPostMonster turkey 2};
+        #return;
+    };
+    #list _3kpiMobQueue clear;
+    #map get roomvnum _3kpiMobRoom;
+    #var _3kpiMobsPosted 0;
+    _3kpiNameFor {%1} {%2};
+    #if {"$_3kpiFoundName" == ""} {
+        #echo {3kpi: no %0 in the room list, the first line naming %1 will be the name};
+        #var _3kpiCopyCount 1;
+    } {
+        #echo {3kpi: examining %0 ($_3kpiFoundName)};
+        _3kpiCopies $_3kpiFoundName;
+    };
+    #list _3kpiMobQueue add {{{name} {$_3kpiFoundName} {key} {%1} {target} {%0} {pos} {0} {copies} {$_3kpiCopyCount}}};
+    _3kpiNextMob;
+};
+
+#NOP -- _3kpiWords <pos>: the words to try as the keyword for the monster at pos, into _3kpiCands. Its autoName (the;
+#NOP -- last word, the bot's choice) first, then the other words from last to first. Small words, words ending in ing;
+#NOP -- and words with anything but letters are left out, so A turkey pecking at the ground gives ground and turkey;
+#alias _3kpiWords {
+    #list _3kpiCands clear;
+    #format _3kpiW {%l} {$room[mobs][%1][autoName]};
+    #if {"$_3kpiW" != ""} {#list _3kpiCands add {$_3kpiW}};
+    #format _3kpiTmpW {%l} {$room[mobs][%1][name]};
+    #replace _3kpiTmpW { \[%*\]%*} {};
+    #replace _3kpiTmpW { \(%*\)%*} {};
+    #list _3kpiTmpW explode { };
+    #if {&_3kpiTmpW[] > 0} {
+        #loop &_3kpiTmpW[] 1 _3kpiK {
+            #var _3kpiW {$_3kpiTmpW[$_3kpiK]};
+            #regex {$_3kpiW} {^%*{,|\.|!}$} {#var _3kpiW {&1}};
+            #format _3kpiLen {%L} {$_3kpiW};
+            #var _3kpiOk 1;
+            #if {$_3kpiLen < 3} {#var _3kpiOk 0};
+            #regex {$_3kpiW} {^{the|and|for|but|not|are|was|has|who|out|off|all|any|you|one|two|from|with|its|his|her|their|some|this|that|into|onto|over|near}$} {#var _3kpiOk 0};
+            #regex {$_3kpiW} {ing$} {#var _3kpiOk 0};
+            #regex {$_3kpiW} {{[^a-z]}} {#var _3kpiOk 0};
+            #if {$_3kpiOk && &_3kpiCands[] > 0} {
+                #loop 1 &_3kpiCands[] _3kpiJ {
+                    #if {"$_3kpiCands[$_3kpiJ]" == "$_3kpiW"} {#var _3kpiOk 0};
+                };
+            };
+            #if {$_3kpiOk} {#list _3kpiCands add {$_3kpiW}};
+        };
+    };
+};
+
+#NOP -- One examine per monster name in the room. Copies of a monster are one record on 3kpi anyway, so the second;
+#NOP -- zombie isn't examined, but how many there were is sent along as copies;
+#alias _3kpiQueueMobs {
+    #list _3kpiMobQueue clear;
+    #map get roomvnum _3kpiMobRoom;
+    #var _3kpiMobsPosted 0;
+    #if {&room[mobs][] > 0} {
+        #loop 1 &room[mobs][] _3kpiI {
+            #var _3kpiName {$room[mobs][$_3kpiI][name]};
+            #var _3kpiDup 0;
+            #if {&_3kpiMobQueue[] > 0} {
+                #loop 1 &_3kpiMobQueue[] _3kpiJ {
+                    #if {"$_3kpiMobQueue[$_3kpiJ][name]" == "$_3kpiName"} {#var _3kpiDup 1};
+                };
+            };
+            #if {!$_3kpiDup} {
+                _3kpiWords $_3kpiI;
+                _3kpiCopies $_3kpiName;
+                #if {&_3kpiCands[] > 0} {
+                    #list _3kpiMobQueue add {{{name} {$_3kpiName} {key} {} {target} {} {pos} {$_3kpiI} {copies} {$_3kpiCopyCount} {cands} {$_3kpiCands}}};
+                };
+            };
+        };
+    };
+};
+
+#NOP -- apiPostRoomItem <item line>: posts one item seen in the room, unless it's on the skip list;
 #alias apiPostRoomItem {
     jsonFormatRoomItem %0;
-    #echo {Posting item to 3kpi...};
-    _3kpiSend item;
+    #if {$_3kpiSkip} {
+        #unvar apiPost;
+        #echo {3kpi: $_3kpiShort is on the skip list, not posted};
+    } {
+        #echo {Posting item to 3kpi...};
+        _3kpiSend item;
+    };
 };
 
+#NOP -- apiPostRoom: posts the room you're in, from the map;
 #alias apiPostRoom {
     jsonFormatRoom;
     #echo {Posting room to 3kpi...};
     _3kpiSend room;
 };
 
+#NOP -- Posts the room, the items on its floor, then each monster (with what it carries) as its look comes back;
+#NOP -- Floor items go as apiPostRoomItem does it, the short and type from the room line. The old code sent them through;
+#NOP -- apiPostItem, which ignores its argument and posts the last item looked at;
 #alias apiPostAll {
-    apiPostRoom;
-    #var postMobs 1;
-    #var postItems 1;
-    #var postAll 1;
-    #if {&room[mobs][] > 0} {
-        #loop 1 &room[mobs][] i {
-            apiPostMonster $room[mobs][$i][name];
-            #if {&room[mobs][$i][items][] > 0} {
-                #loop 1 &room[mobs][$i][items][] j {
-                    apiPostItem $room[mobs][$i][items][$j][name];
+    jsonFormatRoom;
+    _3kpiStage room;
+    #NOP -- room[items] can list a line twice (a look shows the room again without clearing it), so each line goes once;
+    #list _3kpiFloorSent clear;
+    #if {&room[items][] > 0} {
+        #loop 1 &room[items][] _3kpiI {
+            #var _3kpiDup 0;
+            #if {&_3kpiFloorSent[] > 0} {
+                #loop 1 &_3kpiFloorSent[] _3kpiJ {
+                    #if {"$_3kpiFloorSent[$_3kpiJ]" == "$room[items][$_3kpiI]"} {#var _3kpiDup 1};
                 };
+            };
+            #if {!$_3kpiDup} {
+                #list _3kpiFloorSent add {$room[items][$_3kpiI]};
+                jsonFormatRoomItem $room[items][$_3kpiI];
+                #if {$_3kpiSkip} {#unvar apiPost} {_3kpiStage item};
             };
         };
     };
-    #if {&room[items][] > 0} {
-        #loop 1 &room[items][] i {apiPostItem $room[items][$i];};
-    };
-    #ticker checkPost {#if !$postAll {#echo {ALL POSTED}}} {1};
+    _3kpiFlush;
+    #echo {Posting room to 3kpi...};
+    _3kpiQueueMobs;
+    #NOP -- apiPostAll runs from the room's prompt action, so start the looks a moment later. Started right away, the;
+    #NOP -- first look's prompt action could catch the prompt line still being handled, before the look is answered;
+    #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
 };
 
 #alias apiPostEternal {
@@ -161,12 +510,13 @@
     #echo {Posting $user eternal powers to 3kdb in 3 seconds...};
     #delay 3 {
         #script {apiPostEternalResult} {python3 scripts/3kpiConnector.py $endpoint $apiPayload 2>&1};
-        #echo {3kpi response: $apiPostEternalResult};
+        #NOP -- #script returns a list of the lines printed, the reply is the first;
+        #echo {3kpi response: $apiPostEternalResult[1]};
     };
 };
 
+#NOP -- Builds apiSatchel from craft[satchel], so update_satchel has to have finished first (apiPostSatchel waits for it);
 #alias jsonFormatSatchel {
-    update_satchel;
     #list apiSatchel clear;
     #foreach $craft[satchel][%*] index {
         #var apiComponentName $index[name];
@@ -189,18 +539,137 @@
     };
 };
 
+#NOP -- apiPostSatchel posts craft[satchel], the satchel from the last stashlist, right away. Only if it's empty, or;
+#NOP -- with apiPostSatchel fresh, does it run update_satchel first and wait for the list to come back;
+#NOP -- update_satchel fills craft[satchel] when the last line of the list arrives. Only one action fires on a line, so an;
+#NOP -- action of our own on that line would never run. Instead craft[satchel] is cleared and checked every half second;
+#NOP -- until update_satchel has filled it, for up to 10 seconds;
 #alias apiPostSatchel {
+    #if {&craft[satchel][] > 0 && "%1" != "fresh"} {
+        _3kpiSendSatchel;
+        #return;
+    };
+    #unvar craft[satchel];
+    update_satchel;
+    #var _3kpiSatchelTries 0;
+    #ticker {_3kpiSatchelPoll} {
+        #math _3kpiSatchelTries {$_3kpiSatchelTries + 1};
+        #if {&craft[satchel][] > 0} {
+            #unticker {_3kpiSatchelPoll};
+            _3kpiSendSatchel;
+        } {
+            #if {$_3kpiSatchelTries >= 20} {
+                #unticker {_3kpiSatchelPoll};
+                #echo {3kpi: the satchel list never came back, or the satchel is empty, not posted};
+            };
+        };
+    } {0.5};
+};
+
+#alias _3kpiSendSatchel {
     jsonFormatSatchel;
-    #echo {Posting $user satchel to 3kdb (&apiSatchel[] items)...};
-    #delay 1 {
-        #var apiSatchelPayload {};
+    #echo {Posting $user satchel to 3kpi (&apiSatchel[] entries)...};
+    #var apiSatchelPayload {};
+    #if {&apiSatchel[] > 0} {
         #loop 1 &apiSatchel[] item {
             #if {$item > 1} {#cat apiSatchelPayload {~}};
             #cat apiSatchelPayload {$apiSatchel[$item]};
         };
-        #script {apiSatchelResult} {python3 scripts/3kpiConnector_crafting.py https://www.3kpi.icu/api/satchel/ $apiSatchelPayload 2>&1};
-        #echo {3kpi satchel response: $apiSatchelResult};
     };
+    #script {apiSatchelResult} {python3 scripts/3kpiConnector_crafting.py https://www.3kpi.icu/api/satchel/ $apiSatchelPayload 2>&1};
+    #NOP -- #script returns a list of the lines printed, the reply is the first. After it comes one SKIPPED line per;
+    #NOP -- name 3kpi doesn't have as a component, kept in _3kpiSatchelSkipped for apiPostComponents;
+    #echo {3kpi satchel response: $apiSatchelResult[1]};
+    #list _3kpiSatchelSkipped clear;
+    #if {&apiSatchelResult[] > 1} {
+        #loop 2 &apiSatchelResult[] _3kpiI {
+            #regex {$apiSatchelResult[$_3kpiI]} {^SKIPPED %*} {#list _3kpiSatchelSkipped add {&1}};
+        };
+    };
+    #if {&_3kpiSatchelSkipped[] > 0} {
+        #echo {3kpi: &_3kpiSatchelSkipped[] skipped, not components on 3kpi yet. apiPostComponents adds them};
+    };
+};
+
+#NOP -- apiPostComponent <name>: unstash one, examine it, stash it back, and add it to 3kpi as a crafting component with;
+#NOP -- its Minimum Skill and Trivial Skill as the min and max level. apiPostComponents does it for every name the last;
+#NOP -- apiPostSatchel skipped, one at a time;
+#alias apiPostComponent {
+    #if {"%0" == ""} {
+        #echo {Usage: apiPostComponent <name>, for example apiPostComponent fava bean};
+        #return;
+    };
+    #list _3kpiCompQueue clear;
+    #list _3kpiCompQueue add {%0};
+    _3kpiNextComp;
+};
+
+#alias apiPostComponents {
+    #if {&_3kpiSatchelSkipped[] == 0} {
+        #echo {3kpi: nothing skipped to add. Run apiPostSatchel first};
+        #return;
+    };
+    #list _3kpiCompQueue clear;
+    #loop 1 &_3kpiSatchelSkipped[] _3kpiI {#list _3kpiCompQueue add {$_3kpiSatchelSkipped[$_3kpiI]}};
+    #echo {3kpi: adding &_3kpiCompQueue[] components, one at a time};
+    _3kpiNextComp;
+};
+
+#alias _3kpiNextComp {
+    #undelay {_3kpiCompGuard};
+    #if {&_3kpiCompQueue[] == 0} {
+        #echo {3kpi: components done. apiPostSatchel again to send them};
+        #return;
+    };
+    #var _3kpiComp[name] {$_3kpiCompQueue[1]};
+    #list _3kpiCompQueue delete 1;
+    #var _3kpiComp[type] {};
+    #var _3kpiComp[min] {};
+    #var _3kpiComp[max] {};
+    #var _3kpiComp[busy] 1;
+    #class {_3kpiCompCapture} {kill};
+    #class {_3kpiCompCapture} {open};
+    #event {PROCESSED LINE} {
+        #format _3kpiCompLine {%p} {%%1};
+        _3kpiCompLine;
+    };
+    #class {_3kpiCompCapture} {close};
+    #send {unstash $_3kpiComp[name]};
+    #send {examine $_3kpiComp[name]};
+    #NOP -- No Trivial Skill line in 8 seconds and it gives up on this one, and still stashes it back;
+    #delay {_3kpiCompGuard} {#if {$_3kpiComp[busy]} {_3kpiCompFinish}} {8};
+};
+
+#alias _3kpiCompLine {
+    #regex {$_3kpiCompLine} {^Type: %*$} {#var _3kpiComp[type] {&1}};
+    #regex {$_3kpiCompLine} {^Minimum Skill: %d$} {#var _3kpiComp[min] {&1}};
+    #regex {$_3kpiCompLine} {^Trivial Skill: %d$} {
+        #var _3kpiComp[max] {&1};
+        _3kpiCompFinish;
+    };
+};
+
+#alias _3kpiCompFinish {
+    #undelay {_3kpiCompGuard};
+    #class {_3kpiCompCapture} {kill};
+    #if {!$_3kpiComp[busy]} {#return};
+    #var _3kpiComp[busy] 0;
+    #NOP -- Back in the satchel whether or not the examine worked;
+    #send {stash $_3kpiComp[name]};
+    #if {"$_3kpiComp[min]" != "" && "$_3kpiComp[max]" != ""} {
+        #NOP -- The Type line is the component's own name, the server stores it lower case without apostrophes;
+        #var _3kpiCompName {$_3kpiComp[type]};
+        #if {"$_3kpiCompName" == ""} {#var _3kpiCompName {$_3kpiComp[name]}};
+        #unvar apiPost;
+        #var apiPost[component_name] {$_3kpiCompName};
+        #var apiPost[min_level] {$_3kpiComp[min]};
+        #var apiPost[max_level] {$_3kpiComp[max]};
+        _3kpiSend crafting_components;
+        #echo {3kpi: $_3kpiCompName is minimum $_3kpiComp[min], trivial $_3kpiComp[max], posted};
+    } {
+        #echo {3kpi: couldn't read the skill levels for $_3kpiComp[name], not posted};
+    };
+    #delay {_3kpiCompNext} {_3kpiNextComp} {1};
 };
 
 
@@ -457,6 +926,548 @@
         };
     };
     #class {tmpCapture} {close};
+};
+
+#NOP -- apiPostCharacter: runs score, gs, stats, eq and i, and posts them to 3kpi as one character record, shown on;
+#NOP -- the character's page. Score is read by modules/score/score.tin, into my[score] and score_live, and those are;
+#NOP -- sent. gs, stats, eq and i are captured here;
+#NOP -- The lines of each block go up as they are (stats_1, eq_1, inv_1 and so on) and 3kpi reads them. A line that;
+#NOP -- doesn't fit the block it's in (a combat line, say) is left out. Equipment and inventory replace what 3kpi had;
+#alias apiPostCharacter {
+    #var _3kpiChar[busy] 1;
+    #var _3kpiChar[state] {};
+    #var _3kpiChar[stats] 0;
+    #var _3kpiChar[eq] 0;
+    #var _3kpiChar[inv] 0;
+    #var _3kpiChar[gs] 0;
+    #var _3kpiCharPrev {};
+    #list _3kpiCharStats clear;
+    #list _3kpiCharEq clear;
+    #list _3kpiCharInv clear;
+    #list _3kpiCharGs clear;
+    #class {_3kpiCharCapture} {kill};
+    #class {_3kpiCharCapture} {open};
+    #event {PROCESSED LINE} {
+        #format _3kpiCharRaw {%s} {%%1};
+        #format _3kpiCharLine {%p} {$_3kpiCharRaw};
+        _3kpiCharLine;
+        #var _3kpiCharPrev {$_3kpiCharLine};
+    };
+    #class {_3kpiCharCapture} {close};
+    #echo {3kpi: reading score, guild score, stats, eq and inventory for $user...};
+    #NOP -- The score alias, so score.tin sets up its title line reader first;
+    score;
+    #send {gs};
+    #send {stats};
+    #send {eq};
+    #send {i};
+    #NOP -- Post whatever has come back after 12 seconds, even if a block never finished;
+    #delay {_3kpiCharGuard} {#if {$_3kpiChar[busy]} {_3kpiCharFinish}} {12};
+};
+
+#NOP -- The slots eq shows. A line starting with one of these and a colon starts the eq block;
+#var _3kpiEqSlots {Wielded|Head|Around neck|Upper body|Heavy body|Light body|Lower body|On legs|Legs|Arms|Hands|Feet|On fingers|Shield|Other|Magical|Unknown|Cloak|Waist|Neck|Body};
+
+#alias _3kpiCharLine {
+    #NOP -- guild score, between two --=--= borders. Its lines start with -=, others are left out;
+    #if {"$_3kpiChar[state]" == "gs"} {
+        #regex {$_3kpiCharLine} {^--=--=%*} {
+            #list _3kpiCharGs add {$_3kpiCharLine};
+            #var _3kpiChar[state] {};
+            #var _3kpiChar[gs] 1;
+            _3kpiCharCheck;
+            #return;
+        };
+        #regex {$_3kpiCharLine} {^-=%*} {#list _3kpiCharGs add {$_3kpiCharLine}};
+        #return;
+    };
+    #NOP -- stats, from Ability Stats for to the Max SP line;
+    #if {"$_3kpiChar[state]" == "stats"} {
+        #list _3kpiCharStats add {$_3kpiCharLine};
+        #regex {$_3kpiCharLine} {^Max SP%*} {#var _3kpiChar[state] {};#var _3kpiChar[stats] 1;_3kpiCharCheck};
+        #return;
+    };
+    #NOP -- eq, from the first slot line to Resistances. Lines under a slot start with spaces;
+    #if {"$_3kpiChar[state]" == "eq"} {
+        #var _3kpiFits 0;
+        #regex {$_3kpiCharLine} {^{$_3kpiEqSlots}:} {#var _3kpiFits 1};
+        #regex {$_3kpiCharRaw} {^%s} {#var _3kpiFits 1};
+        #regex {$_3kpiCharLine} {^Resistances:} {
+            #list _3kpiCharEq add {$_3kpiCharLine};
+            #var _3kpiChar[state] {};
+            #var _3kpiChar[eq] 1;
+            _3kpiCharCheck;
+            #return;
+        };
+        #if {$_3kpiFits} {#list _3kpiCharEq add {$_3kpiCharLine}};
+        #return;
+    };
+    #NOP -- inventory, from the # Item header to the coins and load lines. Items start with a count, long names wrap;
+    #if {"$_3kpiChar[state]" == "inv"} {
+        #regex {$_3kpiCharLine} {^You are %*} {
+            #list _3kpiCharInv add {$_3kpiCharLine};
+            #var _3kpiChar[state] {};
+            #var _3kpiChar[inv] 1;
+            _3kpiCharCheck;
+            #return;
+        };
+        #var _3kpiFits 0;
+        #regex {$_3kpiCharLine} {^%d %*} {#var _3kpiFits 1};
+        #regex {$_3kpiCharLine} {^-- -%*} {#var _3kpiFits 1};
+        #regex {$_3kpiCharRaw} {^%s%s%s} {#var _3kpiFits 1};
+        #if {$_3kpiFits} {#list _3kpiCharInv add {$_3kpiCharLine}};
+        #return;
+    };
+    #NOP -- Not in a block: does this line start one;
+    #if {!$_3kpiChar[gs]} {
+        #regex {$_3kpiCharLine} {^--=--=%*} {
+            #var _3kpiChar[state] gs;
+            #list _3kpiCharGs add {$_3kpiCharLine};
+            #return;
+        };
+    };
+    #if {!$_3kpiChar[stats]} {
+        #regex {$_3kpiCharLine} {^Ability Stats for %*} {#var _3kpiChar[state] stats;#return};
+    };
+    #if {!$_3kpiChar[eq]} {
+        #regex {$_3kpiCharLine} {^{$_3kpiEqSlots}:} {
+            #var _3kpiChar[state] eq;
+            #list _3kpiCharEq add {$_3kpiCharLine};
+            #return;
+        };
+    };
+    #if {!$_3kpiChar[inv]} {
+        #regex {$_3kpiCharLine} {^# Item$} {#var _3kpiChar[state] inv;#return};
+    };
+};
+
+#NOP -- All four blocks in: post a moment later. Score went first, so score.tin has read it by now;
+#alias _3kpiCharCheck {
+    #if {$_3kpiChar[gs] && $_3kpiChar[stats] && $_3kpiChar[eq] && $_3kpiChar[inv]} {
+        #delay {_3kpiCharPost} {_3kpiCharFinish} {0.5};
+    };
+};
+
+#alias _3kpiCharFinish {
+    #undelay {_3kpiCharGuard};
+    #class {_3kpiCharCapture} {kill};
+    #if {!$_3kpiChar[busy]} {#return};
+    #var _3kpiChar[busy] 0;
+    #unvar apiPost;
+    #var apiPost[name] {$user};
+    #if {&my[score][level]} {
+        #var apiPost[has_score] 1;
+        #foreach {level;level_title;guild;guild_level;status;age;explore;kills;deaths;circle} {_3kpiF} {
+            #var apiPost[$_3kpiF] {$my[score][$_3kpiF]};
+        };
+    };
+    #NOP -- The rest of score, from score.tin's score_live (kept for this session only, never saved);
+    #if {&score_live[updated]} {
+        #foreach {title;exp;money;bank;quests;arch_foe;best_kill;best_solo;hp;hp_max;sp;sp_max;gp;gp_max;hunted_by;wimpy;defense;resistances;you_are_hp;you_are_sp;you_are_gp} {_3kpiF} {
+            #if {&score_live[$_3kpiF]} {#var apiPost[score_$_3kpiF] {$score_live[$_3kpiF]}};
+        };
+    };
+    #if {&_3kpiCharGs[] > 0} {#loop 1 &_3kpiCharGs[] _3kpiI {#var apiPost[gs_$_3kpiI] {$_3kpiCharGs[$_3kpiI]}}};
+    #if {&_3kpiCharStats[] > 0} {#loop 1 &_3kpiCharStats[] _3kpiI {#var apiPost[stats_$_3kpiI] {$_3kpiCharStats[$_3kpiI]}}};
+    #if {&_3kpiCharEq[] > 0} {#loop 1 &_3kpiCharEq[] _3kpiI {#var apiPost[eq_$_3kpiI] {$_3kpiCharEq[$_3kpiI]}}};
+    #if {&_3kpiCharInv[] > 0} {#loop 1 &_3kpiCharInv[] _3kpiI {#var apiPost[inv_$_3kpiI] {$_3kpiCharInv[$_3kpiI]}}};
+    _3kpiSend characters;
+    #echo {3kpi: posted $user (score: $my[score][level_title] $my[score][level], &_3kpiCharGs[] guild score, &_3kpiCharStats[] stat, &_3kpiCharEq[] eq and &_3kpiCharInv[] inventory lines). The reply is in $_3kpiDir/3kpiPost.log};
+};
+
+#NOP -- apiPostItem <item name>: examine an item you have (and lore it, for a bard) and post it to 3kpi, for example;
+#NOP -- apiPostItem Rod of Lordly Might. apiPostEq does it for everything the last apiPostCharacter saw you wearing;
+#NOP -- examine and lore want a keyword, not the whole name. _3kpiItemCands below says which it tries, in what order;
+#NOP -- The right item is known by its name on the first line of the examine;
+#NOP -- That is not here, or a weight line before the right name (another item answered), is a miss. Once examine;
+#NOP -- works, lore goes to the same keyword. Lines within a moment of a block's first line are kept, 3kpi reads them;
+#NOP -- A short name (apiPostItem rod) is looked up in the last eq and inventory. With no name, apiPostItem posts the;
+#NOP -- last .lookAtItem, as it always has;
+
+#NOP -- _3kpiItemKey gives a name to compare. Lower case, no star, no leading the, a or an, and nothing from the;
+#NOP -- first bracket on, so The Rod of Lordly Might and *Rod of Lordly Might (wielded) are the same key;
+#function _3kpiItemKey {
+    #format _3kpiKey {%l} {%0};
+    #format _3kpiKey {%p} {$_3kpiKey};
+    #NOP -- The key stops at the first character that isn't a letter, digit, space or plain punctuation: a tag's;
+    #NOP -- bracket or brace, however TinTin holds the brace, or the =| of a fancy name. Then trailing - and spaces go;
+    #regex {$_3kpiKey} {{^\*?\s*(?:the |a |an )?([a-z0-9' ,.:-]*)}} {#var _3kpiKey {&2}};
+    #regex {$_3kpiKey} {{^(.*?)[\s.,:-]*$}} {#var _3kpiKey {&2}};
+    #return {$_3kpiKey};
+};
+
+#NOP -- _3kpiItemCands <name>: the keywords to try, into _3kpiItemCands, in this order;
+#NOP --   1. a common word in the name (a type like helmet or ring, or a weapon like mace or sword), then numbered;
+#NOP --      (ring, ring 2, ring 3) for when you wear more than one;
+#NOP --   2. if there's none, the last word before the item's first tag, the part in brackets or braces;
+#NOP --      (speedo in Purple Speedo with its extra-tight tag), or the last word when it has no tag, then numbered;
+#NOP --   3. the name up to its first tag without a leading the, its other words (rod in The Rod of Lordly Might), then;
+#NOP --      the usual gear words (gloves finds Gauntlets of Blood). The name check makes sure it's this item that answered;
+#var _3kpiItemTypes {helmet;ring;cloak;armor;armour;breastplate;greaves;shield;boots;gloves;amulet};
+#var _3kpiItemWeapons {axe;bow;dagger;gun;lance;mace;polearm;sword;staff;wand};
+
+#alias _3kpiItemCandAdd {
+    #var _3kpiHave 0;
+    #if {&_3kpiItemCands[] > 0} {
+        #loop 1 &_3kpiItemCands[] _3kpiJ {
+            #if {"$_3kpiItemCands[$_3kpiJ]" == "%0"} {#var _3kpiHave 1};
+        };
+    };
+    #if {!$_3kpiHave} {#list _3kpiItemCands add {%0}};
+};
+
+#NOP -- _3kpiItemWord <word>: a word fit to try, lower case and without a closing comma or period, into _3kpiW;
+#NOP -- Empty when it's short, a small word, or has anything but letters;
+#alias _3kpiItemWord {
+    #format _3kpiW {%l} {%0};
+    #regex {$_3kpiW} {{^(.*?)[,.!]$}} {#var _3kpiW {&2}};
+    #format _3kpiLen {%L} {$_3kpiW};
+    #if {$_3kpiLen < 3} {#var _3kpiW {}};
+    #regex {$_3kpiW} {{^(?:the|and|for|with|from|its|his|her|this|that|into|onto|over|named)$}} {#var _3kpiW {}};
+    #regex {$_3kpiW} {{[^a-z]}} {#var _3kpiW {}};
+};
+
+#alias _3kpiItemCands {
+    #list _3kpiItemCands clear;
+    #NOP -- The name before its first tag. A brace tag is held as \x7B, cut the way room.tin cuts item counts;
+    #var _3kpiTry {%0};
+    #replace _3kpiTry { \\x7B%*} {};
+    #regex {$_3kpiTry} {{^(?:[Tt]he |[Aa]n? )?(.*?)\s*(?:\(|\[|-\(|$)}} {#var _3kpiTry {&2}};
+    #format _3kpiTry {%p} {$_3kpiTry};
+    #var _3kpiWords {$_3kpiTry};
+    #list _3kpiWords explode { };
+
+    #NOP -- 1. Common words in the name;
+    #var _3kpiCommon 0;
+    #foreach {$_3kpiItemTypes;$_3kpiItemWeapons} {_3kpiG} {
+        #if {&_3kpiWords[] > 0} {
+            #loop 1 &_3kpiWords[] _3kpiK {
+                _3kpiItemWord $_3kpiWords[$_3kpiK];
+                #if {"$_3kpiW" == "$_3kpiG"} {
+                    _3kpiItemCandAdd $_3kpiG;
+                    _3kpiItemCandAdd $_3kpiG 2;
+                    _3kpiItemCandAdd $_3kpiG 3;
+                    #var _3kpiCommon 1;
+                };
+            };
+        };
+    };
+
+    #NOP -- 2. No common word: the last word before the tag;
+    #if {!$_3kpiCommon && &_3kpiWords[] > 0} {
+        #var _3kpiLast {};
+        #loop &_3kpiWords[] 1 _3kpiK {
+            #if {"$_3kpiLast" == ""} {
+                _3kpiItemWord $_3kpiWords[$_3kpiK];
+                #var _3kpiLast {$_3kpiW};
+            };
+        };
+        #if {"$_3kpiLast" != ""} {
+            _3kpiItemCandAdd $_3kpiLast;
+            _3kpiItemCandAdd $_3kpiLast 2;
+            _3kpiItemCandAdd $_3kpiLast 3;
+        };
+    };
+
+    #NOP -- 3. The name, its other words, then the usual gear words;
+    #if {"$_3kpiTry" != ""} {_3kpiItemCandAdd $_3kpiTry};
+    #if {&_3kpiWords[] > 0} {
+        #loop 1 &_3kpiWords[] _3kpiK {
+            _3kpiItemWord $_3kpiWords[$_3kpiK];
+            #if {"$_3kpiW" != ""} {_3kpiItemCandAdd $_3kpiW};
+        };
+    };
+    #foreach {$_3kpiItemTypes;necklace} {_3kpiG} {_3kpiItemCandAdd $_3kpiG};
+};
+
+#NOP -- _3kpiResolveItem <what you typed>: when it isn't an item's whole name, find the item from the last;
+#NOP -- apiPostCharacter's eq and inventory whose name has those words, and use that name. Nothing found and one;
+#NOP -- word typed: keyword mode, which tries only that word and takes the first item named with it;
+#alias _3kpiResolveItem {
+    #var _3kpiItem[mode] name;
+    #var _3kpiGiven {%0};
+    #var _3kpiGivenKey {@_3kpiItemKey{$_3kpiGiven}};
+    #list _3kpiKnown clear;
+    #if {&_3kpiCharEq[] > 0} {
+        #loop 1 &_3kpiCharEq[] _3kpiJ {
+            #var _3kpiK {$_3kpiCharEq[$_3kpiJ]};
+            #regex {$_3kpiK} {{^[A-Za-z][A-Za-z ]*?:\s\s+(.*)$}} {#var _3kpiK {&2}};
+            #list _3kpiKnown add {$_3kpiK};
+        };
+    };
+    #if {&_3kpiCharInv[] > 0} {
+        #loop 1 &_3kpiCharInv[] _3kpiJ {
+            #var _3kpiK {$_3kpiCharInv[$_3kpiJ]};
+            #regex {$_3kpiK} {{^\d+\s+(.*)$}} {#list _3kpiKnown add {&2}};
+        };
+    };
+    #var _3kpiFound {};
+    #if {&_3kpiKnown[] > 0} {
+        #loop 1 &_3kpiKnown[] _3kpiJ {
+            #if {"$_3kpiFound" == ""} {
+                #var _3kpiKnownKey {@_3kpiItemKey{$_3kpiKnown[$_3kpiJ]}};
+                #if {"$_3kpiKnownKey" == "$_3kpiGivenKey"} {#var _3kpiFound {$_3kpiKnown[$_3kpiJ]}};
+            };
+        };
+        #NOP -- Not a whole name: the first whose name has every word typed;
+        #if {"$_3kpiFound" == ""} {
+            #var _3kpiGivenWords {$_3kpiGivenKey};
+            #list _3kpiGivenWords explode { };
+            #loop 1 &_3kpiKnown[] _3kpiJ {
+                #if {"$_3kpiFound" == ""} {
+                    #var _3kpiKnownKey {@_3kpiItemKey{$_3kpiKnown[$_3kpiJ]}};
+                    #var _3kpiAll 1;
+                    #foreach {$_3kpiGivenWords[%*]} {_3kpiGW} {
+                        #regex {$_3kpiKnownKey} {{(?:^|[^a-z])$_3kpiGW(?:[^a-z]|$)}} {#NOP} {#var _3kpiAll 0};
+                    };
+                    #if {$_3kpiAll} {#var _3kpiFound {$_3kpiKnown[$_3kpiJ]}};
+                };
+            };
+        };
+    };
+    #if {"$_3kpiFound" != ""} {
+        #var _3kpiItem[name] {$_3kpiFound};
+        #if {"@_3kpiItemKey{$_3kpiFound}" != "$_3kpiGivenKey"} {#echo {3kpi: $_3kpiGiven is $_3kpiFound}};
+        #return;
+    };
+    #NOP -- One word, and not the name of anything you wear or carry;
+    #regex {$_3kpiGivenKey} {{^[a-z]+$}} {
+        #var _3kpiItem[mode] word;
+        #var _3kpiItem[word_given] {$_3kpiGivenKey};
+        #echo {3kpi: nothing you wear or carry is called $_3kpiGiven (apiPostCharacter shows what you have). Trying it as a keyword};
+    };
+};
+
+#alias apiPostItem {
+    #if {"%0" == ""} {
+        jsonFormatItem;
+        #echo {Posting item to 3kpi...};
+        _3kpiSend item;
+        #return;
+    };
+    #list _3kpiItemQueue clear;
+    #list _3kpiItemQueue add {%0};
+    _3kpiNextItem;
+};
+
+#NOP -- The item names from the last apiPostCharacter's eq lines, without their slot names. Each name once, and not;
+#NOP -- an empty slot (none);
+#alias apiPostEq {
+    #if {&_3kpiCharEq[] == 0} {
+        #echo {3kpi: no eq to go through. Run apiPostCharacter first};
+        #return;
+    };
+    #list _3kpiItemQueue clear;
+    #loop 1 &_3kpiCharEq[] _3kpiI {
+        #var _3kpiEqLine {$_3kpiCharEq[$_3kpiI]};
+        #var _3kpiEqSkip 0;
+        #regex {$_3kpiEqLine} {{^Resistances:}} {#var _3kpiEqSkip 1};
+        #regex {$_3kpiEqLine} {{^[A-Za-z][A-Za-z ]*?:\s\s+(.*)$}} {#var _3kpiEqLine {&2}};
+        #format _3kpiEqLine {%p} {$_3kpiEqLine};
+        #regex {$_3kpiEqLine} {{^(?:none|nothing)$}} {#var _3kpiEqSkip 1};
+        #if {"$_3kpiEqLine" == ""} {#var _3kpiEqSkip 1};
+        #if {!$_3kpiEqSkip && &_3kpiItemQueue[] > 0} {
+            #loop 1 &_3kpiItemQueue[] _3kpiJ {
+                #if {"$_3kpiItemQueue[$_3kpiJ]" == "$_3kpiEqLine"} {#var _3kpiEqSkip 1};
+            };
+        };
+        #if {!$_3kpiEqSkip} {#list _3kpiItemQueue add {$_3kpiEqLine}};
+    };
+    #echo {3kpi: examining &_3kpiItemQueue[] things you're wearing, one at a time};
+    _3kpiNextItem;
+};
+
+#alias _3kpiNextItem {
+    #undelay {_3kpiItemGuard};
+    #if {&_3kpiItemQueue[] == 0} {
+        #var _3kpiItem[busy] 0;
+        #return;
+    };
+    #var _3kpiItem[name] {$_3kpiItemQueue[1]};
+    #list _3kpiItemQueue delete 1;
+    _3kpiResolveItem $_3kpiItem[name];
+    #var _3kpiItem[key] {@_3kpiItemKey{$_3kpiItem[name]}};
+    #if {"$_3kpiItem[mode]" == "word"} {
+        #NOP -- A keyword nothing you wear or carry is called by: just it, then numbered;
+        #list _3kpiItemCands clear;
+        #list _3kpiItemCands add {$_3kpiItem[word_given]};
+        #list _3kpiItemCands add {$_3kpiItem[word_given] 2};
+        #list _3kpiItemCands add {$_3kpiItem[word_given] 3};
+    } {
+        _3kpiItemCands $_3kpiItem[name];
+    };
+    #NOP -- At most 16 examines for one item. A miss is quick, and the likely words come first;
+    #while {&_3kpiItemCands[] > 16} {#list _3kpiItemCands delete -1};
+    #var _3kpiItem[cands] {$_3kpiItemCands};
+    #var _3kpiItem[bard] 0;
+    #if {"$my[score][guild]" == "Bard"} {#var _3kpiItem[bard] 1};
+    #list _3kpiItemExa clear;
+    #list _3kpiItemLore clear;
+    #var _3kpiItem[busy] 1;
+    #class {_3kpiItemCapture} {kill};
+    #class {_3kpiItemCapture} {open};
+    #NOP -- %1 is the line with its colours already taken off, and braces in it still escaped;
+    #event {PROCESSED LINE} {
+        #NOP -- The line as it came keeps its leading spaces (a description can be ASCII art), but a list;
+        #NOP -- trims them. So the indent is written as ~I18~ in front (18 spaces), which 3kpi turns back into;
+        #NOP -- spaces. It's the length with them less the length without, so no step trims them first;
+        #NOP -- _3kpiItemLine is the trimmed copy, for matching;
+        #var _3kpiItemRaw {%%1};
+        #format _3kpiItemLine {%p} {%%1};
+        #var _3kpiItemKeep {$_3kpiItemLine};
+        #var _3kpiLenRest -1;
+        #regex {$_3kpiItemRaw} {{^ +(\S.*)$}} {#format _3kpiLenRest {%L} {&2}};
+        #if {$_3kpiLenRest >= 0} {
+            #format _3kpiLenRaw {%L} {$_3kpiItemRaw};
+            #math _3kpiIndent {$_3kpiLenRaw - $_3kpiLenRest};
+            #var _3kpiItemKeep {~I$_3kpiIndent~$_3kpiItemLine};
+        };
+        _3kpiItemLine;
+    };
+    #class {_3kpiItemCapture} {close};
+    _3kpiItemTry;
+};
+
+#NOP -- Examine with the next keyword. state is exa_wait (until the right name), exa (to the weight line), lore_wait;
+#NOP -- (until You carefully study) and lore (the rest of its block);
+#alias _3kpiItemTry {
+    #undelay {_3kpiItemGuard};
+    #if {&_3kpiItem[cands][] == 0} {
+        _3kpiItemFinish;
+        #return;
+    };
+    #var _3kpiItem[word] {$_3kpiItem[cands][1]};
+    #list _3kpiItem[cands] delete 1;
+    #list _3kpiItemExa clear;
+    #var _3kpiItem[state] exa_wait;
+    #send {examine $_3kpiItem[word]};
+    #NOP -- No answer in 6 seconds counts as a miss too;
+    #delay {_3kpiItemGuard} {#if {$_3kpiItem[busy]} {_3kpiItemMiss}} {6};
+};
+
+#alias _3kpiItemMiss {
+    #if {"$_3kpiItem[state]" == "exa_wait"} {
+        #delay {_3kpiItemRetry} {_3kpiItemTry} {0.5};
+    } {
+        _3kpiItemFinish;
+    };
+};
+
+#NOP -- How long ago (in microseconds) a time taken with format %U was;
+#function _3kpiSince {
+    #format _3kpiNow {%U};
+    #math _3kpiAgo {$_3kpiNow - %1};
+    #return $_3kpiAgo;
+};
+
+#var _3kpiWeightPat {^(?:It looks very light|It looks light|It doesn't look too heavy|It looks heavy|It looks very heavy|It would take considerable effort to lift this|You'll most likely herniate a disc lifting this)\.$};
+
+#alias _3kpiItemLine {
+    #var _3kpiIsWeight 0;
+    #regex {$_3kpiItemLine} {{$_3kpiWeightPat}} {#var _3kpiIsWeight 1};
+
+    #if {"$_3kpiItem[state]" == "exa_wait"} {
+        #var _3kpiMissed $_3kpiIsWeight;
+        #regex {$_3kpiItemLine} {{^That is not here or it is uninteresting}} {
+            #var _3kpiMissed 1;
+            #NOP -- Nothing answers to this word, so nothing answers to it numbered either: drop those tries;
+            #NOP -- They stay when the word brought up another item (ring, when you wear more than one);
+            #if {&_3kpiItem[cands][] > 0} {
+                #loop &_3kpiItem[cands][] 1 _3kpiJ {
+                    #if {"$_3kpiItem[cands][$_3kpiJ]" == "$_3kpiItem[word] 2" || "$_3kpiItem[cands][$_3kpiJ]" == "$_3kpiItem[word] 3"} {
+                        #list _3kpiItem[cands] delete $_3kpiJ;
+                    };
+                };
+            };
+        };
+        #if {$_3kpiMissed} {
+            #undelay {_3kpiItemGuard};
+            #delay {_3kpiItemRetry} {_3kpiItemTry} {0.5};
+            #var _3kpiItem[state] {};
+            #return;
+        };
+        #var _3kpiIsIt 0;
+        #if {"@_3kpiItemKey{$_3kpiItemLine}" == "$_3kpiItem[key]"} {#var _3kpiIsIt 1};
+        #NOP -- Keyword mode: the first item named with the keyword, the weight line still has to follow;
+        #if {"$_3kpiItem[mode]" == "word" && !$_3kpiIsIt && !$_3kpiIsWeight} {
+            #format _3kpiLowLine {%l} {$_3kpiItemLine};
+            #regex {$_3kpiLowLine} {{(?:^|[^a-z])$_3kpiItem[word_given](?:[^a-z]|$)}} {#var _3kpiIsIt 1};
+            #regex {$_3kpiLowLine} {{^(?:that is not here|you |your |the item you wish)}} {#var _3kpiIsIt 0};
+            #NOP -- An item's name line has no closing period, the sentences that mention it do;
+            #regex {$_3kpiLowLine} {{\.$}} {#var _3kpiIsIt 0};
+            #if {$_3kpiIsIt} {#var _3kpiItem[name] {$_3kpiItemLine}};
+        };
+        #if {$_3kpiIsIt} {
+            #var _3kpiItem[state] exa;
+            #format _3kpiItem[at] {%U};
+            #NOP -- Not every item has a weight line (the Purple Speedo ends with This looks the same as when you put it;
+            #NOP -- on.), and the whole block arrives at once, so 1.5 seconds after its name the examine is done anyway;
+            #delay {_3kpiExaEnd} {#if {"$_3kpiItem[state]" == "exa"} {_3kpiExaDone}} {1.5};
+            #list _3kpiItemExa add {$_3kpiItemKeep};
+        };
+        #return;
+    };
+
+    #if {"$_3kpiItem[state]" == "exa"} {
+        #if {@_3kpiSince{$_3kpiItem[at]} < 1500000} {#list _3kpiItemExa add {$_3kpiItemKeep}};
+        #if {$_3kpiIsWeight} {_3kpiExaDone};
+        #return;
+    };
+
+    #if {"$_3kpiItem[state]" == "lore_wait"} {
+        #regex {$_3kpiItemLine} {{^The item you wish to lore does not appear to be present}} {_3kpiItemFinish;#return};
+        #regex {$_3kpiItemLine} {{^You carefully study }} {
+            #var _3kpiItem[state] lore;
+            #format _3kpiItem[at] {%U};
+            #list _3kpiItemLore add {$_3kpiItemLine};
+            #delay {_3kpiLoreEnd} {_3kpiItemFinish} {0.6};
+        };
+        #return;
+    };
+
+    #if {"$_3kpiItem[state]" == "lore"} {
+        #NOP -- The prompt (HP: 8223/7940 ...) comes right after lore's block, so it ends the capture. Without it, a;
+        #NOP -- report another script printed at that moment went in with the lore;
+        #regex {$_3kpiItemLine} {{^HP: \d+/\d+}} {
+            _3kpiItemFinish;
+            #return;
+        };
+        #if {@_3kpiSince{$_3kpiItem[at]} < 500000} {#list _3kpiItemLore add {$_3kpiItemLine}};
+    };
+};
+
+#NOP -- The examine is done: lore it with the same keyword (bards), or post it;
+#alias _3kpiExaDone {
+    #undelay {_3kpiItemGuard};
+    #undelay {_3kpiExaEnd};
+    #if {$_3kpiItem[bard]} {
+        #var _3kpiItem[state] lore_wait;
+        #send {lore $_3kpiItem[word]};
+        #delay {_3kpiItemGuard} {#if {$_3kpiItem[busy]} {_3kpiItemFinish}} {5};
+    } {
+        _3kpiItemFinish;
+    };
+};
+
+#alias _3kpiItemFinish {
+    #undelay {_3kpiItemGuard};
+    #undelay {_3kpiLoreEnd};
+    #undelay {_3kpiItemRetry};
+    #undelay {_3kpiExaEnd};
+    #class {_3kpiItemCapture} {kill};
+    #if {!$_3kpiItem[busy]} {#return};
+    #var _3kpiItem[busy] 0;
+    #var _3kpiItem[state] {};
+    #if {&_3kpiItemExa[] == 0} {
+        #echo {3kpi: couldn't find $_3kpiItem[name] to examine, not posted};
+    } {
+        #unvar apiPost;
+        #loop 1 &_3kpiItemExa[] _3kpiI {#var apiPost[exa_$_3kpiI] {$_3kpiItemExa[$_3kpiI]}};
+        #if {&_3kpiItemLore[] > 0} {#loop 1 &_3kpiItemLore[] _3kpiI {#var apiPost[lore_$_3kpiI] {$_3kpiItemLore[$_3kpiI]}}};
+        _3kpiSend item;
+        #echo {3kpi: posted $_3kpiItem[name] as $_3kpiItem[word] (&_3kpiItemExa[] examine and &_3kpiItemLore[] lore lines)};
+    };
+    #delay {_3kpiItemNext} {_3kpiNextItem} {1};
 };
 
 #class 3kpi close;
