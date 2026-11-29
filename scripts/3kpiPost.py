@@ -41,7 +41,9 @@ def read_fields(path):
             fields[last] = m.group(2)
         elif last is not None:
             fields[last] += "\n" + line
-    return {k: v.strip() for k, v in fields.items() if v.strip() != ""}
+    # examine and lore lines keep their leading spaces (a description can be ASCII art)
+    keep_indent = re.compile(r"^(exa|lore)_\d+$")
+    return {k: (v.rstrip() if keep_indent.match(k) else v.strip()) for k, v in fields.items() if v.strip() != ""}
 
 
 def post(endpoint, path, headers):
@@ -58,7 +60,7 @@ def post(endpoint, path, headers):
         log(f"{endpoint}: nothing to post")
         return False
 
-    name = data.get("short") or data.get("room_short") or data.get("name") or data.get("character") or ""
+    name = data.get("short") or data.get("room_short") or data.get("name") or data.get("character") or data.get("exa_1") or ""
     for attempt in (1, 2):
         try:
             res = requests.post(threekpi.url(endpoint), json=data, headers=headers, timeout=20)

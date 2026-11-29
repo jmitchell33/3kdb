@@ -13,14 +13,42 @@
 #NOP --   my[score][circle]                         necros only, the Circle: line;
 #NOP --   my[score][updated]                        when score was last read;
 
+#NOP -- The rest of score goes in score_live, for this session only. It's made here, inside score_reader, so it isn't;
+#NOP -- in the global class that vars.tin saves, and these fields never reach the disk. apiPostCharacter (common/3kpi.tin);
+#NOP -- sends them to 3kpi;
+#NOP --   score_live[title]                         your title line, BBB Byron Brings Bloodbaths ... (demonic);
+#NOP --   score_live[exp] [money] [bank] [quests]   e.g. 11,444,046,127,104 and 3395(3224/171/0);
+#NOP --   score_live[arch_foe] [best_kill] [best_solo];
+#NOP --   score_live[hp] [hp_max] [sp] [sp_max] [gp] [gp_max];
+#NOP --   score_live[hunted_by] [wimpy] [defense] [resistances];
+#NOP --   score_live[you_are_hp] [you_are_sp] [you_are_gp]   the You are: on the Hps, Sps and Gps lines;
+#NOP --   score_live[updated];
+#var score_live {};
+
+#NOP -- Only one action fires on a line, so each score line has one action that reads all of it. A second action on;
+#NOP -- the same line would never run;
+
 #alias {.score_updated} {
     #format my[score][updated] {%t} {%Y-%m-%d %H:%M:%S};
+    #format score_live[updated] {%t} {%Y-%m-%d %H:%M:%S};
+};
+
+#NOP -- The title line is matched by your name, which isn't known when this file loads, so its action is made when;
+#NOP -- score is sent. The line comes just before Str, so the Str action keeps the last one seen as the title;
+#alias {.score_title_reader} {
+    #var score_title_pat {(?i)^(?:>\s)?(.*\b};
+    #cat score_title_pat {$user};
+    #cat score_title_pat {\b.*\([^()]+\))\s*$};
+    #class score_reader open;
+    #action {{$score_title_pat}} {#var score_live[title_seen] {%2}} {5};
+    #class score_reader close;
 };
 
 #NOP -- .score_quiet: send score with its output gagged, so my[score] fills in without the spam. Login,;
 #NOP -- linkdeath return, recover (any guild) and rounds check use it. Each gag matches one score;
 #NOP -- line only, and they all go 3 seconds later. A guild's own extra score line can still show;
 #alias {.score_quiet} {
+    .score_title_reader;
     #class score_quiet kill;
     #class score_quiet open;
     #NOP -- First line: your name and title (the name can be first or not), then your alignment in brackets;
@@ -52,6 +80,7 @@
 
 #NOP -- Typing score or sc yourself always shows it: this drops any gags left from .score_quiet first;
 #alias {score} {
+    .score_title_reader;
     #class score_quiet kill;
     #undelay {score_quiet};
     #if {"%0" == ""} {
@@ -62,6 +91,7 @@
 };
 
 #alias {sc} {
+    .score_title_reader;
     #class score_quiet kill;
     #undelay {score_quiet};
     #if {"%0" == ""} {
@@ -71,43 +101,81 @@
     };
 };
 
-#NOP -- Each pattern allows a "> " prompt at the start of the line;
-#action {{^(?:>\s)?Str:.*\bLevel\s+:\s(.+?)\s\((\d+)\)}} {
+#NOP -- Each pattern allows a "> " prompt at the start of the line. The parts after the field my[score] needs are;
+#NOP -- optional, so a line laid out a little differently still gives my[score] what it always got;
+#action {{^(?:>\s)?Str:.*\bLevel\s+:\s(.+?)\s\((\d+)\)(?:\s+Exp\s*:\s*([\d,]+))?}} {
     #var my[score][level_title] {%2};
     #var my[score][level] {%3};
+    #var score_live[exp] {%4};
+    #if {&score_live[title_seen]} {#var score_live[title] {$score_live[title_seen]}};
     .score_updated;
 } {5};
 
-#action {{^(?:>\s)?Dex:.*\bAge\s+:\s(.+?)\s\s+Money\s}} {
+#action {{^(?:>\s)?Dex:.*\bAge\s+:\s(.+?)\s\s+Money\s(?:\s*:\s*([\d,]+))?}} {
     #var my[score][age] {%2};
+    #var score_live[money] {%3};
 } {5};
 
 #NOP -- The guild level in brackets can be missing. Necros then get it from the Circle: line below;
 #NOP -- The round tracker (modules/roundlog) also uses the guild level;
-#action {{^(?:>\s)?Wis:.*\bGuild\s+:\s(.+?)(?:\s\(([^()]+)\))?\s\s+Bank\s}} {
+#action {{^(?:>\s)?Wis:.*\bGuild\s+:\s(.+?)(?:\s\(([^()]+)\))?\s\s+Bank\s(?:\s*:\s*([\d,]+))?}} {
     #var my[score][guild] {%2};
     #var my[score][guild_level] {%3};
+    #var score_live[bank] {%4};
     .score_updated;
     #if {"%3" != "" && "$toggles[rounds]" == "1"} {
         .roundlog_level {%2} {%3};
     };
 } {5};
 
-#action {{^(?:>\s)?Int:.*\bStatus\s+:\s(.+?)\s\s+Quests\s}} {
+#action {{^(?:>\s)?Int:.*\bStatus\s+:\s(.+?)\s\s+Quests\s(?:\s*:\s*(\S+))?}} {
     #var my[score][status] {%2};
+    #var score_live[quests] {%3};
 } {5};
 
-#action {{^(?:>\s)?Expl:\s+([\d,]+)\s}} {
+#action {{^(?:>\s)?Con:.*\bArch foe\s*:\s*(.+?)\s*$}} {
+    #var score_live[arch_foe] {%2};
+} {5};
+
+#action {{^(?:>\s)?Cha:.*\bBest kill\s*:\s*(.+?)\s*$}} {
+    #var score_live[best_kill] {%2};
+} {5};
+
+#action {{^(?:>\s)?Expl:\s+([\d,]+)\s(?:.*\bBest solo\s*:\s*(.+?)\s*$)?}} {
     #var my[score][explore] {%2};
     #replace my[score][explore] {,} {};
+    #var score_live[best_solo] {%3};
 } {5};
 
-#action {{^(?:>\s)?Hps\s+:.*\bDeaths\s+:\s(\d+)}} {
-    #var my[score][deaths] {%2};
+#action {{^(?:>\s)?Hps\s+:\s*(?:(\d+)\s*/\s*(\d+))?.*\bDeaths\s+:\s(\d+)(?:.*\bYou are\s*:\s*(.+?))?\s*$}} {
+    #var score_live[hp] {%2};
+    #var score_live[hp_max] {%3};
+    #var my[score][deaths] {%4};
+    #var score_live[you_are_hp] {%5};
 } {5};
 
-#action {{^(?:>\s)?Sps\s+:.*\bKills\s+:\s(\d+)}} {
-    #var my[score][kills] {%2};
+#action {{^(?:>\s)?Sps\s+:\s*(?:(\d+)\s*/\s*(\d+))?.*\bKills\s+:\s(\d+)(?:.*\bYou are\s*:\s*(.+?))?\s*$}} {
+    #var score_live[sp] {%2};
+    #var score_live[sp_max] {%3};
+    #var my[score][kills] {%4};
+    #var score_live[you_are_sp] {%5};
+} {5};
+
+#action {{^(?:>\s)?Gps\s+:\s*(?:(\d+)\s*/\s*(\d+))?.*\bHunted by\s*:\s*(.+?)(?:\s{2,}You are\s*:\s*(.+?))?\s*$}} {
+    #var score_live[gp] {%2};
+    #var score_live[gp_max] {%3};
+    #var score_live[hunted_by] {%4};
+    #var score_live[you_are_gp] {%5};
+} {5};
+
+#action {{^(?:>\s)?\s*(?:Wimpy:\s*(.*?)\s{2,})?Defense\s+:\s*(.+?)\s*$}} {
+    #var score_live[wimpy] {%2};
+    #var score_live[defense] {%3};
+} {5};
+
+#NOP -- eq ends with the same Resistances line, which is fine, it's the same resistances;
+#action {{^(?:>\s)?Resistances:\s+(.+?)\s*$}} {
+    #var score_live[resistances] {%2};
 } {5};
 
 #NOP -- Necros: Circle: is a number, or a tier in roman numerals (I, II, IV...);
