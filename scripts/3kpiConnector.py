@@ -1,6 +1,8 @@
 import sys, requests, time
 from datetime import datetime, timedelta, timezone
 
+import threekpi
+
 def parse_cooldown(value):
     if value is None or value == "RDY" or (isinstance(value, str) and "xB" in value):
         return None
@@ -23,7 +25,7 @@ for i in range(len(sys.argv)):
     if i >= 2:
         data = " ".join([data, sys.argv[i]])
 
-headers = {'Content-Type': "application/json", 'Accept': "application/json"}
+headers = threekpi.headers()
 
 data = data.replace("x7B", "{")
 data = data.replace("x7D", "}")
