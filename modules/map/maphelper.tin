@@ -95,8 +95,8 @@
         #if {$bot[active] && !$bot[paused]} {#echo {Bot Paused!};.pause};
         #NOP -- a heartbeat resting the bot mustn't start it again while you're off somewhere;
         #if {"$bot[active]" == "1"} {#var bot[autopause] 0};
-        #NOP -- another go ends a walk back into the Catacombs;
-        #if {&{cata}} {.cata_stop};
+        #NOP -- another go ends a step walk back (common/areas/stepwalk.tin);
+        #if {&{swalk}} {.swalk_stop};
         #map get roomarea go_area;
         #map get roomvnum go_vnum;
         #if {"$go_area" == "Section Z" && "$go_vnum" != "24785" && "$go_vnum" != "24786" && "$incombat" == "1"} {
@@ -118,7 +118,12 @@
 			#if {"%1" == "$speedruns_name[$tmpItem]"} {
 				#var roomfound 1;
                 #if {"$toggles[go_echo]" != "0"} {#echo {Found room %1 - here we go!}};
-                #map run $speedruns_vnum[$tmpItem];
+                #NOP -- in or out of a step walk zone it walks one room at a time (common/areas/stepwalk.tin);
+                #if {@swalk_needed{$speedruns_vnum[$tmpItem]}} {
+                    .swalk_back $speedruns_vnum[$tmpItem];
+                } {
+                    #map run $speedruns_vnum[$tmpItem];
+                };
 			};
 		};
         #if !$roomfound {#echo {Unable to find %1}};
@@ -165,13 +170,13 @@
     };
 };
 
-#NOP -- A statue can block a speedwalk into the Catacombs, so that walk is in common/areas/catacombs.tin;
+#NOP -- A mob can block a speedwalk into the Catacombs or Doriendor Corishev, so those walks are in;
+#NOP -- common/areas/stepwalk.tin;
 #alias {go_back} {
-    #map get roomarea go_back_area {$go_back};
-    #if {"$go_back_area" != "" && &{cata_start[$go_back_area]}} {
-        .cata_back $go_back;
+    #if {@swalk_needed{$go_back}} {
+        .swalk_back $go_back;
     } {
-        #if {&{cata}} {.cata_stop};
+        #if {&{swalk}} {.swalk_stop};
         .run_to $go_back;
     };
 };
@@ -431,8 +436,29 @@
 #action {You lose your footing and wind up flat on your butt!} {.mapSlip} {2};
 
 #NOP Catacombs;
-#action {The ancient statue comes to life and bars your path.} {mapUndo;.cata_blocked} {2};
-#action {The statue moves to block your way.} {mapUndo;.cata_blocked} {2};
+#action {The ancient statue comes to life and bars your path.}
+{
+    mapUndo;
+    .swalk_blocked {statue};
+} {2};
+#action {The statue moves to block your way.}
+{
+    mapUndo;
+    .swalk_blocked {statue};
+} {2};
+
+#NOP The Land, Doriendor Corishev: the winds and the vortexes stop a move until they are killed;
+#action {^The %* takes you and throws you violently to the ground.$}
+{
+    mapUndo;
+    .swalk_blocked {%1};
+} {2};
+#NOP -- squeeze crack fails while a vortex is in the room (the game spells it manuever);
+#action {^The winds are just too strong for that manuever.$}
+{
+    mapUndo;
+    .swalk_blocked {vortex};
+} {2};
 
 #NOP Kyoto;
 #action {^-R-_A Poorly-lit Street} {
@@ -632,6 +658,7 @@
 		};
 	} {
 		mapUndo;
+		#if {&{swalk}} {.swalk_slipped};
 	};
 };
 

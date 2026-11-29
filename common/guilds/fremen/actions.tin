@@ -7,42 +7,42 @@
     offer $tmpLower 200;
 } {2};
 
-#NOP -- action toggle maintenance;
+#NOP -- hold, stun and enfeeblement ready flags (fremen_ready): 0 while it is already on the mob, 1 once it can be used again;
 #NOP -- voice hold;
 #action {%* recoils from your voice and stops attacking!} {
     #if {!$idle_flag} {
-        #var toggles[fremen][hold] 0;
-        #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: voice hold hit - hold toggle set to 0:<088> $toggles[fremen][hold]}};
+        #var fremen_ready[hold] 0;
+        #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: voice hold hit - hold ready set to 0:<088> $fremen_ready[hold]}};
     };
 } {2};
 
 #action {recovers from the Voice!$} {
     #if {!idle_flag} {
-        #var toggles[fremen][hold] 1;
-        #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: voice hold recovered - hold toggle set to 1:<088> $toggles[fremen][hold]}};
+        #var fremen_ready[hold] 1;
+        #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: voice hold recovered - hold ready set to 1:<088> $fremen_ready[hold]}};
     };
 } {2};
 
 #NOP -- stun;
 #action {cannot be stunned} {
     #if {!$idle_flag} {
-        #var toggles[fremen][stun] 0;
-        #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: stun already active - stun toggle set to 0:<088> $toggles[fremen][stun]}};
+        #var fremen_ready[stun] 0;
+        #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: stun already active - stun ready set to 0:<088> $fremen_ready[stun]}};
     };
 } {2};
 
 #NOP -- voice enfeeblement;
 #action {recoils from your} {
     #if {!$idle_flag} {
-        #var toggles[fremen][enfeeblement] 0;
-        #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: enfeeblement hit - enfeeblement toggle set to 0:<088> $toggles[fremen][enfeeblement]}};
+        #var fremen_ready[enfeeblement] 0;
+        #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: enfeeblement hit - enfeeblement ready set to 0:<088> $fremen_ready[enfeeblement]}};
     };
 } {2};
 
 #action {recovers from the Voice and seems mentally stronger!$} {
     #if {!$idle_flag} {
-        #var toggles[fremen][enfeeblement] 1;
-        #if {$debug[fremen][toggle]} {#echo {<ffa>debug toggles: enfeeblement recovered - enfeeblement toggle set to 1:<088> $toggles[fremen][enfeeblement]}};
+        #var fremen_ready[enfeeblement] 1;
+        #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: enfeeblement recovered - enfeeblement ready set to 1:<088> $fremen_ready[enfeeblement]}};
     };
 } {2};
 
@@ -127,18 +127,18 @@
 
 
 #NOP -- suspend;
-#var suspend_toggle 1;
+#var fremen_suspend_state 1;
 #action {You close your eyes and focus on your breathing. Every nerve in your body} {
-    #var suspend_toggle 0;
+    #var fremen_suspend_state 0;
 } {2};
 
 #action {You shock your body out of its catalepsis and awaken to this world.} {
-    #var suspend_toggle 1;
+    #var fremen_suspend_state 1;
     #if {$bot[active]} {
         #if {$my[litany][points] == 1} {
             #send {ptell Litany mind luminous, continuing.};
             #var bot_toggle 1;
-            #var suspend_toggle 1;
+            #var fremen_suspend_state 1;
             #unticker suspendResume;
             #undelay suspendTimeout;
             #NOP -- only when the heartbeat paused it, not you or a death, see bot[autopause] in .pause;
@@ -152,13 +152,13 @@
 } {2};
 
 #action {Having regained your mental focus completely, you emerge from the Bindu} {
-    #var suspend_toggle 1;
+    #var fremen_suspend_state 1;
     #undelay suspendTimeout;
     #unticker suspendResume;
     #if {$bot[active]} {
         #send {ptell Litany mind luminous, continuing.};
         #var bot_toggle 1;
-        #var suspend_toggle 1;
+        #var fremen_suspend_state 1;
         #unticker suspendResume;
         #undelay suspendTimeout;
         #NOP -- only when the heartbeat paused it, not you or a death, see bot[autopause] in .pause;

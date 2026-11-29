@@ -684,7 +684,7 @@ It reloads its scripts once the game confirms, and remembers your guild for next
 - `reset_xp` resets the XP tracker on the data panel.
 - After each kill, 3kdb checks `xp` and `coins` (and `(cstats` for Eternals with `toggle 3kreport` on) to track what the kill gave. `toggle kill_stats` turns those checks off. Kills still count, but the XP tracker, bot stats and `3kReport` show 0 xp and coins earned while it's off. Mages still check `coins`, since their familiar fetches need it. Turning it back on starts counting from your xp at that moment.
 - `reset_gxp` resets guild experience tracking.
-- `.reps` is the reputation tracker.
+- `.reps` is the reputation tracker. After a rep message it checks `reps -short` once to see how much changed. `toggle reps` turns that off: nothing is sent or tracked, and the rep messages just show.
 
 Some guilds have more. Check `dblib trackers` and `dblib <your guild>`. For example, necromancers can turn on `toggle circle_tracker` to add their Next Circle progress to the health bar, and `circle_tracker` shows a table of guild experience by Comtrance mode and power.
 
@@ -808,6 +808,8 @@ To put every toggle back to how it started, use `toggle-reset`. It lists what wo
 ```text
 toggle-reset confirm
 ```
+
+Some toggles let other 3kdb players ask you for things with a soul, like `jc <name>` for an hmheal or `tap <name>` to have you follow and assist. They're the `emote_` toggles: `toggle-list emote` shows yours. `emotes` lists every soul, who answers it and the toggle that goes with it. A few have no toggle, and nobody answers while their deadman has timed out.
 
 ### Hide spam (gags)
 
@@ -1346,6 +1348,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `dblog`: recent 3kdb changes from GitHub, 10 at a time. dblog more, dblog all, dblog <words>, file, by, since, show <hash>, new. dblog help explains. Usage: `dblog [more|all|<count>|<words>|file <part>|by <name>|since <when>|show <hash>|new|help]`
 - `dung_reset`: announce dungeon resets. Usage: `dung_reset <mj/sz/aegis/dungeonname>`
 - `speedruns`: displays all available speedruns.
+- `emotes`: lists the souls (tap, jc, acp, club and the guild ones) that make other 3kdb players do something for you, which guild answers, and the toggle they need on.
 - `ld`: go linkdead saving certain variable values.
 - `th`: check tellhist.
 - `exa`: examine & search stuff. Usage: `exa <thing>`

@@ -1,0 +1,136 @@
+#NOP -- jtoggle: jesse's own on/off switches, kept apart from the common toggle command.;
+#NOP --   jtoggle                  list them, on or off and the default;
+#NOP --   jtoggle <name>           flip one, jtoggle <name> on or jtoggle <name> off to set it;
+#NOP --   jtoggle defaults         put every one back to its default;
+#NOP -- Each switch still works through its own alias (adonateoff and the rest), so a trip that is running is;
+#NOP -- stopped the same way. The values are saved to jtoggle_saved.tin the moment one changes, typed through;
+#NOP -- jtoggle or its own alias (each one calls .jt_save with its name), so a disconnect keeps them. tickers.tin reads this;
+#NOP -- file, after heartbeat.tin and bagcount.tin have set the defaults, and the saved values go on top.;
+
+#class {jtoggle} {kill};
+#class {jtoggle} {open};
+
+#var jt_file {chars/$user/jtoggle_saved.tin};
+
+#NOP -- name: the variable it sets, its default, the on and off aliases, what it does;
+#var jt_list {
+    {bagcount} {{var} {bags_login_on} {def} {1} {on} {abagson} {off} {abagsoff} {desc} {Count the bags and bagset at login}}
+    {beloch} {{var} {auto_beloch} {def} {0} {on} {belochboton} {off} {belochbotoff} {desc} {Beloch bot}}
+    {coins} {{var} {jdonate[coin_on]} {def} {1} {on} {acoinson} {off} {acoinsoff} {desc} {Bank coins over 1M during a bot}}
+    {donate} {{var} {jdonate[on]} {def} {1} {on} {adonateon} {off} {adonateoff} {desc} {Auto donate corpses during a bot}}
+    {gypsy} {{var} {jdonate[gypsy_on]} {def} {1} {on} {agypsyon} {off} {agypsyoff} {desc} {Full bags go to the gypsy and necro box}}
+    {reagents} {{var} {jdonate[reag_on]} {def} {1} {on} {areagon} {off} {areagoff} {desc} {Top up reagents at 0 during a bot}}
+    {smuggle} {{var} {smug[on]} {def} {1} {on} {asmuggleon} {off} {asmuggleoff} {desc} {Smuggle world drops and artifacts when picked up}}
+};
+
+#NOP -- .jt_get <name>: the switch's value in jt_val, 1 or 0 (anything not 0 counts as on);
+#alias {.jt_get} {
+    #var jt_val {};
+    #format jt_cmd {#var jt_val {$%s}} {$jt_list[%1][var]};
+    $jt_cmd;
+    #if {"$jt_val" == "0"} {
+        #var jt_val 0;
+    } {
+        #var jt_val 1;
+    };
+};
+
+#NOP -- .jt_save <name>: save that one switch as it is now. Only the switch that was changed is saved, so;
+#NOP -- something else changing a variable for a while is never stored as your choice. A switch the file;
+#NOP -- doesn't have yet is added as it is now. The file is only written when something changed;
+#alias {.jt_save} {
+    #if {"%1" != "" && &jt_list[%1]} {
+        .jt_get {%1};
+        #var {jt_saved[%1]} {$jt_val};
+    };
+    #foreach {*jt_list[]} {jt_n} {
+        #if {!&jt_saved[$jt_n]} {
+            .jt_get {$jt_n};
+            #var {jt_saved[$jt_n]} {$jt_val};
+        };
+    };
+    #if {"$jt_saved" != "$jt_last"} {
+        #var jt_last {$jt_saved};
+        #NOP -- Only a jt_saved made inside the class is written, so make it new in there;
+        #class {jtoggle_saved} {kill};
+        #unvar jt_saved;
+        #class {jtoggle_saved} {open};
+        #var jt_saved {$jt_last};
+        #class {jtoggle_saved} {close};
+        #class {jtoggle_saved} {write} {$jt_file};
+    };
+};
+
+#alias {jtoggle} {
+    #if {"%1" == ""} {
+        .jt_show;
+    };
+    #elseif {"%1" == "defaults"} {
+        #foreach {*jt_list[]} {jt_n} {
+            .jt_set {$jt_n} {$jt_list[$jt_n][def]};
+            .jt_save {$jt_n};
+        };
+        .jt_show;
+    };
+    #elseif {!&jt_list[%1]} {
+        #echo {<faa>jtoggle: no switch called %1, jtoggle lists them<088>};
+    };
+    #else {
+        #if {"%2" == "on"} {
+            .jt_set {%1} {1};
+        };
+        #elseif {"%2" == "off"} {
+            .jt_set {%1} {0};
+        };
+        #else {
+            .jt_get {%1};
+            #if {$jt_val} {
+                .jt_set {%1} {0};
+            } {
+                .jt_set {%1} {1};
+            };
+        };
+        .jt_save {%1};
+    };
+};
+
+#NOP -- .jt_set <name> <1 or 0>: through its own alias, so whatever it stops or starts still happens;
+#alias {.jt_set} {
+    #if {"%2" == "1"} {
+        $jt_list[%1][on];
+    } {
+        $jt_list[%1][off];
+    };
+};
+
+#alias {.jt_show} {
+    #echo {<ceb>----  JESSE TOGGLES  ----<088>  jtoggle <name> to flip, jtoggle defaults};
+    #foreach {*jt_list[]} {jt_n} {
+        .jt_get {$jt_n};
+        #if {$jt_val} {
+            #var jt_state {<afa>on <088>};
+        } {
+            #var jt_state {<faa>off<088>};
+        };
+        #if {"$jt_list[$jt_n][def]" == "1"} {
+            #var jt_def {on};
+        } {
+            #var jt_def {off};
+        };
+        #format jt_row {  %-10s %s  (default %-3s)  %s} {$jt_n} {$jt_state} {$jt_def} {$jt_list[$jt_n][desc]};
+        #echo {$jt_row};
+    };
+};
+
+#class {jtoggle} {close};
+
+#NOP -- Put the saved values on. A switch missing from the file (a new one) keeps its default;
+#var jt_saved {};
+#read $jt_file;
+#foreach {*jt_list[]} {jt_n} {
+    #if {&jt_saved[$jt_n]} {
+        #var {$jt_list[$jt_n][var]} {$jt_saved[$jt_n]};
+    };
+};
+#var jt_last {};
+.jt_save;

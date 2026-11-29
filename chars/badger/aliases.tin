@@ -294,6 +294,8 @@
     .bag_gag;
     #var bagsFull 1;
     #var bag1_active 1;
+    #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
+    .smug_bagged;
     #format tmpBagCount {%d} $bagcount;
     #loop $tmpBagCount 1 tmpBag {
         put all in bag $tmpBag;
@@ -316,12 +318,20 @@
 {
     #var bbox[on] 1;
     #echo {<ceb>Mage box:<088> on, full bags during a bot go to the mage box.};
+    #NOP -- btoggle.tin saves the switches;
+    #if {&{bt_list}} {
+        .bt_save {magebox};
+    };
 };
 
 #alias {aboxoff}
 {
     #var bbox[on] 0;
     #echo {<ceb>Mage box:<088> off.};
+    #NOP -- btoggle.tin saves the switches;
+    #if {&{bt_list}} {
+        .bt_save {magebox};
+    };
 };
 
 #NOP -- magebox: donate the bags now. With a bot walking it is the bot trip (pause, donate, back, resume),;
@@ -1279,7 +1289,6 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {golemtank} {type} {spells} {desc} {Low SP with no heals left: golem tanks (defend me) before the SP shelter. golemtank on or off (on by default)}}};
 #list badger3kdb add {{{name} {spshelter} {type} {spells} {desc} {Low SP: hmheal, eternal heal, heal friends, then secure shelter until SP is full. spshelter on or off (on by default)}}};
 #list badger3kdb add {{{name} {healfriends} {type} {spells} {desc} {Players asked for a heal on low SP (jc, acp): healfriends, healfriends add <name>, healfriends del <name>}}};
-#list badger3kdb add {{{name} {emotes} {type} {misc} {desc} {List the souls other 3kdb players answer (jc, acp, tap, comrade, club, toke, alien)}}};
 #list badger3kdb add {{{name} {make-forge} {type} {spells} {desc} {Fabricate: make forge}}};
 #list badger3kdb add {{{name} {make-daggers} {type} {spells} {desc} {Fabricate: make daggers x12}}};
 #list badger3kdb add {{{name} {charm1} {type} {spells} {desc} {Charm monster: mob peace}}};
@@ -1290,6 +1299,8 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {pkmf} {type} {spells} {desc} {Offensive: Toggle Casting mf on Phantasmal Killer on & off}}};
 #list badger3kdb add {{{name} {summd} {type} {spells} {desc} {defending summon config monster summoning three args}}};
 #list badger3kdb add {{{name} {summa} {type} {spells} {desc} {assisting summon config monster summoning three args}}};
+#list badger3kdb add {{{name} {asmuggleon} {type} {misc} {desc} {Smuggle world drops and artifacts when picked up}}};
+#list badger3kdb add {{{name} {asmuggleoff} {type} {misc} {desc} {Stop smuggling world drops and artifacts}}};
 
 .add_speedrun {home} {misc} {13717} {Jesse's house (home 986)};
 
@@ -1309,3 +1320,6 @@ _mantle_cmd;
 {
     #var my[mfocus] blunt;
 };
+
+#NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
+#read chars/$user/smuggle.tin;

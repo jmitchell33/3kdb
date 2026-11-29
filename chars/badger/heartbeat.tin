@@ -197,6 +197,10 @@
         #case {"on"} {#var secure_shelter_switch 1;#echo {SECURE SHELTER ON!!}};
         #default {cast secure shelter};
     };
+    #NOP -- btoggle.tin saves the switch, only for on or off (no argument is a cast or a status);
+    #if {&{bt_list} && ("%1" == "on" || "%1" == "off")} {
+        .bt_save {satshelter};
+    };
 };
 
 #NOP -- SP shelter (on by default). When SPs drop under sp_danger the heals go in this order:;
@@ -259,6 +263,10 @@
             #echo {SP shelter is $sp_shelter_switch (spshelter on or off). Sat shelter is $secure_shelter_switch (shelter on or off).};
         };
     };
+    #NOP -- btoggle.tin saves the switch, only for on or off (no argument is a cast or a status);
+    #if {&{bt_list} && ("%1" == "on" || "%1" == "off")} {
+        .bt_save {spshelter};
+    };
 };
 
 #NOP -- healfriends lists who gets asked, healfriends add <name> or healfriends del <name> changes it;
@@ -287,20 +295,6 @@
         #var sphf_list {$sphf_list $sphf_name};
     };
     #echo {<ffa>Heal friends:<088>$sphf_list};
-};
-
-#NOP -- emotes lists the souls that make other 3kdb players do something for you;
-#alias {emotes}
-{
-    #echo {<ffa>Souls other 3kdb players answer, if they have that toggle on:<088>};
-    #echo {  <afa>tap <name><088>      they follow and assist you      (emote_follow)};
-    #echo {  <afa>jc <name><088>       they hmheal you                 (emote_heal)};
-    #echo {  <afa>acp <name><088>      they eternal (heal you          (emote_eheal)};
-    #echo {  <afa>comrade <name><088>  they hand you corpses           (emote_corpse)};
-    #echo {  <afa>club <name><088>     necros aid you                  (emote_aid)};
-    #echo {  <afa>toke <name><088>     they rally you                  (emote_rally)};
-    #echo {  <afa>alien <name><088>    they run dungeons clear all     (emote_dungeon_clear)};
-    #echo {  jc and acp work from anywhere, the rest need you in the same room.};
 };
 
 #NOP -- Is a heal we tried still on its way. Sets sp_heal_busy, and once it's over marks how it went;
@@ -603,6 +597,10 @@
             #echo {Golem tank is $golem_tank_switch (golemtank on or off). Tanking for SP now: $golem_tank_on. Golem HP $golem_hp percent, tank mark $golem_tanking.};
         };
     };
+    #NOP -- btoggle.tin saves the switch, only for on or off (no argument is a cast or a status);
+    #if {&{bt_list} && ("%1" == "on" || "%1" == "off")} {
+        .bt_save {golemtank};
+    };
 };
 
 #NOP -- both shelters at once: shelters on or off;
@@ -626,6 +624,14 @@
         {
             #echo {SP shelter $sp_shelter_switch, sat shelter $secure_shelter_switch, golem tank $golem_tank_switch. shelters on or off sets both shelters.};
         };
+    };
+    #NOP -- btoggle.tin saves the switch, only for on or off (no argument is a cast or a status);
+    #if {&{bt_list} && ("%1" == "on" || "%1" == "off")} {
+        .bt_save {spshelter};
+    };
+    #NOP -- btoggle.tin saves the switch, only for on or off (no argument is a cast or a status);
+    #if {&{bt_list} && ("%1" == "on" || "%1" == "off")} {
+        .bt_save {satshelter};
     };
 };
 
@@ -1245,9 +1251,17 @@
         #case {"to_back"}
         {
             #map get roomvnum bbox[vnum];
-            #if {"$bbox[vnum]" == "$bbox[back]"}
+            #NOP -- the map is there as soon as a speedwalk is sent, and a blocked move leaves you short of it,;
+            #NOP -- so the exits in the room line have to match the room too;
+            #map get roomname bbox[back_name] {$bbox[back]};
+            #if {"$bbox[vnum]" == "$bbox[back]" && "$swalk[state]" == "idle" && "@swalk_exits{$room_short}" == "@swalk_exits{$bbox[back_name]}"}
             {
                 .bbox_back_done;
+            };
+            #elseif {"$swalk[state]" != "idle"}
+            {
+                #NOP -- still stepping or fighting a blocker on the way (common/areas/stepwalk.tin);
+                #var bbox[timer] 0;
             };
             #else
             {
@@ -1296,7 +1310,7 @@ eq;
 
 #NOP -- Party shelters: mycorpsetrig-party turns both shelters and the golem tank off while partying. Once you quit or get booted;
 #NOP -- the party list (party[member], common/party.tin) empties and the badger defaults come back:;
-#NOP -- spshelter on, shelter on, golemtank on. Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
+#NOP -- spshelter, shelter and golemtank as btoggle has them (on by default). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
 #var party_shelter[seen] 0;
 #var party_shelter[empty] 0;
 
@@ -1320,7 +1334,15 @@ eq;
     #var sp_shelter_switch 1;
     #var secure_shelter_switch 1;
     #var golem_tank_switch 1;
-    #echo {<afa>Party over: SP shelter, sat shelter and golem tank ON.<088>};
+    #NOP -- Your btoggle choice for each, when it has one;
+    #if {&{bt_party_keys}} {
+        #foreach {$bt_party_keys} {bt_n} {
+            #if {&bt_saved[$bt_n]} {
+                #var {$bt_list[$bt_n][var]} {$bt_saved[$bt_n]};
+            };
+        };
+    };
+    #echo {<afa>Party over: SP shelter, sat shelter and golem tank back to your btoggle settings (btoggle shows them).<088>};
 };
 
 #NOP -- no #return here: it runs from the heartbeat ticker and a #return cut off the hpbar build after it;
