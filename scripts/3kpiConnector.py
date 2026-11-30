@@ -48,6 +48,14 @@ for k in list(parsed.keys()):
     if k.startswith("cooldown_"):
         parsed[k] = parse_cooldown(parsed[k])
 
+# detail_<power> : tier/energy/full cooldown, gathered into details for the eternal page
+details = {}
+for k in [k for k in parsed if k.startswith("detail_")]:
+    bits = (str(parsed.pop(k)) + "//").split("/")
+    details[k[len("detail_"):]] = {"tier": bits[0].strip(), "energy": bits[1].strip(), "cooldown": bits[2].strip()}
+if details:
+    parsed["details"] = details
+
 data = parsed
 
 try:

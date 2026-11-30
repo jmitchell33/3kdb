@@ -3,36 +3,52 @@
 
 #NOP -- Helper functions for the 3kpi server/database;
 #alias jsonFormatEternal {
-    #var apiPayload "character" : "$user";
+    #var apiPayload "character" : "$_3kpiWho";
     #foreach $eternalList[%*] index {
-        #if {"$index[cur_cd]" == "RDY"} {
-            #var powerStatus "true";
+        #NOP -- A power at tier 0, the 0 in 0/10, isn't learned. The powers table still shows its cooldown, but it has none;
+        #var _3kpiLearned 1;
+        #regex {$index[level]} {^%s0%s$} {#var _3kpiLearned 0};
+        #regex {$index[level]} {^%s0%s/} {#var _3kpiLearned 0};
+        #if {!$_3kpiLearned} {
+            #var powerStatus "false";
             #var powerCooldown null;
         } {
-            #var powerStatus "false";
-            #var powerCooldown $index[cur_cd];
+            #if {"$index[cur_cd]" == "RDY"} {
+                #var powerStatus "true";
+                #var powerCooldown null;
+            } {
+                #var powerStatus "false";
+                #var powerCooldown $index[cur_cd];
+            };
         };
         #cat apiPayload { , "$index[key]" : $powerStatus};
         #cat apiPayload { , "cooldown_$index[key]" : $powerCooldown};
+        #NOP -- Its tier, energy and full cooldown, for the eternal page, split by slashes as this goes on a command line;
+        #cat apiPayload { , "detail_$index[key]" : $index[level]/$index[nrg]/$index[max_cd]};
     };
 };
 
-#NOP -- Rooms, monsters and items go through scripts/3kpiPost.py. The jsonFormat aliases fill the apiPost table,;
+#NOP -- Rooms, monsters and items go to 3kpi through scripts/3kpiOutbox.py. The jsonFormat aliases fill the apiPost table,;
 #NOP -- _3kpiSend writes it to a temp file (one field TAB value line each, with #line log) and the script builds;
 #NOP -- the JSON and posts it with the 3kpi token. No game text goes through a shell or hand-built JSON, so quotes,;
 #NOP -- apostrophes and semicolons in descs and shorts can't break a post or run anything;
 #NOP -- The token goes in .3kpi_token in the 3kdb folder (gitignored) or the THREEKPI_TOKEN env var, see scripts/threekpi.py;
-#NOP -- Posts run in the background one at a time, in order. Replies and errors go to $_3kpiDir/3kpiPost.log;
+#NOP -- These posts aren't sent from here. They wait as files in $_3kpiDir/outbox, and scripts/3kpiOutbox.py sends;
+#NOP -- them from cron every minute, oldest first, keeping any it couldn't send for the next run. So the game never;
+#NOP -- waits on 3kpi, and nothing is lost when 3kpi is down. Replies and errors go to logs/3kpiOutbox.log;
 #script {_3kpiUser} {whoami};
 #var _3kpiUser $_3kpiUser[1];
 #var _3kpiDir {logs/$_3kpiUser/3kpi};
-#script {_3kpiTmp} {mkdir -p '$_3kpiDir'};
+#script {_3kpiTmp} {mkdir -p '$_3kpiDir/outbox'};
 #format _3kpiTab {%a} {9};
 
-#var _3kpiBatch {};
 #var _3kpiSeq 0;
+#NOP -- The character the posts are for. It starts as $user, and apiPostCharacter sets it from the game, from stats;
+#NOP -- Ability Stats for line, so a session whose $user is another character's still posts under the right name;
+#var _3kpiWho {$user};
 #var _3kpiLooking 0;
 #var _3kpiMobsPosted 0;
+#var _3kpiMobLoring 0;
 
 #NOP -- Things that show in a room like items but are spell and fight effects, so they're never posted to 3kpi;
 #NOP -- Each is matched against the whole cleaned item name, and %* matches anything (the monster's name, say);
@@ -47,27 +63,24 @@
 #NOP -- The old apiPostAll left a ticker running forever, so stop it if this is a reload;
 #unticker {checkPost};
 
-#NOP -- _3kpiStage <endpoint>: writes the fields in the apiPost table to a temp file for that endpoint (room, monster, item),;
-#NOP -- adds it to the batch and clears the table. _3kpiFlush then posts the whole batch in the order it was staged,;
-#NOP -- so a room goes before the items on its floor, and a monster before the items it carries (they link to it);
+#NOP -- _3kpiStage <endpoint>: writes the fields in the apiPost table to a file in the outbox for that endpoint (room,;
+#NOP -- monster, item) and clears the table. The file is named time-number-endpoint, so the outbox sends them in the;
+#NOP -- order they were staged. A room goes before the items on its floor, a monster before the items it carries;
 #alias _3kpiStage {
     #math _3kpiSeq {$_3kpiSeq + 1};
-    #format _3kpiFile {$_3kpiDir/post-%U-$_3kpiSeq.txt};
+    #format _3kpiStamp {%U};
+    #format _3kpiNum {%06d} {$_3kpiSeq};
+    #var _3kpiFile {$_3kpiDir/outbox/$_3kpiStamp-$_3kpiNum-%1.txt};
     #foreach {*apiPost[]} {_3kpiKey} {
         #var _3kpiVal {$apiPost[$_3kpiKey]};
         #replace _3kpiVal {$_3kpiTab} { };
         #line log {$_3kpiFile} {$_3kpiKey$_3kpiTab$_3kpiVal};
     };
-    #var _3kpiBatch {$_3kpiBatch %1 '$_3kpiFile'};
     #unvar apiPost;
 };
 
-#alias _3kpiFlush {
-    #if {"$_3kpiBatch" != ""} {
-        #system {python3 scripts/3kpiPost.py $_3kpiBatch >> '$_3kpiDir/3kpiPost.log' 2>&1 &};
-    };
-    #var _3kpiBatch {};
-};
+#NOP -- Nothing to do now the outbox sends them, kept so the aliases that call it still work;
+#alias _3kpiFlush {#NOP};
 
 #NOP -- _3kpiSend <endpoint>: posts the fields in the apiPost table on their own;
 #alias _3kpiSend {
@@ -183,7 +196,7 @@
 #list _3kpiHealthLines add {%* is waiting for Death to take %* into his arms.};
 
 #alias _3kpiNextMob {
-    #undelay {_3kpiMobGuard};
+    #undelay {kpiTMobGuard};
     #if {&_3kpiMobQueue[] == 0} {
         #var _3kpiLooking 0;
         #if {$_3kpiMobsPosted > 0} {#echo {3kpi: posted $_3kpiMobsPosted monster(s) from this room}};
@@ -209,7 +222,7 @@
     #var _3kpiLooking 1;
     _3kpiLook;
     #NOP -- No answer in 6 seconds (lag, a disconnect) counts as a miss. It only acts if this look is still waiting;
-    #delay {_3kpiMobGuard} {#if {$_3kpiLooking} {_3kpiCapFail}} {6};
+    #delay {kpiTMobGuard} {#if {$_3kpiLooking} {_3kpiCapFail}} {6};
 };
 
 #NOP -- _3kpiOrdinal <word> <pos>: which one of that word the monster at pos is, counting the monsters before it in the;
@@ -281,7 +294,7 @@
         #if {$_3kpiHealth} {
             #var _3kpiCap[state] after;
             #NOP -- If no carried list follows, finish once the lines stop;
-            #delay {_3kpiCapEnd} {_3kpiCapDone} {1.5};
+            #delay {kpiTCapEnd} {_3kpiCapDone} {1.5};
         } {
             #var _3kpiCap[desc] {$_3kpiCap[desc] $_3kpiCapLine};
         };
@@ -296,14 +309,28 @@
             #list _3kpiCap[items] add {{{type} {&1} {name} {&2}}};
             #var _3kpiMore 1;
         };
+        #NOP -- A monster's examine lists what it carries as plain names, A Nasty Turkey Waddle with a period, with no;
+        #NOP -- -o- type in front. A line with you or your in it is the game talking to you, The HolyScythe cools;
+        #NOP -- slightly in your grip, not an item;
+        #if {!$_3kpiMore} {
+            #var _3kpiPlain 1;
+            #format _3kpiLowLine {%l} {$_3kpiCapLine};
+            #regex {$_3kpiLowLine} {{(?:^|[^a-z])(?:you|your|yours)(?:[^a-z]|$)}} {#var _3kpiPlain 0};
+            #if {$_3kpiPlain} {
+                #regex {$_3kpiCapLine} {^%*\.$} {
+                    #list _3kpiCap[items] add {{{type} {} {name} {&1}}};
+                    #var _3kpiMore 1;
+                };
+            };
+        };
     };
     #if {!$_3kpiMore} {_3kpiCapDone};
 };
 
 #NOP -- The examine missed. Try the next word of the name if there is one, or give up on this monster;
 #alias _3kpiCapFail {
-    #undelay {_3kpiMobGuard};
-    #undelay {_3kpiCapEnd};
+    #undelay {kpiTMobGuard};
+    #undelay {kpiTCapEnd};
     #class {_3kpiCapture} {kill};
     #if {!$_3kpiLooking} {#return};
     #var _3kpiLooking 0;
@@ -313,19 +340,55 @@
     } {
         #echo {3kpi: couldn't find $_3kpiMob[name] to examine (last tried $_3kpiMob[tgt]), not posted};
     };
-    #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
+    #delay {kpiTMobNext} {_3kpiNextMob} {0.5};
 };
 
-#NOP -- The examine worked: post the monster, with what it carries, then go on to the next;
+#NOP -- The examine worked. A bard lores it too, then it's posted, with what it carries, and on to the next;
 #alias _3kpiCapDone {
-    #undelay {_3kpiMobGuard};
-    #undelay {_3kpiCapEnd};
+    #undelay {kpiTMobGuard};
+    #undelay {kpiTCapEnd};
     #class {_3kpiCapture} {kill};
     #if {!$_3kpiLooking} {#return};
     #var _3kpiLooking 0;
     #format mob[desc] {%p} {$_3kpiCap[desc]};
+    #list _3kpiMobLore clear;
+    #if {"$my[score][guild]" == "Bard"} {
+        #NOP -- lore, then a command the game doesn't know. Its answer, There is no reason to kpi_lend here, ends the lore;
+        #var _3kpiMobLoring 1;
+        #class {_3kpiLoreCap} {kill};
+        #class {_3kpiLoreCap} {open};
+        #event {PROCESSED LINE} {
+            #format _3kpiLoreLine {%p} {%%1};
+            _3kpiMobLoreLine;
+        };
+        #class {_3kpiLoreCap} {close};
+        #send {lore $_3kpiMob[tgt]};
+        #send {kpi_lend};
+        #delay {kpiTLoreGuard} {_3kpiMobPost} {6};
+    } {
+        _3kpiMobPost;
+    };
+};
+
+#NOP -- A line of the monster's lore. Its --- lines and Label: value lines are kept, anything else is left out;
+#alias _3kpiMobLoreLine {
+    #var _3kpiLoreEndNow 0;
+    #regex {$_3kpiLoreLine} {^There is no reason to 'kpi_lend' here.$} {#var _3kpiLoreEndNow 1};
+    #if {$_3kpiLoreEndNow} {
+        _3kpiMobPost;
+    } {
+        #regex {$_3kpiLoreLine} {^{--- |[A-Za-z][A-Za-z ]*:}} {#list _3kpiMobLore add {$_3kpiLoreLine}};
+    };
+};
+
+#alias _3kpiMobPost {
+    #undelay {kpiTLoreGuard};
+    #class {_3kpiLoreCap} {kill};
+    #if {!$_3kpiMobLoring && "$my[score][guild]" == "Bard"} {#return};
+    #var _3kpiMobLoring 0;
     jsonFormatMonster $_3kpiMob[name];
     #var apiPost[copies] {$_3kpiMob[copies]};
+    #if {&_3kpiMobLore[] > 0} {#loop 1 &_3kpiMobLore[] _3kpiJ {#var apiPost[lore_$_3kpiJ] {$_3kpiMobLore[$_3kpiJ]}}};
     _3kpiStage monster;
     #if {&_3kpiCap[items][] > 0} {
         #loop 1 &_3kpiCap[items][] _3kpiJ {
@@ -335,7 +398,74 @@
     };
     _3kpiFlush;
     #math _3kpiMobsPosted {$_3kpiMobsPosted + 1};
-    #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
+    #NOP -- A bard lores what it carries too, one item at a time, see _3kpiNextCarry;
+    #list _3kpiCarryQueue clear;
+    #if {"$my[score][guild]" == "Bard" && &_3kpiCap[items][] > 0} {
+        #loop 1 &_3kpiCap[items][] _3kpiJ {#list _3kpiCarryQueue add {$_3kpiCap[items][$_3kpiJ][name]}};
+    };
+    #delay {kpiTMobNext} {_3kpiNextCarry} {0.5};
+};
+
+#NOP -- _3kpiNextCarry: lore the next item the monster carries with lore item on monster, then a command the game;
+#NOP -- doesn't know, kpi_ilend, whose answer ends the lore. The keyword is apiPostItem's first guess, see _3kpiItemCands;
+#NOP -- When none are left, on to the next monster;
+#alias _3kpiNextCarry {
+    #if {&_3kpiCarryQueue[] == 0} {
+        _3kpiNextMob;
+    } {
+        #var _3kpiCarry[short] {$_3kpiCarryQueue[1]};
+        #list _3kpiCarryQueue delete 1;
+        #NOP -- Cleaned the way jsonFormatMobItem cleans it: no leading underscore, count in braces or closing period;
+        #regex {$_3kpiCarry[short]} {^_%*} {#var _3kpiCarry[short] {&1}};
+        #replace {_3kpiCarry[short]} { \\x7B%*} {};
+        #regex {$_3kpiCarry[short]} {^%*\.$} {#var _3kpiCarry[short] {&1}};
+        _3kpiItemCands $_3kpiCarry[short];
+        #var _3kpiCarry[word] {$_3kpiItemCands[1]};
+        #var _3kpiCarry[on] 0;
+        #list _3kpiCarryLore clear;
+        #class {_3kpiCarryCap} {kill};
+        #class {_3kpiCarryCap} {open};
+        #event {PROCESSED LINE} {
+            #format _3kpiCarryLine {%p} {%%1};
+            _3kpiCarryLine;
+        };
+        #class {_3kpiCarryCap} {close};
+        #send {lore $_3kpiCarry[word] on $_3kpiMob[tgt]};
+        #send {kpi_ilend};
+        #delay {kpiTCarryGuard} {_3kpiCarryDone} {6};
+    };
+};
+
+#NOP -- The lore block starts at its first --- line. Everything from there to the marker is kept;
+#alias _3kpiCarryLine {
+    #var _3kpiCarryEnd 0;
+    #regex {$_3kpiCarryLine} {^There is no reason to 'kpi_ilend' here.$} {#var _3kpiCarryEnd 1};
+    #if {$_3kpiCarryEnd} {
+        _3kpiCarryDone;
+    } {
+        #regex {$_3kpiCarryLine} {^--- } {#var _3kpiCarry[on] 1};
+        #if {$_3kpiCarry[on]} {#list _3kpiCarryLore add {$_3kpiCarryLine}};
+    };
+};
+
+#NOP -- Post the item with its lore, for the monster carrying it in this room, then the next one;
+#alias _3kpiCarryDone {
+    #undelay {kpiTCarryGuard};
+    #class {_3kpiCarryCap} {kill};
+    #if {&_3kpiCarryLore[] > 0} {
+        #unvar apiPost;
+        #map get roomvnum _3kpiCarryRoom;
+        #map get roomarea _3kpiCarryArea;
+        #var apiPost[roomID] {$_3kpiCarryRoom};
+        #var apiPost[parent_area] {@sanitizePayload{$_3kpiCarryArea}};
+        #var apiPost[short] {@sanitizePayload{$_3kpiCarry[short]}};
+        #var apiPost[monster_short] {@sanitizePayload{$_3kpiMob[name]}};
+        #loop 1 &_3kpiCarryLore[] _3kpiJ {#var apiPost[lore_$_3kpiJ] {$_3kpiCarryLore[$_3kpiJ]}};
+        _3kpiStage item;
+    } {
+        #echo {3kpi: couldn't lore $_3kpiCarry[short] on $_3kpiMob[name], only its name was posted};
+    };
+    #delay {kpiTMobNext} {_3kpiNextCarry} {0.5};
 };
 
 #NOP -- _3kpiNameFor <keyword> [number]: finds that monster's name in the room list, the first one with the keyword as a;
@@ -430,6 +560,27 @@
 
 #NOP -- One examine per monster name in the room. Copies of a monster are one record on 3kpi anyway, so the second;
 #NOP -- zombie isn't examined, but how many there were is sent along as copies;
+#NOP -- Things in a room's monster list that aren't monsters, never examined or posted. Matched against the whole name,;
+#NOP -- and %* matches anything. Add a line to skip more;
+#list _3kpiSkipMobs clear;
+#list _3kpiSkipMobs add {%* familiar %*};
+
+#NOP -- _3kpiNotMob <name>: sets _3kpiOwned to 1 when the name belongs to a player, their name with 's in front of it,;
+#NOP -- like Ziphe's storm servant Morty, or is on the _3kpiSkipMobs list;
+#alias _3kpiNotMob {
+    #var _3kpiOwned 0;
+    #var _3kpiOwner {};
+    #regex {%0} {^%w's %*} {#var _3kpiOwner {&1}};
+    #if {"$_3kpiOwner" != "" && &players[] > 0} {
+        #loop 1 &players[] _3kpiP {
+            #if {"$players[$_3kpiP]" == "$_3kpiOwner"} {#var _3kpiOwned 1};
+        };
+    };
+    #foreach {$_3kpiSkipMobs[%*]} {_3kpiPat} {
+        #regex {%0} {^$_3kpiPat$} {#var _3kpiOwned 1};
+    };
+};
+
 #alias _3kpiQueueMobs {
     #list _3kpiMobQueue clear;
     #map get roomvnum _3kpiMobRoom;
@@ -443,6 +594,9 @@
                     #if {"$_3kpiMobQueue[$_3kpiJ][name]" == "$_3kpiName"} {#var _3kpiDup 1};
                 };
             };
+            #NOP -- A player's servant, familiar or pet (Ziphe's storm servant Morty) isn't a monster, see _3kpiNotMob;
+            _3kpiNotMob $_3kpiName;
+            #if {$_3kpiOwned} {#var _3kpiDup 1};
             #if {!$_3kpiDup} {
                 _3kpiWords $_3kpiI;
                 _3kpiCopies $_3kpiName;
@@ -501,13 +655,13 @@
     _3kpiQueueMobs;
     #NOP -- apiPostAll runs from the room's prompt action, so start the looks a moment later. Started right away, the;
     #NOP -- first look's prompt action could catch the prompt line still being handled, before the look is answered;
-    #delay {_3kpiMobNext} {_3kpiNextMob} {0.5};
+    #delay {kpiTMobNext} {_3kpiNextMob} {0.5};
 };
 
 #alias apiPostEternal {
     #var endpoint https://www.3kpi.icu/api/eternal_powers/;
     jsonFormatEternal;
-    #echo {Posting $user eternal powers to 3kdb in 3 seconds...};
+    #echo {Posting $_3kpiWho eternal powers to 3kdb in 3 seconds...};
     #delay 3 {
         #script {apiPostEternalResult} {python3 scripts/3kpiConnector.py $endpoint $apiPayload 2>&1};
         #NOP -- #script returns a list of the lines printed, the reply is the first;
@@ -522,53 +676,50 @@
         #var apiComponentName $index[name];
         #replace apiComponentName {'} {};
         #if {$index[legendary] > 0} {
-            #list apiSatchel add {$user,$apiComponentName,legendary,$index[legendary]};
+            #list apiSatchel add {$_3kpiWho,$apiComponentName,legendary,$index[legendary]};
         };
         #if {$index[superior] > 0} {
-            #list apiSatchel add {$user,$apiComponentName,superior,$index[superior]};
+            #list apiSatchel add {$_3kpiWho,$apiComponentName,superior,$index[superior]};
         };
         #if {$index[good] > 0} {
-            #list apiSatchel add {$user,$apiComponentName,good,$index[good]};
+            #list apiSatchel add {$_3kpiWho,$apiComponentName,good,$index[good]};
         };
         #if {$index[average] > 0} {
-            #list apiSatchel add {$user,$apiComponentName,average,$index[average]};
+            #list apiSatchel add {$_3kpiWho,$apiComponentName,average,$index[average]};
         };
         #if {$index[poor] > 0} {
-            #list apiSatchel add {$user,$apiComponentName,poor,$index[poor]};
+            #list apiSatchel add {$_3kpiWho,$apiComponentName,poor,$index[poor]};
         };
     };
 };
 
 #NOP -- apiPostSatchel posts craft[satchel], the satchel from the last stashlist, right away. Only if it's empty, or;
-#NOP -- with apiPostSatchel fresh, does it run update_satchel first and wait for the list to come back;
-#NOP -- update_satchel fills craft[satchel] when the last line of the list arrives. Only one action fires on a line, so an;
-#NOP -- action of our own on that line would never run. Instead craft[satchel] is cleared and checked every half second;
-#NOP -- until update_satchel has filled it, for up to 10 seconds;
+#NOP -- with apiPostSatchel fresh, does it run update_satchel first, which runs _3kpiSatchelBack when the list is in;
+#NOP -- From karvec's PR 248. A guard posts the no-list message after 10 seconds, and checks a flag rather than being;
+#NOP -- cancelled, so a list that comes in after it still posts;
 #alias apiPostSatchel {
     #if {&craft[satchel][] > 0 && "%1" != "fresh"} {
         _3kpiSendSatchel;
         #return;
     };
     #unvar craft[satchel];
-    update_satchel;
-    #var _3kpiSatchelTries 0;
-    #ticker {_3kpiSatchelPoll} {
-        #math _3kpiSatchelTries {$_3kpiSatchelTries + 1};
-        #if {&craft[satchel][] > 0} {
-            #unticker {_3kpiSatchelPoll};
-            _3kpiSendSatchel;
-        } {
-            #if {$_3kpiSatchelTries >= 20} {
-                #unticker {_3kpiSatchelPoll};
-                #echo {3kpi: the satchel list never came back, or the satchel is empty, not posted};
-            };
-        };
-    } {0.5};
+    #var _3kpiSatchelWait 1;
+    #delay {kpiTSatchelGuard} {#if {$_3kpiSatchelWait} {_3kpiSatchelBack}} {10};
+    update_satchel {_3kpiSatchelBack};
+};
+
+#alias _3kpiSatchelBack {
+    #var _3kpiSatchelWait 0;
+    #if {&craft[satchel][] > 0} {
+        _3kpiSendSatchel;
+    } {
+        #echo {3kpi: the satchel list never came back, or the satchel is empty, not posted};
+    };
 };
 
 #alias _3kpiSendSatchel {
     jsonFormatSatchel;
-    #echo {Posting $user satchel to 3kpi (&apiSatchel[] entries)...};
+    #echo {Posting $_3kpiWho satchel to 3kpi (&apiSatchel[] entries)...};
     #var apiSatchelPayload {};
     #if {&apiSatchel[] > 0} {
         #loop 1 &apiSatchel[] item {
@@ -616,7 +767,7 @@
 };
 
 #alias _3kpiNextComp {
-    #undelay {_3kpiCompGuard};
+    #undelay {kpiTCompGuard};
     #if {&_3kpiCompQueue[] == 0} {
         #echo {3kpi: components done. apiPostSatchel again to send them};
         #return;
@@ -634,10 +785,19 @@
         _3kpiCompLine;
     };
     #class {_3kpiCompCapture} {close};
-    #send {unstash $_3kpiComp[name]};
-    #send {examine $_3kpiComp[name]};
+    #NOP -- 3kpi sends the name back lower case without apostrophes (cancers tears), which the game doesn't know, so;
+    #NOP -- the satchel's own name for it (Cancer's Tears) is used in the commands;
+    #var _3kpiComp[game] {$_3kpiComp[name]};
+    #foreach $craft[satchel][%*] _3kpiS {
+        #var _3kpiSName {$_3kpiS[name]};
+        #replace _3kpiSName {'} {};
+        #format _3kpiSName {%l} {$_3kpiSName};
+        #if {"$_3kpiSName" == "$_3kpiComp[name]"} {#var _3kpiComp[game] {$_3kpiS[name]}};
+    };
+    #send {unstash $_3kpiComp[game]};
+    #send {examine $_3kpiComp[game]};
     #NOP -- No Trivial Skill line in 8 seconds and it gives up on this one, and still stashes it back;
-    #delay {_3kpiCompGuard} {#if {$_3kpiComp[busy]} {_3kpiCompFinish}} {8};
+    #delay {kpiTCompGuard} {#if {$_3kpiComp[busy]} {_3kpiCompFinish}} {8};
 };
 
 #alias _3kpiCompLine {
@@ -650,16 +810,16 @@
 };
 
 #alias _3kpiCompFinish {
-    #undelay {_3kpiCompGuard};
+    #undelay {kpiTCompGuard};
     #class {_3kpiCompCapture} {kill};
     #if {!$_3kpiComp[busy]} {#return};
     #var _3kpiComp[busy] 0;
     #NOP -- Back in the satchel whether or not the examine worked;
-    #send {stash $_3kpiComp[name]};
+    #send {stash $_3kpiComp[game]};
     #if {"$_3kpiComp[min]" != "" && "$_3kpiComp[max]" != ""} {
         #NOP -- The Type line is the component's own name, the server stores it lower case without apostrophes;
         #var _3kpiCompName {$_3kpiComp[type]};
-        #if {"$_3kpiCompName" == ""} {#var _3kpiCompName {$_3kpiComp[name]}};
+        #if {"$_3kpiCompName" == ""} {#var _3kpiCompName {$_3kpiComp[game]}};
         #unvar apiPost;
         #var apiPost[component_name] {$_3kpiCompName};
         #var apiPost[min_level] {$_3kpiComp[min]};
@@ -667,9 +827,9 @@
         _3kpiSend crafting_components;
         #echo {3kpi: $_3kpiCompName is minimum $_3kpiComp[min], trivial $_3kpiComp[max], posted};
     } {
-        #echo {3kpi: couldn't read the skill levels for $_3kpiComp[name], not posted};
+        #echo {3kpi: couldn't read the skill levels for $_3kpiComp[game], not posted};
     };
-    #delay {_3kpiCompNext} {_3kpiNextComp} {1};
+    #delay {kpiTCompNext} {_3kpiNextComp} {1};
 };
 
 
@@ -930,131 +1090,210 @@
 
 #NOP -- apiPostCharacter: runs score, gs, stats, eq and i, and posts them to 3kpi as one character record, shown on;
 #NOP -- the character's page. Score is read by modules/score/score.tin, into my[score] and score_live, and those are;
-#NOP -- sent. gs, stats, eq and i are captured here;
+#NOP -- sent. gs, stats, eq and i are captured here. Then its eternal powers and satchel are posted, see _3kpiCharExtras;
 #NOP -- The lines of each block go up as they are (stats_1, eq_1, inv_1 and so on) and 3kpi reads them. A line that;
 #NOP -- doesn't fit the block it's in (a combat line, say) is left out. Equipment and inventory replace what 3kpi had;
 #alias apiPostCharacter {
     #var _3kpiChar[busy] 1;
     #var _3kpiChar[state] {};
-    #var _3kpiChar[stats] 0;
-    #var _3kpiChar[eq] 0;
-    #var _3kpiChar[inv] 0;
-    #var _3kpiChar[gs] 0;
-    #var _3kpiCharPrev {};
     #list _3kpiCharStats clear;
     #list _3kpiCharEq clear;
     #list _3kpiCharInv clear;
     #list _3kpiCharGs clear;
+    #list _3kpiCharMsk clear;
     #class {_3kpiCharCapture} {kill};
     #class {_3kpiCharCapture} {open};
     #event {PROCESSED LINE} {
         #format _3kpiCharRaw {%s} {%%1};
         #format _3kpiCharLine {%p} {$_3kpiCharRaw};
         _3kpiCharLine;
-        #var _3kpiCharPrev {$_3kpiCharLine};
     };
     #class {_3kpiCharCapture} {close};
-    #echo {3kpi: reading score, guild score, stats, eq and inventory for $user...};
+    #echo {3kpi: reading score, guild score, mskills, stats, eq and inventory for $_3kpiWho...};
     #NOP -- The score alias, so score.tin sets up its title line reader first;
     score;
-    #send {gs};
-    #send {stats};
-    #send {eq};
-    #send {i};
-    #NOP -- Post whatever has come back after 12 seconds, even if a block never finished;
-    #delay {_3kpiCharGuard} {#if {$_3kpiChar[busy]} {_3kpiCharFinish}} {12};
+    #NOP -- The guild's own commands are picked from the guild score shows, so wait for score.tin to read this one first,;
+    #NOP -- in case the character has just joined another guild;
+    #delay {kpiTCharRest} {_3kpiCharScreens} {1.5};
 };
+
+#alias _3kpiCharScreens {
+    #NOP -- Before each screen goes a command the game doesn't know, kpi_gs and so on. Its answer, There is no reason;
+    #NOP -- to kpi_gs here, marks where that screen starts, whatever the screen looks like in any guild;
+    #format _3kpiGuild {%l} {$my[score][guild]};
+    #NOP -- The guild score is gs, or the guild's own command for it, see _3kpiGsMain;
+    #var _3kpiCmd {gs};
+    #if {&_3kpiGsMain[$_3kpiGuild]} {#var _3kpiCmd {$_3kpiGsMain[$_3kpiGuild]}};
+    #send {kpi_gs};
+    #send {$_3kpiCmd};
+    #NOP -- Some guilds have more than one guild score screen, see _3kpiGsMore. Each gets its own marker, kpi_gs2 and on,;
+    #NOP -- so 3kpi shows each screen as its own section;
+    #if {&_3kpiGsMore[$_3kpiGuild]} {
+        #var _3kpiGsN 1;
+        #foreach {$_3kpiGsMore[$_3kpiGuild]} {_3kpiCmd} {
+            #math _3kpiGsN {$_3kpiGsN + 1};
+            #send {kpi_gs$_3kpiGsN};
+            #send {$_3kpiCmd};
+        };
+    };
+    #NOP -- Eternal's own screens. A character that isn't Eternal is told There is no reason to (gs here, and 3kpi;
+    #NOP -- drops a screen that's only that;
+    #send {kpi_egs};
+    #send {(gs};
+    #send {kpi_etrain};
+    #send {(train};
+    #send {kpi_ehp};
+    #send {(hp};
+    #NOP -- Crafting stats and professions, shown with score and stats;
+    #send {kpi_craft};
+    #send {craftstats};
+    #send {kpi_profs};
+    #send {profs};
+    #send {kpi_stats};
+    #send {stats};
+    #send {kpi_eq};
+    #var _3kpiCmd {eq};
+    #if {&_3kpiEqCmd[$_3kpiGuild]} {#var _3kpiCmd {$_3kpiEqCmd[$_3kpiGuild]}};
+    #send {$_3kpiCmd};
+    #send {kpi_inv};
+    #send {i};
+    #NOP -- mskills last. If the game's pager is on, its More prompt takes the next command as Enter, so only kpi_end;
+    #NOP -- can be lost, and the 30 second guard posts it instead;
+    #send {kpi_msk};
+    #send {mskills};
+    #send {kpi_end};
+    #NOP -- kpi_end posts it. If that never comes back, post whatever did after 30 seconds;
+    #delay {kpiTCharGuard} {#if {$_3kpiChar[busy]} {_3kpiCharFinish}} {30};
+};
+
+#NOP -- Guilds with more guild score screens than gs, by guild in lower case, and the commands for them. Each screen is;
+#NOP -- added under the one before. Add a line for another guild, with the commands split by semicolons in the braces;
+#var _3kpiGsMore[bard] {gs2;pstats2};
+#var _3kpiGsMore[mage] {gs2};
+#var _3kpiGsMore[gentech] {gs2;gs3;gs4};
+#NOP -- Juggernaut gs5 is the guild's credits, art only, so it isn't sent;
+#var _3kpiGsMore[juggernaut] {gs2;gs3;gs4};
+#NOP -- Psicorps train on its own shows the skills and what's left to spend, it trains nothing;
+#var _3kpiGsMore[psicorps] {gs2;train};
+#var _3kpiGsMore[priest] {gscore2};
+#var _3kpiGsMore[cyborg] {gs2};
+#NOP -- Knight gs2 was taken out of the game, skills has the combat skills and armour training;
+#var _3kpiGsMore[knight] {skills};
+#NOP -- Fremen skills -nograph is the skills screen without its bars;
+#var _3kpiGsMore[fremen] {gs2;skills -nograph};
+#NOP -- Changeling gs3 is every changeling's cheese, about the guild not the character, so it isn't sent;
+#var _3kpiGsMore[changeling] {gs2;gs4};
+#var _3kpiGsMore[sii] {siiscore skills;siiscore combat;siiscore forms;siiscore mastery};
+
+#NOP -- Guilds whose guild score or eq is a command of their own, not gs or eq;
+#var _3kpiGsMain[sii] {siiscore};
+#var _3kpiGsMain[priest] {gscore};
+#var _3kpiEqCmd[sii] {siiquip};
 
 #NOP -- The slots eq shows. A line starting with one of these and a colon starts the eq block;
 #var _3kpiEqSlots {Wielded|Head|Around neck|Upper body|Heavy body|Light body|Lower body|On legs|Legs|Arms|Hands|Feet|On fingers|Shield|Other|Magical|Unknown|Cloak|Waist|Neck|Body};
 
-#alias _3kpiCharLine {
-    #NOP -- guild score, between two --=--= borders. Its lines start with -=, others are left out;
-    #if {"$_3kpiChar[state]" == "gs"} {
-        #regex {$_3kpiCharLine} {^--=--=%*} {
-            #list _3kpiCharGs add {$_3kpiCharLine};
-            #var _3kpiChar[state] {};
-            #var _3kpiChar[gs] 1;
-            _3kpiCharCheck;
-            #return;
-        };
-        #regex {$_3kpiCharLine} {^-=%*} {#list _3kpiCharGs add {$_3kpiCharLine}};
-        #return;
-    };
-    #NOP -- stats, from Ability Stats for to the Max SP line;
-    #if {"$_3kpiChar[state]" == "stats"} {
-        #list _3kpiCharStats add {$_3kpiCharLine};
-        #regex {$_3kpiCharLine} {^Max SP%*} {#var _3kpiChar[state] {};#var _3kpiChar[stats] 1;_3kpiCharCheck};
-        #return;
-    };
-    #NOP -- eq, from the first slot line to Resistances. Lines under a slot start with spaces;
-    #if {"$_3kpiChar[state]" == "eq"} {
-        #var _3kpiFits 0;
-        #regex {$_3kpiCharLine} {^{$_3kpiEqSlots}:} {#var _3kpiFits 1};
-        #regex {$_3kpiCharRaw} {^%s} {#var _3kpiFits 1};
-        #regex {$_3kpiCharLine} {^Resistances:} {
-            #list _3kpiCharEq add {$_3kpiCharLine};
-            #var _3kpiChar[state] {};
-            #var _3kpiChar[eq] 1;
-            _3kpiCharCheck;
-            #return;
-        };
-        #if {$_3kpiFits} {#list _3kpiCharEq add {$_3kpiCharLine}};
-        #return;
-    };
-    #NOP -- inventory, from the # Item header to the coins and load lines. Items start with a count, long names wrap;
-    #if {"$_3kpiChar[state]" == "inv"} {
-        #regex {$_3kpiCharLine} {^You are %*} {
-            #list _3kpiCharInv add {$_3kpiCharLine};
-            #var _3kpiChar[state] {};
-            #var _3kpiChar[inv] 1;
-            _3kpiCharCheck;
-            #return;
-        };
-        #var _3kpiFits 0;
-        #regex {$_3kpiCharLine} {^%d %*} {#var _3kpiFits 1};
-        #regex {$_3kpiCharLine} {^-- -%*} {#var _3kpiFits 1};
-        #regex {$_3kpiCharRaw} {^%s%s%s} {#var _3kpiFits 1};
-        #if {$_3kpiFits} {#list _3kpiCharInv add {$_3kpiCharLine}};
-        #return;
-    };
-    #NOP -- Not in a block: does this line start one;
-    #if {!$_3kpiChar[gs]} {
-        #regex {$_3kpiCharLine} {^--=--=%*} {
-            #var _3kpiChar[state] gs;
-            #list _3kpiCharGs add {$_3kpiCharLine};
-            #return;
-        };
-    };
-    #if {!$_3kpiChar[stats]} {
-        #regex {$_3kpiCharLine} {^Ability Stats for %*} {#var _3kpiChar[state] stats;#return};
-    };
-    #if {!$_3kpiChar[eq]} {
-        #regex {$_3kpiCharLine} {^{$_3kpiEqSlots}:} {
-            #var _3kpiChar[state] eq;
-            #list _3kpiCharEq add {$_3kpiCharLine};
-            #return;
-        };
-    };
-    #if {!$_3kpiChar[inv]} {
-        #regex {$_3kpiCharLine} {^# Item$} {#var _3kpiChar[state] inv;#return};
+#NOP -- _3kpiCharKeep: the line with its indent written as ~I2~ in front, as the item capture does, since a list;
+#NOP -- trims leading spaces and a guild score is shown on 3kpi as the game lays it out;
+#alias _3kpiCharIndent {
+    #var _3kpiCharKeep {$_3kpiCharLine};
+    #var _3kpiLenRest -1;
+    #regex {$_3kpiCharRaw} {{^ +(\S.*)$}} {#format _3kpiLenRest {%L} {&2}};
+    #if {$_3kpiLenRest >= 0} {
+        #format _3kpiLenRaw {%L} {$_3kpiCharRaw};
+        #math _3kpiIndent {$_3kpiLenRaw - $_3kpiLenRest};
+        #var _3kpiCharKeep {~I$_3kpiIndent~$_3kpiCharLine};
     };
 };
 
-#NOP -- All four blocks in: post a moment later. Score went first, so score.tin has read it by now;
-#alias _3kpiCharCheck {
-    #if {$_3kpiChar[gs] && $_3kpiChar[stats] && $_3kpiChar[eq] && $_3kpiChar[inv]} {
-        #delay {_3kpiCharPost} {_3kpiCharFinish} {0.5};
+#NOP -- Each line goes to the screen its marker started. The guild score and mskills keep every line as it is, indent;
+#NOP -- and all, since each guild lays its guild score out its own way and mskills shows its tree by indents. stats, eq;
+#NOP -- and i keep only lines that fit them, so a fight or a tell in the middle is left out;
+#alias _3kpiCharLine {
+    #var _3kpiMark {};
+    #regex {$_3kpiCharLine} {^There is no reason to 'kpi_%w' here.$} {#var _3kpiMark {&1}};
+    #if {"$_3kpiMark" == "end"} {
+        #var _3kpiChar[state] {};
+        #delay {kpiTCharPost} {_3kpiCharFinish} {0.5};
+    } {
+        #if {"$_3kpiMark" != ""} {
+            #NOP -- msk, stats, eq and inv are those screens. Any other marker is a guild screen, named for its command,;
+            #NOP -- and a ~S line with the name goes in front of its lines so 3kpi can tell the screens apart;
+            #if {"$_3kpiMark" == "msk" || "$_3kpiMark" == "stats" || "$_3kpiMark" == "eq" || "$_3kpiMark" == "inv"} {
+                #var _3kpiChar[state] {$_3kpiMark};
+            } {
+                #var _3kpiChar[state] gs;
+                #list _3kpiCharGs add {~S$_3kpiMark~};
+            };
+        } {
+            _3kpiCharKeepLine;
+        };
     };
+};
+
+#alias _3kpiCharKeepLine {
+    #var _3kpiFits 0;
+    #switch {"$_3kpiChar[state]"} {
+        #case {"gs"} {
+            _3kpiCharIndent;
+            #list _3kpiCharGs add {$_3kpiCharKeep};
+        };
+        #case {"msk"} {
+            _3kpiCharIndent;
+            #list _3kpiCharMsk add {$_3kpiCharKeep};
+        };
+        #case {"stats"} {
+            #regex {$_3kpiCharLine} {^{Ability Stats for |Stat |---|[A-Za-z][A-Za-z ]*:}} {#var _3kpiFits 1};
+            #regex {$_3kpiCharLine} {^Ability Stats for %w} {
+                #format _3kpiGameName {%l} {&1};
+                #if {"$_3kpiGameName" != "$_3kpiWho"} {
+                    #echo {3kpi: this is $_3kpiGameName, not $_3kpiWho, so it posts as $_3kpiGameName};
+                    #var _3kpiWho {$_3kpiGameName};
+                };
+            };
+            #if {$_3kpiFits} {#list _3kpiCharStats add {$_3kpiCharLine}};
+        };
+        #case {"eq"} {
+            #NOP -- Slot lines, the lines under a slot that start with spaces, and Resistances;
+            #regex {$_3kpiCharLine} {^{$_3kpiEqSlots|Resistances}:} {#var _3kpiFits 1};
+            #regex {$_3kpiCharRaw} {^%s} {#var _3kpiFits 1};
+            #if {$_3kpiFits} {#list _3kpiCharEq add {$_3kpiCharLine}};
+        };
+        #case {"inv"} {
+            #NOP -- Items start with a count and long names wrap onto indented lines, then the coins and load lines;
+            #regex {$_3kpiCharLine} {^%d %*} {#var _3kpiFits 1};
+            #regex {$_3kpiCharLine} {^-- -%*} {#var _3kpiFits 1};
+            #regex {$_3kpiCharLine} {^You are %*} {#var _3kpiFits 1};
+            #regex {$_3kpiCharRaw} {^%s%s%s} {#var _3kpiFits 1};
+            #if {$_3kpiFits} {#list _3kpiCharInv add {$_3kpiCharLine}};
+        };
+    };
+};
+
+#NOP -- After the character, its eternal powers and satchel. (powers refreshes the eternal list, and the powers are;
+#NOP -- posted only if its table came back, so a character without them doesn't post another one's list. The satchel;
+#NOP -- is read fresh with stashlist;
+#alias _3kpiCharExtras {
+    #class {_3kpiExtras} {kill};
+    #var _3kpiEtSeen 0;
+    #class {_3kpiExtras} {open};
+    #action {Tier  Power%s:} {#var _3kpiEtSeen 1};
+    #class {_3kpiExtras} {close};
+    #send {(powers};
+    #delay {kpiTEtPost} {
+        #class {_3kpiExtras} {kill};
+        #if {$_3kpiEtSeen} {apiPostEternal} {#echo {3kpi: no eternal powers on $_3kpiWho, not posted}};
+    } {3};
+    apiPostSatchel fresh;
 };
 
 #alias _3kpiCharFinish {
-    #undelay {_3kpiCharGuard};
+    #undelay {kpiTCharGuard};
     #class {_3kpiCharCapture} {kill};
     #if {!$_3kpiChar[busy]} {#return};
     #var _3kpiChar[busy] 0;
     #unvar apiPost;
-    #var apiPost[name] {$user};
+    #var apiPost[name] {$_3kpiWho};
     #if {&my[score][level]} {
         #var apiPost[has_score] 1;
         #foreach {level;level_title;guild;guild_level;status;age;explore;kills;deaths;circle} {_3kpiF} {
@@ -1068,11 +1307,13 @@
         };
     };
     #if {&_3kpiCharGs[] > 0} {#loop 1 &_3kpiCharGs[] _3kpiI {#var apiPost[gs_$_3kpiI] {$_3kpiCharGs[$_3kpiI]}}};
+    #if {&_3kpiCharMsk[] > 0} {#loop 1 &_3kpiCharMsk[] _3kpiI {#var apiPost[msk_$_3kpiI] {$_3kpiCharMsk[$_3kpiI]}}};
     #if {&_3kpiCharStats[] > 0} {#loop 1 &_3kpiCharStats[] _3kpiI {#var apiPost[stats_$_3kpiI] {$_3kpiCharStats[$_3kpiI]}}};
     #if {&_3kpiCharEq[] > 0} {#loop 1 &_3kpiCharEq[] _3kpiI {#var apiPost[eq_$_3kpiI] {$_3kpiCharEq[$_3kpiI]}}};
     #if {&_3kpiCharInv[] > 0} {#loop 1 &_3kpiCharInv[] _3kpiI {#var apiPost[inv_$_3kpiI] {$_3kpiCharInv[$_3kpiI]}}};
     _3kpiSend characters;
-    #echo {3kpi: posted $user (score: $my[score][level_title] $my[score][level], &_3kpiCharGs[] guild score, &_3kpiCharStats[] stat, &_3kpiCharEq[] eq and &_3kpiCharInv[] inventory lines). The reply is in $_3kpiDir/3kpiPost.log};
+    _3kpiCharExtras;
+    #echo {3kpi: posted $_3kpiWho (score: $my[score][level_title] $my[score][level], &_3kpiCharGs[] guild score, &_3kpiCharMsk[] mskills, &_3kpiCharStats[] stat, &_3kpiCharEq[] eq and &_3kpiCharInv[] inventory lines). It goes out within a minute, the reply is in logs/3kpiOutbox.log};
 };
 
 #NOP -- apiPostItem <item name>: examine an item you have (and lore it, for a bard) and post it to 3kpi, for example;
@@ -1278,7 +1519,7 @@
 };
 
 #alias _3kpiNextItem {
-    #undelay {_3kpiItemGuard};
+    #undelay {kpiTItemGuard};
     #if {&_3kpiItemQueue[] == 0} {
         #var _3kpiItem[busy] 0;
         #return;
@@ -1331,7 +1572,7 @@
 #NOP -- Examine with the next keyword. state is exa_wait (until the right name), exa (to the weight line), lore_wait;
 #NOP -- (until You carefully study) and lore (the rest of its block);
 #alias _3kpiItemTry {
-    #undelay {_3kpiItemGuard};
+    #undelay {kpiTItemGuard};
     #if {&_3kpiItem[cands][] == 0} {
         _3kpiItemFinish;
         #return;
@@ -1342,12 +1583,12 @@
     #var _3kpiItem[state] exa_wait;
     #send {examine $_3kpiItem[word]};
     #NOP -- No answer in 6 seconds counts as a miss too;
-    #delay {_3kpiItemGuard} {#if {$_3kpiItem[busy]} {_3kpiItemMiss}} {6};
+    #delay {kpiTItemGuard} {#if {$_3kpiItem[busy]} {_3kpiItemMiss}} {6};
 };
 
 #alias _3kpiItemMiss {
     #if {"$_3kpiItem[state]" == "exa_wait"} {
-        #delay {_3kpiItemRetry} {_3kpiItemTry} {0.5};
+        #delay {kpiTItemRetry} {_3kpiItemTry} {0.5};
     } {
         _3kpiItemFinish;
     };
@@ -1381,8 +1622,8 @@
             };
         };
         #if {$_3kpiMissed} {
-            #undelay {_3kpiItemGuard};
-            #delay {_3kpiItemRetry} {_3kpiItemTry} {0.5};
+            #undelay {kpiTItemGuard};
+            #delay {kpiTItemRetry} {_3kpiItemTry} {0.5};
             #var _3kpiItem[state] {};
             #return;
         };
@@ -1402,7 +1643,7 @@
             #format _3kpiItem[at] {%U};
             #NOP -- Not every item has a weight line (the Purple Speedo ends with This looks the same as when you put it;
             #NOP -- on.), and the whole block arrives at once, so 1.5 seconds after its name the examine is done anyway;
-            #delay {_3kpiExaEnd} {#if {"$_3kpiItem[state]" == "exa"} {_3kpiExaDone}} {1.5};
+            #delay {kpiTExaEnd} {#if {"$_3kpiItem[state]" == "exa"} {_3kpiExaDone}} {1.5};
             #list _3kpiItemExa add {$_3kpiItemKeep};
         };
         #return;
@@ -1420,7 +1661,7 @@
             #var _3kpiItem[state] lore;
             #format _3kpiItem[at] {%U};
             #list _3kpiItemLore add {$_3kpiItemLine};
-            #delay {_3kpiLoreEnd} {_3kpiItemFinish} {0.6};
+            #delay {kpiTLoreEnd} {_3kpiItemFinish} {0.6};
         };
         #return;
     };
@@ -1438,22 +1679,22 @@
 
 #NOP -- The examine is done: lore it with the same keyword (bards), or post it;
 #alias _3kpiExaDone {
-    #undelay {_3kpiItemGuard};
-    #undelay {_3kpiExaEnd};
+    #undelay {kpiTItemGuard};
+    #undelay {kpiTExaEnd};
     #if {$_3kpiItem[bard]} {
         #var _3kpiItem[state] lore_wait;
         #send {lore $_3kpiItem[word]};
-        #delay {_3kpiItemGuard} {#if {$_3kpiItem[busy]} {_3kpiItemFinish}} {5};
+        #delay {kpiTItemGuard} {#if {$_3kpiItem[busy]} {_3kpiItemFinish}} {5};
     } {
         _3kpiItemFinish;
     };
 };
 
 #alias _3kpiItemFinish {
-    #undelay {_3kpiItemGuard};
-    #undelay {_3kpiLoreEnd};
-    #undelay {_3kpiItemRetry};
-    #undelay {_3kpiExaEnd};
+    #undelay {kpiTItemGuard};
+    #undelay {kpiTLoreEnd};
+    #undelay {kpiTItemRetry};
+    #undelay {kpiTExaEnd};
     #class {_3kpiItemCapture} {kill};
     #if {!$_3kpiItem[busy]} {#return};
     #var _3kpiItem[busy] 0;
@@ -1467,7 +1708,82 @@
         _3kpiSend item;
         #echo {3kpi: posted $_3kpiItem[name] as $_3kpiItem[word] (&_3kpiItemExa[] examine and &_3kpiItemLore[] lore lines)};
     };
-    #delay {_3kpiItemNext} {_3kpiNextItem} {1};
+    #delay {kpiTItemNext} {_3kpiNextItem} {1};
 };
 
 #class 3kpi close;
+
+#NOP -- apiAuto on or off, or apiAuto alone to switch: posts each room you walk into, its floor items and each monster;
+#NOP -- with what it carries, as apiPostAll does. A room is posted again only when you're back 5 minutes or more later,;
+#NOP -- so fighting in one room doesn't post it over and over. common/room.tin calls _3kpiAutoRoom at the room's prompt;
+#alias {apiAuto} {
+    #if {"%1" == "on"} {
+        #var explore[updateDB] 1;
+    } {
+        #if {"%1" == "off"} {
+            #var explore[updateDB] 0;
+        } {
+            #if {"$explore[updateDB]" == "1"} {#var explore[updateDB] 0} {#var explore[updateDB] 1};
+        };
+    };
+    #if {"$explore[updateDB]" == "1"} {
+        #echo {3kpi: posting each room you enter. apiAuto off to stop};
+    } {
+        #echo {3kpi: not posting rooms as you walk};
+    };
+};
+
+#alias _3kpiAutoRoom {
+    #map get roomvnum _3kpiAutoVnum;
+    #if {"$_3kpiAutoVnum" == "" || "$_3kpiAutoVnum" == "0"} {#return};
+    #format _3kpiNow {%T};
+    #if {&_3kpiAutoAt[$_3kpiAutoVnum]} {
+        #math _3kpiAgo {$_3kpiNow - $_3kpiAutoAt[$_3kpiAutoVnum]};
+        #if {$_3kpiAgo < 300} {#return};
+    };
+    #var _3kpiAutoAt[$_3kpiAutoVnum] $_3kpiNow;
+    apiPostAll;
+};
+
+#NOP -- A bard's thought wave, posted to 3kpi for the monster it was cast on. common/guilds/bard/eval.tin reads the;
+#NOP -- defensive ratings into bardEval and owns the You focus and best defended lines, so this starts at the;
+#NOP -- OFFENSIVE header, takes the other This lines, gets the best defended line from eval.tin, and posts once the;
+#NOP -- most susceptible line comes. The monster is the first in the room with the name thought wave gives, Turkey;
+#var _3kpiTw[on] 0;
+#action {^%s- O F F E N S I V E   E V A L U A T I O N -} {
+    #var _3kpiTw[on] 1;
+    #list _3kpiTwLines clear;
+    #delay {kpiTTwGuard} {#var _3kpiTw[on] 0} {5};
+} {5};
+
+#action {^This %w {has|attacks|is|will|can} %*.$} {
+    #if {$_3kpiTw[on]} {
+        #list _3kpiTwLines add {%0};
+        #regex {%0} {is most susceptible to} {_3kpiTwPost};
+    };
+} {9};
+
+#alias _3kpiTwPost {
+    #undelay {kpiTTwGuard};
+    #var _3kpiTw[on] 0;
+    #format _3kpiTwWord {%l} {$bardEval[name]};
+    #regex {$_3kpiTwWord} {^%S} {#var _3kpiTwWord {&0}};
+    _3kpiNameFor $_3kpiTwWord;
+    #if {"$_3kpiFoundName" == ""} {
+        #echo {3kpi: no $bardEval[name] in the room list, thought wave not posted};
+    } {
+        #unvar apiPost;
+        #map get roomvnum _3kpiTwRoom;
+        #map get roomarea _3kpiTwArea;
+        #var apiPost[roomID] {$_3kpiTwRoom};
+        #var apiPost[parent_area] {@sanitizePayload{$_3kpiTwArea}};
+        #var apiPost[short] {@sanitizePayload{$_3kpiFoundName}};
+        #loop 1 &_3kpiTwLines[] _3kpiJ {#var apiPost[tw_$_3kpiJ] {$_3kpiTwLines[$_3kpiJ]}};
+        #foreach {Edged;Blunt;Fire;Ice;Acid;Electric;Mind;Energy;Poison;Radiation} {_3kpiK} {
+            #if {&bardEval[mob][$_3kpiK]} {#var apiPost[tw_ac_$_3kpiK] {$bardEval[mob][$_3kpiK]}};
+        };
+        _3kpiStage monster;
+        #echo {3kpi: thought wave of $_3kpiFoundName posted};
+    };
+};
+
