@@ -540,30 +540,25 @@
 };
 
 #NOP -- apiPostSatchel posts craft[satchel], the satchel from the last stashlist, right away. Only if it's empty, or;
-#NOP -- with apiPostSatchel fresh, does it run update_satchel first and wait for the list to come back;
-#NOP -- update_satchel fills craft[satchel] when the last line of the list arrives. Only one action fires on a line, so an;
-#NOP -- action of our own on that line would never run. Instead craft[satchel] is cleared and checked every half second;
-#NOP -- until update_satchel has filled it, for up to 10 seconds;
+#NOP -- with apiPostSatchel fresh, does it run update_satchel first, which runs _3kpiSatchelBack when the list is in;
 #alias apiPostSatchel {
     #if {&craft[satchel][] > 0 && "%1" != "fresh"} {
         _3kpiSendSatchel;
         #return;
     };
     #unvar craft[satchel];
-    update_satchel;
-    #var _3kpiSatchelTries 0;
-    #ticker {_3kpiSatchelPoll} {
-        #math _3kpiSatchelTries {$_3kpiSatchelTries + 1};
-        #if {&craft[satchel][] > 0} {
-            #unticker {_3kpiSatchelPoll};
-            _3kpiSendSatchel;
-        } {
-            #if {$_3kpiSatchelTries >= 20} {
-                #unticker {_3kpiSatchelPoll};
-                #echo {3kpi: the satchel list never came back, or the satchel is empty, not posted};
-            };
-        };
-    } {0.5};
+    #var _3kpiSatchelWait 1;
+    #delay {_3kpiSatchelGuard} {#if {$_3kpiSatchelWait} {_3kpiSatchelBack}} {10};
+    update_satchel {_3kpiSatchelBack};
+};
+
+#alias _3kpiSatchelBack {
+    #var _3kpiSatchelWait 0;
+    #if {&craft[satchel][] > 0} {
+        _3kpiSendSatchel;
+    } {
+        #echo {3kpi: the satchel list never came back, or the satchel is empty, not posted};
+    };
 };
 
 #alias _3kpiSendSatchel {
