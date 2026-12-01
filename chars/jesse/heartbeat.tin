@@ -4,7 +4,7 @@
 #var corpse_delay 1;
 #var corpse_use 200;
 
-#NOP -- Auto donate: once the coffin, freezer and cooler are all full while a bot is running,;
+#NOP -- Auto donate: once the coffin and the freezer and/or cooler you own are full while a bot is running,;
 #NOP -- pause the bot, wait out the fight, go to the corpse crypt, run cdonate1 (the mask action in;
 #NOP -- actions.tin runs cdonate2, which runs cdonate3), check no corpses are left, then go_back and resume.;
 #NOP -- The coffin is never emptied. On by default, adonateoff and adonateon in aliases.tin turn it off and on;
@@ -20,6 +20,9 @@
 #var jdonate[timeout] 45;
 #NOP -- heartbeats between looks while waiting for corpses on the crypt floor to go (about 30 seconds);
 #var jdonate[recheck] 15;
+#NOP -- looks in a row with corpses on the crypt floor and nobody here before picking them up with get all;
+#var jdonate[empty_max] 2;
+#var jdonate[empty] 0;
 #NOP -- bags full trip to the gypsy and the necro box, agypsyon and agypsyoff in aliases.tin turn it on and off;
 #var jdonate[gypsy_on] 1;
 #NOP -- reagent trip: any reagent on the hpbar at 0 pauses the bot for topup at necro_reagent and back.;
@@ -43,14 +46,32 @@
 #NOP -- uncurse all and dispose of it, then back. It comes first, the stone stops your hand working;
 #var jdonate[stone] 0;
 
-#NOP -- the coffin max is learned from "The coffin is full!" (modules/corpsemanager), the freezer and cooler hold 50;
+#NOP -- the coffin max is learned from "The coffin is full!" (modules/corpsemanager), the freezer and cooler hold 50.;
+#NOP -- With both a freezer and a cooler, all three must be full. With only one of them, the coffin and that one.;
+#NOP -- With neither it never donates;
 #alias {.jdonate_check_full} {
     #var jdonate[full] 0;
-    #if {"$inventory[cooler]" == "1" && "$inventory[freezer]" == "1"} {
-        #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[freezer] >= 50 && $corpses[cooler] >= 50} {
-            #var jdonate[full] 1;
-        };
+    #var jdonate[have_freezer] 0;
+    #var jdonate[have_cooler] 0;
+    #if {"$inventory[freezer]" == "1"} {
+        #var jdonate[have_freezer] 1;
     };
+    #if {"$inventory[cooler]" == "1"} {
+        #var jdonate[have_cooler] 1;
+    };
+    #if {!$jdonate[have_freezer] && !$jdonate[have_cooler]} {
+        #return;
+    };
+    #if {$corpses[coffin] < $corpses[coffin_max]} {
+        #return;
+    };
+    #if {$jdonate[have_freezer] && $corpses[freezer] < 50} {
+        #return;
+    };
+    #if {$jdonate[have_cooler] && $corpses[cooler] < 50} {
+        #return;
+    };
+    #var jdonate[full] 1;
 };
 
 #alias {.jdonate_echo} {
@@ -71,14 +92,19 @@
     #var jdonate[state] wait_fight;
     #var jdonate[calm] 0;
     #var jdonate[tries] 0;
-    .jdonate_echo {coffin, freezer and cooler are full. Bot paused, going to donate once the fight is over.};
+    .jdonate_echo {corpse storage is full. Bot paused, going to donate once the fight is over.};
 };
 
+#NOP -- also notes a black stone on the floor, since get all would pick it up and graft it to your hand;
 #alias {.jdonate_room_has_corpse} {
     #var jdonate[corpse_left] 0;
+    #var jdonate[stone_here] 0;
     #foreach {$room[items][%*]} {jdonate_item} {
         #if {"$jdonate_item" == "%*corpse%*"} {
             #var jdonate[corpse_left] 1;
+        };
+        #if {"$jdonate_item" == "%i%*black stone%*"} {
+            #var jdonate[stone_here] 1;
         };
     };
 };
@@ -428,6 +454,7 @@
             #case {"to_crypt"} {
                 #if {"$jdonate[vnum]" == "$jdonate[crypt]"} {
                     #var jdonate[state] crypt_check;
+                    #var jdonate[empty] 0;
                     #var jdonate[wait] 1;
                     look;
                 } {
@@ -443,7 +470,22 @@
             #case {"crypt_check"} {
                 #NOP -- only start once the floor is clear, so nobody else's corpses get mixed in;
                 .jdonate_room_has_corpse;
-                #if {$jdonate[corpse_left]} {
+                #if {&room[players][] > 0} {
+                    #var jdonate[empty] 0;
+                } {
+                    #math jdonate[empty] {$jdonate[empty] + 1};
+                };
+                #NOP -- corpses with nobody here for empty_max looks in a row are left over. Pick them up and;
+                #NOP -- donate them with ours instead of waiting forever. Not with a black stone on the floor;
+                #if {$jdonate[corpse_left] && $jdonate[empty] >= $jdonate[empty_max] && !$jdonate[stone_here]} {
+                    .jdonate_echo {corpses on the crypt floor and nobody here for $jdonate[empty] looks. Picking them up and donating them.};
+                    #var jdonate[empty] 0;
+                    get all;
+                    #var jdonate[state] glyph;
+                    #var jdonate[timer] 0;
+                    cdonate1;
+                };
+                #elseif {$jdonate[corpse_left]} {
                     #if {&room[players][] > 0} {
                         #var jdonate_who {};
                         #foreach {$room[players][%*]} {jdonate_item} {
@@ -451,11 +493,16 @@
                         };
                         .jdonate_echo {corpses on the crypt floor and players here:$jdonate_who. Waiting for it to clear, looking again in 30s.};
                     } {
-                        .jdonate_echo {corpses on the crypt floor, nobody here. Waiting for them to go, looking again in 30s.};
+                        #if {$jdonate[stone_here]} {
+                            .jdonate_echo {corpses and a black stone on the crypt floor, nobody here. Not picking them up, looking again in 30s.};
+                        } {
+                            .jdonate_echo {corpses on the crypt floor, nobody here. Looking again in 30s.};
+                        };
                     };
                     #var jdonate[state] crypt_wait;
                     #var jdonate[wait] $jdonate[recheck];
-                } {
+                };
+                #else {
                     #var jdonate[state] glyph;
                     #var jdonate[timer] 0;
                     cdonate1;

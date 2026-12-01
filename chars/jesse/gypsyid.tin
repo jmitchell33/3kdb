@@ -302,7 +302,7 @@
     #loop 1 &room[items][] gid_i {
         #var gid_item {$room[items][$gid_i]};
         #var gid_n 1;
-        #regex {$gid_item} { \x7B{[0-9]+}\x7D} {#var gid_n &1};
+        #regex {$gid_item} {7B{[0-9]+}} {#var gid_n &1};
         #regex {$gid_item} {^%i%*bag%*$} {#math gid[n_bag] {$gid[n_bag] + $gid_n}};
         #regex {$gid_item} {^%i%*{black stone|Stone of Grafting}%*$} {#math gid[n_stone] {$gid[n_stone] + $gid_n}};
     };
@@ -345,7 +345,7 @@
     };
     #math gid[passes] {$gid[passes] + 1};
     #if {$gid[passes] > $gid[max_passes]} {
-        .gid_abort {still items on the floor after $gid[max_passes] passes};
+        .gid_full {still things on the floor after $gid[max_passes] passes};
         #return;
     };
     get all;
@@ -357,8 +357,9 @@
 };
 
 #NOP -- Count what is still on the floor, leaving out the room's own things. A stack like Stag Antlers {46};
-#NOP -- counts as 46, so a pass that bags part of a stack is progress. Nothing left means done. Two;
-#NOP -- passes in a row that leave as much as before means the bags won't take it;
+#NOP -- counts as 46, so a pass that bags part of a stack is progress. tt++ holds the braces as \x7B and;
+#NOP -- \x7D, so the count is matched after 7B like common/room.tin does. Nothing left means done. Two;
+#NOP -- passes in a row that leave as much as before means the bags are full, see .gid_full;
 #alias {.gid_check} {
     #if {"$gid[state]" != "cycle"} {
         #return;
@@ -372,7 +373,7 @@
         };
         #if {!$gid_fixed} {
             #var gid_n 1;
-            #regex {$gid_item} { \x7B{[0-9]+}\x7D} {#var gid_n &1};
+            #regex {$gid_item} {7B{[0-9]+}} {#var gid_n &1};
             #math gid[now] {$gid[now] + $gid_n};
         };
     };
@@ -387,15 +388,28 @@
     };
     #var gid[left] $gid[now];
     #if {$gid[stuck] >= 2} {
-        .gid_abort {$gid[now] things on the floor won't go back in the bags};
+        .gid_full {bags are full, $gid[now] things don't fit};
     } {
         .gid_pass;
     };
 };
 
+#NOP -- Bags full at the gypsy: the last pass bagged what fit and get all picked up what you can carry, so;
+#NOP -- go on with that instead of stopping. Only what is too heavy to carry stays on the gypsy's floor.;
+#NOP -- The necro box trip puts the carried things in the bags as bag3 frees them;
+#alias {.gid_full} {
+    .gid_echo {%1. Carrying what I can, the rest stays on the floor.};
+    .gid_after;
+};
+
 #alias {.gid_identified} {
-    #var gid[bags_full] 0;
     .gid_echo {everything is identified and back in the bags.};
+    .gid_after;
+};
+
+#NOP -- the character's gypsyid_after step, or straight on to the coins check;
+#alias {.gid_after} {
+    #var gid[bags_full] 0;
     #if {&{gypsyid_after}} {
         #var gid[state] after;
         $gypsyid_after;
@@ -612,6 +626,8 @@
     };
     #math gid[box_passes] {$gid[box_passes] + 1};
     #var gid[donated] 0;
+    #NOP -- anything carried from a full bags gypsy trip goes in the space the last bag3 freed;
+    .bagloop $bagcount;
     bag3;
     .gid_sync .jesse_box_check;
 };

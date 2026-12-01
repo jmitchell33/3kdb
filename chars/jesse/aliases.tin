@@ -181,12 +181,16 @@
 
 #NOP -- cycle bags;
 #alias {bag1} {
+    #NOP -- no bags (bagcount 0 or unset): #loop 0 1 would put all in bag 0 and bag 1, so do nothing;
+    #format tmpBagCount {%d} $bagcount;
+    #if {$tmpBagCount < 1} {
+        #return;
+    };
     .bag_gag;
     #var bagsFull 1;
     #var bag1_active 1;
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
-    #format tmpBagCount {%d} $bagcount;
     #loop $tmpBagCount 1 tmpBag {
         put all in bag $tmpBag;
     };
@@ -195,6 +199,9 @@
 
 #alias {bag2} {
     #format tmpBagCount {%d} $bagcount;
+    #if {$tmpBagCount < 1} {
+        #return;
+    };
     drop all;
     #loop 1 $tmpBagCount tmpBag {
         get all from bag $tmpBag;drop all;
@@ -554,13 +561,17 @@
 };
 
 #NOP -- corpsetrig cooler step after wrap and slab: those are sent first, so the corpse is only still on the ground;
-#NOP -- once the coffin and freezer are full. The coffin max is learned from "The coffin is full!" (modules/corpsemanager);
-#NOP -- Only runs if you own a cooler and a freezer, so it never picks up a corpse it can't store;
+#NOP -- once the coffin and freezer are full. The coffin max is learned from "The coffin is full!" (modules/corpsemanager).;
+#NOP -- Only runs if you own a cooler, so it never picks up a corpse it can't store. Without a freezer it only;
+#NOP -- waits for the coffin;
 #alias {.corpse_cooler} {
-    #if {"$inventory[cooler]" != "1" || "$inventory[freezer]" != "1"} {
+    #if {"$inventory[cooler]" != "1"} {
         #return;
     };
-    #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[freezer] >= 50 && $corpses[cooler] < 50} {
+    #if {"$inventory[freezer]" == "1" && $corpses[freezer] < 50} {
+        #return;
+    };
+    #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[cooler] < 50} {
         get corpse;
         .cooler_get_all;
         cooler corpse;
@@ -605,6 +616,7 @@
     #var jesse_trigset donate;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
+    .bag1_nobags;
     corpsetrig-on;
     #var jesse_strat donate;
     strategy-clear;
@@ -629,6 +641,7 @@
     corpsetrig+ conworth;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
+    .bag1_nobags;
     corpsetrig-on;
     #var jesse_strat sewers;
     strategy-clear;
@@ -868,7 +881,7 @@
 #list jesse3kdb add {{{name} {cdonate1} {type} {corpses} {desc} {Duncan donate 1: wrap all, mask on, trace glyph, drop all corpses, cdonate2 runs when the mask glows}}};
 #list jesse3kdb add {{{name} {cdonate2} {type} {corpses} {desc} {Duncan donate 2: trace glyph back, then cdonate3}}};
 #list jesse3kdb add {{{name} {cdonate3} {type} {corpses} {desc} {Duncan donate 3: mask off, store 50 at a time until the floor is clear (up to 500)}}};
-#list jesse3kdb add {{{name} {adonateon} {type} {corpses} {desc} {Auto donate on: bot pauses and donates when coffin, freezer and cooler are full}}};
+#list jesse3kdb add {{{name} {adonateon} {type} {corpses} {desc} {Auto donate on: bot pauses and donates when coffin plus freezer and/or cooler are full}}};
 #list jesse3kdb add {{{name} {adonateoff} {type} {corpses} {desc} {Auto donate off, stops a run in progress}}};
 #list jesse3kdb add {{{name} {adonateabort} {type} {corpses} {desc} {Abort auto donate: stop the run, cdonate delays and the bot (.stop)}}};
 #list jesse3kdb add {{{name} {agypsyon} {type} {misc} {desc} {Auto gypsy on: when the bags are full during a bot, gypsyid, necro box, then back}}};

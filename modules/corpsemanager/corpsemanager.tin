@@ -526,18 +526,26 @@
 	#delay {cooler_bag_drop} {#var cooler_bag_drop 0} {2};
 };
 
-#NOP -- .cooler_stone_check: look in the corpse you hold, then send coolerlookdone, a word the game doesn't know.;
-#NOP -- Its "There is no reason to" reply comes after every line of the look, so that ends the look. A black;
+#NOP -- .cooler_stone_check: examine the corpse you hold, then send coolerlookdone, a word the game doesn't know.;
+#NOP -- Its "There is no reason to" reply comes after every line of the examine, so that ends it. A black;
 #NOP -- stone in it means drop the corpse, otherwise empty it and try the cooler again. A glance can't end it,;
-#NOP -- since the corpsetrig's own glance can come back before the look does. The stone action only exists;
-#NOP -- during the look, so it can match anywhere in a line without taking channel lines the rest of the time;
+#NOP -- since the corpsetrig's own glance can come back before the examine does. The stone only counts once;
+#NOP -- the examine's "It contains:" line is seen, since a black stone on the floor shows in the room glance too.;
+#NOP -- examine corpse and drop corpse both pick the same corpse, so the one checked is the one dropped;
 #var cooler_looking 0;
+#var cooler_contents 0;
 #var cooler_stone 0;
 #alias {.cooler_stone_check} {
 	#var cooler_looking 1;
+	#var cooler_contents 0;
 	#var cooler_stone 0;
-	#line quiet #action {%i{black stone|stone of grafting}} {#var cooler_stone 1} {1};
-	look in corpse;
+	#line quiet #action {^%sIt contains:$} {#var cooler_contents 1} {1};
+	#line quiet #action {%i{black stone|stone of grafting}} {
+		#if {$cooler_contents} {
+			#var cooler_stone 1;
+		};
+	} {1};
+	examine corpse;
 	#send {coolerlookdone};
 	#delay {cooler_look} {
 		#if {$cooler_looking} {
@@ -556,8 +564,10 @@
 
 #alias {.cooler_stone_done} {
 	#undelay {cooler_look};
+	#line quiet #unaction {^%sIt contains:$};
 	#line quiet #unaction {%i{black stone|stone of grafting}};
 	#var cooler_looking 0;
+	#var cooler_contents 0;
 	#if {$cooler_stone} {
 		#var cooler_emptied 0;
 		#echo {<faa>Cooler: %1, dropping it instead of emptying it.<088>};

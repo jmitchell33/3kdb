@@ -109,6 +109,16 @@
     };
 };
 
+#NOP -- @swalk_bot{}: bot[active], or 0 when there is none. .stop removes the bot variable and room.tin;
+#NOP -- brings it back without active, so both count as no bot;
+#function {swalk_bot} {
+    #if {"$bot[active]" == "1"} {
+        #var result 1;
+    } {
+        #var result 0;
+    };
+};
+
 #alias {.swalk_back} {
     .swalk_stop;
     #var swalk[target] {%1};
@@ -134,7 +144,7 @@
     #var swalk[blocks] 0;
     #var swalk[calm] 0;
     #NOP -- a bot that is started, resumed or stopped on the way ends the walk;
-    #var swalk[bot] {$bot[active]};
+    #var swalk[bot] {@swalk_bot{}};
     #if {"$swalk[here_zone]" == "$swalk[zone]"} {
         #var swalk[state] walk;
     } {
@@ -148,7 +158,7 @@
     #if {"$swalk[state]" == "idle"} {
         #return;
     };
-    #if {"$bot[active]" != "$swalk[bot]" || ("$bot[active]" == "1" && "$bot[paused]" != "1")} {
+    #if {"@swalk_bot{}" != "$swalk[bot]" || ("@swalk_bot{}" == "1" && "$bot[paused]" != "1")} {
         .swalk_stop;
         #return;
     };

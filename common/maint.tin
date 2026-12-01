@@ -41,9 +41,11 @@
         #if {"$_msaved" == "1"} {#var maint_active 1};
     } {
         #if {"$_msaved" == "1" && "$login_linkdeath" == "1"} {#delay {maint_resume} {_maint_resume} {15}};
-        #NOP -- maint_cfg[login] = what a fresh login runs when maint was on at logout (mage: maint setup);
+        #NOP -- maint_cfg[login] = what the first maint after a fresh login runs when maint was on at logout;
+        #NOP -- (mage: maint setup). It waits for you to type maint, a login only says so.;
         #if {"$_msaved" == "1" && "$login_linkdeath" != "1" && "$maint_cfg[login]" != ""} {
-            #delay {maint_resume} {$maint_cfg[login]} {15};
+            #var _maint_login_due 1;
+            #delay {maint_resume} {_maint_login_hint} {15};
         };
     };
     #class {guild_maintenance} {close};
@@ -53,6 +55,12 @@
     #class global open;
     #var xmaint[$guild] {{sel}{$maint_sel}{active}{$maint_active}};
     #class global close;
+};
+
+#alias {_maint_login_hint} {
+    #if {"$_maint_login_due" == "1"} {
+        #echo {<dea>  maint was on before you logged out. Type <ffa>maint<dea> to set it up again.<088>};
+    };
 };
 
 #alias {_maint_resume} {
@@ -187,6 +195,16 @@
     };
 };
 
+#NOP -- Typed maint: the first one after a fresh login runs maint_cfg[login] (it turns maint on itself);
+#alias {_maint_start} {
+    #if {"$_maint_login_due" == "1"} {
+        #var _maint_login_due 0;
+        $maint_cfg[login];
+    } {
+        _maint_on;
+    };
+};
+
 #alias {_maint_on} {
     _maint_tidy;
     _maint_count;
@@ -240,22 +258,29 @@
     #if {!$_mnosp_hit} {#var _mnosp_all $_mnow};
 };
 
+#NOP -- %1 = optional prot code of the spell just cast. Given, only that spell gets a strike, so one refused;
+#NOP -- spell can't stop the rest. Use none when the guild knows no spell of its was cast just now.;
 #alias {_maint_refused} {
     #if {$maint_active} {
         #format _mnow {%T};
+        #var _mref {%1};
         #foreach {$maint_order[%*]} {_mx} {
             _maint_isup $_mx;
-            #if {"$maint_sel[$_mx]" == "1" && "$defs[$maint_spells[$_mx][defs]]" == "1" && !$_mupnow} {
-                #format _mns {%d} {$_mnosp[$_mx]};
-                #format _mml {%d} {$_mlast[$_mx]};
-                #format _mms {%d} {$_mstuck[$_mx]};
-                #if {$_mnow - $_mnosp_all > 10 && $_mnow - $_mns > 10} {
-                    #if {$_mnow - $_mml > 20} {#var _mms 0};
-                    #math _mstuck[$_mx] {$_mms + 1};
-                    #var _mlast[$_mx] $_mnow;
-                };
+            #if {"$_mref" != "" && "$_mref" != "$maint_spells[$_mx][prot]"} {
+                #NOP -- not the spell that was refused, leave its count alone;
             } {
-                #var _mstuck[$_mx] 0;
+                #if {"$maint_sel[$_mx]" == "1" && "$defs[$maint_spells[$_mx][defs]]" == "1" && !$_mupnow} {
+                    #format _mns {%d} {$_mnosp[$_mx]};
+                    #format _mml {%d} {$_mlast[$_mx]};
+                    #format _mms {%d} {$_mstuck[$_mx]};
+                    #if {$_mnow - $_mnosp_all > 10 && $_mnow - $_mns > 10} {
+                        #if {$_mnow - $_mml > 20} {#var _mms 0};
+                        #math _mstuck[$_mx] {$_mms + 1};
+                        #var _mlast[$_mx] $_mnow;
+                    };
+                } {
+                    #var _mstuck[$_mx] 0;
+                };
             };
             #if {"$_mstuck[$_mx]" == "5"} {
                 #var _mstuck[$_mx] 0;
@@ -276,8 +301,8 @@
         $maint_cmds[$_mcmd];
     } {
         #switch {"$_mcmd"} {
-            #case {""} {_maint_on};
-            #case {"on"} {_maint_on};
+            #case {""} {_maint_start};
+            #case {"on"} {_maint_start};
             #case {"off"} {_maint_off};
             #case {"add"} {_maint_pick {1} {$_mrest}};
             #case {"del"} {_maint_pick {0} {$_mrest}};
