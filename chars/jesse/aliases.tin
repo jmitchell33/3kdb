@@ -253,8 +253,11 @@
 
 #nop -- donate corpses to duncan;
 #NOP -- cdonate_glyph lets the mask action in actions.tin run cdonate2 once the glyph is done;
+#NOP -- equipped[mask] is cleared first so the wear messages in common/actions.tin show if the mask went on;
 #alias {cdonate1} {
     #var cdonate_glyph 1;
+    #var cdonate_nomask 0;
+    #var equipped[mask] 0;
     wrap all;
     maskon;
     #send {!trace glyph};
@@ -262,6 +265,18 @@
     #if {$corpses[freezer] > 0} {#send {!deslab all}};
     #if {$corpses[cooler] > 0} {#$corpses[cooler] uncooler corpse};
     #delay {cdonate_lookup1} {#send {!lookup}} {10};
+    #delay {cdonate_maskcheck} {.cdonate_maskcheck} {3};
+};
+
+#NOP -- no mask: put the helmet back on, skip the glyph and store the corpses without it;
+#alias {.cdonate_maskcheck} {
+    #if {"$equipped[mask]" != "1" && "$cdonate_glyph" == "1"} {
+        #echo {<ceb>Donate:<088> <faa>no mask, storing the corpses without the glyph.<088>};
+        #var cdonate_glyph 0;
+        #var cdonate_nomask 1;
+        wear helmet;
+        #delay {cdonate_next} {cdonate3} {10};
+    };
 };
 
 #alias {cdonate2} {
@@ -277,7 +292,9 @@
 #var cdonate_max 20;
 
 #alias {cdonate3} {
-    maskoff;
+    #if {"$cdonate_nomask" != "1"} {
+        maskoff;
+    };
     #var cdonate_pass 0;
     #var cdonate_storing 1;
     .cdonate_pass;
@@ -466,6 +483,7 @@
     #var cdonate_storing 0;
     #undelay {cdonate_lookup1};
     #undelay {cdonate_next};
+    #undelay {cdonate_maskcheck};
     #undelay {cdonate_watch};
     .stop;
 };
@@ -878,9 +896,9 @@
 #list jesse3kdb add {{{name} {pr} {type} {corpses} {desc} {Preserve up to 50 remains}}};
 #list jesse3kdb add {{{name} {pg} {type} {corpses} {desc} {Preserve up to 50 remains and pick up the preservations}}};
 #list jesse3kdb add {{{name} {pg2} {type} {corpses} {desc} {pg, then store all the preservations}}};
-#list jesse3kdb add {{{name} {cdonate1} {type} {corpses} {desc} {Duncan donate 1: wrap all, mask on, trace glyph, drop all corpses, cdonate2 runs when the mask glows}}};
+#list jesse3kdb add {{{name} {cdonate1} {type} {corpses} {desc} {Duncan donate 1: wrap all, mask on, trace glyph, drop all corpses, cdonate2 runs when the mask glows (no mask: skips the glyph and runs cdonate3)}}};
 #list jesse3kdb add {{{name} {cdonate2} {type} {corpses} {desc} {Duncan donate 2: trace glyph back, then cdonate3}}};
-#list jesse3kdb add {{{name} {cdonate3} {type} {corpses} {desc} {Duncan donate 3: mask off, store 50 at a time until the floor is clear (up to 500)}}};
+#list jesse3kdb add {{{name} {cdonate3} {type} {corpses} {desc} {Duncan donate 3: mask off (if worn), store 50 at a time until the floor is clear (up to 500)}}};
 #list jesse3kdb add {{{name} {adonateon} {type} {corpses} {desc} {Auto donate on: bot pauses and donates when coffin plus freezer and/or cooler are full}}};
 #list jesse3kdb add {{{name} {adonateoff} {type} {corpses} {desc} {Auto donate off, stops a run in progress}}};
 #list jesse3kdb add {{{name} {adonateabort} {type} {corpses} {desc} {Abort auto donate: stop the run, cdonate delays and the bot (.stop)}}};
