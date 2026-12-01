@@ -333,14 +333,41 @@
 };
 
 #NOP -- Inventory overrides.  These actions update the count when you check inventory;
-#action {%*Death's Freezer%*\(%d corpses\)} {
+#NOP -- Your own listing is indented, " 1 *Death's Freezer (50 corpses)." or " *Death's Freezer (50 corpses)".;
+#NOP -- Looking at someone lists theirs with no indent, so it doesn't count as yours.;
+#NOP -- Priority 1 so it runs before the inventory corpse counter below, which also matches "(50 corpses).";
+#action {^{\s+(?:\d+\s+)?\*?}Death's Freezer \({\d+} corpses\)} {
 	#var inventory[freezer] 1;
 	#if $corpse_check {
-		#if {%3 != $corpses[freezer]} {
-			#var corpses[freezer] %3;
+		#if {%2 != $corpses[freezer]} {
+			#var corpses[freezer] %2;
 		};
 	};
-} {2};
+} {1};
+
+#NOP -- Giving the freezer away. The game only answers "Ok.", so watch for that for a few seconds after;
+#NOP -- a "give freezer to <name>" and clear the freezer from the caption. Any other give is sent as typed.;
+#alias {give} {
+	#regex {%0} {{^(?i)(?:death's )?freezer to \S+}} {
+		#action {^Ok.$} {
+			#unaction {^Ok.$};
+			#var inventory[freezer] 0;
+			#var corpses[freezer] 0;
+			_update_corpse_string;
+		} {1};
+		#delay 3 {#unaction {^Ok.$}};
+	};
+	#send {give %0};
+};
+
+#NOP -- Run by the i alias once the listing is done;
+#NOP -- No freezer, e.g. it was given away: clear its corpse count from the caption;
+#alias {.freezer_after_inventory} {
+	#if {"$inventory[freezer]" != "1" && "$corpses[freezer]" != "0"} {
+		#var corpses[freezer] 0;
+		_update_corpse_string;
+	};
+};
 
 #NOP -- Normal Coffin
 #action {%*An enchanted coffin (%d %*.$} {
