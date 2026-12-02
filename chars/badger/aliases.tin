@@ -755,15 +755,16 @@ _mantle_cmd;
 	cast corpse blast;
 };
 
-#NOP -- corpsetrig cooler step after wrap and slab: those are sent first, so the corpse is only still on the ground;
-#NOP -- once the coffin and freezer are full. The coffin max is learned from "The coffin is full!" (modules/corpsemanager).;
-#NOP -- Only runs if you own a cooler, so it never picks up a corpse it can't store. Without a freezer it only;
-#NOP -- waits for the coffin;
+#NOP -- corpsetrig freezer and cooler step, right after wrap. A freezer with room gets the corpse (slab remains).;
+#NOP -- Otherwise the cooler takes it once the coffin is full. The coffin max is learned from "The coffin is full!";
+#NOP -- (modules/corpsemanager). No freezer: straight to the cooler step. No cooler: nothing past the freezer,;
+#NOP -- so it never picks up a corpse it can't store.;
 #alias {.corpse_cooler} {
-    #if {"$inventory[cooler]" != "1"} {
+    #if {"$inventory[freezer]" == "1" && $corpses[freezer] < 50} {
+        slab remains;
         #return;
     };
-    #if {"$inventory[freezer]" == "1" && $corpses[freezer] < 50} {
+    #if {"$inventory[cooler]" != "1"} {
         #return;
     };
     #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[cooler] < 50} {
@@ -860,7 +861,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -877,7 +877,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -896,7 +895,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -918,7 +916,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -940,7 +937,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
