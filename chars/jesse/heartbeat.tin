@@ -51,6 +51,11 @@
 #NOP -- With neither it never donates;
 #alias {.jdonate_check_full} {
     #var jdonate[full] 0;
+    #NOP -- carrying corpses with no room left for more, see .jdonate_carry_full;
+    #if {"$jdonate[carry_full]" == "1"} {
+        #var jdonate[full] 1;
+        #return;
+    };
     #var jdonate[have_freezer] 0;
     #var jdonate[have_cooler] 0;
     #if {"$inventory[freezer]" == "1"} {
@@ -74,6 +79,21 @@
     #var jdonate[full] 1;
 };
 
+#NOP -- Inventory full of corpses: a pickup fails ("You cannot carry that much." or the familiar's "You can't;
+#NOP -- carry any more master") while corpses are in your inventory. Corpses and coins would be left on the;
+#NOP -- ground, so the next heartbeat takes them all to Duncan. cdonate1 drops the corpses you carry there;
+#var jdonate[carry_full] 0;
+#alias {.jdonate_carry_full} {
+    #if {"$bot[active]" != "1" || "$jdonate[state]" != "idle"} {
+        #return;
+    };
+    #if {$corpses[inventory] > 0} {
+        #var jdonate[carry_full] 1;
+    };
+};
+#action {^You cannot carry that much.$} {.jdonate_carry_full} {5};
+#action {^%sYou can't carry any more master} {.jdonate_carry_full} {5};
+
 #alias {.jdonate_echo} {
     #echo {<ceb>Auto donate:<088> %1};
 };
@@ -92,6 +112,11 @@
     #var jdonate[state] wait_fight;
     #var jdonate[calm] 0;
     #var jdonate[tries] 0;
+    #if {"$jdonate[carry_full]" == "1"} {
+        #var jdonate[carry_full] 0;
+        .jdonate_echo {inventory full of corpses ($corpses[inventory]). Bot paused, going to donate once the fight is over.};
+        #return;
+    };
     .jdonate_echo {corpse storage is full. Bot paused, going to donate once the fight is over.};
 };
 

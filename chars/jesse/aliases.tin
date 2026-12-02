@@ -581,7 +581,12 @@
 #NOP -- corpsetrig cooler step after wrap and slab: those are sent first, so the corpse is only still on the ground;
 #NOP -- once the coffin and freezer are full. The coffin max is learned from "The coffin is full!" (modules/corpsemanager).;
 #NOP -- Only runs if you own a cooler, so it never picks up a corpse it can't store. Without a freezer it only;
-#NOP -- waits for the coffin;
+#NOP -- waits for the coffin.;
+#NOP -- Corpses you already carry (preserve2 picks one up whenever this step didn't take it) go in too, up to;
+#NOP -- corpse_cooler_held a kill, so they never pile up in your inventory while the cooler has room. They go;
+#NOP -- before get corpse, since cooler corpse picks the newest corpse you hold. After it, a new corpse the;
+#NOP -- cooler refuses (still full of loot in the Chaos Sewers) would take every try;
+#var corpse_cooler_held 10;
 #alias {.corpse_cooler} {
     #if {"$inventory[cooler]" != "1"} {
         #return;
@@ -590,6 +595,16 @@
         #return;
     };
     #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[cooler] < 50} {
+        #math corpse_cooler_more {50 - $corpses[cooler] - 1};
+        #if {$corpses[inventory] < $corpse_cooler_more} {
+            #var corpse_cooler_more $corpses[inventory];
+        };
+        #if {$corpse_cooler_more > $corpse_cooler_held} {
+            #var corpse_cooler_more $corpse_cooler_held;
+        };
+        #if {$corpse_cooler_more > 0} {
+            #$corpse_cooler_more cooler corpse;
+        };
         get corpse;
         .cooler_get_all;
         cooler corpse;
