@@ -5,6 +5,7 @@
 #var corpse_use 200;
 
 #NOP -- Auto donate: once the coffin and the freezer and/or cooler you own are full while a bot is running,;
+#NOP -- or a pickup fails while you carry corpses (.jdonate_carry_full),;
 #NOP -- pause the bot, wait out the fight, go to the corpse crypt, run cdonate1 (the mask action in;
 #NOP -- actions.tin runs cdonate2, which runs cdonate3), check no corpses are left, then go_back and resume.;
 #NOP -- The coffin is never emptied. On by default, adonateoff and adonateon in aliases.tin turn it off and on;
@@ -81,10 +82,11 @@
 
 #NOP -- Inventory full of corpses: a pickup fails ("You cannot carry that much." or the familiar's "You can't;
 #NOP -- carry any more master") while corpses are in your inventory. Corpses and coins would be left on the;
-#NOP -- ground, so the next heartbeat takes them all to Duncan. cdonate1 drops the corpses you carry there;
+#NOP -- ground, so the next heartbeat takes them all to Duncan. cdonate1 drops the corpses you carry there.;
+#NOP -- Only while auto donate is on (jtoggle donate), adonateoff clears it;
 #var jdonate[carry_full] 0;
 #alias {.jdonate_carry_full} {
-    #if {"$bot[active]" != "1" || "$jdonate[state]" != "idle"} {
+    #if {!$jdonate[on] || "$bot[active]" != "1" || "$jdonate[state]" != "idle"} {
         #return;
     };
     #if {$corpses[inventory] > 0} {
