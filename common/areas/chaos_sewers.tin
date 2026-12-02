@@ -95,6 +95,10 @@
     #if {$sewin[where] == 2 && $sewin[lost]} {
         #var sewin[where] 1;
     };
+    #NOP -- a findhere step that went nowhere leaves the room line empty. findhere looks first, so let it find the room;
+    #if {$sewin[where] == 0 && "$room_short" == "" && "$sewin[area]" == "Chaotic Sewers"} {
+        #var sewin[where] 1;
+    };
     #if {$sewin[where] == 2} {
         .sewin_echo {in the bowl, waiting to be flushed into the sewers.};
         #var sewin[state] bowl;
@@ -181,7 +185,7 @@
 };
 
 #NOP -- One step toward the room, then wait for the new room (room[updated] is set at its prompt), or 1;
-#NOP -- second when a slip or blocked move runs mapUndo instead. Waits out fights.;
+#NOP -- second when a slip or blocked move runs mapUndo instead, or 10 seconds at most. Waits out fights.;
 #NOP -- Before each step the room line has to match the map room (name and exits). When it doesn't, the map;
 #NOP -- is in the wrong room, so findhere-auto runs again instead of walking on from there;
 #alias {.sewin_walk} {
@@ -197,8 +201,8 @@
             #NOP -- no new room, but the map is back where the room line says (a slip or blocked move);
             #var sewin[stepping] 0;
         };
-        #elseif {$sewin[step_wait] >= 15} {
-            #NOP -- 3 seconds is long enough for a slow room line, so it really doesn't match;
+        #elseif {$sewin[step_wait] >= 50} {
+            #NOP -- 10 seconds covers a lagging game, so it really doesn't match;
             #var sewin[stepping] 0;
         };
         #else {
