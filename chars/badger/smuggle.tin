@@ -70,11 +70,30 @@
     #delay {3} {#var smug[fetching] 0};
 };
 
-#NOP -- World drops;
+#NOP -- World drops. The game only takes a keyword like staff or blade, not the full name, so smuggle it by;
+#NOP -- the same keyword worldDropKeys gives (common/eq/item_checker.tin), else the name's last word;
 #action {^%* flashes brilliantly when picked up!$} {
+    #NOP -- Matched on the full name, since the flask needs its (purple liquid) to count;
     #var smug_name {@worldDropBaseName{%1}};
-    #regex {$smug_name} {{(?i)^(?:$worldDropNames)}} {
-        .smug_item {%1};
+    #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$worldDropNames)}} {
+        .smug_item {@smugDropKey{$smug_name}};
+    };
+};
+
+#NOP -- @smugDropKey{base name}: the keyword to get or smuggle a world drop by;
+#function {smugDropKey} {
+    #var result {};
+    #foreach {$worldDropKeys} {smug_k} {
+        #if {"$result" == ""} {
+            #regex {%0} {%*$smug_k%*} {
+                #var result {$smug_k};
+            };
+        };
+    };
+    #if {"$result" == ""} {
+        #var smug_words {%0};
+        #list smug_words explode { };
+        #var result {$smug_words[-1]};
     };
 };
 
