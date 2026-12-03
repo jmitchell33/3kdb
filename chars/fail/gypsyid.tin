@@ -30,6 +30,7 @@
     #undelay {gid_wait};
     #undelay {gid_out};
     #var gid[out] 0;
+    #var gid[syncing] 0;
     #var gid[state] idle;
     #var gid[bags_full] 0;
     .gid_echo {<faa>%1 - stopped.<088>};
@@ -40,6 +41,8 @@
 #alias {.gid_sync} {
     #var gid[next] {%1};
     #var gid[ticks] 0;
+    #var gid[sync_tries] 0;
+    #var gid[syncing] 1;
     #var room[updated] 0;
     glance;
     #delay {gid_wait} {.gid_sync_wait} {0.2};
@@ -50,16 +53,36 @@
         #return;
     };
     #if {$room[updated]} {
+        #var gid[syncing] 0;
         $gid[next];
         #return;
     };
     #math gid[ticks] {$gid[ticks] + 1};
-    #if {$gid[ticks] > 75} {
-        .gid_abort {no reply from the game};
-    } {
+    #if {$gid[ticks] <= 75} {
         #delay {gid_wait} {.gid_sync_wait} {0.2};
+        #return;
     };
+    #NOP -- the glance answer can be lost, so glance again a few times before giving up;
+    #math gid[sync_tries] {$gid[sync_tries] + 1};
+    #if {$gid[sync_tries] > 3} {
+        #var gid[syncing] 0;
+        .gid_abort {no reply from the game};
+        #return;
+    };
+    .gid_echo {no answer from the game, looking again.};
+    #var gid[ticks] 0;
+    #var room[updated] 0;
+    glance;
+    #delay {gid_wait} {.gid_sync_wait} {0.2};
 };
+
+#NOP -- A pass with full bags sends so much text that the game drops some of it, glance answer and all.;
+#NOP -- Look again straight away instead of waiting out the 15 seconds;
+#action {*** Text lost in transmission ***} {
+    #if {"$gid[state]" != "idle" && "$gid[syncing]" == "1"} {
+        #var gid[ticks] 75;
+    };
+} {2};
 
 #NOP -- Room name without its exits and the -R-_ markers, e.g. "Home of the Gypsy";
 #function {gid_base} {
