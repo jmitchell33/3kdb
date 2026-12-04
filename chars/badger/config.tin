@@ -21,9 +21,11 @@
 #NOP --   Any other bot: mycorpsetrig.;
 #NOP -- The corpsetrig only switches when the set changes. Every bot runs mystrategy, which only runs again;
 #NOP -- when something else set the strategies since, so a strategy you toggle yourself stays. Then epowers;
-#NOP -- is on for a dungeon bot and off for any other, never on for badger_no_epower_bots;
+#NOP -- is on for a dungeon bot and off for any other, never on for badger_no_epower_bots, and off when the;
+#NOP -- dungeon scaler is under badger_epower_min_scaler;
 #var badger_donate_bots {catacombs|catacombs2|pol|pol2|pol3|land|land2|hippies|icyblue|chin1|chin2|banshees|banshees13};
 #var badger_no_epower_bots {inductor|crack|angels2|icyblue};
+#var badger_epower_min_scaler 100;
 #NOP -- map areas whose bots bag the loot (mycorpsetrig-donates), dungeons included;
 #list badger_bag1_areas create {
     {Aegis Global}
@@ -151,11 +153,19 @@
 };
 
 #NOP -- epowers on for a dungeon bot, off for any other. strategy epowers flips it, so only send it when it;
-#NOP -- isn't already the way it should be;
+#NOP -- isn't already the way it should be. A dungeon scaler under badger_epower_min_scaler turns it off.;
+#NOP -- currentScaler comes from common/areas/dungeons.tin, before it is known only the dungeon check counts;
 #alias {.badger_epowers_set}
 {
     #var badger_epw[want] $badger_epw[dungeon];
     #regex {$bot[alias]} {^{$badger_no_epower_bots}$} {#var badger_epw[want] 0};
+    #if {&{currentScaler}}
+    {
+        #if {$currentScaler < $badger_epower_min_scaler}
+        {
+            #var badger_epw[want] 0;
+        };
+    };
     #var badger_epw[on] 0;
     #foreach {$strategyActive[%*]} {badger_item}
     {
@@ -167,6 +177,26 @@
     #if {$badger_epw[want] != $badger_epw[on]}
     {
         strategy epowers;
+    };
+};
+
+#NOP -- The scaler shows at a dungeon entrance and after !scaler changes it. common/areas/dungeons.tin;
+#NOP -- sets currentScaler first (priority 2), then a running bot checks epowers again;
+#action {^  Your current scaler is %d.}
+{
+    .badger_scaler_epowers;
+};
+
+#action {^Your dungeon scaler is currently set to level: %d}
+{
+    .badger_scaler_epowers;
+};
+
+#alias {.badger_scaler_epowers}
+{
+    #if {"$bot[active]" == "1"}
+    {
+        .badger_epowers_set;
     };
 };
 
