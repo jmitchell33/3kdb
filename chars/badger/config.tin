@@ -21,9 +21,12 @@
 #NOP --   Any other bot: mycorpsetrig.;
 #NOP -- The corpsetrig only switches when the set changes. Every bot runs mystrategy, which only runs again;
 #NOP -- when something else set the strategies since, so a strategy you toggle yourself stays. Then epowers;
-#NOP -- is on for a dungeon bot and off for any other, never on for badger_no_epower_bots;
+#NOP -- is on for a dungeon bot and off for any other, never on for badger_no_epower_bots, and off when the;
+#NOP -- dungeon's own scaled level (the scaler command) is under badger_epower_min_scaler;
 #var badger_donate_bots {catacombs|catacombs2|pol|pol2|pol3|land|land2|hippies|icyblue|chin1|chin2|banshees|banshees13};
-#var badger_no_epower_bots {inductor|crack};
+#var badger_no_epower_bots {inductor|crack|angels2|icyblue};
+#var badger_epower_min_scaler 100;
+#var badger_epw[asked] 0;
 #NOP -- map areas whose bots bag the loot (mycorpsetrig-donates), dungeons included;
 #list badger_bag1_areas create {
     {Aegis Global}
@@ -72,6 +75,7 @@
 #alias {.pre_bot_check}
 {
     .badger_dungeon_check;
+    .badger_scaler_ask;
     #var badger_bot_kind normal;
     #regex {$bot[alias]} {^sectionz} {#var badger_bot_kind sz};
     #regex {$bot[alias]} {^{$badger_donate_bots}$} {#var badger_bot_kind donate};
@@ -151,11 +155,23 @@
 };
 
 #NOP -- epowers on for a dungeon bot, off for any other. strategy epowers flips it, so only send it when it;
-#NOP -- isn't already the way it should be;
+#NOP -- isn't already the way it should be. A dungeon scaler under badger_epower_min_scaler turns it off.;
+#NOP -- While a scaler answer is awaited nothing is sent, so epowers doesn't flip on and straight off again;
 #alias {.badger_epowers_set}
 {
+    #if {$badger_epw[dungeon] && $badger_epw[asked]}
+    {
+        #return;
+    };
     #var badger_epw[want] $badger_epw[dungeon];
     #regex {$bot[alias]} {^{$badger_no_epower_bots}$} {#var badger_epw[want] 0};
+    #if {"$badger_epw[scaler]" != ""}
+    {
+        #if {$badger_epw[scaler] < $badger_epower_min_scaler}
+        {
+            #var badger_epw[want] 0;
+        };
+    };
     #var badger_epw[on] 0;
     #foreach {$strategyActive[%*]} {badger_item}
     {
@@ -170,8 +186,82 @@
     };
 };
 
+#NOP -- The entrance banner and !scaler only show the scaler you picked, which the dungeon may not have;
+#NOP -- rolled at. scaler answers with the level of the dungeon you're in, so a dungeon bot asks it at;
+#NOP -- the start. common/room.tin keeps that answer in area_scaler (only one action fires per line).;
+#NOP -- At the entrance scaler has no dungeon level, so it asks again every 4 seconds as the bot walks in.;
+#NOP -- After badger_epw[tries] asks with no answer the dungeon check alone decides;
+#alias {.badger_scaler_ask}
+{
+    #var badger_epw[scaler] {};
+    #var badger_epw[asked] 0;
+    #if {$badger_epw[dungeon]}
+    {
+        #var badger_epw[asked] 1;
+        #var badger_epw[tries] 5;
+        .badger_scaler_send;
+    };
+};
+
+#alias {.badger_scaler_send}
+{
+    #math badger_epw[tries] {$badger_epw[tries] - 1};
+    #var area_scaler {};
+    #send {scaler};
+    #delay {4}
+    {
+        .badger_scaler_read;
+    };
+};
+
+#alias {.badger_scaler_read}
+{
+    #if {"$area_scaler" != ""}
+    {
+        #var badger_epw[scaler] $area_scaler;
+    };
+    #elseif {$badger_epw[tries] > 0 && "$bot[active]" == "1"}
+    {
+        .badger_scaler_send;
+        #return;
+    };
+    #var badger_epw[asked] 0;
+    .badger_epowers_set;
+};
+
 #alias {.check_death} {#NOP};
 
 gagson;
+
+#NOP -- Section Z toggles for badger. A fresh login (not a return from linkdeath) turns sz_dev back on. It runs;
+#NOP -- after defaults_on loads the saved toggles, or they would turn it off again;
+#if {"$login_linkdeath" != "1"}
+{
+    #delay 1
+    {
+        #var toggles[sz_dev] 1;
+    };
+};
+
+#NOP -- When a Section Z bot finishes (BOT COMPLETE shows before .stop, so bot[alias] is still set) with;
+#NOP --   sz_dev on and the bot is sectionz-40, it visited the Developer, so sz_dev goes off for the rest of;
+#NOP --   this login and later runs pause out to the arcade without him (common .sz_finish).;
+#NOP -- Priority 9 so the kayos and abyss bots' own BOT COMPLETE actions still win on their runs;
+#action {^------- BOT COMPLETE -----}
+{
+    #var badger_szbot 0;
+    #regex {$bot[alias]} {^sectionz{|-fast|-20|-40}$} {#var badger_szbot 1};
+    #if {$badger_szbot}
+    {
+        #if {"$toggles[sz_dev]" != "0"}
+        {
+            #if {"$bot[alias]" == "sectionz-40"}
+            {
+                #var toggles[sz_dev] 0;
+                .szin_echo {first sectionz-40 of this login is done, sz_dev is off until you log in again.};
+            };
+        };
+    };
+} {9};
 
 #class {player_config} {close};

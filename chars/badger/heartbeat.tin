@@ -203,7 +203,7 @@
     };
 };
 
-#NOP -- SP shelter (on by default). When SPs drop under sp_danger the heals go in this order:;
+#NOP -- SP shelter (on by default). When SPs drop under sp_danger in a fight the heals go in this order:;
 #NOP -- mystic immersion (the guild heartbeat casts it), your own hmheal, your own eternal (heal,;
 #NOP -- then other 3kdb players in sp_heal_friends via the jc (hmheal) and acp ((heal) souls.;
 #NOP -- With nothing left, cast secure shelter, even mid fight, and stay in until SPs are full.;
@@ -221,9 +221,9 @@
 #NOP -- seconds to wait for a heal to land before trying the next one;
 #var sp_heal_wait_own 6;
 #var sp_heal_wait_friend 10;
-#NOP -- seconds before asking the same player again, after a heal or after nothing came;
+#NOP -- seconds before asking the same player again, after a heal or after nothing came (their heal is used up, or they are offline), both an hour;
 #var sp_heal_again_ok 3600;
-#var sp_heal_again_fail 900;
+#var sp_heal_again_fail 3600;
 #NOP -- most players asked in one low SP spell before going to the shelter, offline ones never answer;
 #var sp_heal_friend_max 4;
 #var sp_heal_asks 0;
@@ -413,16 +413,17 @@
     {
         #return;
     };
-    #if {!$bot[active] && "$incombat" != "1"}
-    {
-        #return;
-    };
     #NOP -- the guild heartbeat sets sp_danger, right after loading it isn't there yet;
     #if {!&{sp_danger}}
     {
         #return;
     };
     _sp_heal_pending;
+    #NOP -- out of combat SPs just regen (the bot pauses for it), so no heals, friend asks, golem or shelter;
+    #if {"$incombat" != "1"}
+    {
+        #return;
+    };
     #if {$my[sp][current] >= $sp_danger}
     {
         #var sp_shelter_noted 0;
@@ -484,7 +485,7 @@
 #NOP --- Golem tank: SP low with every heal used up. Before the SP shelter, say golem, defend me puts the;
 #NOP -- golem in front (golems are big tanks, info create golem). It stays until SPs are back to;
 #NOP -- golem_tank_until percent. The shelter still comes if the golem gets under golem_tank_min percent,;
-#NOP -- dies (summon config makes a new one, assisting) or SPs fall under golem_tank_floor anyway.;
+#NOP -- or dies (summon config makes a new one, assisting). golem_tank_floor and golem_tank_keep only decide starting.;
 #NOP -- defend me can't be undone, the golem tanks until it dies, so each golem tank uses up one golem.;
 #NOP -- golemtank on or off.;
 #var golem_tank_min 25;
@@ -524,7 +525,10 @@
 {
     _golem_hp;
     #var golem_tank_ok 0;
-    #if {"$golem_tank_switch" == "1" && "$incombat" == "1" && $golem_hp >= $golem_tank_min && $my[sp][current] >= $golem_tank_floor && ($golem_tank_on || $my[golem][current] > $golem_tank_keep)}
+    #NOP -- the SP floor and golem keep only decide starting. The switch round still takes hits (sphere recasts) and;
+    #NOP -- drops SP, ending the tank on that sent us to the shelter with the golem already tanking. A golem that;
+    #NOP -- already tanks (defend me from before) costs nothing and has no switch round, so it is used as it is;
+    #if {"$golem_tank_switch" == "1" && "$incombat" == "1" && $golem_hp >= $golem_tank_min && ($golem_tank_on || $golem_tanking || ($my[sp][current] >= $golem_tank_floor && $my[golem][current] > $golem_tank_keep))}
     {
         #var golem_tank_ok 1;
     };

@@ -4,7 +4,8 @@
 #var corpse_delay 1;
 #var corpse_use 200;
 
-#NOP -- Auto donate: once the coffin, freezer and cooler are all full while a bot is running,;
+#NOP -- Auto donate: once the coffin and the freezer and/or cooler you own are full while a bot is running,;
+#NOP -- or a pickup fails while you carry corpses (.jdonate_carry_full),;
 #NOP -- pause the bot, wait out the fight, go to the corpse crypt, run cdonate1 (the mask action in;
 #NOP -- actions.tin runs cdonate2, which runs cdonate3), check no corpses are left, then go_back and resume.;
 #NOP -- The coffin is never emptied. On by default, adonateoff and adonateon in aliases.tin turn it off and on;
@@ -20,6 +21,9 @@
 #var jdonate[timeout] 45;
 #NOP -- heartbeats between looks while waiting for corpses on the crypt floor to go (about 30 seconds);
 #var jdonate[recheck] 15;
+#NOP -- looks in a row with corpses on the crypt floor and nobody here before picking them up with get all;
+#var jdonate[empty_max] 2;
+#var jdonate[empty] 0;
 #NOP -- bags full trip to the gypsy and the necro box, agypsyon and agypsyoff in aliases.tin turn it on and off;
 #var jdonate[gypsy_on] 1;
 #NOP -- reagent trip: any reagent on the hpbar at 0 pauses the bot for topup at necro_reagent and back.;
@@ -31,7 +35,7 @@
 #NOP -- coin trip: carrying coin_max or more pauses the bot to deposit down to coin_keep at the bank and back.;
 #NOP -- acoinson and acoinsoff in aliases.tin turn it on and off. Waits coin_wait seconds between tries;
 #var jdonate[coin_on] 1;
-#var jdonate[coin_max] 1000000;
+#var jdonate[coin_max] 500000;
 #var jdonate[coin_keep] 50000;
 #var jdonate[coin_wait] 600;
 #var jdonate[coin_last] 0;
@@ -42,16 +46,64 @@
 #NOP -- stone trip: the black stone grafted to your hand (actions.tin sets it) pauses the bot to go to the gypsy,;
 #NOP -- uncurse all and dispose of it, then back. It comes first, the stone stops your hand working;
 #var jdonate[stone] 0;
+#NOP -- the bot's room, read when the first trip leaves it. Every trip in a row goes back there;
+#var jdonate[home] {};
+#NOP -- 1 once a trip has left the bot's room, until the bot resumes. Trips in a row keep the same home;
+#var jdonate[chain] 0;
+#NOP -- the trip running now (stone, corpses, coins, reagent, gypsy), so the next one picked isn't the same;
+#var jdonate[kind] {};
+#NOP -- bank trips in a row for spilled coins. A load that spills every time is left on the floor after spill_max;
+#var jdonate[spill_trips] 0;
+#var jdonate[spill_max] 3;
 
-#NOP -- the coffin max is learned from "The coffin is full!" (modules/corpsemanager), the freezer and cooler hold 50;
+#NOP -- the coffin max is learned from "The coffin is full!" (modules/corpsemanager), the freezer and cooler hold 50.;
+#NOP -- With both a freezer and a cooler, all three must be full. With only one of them, the coffin and that one.;
+#NOP -- With neither it never donates;
 #alias {.jdonate_check_full} {
     #var jdonate[full] 0;
-    #if {"$inventory[cooler]" == "1" && "$inventory[freezer]" == "1"} {
-        #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[freezer] >= 50 && $corpses[cooler] >= 50} {
-            #var jdonate[full] 1;
-        };
+    #NOP -- carrying corpses with no room left for more, see .jdonate_carry_full;
+    #if {"$jdonate[carry_full]" == "1"} {
+        #var jdonate[full] 1;
+        #return;
+    };
+    #var jdonate[have_freezer] 0;
+    #var jdonate[have_cooler] 0;
+    #if {"$inventory[freezer]" == "1"} {
+        #var jdonate[have_freezer] 1;
+    };
+    #if {"$inventory[cooler]" == "1"} {
+        #var jdonate[have_cooler] 1;
+    };
+    #if {!$jdonate[have_freezer] && !$jdonate[have_cooler]} {
+        #return;
+    };
+    #if {$corpses[coffin] < $corpses[coffin_max]} {
+        #return;
+    };
+    #if {$jdonate[have_freezer] && $corpses[freezer] < 50} {
+        #return;
+    };
+    #if {$jdonate[have_cooler] && $corpses[cooler] < 50} {
+        #return;
+    };
+    #var jdonate[full] 1;
+};
+
+#NOP -- Inventory full of corpses: a pickup fails ("You cannot carry that much." or the familiar's "You can't;
+#NOP -- carry any more master") while corpses are in your inventory. Corpses and coins would be left on the;
+#NOP -- ground, so the next heartbeat takes them all to Duncan. cdonate1 drops the corpses you carry there.;
+#NOP -- Only while auto donate is on (jtoggle donate), adonateoff clears it;
+#var jdonate[carry_full] 0;
+#alias {.jdonate_carry_full} {
+    #if {!$jdonate[on] || "$bot[active]" != "1" || "$jdonate[state]" != "idle"} {
+        #return;
+    };
+    #if {$corpses[inventory] > 0} {
+        #var jdonate[carry_full] 1;
     };
 };
+#action {^You cannot carry that much.$} {.jdonate_carry_full} {5};
+#action {^%sYou can't carry any more master} {.jdonate_carry_full} {5};
 
 #alias {.jdonate_echo} {
     #echo {<ceb>Auto donate:<088> %1};
@@ -61,32 +113,141 @@
 #alias {.jdonate_abort} {
     .jdonate_echo {<faa>%1 - stopped, the bot is still paused.<088>};
     #var jdonate[state] idle;
+    #var jdonate[chain] 0;
+    #var jdonate[kind] {};
     #var cdonate_glyph 0;
 };
 
-#alias {.jdonate_start} {
-    .pause;
-    #NOP -- a failed move on the way runs mapUndo, which also takes one off the bot step, so keep it;
-    #var jdonate[bot_step] $bot[step];
-    #var jdonate[state] wait_fight;
-    #var jdonate[calm] 0;
-    #var jdonate[tries] 0;
-    .jdonate_echo {coffin, freezer and cooler are full. Bot paused, going to donate once the fight is over.};
+#NOP -- Coins that spilled somewhere other than the bot's room during a trip can't be picked up later, so say;
+#NOP -- where and let them go. Coins that still spill after spill_max bank trips in a row are left too;
+#alias {.jdonate_spill_check} {
+    #if {"$coins_spilled" != "1"} {
+        #return;
+    };
+    #if {"$jdonate[state]" != "idle" && "$coins_spill_room" != "$jdonate[home]"} {
+        #var coins_spilled 0;
+        .jdonate_echo {<faa>coins spilled in room $coins_spill_room during the trip, not the bot's room. Left there.<088>};
+    };
+    #elseif {$jdonate[spill_trips] >= $jdonate[spill_max]} {
+        #var coins_spilled 0;
+        .jdonate_echo {<faa>coins still spill after $jdonate[spill_trips] bank trips, leaving them on the floor.<088>};
+    };
 };
 
-#alias {.jdonate_room_has_corpse} {
-    #var jdonate[corpse_left] 0;
-    #foreach {$room[items][%*]} {jdonate_item} {
-        #if {"$jdonate_item" == "%*corpse%*"} {
-            #var jdonate[corpse_left] 1;
+#NOP -- jdonate[want] is the next trip waiting, empty for none. One at a time in this order: black stone,;
+#NOP -- spilled coins (they lie on the floor), corpses, coins, reagents, then full bags. %1 is a kind to leave;
+#NOP -- out, the trip just done. All but the stone have their own on/off. None start while gypsyid runs;
+#alias {.jdonate_want} {
+    #var jdonate[want] {};
+    #if {"$gid[state]" != "idle"} {
+        #return;
+    };
+    .jdonate_check_full;
+    .jdonate_reag_check;
+    .jdonate_spill_check;
+    #if {"$jdonate[stone]" == "1" && "%1" != "stone"} {
+        #var jdonate[want] stone;
+    };
+    #elseif {$jdonate[coin_on] && "$coins_spilled" == "1" && "%1" != "coins"} {
+        #var jdonate[want] coins;
+    };
+    #elseif {$jdonate[on] && $jdonate[full] && "%1" != "corpses"} {
+        #var jdonate[want] corpses;
+    };
+    #elseif {$jdonate[coin_on] && $my[coins] >= $jdonate[coin_max] && @jdonate_coin_ready{} && "%1" != "coins"} {
+        #var jdonate[want] coins;
+    };
+    #elseif {$jdonate[reag_on] && $jdonate[reag_out] && @jdonate_reag_ready{} && "%1" != "reagent"} {
+        #var jdonate[want] reagent;
+    };
+    #elseif {$jdonate[gypsy_on] && "$gid[bags_full]" == "1" && "%1" != "gypsy"} {
+        #var jdonate[want] gypsy;
+    };
+};
+
+#NOP -- .jdonate_begin <kind>: start a trip. From idle it pauses the bot, keeps its step and waits out the;
+#NOP -- fight. Right after another trip the bot is already paused, so it leaves at the next heartbeat;
+#alias {.jdonate_begin} {
+    #var jdonate[kind] {%1};
+    #var jdonate[tries] 0;
+    #if {"$jdonate[state]" == "idle"} {
+        .pause;
+        #NOP -- a failed move on the way runs mapUndo, which also takes one off the bot step, so keep it;
+        #var jdonate[bot_step] $bot[step];
+        #var jdonate[calm] 0;
+        #var jdonate[chain] 0;
+        #var jdonate[then] {Bot paused, going to};
+        #var jdonate[when] {once the fight is over};
+    } {
+        #NOP -- one quiet heartbeat, in case something attacks while you stand there;
+        #var jdonate[calm] 1;
+        #var jdonate[then] {Next, going to};
+        #var jdonate[when] {before going back};
+        #if {"$jdonate[state]" == "home"} {
+            #var jdonate[then] {Bot still paused, going to};
+            #var jdonate[when] {now};
+        };
+    };
+    #var jdonate[state] wait_fight;
+    #var jdonate[next] {%1};
+    #switch {"%1"} {
+        #case {"stone"} {
+            .jdonate_echo {black stone on your hand. $jdonate[then] the gypsy $jdonate[when].};
+        };
+        #case {"corpses"} {
+            #if {"$jdonate[carry_full]" == "1"} {
+                #var jdonate[carry_full] 0;
+                .jdonate_echo {inventory full of corpses ($corpses[inventory]). $jdonate[then] donate $jdonate[when].};
+            } {
+                .jdonate_echo {corpse storage is full. $jdonate[then] donate $jdonate[when].};
+            };
+        };
+        #case {"coins"} {
+            #format jdonate[coin_last] {%T};
+            #if {"$coins_spilled" == "1"} {
+                #math jdonate[spill_trips] {$jdonate[spill_trips] + 1};
+                .jdonate_echo {coins spilled on the floor. $jdonate[then] the bank $jdonate[when].};
+            } {
+                .jdonate_echo {$my[coins] coins on you. $jdonate[then] the bank $jdonate[when].};
+            };
+        };
+        #case {"reagent"} {
+            #format jdonate[reag_last] {%T};
+            .jdonate_echo {out of a reagent. $jdonate[then] topup $jdonate[when].};
+        };
+        #case {"gypsy"} {
+            .jdonate_echo {bags are full. $jdonate[then] the gypsy $jdonate[when].};
         };
     };
 };
 
-#NOP -- Head back to the room in go_back where the bot paused. The Chaos Sewers can't be walked into, so;
-#NOP -- that goes in through the bowl with .sewers_in (common/areas/chaos_sewers.tin). Used after donating;
-#NOP -- and after gypsyid;
+#NOP -- also notes a black stone on the floor, since get all would pick it up and graft it to your hand;
+#alias {.jdonate_room_has_corpse} {
+    #var jdonate[corpse_left] 0;
+    #var jdonate[stone_here] 0;
+    #foreach {$room[items][%*]} {jdonate_item} {
+        #if {"$jdonate_item" == "%*corpse%*"} {
+            #var jdonate[corpse_left] 1;
+        };
+        #if {"$jdonate_item" == "%i%*black stone%*"} {
+            #var jdonate[stone_here] 1;
+        };
+    };
+};
+
+#NOP -- A trip is done. Another trip waiting goes straight there from here instead of walking back first.;
+#NOP -- Otherwise head back to the room where the bot paused. The Chaos Sewers can't be walked into, so that;
+#NOP -- goes in through the bowl with .sewers_in (common/areas/chaos_sewers.tin). Used after every trip;
 #alias {.jdonate_go_back} {
+    #var go_back $jdonate[home];
+    #NOP -- after a bank trip for spilled coins, go back for them first, they are on the bot's room floor;
+    #if {"$jdonate[kind]" != "coins" || "$coins_spilled" != "1"} {
+        .jdonate_want {$jdonate[kind]};
+        #if {"$jdonate[want]" != ""} {
+            .jdonate_begin {$jdonate[want]};
+            #return;
+        };
+    };
     #var jdonate[back_area] {};
     #map get roomarea jdonate[back_area] $go_back;
     #var jdonate[timer] 0;
@@ -105,6 +266,7 @@
         #var go_back $jdonate[back];
     };
     #else {
+        .jdonate_echo {going back.};
         #var jdonate[state] to_back;
         go_back;
     };
@@ -116,11 +278,20 @@
     #regex {$room_short} {title screen} {#var result 1};
 };
 
-#NOP -- Back in the room where the bot paused;
+#NOP -- Back in the room where the bot paused. Pick up spilled coins, then wait one heartbeat for the reply;
+#NOP -- (they can spill again) before the home step looks for another trip or resumes the bot;
 #alias {.jdonate_back_done} {
-    #var jdonate[state] idle;
-    #var bot[step] $jdonate[bot_step];
+    #var jdonate[state] home;
+    #var jdonate[kind] {};
     .jdonate_pickup_spill;
+    #var jdonate[wait] 1;
+};
+
+#alias {.jdonate_resume} {
+    #var jdonate[state] idle;
+    #var jdonate[chain] 0;
+    #var jdonate[spill_trips] 0;
+    #var bot[step] $jdonate[bot_step];
     .jdonate_echo {done, back where the bot paused. Resuming.};
     ..;
 };
@@ -142,11 +313,17 @@
     #return 0;
 };
 
-#NOP -- Back in the bot's room after a coin trip started by a spill: the coins are still on the floor here;
+#NOP -- Back in the bot's room with coins spilled: they are still on the floor, if they spilled here.;
+#NOP -- gypsyid.tin keeps the room they spilled in;
 #alias {.jdonate_pickup_spill} {
     #if {"$coins_spilled" == "1"} {
         #var coins_spilled 0;
-        get coins;
+        #map get roomvnum jdonate[spill_here];
+        #if {"$jdonate[spill_here]" == "$coins_spill_room"} {
+            get coins;
+        } {
+            .jdonate_echo {<faa>the coins spilled in room $coins_spill_room, not here. Left there.<088>};
+        };
     };
 };
 
@@ -262,53 +439,18 @@
 
 #alias {.jdonate_tick} {
     #if {"$jdonate[state]" == "idle"} {
-        #NOP -- one trip at a time: black stone, corpse donate, coins, reagents, then full bags. All but the stone;
-        #NOP -- have their own on/off;
+        #NOP -- one trip at a time, .jdonate_want picks which;
         #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
-            .jdonate_check_full;
-            .jdonate_reag_check;
             #if {"$area" == "Celestial Zodiacs"} {
+                .jdonate_check_full;
+                .jdonate_reag_check;
                 .jdonate_zodiac_hold;
                 #return;
             };
             #var jdonate[zod_noted] 0;
-            #if {"$jdonate[stone]" == "1" && "$gid[state]" == "idle"} {
-                .pause;
-                #var jdonate[bot_step] $bot[step];
-                #var jdonate[state] wait_fight;
-                #var jdonate[calm] 0;
-                #var jdonate[next] stone;
-                .jdonate_echo {black stone on your hand. Bot paused, going to the gypsy once the fight is over.};
-            };
-            #elseif {$jdonate[on] && $jdonate[full]} {
-                .jdonate_start;
-            };
-            #elseif {$jdonate[coin_on] && "$gid[state]" == "idle" && ("$coins_spilled" == "1" || ($my[coins] >= $jdonate[coin_max] && @jdonate_coin_ready{}))} {
-                .pause;
-                #var jdonate[bot_step] $bot[step];
-                #var jdonate[state] wait_fight;
-                #var jdonate[calm] 0;
-                #var jdonate[next] coins;
-                #format jdonate[coin_last] {%T};
-                .jdonate_echo {$my[coins] coins on you. Bot paused, going to the bank once the fight is over.};
-            };
-            #elseif {$jdonate[reag_on] && $jdonate[reag_out] && "$gid[state]" == "idle" && @jdonate_reag_ready{}} {
-                .pause;
-                #var jdonate[bot_step] $bot[step];
-                #var jdonate[state] wait_fight;
-                #var jdonate[calm] 0;
-                #var jdonate[next] reagent;
-                #format jdonate[reag_last] {%T};
-                .jdonate_echo {out of a reagent. Bot paused, going to topup once the fight is over.};
-            };
-            #elseif {$jdonate[gypsy_on] && "$gid[bags_full]" == "1" && "$gid[state]" == "idle"} {
-                #NOP -- bags full (gypsyid.tin spots it during bag1): pause, then gypsyid once the fight is over;
-                .pause;
-                #var jdonate[bot_step] $bot[step];
-                #var jdonate[state] wait_fight;
-                #var jdonate[calm] 0;
-                #var jdonate[next] gypsy;
-                .jdonate_echo {bags are full. Bot paused, going to the gypsy once the fight is over.};
+            .jdonate_want;
+            #if {"$jdonate[want]" != ""} {
+                .jdonate_begin {$jdonate[want]};
             };
         };
     };
@@ -332,6 +474,11 @@
                 } {
                     #math jdonate[calm] {$jdonate[calm] + 1};
                 };
+                #NOP -- the first trip leaving keeps the bot's room. Trips in a row keep that one;
+                #if {$jdonate[calm] >= 2 && !$jdonate[chain]} {
+                    #map get roomvnum jdonate[home];
+                    #var jdonate[chain] 1;
+                };
                 #if {$jdonate[calm] >= 2 && "$jdonate[next]" == "gypsy"} {
                     #var jdonate[state] gypsy;
                     #var gypsyid_after {.jesse_box};
@@ -340,7 +487,7 @@
                 };
                 #elseif {$jdonate[calm] >= 2 && "$jdonate[next]" == "coins"} {
                     #var jdonate[state] coin_trip;
-                    #map get roomvnum jdonate[coin_back];
+                    #var jdonate[coin_back] $jdonate[home];
                     #var go_back $jdonate[coin_back];
                     #var gid[state] coins;
                     .gid_go bank;
@@ -348,7 +495,7 @@
                 };
                 #elseif {$jdonate[calm] >= 2 && "$jdonate[next]" == "stone"} {
                     #var jdonate[state] stone_trip;
-                    #map get roomvnum jdonate[stone_back];
+                    #var jdonate[stone_back] $jdonate[home];
                     #var go_back $jdonate[stone_back];
                     #var gid[state] stone;
                     .gid_go town_gypsy;
@@ -356,7 +503,7 @@
                 };
                 #elseif {$jdonate[calm] >= 2 && "$jdonate[next]" == "reagent"} {
                     #var jdonate[state] reagent;
-                    #map get roomvnum jdonate[reag_back];
+                    #var jdonate[reag_back] $jdonate[home];
                     #var go_back $jdonate[reag_back];
                     #NOP -- .gid_go and .gid_walk (gypsyid.tin) walk out of the sewers safely and check the room;
                     #var gid[state] reagent;
@@ -368,7 +515,7 @@
                     #var jdonate[timer] 0;
                     #NOP -- .gid_go (gypsyid.tin) walks out of the Chaos Sewers a step at a time first, a speedwalk;
                     #NOP -- breaks there on a slip. It keeps go_back, so set it to the bot's room here;
-                    #map get roomvnum go_back;
+                    #var go_back $jdonate[home];
                     .gid_go necro_corpse;
                 };
             };
@@ -381,7 +528,7 @@
             };
             #case {"coin_done"} {
                 #var jdonate[next] {};
-                .jdonate_echo {$my[coins] coins on you, going back.};
+                .jdonate_echo {$my[coins] coins on you.};
                 #var go_back $jdonate[coin_back];
                 .jdonate_go_back;
             };
@@ -397,7 +544,7 @@
                 #if {"$jdonate[stone]" == "1"} {
                     .jdonate_abort {the black stone is still on your hand};
                 } {
-                    .jdonate_echo {black stone gone, going back.};
+                    .jdonate_echo {black stone gone.};
                     #var go_back $jdonate[stone_back];
                     .jdonate_go_back;
                 };
@@ -412,7 +559,7 @@
             #case {"reag_buying"} {
                 #var jdonate[next] {};
                 .jdonate_reag_refill;
-                .jdonate_echo {reagents bought, going back.};
+                .jdonate_echo {reagents bought.};
                 #var go_back $jdonate[reag_back];
                 .jdonate_go_back;
             };
@@ -428,6 +575,7 @@
             #case {"to_crypt"} {
                 #if {"$jdonate[vnum]" == "$jdonate[crypt]"} {
                     #var jdonate[state] crypt_check;
+                    #var jdonate[empty] 0;
                     #var jdonate[wait] 1;
                     look;
                 } {
@@ -443,7 +591,22 @@
             #case {"crypt_check"} {
                 #NOP -- only start once the floor is clear, so nobody else's corpses get mixed in;
                 .jdonate_room_has_corpse;
-                #if {$jdonate[corpse_left]} {
+                #if {&room[players][] > 0} {
+                    #var jdonate[empty] 0;
+                } {
+                    #math jdonate[empty] {$jdonate[empty] + 1};
+                };
+                #NOP -- corpses with nobody here for empty_max looks in a row are left over. Pick them up and;
+                #NOP -- donate them with ours instead of waiting forever. Not with a black stone on the floor;
+                #if {$jdonate[corpse_left] && $jdonate[empty] >= $jdonate[empty_max] && !$jdonate[stone_here]} {
+                    .jdonate_echo {corpses on the crypt floor and nobody here for $jdonate[empty] looks. Picking them up and donating them.};
+                    #var jdonate[empty] 0;
+                    get all;
+                    #var jdonate[state] glyph;
+                    #var jdonate[timer] 0;
+                    cdonate1;
+                };
+                #elseif {$jdonate[corpse_left]} {
                     #if {&room[players][] > 0} {
                         #var jdonate_who {};
                         #foreach {$room[players][%*]} {jdonate_item} {
@@ -451,11 +614,16 @@
                         };
                         .jdonate_echo {corpses on the crypt floor and players here:$jdonate_who. Waiting for it to clear, looking again in 30s.};
                     } {
-                        .jdonate_echo {corpses on the crypt floor, nobody here. Waiting for them to go, looking again in 30s.};
+                        #if {$jdonate[stone_here]} {
+                            .jdonate_echo {corpses and a black stone on the crypt floor, nobody here. Not picking them up, looking again in 30s.};
+                        } {
+                            .jdonate_echo {corpses on the crypt floor, nobody here. Looking again in 30s.};
+                        };
                     };
                     #var jdonate[state] crypt_wait;
                     #var jdonate[wait] $jdonate[recheck];
-                } {
+                };
+                #else {
                     #var jdonate[state] glyph;
                     #var jdonate[timer] 0;
                     cdonate1;
@@ -544,9 +712,18 @@
                     #var jdonate[wait] 3;
                 } {
                     #if {$jdonate[corpse_left]} {
-                        .jdonate_echo {<faa>corpses are still on the ground after 3 tries, going back anyway.<088>};
+                        .jdonate_echo {<faa>corpses are still on the ground after 3 tries, moving on anyway.<088>};
                     };
                     .jdonate_go_back;
+                };
+            };
+            #case {"home"} {
+                #NOP -- back in the bot's room: another trip that came up on the way, or resume;
+                .jdonate_want;
+                #if {"$jdonate[want]" != ""} {
+                    .jdonate_begin {$jdonate[want]};
+                } {
+                    .jdonate_resume;
                 };
             };
             #case {"sewers_in"} {

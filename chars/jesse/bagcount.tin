@@ -3,8 +3,9 @@
 
 #NOP -- bagcount: count your bags and run bagset with the total. Bags are the Chaos Mall shopping bags,;
 #NOP -- the Bags of Honey Nut Clusters and the Celestial Satchel of Balance, which answers to bag too. With;
-#NOP -- the satchel it is dropped, picked up and kept again first. Runs on its own 10 seconds after login;
-#NOP -- (tickers.tin), abagsoff turns that off. Sends the game's own i, so the i alias extras don't run;
+#NOP -- the satchel it is dropped, picked up and kept again first. The satchel alone counts as no bags.;
+#NOP -- Runs on its own 10 seconds after login (tickers.tin), abagsoff turns that off. Sends the game's;
+#NOP -- own i, so the i alias extras don't run;
 #alias {bagcount} {
     #if {"$incombat" == "1"} {
         #delay {bags_count} {bagcount} {10};
@@ -31,8 +32,12 @@
 
 #alias {.bagcount_done} {
     #class {bagcount_list} {kill};
-    #if {$bagc[total] < 1} {
-        #echo {<ceb>Bag count:<088> no bags found, bagset left as it is.};
+    #NOP -- The satchel alone isn't a bag. Only count it when there are real bags too;
+    #math bagc[real] {$bagc[total] - $bagc[satchel]};
+    #if {$bagc[real] < 1} {
+        #var bagcount 0;
+        #echo {<ceb>Bag count:<088> no bags found, bag count set to 0.};
+        .bag1_nobags;
         #return;
     };
     #if {$bagc[satchel]} {
@@ -45,6 +50,19 @@
         #echo {<ceb>Bag count:<088> $bagc[total] bags, the satchel included.};
     } {
         #echo {<ceb>Bag count:<088> $bagc[total] bags.};
+    };
+};
+
+#NOP -- No bags (bagcount 0 or unset): bag1 has nothing to fill, so take it out of corpsetrig. The trigsets that;
+#NOP -- add bag1 (aliases.tin) run this after, so it stays out until bags are counted again;
+#alias {.bag1_nobags} {
+    #format bagc_have {%d} {$bagcount};
+    #if {$bagc_have < 1} {
+        #list corpseActions indexate name;
+        #list corpseActions find {bag1} bagc_at;
+        #if {$bagc_at > 0} {
+            corpsetrig- bag1;
+        };
     };
 };
 

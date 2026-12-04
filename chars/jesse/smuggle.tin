@@ -70,19 +70,72 @@
     #delay {3} {#var smug[fetching] 0};
 };
 
-#NOP -- World drops;
+#NOP -- World drops. The game only takes a keyword like staff or blade, not the full name, so smuggle it by;
+#NOP -- the same keyword worldDropKeys gives (common/eq/item_checker.tin), else the name's last word;
 #action {^%* flashes brilliantly when picked up!$} {
+    #NOP -- Matched on the full name, since the flask needs its (purple liquid) to count;
     #var smug_name {@worldDropBaseName{%1}};
-    #regex {$smug_name} {{(?i)^(?:$worldDropNames)}} {
-        .smug_item {%1};
+    #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$worldDropNames)}} {
+        .smug_item {@smugDropKey{$smug_name}};
+    };
+};
+
+#NOP -- Purple flasks never flash when picked up. .notifyWorldDrop gets them with get flask from corpse, which;
+#NOP -- only answers Ok., so an Ok. within a few seconds of that get (worldDropSeenAt, common/eq/item_checker.tin);
+#NOP -- smuggles it, once per sighting. A get all answers "<name>: Ok." instead.;
+#NOP -- A flask is smuggled by its base name, like electrum flask, since plain flask can match another flask.;
+#NOP -- No bag fetch for flasks: the Ok. comes before bag1 can bag it, and electrum flask in a bag can be;
+#NOP -- another liquid;
+#var smug[flask_done] {};
+#NOP -- Seconds after the get that an Ok. counts as its answer. The no-worlddrops2 get waits 1.5s first;
+#var smug[flask_window] 4;
+
+#action {^{Ok\.}$} {
+    #if {"$smug[on]" == "1" && &worldDropSeenAt && "$smug[flask_done]" != "$worldDropNoteKey $worldDropSeenAt"} {
+        #format smug_now {%T};
+        #math smug_age {$smug_now - $worldDropSeenAt};
+        #if {$smug_age <= $smug[flask_window]} {
+            #regex {$worldDropNoteKey} {{^([a-z]+ flask)@}} {
+                #var smug[flask_done] {$worldDropNoteKey $worldDropSeenAt};
+                #send {smuggle &2};
+            };
+        };
+    };
+} {3};
+
+#NOP -- Priority 3 so it runs before the %*: Ok. encumbrance action (common/actions.tin), and does its job too;
+#action {^{(?i)(?:a |an |the )?([a-z]+ flask) [(]purple liquid[)]}: {Ok|Taken}.$} {
+    #var inventory[encumberance] 0;
+    #if {"$smug[on]" == "1"} {
+        #format smug_flask {%l} {%2};
+        #send {smuggle $smug_flask};
+    };
+} {3};
+
+#NOP -- @smugDropKey{base name}: the keyword to get or smuggle a world drop by;
+#function {smugDropKey} {
+    #var result {};
+    #foreach {$worldDropKeys} {smug_k} {
+        #if {"$result" == ""} {
+            #regex {%0} {%*$smug_k%*} {
+                #var result {$smug_k};
+            };
+        };
+    };
+    #if {"$result" == ""} {
+        #var smug_words {%0};
+        #list smug_words explode { };
+        #var result {$smug_words[-1]};
     };
 };
 
 #NOP -- Artifacts. Made after artifacts.tin has built artifactNames;
+#NOP -- The Ok pattern is written Ok[.] so it isn't the same text as the artifacts_watch one. Two actions with the;
+#NOP -- same pattern are one action, so artifacts_watch would replace this one and nothing would get smuggled;
 #alias {.smug_artifact_actions} {
     #class {char_smuggle_art} {kill};
     #class {char_smuggle_art} {open};
-    #line substitute variables {#action {^{(?i)((?:(?:a|an|the) )?(?:$artifactNames)(?: [(<\[][^:]*)?): Ok\.$}} {.smug_artifact {%%2} {ok}} {1}};
+    #line substitute variables {#action {^{(?i)((?:(?:a|an|the) )?(?:$artifactNames)(?: [(<\[][^:]*)?): Ok[.]$}} {.smug_artifact {%%2} {ok}} {1}};
     #line substitute variables {#action {^{(?i)((?:(?:a|an|the) )?(?:$artifactNames)(?: [(<\[][^:]*)?): Taken\.$}} {.smug_artifact {%%2} {taken}} {1}};
     #class {char_smuggle_art} {close};
 };

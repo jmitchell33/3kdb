@@ -12,13 +12,17 @@
 #alias {pig2} {down;nw;ne;n;e;n;e;s;e;wimp;e;s;s;s;down;out;w;w;n;w;w;s};
 
 #NOP -- corpsetrig cooler step after wrap and slab: those are sent first, so the corpse is only still on the ground;
-#NOP -- once the coffin and freezer are full. The coffin max is learned from "The coffin is full!" (modules/corpsemanager);
-#NOP -- Only runs if you own a cooler and a freezer, so it never picks up a corpse it can't store;
+#NOP -- once the coffin and freezer are full. The coffin max is learned from "The coffin is full!" (modules/corpsemanager).;
+#NOP -- Only runs if you own a cooler, so it never picks up a corpse it can't store. Without a freezer it only;
+#NOP -- waits for the coffin;
 #alias {.corpse_cooler} {
-    #if {"$inventory[cooler]" != "1" || "$inventory[freezer]" != "1"} {
+    #if {"$inventory[cooler]" != "1"} {
         #return;
     };
-    #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[freezer] >= 50 && $corpses[cooler] < 50} {
+    #if {"$inventory[freezer]" == "1" && $corpses[freezer] < 50} {
+        #return;
+    };
+    #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[cooler] < 50} {
         get corpse;
         get all from corpse;
         cooler corpse;

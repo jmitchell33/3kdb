@@ -55,4 +55,35 @@
 
 
 
+#NOP -- Section Z toggles for jesse. A fresh login (not a return from linkdeath) turns sz_dev back on. It runs;
+#NOP -- after defaults_on loads the saved toggles, or they would turn it off again;
+#if {"$login_linkdeath" != "1"}
+{
+    #delay 1
+    {
+        #var toggles[sz_dev] 1;
+    };
+};
+
+#NOP -- When a Section Z bot finishes (BOT COMPLETE shows before .stop, so bot[alias] is still set) with;
+#NOP --   sz_dev on and the bot is sectionz-40, it visited the Developer, so sz_dev goes off for the rest of;
+#NOP --   this login and later runs pause out to the arcade without him (common .sz_finish).;
+#NOP -- Priority 9 so the kayos and abyss bots' own BOT COMPLETE actions still win on their runs;
+#action {^------- BOT COMPLETE -----}
+{
+    #var jesse_szbot 0;
+    #regex {$bot[alias]} {^sectionz{|-fast|-20|-40}$} {#var jesse_szbot 1};
+    #if {$jesse_szbot}
+    {
+        #if {"$toggles[sz_dev]" != "0"}
+        {
+            #if {"$bot[alias]" == "sectionz-40"}
+            {
+                #var toggles[sz_dev] 0;
+                .szin_echo {first sectionz-40 of this login is done, sz_dev is off until you log in again.};
+            };
+        };
+    };
+} {9};
+
 #class {player_config} {close};

@@ -481,8 +481,9 @@
 #var szin[bot] 0;
 #alias {.sz_bot_enter} {
     #var szin[no_unpause] 0;
-    #NOP -- still in a finished game (toggle sz_dev off ends in Brain's room, section 59): its rooms are on the;
-    #NOP -- path but cleared, so pause out of it and start a new game, whichever bot this is. Only section 59,;
+    #NOP -- still in a finished game (toggle sz_dev off pauses out of Brain's room, section 59, but a pause that;
+    #NOP -- failed leaves you there): its rooms are on the path but cleared, so pause out of it and start a new;
+    #NOP -- game, whichever bot this is. Only section 59,;
     #NOP -- so a game started again by hand (the flag is still set) isn't left by mistake;
     #var szin[s59] 0;
     #regex {$room_short} {{^(-R-_)?Section 59 \(}} {#var szin[s59] 1};
@@ -576,7 +577,8 @@
 #NOP -- SECTION Z BOT FINISH;
 #NOP -- .sz_finish is the last step of the sectionz, sectionz-fast, sectionz-20 and sectionz-40 paths, run once;
 #NOP -- Brain in Section 59 is dead. It picks up and keeps the barrier shield Brain drops (toggle sz_shield, on;
-#NOP -- by default, it binds on pickup). With toggle sz_dev off the bot then finishes in Brain's room. With it on;
+#NOP -- by default, it binds on pickup). With toggle sz_dev off it pauses the game out to the arcade and the bot;
+#NOP -- finishes there, so you aren't left in the game. With it on;
 #NOP -- (the default) it pauses the bot and goes down to the Developer. He talks, the door opens (say hostage,;
 #NOP -- above), and he throws you into the arcade, the room sectionz-arcade ends in. Only then the bot finishes,;
 #NOP -- so a bot cycle moves on from there;
@@ -600,10 +602,13 @@
     #class global open;
     #var xsz_done 1;
     #class global close;
-    #NOP -- toggle sz_dev off: no Developer, the bot finishes right here in Brain's room (.botComplete runs;
-    #NOP -- straight after this last step), and a bot cycle moves on from here;
+    #NOP -- toggle sz_dev off: no Developer. pause game out to the arcade and the bot finishes (.botComplete;
+    #NOP -- runs straight after this last step). The map moves to the arcade now, so a bot cycle walks on;
+    #NOP -- from there. The pause this saves is never used, xsz_done makes the next bot start a new game;
     #if {"$toggles[sz_dev]" == "0"} {
-        .szin_echo {Brain is done, the bot finishes here (toggle sz_dev is off).};
+        .szin_echo {Brain is done, pausing out to the arcade (toggle sz_dev is off).};
+        pause game;
+        #map goto {$szfin[arcade]};
         #return;
     };
     .pause;
