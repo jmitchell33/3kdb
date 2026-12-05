@@ -291,12 +291,16 @@
 };
 
 #alias {bag1} {
+    #NOP -- no bags (bagcount 0 or unset): #loop 0 1 would put all in bag 0 and bag 1, so do nothing;
+    #format tmpBagCount {%d} $bagcount;
+    #if {$tmpBagCount < 1} {
+        #return;
+    };
     .bag_gag;
     #var bagsFull 1;
     #var bag1_active 1;
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
-    #format tmpBagCount {%d} $bagcount;
     #loop $tmpBagCount 1 tmpBag {
         put all in bag $tmpBag;
     };
@@ -305,6 +309,9 @@
 
 #alias {bag2} {
     #format tmpBagCount {%d} $bagcount;
+    #if {$tmpBagCount < 1} {
+        #return;
+    };
     drop all;
     #loop 1 $tmpBagCount tmpBag {
         get all from bag $tmpBag;drop all;
@@ -550,7 +557,6 @@
     };
 };
 
-#NOP -- set mantle_cmd now, so maint setup (also run at login) makes the focused mantle GC;
 _mantle_cmd;
 
 #alias {^cast mantle$}
@@ -749,14 +755,19 @@ _mantle_cmd;
 	cast corpse blast;
 };
 
-#NOP -- corpsetrig cooler step after wrap and slab: those are sent first, so the corpse is only still on the ground;
-#NOP -- once the coffin and freezer are full. The coffin max is learned from "The coffin is full!" (modules/corpsemanager);
-#NOP -- Only runs if you own a cooler and a freezer, so it never picks up a corpse it can't store;
+#NOP -- corpsetrig freezer and cooler step, right after wrap. A freezer with room gets the corpse (slab remains).;
+#NOP -- Otherwise the cooler takes it once the coffin is full. The coffin max is learned from "The coffin is full!";
+#NOP -- (modules/corpsemanager). No freezer: straight to the cooler step. No cooler: nothing past the freezer,;
+#NOP -- so it never picks up a corpse it can't store.;
 #alias {.corpse_cooler} {
-    #if {"$inventory[cooler]" != "1" || "$inventory[freezer]" != "1"} {
+    #if {"$inventory[freezer]" == "1" && $corpses[freezer] < 50} {
+        slab remains;
         #return;
     };
-    #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[freezer] >= 50 && $corpses[cooler] < 50} {
+    #if {"$inventory[cooler]" != "1"} {
+        #return;
+    };
+    #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[cooler] < 50} {
         get corpse;
         #NOP -- .cooler_get_all (modules/corpsemanager) skips this in the Chaos Sewers, a corpse there can hold the black stone;
         .cooler_get_all;
@@ -766,8 +777,6 @@ _mantle_cmd;
 
 #alias {setup_reflex} {
     reflex clear;
-    reflex add sp <10% eternal heal badger;
-    reflex add sp <20% cast mystic immersion;
     #NOP -- sat over 100 can kill, explosive release brings it down;
     reflex add gp1 >84% cast explosive release;
     reflex add gp2 >40% cast focus mind;
@@ -852,7 +861,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -869,7 +877,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -888,7 +895,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -898,6 +904,7 @@ _mantle_cmd;
     corpsetrig+ pPocket;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
+    .bag1_nobags;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -909,7 +916,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -920,6 +926,7 @@ _mantle_cmd;
     corpsetrig+ zsatchel;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
+    .bag1_nobags;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -930,7 +937,6 @@ _mantle_cmd;
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ cBlast2;
@@ -942,6 +948,7 @@ _mantle_cmd;
     corpsetrig+ pPocket;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
+    .bag1_nobags;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -1287,7 +1294,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {shelter} {type} {spells} {desc} {Secure shelter: shelter casts it, shelter on or off for the auto sat shelter (on by default)}}};
 #list badger3kdb add {{{name} {shelters} {type} {spells} {desc} {Both shelters at once: shelters on or off (SP shelter and sat shelter)}}};
 #list badger3kdb add {{{name} {golemtank} {type} {spells} {desc} {Low SP with no heals left: golem tanks (defend me) before the SP shelter. golemtank on or off (on by default)}}};
-#list badger3kdb add {{{name} {spshelter} {type} {spells} {desc} {Low SP: hmheal, eternal heal, heal friends, then secure shelter until SP is full. spshelter on or off (on by default)}}};
+#list badger3kdb add {{{name} {spshelter} {type} {spells} {desc} {Low SP in a fight: hmheal, eternal heal, heal friends, then secure shelter until SP is full. spshelter on or off (on by default)}}};
 #list badger3kdb add {{{name} {healfriends} {type} {spells} {desc} {Players asked for a heal on low SP (jc, acp): healfriends, healfriends add <name>, healfriends del <name>}}};
 #list badger3kdb add {{{name} {make-forge} {type} {spells} {desc} {Fabricate: make forge}}};
 #list badger3kdb add {{{name} {make-daggers} {type} {spells} {desc} {Fabricate: make daggers x12}}};

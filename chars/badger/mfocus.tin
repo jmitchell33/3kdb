@@ -1,7 +1,8 @@
 #class {badger_mfocus} {kill};
 #class {badger_mfocus} {open};
 
-#NOP -- Mantle focus learner. Each mantle leak (a hit that gets through and makes it fade) is counted for the;
+#NOP -- Mantle focus learner. Each mantle leak (a hit that gets through and makes it fade, or a round with;
+#NOP -- the mantle down) is counted for the;
 #NOP -- mob being fought and the focus in use, and every heartbeat in combat counts a round. mfstat keeps;
 #NOP -- leaks and rounds per mob and focus (blunt, edged, none) between sessions. At bot start the focus with;
 #NOP -- the fewest expected leaks for that bot's mobs is picked, and a long fight against one mob can switch;
@@ -16,9 +17,13 @@
 #var mfl[explore] 60;
 #NOP -- rounds into one fight before checking a mid fight switch;
 #var mfl[boss_rounds] 30;
+#NOP -- rounds in a row with a focused mantle wanted but not up before that focus is dropped for the mob;
+#var mfl[down_max] 3;
 #var mfl[fight_mob] {};
 #var mfl[fight_rounds] 0;
 #var mfl[boss_done] 0;
+#var mfl[down] 0;
+#var mfl[bailed] 0;
 
 #alias {_mfl_add}
 {
@@ -32,10 +37,16 @@
     };
 };
 
-#NOP -- mfl_rate = leaks per 100 rounds for mob %1 under focus %2, or -1 with too few rounds;
+#NOP -- mfl_rate = leaks per 100 rounds for mob %1 under focus %2, or -1 with too few rounds.;
+#NOP -- A focus marked failed for the mob (the mantle would not stay up) counts as 100;
 #alias {_mfl_rate}
 {
     #var mfl_rate -1;
+    #if {"$my[mfstat][%1][%2][fail]" == "1"}
+    {
+        #var mfl_rate 100;
+        #return;
+    };
     #var mfl_r 0;
     #var mfl_l 0;
     #if {&{my[mfstat][%1][%2][rounds]}}
@@ -62,6 +73,15 @@
 }
 {5};
 
+#NOP -- maint setup (shared) makes a plain mantle GC. With a focus set, swap it for the focused one;
+#action {^You will cast mantle should your mantle}
+{
+    #if {"$my[mfocus]" == "blunt" || "$my[mfocus]" == "edged"}
+    {
+        #delay {mfocus_fix} {mfocus $my[mfocus]} {5};
+    };
+};
+
 #NOP -- Heartbeat: count a round against the mob being fought, and check a long fight once;
 #alias {_mfocus_tick}
 {
@@ -74,6 +94,29 @@
             #var mfl[fight_mob] {$mfl_mob};
             #var mfl[fight_rounds] 0;
             #var mfl[boss_done] 0;
+        };
+        #NOP -- A focus that doesn't suit the mob drops the mantle at once with no fade message, so it;
+        #NOP -- would look leak free. A round with the mantle wanted but not up counts as a leak.;
+        #NOP -- The down count runs across fights, since short fights end before it would show;
+        #if {"$defs[M]" == "1" && "$my[prots][M]" != "1"}
+        {
+            _mfl_add {$mfl_mob} {$my[mfocus]} {leaks} {1};
+            #math {mfl[down]} {$mfl[down] + 1};
+        };
+        #else
+        {
+            #var mfl[down] 0;
+        };
+        #NOP -- A focused mantle that stays down a few rounds in a row does not suit this mob. Mark it failed;
+        #NOP -- so neither picker chooses it for this mob again, and go back to a plain mantle now.;
+        #NOP -- mfl[bailed] keeps it to one swap while that one is still going through;
+        #format {mfl_now} {%T};
+        #if {$mfl[down] >= $mfl[down_max] && $mfl_now - $mfl[bailed] > 20 && ("$my[mfocus]" == "blunt" || "$my[mfocus]" == "edged")}
+        {
+            #var mfl[bailed] $mfl_now;
+            #var {my[mfstat][$mfl_mob][$my[mfocus]][fail]} 1;
+            #echo {<faa>Mantle focus: $my[mfocus] mantle won't stay up against $mfl_mob, back to plain.<088>};
+            mfocus none;
         };
         #math {mfl[fight_rounds]} {$mfl[fight_rounds] + 1};
         #if {$mfl[fight_rounds] >= $mfl[boss_rounds] && !$mfl[boss_done]}
@@ -138,6 +181,7 @@
         #var mfl_w[$mfl_f] 0;
         #var mfl_data[$mfl_f] 0;
         #var mfl_avg[$mfl_f] 0;
+        #var mfl_bad[$mfl_f] 0;
     };
     #var mfl_n 0;
     #foreach {$botmobs[%*]} {mfl_item}
@@ -146,6 +190,10 @@
         #var mfl_weight 0;
         #foreach {blunt;edged;none} {mfl_f}
         {
+            #if {"$my[mfstat][$mfl_mob][$mfl_f][fail]" == "1"}
+            {
+                #var mfl_bad[$mfl_f] 1;
+            };
             #if {&{my[mfstat][$mfl_mob][$mfl_f][rounds]}}
             {
                 #math {mfl_weight} {$mfl_weight + $my[mfstat][$mfl_mob][$mfl_f][rounds]};
@@ -170,23 +218,24 @@
     {
         #var mfl_why {no data on these mobs yet};
     };
-    #elseif {$mfl_data[blunt] < $mfl[explore]}
+    #elseif {$mfl_data[blunt] < $mfl[explore] && !$mfl_bad[blunt]}
     {
         #var mfl_pick blunt;
         #var mfl_why {trying blunt, $mfl_data[blunt] rounds of data};
     };
-    #elseif {$mfl_data[edged] < $mfl[explore]}
+    #elseif {$mfl_data[edged] < $mfl[explore] && !$mfl_bad[edged]}
     {
         #var mfl_pick edged;
         #var mfl_why {trying edged, $mfl_data[edged] rounds of data};
     };
     #else
     {
-        #NOP -- compare average leak rates, each over the mobs it has data for;
+        #NOP -- compare average leak rates, each over the mobs it has data for. A focus that failed on one of;
+        #NOP -- the bot's mobs would drop the mantle on that mob, so it is never picked for the whole bot;
         #var mfl_bestavg -1;
         #foreach {blunt;edged;none} {mfl_f}
         {
-            #if {$mfl_w[$mfl_f] > 0}
+            #if {$mfl_w[$mfl_f] > 0 && !$mfl_bad[$mfl_f]}
             {
                 #math {mfl_avg[$mfl_f]} {1.0 * $mfl_sum[$mfl_f] / $mfl_w[$mfl_f]};
                 #if {$mfl_bestavg < 0 || $mfl_avg[$mfl_f] < $mfl_bestavg}
@@ -197,7 +246,7 @@
             };
         };
         #NOP -- keep the current focus unless the best one is clearly better;
-        #if {"$mfl_pick" != "$my[mfocus]" && $mfl_w[$my[mfocus]] > 0}
+        #if {"$mfl_pick" != "$my[mfocus]" && $mfl_w[$my[mfocus]] > 0 && !$mfl_bad[$my[mfocus]]}
         {
             #NOP -- a tie keeps the current focus, a swap is one GC cast;
             #if {$mfl_bestavg * 100 >= $mfl_avg[$my[mfocus]] * (100 - $mfl[gain])}
@@ -208,7 +257,11 @@
         #var mfl_why {};
         #foreach {blunt;edged;none} {mfl_f}
         {
-            #if {$mfl_w[$mfl_f] > 0}
+            #if {$mfl_bad[$mfl_f]}
+            {
+                #format {mfl_why} {%s %s failed,} {$mfl_why} {$mfl_f};
+            };
+            #elseif {$mfl_w[$mfl_f] > 0}
             {
                 #format {mfl_why} {%s %s %.1f,} {$mfl_why} {$mfl_f} {$mfl_avg[$mfl_f]};
             };
@@ -218,6 +271,11 @@
             };
         };
         #var mfl_why {${mfl_why} leaks per 100 rounds};
+    };
+    #NOP -- never keep a focus that failed on one of these mobs;
+    #if {"$mfl_pick" == "" && $mfl_bad[$my[mfocus]]}
+    {
+        #var mfl_pick none;
     };
     #echo {<afa>Mantle focus for $bot[alias]: $mfl_why.<088>};
     #if {"$my[mflearn]" == "1" && "$mfl_pick" != "" && "$mfl_pick" != "$my[mfocus]"}
@@ -254,7 +312,11 @@
             {
                 #var mfl_l $my[mfstat][$mfl_mob][$mfl_f][leaks];
             };
-            #if {$mfl_r > 0}
+            #if {"$my[mfstat][$mfl_mob][$mfl_f][fail]" == "1"}
+            {
+                #format {mfl_cell} {%s failed} {$mfl_f};
+            };
+            #elseif {$mfl_r > 0}
             {
                 #math {mfl_pct} {100.0 * $mfl_l / $mfl_r};
                 #format {mfl_cell} {%s %.1f (%d)} {$mfl_f} {$mfl_pct} {$mfl_r};

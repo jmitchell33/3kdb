@@ -30,6 +30,7 @@
     #undelay {gid_wait};
     #undelay {gid_out};
     #var gid[out] 0;
+    #var gid[syncing] 0;
     #var gid[state] idle;
     #var gid[bags_full] 0;
     .gid_echo {<faa>%1 - stopped.<088>};
@@ -40,6 +41,8 @@
 #alias {.gid_sync} {
     #var gid[next] {%1};
     #var gid[ticks] 0;
+    #var gid[sync_tries] 0;
+    #var gid[syncing] 1;
     #var room[updated] 0;
     glance;
     #delay {gid_wait} {.gid_sync_wait} {0.2};
@@ -50,16 +53,36 @@
         #return;
     };
     #if {$room[updated]} {
+        #var gid[syncing] 0;
         $gid[next];
         #return;
     };
     #math gid[ticks] {$gid[ticks] + 1};
-    #if {$gid[ticks] > 75} {
-        .gid_abort {no reply from the game};
-    } {
+    #if {$gid[ticks] <= 75} {
         #delay {gid_wait} {.gid_sync_wait} {0.2};
+        #return;
     };
+    #NOP -- the glance answer can be lost, so glance again a few times before giving up;
+    #math gid[sync_tries] {$gid[sync_tries] + 1};
+    #if {$gid[sync_tries] > 3} {
+        #var gid[syncing] 0;
+        .gid_abort {no reply from the game};
+        #return;
+    };
+    .gid_echo {no answer from the game, looking again.};
+    #var gid[ticks] 0;
+    #var room[updated] 0;
+    glance;
+    #delay {gid_wait} {.gid_sync_wait} {0.2};
 };
+
+#NOP -- A pass with full bags sends so much text that the game drops some of it, glance answer and all.;
+#NOP -- Look again straight away instead of waiting out the 15 seconds;
+#action {*** Text lost in transmission ***} {
+    #if {"$gid[state]" != "idle" && "$gid[syncing]" == "1"} {
+        #var gid[ticks] 75;
+    };
+} {2};
 
 #NOP -- Room name without its exits and the -R-_ markers, e.g. "Home of the Gypsy";
 #function {gid_base} {
@@ -244,7 +267,7 @@
     #loop 1 &room[items][] gid_i {
         #var gid_item {$room[items][$gid_i]};
         #var gid_n 1;
-        #regex {$gid_item} { \x7B{[0-9]+}\x7D} {#var gid_n &1};
+        #regex {$gid_item} {7B{[0-9]+}} {#var gid_n &1};
         #regex {$gid_item} {^%i%*bag%*$} {#math gid[n_bag] {$gid[n_bag] + $gid_n}};
         #regex {$gid_item} {^%i%*{black stone|Stone of Grafting}%*$} {#math gid[n_stone] {$gid[n_stone] + $gid_n}};
     };
@@ -287,7 +310,7 @@
     };
     #math gid[passes] {$gid[passes] + 1};
     #if {$gid[passes] > $gid[max_passes]} {
-        .gid_abort {still items on the floor after $gid[max_passes] passes};
+        .gid_full {still things on the floor after $gid[max_passes] passes};
         #return;
     };
     get all;
@@ -298,8 +321,10 @@
     .gid_sync .gid_check;
 };
 
-#NOP -- Count what is still on the floor, leaving out the room's own things. Nothing left means done. Two;
-#NOP -- passes in a row that leave as much as before means the bags won't take it;
+#NOP -- Count what is still on the floor, leaving out the room's own things. A stack like Stag Antlers {46};
+#NOP -- counts as 46, so a pass that bags part of a stack is progress. tt++ holds the braces as \x7B and;
+#NOP -- \x7D, so the count is matched after 7B like common/room.tin does. Nothing left means done. Two;
+#NOP -- passes in a row that leave as much as before means the bags are full, see .gid_full;
 #alias {.gid_check} {
     #if {"$gid[state]" != "cycle"} {
         #return;
@@ -312,7 +337,9 @@
             #regex {$gid_item} {%*$gid_pat%*} {#var gid_fixed 1};
         };
         #if {!$gid_fixed} {
-            #math gid[now] {$gid[now] + 1};
+            #var gid_n 1;
+            #regex {$gid_item} {7B{[0-9]+}} {#var gid_n &1};
+            #math gid[now] {$gid[now] + $gid_n};
         };
     };
     #if {$gid[now] == 0} {
@@ -326,15 +353,27 @@
     };
     #var gid[left] $gid[now];
     #if {$gid[stuck] >= 2} {
-        .gid_abort {$gid[now] things on the floor won't go back in the bags};
+        .gid_full {bags are full, $gid[now] things don't fit};
     } {
         .gid_pass;
     };
 };
 
+#NOP -- Bags full at the gypsy: the last pass bagged what fit and get all picked up what you can carry, so;
+#NOP -- go on with that instead of stopping. Only what is too heavy to carry stays on the gypsy's floor;
+#alias {.gid_full} {
+    .gid_echo {%1. Carrying what I can, the rest stays on the floor.};
+    .gid_after;
+};
+
 #alias {.gid_identified} {
-    #var gid[bags_full] 0;
     .gid_echo {everything is identified and back in the bags.};
+    .gid_after;
+};
+
+#NOP -- the character's gypsyid_after step, or straight on to the coins check;
+#alias {.gid_after} {
+    #var gid[bags_full] 0;
     #if {&{gypsyid_after}} {
         #var gid[state] after;
         $gypsyid_after;

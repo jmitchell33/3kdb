@@ -181,12 +181,16 @@
 
 #NOP -- cycle bags;
 #alias {bag1} {
+    #NOP -- no bags (bagcount 0 or unset): #loop 0 1 would put all in bag 0 and bag 1, so do nothing;
+    #format tmpBagCount {%d} $bagcount;
+    #if {$tmpBagCount < 1} {
+        #return;
+    };
     .bag_gag;
     #var bagsFull 1;
     #var bag1_active 1;
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
-    #format tmpBagCount {%d} $bagcount;
     #loop $tmpBagCount 1 tmpBag {
         put all in bag $tmpBag;
     };
@@ -195,6 +199,9 @@
 
 #alias {bag2} {
     #format tmpBagCount {%d} $bagcount;
+    #if {$tmpBagCount < 1} {
+        #return;
+    };
     drop all;
     #loop 1 $tmpBagCount tmpBag {
         get all from bag $tmpBag;drop all;
@@ -246,8 +253,11 @@
 
 #nop -- donate corpses to duncan;
 #NOP -- cdonate_glyph lets the mask action in actions.tin run cdonate2 once the glyph is done;
+#NOP -- equipped[mask] is cleared first so the wear messages in common/actions.tin show if the mask went on;
 #alias {cdonate1} {
     #var cdonate_glyph 1;
+    #var cdonate_nomask 0;
+    #var equipped[mask] 0;
     wrap all;
     maskon;
     #send {!trace glyph};
@@ -255,6 +265,18 @@
     #if {$corpses[freezer] > 0} {#send {!deslab all}};
     #if {$corpses[cooler] > 0} {#$corpses[cooler] uncooler corpse};
     #delay {cdonate_lookup1} {#send {!lookup}} {10};
+    #delay {cdonate_maskcheck} {.cdonate_maskcheck} {3};
+};
+
+#NOP -- no mask: put the helmet back on, skip the glyph and store the corpses without it;
+#alias {.cdonate_maskcheck} {
+    #if {"$equipped[mask]" != "1" && "$cdonate_glyph" == "1"} {
+        #echo {<ceb>Donate:<088> <faa>no mask, storing the corpses without the glyph.<088>};
+        #var cdonate_glyph 0;
+        #var cdonate_nomask 1;
+        wear helmet;
+        #delay {cdonate_next} {cdonate3} {10};
+    };
 };
 
 #alias {cdonate2} {
@@ -270,7 +292,9 @@
 #var cdonate_max 20;
 
 #alias {cdonate3} {
-    maskoff;
+    #if {"$cdonate_nomask" != "1"} {
+        maskoff;
+    };
     #var cdonate_pass 0;
     #var cdonate_storing 1;
     .cdonate_pass;
@@ -336,7 +360,7 @@
     #send {!lookup};
 };
 
-#NOP -- coin trip on/off: while a bot runs, carrying 1M coins or more pauses it to deposit down to 50k at;
+#NOP -- coin trip on/off: while a bot runs, carrying 500k coins or more pauses it to deposit down to 50k at;
 #NOP -- the bank and back. The run itself is in heartbeat.tin. Turning it off mid trip stops it there;
 #alias {acoinson} {
     #var jdonate[coin_on] 1;
@@ -437,6 +461,7 @@
 
 #alias {adonateoff} {
     #var jdonate[on] 0;
+    #var jdonate[carry_full] 0;
     #if {"$jdonate[state]" != "idle"} {
         .jdonate_abort {turned off};
     } {
@@ -459,6 +484,7 @@
     #var cdonate_storing 0;
     #undelay {cdonate_lookup1};
     #undelay {cdonate_next};
+    #undelay {cdonate_maskcheck};
     #undelay {cdonate_watch};
     .stop;
 };
@@ -553,14 +579,34 @@
     strategy-clear
 };
 
-#NOP -- corpsetrig cooler step after wrap and slab: those are sent first, so the corpse is only still on the ground;
-#NOP -- once the coffin and freezer are full. The coffin max is learned from "The coffin is full!" (modules/corpsemanager);
-#NOP -- Only runs if you own a cooler and a freezer, so it never picks up a corpse it can't store;
+#NOP -- corpsetrig freezer and cooler step, right after wrap. A freezer with room gets the corpse (slab remains).;
+#NOP -- Otherwise the cooler takes it once the coffin is full. The coffin max is learned from "The coffin is full!";
+#NOP -- (modules/corpsemanager). No freezer: straight to the cooler step. No cooler: nothing past the freezer,;
+#NOP -- so it never picks up a corpse it can't store.;
+#NOP -- Corpses you already carry (preserve2 picks one up whenever this step didn't take it) go in too, up to;
+#NOP -- corpse_cooler_held a kill, so they never pile up in your inventory while the cooler has room. They go;
+#NOP -- before get corpse, since cooler corpse picks the newest corpse you hold. After it, a new corpse the;
+#NOP -- cooler refuses (still full of loot in the Chaos Sewers) would take every try;
+#var corpse_cooler_held 10;
 #alias {.corpse_cooler} {
-    #if {"$inventory[cooler]" != "1" || "$inventory[freezer]" != "1"} {
+    #if {"$inventory[freezer]" == "1" && $corpses[freezer] < 50} {
+        slab remains;
         #return;
     };
-    #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[freezer] >= 50 && $corpses[cooler] < 50} {
+    #if {"$inventory[cooler]" != "1"} {
+        #return;
+    };
+    #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[cooler] < 50} {
+        #math corpse_cooler_more {50 - $corpses[cooler] - 1};
+        #if {$corpses[inventory] < $corpse_cooler_more} {
+            #var corpse_cooler_more $corpses[inventory];
+        };
+        #if {$corpse_cooler_more > $corpse_cooler_held} {
+            #var corpse_cooler_more $corpse_cooler_held;
+        };
+        #if {$corpse_cooler_more > 0} {
+            #$corpse_cooler_more cooler corpse;
+        };
         get corpse;
         .cooler_get_all;
         cooler corpse;
@@ -579,7 +625,6 @@
     #var jesse_trigset normal;
     corpsetrig-clear;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ preserve2;
@@ -605,6 +650,7 @@
     #var jesse_trigset donate;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
+    .bag1_nobags;
     corpsetrig-on;
     #var jesse_strat donate;
     strategy-clear;
@@ -617,7 +663,6 @@
     #var jesse_trigset sewers;
     corpsetrig-clear;
     corpsetrig+ wrap;
-    corpsetrig+ slab;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ preserve2;
@@ -629,6 +674,7 @@
     corpsetrig+ conworth;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
+    .bag1_nobags;
     corpsetrig-on;
     #var jesse_strat sewers;
     strategy-clear;
@@ -865,17 +911,17 @@
 #list jesse3kdb add {{{name} {pr} {type} {corpses} {desc} {Preserve up to 50 remains}}};
 #list jesse3kdb add {{{name} {pg} {type} {corpses} {desc} {Preserve up to 50 remains and pick up the preservations}}};
 #list jesse3kdb add {{{name} {pg2} {type} {corpses} {desc} {pg, then store all the preservations}}};
-#list jesse3kdb add {{{name} {cdonate1} {type} {corpses} {desc} {Duncan donate 1: wrap all, mask on, trace glyph, drop all corpses, cdonate2 runs when the mask glows}}};
+#list jesse3kdb add {{{name} {cdonate1} {type} {corpses} {desc} {Duncan donate 1: wrap all, mask on, trace glyph, drop all corpses, cdonate2 runs when the mask glows (no mask: skips the glyph and runs cdonate3)}}};
 #list jesse3kdb add {{{name} {cdonate2} {type} {corpses} {desc} {Duncan donate 2: trace glyph back, then cdonate3}}};
-#list jesse3kdb add {{{name} {cdonate3} {type} {corpses} {desc} {Duncan donate 3: mask off, store 50 at a time until the floor is clear (up to 500)}}};
-#list jesse3kdb add {{{name} {adonateon} {type} {corpses} {desc} {Auto donate on: bot pauses and donates when coffin, freezer and cooler are full}}};
+#list jesse3kdb add {{{name} {cdonate3} {type} {corpses} {desc} {Duncan donate 3: mask off (if worn), store 50 at a time until the floor is clear (up to 500)}}};
+#list jesse3kdb add {{{name} {adonateon} {type} {corpses} {desc} {Auto donate on: bot pauses and donates when coffin plus freezer and/or cooler are full, or your inventory is full of corpses}}};
 #list jesse3kdb add {{{name} {adonateoff} {type} {corpses} {desc} {Auto donate off, stops a run in progress}}};
 #list jesse3kdb add {{{name} {adonateabort} {type} {corpses} {desc} {Abort auto donate: stop the run, cdonate delays and the bot (.stop)}}};
 #list jesse3kdb add {{{name} {agypsyon} {type} {misc} {desc} {Auto gypsy on: when the bags are full during a bot, gypsyid, necro box, then back}}};
 #list jesse3kdb add {{{name} {agypsyoff} {type} {misc} {desc} {Auto gypsy off, stops a trip in progress}}};
 #list jesse3kdb add {{{name} {areagon} {type} {misc} {desc} {Auto reagents on: when a reagent runs out during a bot, topup at necro_reagent, then back}}};
 #list jesse3kdb add {{{name} {areagoff} {type} {misc} {desc} {Auto reagents off, stops a trip in progress}}};
-#list jesse3kdb add {{{name} {acoinson} {type} {misc} {desc} {Auto coins on: at 1M coins during a bot, deposit down to 50k at the bank, then back}}};
+#list jesse3kdb add {{{name} {acoinson} {type} {misc} {desc} {Auto coins on: at 500k coins during a bot, deposit down to 50k at the bank, then back}}};
 #list jesse3kdb add {{{name} {acoinsoff} {type} {misc} {desc} {Auto coins off, stops a trip in progress}}};
 
 #NOP -- boosts;
