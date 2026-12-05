@@ -375,8 +375,10 @@
 #ALIAS {.mipProcessGlineJuggernaut} {
 	#IF {%1 == 1} {
 		#REGEX {$mip[gline][1]} {Ammo:\[%*\] <yGxp: %d.%d\%> Hits: \[%d\] <cCoffin: {\d+/\d+|N/A}} {
-			#if $my[gxp][best] {#NOP} {#var my[gxp][best] 0;};
-			#var my[gxp][last] $my[gxp][current];
+			#NOP -- a fresh session has no previous reading, so seed it with this one;
+			#if {&my[gxp][current]} {#var my[gxp][last] $my[gxp][current]} {#var my[gxp][last] {&2.&3}};
+			#if {&my[gxp][best]} {#NOP} {#var my[gxp][best] 0};
+			#if {&my[gxp][total_gained]} {#NOP} {#var my[gxp][total_gained] 0};
 			#regex {&1} {{%d/}*} {
 				#VAR {ammo[1]}			{&1};
 				#VAR {ammo[2]}			{&2};
@@ -391,9 +393,12 @@
 			#VAR {corpses[coffin]}		{&5};
 			#replace corpses[coffin] {/%*} {};
 			#math my[gxp][change] {$my[gxp][current] - $my[gxp][last]};
-			#if $my[gxp][total_gained] {#math my[gxp][total_gained] {$my[gxp][total_gained] + $my[gxp][change]}} {#var my[gxp][total_gained] $my[gxp][change]};
-			#math my[gxp][average] {$my[gxp][total_gained] / $total_rounds};
-			#if {$my[gxp][change] > $my[gxp][best]} {#var my[gxp][best] $my[gxp][change]};
+			#NOP -- juggernauts never lose gxp, so a drop is a bad reading and is skipped;
+			#if {$my[gxp][change] > 0} {
+				#math my[gxp][total_gained] {$my[gxp][total_gained] + $my[gxp][change]};
+				#if {$my[gxp][change] > $my[gxp][best]} {#var my[gxp][best] $my[gxp][change]};
+			};
+			#if {$total_rounds > 0} {#math my[gxp][average] {$my[gxp][total_gained] / $total_rounds}};
 		};
 	}; #ELSEIF {%1 == 2} {
 		#REGEX {$mip[gline][2]} {Nukes: \[%d/%d\]>} {
@@ -402,15 +407,15 @@
 			#format {reset} {%d} 	 {&3};
 		};
 		#REGEX {$mip[gline][2]} {Frenzy: \[%d/%d\]>} {
-			#format {my[clan]} {%d}	 {&1};
+			.juggClanSet {&1};
 			#format {my[clan_max]} {%d} {&2};
 		};
 		#REGEX {$mip[gline][2]} {Support: \[%d/%d\]>} {
-			#format {my[clan]} {%d}	 {&1};
+			.juggClanSet {&1};
 			#format {my[clan_max]} {%d} {&2};
 		};
 		#REGEX {$mip[gline][2]} {Airdrop: \[%d/%d\]>} {
-			#format {my[clan]} {%d}	 {&1};
+			.juggClanSet {&1};
 			#format {my[clan_max]} {%d} {&2};
 		};
 		#REGEX {$mip[gline][2]} {Reset: \[%d\%\]} {

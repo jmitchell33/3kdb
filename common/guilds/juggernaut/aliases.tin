@@ -1,20 +1,84 @@
 #class {guild_aliases} {kill}
 #class {guild_aliases} {open}
 
-#NOP -- jugger report;
+#NOP -- jugger report: a 56 column box, every row padded to the same width;
+#NOP -- rows go through #showme, not #echo, so a % in a value prints as is;
 #alias jugg_report {
-	#math mounts[percent] {100 * $mounts[no_lock] / $total_rounds};
+	#NOP -- gxp, four decimals to match the gline;
+	#if {&my[gxp][total_gained]} {#math tmpJrGain {$my[gxp][total_gained] * 1.0000}} {#var tmpJrGain 0.0000};
+	#if {&my[gxp][best]} {#math tmpJrBest {$my[gxp][best] * 1.0000}} {#var tmpJrBest 0.0000};
+	#if {$total_rounds > 0} {#math tmpJrAvg {$tmpJrGain / $total_rounds * 1.0000}} {#var tmpJrAvg 0.0000};
+
+	#NOP -- mounts, counts with commas and percents to two decimals;
 	#math mounts[hits] {$total_rounds - $mounts[no_lock]};
-	#math mounts[crit_percent] {100.00 * $mounts[crit] / $mounts[hits]};
-	#format str_total_rounds {%g} {$total_rounds};
-	#echo {<cbd>--------  <088>🤖  <dfa>JUGG REPORT<088> (<ecb>$str_total_rounds rounds<088>)  🤖  <cbd>--------<088>};
-	#echo {<cbd>--------       Average Gxp/Rnd : $my[gxp][average]    <cbd>--------<088>};
-	#echo {<cbd>--------          Best Gxp Rnd : $my[gxp][best]    <cbd>--------<088>};
-	#echo {<cbd>--------          Total Gained : $my[gxp][total_gained]    <cbd>--------<088>};
-	#echo {<cbd>--------                                   <cbd>--------<088>};
-	#echo {<cbd>--------      <088>🔫  <dfa>MOUNT REPORT  <088>🔫         <cbd>--------<088>};
-	#echo {<cbd>--------          <ddd>$mounts[hits] hits (${mounts[crit_percent]}% crits)<088>       <cbd>--------<088>};
-	#echo {<cbd>--------  <ddd>$mounts[no_lock] failures to lock (${mounts[percent]}% of total)<088> <cbd>--------<088>};
+	#if {$total_rounds > 0} {#math mounts[percent] {100.00 * $mounts[no_lock] / $total_rounds}} {#var mounts[percent] 0.00};
+	#if {$mounts[hits] > 0} {#math mounts[crit_percent] {100.00 * $mounts[crit] / $mounts[hits]}} {#var mounts[crit_percent] 0.00};
+	#format tmpJrRounds {%g} {$total_rounds};
+	#format tmpJrHits {%g} {$mounts[hits]};
+	#format tmpJrCrits {%g} {$mounts[crit]};
+	#format tmpJrNoLock {%g} {$mounts[no_lock]};
+
+	.juggReportLine {┌} {┐};
+	.juggReportHead {🤖} {JUGG REPORT} {$tmpJrRounds rounds};
+	.juggReportLine {├} {┤};
+	.juggReportRow {Average Gxp / Round} {${tmpJrAvg}%} {dfa};
+	.juggReportRow {Best Gxp Round} {${tmpJrBest}%} {dfa};
+	.juggReportRow {Total Gxp Gained} {${tmpJrGain}%} {dfa};
+	.juggReportLine {├} {┤};
+	.juggReportHead {🔫} {MOUNT REPORT} {};
+	.juggReportLine {├} {┤};
+	.juggReportRow {Mount Hits} {$tmpJrHits} {ffe};
+	.juggReportRow {Critical Hits} {$tmpJrCrits ($mounts[crit_percent]%)} {ffa};
+	.juggReportRow {Failed Locks} {$tmpJrNoLock ($mounts[percent]%)} {faa};
+	.juggReportLine {├} {┤};
+	.juggReportHead {🚀} {GUILD REPORT} {};
+	.juggReportLine {├} {┤};
+	#format tmpJrNum {%g} {$jugg_tally[missiles]};
+	.juggReportRow {Missiles Fired} {$tmpJrNum} {ffe};
+	#format tmpJrNum {%g} {$jugg_tally[clan_powers]};
+	.juggReportRow {Clan Powers Used} {$tmpJrNum} {ffe};
+	#format tmpJrNum {%g} {$jugg_tally[support_levels]};
+	.juggReportRow {Support Levels Gained} {$tmpJrNum} {afa};
+	#format tmpJrNum {%g} {$jugg_tally[truck_levels]};
+	.juggReportRow {Truck Levels Gained} {$tmpJrNum} {afa};
+	.juggReportLine {└} {┘};
+};
+
+#NOP -- a border line, %1 and %2 are the corner pieces;
+#alias {.juggReportLine} {
+	#showme {<cbd>%1──────────────────────────────────────────────────────%2<088>};
+};
+
+#NOP -- a section header, %1 is the emoji, %2 the title, %3 optional right side text;
+#NOP -- the emojis sit outside the padded field as they are two columns wide;
+#alias {.juggReportHead} {
+	#format tmpJrTitle {%-24s} {%2};
+	.juggPadLeft {tmpJrRight} {22} {%3};
+	#showme {<cbd>│<088> %1 <dfa>$tmpJrTitle<ecb>$tmpJrRight<088> %1 <cbd>│<088>};
+};
+
+#NOP -- a data row, %1 the label, %2 the value, %3 the value's color code;
+#alias {.juggReportRow} {
+	#format tmpJrLabel {%-28s} {%1};
+	.juggPadLeft {tmpJrValue} {22} {%2};
+	#showme {<cbd>│<088>  <ddd>$tmpJrLabel<%3>$tmpJrValue<088>  <cbd>│<088>};
+};
+
+#NOP -- right align %3 to %2 columns into variable %1;
+#NOP -- a plain %22s can't be used in an alias, tintin reads %22 as alias argument 22;
+#alias {.juggPadLeft} {
+	#format tmpJrLen {%L} {%3};
+	#math tmpJrPad {%2 - $tmpJrLen};
+	#if {$tmpJrPad > 0} {#format %1 {%-${tmpJrPad}s%s} {} {%3}} {#var %1 {%3}};
+};
+
+#NOP -- set my[clan] from the hpbar or gline, counting any drop as clan powers used;
+#NOP -- a rise is the reset refilling them, so it counts nothing;
+#alias {.juggClanSet} {
+	#if {&my[clan]} {
+		#if {%1 < $my[clan]} {#math jugg_tally[clan_powers] {$jugg_tally[clan_powers] + $my[clan] - %1}};
+	};
+	#var my[clan] %1;
 };
 
 #NOP -- reset jugger report;
@@ -23,6 +87,7 @@
 	#var total_rounds 0;
 	#var mounts[no_lock] 0;
 	#var mounts[crit] 0;
+	#var jugg_tally {{missiles}{0}{clan_powers}{0}{support_levels}{0}{truck_levels}{0}};
 };
 
 reset_tracking;
