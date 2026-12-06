@@ -143,10 +143,47 @@
     #class bootVars write vars/boot.tin;
 };
 
+#alias {_guild_list_swap} {
+    #var guild_list {${%2}};
+    #if {"$guild" != ""} {#var {%1[$guild]} {$guild_list}};
+    #if {&%1[%4]} {
+        #var {%2} {${%1[%4]}};
+    } {
+        #var guild_cat {${%3}};
+        #list guild_cat indexate name;
+        #var guild_keep {};
+        #foreach $guild_list[%*] item {
+            #list guild_cat find {$item[name]} guild_i;
+            #if {$guild_i > 0} {
+                #if {"$guild_cat[+$guild_i][guild]" == "all"} {#list guild_keep add {{$item}}};
+            };
+        };
+        #var {%2} {$guild_keep};
+    };
+    #unvar guild_list;
+    #unvar guild_cat;
+    #unvar guild_keep;
+};
+
+#alias {_guild_lists_swap} {
+    _guild_list_swap strategyGuild strategyActive strategyList %1;
+    _guild_list_swap corpseGuild corpseActions corpseList %1;
+    _guild_list_swap mkaGuild mkaActions mkaList %1;
+};
+
 #alias _variable_export {
+    #if {"$guild" != ""} {
+        #var strategyGuild[$guild] {$strategyActive};
+        #var corpseGuild[$guild] {$corpseActions};
+        #var mkaGuild[$guild] {$mkaActions};
+    };
     #class global open;
     #map get roomvnum xcurvnum;
     #var xstrategyActive $strategyActive;
+    #var xstrategyGuild $strategyGuild;
+    #var xcorpseGuild $corpseGuild;
+    #var xmkaGuild $mkaGuild;
+    #var xgameGuild $gameGuild;
     #var xcorpseActions $corpseActions;
     #var xmkaActions $mkaActions;
     #var xspiceBeers $spiceBeers;
@@ -256,6 +293,19 @@
     #var draw_room $xdraw_room;
 
     #if {"$strategyActive" == "$xstrategyActive"} {#var strategyActive {}};
+    #var strategyGuild $xstrategyGuild;
+    #if {"$strategyGuild" == "$xstrategyGuild"} {#var strategyGuild {}};
+    #var corpseGuild $xcorpseGuild;
+    #if {"$corpseGuild" == "$xcorpseGuild"} {#var corpseGuild {}};
+    #var gameGuild {};
+    #if {&xgameGuild} {#var gameGuild $xgameGuild};
+    #var mkaGuild $xmkaGuild;
+    #if {"$mkaGuild" == "$xmkaGuild"} {#var mkaGuild {}};
+    #if {"$guild" != ""} {
+        #if {&strategyGuild[$guild]} {#var strategyActive {$strategyGuild[$guild]}};
+        #if {&corpseGuild[$guild]} {#var corpseActions {$corpseGuild[$guild]}};
+        #if {&mkaGuild[$guild]} {#var mkaActions {$mkaGuild[$guild]}};
+    };
     #if {"$corpseActions" == "$xcorpseActions"} {#var corpseActions {}};
     #if {"$mkaActions" == "$xmkaActions"} {#var mkaActions {}};
     #if {"$hpbar" == "$xhpbar"} {#var hpbar {}};
