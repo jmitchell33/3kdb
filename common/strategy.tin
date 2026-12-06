@@ -85,6 +85,7 @@
 #list strategyList clear;
 #list strategyList add {{{guild} {all} {name} {lucanus} {active} {0} {description} {Automatically uses amulet and ring}}};
 #list strategyList add {{{guild} {all} {name} {epowers} {active} {0} {description} {Automatically use fry, shred, ewell}}};
+#list strategyList add {{{guild} {all} {name} {quicken} {active} {0} {description} {Use eternal quicken when it is ready in combat}}};
 #list strategyList add {{{guild} {all} {name} {rolm}    {active} {0} {description} {Automatically use owl & raven runes}}};
 #list strategyList add {{{guild} {all} {name} {rolm1}   {active} {0} {description} {ROLM Auto-Use Runes + Offhand Weapon}}};
 #list strategyList add {{{guild} {all} {name} {bplate}  {active} {0} {description} {Blood Plate: Automatically feed}}};
@@ -192,6 +193,18 @@
         #NOP -- Mob Tickler, leave them a round or two before they die;
         #if {$bot[active] && $incombat} {
             checkStrategy {tickler} {.ticklerRound};
+        };
+
+        #if {$incombat && $action_round < $mip[round] && "$enemy[name]" != "" && "${eternal}" == "1" && "${my[eternal][quicken]}" == "1"} {
+            #if {$enemy[hp] > 10} {
+                checkStrategy {quicken} {
+                    (quicken;
+                    #var my[eternal][quicken] 0;
+                    #delay {resetQuicken} {#var my[eternal][quicken] 1} {$my[eternal][quicken_cd]};
+                    #var quicken_sent 1;
+                    #delay {quicken_sent} {#var quicken_sent 0} {3};
+                };
+            };
         };
 
         #if {$action_round < $mip[round]} {

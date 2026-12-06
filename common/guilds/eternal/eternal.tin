@@ -14,9 +14,22 @@
 
 
 #var my[eternal][quicken] 1;
+#var my[eternal][quicken_cd] 180;
+#var quicken_sent 0;
 #action {In a remarkable feat of cheating, you attack again!} {
 	#var my[eternal][quicken] 0;
-	#line substitute variables #delay resetQuicken {#echo FIRED;#var my[eternal][quicken] 1} 240;
+	#line substitute variables #delay resetQuicken {#echo FIRED;#var my[eternal][quicken] 1} $my[eternal][quicken_cd];
+} {2};
+
+#action {^You must wait %* to use that ability.$} {
+	#if {$quicken_sent} {
+		#var quicken_wait 0;
+		#regex {%1} {%d minute} {#math quicken_wait {&1 * 60}};
+		#regex {%1} {%d second} {#math quicken_wait {$quicken_wait + &1}};
+		#if {$quicken_wait < 1} {#var quicken_wait $my[eternal][quicken_cd]};
+		#var my[eternal][quicken] 0;
+		#delay {resetQuicken} {#var my[eternal][quicken] 1} {$quicken_wait};
+	};
 } {2};
 
 #alias {_update_eternal_status} {
@@ -274,6 +287,18 @@
 		};
 		#case {"protection"} {
 			update_eternal_delay {$temp} %5 %2;
+		};
+		#case {"quicken"} {
+			#regex {%4} {^%dm$} {#math my[eternal][quicken_cd] {&1 * 60}};
+			#regex {%4} {^%ds$} {#var my[eternal][quicken_cd] &1};
+			#if {"%5" == "RDY"} {
+				#var my[eternal][quicken] 1;
+			} {
+				#if {%2 == 0 || $my[eternal][quicken]} {
+					#var my[eternal][quicken] 0;
+					#if {%2 > 0} {#delay {resetQuicken} {#var my[eternal][quicken] 1} {$my[eternal][quicken_cd]}};
+				};
+			};
 		};
 		#case {"unload room"} {
 			#class tmpEternalCapture kill;
