@@ -91,6 +91,7 @@
 #nop Auto-Farming System Variables;
 #var craft_farming[data][farming_level] 0;
 #var craft_farming[data][auto_mode] manual;
+#var craft_farming[data][max_plant] 0;
 #var craft_farming[data][auto_active] 0;
 #var craft_farming[data][current_farm_num] 0;
 #var craft_farming[data][max_farms] 0;
@@ -172,6 +173,7 @@
 
 #nop Target commands a minute, averaged over a plant and the rest after it. 0 turns rests off;
 #var craft_farming[pace][apm] 25;
+#regex {$my[farm][apm]} {^%+1d$} {#var craft_farming[pace][apm] $my[farm][apm]};
 #var craft_farming[pace][sent] 0;
 #var craft_farming[pace][started] 0;
 #var craft_farming[pace][rest] 0;
@@ -321,24 +323,10 @@
             #default {#var has_recipe 0}
         };
         
-        #if {$has_recipe == 1} {
-            #local plant_min {$craft_farming[data][plant_min_skill]};
-            
-            #if {$craft_farming[data][farming_level] < $plant_min} {
-                #echo {<faa>Plant level ($plant_min) too high - skipping<088>};
-                farm_walk_next_room
-            };
-            #else {
-                #if {$craft_farming[data][echo] == 1} {
-                    #echo {<ffa>Recipe found: $craft_farming[data][plant]<088>}
-                };
-                start_farming
-            }
-        };
-        #else {
-            #echo {<faa>No recipe for: %1 - skipping<088>};
-            farm_walk_next_room
-        }
+        #var craft_farming[data][has_recipe] $has_recipe;
+        #var craft_farming[data][plant_min_skill] 0;
+        #var craft_farming[data][deciding] 1;
+        #delay {farm_d_decide} {farm_decide} {1}
     };
     #else {
         #local plant_name %1;
@@ -349,12 +337,49 @@
     }
 } {2};
 
+#alias farm_decide {
+    #var craft_farming[data][deciding] 0;
+    #if {$craft_farming[data][auto_active] != 1} {
+        #return
+    };
+    #if {$craft_farming[data][farming_level] < $craft_farming[data][plant_min_skill]} {
+        #echo {<faa>Plant level ($craft_farming[data][plant_min_skill]) too high - skipping<088>};
+        farm_walk_next_room
+    };
+    #elseif {"$craft_farming[data][auto_mode]" == "upto" && $craft_farming[data][plant_min_skill] > $craft_farming[data][max_plant]} {
+        #echo {<faa>Plant level ($craft_farming[data][plant_min_skill]) above $craft_farming[data][max_plant] - skipping<088>};
+        farm_walk_next_room
+    };
+    #elseif {"$craft_farming[data][auto_mode]" == "chefcxp" && ($craft_farming[data][plant_min_skill] > $craft_farming[data][max_plant] || $craft_farming[data][plant_trivial_skill] <= $craft_farming[data][max_plant])} {
+        #echo {<faa>$craft_farming[data][plant] ($craft_farming[data][plant_min_skill]-$craft_farming[data][plant_trivial_skill]) gives no chef progress at chef $craft_farming[data][max_plant] - skipping<088>};
+        farm_walk_next_room
+    };
+    #elseif {$craft_farming[data][has_recipe] == 1} {
+        #if {$craft_farming[data][echo] == 1} {
+            #echo {<ffa>Recipe found: $craft_farming[data][plant]<088>}
+        };
+        start_farming
+    };
+    #elseif {"$toggles[farmtools]" == "1"} {
+        #echo {<ffa>No recipe for: $craft_farming[data][plant] - growing it from the soil readings<088>};
+        start_farming
+    };
+    #else {
+        #echo {<faa>No recipe for: $craft_farming[data][plant] - skipping (toggle farmtools grows these too)<088>};
+        farm_walk_next_room
+    }
+};
+
 #action {^Minimum Skill: %d$} {
     #var craft_farming[data][plant_min_skill] %1
 } {2};
 
 #action {^Trivial Skill: %d$} {
     #var craft_farming[data][plant_trivial_skill] %1;
+    #if {"$craft_farming[data][deciding]" == "1"} {
+        #undelay {farm_d_decide};
+        farm_decide
+    };
     #if {$craft_farming[data][echo] == 1} {
         #echo {<ffc>Plant Skills: <fff>Min:$craft_farming[data][plant_min_skill] <ffc>Triv: <fff>$craft_farming[data][plant_trivial_skill]<088>}
     }
@@ -493,6 +518,7 @@
     #local quality {%1};
     #local crop_name {%2};
     #local full_name {$quality $crop_name};
+    farm_rec harvest {} {$full_name};
     
     #nop Increment harvest count;
     #math craft_farming[data][harvest_count] {$craft_farming[data][harvest_count] + 1};
@@ -705,52 +731,153 @@
     do_death_message 50
 } {2};
 
-#nop ground conditions;
-#action {^The %* soil is tinged with %* flecks of gold, %* flecks} {
-    #switch {"%1"} {
-        #case {"pale brown"} {#var craft_farming[data][dark] 1};
-        #case {"light brown"} {#var craft_farming[data][dark] 2};
-        #case {"dark brown"} {#var craft_farming[data][dark] 3};
-        #case {"black"} {#var craft_farming[data][dark] 4};
-        #default {#var craft_farming[data][dark] {0}}
-    };
-    #switch {"%2"} {
-        #case {"a few"} {#var craft_farming[data][gold] 1};
-        #case {"some"} {#var craft_farming[data][gold] 2};
-        #case {"many"} {#var craft_farming[data][gold] 3};
-        #case {"a swath of"} {#var craft_farming[data][gold] 4};
-        #default {#var craft_farming[data][gold] {0}}
-    };
-    #switch {"%3"} {
-        #case {"a few"} {#var craft_farming[data][white] 1};
-        #case {"some"} {#var craft_farming[data][white] 2};
-        #case {"many"} {#var craft_farming[data][white] 3};
-        #case {"a swath of"} {#var craft_farming[data][white] 4};
-        #default {#var craft_farming[data][white] {0}}
-    }
-} {2};
+#var craft_farming[scale][dark] {{pale brown}{1}{light brown}{2}{dark brown}{3}{black}{4}};
+#var craft_farming[scale][amount] {{a few}{1}{few}{1}{some}{2}{many}{3}{a swath of}{4}{swath of}{4}};
+#var craft_farming[scale][glisten] {{yellow}{1}{yellow-green}{2}{green-yellow}{3}{green}{4}};
+#var craft_farming[scale][water] {{bone dry}{1}{somewhat damp}{2}{somewhat dry}{2}{damp}{3}{soaked}{4}};
+#var craft_farming[scale][roman] {{I}{1}{II}{2}{III}{3}{IV}{4}};
 
-#action {, and glistens a sickly %* colour. The soil is %*} {
-    #switch {"%1"} {
-        #case {"yellow"} {#var craft_farming[data][glisten] 1};
-        #case {"yellow-green"} {#var craft_farming[data][glisten] 2};
-        #case {"green-yellow"} {#var craft_farming[data][glisten] 3};
-        #case {"green"} {#var craft_farming[data][glisten] 4};
-        #default {#var craft_farming[data][glisten] {0}}
+#action {^The %* soil is tinged with %*} {farm_read_start ground {%0}} {2};
+#action {^You stick the oximeter into the soil and %*} {farm_read_start oximeter {%0}} {2};
+#action {^You scoop up some soil into the hygrometer and shake it.%*} {farm_read_start hygrometer {%0}} {2};
+#action {^You stick the Type %w nutriometer into the soil and %*} {farm_read_start nutriometer {%0}} {2};
+#action {^You stick the type %w contristometer into the soil and %*} {farm_read_start contristometer {%0}} {2};
+#action {^You grab some soil, stick it in the cage.%*} {farm_read_start goblin {%0}} {2};
+
+#alias farm_read_start {
+    #var craft_farming[read][kind] {%1};
+    #var craft_farming[read][text] {%2};
+    #var craft_farming[read][lines] 1;
+    farm_read_check
+};
+
+#alias farm_read_add {
+    #if {"$craft_farming[read][kind]" == ""} {
+        #return
     };
-    #switch {"%2"} {
-        #case {"bone dry."} {#var craft_farming[data][water] 1};
-        #case {"somewhat dry."} {#var craft_farming[data][water] 2};
-        #case {"somewhat"} {#var craft_farming[data][water] 2};
-        #case {"damp."} {#var craft_farming[data][water] 3};
-        #case {"soaked."} {#var craft_farming[data][water] 4};
-        #default {#var craft_farming[data][water] {0}}
+    #var craft_farming[read][text] {$craft_farming[read][text] %1};
+    #math craft_farming[read][lines] {$craft_farming[read][lines] + 1};
+    farm_read_check
+};
+
+#alias farm_read_check {
+    #var craft_farming[read][done] 0;
+    #regex {$craft_farming[read][text]} {{[.!?]\s*$}} {#var craft_farming[read][done] 1};
+    #if {$craft_farming[read][done] == 1 || $craft_farming[read][lines] >= 4} {
+        #undelay {farm_d_read};
+        farm_read_parse
+    };
+    #else {
+        #line oneshot #action {%*} {farm_read_add {%%0}} {9};
+        #delay {farm_d_read} {#var craft_farming[read][kind] {}} {2}
     }
-} {2};
+};
+
+#alias farm_read_level {
+    #if {&craft_farming[scale][%2][%3]} {
+        #var craft_farming[data][%1] {$craft_farming[scale][%2][%3]}
+    };
+    #else {
+        #var craft_farming[data][%1] 0
+    }
+};
+
+#alias farm_read_parse {
+    #var farm_rt {$craft_farming[read][text]};
+    #var farm_rk {$craft_farming[read][kind]};
+    #var craft_farming[read][kind] {};
+    #switch {"$farm_rk"} {
+        #case {"ground"} {
+            #regex {$farm_rt} {{^The (.+?) soil is tinged with (.+?) flecks of gold, (.+?) flecks of white, and glistens a sickly (.+?) colou?r\.\s+The soil is (.+?)\.}} {
+                farm_read_level dark dark {&2};
+                farm_read_level gold amount {&3};
+                farm_read_level white amount {&4};
+                farm_read_level glisten glisten {&5};
+                farm_read_level water water {&6}
+            }
+        };
+        #case {"oximeter"} {
+            #var farm_rv 0;
+            #if {"$farm_rt" == "%*no bubbles%*"} {#var farm_rv 1};
+            #if {"$farm_rt" == "%*lone bubble%*"} {#var farm_rv 2};
+            #if {"$farm_rt" == "%*few bubbles%*"} {#var farm_rv 3};
+            #if {"$farm_rt" == "%*decent number%*"} {#var farm_rv 4};
+            #if {"$farm_rt" == "%*large number%*"} {#var farm_rv 5};
+            #if {"$farm_rt" == "%*massive number%*"} {#var farm_rv 6};
+            #if {"$farm_rt" == "%*too numerous%*"} {#var farm_rv 7};
+            #if {"$farm_rt" == "%*EVERYWHERE%*"} {#var farm_rv 8};
+            #var craft_farming[data][oximeter] $farm_rv
+        };
+        #case {"hygrometer"} {
+            #var farm_rv 0;
+            #if {"$farm_rt" == "%*no sloshing%*"} {#var farm_rv 1};
+            #if {"$farm_rt" == "%*might be considered%*"} {#var farm_rv 2};
+            #if {"$farm_rt" == "%*tiny wee bit%*"} {#var farm_rv 3};
+            #if {"$farm_rt" == "%*definite sloshing%*"} {#var farm_rv 4};
+            #if {"$farm_rt" == "%*quite a lot of sloshing%*"} {#var farm_rv 5};
+            #if {"$farm_rt" == "%*enormous amount%*"} {#var farm_rv 6};
+            #if {"$farm_rt" == "%*full of water%*"} {#var farm_rv 7};
+            #var craft_farming[data][hygrometer] $farm_rv
+        };
+        #case {"nutriometer"} {
+            #regex {$farm_rt} {{Type (I|II|III|IV) nutriometer .*turns (.+?)\.\s*$}} {
+                #var farm_rn {$craft_farming[scale][roman][&2]};
+                #var farm_rc {&3}
+            } {
+                #var farm_rn 0
+            };
+            #if {$farm_rn > 0} {
+                #var farm_rv 0;
+                #if {"$farm_rc" == "{light|dark} {chartreuse|aqua|yellow|pink}"} {
+                    #if {"$farm_rc" == "light %*"} {#var farm_rv 2} {#var farm_rv 3}
+                };
+                #elseif {"$farm_rc" == "almost white"} {#var farm_rv 1};
+                #elseif {"$farm_rc" == "light %*"} {#var farm_rv 4};
+                #elseif {"$farm_rc" == "bright %*"} {#var farm_rv 6};
+                #elseif {"$farm_rc" != ""} {#var farm_rv 5};
+                #var craft_farming[data][nutriometer_$farm_rn] $farm_rv
+            }
+        };
+        #case {"contristometer"} {
+            #regex {$farm_rt} {{type (I|II|III|IV) contristometer .*noise:\s*(\w+ \w+)\.\s*$}} {
+                #var farm_rn {$craft_farming[scale][roman][&2]};
+                #var farm_rc {&3}
+            } {
+                #var farm_rn 0
+            };
+            #if {$farm_rn > 0} {
+                #replace {farm_rc} {{[^A-Z]}} {};
+                #format {farm_rv} {%L} {$farm_rc};
+                #math craft_farming[data][contristometer_$farm_rn] {$farm_rv + 1}
+            }
+        };
+        #case {"goblin"} {
+            #regex {$farm_rt} {{The (red|blue|green|orange) goblin (.+)$}} {
+                #var farm_rc {&2};
+                #var farm_rt {&3}
+            } {
+                #var farm_rc {}
+            };
+            #if {"$farm_rc" != ""} {
+                #var farm_rv 0;
+                #if {"$farm_rt" == "%*refuses%*"} {#var farm_rv 1};
+                #if {"$farm_rt" == "%*tongue%*"} {#var farm_rv 2};
+                #if {"$farm_rt" == "%*barely manages%*"} {#var farm_rv 3};
+                #if {"$farm_rt" == "%*takes his time%*"} {#var farm_rv 4};
+                #if {"$farm_rt" == "%*pats his belly%*"} {#var farm_rv 5};
+                #if {"$farm_rt" == "%*smacking%*"} {#var farm_rv 6};
+                #if {"$farm_rt" == "%*fingers%*"} {#var farm_rv 7};
+                #if {"$farm_rt" == "%*OH MY GOD%*"} {#var farm_rv 8};
+                #var craft_farming[data][goblin_$farm_rc] $farm_rv
+            }
+        }
+    }
+};
 
 #action {^This plot of farm has %* bugs.} {
     #switch {"%1"} {
         #case {"virtually no"} {#var craft_farming[data][bugs] 1};
+        #case {"no"} {#var craft_farming[data][bugs] 1};
         #case {"some"} {#var craft_farming[data][bugs] 2};
         #case {"many"} {#var craft_farming[data][bugs] 3};
         #case {"innumerable"} {#var craft_farming[data][bugs] 4};
@@ -778,353 +905,6 @@
     }
 } {2};
 
-#nop oximeter readings;
-#action {%* no bubbles$} {
-    #var craft_farming[data][oximeter] 1
-} {2};
-
-#action {%* a lone bubble$} {
-    #var craft_farming[data][oximeter] 2
-} {2};
-
-#action {%* few bubbles$} {
-    #var craft_farming[data][oximeter] 3
-} {2};
-
-#action {%* a large number of bubbles$} {
-    #var craft_farming[data][oximeter] 4
-} {2};
-
-#action {%* a massive number of bubbles$} {
-    #var craft_farming[data][oximeter] 5
-} {2};
-
-#action {%* BUBBLES BUBBLES EVERYWHERE$} {
-    #var craft_farming[data][oximeter] 6
-} {2};
-
-#nop hygrometer readings;
-#action {%* sloshing at all.$} {
-    #var craft_farming[data][hygrometer] 1
-} {2};
-
-#action {%* tiny wee bit o sloshing.$} {
-    #var craft_farming[data][hygrometer] 2
-} {2};
-
-#action {%* sloshing. No doubt$} {
-    #var craft_farming[data][hygrometer] 3
-} {2};
-
-#action {%* a lot of sloshing, old bean.$} {
-    #var craft_farming[data][hygrometer] 4
-} {2};
-
-#action {%* enormous amount of sloshing.$} {
-    #var craft_farming[data][hygrometer] 5
-} {2};
-
-#action {^Anticlimatic, AMIRITE?$} {
-    #var craft_farming[data][hygrometer] 6
-} {2};
-
-#nop contristometer 1 readings;
-#action {^ping ping.$} {
-    #var craft_farming[data][contristometer_1] 1
-} {2};
-
-#action {^ping PING.$} {
-    #var craft_farming[data][contristometer_1] 2
-} {2};
-
-#action {^pinG PING.$} {
-    #var craft_farming[data][contristometer_1] 3
-} {2};
-
-#action {^piNG PING.$} {
-    #var craft_farming[data][contristometer_1] 4
-} {2};
-
-#action {^pING PING.$} {
-    #var craft_farming[data][contristometer_1] 5
-} {2};
-
-#action {^PING PING.$} {
-    #var craft_farming[data][contristometer_1] 6
-} {2};
-
-#nop contristometer 2 readings;
-#action {^weet weet.$} {
-    #var craft_farming[data][contristometer_2] 1
-} {2};
-
-#action {^weet WEET.$} {
-    #var craft_farming[data][contristometer_2] 2
-} {2};
-
-#action {^weeT WEET.$} {
-    #var craft_farming[data][contristometer_2] 3
-} {2};
-
-#action {^weET WEET.$} {
-    #var craft_farming[data][contristometer_2] 4
-} {2};
-
-#action {^wEET WEET.$} {
-    #var craft_farming[data][contristometer_2] 5
-} {2};
-
-#action {^WEET WEET.$} {
-    #var craft_farming[data][contristometer_2] 6
-} {2};
-
-#nop contristometer 3 readings;
-#action {^pong pong.$} {
-    #var craft_farming[data][contristometer_3] 1
-} {2};
-
-#action {^pong PONG.$} {
-    #var craft_farming[data][contristometer_3] 2
-} {2};
-
-#action {^ponG PONG.$} {
-    #var craft_farming[data][contristometer_3] 3
-} {2};
-
-#action {^poNG PONG.$} {
-    #var craft_farming[data][contristometer_3] 4
-} {2};
-
-#action {^pONG PONG.$} {
-    #var craft_farming[data][contristometer_3] 5
-} {2};
-
-#action {^PONG PONG.$} {
-    #var craft_farming[data][contristometer_3] 6
-} {2};
-
-#nop contristometer 4 readings;
-#action {^woot woot.$} {
-    #var craft_farming[data][contristometer_4] 1
-} {2};
-
-#action {^woot WOOT.$} {
-    #var craft_farming[data][contristometer_4] 2
-} {2};
-
-#action {^wooT WOOT.$} {
-    #var craft_farming[data][contristometer_4] 3
-} {2};
-
-#action {^woOT WOOT.$} {
-    #var craft_farming[data][contristometer_4] 4
-} {2};
-
-#action {^wOOT WOOT.$} {
-    #var craft_farming[data][contristometer_4] 5
-} {2};
-
-#action {^WOOT WOOT.$} {
-    #var craft_farming[data][contristometer_4] 6
-} {2};
-
-#nop nutriometer type I;
-#action {^You stick the Type I nutriometer into the soil and the readout window turns\n%a.$} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        #switch {"%1"} {
-            #case {"almost white"}     {#var craft_farming[data][nutriometer_1] {1}};
-            #case {"light chartreuse"} {#var craft_farming[data][nutriometer_1] {2}};
-            #case {"dark chartreuse"}  {#var craft_farming[data][nutriometer_1] {3}};
-            #case {"light green"}      {#var craft_farming[data][nutriometer_1] {4}};
-            #case {"dark green"}       {#var craft_farming[data][nutriometer_1] {5}};
-            #default                   {#var craft_farming[data][nutriometer_1] {0}}
-        }
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard" || "$craft_farming[data][tool_type]" == "Complex"} {
-        #switch {"%1"} {
-            #case {"almost white"}     {#var craft_farming[data][nutriometer_1] {1}};
-            #case {"light chartreuse"} {#var craft_farming[data][nutriometer_1] {2}};
-            #case {"dark chartreuse"}  {#var craft_farming[data][nutriometer_1] {3}};
-            #case {"light green"}      {#var craft_farming[data][nutriometer_1] {4}};
-            #case {"green"}            {#var craft_farming[data][nutriometer_1] {5}};
-            #case {"bright green"}     {#var craft_farming[data][nutriometer_1] {6}};
-            #default                   {#var craft_farming[data][nutriometer_1] {0}}
-        }
-    };
-} {2};
-
-#nop nutriometer type II;
-#action {^You stick the Type II nutriometer into the soil and the readout window\nturns %a.$} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        #switch {"%1"} {
-            #case {"almost white"} {#var craft_farming[data][nutriometer_2] {1}};
-            #case {"light aqua"}   {#var craft_farming[data][nutriometer_2] {2}};
-            #case {"dark aqua"}    {#var craft_farming[data][nutriometer_2] {3}};
-            #case {"light blue"}   {#var craft_farming[data][nutriometer_2] {4}};
-            #case {"dark blue"}    {#var craft_farming[data][nutriometer_2] {5}};
-            #default               {#var craft_farming[data][nutriometer_2] {0}}
-        }
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard" || "$craft_farming[data][tool_type]" == "Complex"} {
-        #switch {"%1"} {
-            #case {"almost white"} {#var craft_farming[data][nutriometer_2] {1}};
-            #case {"light aqua"}   {#var craft_farming[data][nutriometer_2] {2}};
-            #case {"dark aqua"}    {#var craft_farming[data][nutriometer_2] {3}};
-            #case {"light blue"}   {#var craft_farming[data][nutriometer_2] {4}};
-            #case {"blue"}         {#var craft_farming[data][nutriometer_2] {5}};
-            #case {"bright blue"}  {#var craft_farming[data][nutriometer_2] {6}};
-            #default               {#var craft_farming[data][nutriometer_2] {0}}
-        }
-    };
-} {2};
-
-#nop nutriometers type III;
-#action {^You stick the Type III nutriometer into the soil and the readout window\nturns %a.$} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        #switch {"%1"} {
-            #case {"almost white"}  {#var craft_farming[data][nutriometer_3] {1}};
-            #case {"light yellow"}  {#var craft_farming[data][nutriometer_3] {2}};
-            #case {"dark yellow"}   {#var craft_farming[data][nutriometer_3] {3}};
-            #case {"light orange"}  {#var craft_farming[data][nutriometer_3] {4}};
-            #case {"dark orange"}   {#var craft_farming[data][nutriometer_3] {5}};
-            #default                {#var craft_farming[data][nutriometer_3] {0}}
-        }
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard" || "$craft_farming[data][tool_type]" == "Complex"} {
-        #switch {"%1"} {
-            #case {"almost white"}  {#var craft_farming[data][nutriometer_3] {1}};
-            #case {"light yellow"}  {#var craft_farming[data][nutriometer_3] {2}};
-            #case {"dark yellow"}   {#var craft_farming[data][nutriometer_3] {3}};
-            #case {"light orange"}  {#var craft_farming[data][nutriometer_3] {4}};
-            #case {"orange"}        {#var craft_farming[data][nutriometer_3] {5}};
-            #case {"bright orange"} {#var craft_farming[data][nutriometer_3] {6}};
-            #default                {#var craft_farming[data][nutriometer_3] {0}}
-        }
-    };
-} {2};
-
-#nop nutriometer type IV;
-#action {^You stick the Type IV nutriometer into the soil and the readout window\nturns %a.$} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        #switch {"%1"} {
-            #case {"almost white"} {#var craft_farming[data][nutriometer_4] {1}};
-            #case {"light pink"}   {#var craft_farming[data][nutriometer_4] {2}};
-            #case {"dark pink"}    {#var craft_farming[data][nutriometer_4] {3}};
-            #case {"light red"}    {#var craft_farming[data][nutriometer_4] {4}};
-            #case {"dark red"}     {#var craft_farming[data][nutriometer_4] {5}};
-            #default               {#var craft_farming[data][nutriometer_4] {0}}
-        }
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard" || "$craft_farming[data][tool_type]" == "Complex"} {
-        #switch {"%1"} {
-            #case {"almost white"} {#var craft_farming[data][nutriometer_4] {1}};
-            #case {"light pink"}   {#var craft_farming[data][nutriometer_4] {2}};
-            #case {"dark pink"}    {#var craft_farming[data][nutriometer_4] {3}};
-            #case {"light red"}    {#var craft_farming[data][nutriometer_4] {4}};
-            #case {"red"}          {#var craft_farming[data][nutriometer_4] {5}};
-            #case {"bright red"}   {#var craft_farming[data][nutriometer_4] {6}};
-            #default               {#var craft_farming[data][nutriometer_4] {0}}
-        }
-    };
-} {2};
-
-#nop goblin triggers;
-#action {The %* goblin takes one%*} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        setgoblinvalue {%1} {1}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard"} {
-        setgoblinvalue {%1} {1}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Complex"} {
-        setgoblinvalue {%1} {1}
-    }
-} {2};
-
-#action {The %* goblin touches%*} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        setgoblinvalue {%1} {0}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard"} {
-        setgoblinvalue {%1} {2}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Complex"} {
-        setgoblinvalue {%1} {1}
-    }
-} {2};
-
-#action {The %* goblin barely manages%*} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        setgoblinvalue {%1} {2}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard"} {
-        setgoblinvalue {%1} {3}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Complex"} {
-        setgoblinvalue {%1} {1}
-    }
-} {2};
-
-#action {The %* goblin takes his time%*} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        setgoblinvalue {%1} {3}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard"} {
-        setgoblinvalue {%1} {4}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Complex"} {
-        setgoblinvalue {%1} {1}
-    }
-} {2};
-
-#action {The %* goblin eats it and%*} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        setgoblinvalue {%1} {4}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard"} {
-        setgoblinvalue {%1} {5}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Complex"} {
-        setgoblinvalue {%1} {1}
-    }
-} {2};
-
-#action {The %* goblin eats it up%*} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        setgoblinvalue {%1} {5}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard"} {
-        setgoblinvalue {%1} {6}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Complex"} {
-        setgoblinvalue {%1} {1}
-    }
-} {2};
-
-#action {The %* goblin eats it so%*} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        setgoblinvalue {%1} {0}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard"} {
-        setgoblinvalue {%1} {7}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Complex"} {
-        setgoblinvalue {%1} {1}
-    }
-} {2};
-
-#action {The %* goblin cannot eat%*} {
-    #if {"$craft_farming[data][tool_type]" == "Simple"} {
-        setgoblinvalue {%1} {6}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Standard"} {
-        setgoblinvalue {%1} {8}
-    };
-    #elseif {"$craft_farming[data][tool_type]" == "Complex"} {
-        setgoblinvalue {%1} {1}
-    }
-} {2};
-
 #nop ============================================;
 #nop MESSAGE HANDLING ALIASES;
 #nop ============================================;
@@ -1133,57 +913,38 @@
     #if {$craft_farming[data][echo] == 1} {
         #echo {<ffa>Round results: Growth <fff>(msg %1)<088>}
     };
+    #var craft_farming[rec][msg] {grow %1};
     #math craft_farming[data][plantround] {$craft_farming[data][plantround] + 1};
     
-    #if {$craft_farming[data][farm_status] == 1} {
-        show_farm_status
-    };
-    
-    #if {$idle_flag} {
-        farm_idle_stop
-    };
-    #else {
-        plantaction
-    }
+    farm_round
 };
 
 #alias do_neutral_message {
     #if {$craft_farming[data][echo] == 1} {
         #echo {<feb>Round results: NO Growth <fff>(msg %1)<088>}
     };
+    #var craft_farming[rec][msg] {neutral %1};
     #math craft_farming[data][plantround] {$craft_farming[data][plantround] + 1};
     
-    #if {$craft_farming[data][farm_status] == 1} {
-        show_farm_status
-    };
-    
-    #if {$idle_flag} {
-        farm_idle_stop
-    };
-    #else {
-        plantaction
-    }
+    farm_round
 };
 
 #alias do_shrink_message {
     #if {$craft_farming[data][echo] == 1} {
         #echo {<faa>Round results: Shrinking <fff>(msg %1)<088>}
     };
+    #var craft_farming[rec][msg] {shrink %1};
     #math craft_farming[data][plantround] {$craft_farming[data][plantround] + 1};
     
-    #if {$craft_farming[data][farm_status] == 1} {
-        show_farm_status
-    };
-    
-    #if {$idle_flag} {
-        farm_idle_stop
-    };
-    #else {
-        plantaction
-    }
+    farm_round
 };
 
 #alias do_death_message {
+    #if {$craft_farming[data][claimed] != 1} {
+        #echo {<faa>A plant death line (%1) with no claimed plot - ignored<088>};
+        #return
+    };
+    farm_rec death {%1} {};
     #if {$idle_flag} {
         farm_idle_stop;
         #var craft_farming[data][paused] 0;
@@ -1231,6 +992,11 @@
         #nop Check if random farming is active;
         #if {$craft_farming[random][active] == 1} {
             execute_random_round;
+            #var craft_farming[pace][in_recipe] 0;
+            #return
+        };
+        #if {$craft_farming[data][exploring] == 1} {
+            farm_explore;
             #var craft_farming[pace][in_recipe] 0;
             #return
         };
@@ -1338,7 +1104,11 @@
             #case {"honorable tangelo"} {farml80honorabletangelo};
             #case {"cybernetic lettuce"} {farml81cyberneticlettuce};
             #default {
-                #if {$craft_farming[data][echo] == 1} {
+                #if {"$toggles[farmtools]" == "1"} {
+                    #var craft_farming[data][exploring] 1;
+                    farm_explore
+                };
+                #elseif {$craft_farming[data][echo] == 1} {
                     #echo {<faa>No recipe for: $craft_farming[data][plant]<088>}
                 }
             }
@@ -1362,6 +1132,7 @@
 
 #nop Deadman fired: stop auto-farming and stop tending the plant until the player says so;
 #alias farm_idle_stop {
+    farmcook_hook stop;
     #if {$craft_farming[data][auto_active] == 0 && ($craft_farming[data][plantround] == 0 || $craft_farming[data][paused] == 1)} {
         #return
     };
@@ -1373,7 +1144,7 @@
     #var craft_farming[data][go_toggle] 0;
     #var craft_farming[data][paused] 1;
     farm_cancel_delays;
-    #echo {<faa>Idle: farming stopped.<feb> <ccd>f4<feb> keeps tending this plant, <ccd>f5<feb> harvests and releases it, <ccd>fr all<feb> restarts auto-farming<088>}
+    #echo {<faa>Idle: farming stopped.<feb> <ccd>f4<feb> keeps tending this plant, <ccd>f5<feb> harvests and releases it, <ccd>farm all<feb> restarts auto-farming<088>}
 };
 
 #nop Cancels every pending farming delay: the rest timer and the farm_d_ walking and travel delays;
@@ -1403,7 +1174,12 @@
 
 #alias farmapm {
     #if {"%1" != ""} {
-        #var craft_farming[pace][apm] {%1}
+        #regex {%1} {^%d$} {
+            #var craft_farming[pace][apm] {%1};
+            #var my[farm][apm] {%1}
+        } {
+            #echo {<ffa>farmapm takes a whole number, e.g. <fff>farmapm 25<088>}
+        }
     };
     #echo {<ffa>Auto-farming rests between plants to average <fff>$craft_farming[pace][apm]<ffa> commands a minute (0 = no rests)<088>}
 };
@@ -1439,8 +1215,14 @@
     };
     
     #nop Measuring tools and goblins only report conditions and no recipe reads the result;
-    #if {$craft_farming[pace][in_recipe] == 1 && "%0" == "{jab|cantilever|feed|push hygrometer|depress oximeter} %*"} {
+    #if {$craft_farming[pace][in_recipe] == 1 && "$toggles[farmtools]" != "1" && "%0" == "{jab|cantilever|feed|push hygrometer|depress oximeter} %*"} {
         #return
+    };
+    #if {"%0" == "stake claim" && $craft_farming[data][claimed] == 1} {
+        #return
+    };
+    #if {$craft_farming[pace][in_recipe] == 1 && "%0" == "{fertilize|water|aerate|spray|spread} %*"} {
+        #var craft_farming[rec][poured] {$craft_farming[rec][poured]%0|}
     };
     
     #math craft_farming[pace][sent] {$craft_farming[pace][sent] + 1};
@@ -1464,6 +1246,7 @@
 };
 
 #alias stop_farming {
+    #undelay {farm_d_measure};
     #var craft_farming[data][paused] 0;
     #var craft_farming[data][ideal_growth] 0;
     #var craft_farming[data][plantround] 0;
@@ -1530,13 +1313,419 @@
     }
 };
 
+#var craft_farming[data][claimed] 0;
+#var craft_farming[data][exploring] 0;
+#var craft_farming[pace][tool_every] 3;
+#var craft_farming[recipe_giveup] 4;
+#var craft_farming[recipe_drop] 5;
+#var craft_farming[fine][on] 0;
+#var craft_farming[fine][cap] {{dark}{nutriometer_1}{gold}{nutriometer_3}{white}{nutriometer_4}{glisten}{nutriometer_2}};
+#var craft_farming[fine][pest] {{bugs}{contristometer_2}{mushrooms}{contristometer_3}};
+#var craft_farming[fine][max] {{nutriometer_1}{6}{nutriometer_2}{3}{nutriometer_3}{3}{nutriometer_4}{3}{contristometer_2}{6}{contristometer_3}{6}{contristometer_4}{1}};
+#var craft_farming[hold] {};
+#var craft_farming[last] {};
+#var craft_farming[rec][msg] {};
+#var craft_farming[rec][poured] {};
+#var craft_farming[rec][file] {logs/farming.csv};
+
+#action {^You stake your claim on the land!} {#var craft_farming[data][claimed] 1} {2};
+#action {^Your claim on the land has been released!} {#var craft_farming[data][claimed] 0} {2};
+
+#alias farmreport {
+    #script {farm_tmp} {python3 scripts/farm_learn.py report %0};
+    #foreach {*farm_tmp[]} {farm_i} {
+        #showme {$farm_tmp[$farm_i]}
+    }
+};
+
+#alias farmtools {
+    toggle farmtools
+};
+
+#alias farm_measure {
+    #foreach {dark;gold;white;glisten;water;bugs;weeds;mushrooms;oximeter;hygrometer;nutriometer_1;nutriometer_2;nutriometer_3;nutriometer_4;contristometer_1;contristometer_2;contristometer_3;contristometer_4;goblin_red;goblin_blue;goblin_green;goblin_orange} {farm_t} {
+        #var craft_farming[data][$farm_t] 0
+    };
+    sne examine ground;
+    sne examine insects;
+    sne examine mushrooms;
+    sne examine weeds;
+    #if {"$craft_farming[data][tool_type]" == "{Simple|Standard|Complex}" && $craft_farming[data][plantround] % $craft_farming[pace][tool_every] == 0} {
+        sne depress oximeter button;
+        sne push hygrometer button;
+        #foreach {I;II;III;IV} {farm_t} {
+            sne jab type $farm_t nutriometer;
+            sne cantilever type $farm_t contristometer
+        };
+        #if {$craft_farming[data][farming_level] >= 25} {
+            #foreach {red;blue;green;orange} {farm_t} {
+                sne feed $farm_t goblin
+            }
+        }
+    }
+};
+
+#var craft_farming[strategy][max] {{dark}{4}{gold}{4}{white}{4}{glisten}{4}{water}{3}{oximeter}{6}{pest_up}{2}{pest_down}{4}{prep}{2}{prep_water}{2}{prep_air}{2}};
+#var craft_farming[strategy][mid] {{dark}{3}{gold}{3}{white}{3}{glisten}{3}{water}{3}{oximeter}{5}{pest_up}{2}{pest_down}{3}{prep}{1}{prep_water}{2}{prep_air}{2}};
+#var craft_farming[strategy][wet] {{dark}{4}{gold}{4}{white}{4}{glisten}{4}{water}{4}{oximeter}{6}{pest_up}{2}{pest_down}{4}{prep}{2}{prep_water}{4}{prep_air}{2}};
+#var craft_farming[strategy][low] {{dark}{2}{gold}{2}{white}{2}{glisten}{2}{water}{2}{oximeter}{3}{pest_up}{2}{pest_down}{4}{prep}{0}{prep_water}{1}{prep_air}{0}};
+
+#alias farm_explore_pick {
+    #var craft_farming[explore] {};
+    #script {farm_tmp} {python3 scripts/farm_learn.py pick "$craft_farming[data][plant]"};
+    #if {"$farm_tmp[1]" == "{max|mid|wet|low|learned}"} {
+        #var craft_farming[explore][strategy] {$farm_tmp[1]}
+    };
+    #else {
+        #var craft_farming[explore][strategy] max
+    };
+    #if {"$craft_farming[explore][strategy]" == "learned"} {
+        farm_learn_load;
+        #if {"$craft_farming[learn]" == ""} {
+            #var craft_farming[explore][strategy] max
+        }
+    }
+};
+
+#alias farm_recipe_giveup {
+    #var craft_farming[data][exploring] 1;
+    farm_explore_pick;
+    #var craft_farming[rec][msg] {$craft_farming[rec][msg] explore $craft_farming[explore][strategy] $craft_farming[learn][explore]};
+    #echo {<faa>No growth in $craft_farming[data][plantround] rounds on the $craft_farming[data][plant] recipe: switching to the <fff>$craft_farming[explore][strategy]<faa> strategy<088>}
+};
+
+#alias farm_explore {
+    #if {$craft_farming[data][plantround] == 0} {
+        farm_explore_pick;
+        #var craft_farming[rec][msg] {start explore $craft_farming[explore][strategy] $craft_farming[learn][explore]};
+        #if {"$craft_farming[explore][strategy]" == "learned"} {
+            #echo {<ffa>Growing $craft_farming[data][plant] with its <fff>learned<ffa> targets $craft_farming[learn][explore]<088>};
+            sne stake claim;
+            farm_learn_prep;
+            sne grow plant;
+            #return
+        };
+        #var farm_st {$craft_farming[strategy][$craft_farming[explore][strategy]]};
+        #echo {<ffa>Growing $craft_farming[data][plant] with the <fff>$craft_farming[explore][strategy]<ffa> strategy<088>};
+        sne stake claim;
+        #if {$farm_st[prep] > 0} {
+            #loop {1} {$farm_st[prep]} {farm_i} {
+                fertilize lots smurfy fertilizer;
+                fertilize lots hippie fertilizer;
+                fertilize lots happy ed's fertilizer;
+                fertilize lots alphabet fertilizer
+            }
+        };
+        #if {$farm_st[prep_water] > 0} {
+            #loop {1} {$farm_st[prep_water]} {farm_i} {
+                water lots wayhaven water
+            }
+        };
+        #if {$farm_st[prep_air] > 0} {
+            #loop {1} {$farm_st[prep_air]} {farm_i} {
+                aerate lots serinth air
+            }
+        };
+        sne grow plant
+    };
+    #elseif {"$craft_farming[explore][strategy]" == "learned"} {
+        farm_learn_feed weeds down {murus faralain pesticide} spray;
+        farm_learn_feed weeds up {burns brand neutralizer} spread;
+        farm_learn_feed bugs down {ant cave pesticide} spray;
+        farm_learn_feed bugs up {cowville neutralizer} spread;
+        farm_learn_feed mushrooms down {mount perplexus pesticide} spray;
+        farm_learn_feed mushrooms up {burns brand neutralizer} spread;
+        farm_learn_feed water up {wayhaven water} water;
+        farm_learn_feed oximeter up {serinth air} aerate;
+        farm_learn_feed dark up {happy ed's fertilizer} fertilize;
+        farm_learn_feed gold up {hippie fertilizer} fertilize;
+        farm_learn_feed white up {smurfy fertilizer} fertilize;
+        farm_learn_feed glisten up {alphabet fertilizer} fertilize;
+        farm_fine_pests
+    };
+    #else {
+        #var farm_st {$craft_farming[strategy][$craft_farming[explore][strategy]]};
+        farm_explore_feed weeds down {murus faralain pesticide} spray $farm_st[pest_down];
+        farm_explore_feed weeds up {burns brand neutralizer} spread $farm_st[pest_up];
+        farm_explore_feed bugs down {ant cave pesticide} spray $farm_st[pest_down];
+        farm_explore_feed bugs up {cowville neutralizer} spread $farm_st[pest_up];
+        farm_explore_feed mushrooms down {mount perplexus pesticide} spray $farm_st[pest_down];
+        farm_explore_feed mushrooms up {burns brand neutralizer} spread $farm_st[pest_up];
+        farm_explore_feed water up {wayhaven water} water $farm_st[water];
+        farm_explore_feed oximeter up {serinth air} aerate $farm_st[oximeter];
+        farm_explore_feed dark up {happy ed's fertilizer} fertilize $farm_st[dark];
+        farm_explore_feed gold up {hippie fertilizer} fertilize $farm_st[gold];
+        farm_explore_feed white up {smurfy fertilizer} fertilize $farm_st[white];
+        farm_explore_feed glisten up {alphabet fertilizer} fertilize $farm_st[glisten];
+        farm_fine_pests
+    }
+};
+
+#alias farm_learn_load {
+    #var craft_farming[learn] {};
+    #script {farm_tmp} {python3 scripts/farm_learn.py targets %1 "$craft_farming[data][plant]"};
+    #foreach {*farm_tmp[]} {farm_i} {
+        #regex {$farm_tmp[$farm_i]} {{^([a-z_0-9]+) (.+)$}} {
+            #var craft_farming[learn][&2] {&3}
+        }
+    }
+};
+
+#alias farm_learn_feed {
+    #if {"$craft_farming[learn][%1]" != ""} {
+        farm_explore_feed %1 %2 {%3} %4 $craft_farming[learn][%1]
+    }
+};
+
+#alias farm_learn_prep {
+    farm_learn_prep_one weeds {murus faralain pesticide} spray {burns brand neutralizer} spread;
+    farm_learn_prep_one bugs {ant cave pesticide} spray {cowville neutralizer} spread;
+    farm_learn_prep_one mushrooms {mount perplexus pesticide} spray {burns brand neutralizer} spread;
+    farm_learn_prep_one water {} {} {wayhaven water} water;
+    farm_learn_prep_one oximeter {} {} {serinth air} aerate;
+    farm_learn_prep_one dark {} {} {happy ed's fertilizer} fertilize;
+    farm_learn_prep_one gold {} {} {hippie fertilizer} fertilize;
+    farm_learn_prep_one white {} {} {smurfy fertilizer} fertilize;
+    farm_learn_prep_one glisten {} {} {alphabet fertilizer} fertilize
+};
+
+#alias farm_learn_prep_one {
+    #if {"$craft_farming[learn][%1]" == "" || $craft_farming[data][%1] == 0} {
+        #return
+    };
+    #math farm_gap {$craft_farming[learn][%1] - $craft_farming[data][%1]};
+    #if {$farm_gap > 0} {
+        #loop {1} {$farm_gap} {farm_i} {
+            %5 lots %4
+        }
+    };
+    #elseif {$farm_gap < 0 && "%3" != ""} {
+        #math farm_gap {0 - $farm_gap};
+        #loop {1} {$farm_gap} {farm_i} {
+            %3 some %2
+        }
+    }
+};
+
+#alias farm_fine_limit {
+    #var farm_lim $craft_farming[fine][max][%1];
+    #if {"$craft_farming[learn][%1]" != ""} {
+        #if {$craft_farming[learn][%1] > $farm_lim} {
+            #var farm_lim $craft_farming[learn][%1]
+        }
+    }
+};
+
+#alias farm_fine_pests {
+    #if {$craft_farming[fine][on] != 1} {
+        #return
+    };
+    farm_fine_down contristometer_2 {ant cave pesticide};
+    farm_fine_down contristometer_3 {mount perplexus pesticide};
+    farm_fine_down contristometer_4 {hunch pesticide}
+};
+
+#alias farm_fine_down {
+    #if {$craft_farming[data][%1] > 0} {
+        farm_fine_limit %1;
+        farm_explore_feed %1 down {%2} spray $farm_lim
+    }
+};
+
+#alias farm_explore_feed {
+    #if {$craft_farming[data][%1] == 0} {
+        #return
+    };
+    #if {$craft_farming[fine][on] == 1 && "%2" == "up" && "$craft_farming[fine][cap][%1]" != ""} {
+        #var farm_fn $craft_farming[fine][cap][%1];
+        #if {$craft_farming[data][$farm_fn] > 0} {
+            farm_fine_limit $farm_fn;
+            #if {$craft_farming[data][$farm_fn] >= $farm_lim} {
+                #return
+            }
+        }
+    };
+    #if {$craft_farming[fine][on] == 1 && "%2" == "down" && "$craft_farming[fine][pest][%1]" != ""} {
+        #var farm_fn $craft_farming[fine][pest][%1];
+        #if {$craft_farming[data][$farm_fn] > 0} {
+            #return
+        }
+    };
+    #if {"%2" == "up"} {
+        #math farm_gap {%5 - $craft_farming[data][%1]}
+    };
+    #else {
+        #math farm_gap {$craft_farming[data][%1] - %5}
+    };
+    #if {"$craft_farming[explore][%1_%2][mult]" == ""} {
+        #var craft_farming[explore][%1_%2] {{mult}{1}{short}{0}}
+    };
+    #if {$farm_gap > 0 && $craft_farming[explore][%1_%2][short] == 1 && $craft_farming[explore][%1_%2][mult] < 5} {
+        #math craft_farming[explore][%1_%2][mult] {$craft_farming[explore][%1_%2][mult] + 1}
+    };
+    #elseif {$farm_gap < 0 && $craft_farming[explore][%1_%2][mult] > 1} {
+        #math craft_farming[explore][%1_%2][mult] {$craft_farming[explore][%1_%2][mult] - 1}
+    };
+    #if {$farm_gap > 0} {
+        #var craft_farming[explore][%1_%2][short] 1;
+        #if {$farm_gap >= 2} {
+            #var farm_amt lots
+        };
+        #else {
+            #var farm_amt some
+        };
+        #loop {1} {$craft_farming[explore][%1_%2][mult]} {farm_i} {
+            %4 $farm_amt %3
+        }
+    };
+    #else {
+        #var craft_farming[explore][%1_%2][short] 0
+    }
+};
+
+#alias farm_round {
+    #if {$idle_flag} {
+        farm_idle_stop;
+        #return
+    };
+    #if {"$toggles[farmtools]" == "1" && $craft_farming[data][paused] == 0} {
+        #if {$craft_farming[data][plantround] == 0} {
+            sne stake claim
+        };
+        #foreach {dark;gold;white;glisten;water;bugs;weeds;mushrooms;oximeter} {farm_t} {
+            #var craft_farming[last][$farm_t] $craft_farming[data][$farm_t]
+        };
+        farm_measure;
+        #delay {farm_d_measure} {farm_round_act} {2}
+    };
+    #else {
+        farm_round_act
+    }
+};
+
+#alias farm_round_act {
+    #if {$craft_farming[data][farm_status] == 1 && ($craft_farming[data][plantround] > 0 || "$toggles[farmtools]" == "1")} {
+        show_farm_status
+    };
+    #if {$idle_flag} {
+        farm_idle_stop;
+        #return
+    };
+    #var craft_farming[rec][poured] {};
+    #if {$craft_farming[data][plantround] == 0} {
+        #var craft_farming[data][exploring] 0;
+        #var craft_farming[explore] {};
+        #var craft_farming[hold] {};
+        #var craft_farming[learn] {}
+    };
+    #var craft_farming[pre] {$craft_farming[data]};
+    #if {$craft_farming[data][plantround] == 0 && "$toggles[farmtools]" == "1" && $craft_farming[data][has_recipe] == 1 && $craft_farming[random][active] == 0} {
+        #script {farm_tmp} {python3 scripts/farm_learn.py recipe_ok "$craft_farming[data][plant]"};
+        #if {"$farm_tmp[1]" == "no"} {
+            #var craft_farming[data][exploring] 1;
+            #echo {<faa>The $craft_farming[data][plant] recipe has never been harvested in $craft_farming[recipe_drop] or more plots: growing it with the strategies instead<088>}
+        }
+    };
+    #if {"$toggles[farmtools]" == "1" && $craft_farming[data][exploring] == 0 && $craft_farming[random][active] == 0} {
+        #if {$craft_farming[data][plantround] >= $craft_farming[recipe_giveup] && "$craft_farming[hold]" == "" && "$craft_farming[rec][msg]" != "grow %*"} {
+            farm_recipe_giveup
+        }
+    };
+    plantaction;
+    #if {"$toggles[farmtools]" != "1"} {
+        farm_rec round {$craft_farming[rec][msg]} {};
+        #return
+    };
+    #if {$craft_farming[data][exploring] == 0} {
+        #if {$craft_farming[data][plantround] == 0} {
+            farm_learn_load --no-explore
+        };
+        #else {
+            #var craft_farming[pace][in_recipe] 1;
+            farm_hold;
+            #var craft_farming[pace][in_recipe] 0
+        }
+    };
+    sne examine ground;
+    sne examine insects;
+    sne examine mushrooms;
+    sne examine weeds;
+    #line substitute variables #delay {farm_d_rec} {farm_rec round {$craft_farming[rec][msg]} {} {$craft_farming[data][plantround]} {$craft_farming[rec][poured]}} {1.5}
+};
+
+#alias farm_hold {
+    #if {"$craft_farming[rec][msg]" == "grow %*"} {
+        #foreach {dark;gold;white;glisten;water;bugs;weeds;mushrooms;oximeter} {farm_t} {
+            #if {$craft_farming[last][$farm_t] > 0} {
+                #var craft_farming[hold][$farm_t] $craft_farming[last][$farm_t]
+            };
+            #elseif {$craft_farming[data][$farm_t] > 0} {
+                #var craft_farming[hold][$farm_t] $craft_farming[data][$farm_t]
+            }
+        };
+        #return
+    };
+    farm_fine_pests;
+    #if {"$craft_farming[hold]" == "" && "$craft_farming[learn]" == ""} {
+        #return
+    };
+    farm_hold_feed weeds {burns brand neutralizer} spread;
+    farm_hold_feed bugs {cowville neutralizer} spread;
+    farm_hold_feed mushrooms {burns brand neutralizer} spread;
+    farm_hold_feed water {wayhaven water} water;
+    farm_hold_feed oximeter {serinth air} aerate;
+    farm_hold_feed dark {happy ed's fertilizer} fertilize;
+    farm_hold_feed gold {hippie fertilizer} fertilize;
+    farm_hold_feed white {smurfy fertilizer} fertilize;
+    farm_hold_feed glisten {alphabet fertilizer} fertilize
+};
+
+#alias farm_hold_feed {
+    #if {"$craft_farming[learn][%1]" != ""} {
+        farm_explore_feed %1 up {%2} %3 $craft_farming[learn][%1]
+    };
+    #elseif {"$craft_farming[hold][%1]" != ""} {
+        farm_explore_feed %1 up {%2} %3 $craft_farming[hold][%1]
+    }
+};
+
+#alias farm_rec {
+    #if {"$toggles[farmlog]" == "1"} {
+        #local farm_rround {$craft_farming[data][plantround]};
+        #local farm_rpoured {$craft_farming[rec][poured]};
+        #if {"%4" != ""} {
+            #local farm_rround {%4};
+            #local farm_rpoured {%5}
+        };
+        #local farm_rd {};
+        #local farm_now {};
+        #format farm_now {%t} {%Y-%m-%d %H:%M:%S};
+        #local farm_post {};
+        #foreach {dark;gold;white;glisten;water;bugs;weeds;mushrooms;oximeter;hygrometer;nutriometer_1;nutriometer_2;nutriometer_3;nutriometer_4;contristometer_1;contristometer_2;contristometer_3;contristometer_4;goblin_red;goblin_blue;goblin_green;goblin_orange} {farm_t} {
+            #local farm_rd {$farm_rd,$craft_farming[pre][$farm_t]}
+        };
+        #foreach {dark;gold;white;glisten;water;bugs;weeds;mushrooms} {farm_t} {
+            #local farm_post {$farm_post,$craft_farming[data][$farm_t]}
+        };
+        #if {"%1" != "round" || "$toggles[farmtools]" != "1"} {
+            #local farm_rd {,,,,,,,,,,,,,,,,,,,,,,};
+            #local farm_post {,,,,,,,,}
+        };
+        #script {farm_tmp} {test -s $craft_farming[rec][file] || echo new};
+        #if {"$farm_tmp[1]" == "new"} {
+            #line log {$craft_farming[rec][file]} {time,char,plant,min,trivial,room,round,event,msg,dark,gold,white,glisten,water,bugs,weeds,mushrooms,oximeter,hygrometer,nutri1,nutri2,nutri3,nutri4,contri1,contri2,contri3,contri4,goblin_red,goblin_blue,goblin_green,goblin_orange,tools,poured,result,post_dark,post_gold,post_white,post_glisten,post_water,post_bugs,post_weeds,post_mushrooms}
+        };
+        #line log {$craft_farming[rec][file]} {$farm_now,$user,$craft_farming[data][plant],$craft_farming[data][plant_min_skill],$craft_farming[data][plant_trivial_skill],$roomvnum,$farm_rround,%1,%2$farm_rd,$craft_farming[data][tool_type],$farm_rpoured,%3$farm_post}
+    };
+};
+
 #alias start_farming {
     #if {"$craft_farming[data][plant]" != "None"} {
         #if {$craft_farming[data][echo] == 1} {
             #echo {Started automated farming for: $craft_farming[data][plant]}
         };
-        #nop Call plantaction to start growing;
-        plantaction
+        #var craft_farming[rec][msg] {start recipe};
+        farm_round
     };
     #else {
         #if {$craft_farming[data][echo] == 1} {
@@ -1800,7 +1989,12 @@
 };
 
 #alias feed {
-    sne feed %0 goblin
+    #if {"%0" == "%* goblin"} {
+        sne feed %0
+    };
+    #else {
+        sne feed %0 goblin
+    }
 };
 
 #nop ============================================;
@@ -2438,6 +2632,44 @@
 #nop BUY SUPPLIES;
 #nop ============================================;
 
+#var craft_farming[supplies][Simple] {A simple type I contristometer;A simple type II contristometer;A simple type III contristometer;A simple type IV contristometer;A cage holding a tiny blue goblin;A cage holding a tiny green goblin;A cage holding a tiny orange goblin;A cage holding a tiny red goblin;A Mark I Type I nutriometer;A Mark I Type II nutriometer;A Mark I Type III nutriometer;A Mark I Type IV nutriometer;A simple oximeter;A simple hygrometer};
+#var craft_farming[supplies][Standard] {A standard type I contristometer;A standard type II contristometer;A standard type III contristometer;A standard type IV contristometer;A cage holding a medium-sized blue goblin;A cage holding a medium-sized green goblin;A cage holding a medium-sized orange goblin;A cage holding a medium-sized red goblin;A Mark II Type I nutriometer;A Mark II Type II nutriometer;A Mark II Type III nutriometer;A Mark II Type IV nutriometer;A standard oximeter;A standard hygrometer};
+#var craft_farming[supplies][Complex] {A complex type I contristometer;A complex type II contristometer;A complex type III contristometer;A complex type IV contristometer;A cage holding a large blue goblin;A cage holding a large green goblin;A cage holding a large orange goblin;A cage holding a large red goblin;A Mark III Type I nutriometer;A Mark III Type II nutriometer;A Mark III Type III nutriometer;A Mark III Type IV nutriometer;A complex oximeter;A complex hygrometer};
+#var craft_farming[supplies][common] {A tank of Detroit air;A tank of Genlab air;A tank of Ryogi-Pei air;A tank of Serinth air;A bag of Happy Ed's fertilizer;A bag of alphabet fertilizer;A bag of hippie fertilizer;A bag of smurfy fertilizer;A barrel of Burns brand neutralizer;A barrel of Cowville neutralizer;A barrel of Der'thalas neutralizer;A barrel of Garou neutralizer;A barrel of Ant Cave pesticide;A barrel of Hunch pesticide;A barrel of Mount Perplexus pesticide;A barrel of Murus Faralain pesticide;A barrel of Gulf of Mexico water;A barrel of R'lyeh water;A barrel of Wayhaven water;A conch filled with Atlantis water};
+#var craft_farming[have] {};
+
+#action {{^\s*\d+ \*?(A (?:tank of|bag of|barrel of|conch filled with|cage holding|simple|standard|complex|Mark I+) .+?) \(([^)]*)\)\.?\s*$}} {farm_have {%2} {%3}} {2};
+#action {^You purchase %*.  It's at your feet.} {farm_have {%1} {new}} {2};
+
+#alias farm_have {
+    #format farm_hk {%l} {%1};
+    #if {"%2" != "{half-full|somewhat empty|almost empty|nearly empty|empty|broken}"} {
+        #var craft_farming[have][$farm_hk] 1
+    }
+};
+
+#alias farm_tool_tier {
+    #if {$craft_farming[data][farming_level] >= 66} {
+        #var craft_farming[data][tool_type] Complex
+    };
+    #elseif {$craft_farming[data][farming_level] >= 33} {
+        #var craft_farming[data][tool_type] Standard
+    };
+    #elseif {$craft_farming[data][farming_level] >= 10} {
+        #var craft_farming[data][tool_type] Simple
+    };
+    #else {
+        #var craft_farming[data][tool_type] None
+    }
+};
+
+#alias farm_buy_one {
+    #format farm_hk {%l} {%0};
+    #if {!&craft_farming[have][$farm_hk]} {
+        buy %0
+    }
+};
+
 #alias buy_supplies {
     #if {"%1" == ""} {
         #echo {<faa>==============================<088>};
@@ -2450,153 +2682,40 @@
         #echo {<fff>  all<feb> = Buys everything you need<088>};
         #echo {<ccd>Note: 'all' Buys appropriate tools based on your level<088>};
         #echo {<ccd> All options include all common supplies<088>};
-        #echo {<faa>==============================<088>}
+        #echo {<ccd> Anything you hold is skipped (auto-farming checks your inventory first)<088>};
+        #echo {<faa>==============================<088>};
+        #return
     };
-    #elseif {"%1" == "1"} {
-        #var craft_farming[data][tool_type] Simple;
-        buy A simple type I contristometer;
-        buy A simple type II contristometer;
-        buy A simple type III contristometer;
-        buy A simple type IV contristometer;
-        buy A cage holding a tiny blue goblin;
-        buy A cage holding a tiny green goblin;
-        buy A cage holding a tiny orange goblin;
-        buy A cage holding a tiny red goblin;
-        buy A Mark I Type I nutriometer;
-        buy A Mark I Type II nutriometer;
-        buy A Mark I Type III nutriometer;
-        buy A Mark I Type IV nutriometer;
-        buy A simple oximeter;
-        buy A simple hygrometer;
-        buy_supplies_common;
-        get all
-    };
-    #elseif {"%1" == "2"} {
-        #var craft_farming[data][tool_type] Standard;
-        buy A standard type I contristometer;
-        buy A standard type II contristometer;
-        buy A standard type III contristometer;
-        buy A standard type IV contristometer;
-        buy A cage holding a medium-sized blue goblin;
-        buy A cage holding a medium-sized green goblin;
-        buy A cage holding a medium-sized orange goblin;
-        buy A cage holding a medium-sized red goblin;
-        buy A Mark II Type I nutriometer;
-        buy A Mark II Type II nutriometer;
-        buy A Mark II Type III nutriometer;
-        buy A Mark II Type IV nutriometer;
-        buy A standard oximeter;
-        buy A standard hygrometer;
-        buy_supplies_common;
-        get all
-    };
-    #elseif {"%1" == "3"} {
-        #var craft_farming[data][tool_type] Complex;
-        buy A complex type I contristometer;
-        buy A complex type II contristometer;
-        buy A complex type III contristometer;
-        buy A complex type IV contristometer;
-        buy A cage holding a large blue goblin;
-        buy A cage holding a large green goblin;
-        buy A cage holding a large orange goblin;
-        buy A cage holding a large red goblin;
-        buy A Mark III Type I nutriometer;
-        buy A Mark III Type II nutriometer;
-        buy A Mark III Type III nutriometer;
-        buy A Mark III Type IV nutriometer;
-        buy A complex oximeter;
-        buy A complex hygrometer;
-        buy_supplies_common;
-        get all
-    };
-    #elseif {"%1" == "all"} {
-        #nop Determine which tools to buy based on level;
-        #if {$craft_farming[data][farming_level] >= 10 && $craft_farming[data][farming_level] <= 32} {
-            #var craft_farming[data][tool_type] Simple;
-            buy A simple type I contristometer;
-            buy A simple type II contristometer;
-            buy A simple type III contristometer;
-            buy A simple type IV contristometer;
-            buy A cage holding a tiny blue goblin;
-            buy A cage holding a tiny green goblin;
-            buy A cage holding a tiny orange goblin;
-            buy A cage holding a tiny red goblin;
-            buy A Mark I Type I nutriometer;
-            buy A Mark I Type II nutriometer;
-            buy A Mark I Type III nutriometer;
-            buy A Mark I Type IV nutriometer;
-            buy A simple oximeter;
-            buy A simple hygrometer
+    #switch {"%1"} {
+        #case {"1"} {#var craft_farming[data][tool_type] Simple};
+        #case {"2"} {#var craft_farming[data][tool_type] Standard};
+        #case {"3"} {#var craft_farming[data][tool_type] Complex};
+        #case {"all"} {
+            farm_tool_tier;
+            #if {"$craft_farming[data][tool_type]" == "None"} {
+                #echo {<faa>Farming level too low <fff>(need level 10+ to use tools)<088>}
+            }
         };
-        #elseif {$craft_farming[data][farming_level] >= 33 && $craft_farming[data][farming_level] <= 65} {
-            #var craft_farming[data][tool_type] Standard;
-            buy A standard type I contristometer;
-            buy A standard type II contristometer;
-            buy A standard type III contristometer;
-            buy A standard type IV contristometer;
-            buy A cage holding a medium-sized blue goblin;
-            buy A cage holding a medium-sized green goblin;
-            buy A cage holding a medium-sized orange goblin;
-            buy A cage holding a medium-sized red goblin;
-            buy A Mark II Type I nutriometer;
-            buy A Mark II Type II nutriometer;
-            buy A Mark II Type III nutriometer;
-            buy A Mark II Type IV nutriometer;
-            buy A standard oximeter;
-            buy A standard hygrometer
-        };
-        #elseif {$craft_farming[data][farming_level] >= 66} {
-            #var craft_farming[data][tool_type] Complex;
-            buy A complex type I contristometer;
-            buy A complex type II contristometer;
-            buy A complex type III contristometer;
-            buy A complex type IV contristometer;
-            buy A cage holding a large blue goblin;
-            buy A cage holding a large green goblin;
-            buy A cage holding a large orange goblin;
-            buy A cage holding a large red goblin;
-            buy A Mark III Type I nutriometer;
-            buy A Mark III Type II nutriometer;
-            buy A Mark III Type III nutriometer;
-            buy A Mark III Type IV nutriometer;
-            buy A complex oximeter;
-            buy A complex hygrometer
-        };
-        #else {
-            #echo {<faa>Farming level too low <fff>(need level 10+ to use tools)<088>};
-            #var craft_farming[data][tool_type] None
-        };
-        buy_supplies_common;
-        get all
+        #default {
+            #echo {<faa>Invalid option. Use <fff>1, 2, 3 or all.<088>};
+            #return
+        }
     };
-    #else {
-        #echo {<faa>Invalid option. Use <fff>1, 2, 3 or all.<088>}
-    }
+    #if {"$craft_farming[data][tool_type]" == "{Simple|Standard|Complex}"} {
+        #foreach {$craft_farming[supplies][$craft_farming[data][tool_type]]} {farm_t} {
+            farm_buy_one $farm_t
+        }
+    };
+    buy_supplies_common
 };
 
 #alias buy_supplies_common {
-    buy A tank of Detroit air;
-    buy A tank of Genlab air;
-    buy A tank of Ryogi-Pei air;
-    buy A tank of Serinth air;
-    buy A bag of Happy Ed's fertilizer;
-    buy A bag of alphabet fertilizer;
-    buy A bag of hippie fertilizer;
-    buy A bag of smurfy fertilizer;
-    buy A barrel of Burns brand neutralizer;
-    buy A barrel of Cowville neutralizer;
-    buy A barrel of Der'thalas neutralizer;
-    buy A barrel of Garou neutralizer;
-    buy A barrel of Ant Cave pesticide;
-    buy A barrel of Hunch pesticide;
-    buy A barrel of Mount Perplexus pesticide;
-    buy A barrel of Murus Faralain pesticide;
-    buy A barrel of Gulf of Mexico water;
-    buy A barrel of R'lyeh water;
-    buy A barrel of Wayhaven water;
-    buy A conch filled with Atlantis water;
+    #foreach {$craft_farming[supplies][common]} {farm_t} {
+        farm_buy_one $farm_t
+    };
     get all
 };
+
 
 #nop ============================================;
 #nop AUTO FARMING SYSTEM;
@@ -2612,6 +2731,22 @@
         
         #if {"$craft_farming[data][auto_mode]" == "all"} {
             #if {$craft_farming[data][farming_level] >= $min_lvl && $craft_farming[data][farming_level] <= $max_lvl} {
+                #list craft_farming[farm_list] add {$tmpfarm};
+                #if {$craft_farming[data][echo] == 1} {
+                    #echo {<caf>Valid farm: farm_land$tmpfarm ($min_lvl-$max_lvl)<088>}
+                }
+            }
+        };
+        #elseif {"$craft_farming[data][auto_mode]" == "upto"} {
+            #if {$min_lvl <= $craft_farming[data][max_plant] && $min_lvl <= $craft_farming[data][farming_level]} {
+                #list craft_farming[farm_list] add {$tmpfarm};
+                #if {$craft_farming[data][echo] == 1} {
+                    #echo {<caf>Valid farm: farm_land$tmpfarm ($min_lvl-$max_lvl)<088>}
+                }
+            }
+        };
+        #elseif {"$craft_farming[data][auto_mode]" == "chefcxp"} {
+            #if {$min_lvl <= $craft_farming[data][max_plant] && $min_lvl <= $craft_farming[data][farming_level] && $max_lvl > $craft_farming[data][max_plant]} {
                 #list craft_farming[farm_list] add {$tmpfarm};
                 #if {$craft_farming[data][echo] == 1} {
                     #echo {<caf>Valid farm: farm_land$tmpfarm ($min_lvl-$max_lvl)<088>}
@@ -2648,7 +2783,9 @@
     
     #var craft_farming[data][auto_active] 1;
     #var craft_farming[data][current_farm_num] 0;
-    
+    #undelay {farm_d_stop_return};
+    #var craft_farming[data][go_toggle] 0;
+
     calculate_valid_farms;
     
     #if {$craft_farming[data][max_farms] == 0} {
@@ -2686,8 +2823,10 @@
         #return
     };
 
-    #echo {<ffa>→ Purchasing supplies...<088>};
-    buysupplies all;
+    #echo {<ffa>→ Checking what you hold, then buying what's missing...<088>};
+    #var craft_farming[have] {};
+    sne i;
+    #delay {farm_d_inv} {buysupplies all} {2};
     
     #delay {farm_d_buy} {
         #if {$idle_flag} {
@@ -2705,7 +2844,7 @@
         #else {
             farm_next_location
         }
-    } {5}
+    } {7}
 };
 
 #alias farm_next_location {
@@ -2719,6 +2858,7 @@
     #if {$craft_farming[data][current_farm_num] > $craft_farming[data][max_farms]} {
         #echo {<caf>━━━ ALL FARMS COMPLETE! ━━━<088>};
         stop_auto_farming;
+        farmcook_hook farm;
         #return
     };
     
@@ -2802,12 +2942,20 @@
             }
         };
         #else {
-            #if {"$craft_farming[data][plant_owner]" != ""} {
-                #echo {<faa>Plant owned by $craft_farming[data][plant_owner] - skipping<088>};
-                farm_walk_next_room
+            #format farm_own {%l} {$craft_farming[data][plant_owner]};
+            #format farm_me {%l} {$user};
+            #if {"$craft_farming[data][plant_owner]" == ""} {
+                sne look at plant
+            };
+            #elseif {"$farm_own" == "$farm_me" && $craft_farming[data][claimed] == 1} {
+                #echo {<ffa>Already farming this plant - staying<088>}
+            };
+            #elseif {"$farm_own" == "$farm_me"} {
+                sne look at plant
             };
             #else {
-                sne look at plant
+                #echo {<faa>Plant owned by $craft_farming[data][plant_owner] - skipping<088>};
+                farm_walk_next_room
             }
         }
     } {2}
@@ -2888,68 +3036,72 @@
     }
 };
 
-#alias fr {
-    #switch {"%1"} {
-        #case {""} {
-            #echo {<ffa>Usage: <fff>fr <all|cxp><088>};
-            #echo {<feb>  <ccd>fr all<feb> - Farm all available farms<088>};
-            #echo {<feb>  <ccd>fr cxp<feb> - Farm CXP farms only<088>}
-        };
-        #case {"all"} {
-            #var craft_farming[data][auto_mode] all;
-            start_auto_farming
-        };
-        #case {"cxp"} {
-            #var craft_farming[data][auto_mode] cxp;
-            start_auto_farming
-        };
-        #default {
-            #echo {<faa>Invalid option: <fff>%1<088>};
-            #echo {<feb>Use: <ccd>fr all<feb> or <ccd>fr cxp<088>}
-        }
-    }
-};
-
 #alias farm {
     #switch {"%1"} {
         #case {""} {
-            #echo {<faa>═══════════════════════════════════════════════════════<088>};
-            #echo {<ffa>FARM COMMAND USAGE:<088>};
-            #echo {<faa>═══════════════════════════════════════════════════════<088>};
-            #echo {  <ffc>farm all<feb>     - Farm all available farms based on your skill<088>};
-            #echo {  <ffc>farm cxp<feb>     - Farm CXP-giving farms only (advanced)<088>};
-            #echo {  <ffc>fr all<feb>       - Quick start: farm all<088>};
-            #echo {  <ffc>fr cxp<feb>       - Quick start: farm CXP<088>};
-            #echo {<faa>═══════════════════════════════════════════════════════<088>};
-            #echo {<feb>Type <ccd>farmhelp autofarming<feb> for detailed help<088>};
-            #echo {<faa>═══════════════════════════════════════════════════════<088>}
+            #echo {<ffa>Usage: <fff>farm <all|cxp|chef|chefcxp|upto <level>><088>};
+            #echo {<feb>  <ccd>farm all<feb> - Farm all available farms<088>};
+            #echo {<feb>  <ccd>farm cxp<feb> - Farm CXP farms only<088>};
+            #echo {<feb>  <ccd>farm chef<feb> - Only plants you can cook (chef-on first)<088>};
+            #echo {<feb>  <ccd>farm chefcxp<feb> - Only plants you can cook that still give chef progress (trivial above your chef level)<088>};
+            #echo {<feb>  <ccd>farm upto <level><feb> - Only plants with a minimum at or below that level<088>}
         };
         #case {"all"} {
             #if {$craft_farming[data][farming_level] == 0} {
                 #echo {<ffa>Please set your farming level first: <ccd>setfarmlevel <level><088>}
             };
             #else {
+                #var craft_farming[data][max_plant] 0;
                 #var craft_farming[data][auto_mode] all;
-                #echo {<ffa>Starting AUTO FARM ALL mode - Farming until complete!<088>};
                 start_auto_farming
             }
         };
         #case {"cxp"} {
             #if {$craft_farming[data][farming_level] == 0} {
-                #echo {<ffa>Please set your farming level first: <ffc>setfarmlevel <level><088>}
+                #echo {<ffa>Please set your farming level first: <ccd>setfarmlevel <level><088>}
             };
             #else {
+                #var craft_farming[data][max_plant] 0;
                 #var craft_farming[data][auto_mode] cxp;
-                #echo {<ffa>Starting FARM CXP mode - CXP farms only!<088>};
                 start_auto_farming
             }
         };
+        #case {"upto"} {
+            #if {"%2" == "" || "%2" != "%d"} {
+                #echo {<faa>Usage: <fff>farm upto <level><feb> (only plants with a minimum at or below it)<088>};
+                #return
+            };
+            #var craft_farming[data][auto_mode] upto;
+            #var craft_farming[data][max_plant] %2;
+            start_auto_farming
+        };
+        #case {"chef"} {
+            #if {"$chef[level]" == "" || "$chef[level]" == "0"} {
+                #echo {<faa>farm chef needs your chef level: chef-on first (it reads craftstats), or use <fff>farm upto <level><088>};
+                #return
+            };
+            #var craft_farming[data][auto_mode] upto;
+            #var craft_farming[data][max_plant] $chef[level];
+            #echo {<ffa>Farming only plants you can cook at chef $chef[level]<088>};
+            start_auto_farming
+        };
+        #case {"chefcxp"} {
+            #if {"$chef[level]" == "" || "$chef[level]" == "0"} {
+                #echo {<faa>farm chefcxp needs your chef level: chef-on first (it reads craftstats)<088>};
+                #return
+            };
+            #var craft_farming[data][auto_mode] chefcxp;
+            #var craft_farming[data][max_plant] $chef[level];
+            #echo {<ffa>Farming only plants you can cook at chef $chef[level] whose trivial is above it<088>};
+            start_auto_farming
+        };
         #default {
             #echo {<faa>Invalid option: <fff>%1<088>};
-            #echo {<feb>Type <ccd>farm<feb> for usage information<088>}
+            #echo {<feb>Use: <ccd>farm all<feb>, <ccd>farm cxp<feb>, <ccd>farm chef<feb>, <ccd>farm chefcxp<feb> or <ccd>farm upto <level><088>}
         }
     }
 };
+
 
 #alias setfarmlevel {
     #if {"%1" == ""} {
@@ -2958,6 +3110,7 @@
     };
     #else {
         #var craft_farming[data][farming_level] {%1};
+        farm_tool_tier;
         #echo {<ffa>Farming level set to: <fff>%1<088>};
         
         #nop Calculate available farms;
@@ -2973,6 +3126,7 @@
 };
 
 #alias stopauto {
+    farmcook_hook stop;
     #if {$craft_farming[data][auto_active] == 1} {
         #echo {<faa>Stopping auto-farming...<088>};
         stop_auto_farming
@@ -3001,7 +3155,8 @@
 };
 
 #alias growplants {
-    plantaction
+    #var craft_farming[rec][msg] {start recipe};
+    farm_round
 };
 
 #alias stopfarming {
@@ -3069,6 +3224,12 @@
     #if {$craft_farming[data][auto_active] == 1} {
         #if {"$craft_farming[data][auto_mode]" == "all"} {
             #var mode_text {Auto-All}
+        };
+        #elseif {"$craft_farming[data][auto_mode]" == "upto"} {
+            #var mode_text {Auto-upto-$craft_farming[data][max_plant]}
+        };
+        #elseif {"$craft_farming[data][auto_mode]" == "chefcxp"} {
+            #var mode_text {Auto-chefcxp-$craft_farming[data][max_plant]}
         };
         #else {
             #var mode_text {Auto-CXP}
@@ -3339,7 +3500,7 @@
     #echo {<feb>Converted and modified by Badger on 2025/11/03<088>};
     #echo {};
     #echo {<ffa>AUTO-FARMING:<088>};
-    #echo {<ccd>  fr all<feb> or <ccd>fr cxp<feb>          - Auto-farm everything<088>};
+    #echo {<ccd>  farm all<feb> or <ccd>farm cxp<feb>          - Auto-farm everything<088>};
     #echo {<ccd>  stopauto<feb>                            - Stop if needed<088>};
     #echo {};
     #echo {<fff>Note:<feb> auto-farming automatically buys all supplies needed<088>};
@@ -3371,8 +3532,8 @@
         #return;
     };
     #echo {<ffa>Farming:<088>};
-    #echo {  <ccd>fr all<feb>     - auto-farm every farm for your level, supplies included<088>};
-    #echo {  <ccd>fr cxp<feb>     - auto-farm CXP farms only<088>};
+    #echo {  <ccd>farm all<feb>     - auto-farm every farm for your level, supplies included<088>};
+    #echo {  <ccd>farm cxp<feb>     - auto-farm CXP farms only<088>};
     #echo {  <ccd>stopauto<feb>   - stop auto-farming<088>};
     #echo {  <ccd>farmstatus<feb> - plant status, <ccd>farmgoods<feb> - harvests so far<088>};
     #echo {  <ccd>farmhelp<feb>   - all farming help<088>};

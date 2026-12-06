@@ -22,6 +22,163 @@
     #class {farmer} {kill};
 };
 
+#alias {chef-on} {
+    #read modules/crafting/chef.tin;
+};
+
+#alias {chef-off} {
+    farmcook_hook stop;
+    #undelay {chef_d_cook};
+    #undelay {chef_d_rec};
+    #undelay {chef_d_next};
+    #class {chef} {kill};
+};
+
+#alias {farmcook} {
+    #if {"%1" == "stop"} {
+        #if {"$farmcook[phase]" == "farming" && "$craft_farming[data][auto_active]" == "1"} {
+            farmcook_end {farmcook stop};
+            stopauto;
+            #return
+        };
+        #if {"$farmcook[phase]" == "cooking" && "$chef[auto]" != "0"} {
+            farmcook_end {farmcook stop};
+            chefauto stop;
+            #return
+        };
+        farmcook_end {farmcook stop};
+        #return
+    };
+    #if {"$farmcook[on]" == "1"} {
+        #echo {<faa>farmcook is already running ($farmcook[phase], cycle $farmcook[cycle]). <fff>farmcook stop<faa> ends it.<088>};
+        #return
+    };
+    #var farmcook {{on}{1}{phase}{start}{cycle}{0}{dishes}{0}{empty}{0}{cxp}{0}};
+    #if {"%1" == "cxp"} {
+        #var farmcook[cxp] 1
+    };
+    #var farmcook_load 0;
+    #if {!&{craft_farming}} {
+        farmer-on;
+        #var farmcook_load 1
+    };
+    #if {!&{chef}} {
+        chef-on;
+        #var farmcook_load 1
+    };
+    #if {$farmcook_load == 0} {
+        #send {craftstats}
+    };
+    #if {$farmcook[cxp] == 1} {
+        #echo {<ffa>farmcook cxp: farm only what still gives chef progress (farm chefcxp), cook those (chefauto cxp), repeat. <fff>farmcook stop<ffa> ends it.<088>}
+    };
+    #else {
+        #echo {<ffa>farmcook: farm what you can cook (farm chef), cook it all in the kitchen (chefauto), repeat. <fff>farmcook stop<ffa> ends it.<088>}
+    };
+    #delay {farmcook_d} {farmcook_farm} {4}
+};
+
+#alias {farmcook_farm} {
+    #if {"$farmcook[on]" != "1"} {
+        #return
+    };
+    #math farmcook[cycle] {$farmcook[cycle] + 1};
+    #var farmcook[phase] {farming};
+    #echo {<ffa>farmcook cycle $farmcook[cycle]: farming<088>};
+    #if {$farmcook[cxp] == 1} {
+        farm chefcxp
+    };
+    #else {
+        farm chef
+    };
+    #if {"$craft_farming[data][auto_active]" != "1"} {
+        farmcook_end {farming didn't start}
+    }
+};
+
+#alias {farmcook_hook} {
+    #if {"$farmcook[on]" != "1"} {
+        #return
+    };
+    #if {"$idle_flag" == "1"} {
+        farmcook_end {idle};
+        #return
+    };
+    #if {"%1" == "stop"} {
+        farmcook_end {stopped by hand};
+        #return
+    };
+    #if {"%1" == "farm" && "$farmcook[phase]" == "farming"} {
+        #var farmcook[phase] {walking};
+        #if {"$craft_farming[data][travel_toggle]" == "1"} {
+            farmcook_arrive 32 0
+        } {
+            go chef_kitchen;
+            farmcook_arrive 21680 0
+        };
+        #return
+    };
+    #if {"%1" == "cook" && "$farmcook[phase]" == "cooking"} {
+        #math farmcook[dishes] {$farmcook[dishes] + $chef[auto_done]};
+        #if {$chef[auto_done] == 0} {
+            #math farmcook[empty] {$farmcook[empty] + 1}
+        } {
+            #var farmcook[empty] 0
+        };
+        #if {$farmcook[empty] >= 2} {
+            farmcook_end {two kitchen visits in a row cooked nothing};
+            #return
+        };
+        #var farmcook[phase] {resting};
+        #delay {farmcook_d} {farmcook_farm} {3}
+    }
+};
+
+#alias {farmcook_arrive} {
+    #if {"$farmcook[on]" != "1"} {
+        #return
+    };
+    #if {"$idle_flag" == "1"} {
+        farmcook_end {idle};
+        #return
+    };
+    #map get roomvnum farmcook_vnum;
+    #if {"$farmcook_vnum" == "32" && "%1" == "32"} {
+        go chef_kitchen;
+        farmcook_arrive 21680 0;
+        #return
+    };
+    #if {"$farmcook_vnum" == "21680" && "%1" == "21680"} {
+        #var farmcook[phase] {cooking};
+        #if {$farmcook[cxp] == 1} {
+            chefauto 99 cxp
+        };
+        #else {
+            chefauto 99
+        };
+        #if {"$farmcook[phase]" == "cooking" && "$chef[auto]" == "0"} {
+            farmcook_end {chefauto didn't start}
+        };
+        #return
+    };
+    #if {%2 >= 45} {
+        farmcook_end {didn't reach room %1};
+        #return
+    };
+    #math farmcook_n {%2 + 1};
+    #delay {farmcook_d} {farmcook_arrive %1 $farmcook_n} {2}
+};
+
+#alias {farmcook_end} {
+    #undelay {farmcook_d};
+    #if {"$farmcook[on]" != "1"} {
+        #return
+    };
+    #var farmcook[on] 0;
+    #var farmcook[phase] {off};
+    #echo {<faa>farmcook stopped: %1 (cycles $farmcook[cycle], dishes $farmcook[dishes])<088>}
+};
+
 #list tomeTypes add {chef};
 #list tomeTypes add {miner};
 #list tomeTypes add {enchanter};
