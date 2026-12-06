@@ -1,0 +1,73 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var check_room 0;
+
+#var bot_message_1 '---- FOREST OF CHARMS ----';
+#var bot_message_2 '---- LUCKY CHARMS ----';
+#show $bot_message_1;#show $bot_message_2;
+
+#if {!&{luckyRotate}} {#var luckyRotate hat};
+
+#var {bot[path]} {e;e;{search tree;glance};{get charm;e};e;e;sw;{search rocks;search rocks;se};n;{search river;s};w;{search trees;glance};{get charm;w};{search rock;glance};{search rock;w};w;w;s;s;se;e;ne;n;{get charm;s};sw;w;nw;n;n;w;w;w;w;{search trees;get charm;w};{get charm;n};n;e;e;e;e;{snatch moon;e};e;e;e;e;e;.luckyGive};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A squirrel in the treetops} {target} {squirrel}}};
+#list botmobs add {{{long} {Mimicrywood} {target} {mimic}}};
+#list botmobs add {{{long} {A fluffy squirrel} {target} {squirrel}}};
+#list botmobs add {{{long} {Thorn the Guardian} {target} {guardian}}};
+#list botmobs add {{{long} {A rabid squirrel} {target} {squirrel}}};
+
+#alias {.luckyGive} {
+    #class {lucky_give} {kill};
+    #class {lucky_exa} {kill};
+    #class {lucky_exa} {open};
+    #action {^%*charm bracelet%*} {.luckyHave {%%0} {base}} {1};
+    #action {^Attached bracelets: %*} {.luckyHave {%%1}} {1};
+    #action {^- %*} {.luckyHave {%%1}} {1};
+    #action {^This item is legendary} {#delay {lucky_exa} {#class {lucky_exa} {kill}} {0}} {1};
+    #class {lucky_exa} {close};
+    #class {lucky_give} {open};
+    #var lucky_rotate {$luckyRotate};
+    #var lucky_list {rainbow;unicorn;balloon;moon;hat;star;horseshoe;heart};
+    #var lucky_have {};
+    #var lucky_pick {};
+    #var lucky_base {};
+    #alias {.luckyHave} {
+        #format lucky_line {%l} {%%1};
+        #foreach {$lucky_list} {lucky_w} {
+            #if {"$lucky_line" == "%*$lucky_w%*"} {
+                #var lucky_have[$lucky_w] 1;
+                #if {"%%2" == "base" && "$lucky_base" == ""} {#var lucky_base $lucky_w};
+            };
+        };
+    };
+    #alias {.luckyRotate} {
+        #if {!&lucky_have[$lucky_rotate]} {#var lucky_pick {$lucky_rotate}} {
+            #foreach {$lucky_list} {lucky_w} {#if {"$lucky_pick" == "" && !&lucky_have[$lucky_w]} {#var lucky_pick {$lucky_w}}};
+        };
+        #if {"$lucky_pick" == ""} {
+            #show {Lucky: your bracelet has all 8 charms, the new one stays plain.};
+        } {
+            rotate $lucky_pick;
+            #if {"$lucky_base" != ""} {
+                #show {Lucky: rotated $lucky_pick, attaching it to your $lucky_base bracelet.};
+                remove $lucky_base;
+                attach $lucky_pick to $lucky_base;
+                wear $lucky_base;
+                exa $lucky_base;
+            };
+        };
+    };
+    #action {^Lucky says: Thank ya fer finding me} {give charm to lucky} {1};
+    #action {^Lucky hands you a beautiful charm bracelet.} {#delay {lucky_give} {.luckyRotate;#class {lucky_give} {kill}} {0}} {1};
+    #action {^There is no charm here.} {#delay {lucky_give} {#class {lucky_give} {kill}} {0}} {1};
+    #class {lucky_give} {close};
+    #delay {lucky_give} {#class {lucky_give} {kill}} {60};
+    #delay {lucky_exa} {#class {lucky_exa} {kill}} {5};
+    exa bracelet;
+    give charm to lucky;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin
