@@ -1,0 +1,371 @@
+#class {chef} {kill}
+#class {chef} {open}
+
+#var chef[file] {logs/cooking.csv};
+#var chef[eat] 0;
+#var chef[phase] {idle};
+#var chef[level] 0;
+#var chef[pct] 0;
+#var chef[before] {};
+#var chef[pulled] {};
+#var chef[items] {};
+#var chef[dish] {};
+#var chef[failed] {};
+#var chef[flavour] {};
+#var chef[effects] {};
+#var chef[auto] 0;
+#var chef[auto_done] 0;
+#var chef[auto_fails] 0;
+#var chef[excluded] {};
+#var chef[stock] {};
+#var chef[stock_loaded] 0;
+#var chef[cxp] 0;
+
+#action {{^\s+Chef\s+:\s+(\d+)\s+/\s+(\d+)\s+\(\s*(\d+)%\)}} {
+    #var chef[level] %2;
+    #var chef[pct] %4;
+    #if {"$chef[phase]" == "before"} {
+        #var chef[before] {{level}{%2}{pct}{%4}};
+        #var chef[phase] {cooking}
+    };
+    #elseif {"$chef[phase]" == "after"} {
+        #if {$chef[eat] == 1} {
+            #var chef[phase] {eating};
+            #send {eat food};
+            #send {stats};
+            #delay {chef_d_rec} {chef_rec} {2}
+        };
+        #else {
+            chef_rec
+        }
+    }
+} {2};
+
+#action {^You pull a %w %* from your satchel.} {
+    #format chef_pk {%l} {%2};
+    #var chef[pulled][$chef_pk] {%1};
+    chef_stock_add {$chef_pk} -1
+} {2};
+
+#action {^You're too unskilled to know how to use that ingredient.} {
+    #if {"$chef[phase]" == "cooking"} {
+        #var chef[failed] {unskilled}
+    }
+} {2};
+
+#action {^You set it, and FORGET IT!} {
+    #if {"$chef[phase]" == "cooking"} {
+        #echo {<ffa>Cooking $chef[dish]...<088>}
+    }
+} {2};
+
+#action {^%sPing!  The pot spits the food out at your feet!} {
+    #if {"$chef[phase]" == "cooking"} {
+        #var chef[phase] {after};
+        #send {get food};
+        #send {craftstats}
+    }
+} {2};
+
+#action {^You gobble down %*.} {
+    #if {"$chef[phase]" == "eating"} {
+        #var chef[flavour] {}
+    }
+} {2};
+
+#action {{^(You can't figure out anything about the flavour|This food |There are more than )(.*)$}} {
+    #if {"$chef[phase]" == "eating"} {
+        #var chef[flavour] {$chef[flavour]%2%3 }
+    }
+} {2};
+
+#action {{^(Strength|Dexterity|Wisdom|Intelligence|Constitution|Charisma|Max HP|Max SP)\s+\+(\d+)\s+(\S.*?)\s\s+(\S.*)$}} {
+    #if {"$chef[phase]" == "eating"} {
+        #format chef_src {%l} {%5};
+        #format chef_dn {%l} {$chef[dish]};
+        #if {"$chef_src" == "$chef_dn%*"} {
+            #var chef[effects] {$chef[effects]%2 +%3 %4|}
+        }
+    }
+} {2};
+
+#alias chefcook {
+    #if {"%0" == ""} {
+        #echo {<ffa>Usage: <fff>chefcook <ingredient> <time>, <ingredient> <time>[, ...]<088>};
+        #echo {<feb>  e.g. chefcook brussel sprout 10, mottled pepper 20 (stand in the kitchen, the produce in your satchel)<088>};
+        #return
+    };
+    #if {"$chef[phase]" != "idle"} {
+        #echo {<faa>Still busy with $chef[dish] ($chef[phase]). chefreset clears it.<088>};
+        #return
+    };
+    #var chef[items] {};
+    #var chef[pulled] {};
+    #var chef[failed] {};
+    #var chef[flavour] {};
+    #var chef[effects] {};
+    #var chef[dish] {};
+    #var chef_parts {%0};
+    #replace chef_parts {,} {;};
+    #foreach {$chef_parts} {chef_it} {
+        #regex {$chef_it} {{^\s*(.+?)\s+(\d+)\s*$}} {
+            #list chef[items] add {{{name}{&2}{time}{&3}}}
+        } {
+            #echo {<faa>Can't read "$chef_it": write it as <name> <time><088>};
+            #var chef[items] {}
+        }
+    };
+    #if {&chef[items][] < 2} {
+        #echo {<faa>A dish needs at least two ingredients<088>};
+        #return
+    };
+    #foreach {$chef[items][%*]} {chef_it} {
+        #format chef_w {%.4s} {$chef_it[name]};
+        #var chef[dish] {$chef[dish]$chef_w-}
+    };
+    #replace {chef[dish]} {{[^a-zA-Z-]}} {};
+    #format chef[dish] {%l} {$chef[dish]};
+    #replace {chef[dish]} {{-$}} {};
+    #var chef[phase] {before};
+    #send {craftstats};
+    #foreach {$chef[items][%*]} {chef_it} {
+        #send {unstash $chef_it[name]};
+        #send {insert $chef_it[name] at $chef_it[time]}
+    };
+    #send {review};
+    #delay {chef_d_cook} {
+        #foreach {$chef[items][%*]} {chef_it} {
+            #format chef_pk {%l} {$chef_it[name]};
+            #if {"$chef[pulled][$chef_pk]" == ""} {
+                #var chef[failed] {missing $chef_pk};
+                #var chef[excluded][$chef_pk] 1
+            }
+        };
+        #if {"$chef[failed]" != ""} {
+            #if {"$chef[failed]" == "unskilled" && $chef[auto] > 0} {
+                #foreach {$chef[items][%*]} {chef_it} {
+                    #format chef_pk {%l} {$chef_it[name]};
+                    #var chef[excluded][$chef_pk] 1
+                }
+            };
+            #echo {<faa>Not cooking $chef[dish] ($chef[failed]), putting the ingredients back<088>};
+            #foreach {$chef[items][%*]} {chef_it} {
+                #format chef_pk {%l} {$chef_it[name]};
+                #if {"$chef[pulled][$chef_pk]" != ""} {
+                    #send {remove $chef_it[name]};
+                    #send {stash $chef_it[name]};
+                    chef_stock_add {$chef_pk} 1
+                };
+                #elseif {$chef[stock_loaded] == 1} {
+                    #var chef[stock][$chef_pk] 0
+                }
+            };
+            chef_rec;
+            #return
+        };
+        #send {name $chef[dish]};
+        #send {cook}
+    } {3}
+};
+
+#alias chef_rec {
+    #undelay {chef_d_rec};
+    #local chef_now {};
+    #local chef_names {};
+    #local chef_times {};
+    #format chef_now {%t} {%Y-%m-%d %H:%M:%S};
+    #foreach {$chef[items][%*]} {chef_it} {
+        #format chef_pk {%l} {$chef_it[name]};
+        #local chef_names {$chef_names$chef[pulled][$chef_pk] $chef_pk|};
+        #local chef_times {$chef_times$chef_it[time]|}
+    };
+    #if {"$toggles[cheflog]" == "1"} {
+        #script {chef_tmp} {test -s $chef[file] || echo new};
+        #if {"$chef_tmp[1]" == "new"} {
+            #line log {$chef[file]} {time,char,level_before,pct_before,level_after,pct_after,dish,ingredients,times,result,ate,flavour,effects}
+        };
+        #local chef_result {cooked};
+        #if {"$chef[failed]" != ""} {
+            #local chef_result {$chef[failed]}
+        };
+        #line log {$chef[file]} {$chef_now,$user,$chef[before][level],$chef[before][pct],$chef[level],$chef[pct],$chef[dish],$chef_names,$chef_times,$chef_result,$chef[eat],$chef[flavour],$chef[effects]};
+        #echo {<ffa>Logged $chef[dish] to $chef[file] (chef $chef[before][level] $chef[before][pct]%% -> $chef[level] $chef[pct]%%)<088>};
+    };
+    #var chef[phase] {idle};
+    #if {$chef[auto] > 0} {
+        #if {"$chef[failed]" == ""} {
+            #math chef[auto_done] {$chef[auto_done] + 1};
+            #var chef[auto_fails] 0
+        };
+        #else {
+            #math chef[auto_fails] {$chef[auto_fails] + 1}
+        };
+        #delay {chef_d_next} {chef_auto_next} {2}
+    }
+};
+
+#alias chefauto {
+    #if {"%1" == "stop"} {
+        #var chef[auto] 0;
+        #undelay {chef_d_next};
+        #echo {<ffa>chefauto stops after the dish in the pot<088>};
+        farmcook_hook stop;
+        #return
+    };
+    #if {"$chef[phase]" != "idle"} {
+        #echo {<faa>Still busy with $chef[dish] ($chef[phase]). chefreset clears it.<088>};
+        #return
+    };
+    #var chef[auto] 10;
+    #var chef[cxp] 0;
+    #if {"%1" == "cxp"} {
+        #var chef[cxp] 1;
+        #if {"%2" != ""} {
+            #var chef[auto] {%2}
+        }
+    };
+    #elseif {"%1" != ""} {
+        #var chef[auto] {%1};
+        #if {"%2" == "cxp"} {
+            #var chef[cxp] 1
+        }
+    };
+    #var chef[auto_done] 0;
+    #var chef[auto_fails] 0;
+    #var chef[excluded] {};
+    #var chef[stock] {};
+    #var chef[stock_loaded] 0;
+    #if {$chef[cxp] == 1} {
+        #echo {<ffa>chefauto cxp: up to $chef[auto] dishes, only ingredients whose trivial is above your chef level. chefauto stop ends it.<088>}
+    };
+    #else {
+        #echo {<ffa>chefauto: up to $chef[auto] dishes, picking ingredients and times from logs/cooking.csv. chefauto stop ends it.<088>}
+    };
+    update_satchel {chef_stock_load;chef_auto_next}
+};
+
+#alias chef_stock_load {
+    #var chef[stock] {};
+    #foreach {$craft[satchel][%*]} {chef_it} {
+        #format chef_pk {%l} {$chef_it[name]};
+        #regex {$chef_pk} {{^-[a-z]-(.*)$}} {#var chef_pk {&2}};
+        #if {"$chef[stock][$chef_pk]" == ""} {
+            #var chef[stock][$chef_pk] 0
+        };
+        #math chef[stock][$chef_pk] {$chef[stock][$chef_pk] + $chef_it[total]}
+    };
+    #if {"$chef[stock]" == ""} {
+        #echo {<faa>chefauto: couldn't read the satchel list, trying ingredients blind<088>};
+        #return
+    };
+    #var chef[stock_loaded] 1
+};
+
+#alias chef_stock_add {
+    #if {$chef[stock_loaded] == 1 && "$chef[stock][%1]" != ""} {
+        #math chef[stock][%1] {$chef[stock][%1] + %2}
+    }
+};
+
+#alias chef_auto_next {
+    #if {$chef[auto] == 0} {
+        #return
+    };
+    #if {$idle_flag} {
+        #var chef[auto] 0;
+        #echo {<faa>chefauto stopped: idle<088>};
+        farmcook_hook cook;
+        #return
+    };
+    #if {$chef[auto_done] >= $chef[auto]} {
+        #echo {<ffa>chefauto done: $chef[auto_done] dishes. chefreport shows what it learned.<088>};
+        #var chef[auto] 0;
+        farmcook_hook cook;
+        #return
+    };
+    #if {$chef[auto_fails] >= 2} {
+        #echo {<faa>chefauto stopped: two dishes in a row didn't cook<088>};
+        #var chef[auto] 0;
+        farmcook_hook cook;
+        #return
+    };
+    #var chef_ex {};
+    #foreach {*chef[excluded][]} {chef_k} {
+        #var chef_ex {$chef_ex$chef_k|}
+    };
+    #var chef_fl {};
+    #if {$chef[cxp] == 1} {
+        #var chef_fl {--cxp}
+    };
+    #if {$chef[stock_loaded] == 1} {
+        #var chef_have {};
+        #foreach {*chef[stock][]} {chef_k} {
+            #if {$chef[stock][$chef_k] > 0} {
+                #var chef_have {$chef_have$chef_k|}
+            }
+        };
+        #script {chef_tmp} {python3 scripts/chef_learn.py next $chef[level] "$chef_ex" "$chef_have" $chef_fl}
+    };
+    #else {
+        #script {chef_tmp} {python3 scripts/chef_learn.py next $chef[level] "$chef_ex" $chef_fl}
+    };
+    #if {"$chef_tmp[1]" == ""} {
+        #if {$chef[cxp] == 1} {
+            #echo {<faa>chefauto stopped: fewer than two ingredients left that still give chef progress (chef $chef[level])<088>}
+        };
+        #else {
+            #echo {<faa>chefauto stopped: fewer than two cookable ingredients left (chef $chef[level])<088>}
+        };
+        #var chef[auto] 0;
+        farmcook_hook cook;
+        #return
+    };
+    #echo {<ffa>chefauto $chef[auto_done]/$chef[auto]: $chef_tmp[1]<088>};
+    chefcook $chef_tmp[1]
+};
+
+#alias chefreset {
+    #var chef[auto] 0;
+    #undelay {chef_d_next};
+    #undelay {chef_d_cook};
+    #undelay {chef_d_rec};
+    #var chef[phase] {idle};
+    farmcook_hook stop;
+    #echo {<ffa>Chef state cleared<088>}
+};
+
+#alias chefeat {
+    #if {"%1" == "on"} {
+        #var chef[eat] 1
+    };
+    #elseif {"%1" == "off"} {
+        #var chef[eat] 0
+    };
+    #elseif {"%1" == ""} {
+        #math chef[eat] {1 - $chef[eat]}
+    };
+    #if {$chef[eat] == 1} {
+        #echo {<ffa>chefcook eats each dish and logs its effects<088>}
+    };
+    #else {
+        #echo {<ffa>chefcook keeps each dish (chefeat on to eat it and log its effects)<088>}
+    }
+};
+
+#alias chefpick {
+    #script {chef_tmp} {python3 scripts/chef_learn.py pick $chef[level]};
+    #foreach {*chef_tmp[]} {chef_i} {
+        #showme {$chef_tmp[$chef_i]}
+    }
+};
+
+#alias chefreport {
+    #script {chef_tmp} {python3 scripts/chef_learn.py report};
+    #foreach {*chef_tmp[]} {chef_i} {
+        #showme {$chef_tmp[$chef_i]}
+    }
+};
+
+#send {craftstats};
+
+#class {chef} {close}

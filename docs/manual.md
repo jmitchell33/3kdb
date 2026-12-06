@@ -1603,7 +1603,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `farmer-off`: turn farmer script off, stop farming and remove everything it loaded.
 - `farm`: farmer commands and auto farming, after farmer-on, type farm alone for the list. Usage: `farm <option>`
 - `farmhelp`: farmer help, after farmer-on. Usage: `farmhelp <topic>`
-- `farmapm`: show or set the commands a minute auto-farming averages by resting between plants, after farmer-on, 0 turns rests off. Usage: `farmapm <number>`
+- `farmapm`: show or set the commands a minute auto-farming averages by resting between plants, after farmer-on, 0 turns rests off, saved per character. Usage: `farmapm <number>`
+- `farmcook`: loads farmer and chef, then loops farming what you can cook (`farm chef`), cooking it all in the chef kitchen (`chefauto`) and farming again, until `farmcook stop`, idle, or two kitchen visits that cooked nothing. `farmcook cxp` farms (`farm chefcxp`) and cooks (`chefauto cxp`) only what still gives chef progress. Usage: `farmcook [cxp|stop]`
 - `borrow-tomes`: borrow a volume of every crafting tome. Usage: `borrow-tomes <1/2/3>`
 - `buy-tomes`: buy a volume of every crafting tome. Usage: `buy-tomes <1/2/3>`
 - `box-tomes`: get a volume of every crafting tome from your box. Usage: `box-tomes <1/2/3>`
