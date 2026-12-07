@@ -174,9 +174,14 @@
             };
         };
         #case {"walk"} {
-            #NOP -- a refind moves the state back to find, which still needs the tick, so stop only at idle;
+            #NOP -- a refind moves the state back to find, which still needs the tick, so stop only at idle.;
+            #NOP -- Walking checks every 0.1 seconds, like the walk out, so each step goes as soon as the room is back;
             .sewin_walk;
             #if {"$sewin[state]" == "idle"} {
+                #return;
+            };
+            #if {"$sewin[state]" == "walk"} {
+                #delay {sewin} {.sewin_tick} {0.1};
                 #return;
             };
         };
@@ -197,11 +202,11 @@
         #if {$room[updated]} {
             #var sewin[stepping] 0;
         };
-        #elseif {$sewin[step_wait] >= 5 && @sewin_map_ok{}} {
+        #elseif {$sewin[step_wait] >= 10 && @sewin_map_ok{}} {
             #NOP -- no new room, but the map is back where the room line says (a slip or blocked move);
             #var sewin[stepping] 0;
         };
-        #elseif {$sewin[step_wait] >= 50} {
+        #elseif {$sewin[step_wait] >= 100} {
             #NOP -- 10 seconds covers a lagging game, so it really doesn't match;
             #var sewin[stepping] 0;
         };

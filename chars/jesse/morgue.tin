@@ -1,0 +1,281 @@
+#NOP -- Morgue trip, the morgue kind of the auto donate trips in heartbeat.tin (.jdonate_*), so it pauses, waits out the;
+#NOP -- fight, leaves Section Z and the sewers, and goes back and resumes the same way. amorgueon and amorgueoff turn;
+#NOP -- it on and off (jtoggle morgue, off by default). While it is on, full corpse storage during a bot goes to the;
+#NOP -- morgue instead of Duncan. morguenow runs it now, morgue-stop stops it.;
+#NOP -- At the Pinnacle Morgue only corpses donated from the coffin count, so everything goes through it:;
+#NOP --   1. Wait until no corpses lie on the floor, since wrap all would take them. Corpses with no players here for;
+#NOP --      empty_max looks in a row are left over: pick them up and donate them too.;
+#NOP --   2. donate coffin. Cloned corpses (Mask of Gemino Mortis copies) are refused and stay in it, so unwrap all puts;
+#NOP --      them on the floor, and each one is picked up, sold if the Mortician takes it, else disposed of.;
+#NOP --   3. Rounds: deslab and uncooler as many as the coffin has room for, wrap all, donate coffin, until only keep;
+#NOP --      corpses are left in the freezer and cooler. Those are wrapped into the coffin and kept, just in case.;
+#NOP --   4. Kept corpses (preserved ones) are never touched, wrap all skips them.;
+#NOP -- With fewer than keep in the freezer and cooler, the rest are held back from the coffin while it is donated;
+
+#class {jmorgue} {kill};
+#class {jmorgue} {open};
+
+#NOP -- the morgue speedrun room (common/map/speedruns.tin);
+#var jmorg[room] 107;
+#NOP -- corpses left in the coffin at the end;
+#var jmorg[keep] 10;
+#NOP -- seconds between looks while corpses lie on the floor, and how many looks before giving up;
+#var jmorg[floor_wait] 15;
+#var jmorg[floor_max] 20;
+#NOP -- looks in a row with corpses on the floor and no players here before picking them up (3 looks, about 30s);
+#var jmorg[empty_max] 3;
+#var jmorg[pick_max] 50;
+#var jmorg[picks_max] 3;
+#NOP -- most wrap and donate rounds, and most get, sell and dispose tries in a row;
+#var jmorg[max_rounds] 25;
+#var jmorg[trash_max] 60;
+
+#NOP -- Total Capacity from cofscore, read at the morgue so a round never takes more than the coffin holds;
+#action {^Total Capacity:%s%d$} {
+    #if {"$gid[state]" == "morgue"} {
+        #var jmorg[total] %2;
+    };
+} {2};
+
+#alias {.jmorg_echo} {
+    #echo {<ceb>Morgue:<088> %1};
+};
+
+#NOP -- jmorg[floor]: how many corpses lie on the floor, a stack like {4} counts as 4;
+#alias {.jmorg_floor_count} {
+    #var jmorg[floor] 0;
+    #foreach {$room[items][%*]} {jmorg_item} {
+        #var jmorg_q 0;
+        #regex {$jmorg_item} {{corpse|remains}} {#var jmorg_q 1};
+        #if {$jmorg_q} {
+            #regex {$jmorg_item} {7B{[0-9]+}} {#var jmorg_q &1};
+            #math jmorg[floor] {$jmorg[floor] + $jmorg_q};
+        };
+    };
+};
+
+#NOP -- At the morgue (.gid_walk in the heartbeat's wait_fight runs this). gid[state] stays morgue until done;
+#alias {.jmorg_at} {
+    .gid_here {Pinnacle Morgue};
+    #if {!$gid[here]} {
+        #var gid[state] idle;
+        .jdonate_abort {this isn't the morgue, nothing was donated};
+        #return;
+    };
+    #var jmorg[looks] 0;
+    #var jmorg[empty] 0;
+    #var jmorg[picks] 0;
+    #var jmorg[round] 0;
+    #var jmorg[total] 0;
+    #var jmorg[held] 0;
+    .jmorg_floor_check;
+};
+
+#NOP -- Run after a glance: start once the floor is clear;
+#alias {.jmorg_floor_check} {
+    .jmorg_floor_count;
+    #if {$jmorg[floor] == 0} {
+        .jmorg_start;
+        #return;
+    };
+    #math jmorg[looks] {$jmorg[looks] + 1};
+    #if {&room[players][] > 0} {
+        #var jmorg[empty] 0;
+    } {
+        #math jmorg[empty] {$jmorg[empty] + 1};
+    };
+    #if {$jmorg[empty] >= $jmorg[empty_max] && $jmorg[picks] < $jmorg[picks_max]} {
+        #math jmorg[picks] {$jmorg[picks] + 1};
+        #var jmorg[empty] 0;
+        #var jmorg[n] @min{$jmorg[floor];$jmorg[pick_max]};
+        .jmorg_echo {$jmorg[floor] corpses on the floor and nobody here, picking them up and donating them with yours.};
+        #${jmorg[n]} {get corpse};
+        .gid_sync .jmorg_floor_check;
+        #return;
+    };
+    #if {$jmorg[looks] > $jmorg[floor_max]} {
+        .jmorg_done {<faa>still $jmorg[floor] corpses on the floor, nothing donated.<088>};
+        #return;
+    };
+    #if {$jmorg[looks] == 1} {
+        #if {&room[players][] > 0} {
+            .jmorg_echo {$jmorg[floor] corpses on the floor and players here. Waiting for them to go, looking again every $jmorg[floor_wait]s.};
+        } {
+            .jmorg_echo {$jmorg[floor] corpses on the floor, nobody here. Picking them up if nobody comes, looking again every $jmorg[floor_wait]s.};
+        };
+    };
+    #delay {jmorg_wait} {.gid_sync .jmorg_floor_check} {$jmorg[floor_wait]};
+};
+
+#NOP -- jmorg[store]: corpses in the freezer and cooler you own;
+#alias {.jmorg_store} {
+    #var jmorg[store] 0;
+    #if {"$inventory[freezer]" == "1"} {
+        #math jmorg[store] {$jmorg[store] + $corpses[freezer]};
+    };
+    #if {"$inventory[cooler]" == "1"} {
+        #math jmorg[store] {$jmorg[store] + $corpses[cooler]};
+    };
+};
+
+#NOP -- The freezer and cooler can't make up keep, so hold the rest back from the coffin before donating it.;
+#NOP -- unwrap puts one on the floor, get corpse carries it. wrap all puts them back at the end;
+#alias {.jmorg_start} {
+    cofscore;
+    .jmorg_store;
+    #math jmorg[need] {$jmorg[keep] - $jmorg[store]};
+    #if {$jmorg[need] > 0} {
+        #if {$corpses[coffin] <= $jmorg[need]} {
+            .jmorg_done {<faa>only $corpses[coffin] in the coffin and $jmorg[store] in the freezer and cooler, keeping them all.<088>};
+            #return;
+        };
+        #var jmorg[held] $jmorg[need];
+        .jmorg_echo {holding $jmorg[held] corpses back from the coffin, donating the rest.};
+        #${jmorg[held]} {unwrap};
+        #${jmorg[held]} {get corpse};
+        .gid_sync .jmorg_donate;
+        #return;
+    };
+    .jmorg_echo {donating the coffin.};
+    .jmorg_donate;
+};
+
+#NOP -- donate coffin, then see what the Mortician said (morgue_reply, set in corpsemanager);
+#alias {.jmorg_donate} {
+    #var morgue_reply {{accepted}{0}{refused}{0}{empty}{0}};
+    donate coffin;
+    .gid_sync .jmorg_donated;
+};
+
+#alias {.jmorg_donated} {
+    #if {$morgue_reply[refused]} {
+        .jmorg_echo {cloned or embalmed corpses refused, getting rid of them.};
+        unwrap all;
+        #var jmorg[after_trash] {.jmorg_round};
+        .gid_sync .jmorg_trash;
+        #return;
+    };
+    .jmorg_round;
+};
+
+#NOP -- One round: fill the coffin from the freezer and cooler, leaving keep corpses in them;
+#alias {.jmorg_round} {
+    #var corpses[coffin] 0;
+    #math jmorg[round] {$jmorg[round] + 1};
+    #if {$jmorg[round] > $jmorg[max_rounds]} {
+        .jmorg_echo {<faa>stopped after $jmorg[max_rounds] rounds.<088>};
+        .jmorg_last;
+        #return;
+    };
+    #var jmorg[cap] $jmorg[total];
+    #if {$jmorg[cap] < 1} {
+        #var jmorg[cap] $corpses[coffin_max];
+    };
+    #if {$jmorg[cap] < 1 || $jmorg[cap] >= 99} {
+        #var jmorg[cap] 10;
+    };
+    .jmorg_store;
+    #math jmorg[give] {$jmorg[store] - $jmorg[keep]};
+    #NOP -- held corpses mean the freezer and cooler were short, so all of them go in with the held ones;
+    #if {$jmorg[held] > 0} {
+        #var jmorg[give] 0;
+    };
+    #if {$jmorg[give] > 0} {
+        #var jmorg[final] 0;
+        #var jmorg[want] @min{$jmorg[cap];$jmorg[give]};
+    } {
+        #NOP -- only the keep corpses are left, they go in the coffin and stay;
+        #var jmorg[final] 1;
+        #var jmorg[want] @min{$jmorg[cap];$jmorg[store]};
+    };
+    .jmorg_fill;
+};
+
+#alias {.jmorg_fill} {
+    #var jmorg[left] $jmorg[want];
+    #if {$jmorg[left] > 0 && "$inventory[freezer]" == "1" && $corpses[freezer] > 0} {
+        #var jmorg[n] @min{$jmorg[left];$corpses[freezer]};
+        #${jmorg[n]} {deslab};
+        #math jmorg[left] {$jmorg[left] - $jmorg[n]};
+    };
+    #if {$jmorg[left] > 0 && "$inventory[cooler]" == "1" && $corpses[cooler] > 0} {
+        #var jmorg[n] @min{$jmorg[left];$corpses[cooler]};
+        #${jmorg[n]} {uncooler corpse};
+    };
+    wrap all;
+    .gid_sync .jmorg_filled;
+};
+
+#alias {.jmorg_filled} {
+    #if {$jmorg[final]} {
+        .jmorg_last;
+        #return;
+    };
+    #if {$corpses[coffin] > 0} {
+        .jmorg_echo {round $jmorg[round]: donating $corpses[coffin] corpses.};
+        .jmorg_donate;
+        #return;
+    };
+    .jmorg_last;
+};
+
+#NOP -- Everything is donated. Never leave with corpses on the floor;
+#alias {.jmorg_last} {
+    #var jmorg[final_tries] 0;
+    #var jmorg[after_trash] {.jmorg_final_look};
+    .jmorg_trash;
+};
+
+#alias {.jmorg_final_look} {
+    .jmorg_floor_count;
+    #if {$jmorg[floor] == 0} {
+        .jmorg_done {};
+        #return;
+    };
+    #math jmorg[final_tries] {$jmorg[final_tries] + 1};
+    #if {$jmorg[final_tries] > 3} {
+        .jmorg_done {<faa>$jmorg[floor] corpses are still on the floor after clearing it 3 times, leaving them.<088>};
+        #return;
+    };
+    .jmorg_echo {$jmorg[floor] corpses still on the floor, clearing them before leaving.};
+    .jmorg_trash;
+};
+
+#NOP -- Get rid of every corpse on the floor: get it, sell it, and if the Mortician won't buy it, dispose of it.;
+#NOP -- Only corpses are ever picked up, sold or disposed of;
+#alias {.jmorg_trash} {
+    #var jmorg[tries] 0;
+    .gid_sync .jmorg_trash_step;
+};
+
+#alias {.jmorg_trash_step} {
+    .jmorg_floor_count;
+    #if {$jmorg[floor] == 0} {
+        $jmorg[after_trash];
+        #return;
+    };
+    #math jmorg[tries] {$jmorg[tries] + 1};
+    #if {$jmorg[tries] > $jmorg[trash_max]} {
+        .jmorg_echo {<faa>$jmorg[floor] corpses are still on the floor, leaving them.<088>};
+        $jmorg[after_trash];
+        #return;
+    };
+    get corpse;
+    sell corpse;
+    dispose corpse;
+    .gid_sync .jmorg_trash_step;
+};
+
+#NOP -- Done. %1 is a warning to show, if any. The heartbeat's morgue_done step goes back (or ends, by hand);
+#alias {.jmorg_done} {
+    #undelay {jmorg_wait};
+    #if {"%1" != ""} {
+        .jmorg_echo {%1};
+    };
+    .jmorg_echo {<afa>done, $corpses[coffin] corpses kept in the coffin.<088>};
+    #var gid[state] idle;
+    #var jdonate[state] morgue_done;
+    #var jdonate[wait] 0;
+};
+
+#class {jmorgue} {close};

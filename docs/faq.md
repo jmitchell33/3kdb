@@ -36,6 +36,7 @@ Anything in a grey box is something to type or paste. `byron` is an example, so 
   - [It asks "Are you the owner of that character"](#it-asks-are-you-the-owner-of-that-character)
   - [What does the linkdead timer on the menu mean?](#what-does-the-linkdead-timer-on-the-menu-mean)
   - [How do I refresh my linkdead timers?](#how-do-i-refresh-my-linkdead-timers)
+  - [How do I switch to another character without the menu?](#how-do-i-switch-to-another-character-without-the-menu)
   - [Why don't I see the next reboot time?](#why-dont-i-see-the-next-reboot-time)
   - [The menu says "No characters yet", but I've added some](#the-menu-says-no-characters-yet-but-ive-added-some)
   - [I see the TinTin++ welcome screen instead of the menu](#i-see-the-tintin-welcome-screen-instead-of-the-menu)
@@ -286,6 +287,10 @@ You left that character linkdead, and it shows how long until the game boots it.
 
 Press **0** twice quickly on the menu.
 
+### How do I switch to another character without the menu?
+
+Type `swt <character>` in the game, such as `swt byron`. It runs `ld` on this character and logs the other one in for you. The character has to be on the menu already. See [Leaving the game](manual.md#leaving-the-game).
+
 ### Why don't I see the next reboot time?
 
 It appears after a character has logged in once.
@@ -443,7 +448,7 @@ Type `toggle kill_stats`. 3kdb stops checking `xp`, `coins` and `(cstats` after 
 
 ### How do I change guild?
 
-Use `gswap <guild>` as usual, and 3kdb follows. You need the perk for it in the game.
+Use `gswap <guild>` as usual, and 3kdb follows. You need the perk for it in the game. Your strategies, mob kill actions, corpse actions, reflexes, ktrig, panic and repeat are kept for each guild, so swapping back puts them back. See [Guilds in the manual](manual.md#guilds).
 
 ### Where are my chat logs?
 

@@ -313,6 +313,9 @@
 #NOP Banshees Lair;
 #action {The elven guardian stands firmly in your way.} {mapUndo} {2};
 #action {The elven shade pushes you away from the passage downward.} {mapUndo} {2};
+#NOP -- The forcefield guardian is still there (turn undead resisted, or it cowered but stayed).;
+#NOP -- mapUndo puts the map back and the bot tries d again, and the d exit casts turn undead once more.;
+#action {^You attempt to pass, but the massive guardian blocks your passage.$} {mapUndo} {2};
 
 #NOP Battlestar Galactica;
 #action {^The simulation screens fade to black.} {#map goto 29532};
@@ -430,6 +433,8 @@
 #action {^You are unable to penetrate the wall that %* has %*} {#if $bot[active] {.pause;mapUndo}} {2};
 #action {^The giant wall collapses, unblocking the escape routes.$} {#if $bot[active] {..}} {2};
 #action {^You can't go forward while enemies are present.$} {mapUndo} {2};
+#NOP -- Forest of Charms faerie ring without the river key, see common/areas/charms.tin;
+#action {^You try to step inside the faerie ring, but it feels like an invisible} {.charmRingBlocked} {2};
 #action {^You touch the beacon, and a friendly ship belonging to The Vigilant swings by.} {#map goto 10278} {2};
 
 #NOP Chaos Sewers;
@@ -506,6 +511,7 @@
 
 #NOP Necromancers;
 #action {^You tumble down the river and find yourself on a rocky bank inside} {#map goto 7613}
+#action {^The shade floats to block your path.$} {mapUndo};
 
 #NOP Night of Colour;
 #action {^The balloon softly touches down, basket bumps lightly.} {exit}
@@ -702,12 +708,14 @@
 #action {^Your legs run away with you %w.} {.followMapMove %1} {9};
 
 #NOP -- function to also take a step back on the mapper if we undo a map. Only a walking bot sent the move,;
-#NOP -- so a paused bot (during a go or a walk by hand) keeps its step;
+#NOP -- so a paused bot (during a go or a walk by hand) keeps its step, unless the bot's own last move was;
+#NOP -- still on its way when it paused (.botPausedMoveLost);
 #alias mapUndo {
 	#map undo;
 	#if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
 		#NOP -- The move came back, so .bot can glance again;
 		#var bot[await] 0;
+		#var bot[move_sent] 0;
 		#math bot[step] {$bot[step] - 1};
 		#NOP -- Count failures on the same step, a missing exit never clears so pause instead of looping;
 		#if {"$bot[retry][step]" == "$bot[step]"} {
@@ -725,19 +733,38 @@
 			#var bot[walk] 0;
 			#line substitute variables {#if !$incombat {.bot}};
 		};
+	} {
+		.botPausedMoveLost;
+	};
+};
+
+#NOP -- The bot paused (auto donate, a corpse action) while its own last move was still on its way, and;
+#NOP -- that move failed (a slip or a blocked exit). The bot never left the room, but bot[step] already;
+#NOP -- points past that move, so take it back off. Otherwise a resume sends the next room's move from here.;
+#NOP -- bot[move_sent] is set by .botStep and cleared when the move's room comes. 5 seconds, like .bot;
+#alias {.botPausedMoveLost} {
+	#if {"$bot[active]" == "1" && "$bot[move_sent]" != "" && "$bot[move_sent]" != "0"} {
+		#format bot_now {%T};
+		#if {$bot_now - $bot[move_sent] < 5} {
+			#math bot[step] {$bot[step] - 1};
+			#echo {<ffa>The bot's last move failed after it paused. Back to step $bot[step] (${bot[steps][$bot[step]]}).<088>};
+		};
+		#var bot[move_sent] 0;
 	};
 };
 
 
 #NOP -- A slip stops a move by chance, so unlike a blocked exit it shouldn't count towards BOT BLOCKED after;
 #NOP -- 5 tries. Step back, wait a second and try again, and only pause after 20 slips on the same step.;
-#NOP -- With the bot paused (a walk back or walk out) it is a plain mapUndo;
+#NOP -- With the bot paused (a walk back or walk out) it is a plain mapUndo, which also fixes the step when;
+#NOP -- the slipped move was the bot's own, sent just before it paused;
 #NOP -- bot[walk] stays 1 during the wait, so bot_ticker doesn't call it stuck and send its own glance;
 #NOP -- (and corpsetrig's) on top of the retry. Two glances would send two moves at once;
 #alias {.mapSlip} {
 	#if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
 		#map undo;
 		#var bot[await] 0;
+		#var bot[move_sent] 0;
 		#undelay {bot_kick};
 		#undelay {bot_restart};
 		#math bot[step] {$bot[step] - 1};

@@ -25,6 +25,11 @@
         #math bagc[total] {$bagc[total] + $bagc_n};
         #regex {%%4} {Satchel} {#var bagc[satchel] 1};
     } {1};
+    #NOP -- In a shop, i is the sell list, one row each: "5  : *Bag of Honey Nut Clusters   keeping";
+    #action {^{\d+}{\s+}: {\*}{a Chaos Mall shopping bag|Bag of Honey Nut Clusters|Celestial Satchel of Balance}{\s+}{keeping|\d+}{\s*}$} {
+        #math bagc[total] {$bagc[total] + 1};
+        #regex {%%4} {Satchel} {#var bagc[satchel] 1};
+    } {1};
     #class {bagcount_list} {close};
     #send {i};
     #delay {bags_count} {.bagcount_done} {3};
@@ -36,16 +41,30 @@
     #math bagc[real] {$bagc[total] - $bagc[satchel]};
     #if {$bagc[real] < 1} {
         #var bagcount 0;
+        #var bag_first 1;
         #echo {<ceb>Bag count:<088> no bags found, bag count set to 0.};
         .bag1_nobags;
         #return;
     };
+    #NOP -- The satchel answers to bag too, and only takes food and zodiac souls. Dropped and picked up again it;
+    #NOP -- is bag 1, so bag_first 2 makes bag1, bag2 and the rest start after it (common/aliases.tin reads it too);
     #if {$bagc[satchel]} {
         #send {drop satchel};
         #send {get satchel};
         #send {keep satchel};
+        #var bag_first 2;
+    } {
+        #var bag_first 1;
     };
     bagset $bagc[total];
+    #NOP -- a count of 0 earlier (.bag1_nobags) took bag1 out of corpsetrig, so put it back. bag1 isn't in;
+    #NOP -- corpseList, so corpsetrig+ adds it on the second try, like the trigsets in aliases.tin;
+    #list corpseActions indexate name;
+    #list corpseActions find {bag1} bagc_at;
+    #if {$bagc_at < 1} {
+        corpsetrig+ bag1;
+        corpsetrig+ bag1;
+    };
     #if {$bagc[satchel]} {
         #echo {<ceb>Bag count:<088> $bagc[total] bags, the satchel included.};
     } {

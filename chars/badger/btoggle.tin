@@ -17,13 +17,19 @@
     {bagcount} {{var} {bags_login_on} {def} {1} {on} {abagson} {off} {abagsoff} {desc} {Count the bags and bagset at login}}
     {golemtank} {{var} {golem_tank_switch} {def} {1} {on} {golemtank on} {off} {golemtank off} {desc} {Low SP with no heals left: the golem tanks before the SP shelter}}
     {magebox} {{var} {bbox[on]} {def} {1} {on} {aboxon} {off} {aboxoff} {desc} {Full bags during a bot go to the mage box}}
+    {bank} {{var} {bbank[on]} {def} {1} {on} {abankon} {off} {abankoff} {desc} {During a bot, 750k or more coins deposits down to 130k, under 100k withdraws up to 130k}}
+    {shop} {{var} {bshop_on} {def} {0} {on} {ashopon} {off} {ashopoff} {desc} {During a bot, full bags are identified and sold at the best shops instead of the mage box}}
+    {ident} {{var} {bident_on} {def} {1} {on} {aidenton} {off} {aidentoff} {desc} {The mage box trip identifies the bags with the identify spell first (turns gypsy off)}}
+    {gypsy} {{var} {bgypsy_on} {def} {0} {on} {agypsyon} {off} {agypsyoff} {desc} {The mage box trip goes through gypsyid at the gypsy first (turns ident off)}}
+    {morgue} {{var} {bmorgue_on} {def} {0} {on} {amorgueon} {off} {amorgueoff} {desc} {Full corpse storage during a bot goes to the morgue}}
     {satshelter} {{var} {secure_shelter_switch} {def} {1} {on} {shelter on} {off} {shelter off} {desc} {Secure shelter when sat is high}}
     {smuggle} {{var} {smug[on]} {def} {1} {on} {asmuggleon} {off} {asmuggleoff} {desc} {Smuggle world drops and artifacts when picked up}}
     {spshelter} {{var} {sp_shelter_switch} {def} {1} {on} {spshelter on} {off} {spshelter off} {desc} {Heals, then secure shelter, when SP is low}}
 };
 
-#NOP -- The party code (heartbeat.tin) turns these off while partying and puts your saved choice back after;
-#var bt_party_keys {golemtank;satshelter;spshelter};
+#NOP -- The party code (heartbeat.tin) turns these off while partying and puts your saved choice back after:;
+#NOP -- the shelters, the golem tank and the trips a bot makes by itself (mage box, shop, bank, morgue);
+#var bt_party_keys {golemtank;satshelter;spshelter;magebox;shop;bank;morgue};
 
 #NOP -- .bt_get <name>: the switch's value in bt_val, 1 or 0 (anything not 0 counts as on);
 #alias {.bt_get} {
@@ -107,6 +113,8 @@
 
 #alias {.bt_show} {
     #echo {<ceb>----  BADGER TOGGLES  ----<088>  btoggle <name> to flip, btoggle defaults};
+    #NOP -- as wide as the columns before the description: name 10, state 3, default and the spaces;
+    #format bt_pad {%-33s} {};
     #foreach {*bt_list[]} {bt_n} {
         .bt_get {$bt_n};
         #if {$bt_val} {
@@ -119,8 +127,27 @@
         } {
             #var bt_def {off};
         };
-        #format bt_row {  %-10s %s  (default %-3s)  %s} {$bt_n} {$bt_state} {$bt_def} {$bt_list[$bt_n][desc]};
-        #echo {$bt_row};
+        #format bt_row {  %-10s %s  (default %-3s)  } {$bt_n} {$bt_state} {$bt_def};
+        #NOP -- the description wraps itself at 70 characters, later lines start under its first word;
+        #var bt_text {$bt_list[$bt_n][desc]};
+        #replace {bt_text} { } {;};
+        #list bt_words create {$bt_text};
+        #var bt_line {};
+        #foreach {$bt_words[%*]} {bt_word} {
+            #format bt_len {%L} {$bt_line $bt_word};
+            #if {"$bt_line" != "" && $bt_len > 70} {
+                #echo {$bt_row$bt_line};
+                #var bt_row {$bt_pad};
+                #var bt_line {$bt_word};
+            };
+            #elseif {"$bt_line" == ""} {
+                #var bt_line {$bt_word};
+            };
+            #else {
+                #var bt_line {$bt_line $bt_word};
+            };
+        };
+        #echo {$bt_row$bt_line};
     };
 };
 

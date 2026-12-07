@@ -14,7 +14,7 @@
 
 #alias _status_coins {
     #action {^You are carrying %d coins in loose change.$} {
-        #format my[coins] {%d} {%%1};
+        .set_coins {%%1};
         #unaction {^You are carrying %d coins in loose change.$};
     };
     coins;
@@ -107,9 +107,20 @@
     #var rep_change 0;
 };
 
+#NOP -- Only the stats are wanted, so score short is hidden. Necros get three more lines under the Str line,;
+#NOP -- their gags go 1 second after the Str line, or after 20 seconds if it never comes;
 #alias stat_record {
+    #class stat_record_quiet kill;
+    #class stat_record_quiet open;
+    #gag {{^(?:>\s)?Your wimpy is }};
+    #gag {{^(?:>\s)?Circle:\s\S+\s+NP:}};
+    #gag {{^(?:>\s)?Type 'gscore' or 'gs' to see your guild score\.$}};
+    #class stat_record_quiet close;
     #send {score short};
+    #delay {stat_record_quiet} {#class stat_record_quiet kill} {20};
     #line oneshot #action {Str: %d%sDex: %d%sWis: %d%sInt: %d%sCon: %d%s Cha: %d} {
+        #line gag;
+        #delay {stat_record_quiet} {#class stat_record_quiet kill} {1};
         #list tempStat clear;
         #list tempStat add {{{str} {%%1} {dex} {%%3} {wis} {%%5} {int} {%%7} {con} {%%9} {cha} {%%11}}};
     };

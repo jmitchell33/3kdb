@@ -17,7 +17,7 @@
 #NOP -- out of coins at the gypsy tops you up to this much, identifying full bags can cost over 100k;
 #var gid[id_withdraw_to] 300000;
 #NOP -- most get, identify and bag passes before giving up;
-#var gid[max_passes] 40;
+#var gid[max_passes] 100;
 #var gid[bags_full] 0;
 #NOP -- things in the gypsy's room that are always there;
 #list gid_fixtures create {A Trashcan;%*Comment Board%*;A services offered sign};
@@ -25,9 +25,13 @@
 #NOP -- The heartbeat's bank, reagent and corpse donate trips use .gid_go and .gid_walk too, so they say;
 #NOP -- Auto donate. Only its gypsy trip and a gypsyid you type say Gypsy id;
 #alias {.gid_echo} {
-    #if {&{jdonate[state]} && "$jdonate[state]" != "idle" && "$jdonate[state]" != "gypsy"} {
+    #if {&{jdonate[state]} && "$jdonate[kind]" == "morgue"} {
+        #echo {<ceb>Morgue:<088> %1};
+    };
+    #elseif {&{jdonate[state]} && "$jdonate[state]" != "idle" && "$jdonate[state]" != "gypsy"} {
         #echo {<ceb>Auto donate:<088> %1};
-    } {
+    };
+    #else {
         #echo {<ceb>Gypsy id:<088> %1};
     };
 };
@@ -441,7 +445,7 @@
     };
 };
 
-#NOP -- Called when the character's gypsyid_after step is done, or straight away without one. my[coins] is;
+#NOP -- Called when the character's gypsyid_after step is done, or straight away without one. my[score][coins] is;
 #NOP -- only as fresh as the last coins command, so ask first;
 #alias {.gid_after_done} {
     #if {"$gid[state]" == "idle"} {
@@ -452,7 +456,7 @@
 };
 
 #alias {.gid_end_coins} {
-    #if {$my[coins] < $gid[min_coins]} {
+    #if {$my[score][coins] < $gid[min_coins]} {
         #var gid[resume] .gid_finish;
         #var gid[bank_to] $gid[withdraw_to];
         .gid_bank;
@@ -465,8 +469,8 @@
 #alias {.gid_bank} {
     #var gid[state_before] $gid[state];
     #var gid[state] bank;
-    #math gid[amount] {$gid[bank_to] - $my[coins]};
-    .gid_echo {$my[coins] coins on you, going to the bank for $gid[amount].};
+    #math gid[amount] {$gid[bank_to] - $my[score][coins]};
+    .gid_echo {$my[score][coins] coins on you, going to the bank for $gid[amount].};
     .gid_go bank;
     .gid_walk $gid[bank] .gid_withdraw;
 };
@@ -508,7 +512,7 @@
 };
 
 #alias {.gid_spill_deposit} {
-    #math gid[amount] {$my[coins] - $gid[min_coins] - 100};
+    #math gid[amount] {$my[score][coins] - $gid[min_coins] - 100};
     #if {$gid[amount] > 0} {
         deposit $gid[amount];
     };
@@ -524,7 +528,7 @@
     };
     #NOP -- a spill from a withdraw you typed: what was picked up goes in the bank too;
     #if {"$gid[state_before]" == "idle"} {
-        #math gid[amount] {$my[coins] - $gid[min_coins] - 100};
+        #math gid[amount] {$my[score][coins] - $gid[min_coins] - 100};
         #if {$gid[amount] > 0} {
             deposit $gid[amount];
             _status_coins;
@@ -581,7 +585,7 @@
 #alias {.gid_finish} {
     #var gid[state] idle;
     #var go_back $gid[back];
-    .gid_echo {done, $my[coins] coins on you.};
+    .gid_echo {done, $my[score][coins] coins on you.};
     #if {&{gypsyid_return}} {
         $gypsyid_return;
     };
@@ -672,11 +676,13 @@
 #NOP -- each item the box takes shows as "<item>   : for <n> coins.";
 #NOP -- A bag3 you type yourself frees the bags too, so a bags full left from a manual bag1 is cleared;
 #NOP -- and the heartbeat doesn't send you straight back to the gypsy;
+#NOP -- A shop sale answers with the same line, so outside the box it is counted for earned (cointrack.tin);
 #action {^%* : for %d coins.$} {
     #if {"$gid[state]" == "after"} {
         #var gid[donated] 1;
     } {
         #var gid[bags_full] 0;
+        .ctrack_sale {%2};
     };
 } {2};
 

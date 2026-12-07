@@ -50,35 +50,53 @@
     #echo {                <eaf>chaos fantasy science guild misc<088>};
     #echo {                   <eaf>corpse combat profession debug<088>};
     #echo {                      <eaf>trackers bot mip<088>};
+    #echo {<cfc>  Short filters work too: <eaf>dblib cra<cfc> (any 3+ letters of a filter)<088>};
     #echo {<cfc>  Guild aliases: <eaf>dblib jug<cfc> (any 3+ letters of a guild)<088>};
-    #echo {<cfc>  Not a filter? Lists aliases starting with it: <eaf>dblib mi<088>};
+    #echo {<cfc>  Search alias names: <eaf>dblib bag<cfc> (any letters in the name)<088>};
     #echo {<ccf>  ---------------------------------------    <088>};
     #echo {<ceb> Use <bca>%1<ceb> for all aliases %2<088>};
 };
 
-#NOP List by filter type, then by guild name (3+ letters: jug, jugger, juggernaut),
-#NOP else by alias name prefix. Guilds come from common/guilds/<guild>/ locations;
+#NOP Pick how to search for word %1. An exact filter lists that filter.
+#NOP Else 3+ letters of a guild (jug, jugger, juggernaut) list that guild's aliases.
+#NOP Guilds come from common/guilds/<guild>/ locations.
+#NOP Else 3+ letters of a filter (cra, craft) list that filter.
+#NOP Else it searches alias names. lib_names 1 also lists names holding the word.
 #alias dblib_mode {
-    #var lib_mode {prefix};
+    #var lib_mode {name};
+    #var lib_type {};
     #var lib_guild {};
+    #var lib_names 1;
+    #format lib_find {%l} {%1};
     #loop 1 &library3kdb_type[] i {
-        #if {"%1" == "$library3kdb_type[$i]"} {
+        #if {"$lib_find" == "$library3kdb_type[$i]"} {
             #var lib_mode {type};
+            #var lib_type {$lib_find};
+            #var lib_names 0;
         };
     };
     #var lib_other {};
     #format lib_len {%L} {%1};
-    #format lib_word {%l} {%1};
-    #if {"$lib_mode" == "prefix" && $lib_len >= 3} {
+    #if {"$lib_mode" == "name" && $lib_len >= 3} {
         #loop 1 &library3kdb_location[] i {
             #if {"$lib_guild" == ""} {
                 #var lib_dir {};
                 #regex {$library3kdb_location[$i]} {common/guilds/{[a-z-]+}/} {
                     #var lib_dir {&1};
                 };
-                #regex {$lib_dir} {^$lib_word} {
+                #regex {$lib_dir} {^$lib_find} {
                     #var lib_guild {$lib_dir};
                     #var lib_mode {guild};
+                };
+            };
+        };
+        #if {"$lib_mode" == "name"} {
+            #loop 1 &library3kdb_type[] i {
+                #if {"$lib_type" == ""} {
+                    #regex {$library3kdb_type[$i]} {^$lib_find} {
+                        #var lib_type {$library3kdb_type[$i]};
+                        #var lib_mode {type};
+                    };
                 };
             };
         };
@@ -86,7 +104,7 @@
         #if {"$lib_guild" == ""} {
             #foreach {$library3kdb_guilds[%*]} {lib_dir} {
                 #if {"$lib_other" == ""} {
-                    #regex {$lib_dir} {^$lib_word} {
+                    #regex {$lib_dir} {^$lib_find} {
                         #var lib_other {$lib_dir};
                     };
                 };
@@ -98,30 +116,54 @@
 #NOP Guild folders under common/guilds, for the not-your-guild hint;
 #list library3kdb_guilds create {adventurer;angel;bard;bladesinger;breed;changeling;cyborg;elemental;eternal;fremen;gentech;jedi;juggernaut;knight;knights-zorb;mage;monk;necromancer;priest;psicorps;sii};
 
-#NOP Set lib_hit to 1 when library entry %2 matches filter %1 under lib_mode;
+#NOP Set lib_hit for library entry %1 under lib_mode.
+#NOP 1 = filter or guild match, or in name mode a name starting with the word.
+#NOP 2 = any other name holding the word (only when lib_names is 1). Else 0.
 #NOP Guild mode also keeps common/guilds/GUILD/ entries, which apply to every guild;
 #alias dblib_hit {
     #var lib_hit 0;
+    #format lib_lname {%l} {$library3kdb_name[%1]};
     #if {"$lib_mode" == "type"} {
-        #if {"%1" == "$library3kdb_type[%2]"} {
+        #if {"$lib_type" == "$library3kdb_type[%1]"} {
             #var lib_hit 1;
         };
     };
     #elseif {"$lib_mode" == "guild"} {
-        #regex {$library3kdb_location[%2]} {common/guilds/{$lib_guild|GUILD}/} {
+        #regex {$library3kdb_location[%1]} {common/guilds/{$lib_guild|GUILD}/} {
             #var lib_hit 1;
         };
     };
     #else {
-        #regex {$library3kdb_name[%2]} {^%1} {
+        #regex {$lib_lname} {^$lib_find} {
             #var lib_hit 1;
+        };
+    };
+    #if {$lib_hit == 0 && $lib_names} {
+        #regex {$lib_lname} {$lib_find} {
+            #var lib_hit 2;
         };
     };
 };
 
+#NOP Sort the matches for word %1 into lib_main and lib_more (entry numbers);
+#alias dblib_collect {
+    dblib_mode {%1};
+    #list lib_main clear;
+    #list lib_more clear;
+    #loop 1 &library3kdb_name[] i {
+        dblib_hit {$i};
+        #if {$lib_hit == 1} {
+            #list lib_main add {$i};
+        };
+        #elseif {$lib_hit == 2} {
+            #list lib_more add {$i};
+        };
+    };
+    #math lib_total {&lib_main[] + &lib_more[]};
+};
+
 #alias dblib {
     #var tmpFlag 1;
-    #var totalType 0;
     #if {"%1" == ""} {
         #var tmpFlag 0;
         #echo {<ccf>  -------<088>           <ffa>3kdb<088>           <ccf>-------<088>};
@@ -133,29 +175,41 @@
         };
         #echo {\n<ccf>  Total of &library3kdb_name[] aliases returned.        <088>};
     } {
-        dblib_mode {%1};
-        #format tmpType {%u} {%1};
-        #if {"$lib_mode" == "guild"} {
-            #format tmpType {%u} {$lib_guild};
+        dblib_collect {%1};
+        #if {$lib_total} {
+            #var tmpFlag 0;
         };
-        #if {"$lib_mode" != "prefix"} {
-            #echo {<ccf>  -------        $tmpType ALIASES       -------    <088>};
-        } {
-            #echo {<ccf>  -------    ALIASES STARTING WITH $tmpType    -------    <088>};
-        };
-        format_3kdblibrary {Alias} {Description};
-        #loop 1 &library3kdb_name[] i {
-            dblib_hit {%1} {$i};
-            #if {$lib_hit} {
-                #var tmpFlag 0;
-                format_3kdblibrary {$library3kdb_name[$i]} {$library3kdb_desc[$i]};
-                #math totalType {$totalType + 1};
+        #format tmpFind {%u} {%1};
+        #if {"$lib_mode" == "name"} {
+            #echo {<ccf>  -------    ALIASES WITH $tmpFind IN THE NAME    -------    <088>};
+            format_3kdblibrary {Alias} {Description};
+            #foreach {$lib_main[%*]} {n} {
+                format_3kdblibrary {$library3kdb_name[$n]} {$library3kdb_desc[$n]};
             };
-        };
-        #if {"$lib_mode" != "prefix"} {
-            #echo {\n<ccf>  Total of $totalType $tmpType aliases returned.        <088>};
+            #foreach {$lib_more[%*]} {n} {
+                format_3kdblibrary {$library3kdb_name[$n]} {$library3kdb_desc[$n]};
+            };
+            #echo {\n<ccf>  Total of $lib_total aliases with $tmpFind in the name returned.        <088>};
         } {
-            #echo {\n<ccf>  Total of $totalType aliases starting with $tmpType returned.        <088>};
+            #if {"$lib_mode" == "guild"} {
+                #format tmpType {%u} {$lib_guild};
+            } {
+                #format tmpType {%u} {$lib_type};
+            };
+            #echo {<ccf>  -------        $tmpType ALIASES       -------    <088>};
+            format_3kdblibrary {Alias} {Description};
+            #foreach {$lib_main[%*]} {n} {
+                format_3kdblibrary {$library3kdb_name[$n]} {$library3kdb_desc[$n]};
+            };
+            #echo {\n<ccf>  Total of &lib_main[] $tmpType aliases returned.        <088>};
+            #if {&lib_more[]} {
+                #echo {\n<ccf>  -------    ALSO WITH $tmpFind IN THE NAME    -------    <088>};
+                format_3kdblibrary {Alias} {Description};
+                #foreach {$lib_more[%*]} {n} {
+                    format_3kdblibrary {$library3kdb_name[$n]} {$library3kdb_desc[$n]};
+                };
+                #echo {\n<ccf>  Total of &lib_more[] more aliases with $tmpFind in the name.        <088>};
+            };
         };
     };
     #if {$tmpFlag} {
@@ -181,13 +235,24 @@
             format_3kdblibrary1 {     $library3kdb_name[$i]};
         };
     } {
-        dblib_mode {%1};
+        dblib_collect {%1};
+        #if {$lib_total} {
+            #var tmpFlag 0;
+        };
         format_3kdblibrary1 {Alias};
-        #loop 1 &library3kdb_name[] i {
-            dblib_hit {%1} {$i};
-            #if {$lib_hit} {
-                #var tmpFlag 0;
-                format_3kdblibrary1 {     $library3kdb_name[$i]};
+        #foreach {$lib_main[%*]} {n} {
+            format_3kdblibrary1 {     $library3kdb_name[$n]};
+        };
+        #if {"$lib_mode" == "name"} {
+            #foreach {$lib_more[%*]} {n} {
+                format_3kdblibrary1 {     $library3kdb_name[$n]};
+            };
+        };
+        #elseif {&lib_more[]} {
+            #format tmpFind {%u} {%1};
+            #echo {\n<ccf>  Also with $tmpFind in the name:<088>};
+            #foreach {$lib_more[%*]} {n} {
+                format_3kdblibrary1 {     $library3kdb_name[$n]};
             };
         };
     };
@@ -363,6 +428,8 @@
 .add_library {makering-white} {chaos} {make a white ring - requires axe/2 white seeds/terras hammer} {'makering-white'} {common/areas/misc_common.tin};
 .add_library {makering-green} {chaos} {make a green ring - requires axe/2 green seeds/terras hammer} {'makering-green'} {common/areas/misc_common.tin};
 .add_library {charmbracelet} {chaos} {view charm bracelet options} {'charmbracelet'} {common/areas/charms.tin};
+.add_library {charmcheck} {chaos} {Lucky's charms: which of the 8 you have and where the missing ones are} {'charmcheck'} {common/areas/charms.tin};
+.add_library {charmgive} {chaos} {Lucky's charms: at Lucky with all 8, unkeep and give them one at a time} {'charmgive / charmgive force'} {common/areas/charms.tin};
 .add_library {sewers-in} {chaos} {Chaos Sewers: go in through the bowl, find where you landed and walk to the sewers bot start room} {sewers-in / sewers-in stop} {common/areas/chaos_sewers.tin};
 
 #NOP -------------------------- Fantasy Aliases ----------------------------------;
@@ -468,8 +535,8 @@
 .add_library {su3} {guild} {switch support mech to assault electric & defend mech} {'su3'} {common/guilds/juggernaut/aliases.tin};
 .add_library {summonmech} {guild} {summon a new support mech & into assault fire} {'summonmech'} {common/guilds/juggernaut/aliases.tin};
 .add_library {sd} {guild} {switch support mech into defend mode} {'sd'} {common/guilds/juggernaut/aliases.tin};
-.add_library {jugg_report} {guild} {echo gxp and mount lock summary from tracked rounds} {'jugg_report'} {common/guilds/juggernaut/aliases.tin};
-.add_library {reset_tracking} {guild} {clear gxp vars and mount counters used by jugg report} {'reset_tracking'} {common/guilds/juggernaut/aliases.tin};
+.add_library {jugg_report} {guild} {echo gxp, mount locks, missiles fired, clan powers used and support and truck levels gained from tracked rounds} {'jugg_report'} {common/guilds/juggernaut/aliases.tin};
+.add_library {reset_tracking} {guild} {clear the gxp, mount and guild counts used by jugg_report} {'reset_tracking'} {common/guilds/juggernaut/aliases.tin};
 .add_library {support_defense} {guild} {preset support mech to armor repair defend then support reset status} {'support_defense'} {common/guilds/juggernaut/aliases.tin};
 .add_library {support_offense} {guild} {preset support mech to powerplant mount assault fire then reset status} {'support_offense'} {common/guilds/juggernaut/aliases.tin};
 .add_library {donateSupport} {guild} {parse juggs2 list and donate support type to low-stim online juggs} {donateSupport optional type word default airdrop} {common/guilds/juggernaut/aliases.tin};
@@ -543,9 +610,9 @@
 .add_library {check_chest} {guild} {necromancer chest check helper} {'check_chest'} {common/guilds/necromancer/aliases.tin};
 .add_library {power} {guild} {send mud power and parse levels into client tables} {'power'} {common/guilds/necromancer/aliases.tin};
 .add_library {powers} {guild} {send mud powers and parse levels into client tables} {'powers'} {common/guilds/necromancer/aliases.tin};
-.add_library {dsave_report} {guild} {death save report: kills that needed one vs not, NP and saves per mob} {'dsave_report'} {common/guilds/necromancer/3kdb.tin};
+.add_library {dsave_report} {guild} {death save report: kills that needed one vs not, NP and saves per mob. Saves on a mob that hasn't died (you died or left) show as not killed and never go to another mob} {'dsave_report'} {common/guilds/necromancer/3kdb.tin};
 .add_library {iprime_tracker} {guild} {invoke prime success/fail counts} {iprime_tracker or iprime_tracker reset} {common/guilds/necromancer/iprime_tracker.tin};
-.add_library {circle_tracker} {guild} {next circle % per round by attack, up to circle 59. Turn on with toggle circle_tracker} {circle_tracker or circle_tracker reset} {common/guilds/necromancer/circle_tracker.tin};
+.add_library {circle_tracker} {guild} {next circle % per round by attack, up to circle 59. Turn on with toggle circle_tracker. It turns itself off at tier I and up} {circle_tracker or circle_tracker reset} {common/guilds/necromancer/circle_tracker.tin};
 .add_library {recover} {misc} {recover, then a hidden score updates your saved score info and logs it if toggle rounds is on. Necros: also resets circle_tracker if on and sends parser off if toggle recover_parser_off is on} {recover} {common/aliases.tin};
 .add_library {comt} {guild} {switch invoke damage types with comtrance} {comt <damage type>} {common/guilds/necromancer/aliases.tin};
 .add_library {iprime} {guild} {invoke prime: takes a corpse (coffin, freezer, cooler, inventory) and guesses the word} {iprime, iprime <type>, iprime default <type>} {common/guilds/necromancer/iprime.tin};
@@ -722,8 +789,8 @@
 .add_library {gag-} {misc} {turn off one gag group by list name} {gag-minus then group name from gags output} {common/gags/gags.tin};
 .add_library {gag-all} {misc} {enable every gag group in the list} {'gag-all'} {common/gags/gags.tin};
 .add_library {gag-clear} {misc} {disable every gag group in the list} {'gag-clear'} {common/gags/gags.tin};
-.add_library {.gswap} {misc} {kill current guild and load new one - requires gswap vaf perk} {.gswap <guild>} {common/aliases.tin};
-.add_library {gswap} {misc} {swap guild in game, then load its scripts once the game confirms and save it for next login} {gswap <guild>} {startmenu.tin};
+.add_library {.gswap} {misc} {reload 3kdb's scripts for another guild without swapping in the game, and switch to that guild's saved strategies, mob kill actions and corpse actions. gswap runs it for you after a swap} {.gswap <guild>} {common/aliases.tin};
+.add_library {gswap} {misc} {swap guild in game (needs the gswap perk), then load its scripts once the game confirms and save it for next login. Strategies, mob kill actions and corpse actions are kept per guild. Reflexes, ktrig, panic and repeat are saved for the old guild before the swap and the new guild's set is sent after it} {gswap <guild>} {startmenu.tin};
 .add_library {prys_exit} {misc} {exit prysmyia room} {'prys_exit'} {common/areas/misc_common.tin};
 .add_library {dcup} {misc} {attacks mike/duplicates creature/touchs dove rune/attacks first mike} {'dcup'} {common/areas/hockey.tin};
 .add_library {beepon} {misc} {turn on terminal beep on events (toggle beep)} {'beepon'} {common/aliases.tin};

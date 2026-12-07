@@ -372,6 +372,7 @@
 };
 
 #NOP -- Normal Coffin;
+#NOP -- [FULL] on the line means the coffin holds all it can, so that count is its max;
 #action {%*An enchanted coffin (%d %*.$} {
 	#var inventory[coffin] 1;
 	#if $corpse_check {
@@ -379,6 +380,31 @@
 			#var corpses[coffin] %2;
 		};
 	};
+	#regex {%3} {[FULL]} {
+		#var corpses[coffin] %2;
+		#var corpses[coffin_max] %2;
+	};
+} {2};
+
+#NOP -- The Pinnacle Morgue's answers to donate coffin. Only corpses donated from the coffin count for coffin;
+#NOP -- upgrades. Cloned corpses (the Mask of Gemino Mortis copies) are refused and stay in the coffin, and;
+#NOP -- morgue_reply tells a donate trip what happened: accepted, refused (some stayed) or empty;
+#var morgue_reply {{accepted}{0}{refused}{0}{empty}{0}};
+#action {^The Mortician says: Your generous donation of %* corpse} {
+	#var morgue_reply[accepted] 1;
+	#var corpses[coffin] 0;
+	_update_corpse_string;
+} {2};
+#action {^The Mortician says: Hrm, perusing your coffin, I only see unsuitable} {
+	#var morgue_reply[refused] 1;
+} {2};
+#action {^The Mortician says: Sorry I can not accept %* of your corpses as they} {
+	#var morgue_reply[refused] 1;
+} {2};
+#action {^The Mortician says: But, your coffin is empty} {
+	#var morgue_reply[empty] 1;
+	#var corpses[coffin] 0;
+	_update_corpse_string;
 } {2};
 
 #NOP -- Coffin for Necromancers;

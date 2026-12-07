@@ -109,6 +109,7 @@
     envision rope trick;
     envision alarm;
     envision mouth;
+    envision corpsecion;
 };
     
 #nop vigilante boosts;
@@ -175,12 +176,24 @@
     #class {bag_gag} {kill};
     #class {bag_gag} {open};
     #gag {^You can not drop that.$};
+    #NOP -- the crafting corpse action's stash all and keep all component answer in the same burst as bag1;
+    #gag {^You don't have anything to store in the satchel!$};
+    #gag {^You keep all your components.$};
+    #NOP -- each item that doesn't fit, once per bag. gypsyid.tin's bags full count still sees them;
+    #gag {^%* is too heavy for %*.$};
+    #gag {^You can't put a lit Orb of Light in something!$};
+    #gag {^The food would spoil if stored too long.$};
+    #gag {^There are no bag %* here!$};
     #class {bag_gag} {close};
     #delay {bag_gag} {#class {bag_gag} {kill}} {4};
 };
 
 #NOP -- cycle bags;
 #alias {bag1} {
+    #NOP -- the shop run (shopsell.tin) is carrying things to the shops, a kill on the way mustn't bag them;
+    #if {&{jsl} && "$jsl[state]" == "sell"} {
+        #return;
+    };
     #NOP -- no bags (bagcount 0 or unset): #loop 0 1 would put all in bag 0 and bag 1, so do nothing;
     #format tmpBagCount {%d} $bagcount;
     #if {$tmpBagCount < 1} {
@@ -191,7 +204,7 @@
     #var bag1_active 1;
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
-    #loop $tmpBagCount 1 tmpBag {
+    #loop $tmpBagCount @bag_first{} tmpBag {
         put all in bag $tmpBag;
     };
     #NOP -- the "You put" line clears bagsFull and bag1_active in gypsyid.tin, one action per line;
@@ -203,7 +216,7 @@
         #return;
     };
     drop all;
-    #loop 1 $tmpBagCount tmpBag {
+    #loop @bag_first{} $tmpBagCount tmpBag {
         get all from bag $tmpBag;drop all;
     };
     #var bagsFull 0;
@@ -213,7 +226,7 @@
 #NOP -- donate all from each bag index down to 1 uses bagset count;
 #alias {bag3} {
     #format tmpBagCount {%d} $bagcount;
-    #loop $tmpBagCount 1 tmpBag {
+    #loop $tmpBagCount @bag_first{} tmpBag {
         donate all from bag $tmpBag;
     };
     #var bag1_active 0;
@@ -227,7 +240,7 @@
         #return;
     };
     #format tmpBagCount {%d} $bagcount;
-    #loop 1 $tmpBagCount tmpBag {
+    #loop @bag_first{} $tmpBagCount tmpBag {
         get %0 from bag $tmpBag;
     };
     keep %0;
@@ -255,16 +268,30 @@
 #NOP -- cdonate_glyph lets the mask action in actions.tin run cdonate2 once the glyph is done;
 #NOP -- equipped[mask] is cleared first so the wear messages in common/actions.tin show if the mask went on;
 #alias {cdonate1} {
+    #NOP -- run by hand in Duncan's room: take his total, then do it all 1 sw in the prep room and carry;
+    #NOP -- the corpses back to him from there. Auto donate already did both on its way;
+    #map get roomvnum cdonate_vnum;
+    #if {"$cdonate_vnum" == "$jdonate[crypt]"} {
+        .cdonate_lookup_before;
+        sw;
+    };
+    #NOP -- a new run: the counts add up over every cdonate3 in it, for one party chat line at the end;
+    #var cdonate_count {{handed}{0}{credited}{0}};
+    #var cdonate_run 1;
+    #var cdonate_finished 0;
     #var cdonate_glyph 1;
     #var cdonate_nomask 0;
     #var equipped[mask] 0;
     wrap all;
     maskon;
+    #var cdonate_mask_on 1;
     #send {!trace glyph};
     unkeep all preservation;drop all;
-    #if {$corpses[freezer] > 0} {#send {!deslab all}};
-    #if {$corpses[cooler] > 0} {#$corpses[cooler] uncooler corpse};
-    #delay {cdonate_lookup1} {#send {!lookup}} {10};
+    #NOP -- deslab all every time, it takes whatever is in the freezer even when the count is off;
+    #send {!deslab all};
+    #NOP -- the cooler count can be short, so one more uncooler gets a corpse it missed (or says it's empty);
+    #math cdonate_uncool {$corpses[cooler] + 1};
+    #$cdonate_uncool uncooler corpse;
     #delay {cdonate_maskcheck} {.cdonate_maskcheck} {3};
 };
 
@@ -279,25 +306,62 @@
     };
 };
 
+#NOP -- the mask splits the corpses a second or two after the glow, each one a line. cdonate3 starts 1.5;
+#NOP -- seconds after the last of them, or after 4 with nothing to split. The action is only there until then,;
+#NOP -- it beats the priority 2 one in common/actions.tin on that line, so it sets mask[active] the same way;
 #alias {cdonate2} {
     #send {!trace glyph};
-    #delay {cdonate_next} {cdonate3} {10};
+    #action {^${userCap}'s eyes glow bright green upon the fallen} {
+        #var mask[active] 1;
+        #delay {cdonate_next} {cdonate3} {1.5};
+    } {1};
+    #delay {cdonate_next} {cdonate3} {4};
 };
 
 #NOP -- each pass splits 25 corpses in two with preserve gemino, picks up the 50 halves (the carry limit);
 #NOP -- and stores them. Duncan counts each half as a full corpse. gemino needs remains, since plain gemino;
 #NOP -- only tries the first corpse and the halves land at the top. The Duncan actions in actions.tin send;
 #NOP -- the next pass only after his reply to the last store, and stop once the floor is empty or after;
-#NOP -- cdonate_max passes (20 x 25 = 500 corpses, donated as 1000);
+#NOP -- cdonate_max passes (20 x 25 = 500 corpses, donated as 1000). Loads kept whole take 50 a pass;
 #var cdonate_max 20;
+#var cdonate_ferry 0;
+#NOP -- cdonate_gemino: 2 smart (.cdonate_smart), 1 splits every corpse, 0 preserves them whole (the mask split only);
+#var cdonate_gemino 2;
 
 #alias {cdonate3} {
-    #if {"$cdonate_nomask" != "1"} {
+    #NOP -- auto donate (heartbeat.tin) waits for cdonate_finished;
+    #var cdonate_finished 0;
+    #undelay {cdonate_next};
+    #unaction {^${userCap}'s eyes glow bright green upon the fallen};
+    #NOP -- once per run, a retry after the mask came off would send maskoff again;
+    #if {"$cdonate_nomask" != "1" && "$cdonate_mask_on" == "1"} {
         maskoff;
+        #var cdonate_mask_on 0;
     };
     #var cdonate_pass 0;
+    #var cdonate_carryfail 0;
+    #NOP -- cdonate3 on its own starts a run, after cdonate1 or a retry it adds to the same counts;
+    #if {"$cdonate_run" != "1"} {
+        #var cdonate_count {{handed}{0}{credited}{0}};
+        #var cdonate_run 1;
+    };
+    #NOP -- in the prep room 1 sw of Duncan (jdonate[prep] in heartbeat.tin) each load is carried ne to him;
+    #NOP -- and the next pass starts back sw. Anywhere else it stores where you stand;
+    #map get roomvnum cdonate_vnum;
+    #if {"$cdonate_vnum" == "$jdonate[prep]"} {
+        #var cdonate_ferry 1;
+    } {
+        #var cdonate_ferry 0;
+    };
     #var cdonate_storing 1;
     .cdonate_pass;
+};
+
+#NOP -- Duncan's total before a run. The lookup action in actions.tin keeps it for the ptell at the end;
+#alias {.cdonate_lookup_before} {
+    #var cdonate_before {};
+    #var cdonate_lookup before;
+    #send {!lookup};
 };
 
 #NOP -- preserve uses ginseng and goldenrod. Running out partway would leave the rest of the corpses on the;
@@ -318,18 +382,51 @@
     #if {"$cdonate_reag_name" != ""} {
         #undelay {cdonate_watch};
         #var cdonate_storing 0;
+        #var cdonate_finished 1;
         #var cdonate_reag_stop 1;
         #echo {<ceb>cdonate3:<088> <faa>out of $cdonate_reag_name after $cdonate_pass passes, the rest of the corpses are on the floor.<088>};
         #if {"$jdonate[state]" != "storing"} {
-            #echo {<ceb>cdonate3:<088> topup, come back and run cdonate3 again to finish.};
+            #echo {<ceb>cdonate3:<088> topup, come back 1 sw of Duncan and run cdonate3 again to finish.};
         };
         #return;
     };
     #math cdonate_pass {$cdonate_pass + 1};
     #var cdonate_nocorpse 0;
     #var cdonate_nopres 0;
-    qtrance preserve gemino remains>25;
-    qtrance get preservation>50;
+    #var cdonate_getn 50;
+    #list cdonate_load clear;
+    #NOP -- the last pass couldn't carry every half, so pick those up first instead of splitting more;
+    #if {$cdonate_carryfail} {
+        #var cdonate_carryfail 0;
+        .cdonate_pass_carry;
+    };
+    #elseif {"$cdonate_gemino" == "2"} {
+        #NOP -- smart: look at the floor first, .cdonate_smart picks gemino or whole per mob once it is back;
+        #var room[updated] 0;
+        #var cdonate_looks 0;
+        look;
+        #delay {cdonate_look} {.cdonate_look_wait} {0.2};
+    };
+    #elseif {"$cdonate_gemino" == "1"} {
+        qtrance preserve gemino remains>25;
+        .cdonate_pass_carry;
+    };
+    #else {
+        qtrance preserve remains>50;
+        .cdonate_pass_carry;
+    };
+};
+
+#NOP -- pick up what was preserved, carry it to Duncan on a ferry run and store it;
+#alias {.cdonate_pass_carry} {
+    #if {$cdonate_getn > 0} {
+        qtrance get preservation>$cdonate_getn;
+    } {
+        #var cdonate_nopres 1;
+    };
+    #if {$cdonate_ferry} {
+        ne;
+    };
     unkeep all preservation;
     store all;
     #NOP -- if Duncan never answers, stop instead of waiting forever;
@@ -338,7 +435,151 @@
     } {10};
 };
 
-#NOP -- called by the Duncan ledger action after each store;
+#alias {.cdonate_look_wait} {
+    #if {!$room[updated] && $cdonate_looks < 15} {
+        #math cdonate_looks {$cdonate_looks + 1};
+        #delay {cdonate_look} {.cdonate_look_wait} {0.2};
+        #return;
+    };
+    .cdonate_smart;
+    .cdonate_pass_carry;
+};
+
+#NOP -- Smart gemino (cdonate_gemino 2). Duncan gives no credit for corpses below a freshness bar that goes;
+#NOP -- up with your tier, and halves are lower than the corpse they came from. Preserve can't pick a corpse;
+#NOP -- reliably, so each pass picks for the whole floor: split when the halves are worth more than the;
+#NOP -- corpses whole. A mob counts 2 x the share of its halves Duncan credited so far (2 when not seen yet,;
+#NOP -- to learn it), against 1 whole. The bar is learned from his replies (.cdonate_learn), per tier.;
+#NOP -- Nothing is saved, it is learned again after a reload;
+#alias {.cdonate_smart} {
+    #var cdonate_floor {};
+    #var cd_u 0;
+    #var cd_p 0;
+    #foreach {$room[items][%*]} {cd_it} {
+        #var cd_nm {$cd_it};
+        #var cd_n 1;
+        #regex {$cd_nm} {7B{[0-9]+}} {#var cd_n &1};
+        #replace cd_nm { \\x7B%*} {};
+        #replace cd_nm {.} {};
+        #var cd_name {};
+        #regex {$cd_nm} {{corpse|remains} of {.+}$} {#var cd_name {&2}};
+        #if {"$cd_name" == ""} {
+            #continue;
+        };
+        #format cd_name {%l} {$cd_name};
+        #if {"$cd_nm" == "%*a preserved,%*"} {
+            #math cd_p {$cd_p + $cd_n};
+        } {
+            #math cdonate_floor[$cd_name] {$cdonate_floor[$cd_name] + $cd_n};
+            #math cd_u {$cd_u + $cd_n};
+        };
+    };
+    #if {$cd_u == 0} {
+        #var cdonate_nocorpse 1;
+        #math cdonate_getn {@min{$cd_p;50}};
+        #return;
+    };
+    #NOP -- worth in halves (x100 to keep it whole numbers) against worth whole;
+    #var cd_gem 0;
+    #foreach {*cdonate_floor[]} {cd_name} {
+        #math cd_gem {$cd_gem + $cdonate_floor[$cd_name] * @cdonate_gem_worth{$cd_name}};
+    };
+    #math cd_n {@min{$cd_u;25}};
+    #if {$cd_gem > $cd_u * 100} {
+        qtrance preserve gemino remains>$cd_n;
+        #math cdonate_getn {@min{$cd_n * 2 + $cd_p;50}};
+    } {
+        #NOP -- whole corpses are 1 item each, so fill the 50 load instead of stopping at 25;
+        #math cd_n {@min{$cd_u;50 - $cd_p}};
+        #if {$cd_n > 0} {
+            qtrance preserve remains>$cd_n;
+        };
+        #math cdonate_getn {@min{$cd_n + $cd_p;50}};
+    };
+};
+
+#NOP -- what splitting one corpse of this mob is worth, x100: 200 times the share of its halves credited,;
+#NOP -- 200 when none seen yet;
+#function {cdonate_gem_worth} {
+    #var result 200;
+    #var cd_tot 0;
+    #var cd_good 0;
+    #foreach {*cdonate_half[%1][]} {cd_r} {
+        #math cd_tot {$cd_tot + $cdonate_half[%1][$cd_r]};
+        #if {@cdonate_good{$cd_r}} {
+            #math cd_good {$cd_good + $cdonate_half[%1][$cd_r]};
+        };
+    };
+    #if {$cd_tot > 0} {
+        #math result {200 * $cd_good / $cd_tot};
+    };
+};
+
+#NOP -- freshness bar to a rank, plus 10 so ranks sort as text: (|----) 11 up to (----|) 15, then the;
+#NOP -- star bars (----*) 16 up to (*****) 20, and [*****] 21;
+#function {cdonate_rank} {
+    #var cd_bar {%1};
+    #var cd_stars {%1};
+    #replace cd_stars {-} {};
+    #replace cd_stars {|} {};
+    #replace cd_stars {(} {};
+    #replace cd_stars {)} {};
+    #format cd_len {%L} {$cd_stars};
+    #if {"$cd_bar" == "[%*"} {
+        #var result 21;
+    };
+    #elseif {$cd_len > 0} {
+        #math result {15 + $cd_len};
+    };
+    #else {
+        #var cd_dash {};
+        #regex {$cd_bar} {{-*}|} {#var cd_dash {&1}};
+        #format cd_len {%L} {$cd_dash};
+        #math result {11 + $cd_len};
+    };
+};
+
+#NOP -- 1 if Duncan credits this rank at your tier: at or above the lowest rank he credited, 0 at or;
+#NOP -- below the highest he gave nothing for, 1 while it is still unknown;
+#var cdonate_cut {{tier}{}{good}{99}{bad}{0}};
+#function {cdonate_good} {
+    #if {%1 >= $cdonate_cut[good]} {
+        #var result 1;
+    };
+    #elseif {%1 <= $cdonate_cut[bad]} {
+        #var result 0;
+    };
+    #else {
+        #var result 1;
+    };
+};
+
+#NOP -- called with what Duncan credited for the load just stored. The load's ranks sorted low to high:;
+#NOP -- he credits the top ones, so the lowest credited and the highest not credited set the cut;
+#alias {.cdonate_learn} {
+    #if {"$my[score][circle]" != "$cdonate_cut[tier]"} {
+        #var cdonate_cut {{tier}{$my[score][circle]}{good}{99}{bad}{0}};
+    };
+    #var cd_k &cdonate_load[];
+    #if {$cd_k == 0} {
+        #return;
+    };
+    #list cdonate_load sort;
+    #math cd_top {$cd_k - %1};
+    #if {%1 > 0} {
+        #math cd_at {$cd_top + 1};
+        #if {$cdonate_load[$cd_at] < $cdonate_cut[good]} {
+            #var cdonate_cut[good] $cdonate_load[$cd_at];
+        };
+    };
+    #if {$cd_top > 0} {
+        #if {$cdonate_load[$cd_top] > $cdonate_cut[bad]} {
+            #var cdonate_cut[bad] $cdonate_load[$cd_top];
+        };
+    };
+};
+
+#NOP -- called by the Duncan actions in actions.tin after each store, credited or not;
 #alias {.cdonate_pass_end} {
     #if {$cdonate_nocorpse && $cdonate_nopres} {
         .cdonate_done {floor clear after $cdonate_pass passes};
@@ -347,6 +588,9 @@
         .cdonate_done {stopped at the $cdonate_max pass limit};
     };
     #else {
+        #if {$cdonate_ferry} {
+            sw;
+        };
         .cdonate_pass;
     };
 };
@@ -354,8 +598,18 @@
 #alias {.cdonate_done} {
     #undelay {cdonate_watch};
     #var cdonate_storing 0;
-    #echo {<ceb>cdonate3:<088> %1};
-    #NOP -- cdonate_lookup lets the Duncan action in actions.tin ptell the total;
+    #var cdonate_finished 1;
+    #math cdonate_nogood {$cdonate_count[handed] - $cdonate_count[credited]};
+    #echo {<ceb>cdonate3:<088> %1. $cdonate_count[handed] handed in, $cdonate_count[credited] credited, $cdonate_nogood no good (too small).};
+    #NOP -- auto donate checks the prep room floor first and may run cdonate3 again, then calls .cdonate_final;
+    #if {"$jdonate[state]" == "storing"} {
+        #return;
+    };
+    .cdonate_final;
+};
+
+#NOP -- the one party chat line for a run: Duncan's total (the lookup action in actions.tin sends it);
+#alias {.cdonate_final} {
     #var cdonate_lookup 1;
     #send {!lookup};
 };
@@ -415,6 +669,23 @@
     #NOP -- jtoggle.tin saves the switches;
     #if {&{jt_list}} {
         .jt_save {reagents};
+    };
+};
+
+#NOP -- shop run on/off: bags full trips during a bot sell at the shops after the gypsy, see shopsell.tin;
+#alias {ashopon} {
+    #var jdonate[shop_on] 1;
+    #echo {<ceb>Shop:<088> on, full bags go to the gypsy, then are sold at the best shops instead of the necro box.};
+    #if {&{jt_list}} {
+        .jt_save {shop};
+    };
+};
+
+#alias {ashopoff} {
+    #var jdonate[shop_on] 0;
+    #echo {<ceb>Shop:<088> off, full bags go to the gypsy and the necro box.};
+    #if {&{jt_list}} {
+        .jt_save {shop};
     };
 };
 
@@ -479,14 +750,83 @@
     #echo {<ceb>Auto donate:<088> <faa>The mask stays on and corpses already dropped stay on the ground. Auto donate is still on (adonateoff to turn it off).<088>};
     #var jdonate[state] idle;
     #var jdonate[wait] 0;
+    #var jdonate[manual] 0;
+    #var jdonate[had_bot] 1;
     #var cdonate_glyph 0;
     #var cdonate_lookup 0;
     #var cdonate_storing 0;
+    #var cdonate_run 0;
+    #unaction {^${userCap}'s eyes glow bright green upon the fallen};
     #undelay {cdonate_lookup1};
     #undelay {cdonate_next};
     #undelay {cdonate_maskcheck};
     #undelay {cdonate_watch};
     .stop;
+};
+
+#NOP -- Trips by hand: the same trip the bot would take when storage, coins or bags are full, but now, and;
+#NOP -- whatever adonate, acoins or agypsy are set to. A running bot is paused and goes on where it stopped;
+#NOP -- afterwards. With no bot you end back where you started. The trips themselves are in heartbeat.tin;
+#alias {donatenow} {
+    #if {"$corpses[freezer]" == "0" && "$corpses[cooler]" == "0" && "$corpses[inventory]" == "0"} {
+        .jdonate_echo {<faa>no corpses in the freezer, the cooler or your inventory, nothing to donate.<088>};
+        #return;
+    };
+    .jdonate_now {corpses};
+};
+
+#alias {gypsynow} {
+    #if {"$bagcount" == "" || "$bagcount" == "0" || "$bagcount" == "\$bagcount"} {
+        .jdonate_echo {<faa>set your bag count first with bagset <number>.<088>};
+        #return;
+    };
+    .jdonate_now {gypsy};
+};
+
+#alias {banknow} {
+    .jdonate_now {coins};
+};
+
+#NOP -- morgue trip on/off, the run itself is in morgue.tin. Turning it off mid trip stops it there, bot still paused;
+#alias {amorgueon} {
+    #var jdonate[morgue_on] 1;
+    #echo {<ceb>Morgue:<088> on, full corpse storage during a bot goes to the morgue instead of Duncan.};
+    #if {&{jt_list}} {
+        .jt_save {morgue};
+    };
+};
+
+#alias {amorgueoff} {
+    #var jdonate[morgue_on] 0;
+    #if {"$jdonate[kind]" == "morgue" && "$jdonate[state]" != "idle"} {
+        #undelay {jmorg_wait};
+        #var gid[state] idle;
+        .jdonate_abort {turned off};
+    } {
+        #echo {<ceb>Morgue:<088> off};
+    };
+    #if {&{jt_list}} {
+        .jt_save {morgue};
+    };
+};
+
+#NOP -- donate the coffin, freezer and cooler at the morgue now, keeping jmorg[keep] corpses in the coffin;
+#alias {morguenow} {
+    #if {"$inventory[coffin]" != "1"} {
+        #echo {<ceb>Morgue:<088> <faa>no coffin, the morgue only counts corpses donated from one.<088>};
+        #return;
+    };
+    .jdonate_now {morgue};
+};
+
+#alias {morgue-stop} {
+    #if {"$jdonate[kind]" != "morgue" || "$jdonate[state]" == "idle"} {
+        #echo {<ceb>Morgue:<088> not running.};
+        #return;
+    };
+    #undelay {jmorg_wait};
+    #var gid[state] idle;
+    .jdonate_abort {stopped by hand};
 };
 
 #nop -- mask aliases;
@@ -558,7 +898,7 @@
     #var jesse_strat full;
     strategy-clear;
     strategy call;
-    strategy spark_prime;
+    strategy illume;
     strategy iprime;
     strategy ug;
     strategy soulbind;
@@ -569,7 +909,7 @@
     #var jesse_strat party;
     strategy-clear;
     strategy call;
-    strategy spark_prime;
+    strategy illume;
     strategy iprime;
     strategy bloodarc;
 };
@@ -623,6 +963,10 @@
 #NOP -- isn't the sewers starts, so the strategy stays as it is;
 #alias {.mycorpsetrig_list} {
     #var jesse_trigset normal;
+    #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
+    #if {"$jparty_mode" == "1"} {
+        _jparty_default;
+    };
     corpsetrig-clear;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
@@ -638,16 +982,21 @@
 
 #alias {mycorpsetrig-party} {
     #var jesse_trigset party;
+    _jparty_off;
     corpsetrig-clear;
     corpsetrig+ ted;
     mystrategy-party;
 };
 
 #NOP -- corpsetrig for donate areas: the mycorpsetrig actions with ted, then bag1 bags the loot for the necro box.;
-#NOP -- Strategy call and spark_prime only;
+#NOP -- Strategy call and illume only;
 #alias {mycorpsetrig-donates} {
     .mycorpsetrig_list;
     #var jesse_trigset donate;
+    #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
+    #if {"$jparty_mode" == "1"} {
+        _jparty_default;
+    };
     corpsetrig+ bag1;
     corpsetrig+ bag1;
     .bag1_nobags;
@@ -655,12 +1004,16 @@
     #var jesse_strat donate;
     strategy-clear;
     strategy call;
-    strategy spark_prime;
+    strategy illume;
 };
 
 #NOP -- corpsetrig for sewers: grabs only listed ground loot instead of getAll;
 #alias {mycorpsetrig-sewers} {
     #var jesse_trigset sewers;
+    #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
+    #if {"$jparty_mode" == "1"} {
+        _jparty_default;
+    };
     corpsetrig-clear;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
@@ -679,7 +1032,7 @@
     #var jesse_strat sewers;
     strategy-clear;
     strategy call;
-    strategy spark_prime;
+    strategy illume;
 };
 
 #alias {corpseoff} {
@@ -723,7 +1076,7 @@
 };
 
 #NOP -- challenge all mobs in arena;
-#alias {challenge_all} {
+#alias {challenge_beloch} {
     challenge grundar;
     challenge sholan;
     challenge crae;
@@ -797,17 +1150,18 @@
 
 #alias {amy5} {crack;u;n;u;n;u;s;s;sw;se;s;w;d;s;s;s;sw;w;n};
 
-#NOP -- Add catacombs, pol and the chaos bots to the bot cycle;
+#NOP -- Add catacombs, murus1, pol and the chaos bots to the bot cycle;
 #alias {jcycle}
 {
     bcy+ catacombs;
     bcy+ catacombs2;
+    bcy+ murus1;
     bcy+ pol;
     bcy+ pol2;
     bcy+ pol3;
-    bcy+ sewers;
     bcy+ land;
     bcy+ land2;
+    bcy+ sewers;
     nextarea;
 };
 
@@ -901,9 +1255,9 @@
 
 #NOP -- corpses;
 #list jesse3kdb add {{{name} {mycorpsetrig} {type} {corpses} {desc} {Default corpsetrig}}};
-#list jesse3kdb add {{{name} {mycorpsetrig-party} {type} {corpses} {desc} {Corpsetrig for partying}}};
+#list jesse3kdb add {{{name} {mycorpsetrig-party} {type} {corpses} {desc} {Corpsetrig for partying. Turns off the corpse, morgue, shop, gypsy, coins and reagent trips until the party ends or you pick another corpsetrig, then they are back as jtoggle has them. A bot started while still in the party keeps it}}};
 #list jesse3kdb add {{{name} {mycorpsetrig-sewers} {type} {corpses} {desc} {Corpsetrig for sewers}}};
-#list jesse3kdb add {{{name} {mycorpsetrig-donates} {type} {corpses} {desc} {Corpsetrig for donate areas: bags the loot, strategy call and spark_prime}}};
+#list jesse3kdb add {{{name} {mycorpsetrig-donates} {type} {corpses} {desc} {Corpsetrig for donate areas: bags the loot, strategy call and illume}}};
 #list jesse3kdb add {{{name} {corpseoff} {type} {corpses} {desc} {Turn corpsetrig off}}};
 #list jesse3kdb add {{{name} {corpseon} {type} {corpses} {desc} {Turn corpsetrig on}}};
 #list jesse3kdb add {{{name} {corpseclear} {type} {corpses} {desc} {Clear corpsetrig settings}}};
@@ -911,12 +1265,24 @@
 #list jesse3kdb add {{{name} {pr} {type} {corpses} {desc} {Preserve up to 50 remains}}};
 #list jesse3kdb add {{{name} {pg} {type} {corpses} {desc} {Preserve up to 50 remains and pick up the preservations}}};
 #list jesse3kdb add {{{name} {pg2} {type} {corpses} {desc} {pg, then store all the preservations}}};
-#list jesse3kdb add {{{name} {cdonate1} {type} {corpses} {desc} {Duncan donate 1: wrap all, mask on, trace glyph, drop all corpses, cdonate2 runs when the mask glows (no mask: skips the glyph and runs cdonate3)}}};
+#list jesse3kdb add {{{name} {cdonate1} {type} {corpses} {desc} {Duncan donate 1: run in Duncan's room or 1 sw of it. Takes his total, then 1 sw: wrap all, mask on, trace glyph, drop all corpses, cdonate2 runs when the mask glows (no mask: skips the glyph and runs cdonate3)}}};
 #list jesse3kdb add {{{name} {cdonate2} {type} {corpses} {desc} {Duncan donate 2: trace glyph back, then cdonate3}}};
-#list jesse3kdb add {{{name} {cdonate3} {type} {corpses} {desc} {Duncan donate 3: mask off (if worn), store 50 at a time until the floor is clear (up to 500)}}};
+#list jesse3kdb add {{{name} {cdonate3} {type} {corpses} {desc} {Duncan donate 3: mask off (if worn), preserve the floor (smart gemino splits only mobs whose halves Duncan credits), carry each load ne to Duncan, store, back sw, until the floor is clear. Party chat gets his total, the change and how many were credited or no good}}};
 #list jesse3kdb add {{{name} {adonateon} {type} {corpses} {desc} {Auto donate on: bot pauses and donates when coffin plus freezer and/or cooler are full, or your inventory is full of corpses}}};
 #list jesse3kdb add {{{name} {adonateoff} {type} {corpses} {desc} {Auto donate off, stops a run in progress}}};
 #list jesse3kdb add {{{name} {adonateabort} {type} {corpses} {desc} {Abort auto donate: stop the run, cdonate delays and the bot (.stop)}}};
+#list jesse3kdb add {{{name} {donatenow} {type} {corpses} {desc} {Donate corpses now, like auto donate: pauses a running bot, goes to Duncan, donates the freezer, cooler and carried corpses, then back (bot resumes). Works with auto donate off and with no bot}}};
+#list jesse3kdb add {{{name} {amorgueon} {type} {corpses} {desc} {Morgue trip on: full corpse storage during a bot goes to the Pinnacle Morgue instead of Duncan, keeping 10 corpses in the coffin}}};
+#list jesse3kdb add {{{name} {amorgueoff} {type} {corpses} {desc} {Morgue trip off (the default), stops a trip in progress}}};
+#list jesse3kdb add {{{name} {shopsell} {type} {misc} {desc} {Shop run now: the gypsy identifies the bags, then everything is sold at the best shops in loads, one echo and ptell with the coins. A running bot is paused and resumed. shopsell stop stops it}}};
+#list jesse3kdb add {{{name} {earned} {type} {misc} {desc} {Coins made this boot from mobs (gold divvy) and selling to shops, with the rate an hour. earned reset starts over}}};
+#list jesse3kdb add {{{name} {shopnow} {type} {misc} {desc} {Same as shopsell: shop run now, shopnow stop stops it}}};
+#list jesse3kdb add {{{name} {ashopon} {type} {misc} {desc} {Bags full trips during a bot go to the gypsy and then the shops instead of the necro box (default off)}}};
+#list jesse3kdb add {{{name} {ashopoff} {type} {misc} {desc} {Bags full trips go to the gypsy and the necro box}}};
+#list jesse3kdb add {{{name} {morguenow} {type} {corpses} {desc} {Morgue trip now: pauses a running bot, donates the coffin, freezer and cooler at the morgue keeping 10 in the coffin, then back}}};
+#list jesse3kdb add {{{name} {morgue-stop} {type} {corpses} {desc} {Stop a morgue trip, the bot stays paused}}};
+#list jesse3kdb add {{{name} {gypsynow} {type} {misc} {desc} {Gypsy trip now, like auto gypsy: pauses a running bot, gypsyid (bank if short), donate the bags at the necro box, then back (bot resumes). Works with auto gypsy off and with no bot}}};
+#list jesse3kdb add {{{name} {banknow} {type} {misc} {desc} {Bank trip now, like auto coins: pauses a running bot, deposits down to 50k, then back (bot resumes). Works with auto coins off and with no bot}}};
 #list jesse3kdb add {{{name} {agypsyon} {type} {misc} {desc} {Auto gypsy on: when the bags are full during a bot, gypsyid, necro box, then back}}};
 #list jesse3kdb add {{{name} {agypsyoff} {type} {misc} {desc} {Auto gypsy off, stops a trip in progress}}};
 #list jesse3kdb add {{{name} {areagon} {type} {misc} {desc} {Auto reagents on: when a reagent runs out during a bot, topup at necro_reagent, then back}}};
@@ -960,13 +1326,15 @@
 #list jesse3kdb add {{{name} {bagcount} {type} {misc} {desc} {Count your bags and bagset the total (drops, gets and keeps the satchel first)}}};
 #list jesse3kdb add {{{name} {abagson} {type} {misc} {desc} {Bag count at login on}}};
 #list jesse3kdb add {{{name} {abagsoff} {type} {misc} {desc} {Bag count at login off}}};
-#list jesse3kdb add {{{name} {healtrack} {type} {misc} {desc} {Heal tracker: HP/SP/NP from each heal and NP per corpse size, healtrack reset}}};
+#list jesse3kdb add {{{name} {healtrack} {type} {misc} {desc} {Heal tracker, runs all session: what each heal, dream, death save and corpse size gives in HP/SP/NP, plain rounds, NP regen and best single round. healtrack reset clears it, healtrack start <min> runs for a time, healtrack stop}}};
 #list jesse3kdb add {{{name} {asmuggleon} {type} {misc} {desc} {Smuggle world drops and artifacts when picked up}}};
 #list jesse3kdb add {{{name} {asmuggleoff} {type} {misc} {desc} {Stop smuggling world drops and artifacts}}};
+#list jesse3kdb add {{{name} {aillumeon} {type} {misc} {desc} {Use up spare glamors with illume before repower}}};
+#list jesse3kdb add {{{name} {aillumeoff} {type} {misc} {desc} {Illume only by the strategy, not before repower}}};
 
 #NOP -- areas;
 #list jesse3kdb add {{{name} {pryout} {type} {areas} {desc} {Exit Prysmyia room}}};
-#list jesse3kdb add {{{name} {challenge_all} {type} {areas} {desc} {Challenge all arena mobs, beloch too}}};
+#list jesse3kdb add {{{name} {challenge_beloch} {type} {areas} {desc} {Challenge all arena mobs, beloch too}}};
 #list jesse3kdb add {{{name} {arena_kill_all} {type} {areas} {desc} {Kill all arena mobs, beloch too}}};
 #list jesse3kdb add {{{name} {arena_kill_all2} {type} {areas} {desc} {Kill all arena mobs except beloch}}};
 #list jesse3kdb add {{{name} {belochboton} {type} {areas} {desc} {Beloch bot on}}};
@@ -977,7 +1345,7 @@
 #list jesse3kdb add {{{name} {amy3} {type} {areas} {desc} {Freeway bear (amy): walk part 3}}};
 #list jesse3kdb add {{{name} {amy4} {type} {areas} {desc} {Freeway bear (amy): smash the grate, squeeze through, pry the crack}}};
 #list jesse3kdb add {{{name} {amy5} {type} {areas} {desc} {Freeway bear (amy): go through the crack and walk the last part}}};
-#list jesse3kdb add {{{name} {jcycle} {type} {areas} {desc} {Bot cycle add: catacombs, catacombs2, pol, pol2, pol3, sewers, land, land2}}};
+#list jesse3kdb add {{{name} {jcycle} {type} {areas} {desc} {Bot cycle add: catacombs, catacombs2, murus1, pol, pol2, pol3, sewers, land, land2}}};
 
 #nop -- guild;
 #list jesse3kdb add {{{name} {reup} {type} {guild} {desc} {after dying you need to re envision your globes til tier 3}}};
@@ -992,8 +1360,16 @@
 #NOP -- bagcount: count the bags and bagset, see bagcount.tin;
 #read chars/$user/bagcount.tin;
 
-#NOP -- healtrack: what each heal gives and the NP per absorbed corpse, see healtrack.tin;
+#NOP -- morgue trip, see morgue.tin;
+#read chars/$user/morgue.tin;
+#NOP -- shop run (shopsell, ashopon), see shopsell.tin;
+#read chars/$user/shopsell.tin;
+
+#NOP -- healtrack: what each heal, dream and death save gives, NP per corpse size and the best round, see healtrack.tin;
 #read chars/$user/healtrack.tin;
 
 #NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
 #read chars/$user/smuggle.tin;
+
+#NOP -- earned: coins made this boot from mobs and selling, see cointrack.tin;
+#read chars/$user/cointrack.tin;

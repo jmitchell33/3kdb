@@ -286,11 +286,23 @@
     #class {bag_gag} {kill};
     #class {bag_gag} {open};
     #gag {^You can not drop that.$};
+    #NOP -- the crafting corpse action's stash all and keep all component answer in the same burst as bag1;
+    #gag {^You don't have anything to store in the satchel!$};
+    #gag {^You keep all your components.$};
+    #NOP -- each item that doesn't fit, once per bag. gypsyid.tin's bags full count still sees them;
+    #gag {^%* is too heavy for %*.$};
+    #gag {^You can't put a lit Orb of Light in something!$};
+    #gag {^The food would spoil if stored too long.$};
+    #gag {^There are no bag %* here!$};
     #class {bag_gag} {close};
     #delay {bag_gag} {#class {bag_gag} {kill}} {4};
 };
 
 #alias {bag1} {
+    #NOP -- ident sell (ident.tin) is carrying things to the shops, a kill on the way mustn't bag them;
+    #if {&{bid} && "$bid[state]" == "sell"} {
+        #return;
+    };
     #NOP -- no bags (bagcount 0 or unset): #loop 0 1 would put all in bag 0 and bag 1, so do nothing;
     #format tmpBagCount {%d} $bagcount;
     #if {$tmpBagCount < 1} {
@@ -301,10 +313,37 @@
     #var bag1_active 1;
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
-    #loop $tmpBagCount 1 tmpBag {
+    #loop $tmpBagCount @bag_first{} tmpBag {
         put all in bag $tmpBag;
     };
     #NOP -- the "You put" line clears bagsFull and bag1_active in gypsyid.tin, one action per line;
+};
+
+#NOP -- bagget <item>: get <item> out of every bag (bagset count) and keep it, so the bag1 corpsetrig doesn't;
+#NOP -- put it back after the next kill. A bag without one just says so. unkeep <item> to let it go again;
+#alias {bagget} {
+    #if {"%0" == ""} {
+        #echo {<faa>Usage: bagget <item>, e.g. bagget silver flask<088>};
+        #return;
+    };
+    #format tmpBagCount {%d} $bagcount;
+    #loop @bag_first{} $tmpBagCount tmpBag {
+        get %0 from bag $tmpBag;
+    };
+    keep %0;
+};
+
+#NOP -- bpocket: put all in the deep pocket (the pPocket corpse action, badger's way). Not while ident sell carries;
+#NOP -- things to the shops, and not with no pocket up. deep pocket, so the pocket watch is never the one;
+#alias {bpocket} {
+    #if {&{bid} && "$bid[state]" == "sell"} {
+        #return;
+    };
+    #if {"$deeppocket" != "1"} {
+        #return;
+    };
+    .bag_gag;
+    put all in deep pocket;
 };
 
 #alias {bag2} {
@@ -313,7 +352,7 @@
         #return;
     };
     drop all;
-    #loop 1 $tmpBagCount tmpBag {
+    #loop @bag_first{} $tmpBagCount tmpBag {
         get all from bag $tmpBag;drop all;
     };
     #var bagsFull 0;
@@ -321,6 +360,85 @@
 };
 
 #NOP -- mage box trip, see heartbeat.tin. aboxon and aboxoff turn the bot trip on and off;
+#NOP -- ident and gypsy pick how the mage box trip identifies, only one is on at a time (ident.tin);
+#alias {aidenton}
+{
+    #var bident_on 1;
+    #var bgypsy_on 0;
+    #echo {<ceb>Ident:<088> on, the mage box trip identifies the bags first. Gypsy is off.};
+    #if {&{bt_list}} {
+        .bt_save {ident};
+        .bt_save {gypsy};
+    };
+};
+
+#alias {aidentoff}
+{
+    #var bident_on 0;
+    #echo {<ceb>Ident:<088> off.};
+    #if {&{bt_list}} {
+        .bt_save {ident};
+    };
+};
+
+#alias {agypsyon}
+{
+    #var bgypsy_on 1;
+    #var bident_on 0;
+    #echo {<ceb>Gypsy:<088> on, the mage box trip goes through gypsyid first. Ident is off.};
+    #if {&{bt_list}} {
+        .bt_save {gypsy};
+        .bt_save {ident};
+    };
+};
+
+#alias {agypsyoff}
+{
+    #var bgypsy_on 0;
+    #echo {<ceb>Gypsy:<088> off.};
+    #if {&{bt_list}} {
+        .bt_save {gypsy};
+    };
+};
+
+#NOP -- the shop trip during a bot (heartbeat.tin, ident sell in ident.tin), off by default;
+#alias {ashopon}
+{
+    #var bshop_on 1;
+    #echo {<ceb>Shop:<088> on, during a bot full bags are identified and sold at the best shops instead of the mage box.};
+    #if {&{bt_list}} {
+        .bt_save {shop};
+    };
+};
+
+#alias {ashopoff}
+{
+    #var bshop_on 0;
+    #echo {<ceb>Shop:<088> off, full bags go to the mage box.};
+    #if {&{bt_list}} {
+        .bt_save {shop};
+    };
+};
+
+#NOP -- the bank trip during a bot (heartbeat.tin, bbank), on by default;
+#alias {abankon}
+{
+    #var bbank[on] 1;
+    #echo {<ceb>Bank:<088> on, during a bot 750k or more deposits down to 130k, under 100k withdraws up to 130k.};
+    #if {&{bt_list}} {
+        .bt_save {bank};
+    };
+};
+
+#alias {abankoff}
+{
+    #var bbank[on] 0;
+    #echo {<ceb>Bank:<088> off.};
+    #if {&{bt_list}} {
+        .bt_save {bank};
+    };
+};
+
 #alias {aboxon}
 {
     #var bbox[on] 1;
@@ -341,38 +459,17 @@
     };
 };
 
-#NOP -- magebox: donate the bags now. With a bot walking it is the bot trip (pause, donate, back, resume),;
-#NOP -- otherwise it walks there, donates and stays;
+#NOP -- magebox: donate the bags now, whatever aboxon/aboxoff say. With a bot running (paused or not) it is the;
+#NOP -- bot trip (pause, wait out the fight, donate, back, resume), otherwise it walks there, donates and stays.;
+#NOP -- banknow is the same trip to the bank: deposit down to 130k, or withdraw up to it under 100k. Both are in heartbeat.tin (.bbox_now);
 #alias {magebox}
 {
-    #if {"$bbox[state]" != "idle"}
-    {
-        #echo {<ceb>Mage box:<088> already running ($bbox[state]).};
-        #return;
-    };
-    #if {"$gid[state]" != "idle"}
-    {
-        #echo {<ceb>Mage box:<088> <faa>gypsyid is running, try again after.<088>};
-        #return;
-    };
-    #if {"$bagcount" == "" || "$bagcount" == "0" || "$bagcount" == "\$bagcount"}
-    {
-        #echo {<ceb>Mage box:<088> <faa>set your bag count first with bagset <number>.<088>};
-        #return;
-    };
-    #if {"$bot[active]" == "1" && "$bot[paused]" != "1"}
-    {
-        #var bbox[manual] 0;
-        .bbox_start;
-        #return;
-    };
-    #if {"$incombat" == "1"}
-    {
-        #echo {<ceb>Mage box:<088> <faa>finish the fight first.<088>};
-        #return;
-    };
-    #var bbox[manual] 1;
-    .bbox_go;
+    .bbox_now {box};
+};
+
+#alias {banknow}
+{
+    .bbox_now {bank};
 };
 
 #alias {magebox-stop}
@@ -383,6 +480,67 @@
         #return;
     };
     .bbox_abort {stopped by you};
+};
+
+#NOP -- morgue trip, see morgue.tin. amorgueon and amorgueoff turn the bot trip on and off (off by default);
+#alias {amorgueon}
+{
+    #var bmorgue_on 1;
+    #echo {<ceb>Morgue:<088> on, full corpse storage during a bot goes to the morgue.};
+    #NOP -- btoggle.tin saves the switches;
+    #if {&{bt_list}} {
+        .bt_save {morgue};
+    };
+};
+
+#alias {amorgueoff}
+{
+    #var bmorgue_on 0;
+    #echo {<ceb>Morgue:<088> off.};
+    #NOP -- btoggle.tin saves the switches;
+    #if {&{bt_list}} {
+        .bt_save {morgue};
+    };
+};
+
+#NOP -- morguenow: donate the corpses at the morgue now, whatever amorgueon/amorgueoff say. Same as magebox:;
+#NOP -- a running bot is paused and resumed after, without one it walks there, donates and stays;
+#alias {morguenow}
+{
+    .bbox_now {morgue};
+};
+
+#alias {morgue-stop}
+{
+    #if {"$bbox[state]" == "idle"}
+    {
+        #echo {<ceb>Morgue:<088> not running.};
+        #return;
+    };
+    .bbox_abort {stopped by you};
+};
+
+#NOP -- shopnow: sell the bags at the shops now, whatever ashopon/ashopoff say. Same as ident sell, it is the;
+#NOP -- heartbeat shop trip (.bbox_now), a running bot is paused and resumed after. shopnow stop stops it;
+#alias {shopnow}
+{
+    #if {"%1" == "stop"}
+    {
+        #if {&{bid} && "$bid[state]" == "sell"}
+        {
+            #NOP -- the heartbeat sees ident idle and stops the trip;
+            .bid_stop {shopnow stop};
+            #return;
+        };
+        #if {"$bbox[state]" == "idle"}
+        {
+            #echo {<ceb>Shop:<088> not running.};
+            #return;
+        };
+        .bbox_abort {stopped by you};
+        #return;
+    };
+    .bbox_now {shop};
 };
 
 #NOP -- forest of charms;
@@ -651,39 +809,7 @@ _mantle_cmd;
     #10 {cast remove greater contingency as 1};
 };
 
-#NOP -- mage identify;
-#alias {id} {
-    cast identify on %0 1;
-    cast identify on %0 2;
-    cast identify on %0 3;
-    cast identify on %0 4;
-    cast identify on %0 5;
-    cast identify on %0 6;
-    cast identify on %0 7;
-    cast identify on %0 8;
-    cast identify on %0 9;
-    cast identify on %0 10;
-    cast identify on %0 11;
-    cast identify on %0 12;
-    cast identify on %0 13;
-    cast identify on %0 14;
-    cast identify on %0 15;
-    cast identify on %0 16;
-    cast identify on %0 17;
-    cast identify on %0 18;
-    cast identify on %0 19;
-    cast identify on %0 20;
-    cast identify on %0 21;
-    cast identify on %0 22;
-    cast identify on %0 23;
-    cast identify on %0 24;
-    cast identify on %0 25;
-    cast identify on %0 26;
-    cast identify on %0 27;
-    cast identify on %0 28;
-    cast identify on %0 29;
-    cast identify on %0 30;
-};
+#NOP -- mage identify: ident (ident.tin) identifies only what is really there, one cast at a time;
 
 #NOP -- fabricate (make daggers x12);
 #alias {make-daggers} {
@@ -858,6 +984,10 @@ _mantle_cmd;
 #NOP -- alias to setup corpsetrigs. badger_trigset says which set is on, .pre_bot_check (config.tin) reads it;
 #alias {mycorpsetrig} {
     #var badger_trigset normal;
+    #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
+    #if {"$party_shelter_mode" == "1"} {
+        _party_shelters_default;
+    };
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
@@ -874,6 +1004,10 @@ _mantle_cmd;
 
 #alias {mycorpsetrig-sz} {
     #var badger_trigset sz;
+    #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
+    #if {"$party_shelter_mode" == "1"} {
+        _party_shelters_default;
+    };
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
@@ -892,6 +1026,10 @@ _mantle_cmd;
 
 #alias {mycorpsetrig-donates} {
     #var badger_trigset donate;
+    #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
+    #if {"$party_shelter_mode" == "1"} {
+        _party_shelters_default;
+    };
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
@@ -901,18 +1039,25 @@ _mantle_cmd;
     corpsetrig+ divvy;
     corpsetrig+ getAll;
     corpsetrig+ crafting;
-    corpsetrig+ pPocket;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
     .bag1_nobags;
+    #NOP -- what doesn't fit in the bags (or everything, with no bags) goes in the deep pocket;
+    corpsetrig+ bpocket;
+    corpsetrig+ bpocket;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
 };
 
-#NOP -- corpsetrig for the Celestial Zodiacs: the donates actions with zsatchel (put soul in satchel) before bag1;
+#NOP -- corpsetrig for the Celestial Zodiacs: the donates actions, and zsatchel after getAll when you carry the;
+#NOP -- Celestial Satchel of Balance (bagc[satchel], bagcount.tin). bag1 skips the satchel;
 #alias {mycorpsetrig-zodiacs} {
     #var badger_trigset zodiacs;
+    #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
+    #if {"$party_shelter_mode" == "1"} {
+        _party_shelters_default;
+    };
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
@@ -921,12 +1066,16 @@ _mantle_cmd;
     corpsetrig+ cBlast2;
     corpsetrig+ divvy;
     corpsetrig+ getAll;
+    #if {"$bagc[satchel]" == "1"} {
+        corpsetrig+ zsatchel;
+    };
     corpsetrig+ crafting;
-    corpsetrig+ pPocket;
-    corpsetrig+ zsatchel;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
     .bag1_nobags;
+    #NOP -- what doesn't fit in the bags (or everything, with no bags) goes in the deep pocket;
+    corpsetrig+ bpocket;
+    corpsetrig+ bpocket;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -934,6 +1083,10 @@ _mantle_cmd;
 
 #alias {mycorpsetrig-sewers} {
     #var badger_trigset sewers;
+    #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
+    #if {"$party_shelter_mode" == "1"} {
+        _party_shelters_default;
+    };
     corpsetrig-clear;
     corpsetrig+ spelltap;
     corpsetrig+ wrap;
@@ -945,10 +1098,12 @@ _mantle_cmd;
     corpsetrig+ delay;
     corpsetrig+ lootGrab;
     corpsetrig+ crafting;
-    corpsetrig+ pPocket;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
     .bag1_nobags;
+    #NOP -- what doesn't fit in the bags (or everything, with no bags) goes in the deep pocket;
+    corpsetrig+ bpocket;
+    corpsetrig+ bpocket;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -1193,10 +1348,10 @@ _mantle_cmd;
 #NOP -- corpses;
 #list badger3kdb add {{{name} {mycorpsetrig} {type} {corpses} {desc} {Default corpse trig}}};
 #list badger3kdb add {{{name} {mycorpsetrig-sz} {type} {corpses} {desc} {Corpsetrig for section Z cap eating}}};
-#list badger3kdb add {{{name} {mycorpsetrig-donates} {type} {corpses} {desc} {Corpsetrig for donates}}};
-#list badger3kdb add {{{name} {mycorpsetrig-party} {type} {corpses} {desc} {Corpsetrig for partying}}};
-#list badger3kdb add {{{name} {mycorpsetrig-sewers} {type} {corpses} {desc} {Corpsetrig for sewers}}};
-#list badger3kdb add {{{name} {mycorpsetrig-zodiacs} {type} {corpses} {desc} {Corpsetrig for the Celestial Zodiacs: zsatchel then bag1}}};
+#list badger3kdb add {{{name} {mycorpsetrig-donates} {type} {corpses} {desc} {Corpsetrig for donates: loot goes in the bags, what doesn't fit (or all of it, with no bags) in the deep pocket}}};
+#list badger3kdb add {{{name} {mycorpsetrig-party} {type} {corpses} {desc} {Corpsetrig for partying. Turns off the shelters, golem tank and the mage box, shop, bank and morgue trips until the party ends or you pick another corpsetrig, then they are back as btoggle has them. A bot started while still in the party keeps it}}};
+#list badger3kdb add {{{name} {mycorpsetrig-sewers} {type} {corpses} {desc} {Corpsetrig for sewers: listed ground loot, then the bags, then the deep pocket}}};
+#list badger3kdb add {{{name} {mycorpsetrig-zodiacs} {type} {corpses} {desc} {Corpsetrig for the Celestial Zodiacs: the donates set, bag1 skips the satchel}}};
 #list badger3kdb add {{{name} {corpseoff} {type} {corpses} {desc} {Turn corpsetrig off}}};
 #list badger3kdb add {{{name} {corpseon} {type} {corpses} {desc} {Turn corpsetrig on}}};
 #list badger3kdb add {{{name} {corpseclear} {type} {corpses} {desc} {Clear corpsetrig settings}}};
@@ -1234,6 +1389,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {bagset} {type} {misc} {desc} {set # of bags to cycle thru}}};
 #list badger3kdb add {{{name} {bag1} {type} {misc} {desc} {put all into bags 1 through bagcount}}};
 #list badger3kdb add {{{name} {bag2} {type} {misc} {desc} {empty bags back to inventory}}};
+#list badger3kdb add {{{name} {bagget} {type} {misc} {desc} {Get an item out of every bag and keep it: bagget <item>}}};
 #list badger3kdb add {{{name} {mine1} {type} {misc} {desc} {mine: voidstone phasemetal chaostone}}};
 #list badger3kdb add {{{name} {mine2} {type} {misc} {desc} {mine: adamantium obsidian nethernium voidstone phasemetal chaostone}}};
 #list badger3kdb add {{{name} {craftstuff} {type} {misc} {desc} {gems/jewels/hearts/essence's that i collect/use}}};
@@ -1249,8 +1405,14 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {.startlog} {type} {misc} {desc} {Bot debug log: .startlog on/off/del}}};
 #list badger3kdb add {{{name} {gypsyid} {type} {misc} {desc} {Identify the bags at the town gypsy, keep potions of experience, bag them again}}};
 #list badger3kdb add {{{name} {gypsyid-stop} {type} {misc} {desc} {Stop gypsyid}}};
-#list badger3kdb add {{{name} {magebox} {type} {misc} {desc} {Donate the bags at the mage box now (keep all worn, bag2, put all in box)}}};
-#list badger3kdb add {{{name} {magebox-stop} {type} {misc} {desc} {Stop the mage box trip}}};
+#list badger3kdb add {{{name} {magebox} {type} {misc} {desc} {Donate the bags and deep pocket at the mage box now, in loads when there is more than you can carry. What the box won't take is disposed of, potions of experience are kept. Works with aboxoff. A running bot is paused, then resumed after, with no bot you stay at the box}}};
+#list badger3kdb add {{{name} {banknow} {type} {misc} {desc} {Bank trip now: deposit down to 130k, or withdraw up to 130k when under 100k. A running bot is paused, then resumed after, with no bot you stay at the bank}}};
+#list badger3kdb add {{{name} {magebox-stop} {type} {misc} {desc} {Stop the mage box or bank trip}}};
+#list badger3kdb add {{{name} {shopnow} {type} {misc} {desc} {Sell the bags at the best shops now (same as ident sell), one echo and ptell with the coins. A running bot is paused, then resumed after. shopnow stop stops it}}};
+#list badger3kdb add {{{name} {morguenow} {type} {corpses} {desc} {Donate corpses at the morgue now: coffin, freezer and cooler through the coffin, clones and preserved get corpse blasted. A running bot is paused, then resumed after, with no bot you stay at the morgue}}};
+#list badger3kdb add {{{name} {morgue-stop} {type} {corpses} {desc} {Stop the morgue trip}}};
+#list badger3kdb add {{{name} {amorgueon} {type} {corpses} {desc} {Full corpse storage during a bot goes to the morgue: on}}};
+#list badger3kdb add {{{name} {amorgueoff} {type} {corpses} {desc} {Full corpse storage during a bot goes to the morgue: off}}};
 #list badger3kdb add {{{name} {aboxon} {type} {misc} {desc} {Full bags during a bot go to the mage box: on}}};
 #list badger3kdb add {{{name} {aboxoff} {type} {misc} {desc} {Full bags during a bot go to the mage box: off}}};
 #list badger3kdb add {{{name} {bagcount} {type} {misc} {desc} {Count your bags and bagset the total (drops, gets and keeps the satchel first)}}};
@@ -1288,7 +1450,16 @@ _mantle_cmd;
 
 #NOP -- spells;
 #list badger3kdb add {{{name} {pmo} {type} {spells} {desc} {Polymorph other: pmo <mob> (turn mobs against each other)}}};
-#list badger3kdb add {{{name} {id} {type} {spells} {desc} {Informational: id <item> (Mage identify x30)}}};
+#list badger3kdb add {{{name} {ident} {type} {spells} {desc} {Identify with the spell, only what is there, waiting out fights and for sp to come back to half: ident inv | bags (then mage box) | sell (best shops) | floor | box (in loads, all put back) | stop}}};
+#list badger3kdb add {{{name} {earned} {type} {misc} {desc} {Coins made this boot from mobs (gold divvy) and selling to shops, with the rate an hour. earned reset starts over}}};
+#list badger3kdb add {{{name} {ashopon} {type} {misc} {desc} {Full bags during a bot are identified and sold at the best shops instead of the mage box (default off)}}};
+#list badger3kdb add {{{name} {ashopoff} {type} {misc} {desc} {Full bags during a bot go to the mage box}}};
+#list badger3kdb add {{{name} {abankon} {type} {misc} {desc} {Bank trip during a bot: 750k or more deposits down to 130k, under 100k withdraws up to 130k (default on)}}};
+#list badger3kdb add {{{name} {abankoff} {type} {misc} {desc} {No bank trips during a bot}}};
+#list badger3kdb add {{{name} {aidenton} {type} {spells} {desc} {Mage box trip identifies the bags with the spell first (default on, turns agypsy off)}}};
+#list badger3kdb add {{{name} {aidentoff} {type} {spells} {desc} {Mage box trip doesn't identify}}};
+#list badger3kdb add {{{name} {agypsyon} {type} {misc} {desc} {Mage box trip goes through gypsyid first (default off, turns aident off)}}};
+#list badger3kdb add {{{name} {agypsyoff} {type} {misc} {desc} {Mage box trip doesn't go to the gypsy}}};
 #list badger3kdb add {{{name} {cer} {type} {spells} {desc} {Explosive release: reduce sat}}};
 #list badger3kdb add {{{name} {cmi} {type} {spells} {desc} {Mystic immersion: sp regen at twice the rate for 3min}}};
 #list badger3kdb add {{{name} {shelter} {type} {spells} {desc} {Secure shelter: shelter casts it, shelter on or off for the auto sat shelter (on by default)}}};
@@ -1319,6 +1490,9 @@ _mantle_cmd;
 #NOP -- bagcount: count the bags and bagset, see bagcount.tin;
 #read chars/$user/bagcount.tin;
 
+#NOP -- morgue trip: donate the corpses at the morgue, see morgue.tin;
+#read chars/$user/morgue.tin;
+
 #NOP -- mantle focus learner, see mfocus.tin;
 #read chars/$user/mfocus.tin;
 
@@ -1330,3 +1504,9 @@ _mantle_cmd;
 
 #NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
 #read chars/$user/smuggle.tin;
+
+#NOP -- ident: identify with the mage spell, see ident.tin;
+#read chars/$user/ident.tin;
+
+#NOP -- earned: coins made this boot from mobs and selling, see cointrack.tin;
+#read chars/$user/cointrack.tin;

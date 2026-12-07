@@ -343,10 +343,16 @@ The types are `eternal`, `rolm`, `crafting`, `mapping`, `chaos`, `fantasy`, `sci
 dblib bard
 ```
 
-**List commands starting with some letters:**
+**Short filters work too.** 3 or more letters of a type list that type, so `dblib cra` or `dblib craft` lists crafting. Commands with those letters in their name show under it.
 
 ```text
-dblib map
+dblib cra
+```
+
+**Search command names.** Anything that isn't a type or a guild lists every command with those letters in its name, the ones starting with them first:
+
+```text
+dblib bag
 ```
 
 **Get details on one command:**
@@ -614,6 +620,194 @@ Strategies are guild attacks and tricks that 3kdb uses for you in combat. What's
 - `strategy <name>` turns one on or off.
 - `strategy-clear` turns them all off.
 
+Your strategies, mob kill actions and corpse actions are saved for each guild, so `gswap` puts back the ones you used there (see [Guilds](#guilds)).
+
+#### Every strategy
+
+`strategy-list` only shows the ones for your guild. These are all of them. The ones under **Every guild** work for anyone, but most need the item, power or perk they use.
+
+**Every guild:**
+
+- `lucanus`: Automatically uses amulet and ring
+- `epowers`: Automatically use fry, shred, ewell
+- `quicken`: Use eternal quicken when it is ready in combat
+- `rolm`: Automatically use owl & raven runes
+- `rolm1`: ROLM Auto-Use Runes + Offhand Weapon
+- `bplate`: Blood Plate: Automatically feed
+- `tickler`: Bot: Leave mobs a round or two before they die
+- `coffinDonate`: Bot: Donate Coffin When Full (after combat ends)
+- `coffinSell`: Bot: Sell Coffin When Full (after combat ends)
+
+**Marshal profession:**
+
+- `rallycry-o`: RallyCry Offensive
+- `rallycry-d`: RallyCry Defensive
+- `rallycry-h`: RallyCry Healing
+- `rallycry-s`: RallyCry Spirit
+
+**Bard:**
+
+- `hammer`: Hammer Smashed Face
+- `rainbow`: Rainbow of Death
+- `cloud`: Noxious Cloud
+- `vortex`: Lightning Vortex
+- `assault`: Martial Assault
+- `cshot`: Called Shot
+- `enrage`: Enrage
+- `critic`: Caustic Critic
+- `laugh`: Heartening Laugh
+- `dharm`: Defensive Harmony when HP is low
+
+**Breed:**
+
+- `enhance`: Enhance
+
+**Changeling:**
+
+- `relinquish`: Relinquish at 33/66/99
+
+**Cyborg:**
+
+- `nano`: Use nano deconstructors
+
+**Elemental:**
+
+- `soulGems`: Trap the Soul: attempt to create soul gems when enemy is <4% health
+- `blasts`: Before reset - create and give blasts to your current enemy
+- `briefed_blasts`: Before reset - create and give blasts to your current enemy (briefed)
+- `soulwave`: Soul wave - rejuvenate SP (Spirit & Time forms)
+- `earthtap`: Earth tap - rejuvenate SP (Earth form)
+- `thefourwinds`: The four winds - rejuvenate SP (Air form)
+- `tidalwave`: Tidal wave - rejuvenate SP (Water form)
+- `heatwave`: Heat wave - rejuvenate SP (Fire form)
+
+**Fremen:**
+
+- `agony`: Inflict pain (mind dmg)
+- `stun`: Stun mobs with a poison pellet
+- `voicehold`: Causes mob to stop fighting for a short time
+- `voicefeeble`: Mind AC shred
+- `spicebeer`: Drink spice beer
+- `focus`: Concentrate your attacks on a single mob
+- `suspend`: Pause bot and refocus your mind if vexed or worse
+- `donate_water`: Donate Water When >100 corpses
+- `donate_water1`: Donate Water When Coffin is Full
+- `fai_water`: Fai Water When Coffin is Full
+
+**Juggernaut:**
+
+- `frenzy`: Before Reset: Use Frenzy
+- `donateA`: Before Reset: Donate Airdrops
+- `donateF`: Before Reset: Donate Frenzy
+- `nukes`: Before Reset: Fire Nukes
+- `mech_resummon`: Mech - Dismiss & resummon back into defend mode
+- `enhance`: Enhance: If at max sps/stim but below max enhance, use an enhance
+- `mechwarrior`: Switch from defend to assault (best used with mech_resummon strategy)
+- `mechelectric`: Switch from default fire to electric (specifically designed for Aegis)
+
+**Knight:**
+
+- `second-wind`: Automatically use SecondWind
+- `battlecry`: Automatically use Battlecry
+
+**Mage:**
+
+- `anchor`: Anchor Yourself During Combat
+- `slow`: Slow Mob
+- `atrophy`: Atrophy Mob (Nukes Special)
+- `edrain`: Edrain Mob (Removes 1 lvl from Mob)
+- `spelltap`: Spelltap Toggling
+- `feeblemind`: Feeblemind (-int)
+- `phantasmal`: Phantasmal Killer
+- `phantasmal_mf`: Cast Monstrous Fortitude on Phantasmal
+- `summon_haste`: Summoner: Haste Summons
+- `summon_mf`: Summoner: Monstrous Fortitude
+- `summon_tank`: Summoner: Summon Tanking
+- `summon_cull`: Summoner: Cull Damaged Summons During MI
+- `summon_select`: Summoner: Shoo unwanted summons
+- `super_er`: Super: Explosive Release (-sat)
+- `super_sub`: Super: Subjugate (-conc/rnd)
+- `golem_defend`: Golem: Defend & Initiate Combat
+- `golem_assist`: Golem: Assist
+- `gstrength`: Giant Strength
+- `no_ash`: No ASH Management
+- `no_immersion`: Don't cast Mystic Immersion
+- `shoosummons`: Shoo summons away if room damage has caused you to attack them (summon tanking)
+
+**Monk:**
+
+- `palm`: Palm
+- `pressure`: Pressure
+
+**Necromancer:**
+
+- `snare`: Vamp/Were: Snare
+- `call`: Call Familiar
+- `maim`: Were: Maim
+- `scythe`: Reaper: Scythe
+- `harvest`: Reaper: Grim Harvest
+- `soulbind`: Reaper: Soulbind
+- `blaze`: Reaper: Blaze
+- `blaze_prime`: Reaper: Blaze Prime
+- `rabies`: Were: Rabies
+- `fury_prime`: Were: Fury Prime
+- `fury`: Were: Fury
+- `spirithowl`: Were: Spirithowl
+- `bloodarc`: Lich: Bloodarc
+- `bloodlet`: Vamp: Bloodlet
+- `bloodfuse`: Vamp: Bloodfuse
+- `rage`: Vamp: Rage
+- `rage_prime`: Vamp: Rage Prime
+- `illume`: Pure: Illume
+- `skullfire`: Pure: Skullfire
+- `corrode`: Pure: Corrode
+- `psibleed`: Pure: Psibleed
+- `shackle`: Pure: Shackle
+- `diurnum`: Necro: Diurnum
+- `nocturnum`: Necro: Nocturnum
+- `iprime`: Invoke Prime
+- `iprime1`: Invoke Prime MAXXXXX (requires any 2 of BGH, DM, or Assassin Proc'ing)
+- `conjure`: Conjure Undead: Conjure and Nuke Them (Unholy Ground)
+- `conjure1`: Conjure Undead: Conjure and Nuke Them (No Unholy Ground)
+- `conjure2`: Conjure Undead: Conjure, Nuke, UA, Rapture (No Unholy Ground)
+- `gemino`: Preserve Gemino Corpses
+- `ug`: Unholy Ground
+- `spark`: Lich: Spark
+- `spark_prime`: Lich: Spark Prime
+
+**Priest:**
+
+- `bark`: Barkskin
+- `haste`: Haste
+- `pro`: Protection
+- `vest`: Vestment
+- `bene`: Beneficence
+- `blade`: Blade Barrier
+- `blessing`: Bless
+- `poe`: Protection of Elements
+- `power`: Protection of Power
+- `invin`: Invincible
+
+**Psicorps:**
+
+- `bfuel`: Body Fuel
+- `convert`: Convert
+- `body_adj`: Body Adjustment
+- `blur`: Blur
+- `bear`: AA - Bear (+Con)
+- `cat`: AA - Cat (+Dex)
+- `owl`: AA - Owl (+Wis)
+- `fox`: AA - Fox (+Cha)
+- `bull`: AA - Bull (+Str)
+- `eagle`: AA - Eagle (+Int)
+- `rpain`: Recall Pain
+- `ragony`: Recall Agony
+- `demoralize`: Demoralize
+- `bblast`: Brilliant Blast once per fight
+- `fshroud`: Flaming Shroud, lasts Int/2 rounds
+- `burst`: Burst
+- `sever`: Sever the Tie
+
 ### Mob kill actions
 
 These are commands to fire when you start a fight. `mka` runs your list, then attacks.
@@ -665,6 +859,13 @@ gswap mage
 
 It reloads its scripts once the game confirms, and remembers your guild for next login. You can only swap to a guild if you have the perk for it in the game. You can also pick a guild on the menu if you listed more than one.
 
+Each guild keeps its own setup, so swapping back puts yours back:
+
+- **Strategies, mob kill actions and corpse actions** are saved for each guild. After a swap you get the lists you last used in that guild. A guild you've never set up starts with only the entries that work for every guild.
+- **Reflexes, ktrig, panic and repeat** are kept by the game for your character, not your guild, so they'd follow you into the new guild. Before swapping, 3kdb reads them (hidden) and saves them for the guild you're leaving. After the swap it clears them and sends the set it saved for the new guild. The first time you swap into a guild there's nothing saved yet, so 3kdb leaves them alone and tells you. Set them up by hand, and your next `gswap` saves them.
+
+If 3kdb has no scripts for the guild you name, only the game swaps and 3kdb says so. `.gswap <guild>` reloads 3kdb for another guild without swapping in the game, which helps if the game swapped but 3kdb missed it.
+
 **3kdb's guild folders:** adventurer, angel, bard, bladesinger, breed, changeling, cyborg, elemental, eternal, fremen, gentech, jedi, juggernaut, knight, knights-zorb, mage, monk, necromancer, priest, psicorps and sii.
 
 **Eternal commands** are in their own group, so you can see them with `dblib eternal`.
@@ -686,7 +887,7 @@ It reloads its scripts once the game confirms, and remembers your guild for next
 - `reset_gxp` resets guild experience tracking.
 - `.reps` is the reputation tracker. After a rep message it checks `reps -short` once to see how much changed. `toggle reps` turns that off: nothing is sent or tracked, and the rep messages just show.
 
-Some guilds have more. Check `dblib trackers` and `dblib <your guild>`. For example, necromancers can turn on `toggle circle_tracker` to add their Next Circle progress to the health bar, and `circle_tracker` shows a table of guild experience by Comtrance mode and power.
+Some guilds have more. Check `dblib trackers` and `dblib <your guild>`. For example, necromancers can turn on `toggle circle_tracker` to add their Next Circle progress to the health bar, and `circle_tracker` shows a table of guild experience by Comtrance mode and power. `gs` has no Next Circle % once you're a tier, so the tracker turns itself off when you drink the chalice or `score` shows a tier. For a tiered necro the health bar's `Cr[]` shows the tier, and `rounds` reads it from score's `Circle:` line and logs the chalice like a recover.
 
 [Back to top](#3kdb-manual)
 
@@ -811,6 +1012,64 @@ toggle-reset confirm
 
 Some toggles let other 3kdb players ask you for things with a soul, like `jc <name>` for an hmheal or `tap <name>` to have you follow and assist. They're the `emote_` toggles: `toggle-list emote` shows yours. `emotes` lists every soul, who answers it and the toggle that goes with it. A few have no toggle, and nobody answers while their deadman has timed out.
 
+#### Every toggle
+
+**Starts** is how a new character has it. `circle_tracker`, `emote_aid` and `recover_parser_off` are for necros only. Fremen also have guild toggles of their own (`fblock`, `audible`, `litany`, `quasibrief`, `showdodge`), which `toggle` passes to the game.
+
+| Toggle | Starts | What it does |
+|---|---|---|
+| `3kreport` | on | Eternals: checks (cstats after a kill for the kill report |
+| `artifacts` | off | Grabs guild artifacts off the floor (not in Pinnacle) and puts them in your chat window and Discord |
+| `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat |
+| `capsules` | off | Section Z: swallows another blue or orange capsule when one wears off |
+| `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
+| `chatlog_says` | on | Puts people's says in your chat log |
+| `cheflog` | off | Chef logs every dish (ingredients, times, chef progress, and effects when chefeat is on) to logs/cooking.csv (chefauto, chefpick and chefreport read it) |
+| `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
+| `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
+| `cult` | off | Jumps into the next cult game by itself |
+| `discord_post` | off | Sends your chat over to Discord |
+| `dmg_total` | on | Adds a [TOTAL] line after each round where you hit 2 or more monsters |
+| `dog_care` | off | Looks after your dog: feeds and pets it, digs in each new room. Vets also heal it when it's low and incite it at full vet commands |
+| `dungeons_clear` | off | At a dungeon entrance, checks dungeons and runs dungeons clear all when one can reset now, before your preferred scaler is set |
+| `emote_aid` | on | Necros: someone clubs you like a baby seal, you aid them |
+| `emote_corpse` | on | Someone says 'Greetings, Comrade!' to you, you hand them corpses |
+| `emote_dungeon_clear` | on | Someone does the alien emote at you, you run dungeons clear all |
+| `emote_eheal` | on | Someone gives you the Anti-Christ pose, you (heal them |
+| `emote_follow` | on | Someone taps your shoulder, you follow and assist them |
+| `emote_heal` | on | Someone gives you the Jesus Christ pose, you hmheal them |
+| `emote_rally` | on | Someone offers you a toke, you rally them |
+| `farmlog` | off | Auto-farming logs every round, harvest and death to logs/farming.csv (farm_learn.py and farmreport read it) |
+| `farmtools` | off | Auto-farming reads the soil every growth round (looks, then the tools for your farming level, goblins from 25) before it pours, and logs the readings when farmlog is on |
+| `farsight_ctell` | off | Eternals: farsight_notify, and ctells your clan too |
+| `farsight_notify` | off | Eternals: NOTE in your chat window (and Discord) when a mob you can see resets |
+| `fracture_ctell` | off | Zodiacs: fracture_notify, and ctells your clan too |
+| `fracture_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a fracture (grimoire) hour |
+| `go_echo` | on | Says 'here we go!' when go finds the room |
+| `halfchat` | off | Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off |
+| `hidecaption` | off | Hides the caption panel under the map, and the map stretches down into its space. With hidemap on too, chat and game text get the full width |
+| `hidemap` | off | Hides the map to give its space to the side panel. go and bots still work |
+| `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
+| `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
+| `map_vnum` | off | Shows the room number in the bottom right corner of the map |
+| `mission` | off | Asks for a mission when you find a mission giver |
+| `numbers` | on | Numbers vaf perk: 3kdb checks for it at login (or from your first damage line), then loads dstats and aims at mobs by the name in that line. Off: sends numbers off to the game and 3kdb acts like you don't have the perk. Typing numbers on/off in the game flips it too. See numbers-info |
+| `phone` | off | On a phone, held upright or sideways, hides the map and caption panel so chat and game text get the full width. Off: a phone shows them like a PC does, just narrower (phone_layout still covers upright). Does nothing on a PC |
+| `phone_layout` | on | On a phone held upright, shrinks the chat window to 5 rows and hides the map and caption panel. Off: an upright phone gets the PC layout, just smaller. Does nothing on a PC |
+| `portal_ctell` | off | Zodiacs: portal_notify, and ctells your clan too |
+| `portal_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a portal (tome) hour |
+| `recover_parser_off` | off | Necros: recover also sends parser off |
+| `reforge_notify` | off | Reforgers: NOTE in your chat window (and Discord) when you gain a reforge charge |
+| `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
+| `rounds` | off | Counts your combat rounds and how many each guild level took, saved to logs/ every round. See rounds |
+| `sessionlog` | off | Saves everything you see to a log file, one per day |
+| `sz_dev` | on | Section Z: after Brain the bots visit the Developer and finish in the arcade. Off: they pause game out to the arcade and finish there |
+| `sz_shield` | on | Section Z: the bots pick up and keep the barrier shield Brain drops (it binds on pickup) before leaving Brain's room |
+| `teleport` | on | Pulls the rope when someone offers you a teleport |
+| `worlddrops` | off | Pauses the bot when a world drop shows up |
+| `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
+| `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |
+
 ### Hide spam (gags)
 
 ```text
@@ -914,6 +1173,12 @@ ld
 ```
 
 Without the linkdead perk, the game boots a linkdead character after 24 hours. With it, only a reboot does.
+
+**`swt <character>`** saves and leaves this character linkdead like `ld`, then the menu logs in the character you name for you. It has to be on the menu's character list. If it isn't, you stay on the menu with a message.
+
+```text
+swt byron
+```
 
 **`quit`** logs your character out fully, and you can lose equipment. You go back to the menu.
 
@@ -1350,6 +1615,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `speedruns`: displays all available speedruns.
 - `emotes`: lists the souls (tap, jc, acp, club and the guild ones) that make other 3kdb players do something for you, which guild answers, and the toggle they need on.
 - `ld`: go linkdead saving certain variable values.
+- `swt`: go linkdead on this character and log in to another one from the startup menu. Usage: `swt <character>`
 - `th`: check tellhist.
 - `exa`: examine & search stuff. Usage: `exa <thing>`
 - `cwho1`: list currently online clan members.
@@ -1362,8 +1628,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `gag-`: turn off one gag group by list name. Usage: `gag-minus then group name from gags output`
 - `gag-all`: enable every gag group in the list.
 - `gag-clear`: disable every gag group in the list.
-- `.gswap`: kill current guild and load new one - requires gswap vaf perk. Usage: `.gswap <guild>`
-- `gswap`: swap guild in game, then load its scripts once the game confirms and save it for next login. Usage: `gswap <guild>`
+- `.gswap`: reload 3kdb's scripts for another guild without swapping in the game, and switch to that guild's saved strategies, mob kill actions and corpse actions. gswap runs it for you after a swap. Usage: `.gswap <guild>`
+- `gswap`: swap guild in game (needs the gswap perk), then load its scripts once the game confirms and save it for next login. Strategies, mob kill actions and corpse actions are kept per guild. Reflexes, ktrig, panic and repeat are saved for the old guild before the swap and the new guild's set is sent after it. Usage: `gswap <guild>`
 - `prys_exit`: exit prysmyia room.
 - `dcup`: attacks mike/duplicates creature/touchs dove rune/attacks first mike.
 - `beepon`: turn on terminal beep on events (toggle beep).
@@ -1670,6 +1936,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `makering-white`: make a white ring - requires axe/2 white seeds/terras hammer.
 - `makering-green`: make a green ring - requires axe/2 green seeds/terras hammer.
 - `charmbracelet`: view charm bracelet options.
+- `charmcheck`: Lucky's charms: shows which of the 8 you have and where the missing ones are. The `lucky-charms` bot only goes for the missing ones and keeps each charm as it's picked up.
+- `charmgive`: at Lucky with all 8 charms, unkeeps and gives them one at a time, then you pick your bracelet with `rotate <color>`. It stops if Lucky isn't there, or if he's thanking another player for charms (`charmgive force` gives anyway). Set `charm_rotate` to a colour to rotate the bracelet straight away.
 - `sewers-in`: Chaos Sewers: go in through the bowl, find where you landed and walk to the sewers bot start room. Usage: `sewers-in / sewers-in stop`
 
 ### Fantasy areas
@@ -1697,6 +1965,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `banshee_jar`: reads runes for code word.
 - `winaxe`: Throwing axe game - plays, starts and throws 5 axes.
 - `get-floaties`: Ganderei Cae: picks up floaties potion.
+- `challenge_all`: Underdark arena: challenge grundar, sholan, crae, aranow, heorki, noeque, yoeln, ghoti and delundar.
 - `startfishing`: start fishing.
 - `stopfishing`: stop fishing.
 - `fishlog`: show your fishing journal, after startfishing.
@@ -1848,8 +2117,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `su3`: switch support mech to assault electric & defend mech.
 - `summonmech`: summon a new support mech & into assault fire.
 - `sd`: switch support mech into defend mode.
-- `jugg_report`: echo gxp and mount lock summary from tracked rounds.
-- `reset_tracking`: clear gxp vars and mount counters used by jugg report.
+- `jugg_report`: echo gxp, mount locks, missiles fired, clan powers used and support and truck levels gained from tracked rounds.
+- `reset_tracking`: clear the gxp, mount and guild counts used by jugg_report.
 - `support_defense`: preset support mech to armor repair defend then support reset status.
 - `support_offense`: preset support mech to powerplant mount assault fire then reset status.
 - `donateSupport`: parse juggs2 list and donate support type to low-stim online juggs. Usage: `donateSupport optional type word default airdrop`
@@ -1925,9 +2194,9 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `check_chest`: necromancer chest check helper.
 - `power`: send mud power and parse levels into client tables.
 - `powers`: send mud powers and parse levels into client tables.
-- `dsave_report`: necromancer death save report: how many kills needed a death save and how many did not, then NP and death saves for each mob that needed one, most NP first.
+- `dsave_report`: necromancer death save report: how many kills needed a death save and how many did not, then NP and death saves for each mob that needed one, most NP first. Saves on a mob that hasn't died yet (you died or left it) show as not killed, and a kill only counts the saves taken against that mob.
 - `iprime_tracker`: invoke prime success/fail counts. Usage: `iprime_tracker or iprime_tracker reset`
-- `circle_tracker`: next circle % per round by attack, up to circle 59. Turn on with toggle circle_tracker. Usage: `circle_tracker or circle_tracker reset`
+- `circle_tracker`: next circle % per round by attack, up to circle 59. Turn on with toggle circle_tracker. It turns itself off at tier I and up. Usage: `circle_tracker or circle_tracker reset`
 - `comt`: switch invoke damage types with comtrance. Usage: `comt <damage type>`
 
 **Priest**

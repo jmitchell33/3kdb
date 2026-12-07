@@ -16,7 +16,7 @@
 #NOP --   A dungeon bot only gets bag1 when its area is in badger_bag1_areas, any other dungeon bot in;
 #NOP --   badger_donate_bots gets mycorpsetrig instead.;
 #NOP --   Bots whose start room is in badger_bag1_areas: mycorpsetrig-donates.;
-#NOP --   Celestial Zodiacs bots: mycorpsetrig-zodiacs (zsatchel puts the soul in the satchel before bag1).;
+#NOP --   Celestial Zodiacs bots: mycorpsetrig-zodiacs (zsatchel too when you carry the satchel).;
 #NOP --   Section Z bots (names starting with sectionz): mycorpsetrig-sz (cap eating).;
 #NOP --   Any other bot: mycorpsetrig.;
 #NOP -- The corpsetrig only switches when the set changes. Every bot runs mystrategy, which only runs again;
@@ -24,7 +24,7 @@
 #NOP -- is on for a dungeon bot and off for any other, never on for badger_no_epower_bots, and off when the;
 #NOP -- dungeon's own scaled level (the scaler command) is under badger_epower_min_scaler;
 #var badger_donate_bots {catacombs|catacombs2|pol|pol2|pol3|land|land2|hippies|icyblue|chin1|chin2|banshees|banshees13};
-#var badger_no_epower_bots {inductor|crack|angels2|icyblue};
+#var badger_no_epower_bots {inductor|crack|angels2|icyblue|lucky-charms};
 #var badger_epower_min_scaler 100;
 #var badger_epw[asked] 0;
 #NOP -- map areas whose bots bag the loot (mycorpsetrig-donates), dungeons included;
@@ -98,7 +98,14 @@
     {
         #var badger_bot_kind sewers;
     };
-    #if {"$badger_trigset" != "$badger_bot_kind"}
+    #NOP -- still in a party with mycorpsetrig-party on: keep it, so the bot trips stay off until the party ends;
+    #var badger_keep_party 0;
+    #if {"$party_shelter_mode" == "1" && &party[member][] > 0}
+    {
+        #var badger_keep_party 1;
+        #echo {<faa>Party: still in a party, keeping mycorpsetrig-party (no box, shop, bank or morgue trips).<088>};
+    };
+    #if {"$badger_trigset" != "$badger_bot_kind" && !$badger_keep_party}
     {
         #switch {"$badger_bot_kind"}
         {

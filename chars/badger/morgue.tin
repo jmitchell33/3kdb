@@ -1,0 +1,338 @@
+#NOP -- Morgue trip, the morgue kind of the mage box trip in heartbeat.tin (.bbox_*), so it pauses, waits out the fight,;
+#NOP -- leaves Section Z and the sewers, and goes back and resumes the same way. amorgueon and amorgueoff turn the bot;
+#NOP -- trip on and off (btoggle morgue, off by default), morguenow runs it now, morgue-stop stops it.;
+#NOP -- At the Pinnacle Morgue only corpses donated from the coffin count, so everything goes through it:;
+#NOP --   1. Wait until no corpses lie on the floor, since wrap all would take them and the leftovers get blasted.;
+#NOP --      Corpses with no players here for empty_max looks in a row are left over: pick them up and donate them too.;
+#NOP --   2. donate coffin. Cloned corpses (Mask of Gemino Mortis copies) are refused and stay in it, so unwrap all;
+#NOP --      puts them on the floor and they get corpse blasted (then sold, then disposed, if the blast doesn't work).;
+#NOP --   3. Rounds: wrap all (corpses you carry), then deslab and uncooler only as many as the coffin has room for,;
+#NOP --      wrap all, donate coffin. Until a round wraps nothing, then one more deslab and uncooler to check.;
+#NOP --   4. Preserved corpses you carry are corpse blasted too, the coffin is set to refuse them.;
+#NOP -- Still corpses on the floor after floor_max looks: only the coffin is donated, nothing is dropped or blasted;
+
+#class {bmorgue} {kill};
+#class {bmorgue} {open};
+
+#NOP -- the morgue speedrun room (common/map/speedruns.tin);
+#var bmorg[room] 107;
+#NOP -- seconds between looks while corpses lie on the floor, and how many looks before donating the coffin only;
+#var bmorg[floor_wait] 15;
+#var bmorg[floor_max] 20;
+#NOP -- looks in a row with corpses on the floor and no players here before picking them up (3 looks, about 30s);
+#var bmorg[empty_max] 3;
+#NOP -- most corpses picked up off the floor in one go, and how many times;
+#var bmorg[pick_max] 50;
+#var bmorg[picks_max] 3;
+#NOP -- most wrap and donate rounds, and most corpse blasts (or sell and dispose tries) in a row;
+#var bmorg[max_rounds] 25;
+#var bmorg[trash_max] 60;
+
+#NOP -- Total Capacity from cofscore, read at the morgue so a round never takes more than the coffin holds;
+#action {^Total Capacity:%s%d$} {
+    #if {"$gid[state]" == "morgue"} {
+        #var bmorg[total] %2;
+    };
+} {2};
+
+#NOP -- unkeep all preservation lists each preserved corpse you carry, counted so each one gets dropped;
+#action {^You unkeep ~%*a preserved, %*$} {
+    #if {"$gid[state]" == "morgue"} {
+        #math bmorg[pres] {$bmorg[pres] + 1};
+    };
+} {2};
+
+#NOP -- bmorg[full] is 1 when the coffin is full and so is the freezer and the cooler, the ones you own.;
+#NOP -- The coffin max is learned from "The coffin is full!" or [FULL] on the inventory line (corpsemanager);
+#alias {.bmorg_full} {
+    #var bmorg[full] 0;
+    #if {"$inventory[coffin]" != "1"} {
+        #return;
+    };
+    #if {$corpses[coffin] < $corpses[coffin_max]} {
+        #return;
+    };
+    #if {"$inventory[freezer]" == "1" && $corpses[freezer] < 50} {
+        #return;
+    };
+    #if {"$inventory[cooler]" == "1" && $corpses[cooler] < 50} {
+        #return;
+    };
+    #var bmorg[full] 1;
+};
+
+#NOP -- bmorg[floor]: how many corpses lie on the floor, a stack like {4} counts as 4;
+#alias {.bmorg_floor_count} {
+    #var bmorg[floor] 0;
+    #foreach {$room[items][%*]} {bmorg_item} {
+        #var bmorg_q 0;
+        #regex {$bmorg_item} {{corpse|remains}} {#var bmorg_q 1};
+        #if {$bmorg_q} {
+            #regex {$bmorg_item} {7B{[0-9]+}} {#var bmorg_q &1};
+            #math bmorg[floor] {$bmorg[floor] + $bmorg_q};
+        };
+    };
+};
+
+#NOP -- At the morgue (.gid_walk in .bbox_go runs this). gid[state] stays morgue until it is done;
+#alias {.bmorg_at} {
+    .gid_here {Pinnacle Morgue};
+    #if {!$gid[here]} {
+        .bbox_abort {this isn't the morgue, nothing was donated};
+        #return;
+    };
+    #var bbox[state] morgue;
+    #var bmorg[looks] 0;
+    #var bmorg[empty] 0;
+    #var bmorg[picks] 0;
+    #var bmorg[coffin_only] 0;
+    #var bmorg[round] 0;
+    #var bmorg[probed] 0;
+    #var bmorg[refused] 0;
+    #var bmorg[total] 0;
+    .bmorg_floor_check;
+};
+
+#NOP -- Run after a glance: start once the floor is clear;
+#alias {.bmorg_floor_check} {
+    .bmorg_floor_count;
+    #if {$bmorg[floor] == 0} {
+        .bmorg_start;
+        #return;
+    };
+    #math bmorg[looks] {$bmorg[looks] + 1};
+    #if {&room[players][] > 0} {
+        #var bmorg[empty] 0;
+    } {
+        #math bmorg[empty] {$bmorg[empty] + 1};
+    };
+    #if {$bmorg[empty] >= $bmorg[empty_max] && $bmorg[picks] < $bmorg[picks_max]} {
+        #math bmorg[picks] {$bmorg[picks] + 1};
+        #var bmorg[empty] 0;
+        #var bmorg[n] @min{$bmorg[floor];$bmorg[pick_max]};
+        .bbox_echo {$bmorg[floor] corpses on the floor and nobody here, picking them up and donating them with yours.};
+        #${bmorg[n]} {get corpse};
+        .gid_sync .bmorg_floor_check;
+        #return;
+    };
+    #if {$bmorg[looks] > $bmorg[floor_max]} {
+        .bbox_echo {<faa>still $bmorg[floor] corpses on the floor, only donating the coffin. Nothing else is dropped or blasted here.<088>};
+        #var bmorg[coffin_only] 1;
+        .bmorg_start;
+        #return;
+    };
+    #if {$bmorg[looks] == 1} {
+        #if {&room[players][] > 0} {
+            .bbox_echo {$bmorg[floor] corpses on the floor and players here. Waiting for them to go, looking again every $bmorg[floor_wait]s.};
+        } {
+            .bbox_echo {$bmorg[floor] corpses on the floor, nobody here. Picking them up if nobody comes, looking again every $bmorg[floor_wait]s.};
+        };
+    };
+    #delay {bmorg_wait} {.gid_sync .bmorg_floor_check} {$bmorg[floor_wait]};
+};
+
+#alias {.bmorg_start} {
+    .bbox_echo {donating the coffin.};
+    cofscore;
+    .bmorg_donate;
+};
+
+#NOP -- donate coffin, then see what the Mortician said (morgue_reply, set in corpsemanager);
+#alias {.bmorg_donate} {
+    #var morgue_reply {{accepted}{0}{refused}{0}{empty}{0}};
+    donate coffin;
+    .gid_sync .bmorg_donated;
+};
+
+#alias {.bmorg_donated} {
+    #if {$morgue_reply[refused]} {
+        #math bmorg[refused] {$bmorg[refused] + 1};
+        #if {$bmorg[coffin_only]} {
+            .bbox_echo {<faa>cloned or embalmed corpses are left in the coffin, they can't be blasted with other corpses on the floor.<088>};
+            .bmorg_done {};
+            #return;
+        };
+        .bbox_echo {cloned or embalmed corpses refused, corpse blasting them.};
+        unwrap all;
+        #var bmorg[after_trash] {.bmorg_round};
+        .gid_sync .bmorg_trash;
+        #return;
+    };
+    #if {$bmorg[coffin_only]} {
+        .bmorg_done {};
+        #return;
+    };
+    .bmorg_round;
+};
+
+#NOP -- One round: wrap what you carry first, then fill the room left from the freezer and cooler;
+#alias {.bmorg_round} {
+    #math bmorg[round] {$bmorg[round] + 1};
+    #if {$bmorg[round] > $bmorg[max_rounds]} {
+        .bmorg_last {<faa>stopped after $bmorg[max_rounds] rounds.<088>};
+        #return;
+    };
+    #NOP -- the coffin is empty now, so its max is what cofscore said, or what the full message taught;
+    #var bmorg[cap] $bmorg[total];
+    #if {$bmorg[cap] < 1} {
+        #var bmorg[cap] $corpses[coffin_max];
+    };
+    #if {$bmorg[cap] < 1 || $bmorg[cap] >= 99} {
+        #var bmorg[cap] 10;
+    };
+    #var corpses[coffin] 0;
+    wrap all;
+    .gid_sync .bmorg_fill;
+};
+
+#alias {.bmorg_fill} {
+    #math bmorg[room_left] {$bmorg[cap] - $corpses[coffin]};
+    #var bmorg[took] 0;
+    #if {$bmorg[room_left] > 0 && "$inventory[freezer]" == "1" && $corpses[freezer] > 0} {
+        #var bmorg[n] @min{$bmorg[room_left];$corpses[freezer]};
+        #${bmorg[n]} {deslab};
+        #math bmorg[room_left] {$bmorg[room_left] - $bmorg[n]};
+        #math bmorg[took] {$bmorg[took] + $bmorg[n]};
+    };
+    #if {$bmorg[room_left] > 0 && "$inventory[cooler]" == "1" && $corpses[cooler] > 0} {
+        #var bmorg[n] @min{$bmorg[room_left];$corpses[cooler]};
+        #${bmorg[n]} {uncooler corpse};
+        #math bmorg[took] {$bmorg[took] + $bmorg[n]};
+    };
+    #if {$bmorg[took] > 0} {
+        wrap all;
+        .gid_sync .bmorg_filled;
+    } {
+        .bmorg_filled;
+    };
+};
+
+#alias {.bmorg_filled} {
+    #if {$corpses[coffin] > 0} {
+        .bbox_echo {round $bmorg[round]: donating $corpses[coffin] corpses.};
+        .bmorg_donate;
+        #return;
+    };
+    #NOP -- nothing wrapped. The freezer and cooler counts can be off, so try one of each once;
+    #if {!$bmorg[probed] && ("$inventory[freezer]" == "1" || "$inventory[cooler]" == "1")} {
+        #var bmorg[probed] 1;
+        #if {"$inventory[freezer]" == "1"} {
+            deslab;
+        };
+        #if {"$inventory[cooler]" == "1"} {
+            uncooler corpse;
+        };
+        wrap all;
+        .gid_sync .bmorg_filled;
+        #return;
+    };
+    .bmorg_last {};
+};
+
+#NOP -- Everything is donated. Preserved corpses you carry (and any the coffin refused off the floor) get blasted;
+#alias {.bmorg_last} {
+    #var bmorg[last_note] {%1};
+    #var bmorg[pres] 0;
+    unkeep all preservation;
+    .gid_sync .bmorg_drop_pres;
+};
+
+#alias {.bmorg_drop_pres} {
+    #if {$bmorg[pres] > 0} {
+        .bbox_echo {corpse blasting $bmorg[pres] preserved corpses you carried.};
+        #${bmorg[pres]} {drop preservation};
+    };
+    #var bmorg[final_tries] 0;
+    #var bmorg[after_trash] {.bmorg_final_check};
+    .gid_sync .bmorg_trash;
+};
+
+#NOP -- Never leave with corpses on the floor: look once more, and clear any still there before going;
+#alias {.bmorg_final_check} {
+    .gid_sync .bmorg_final_look;
+};
+
+#alias {.bmorg_final_look} {
+    .bmorg_floor_count;
+    #if {$bmorg[floor] == 0} {
+        .bmorg_done {$bmorg[last_note]};
+        #return;
+    };
+    #math bmorg[final_tries] {$bmorg[final_tries] + 1};
+    #if {$bmorg[final_tries] > 3} {
+        .bmorg_done {<faa>$bmorg[floor] corpses are still on the floor after clearing it 3 times, leaving them.<088>};
+        #return;
+    };
+    .bbox_echo {$bmorg[floor] corpses still on the floor, clearing them before leaving.};
+    #var bmorg[after_trash] {.bmorg_final_check};
+    .bmorg_trash;
+};
+
+#NOP -- Get rid of every corpse on the floor: corpse blast, and if a blast doesn't take one away three times in;
+#NOP -- a row, get it, sell it and dispose of it. Only corpses are ever picked up, sold or disposed of;
+#alias {.bmorg_trash} {
+    #var bmorg[tries] 0;
+    #var bmorg[stuck] 0;
+    #var bmorg[last] -1;
+    #var bmorg[mode] blast;
+    .bmorg_trash_step;
+};
+
+#alias {.bmorg_trash_step} {
+    .bmorg_floor_count;
+    #if {$bmorg[floor] == 0} {
+        $bmorg[after_trash];
+        #return;
+    };
+    #if {$bmorg[last] >= 0 && $bmorg[floor] >= $bmorg[last]} {
+        #math bmorg[stuck] {$bmorg[stuck] + 1};
+    } {
+        #var bmorg[stuck] 0;
+    };
+    #var bmorg[last] $bmorg[floor];
+    #math bmorg[tries] {$bmorg[tries] + 1};
+    #if {$bmorg[tries] > $bmorg[trash_max]} {
+        .bbox_echo {<faa>$bmorg[floor] corpses are still on the floor, leaving them.<088>};
+        $bmorg[after_trash];
+        #return;
+    };
+    #if {"$bmorg[mode]" == "blast" && $bmorg[stuck] >= 3} {
+        .bbox_echo {<faa>corpse blast isn't working, selling or disposing of them instead.<088>};
+        #var bmorg[mode] sell;
+        #var bmorg[stuck] 0;
+    };
+    #if {"$bmorg[mode]" == "blast"} {
+        cast corpse blast;
+        #delay {bmorg_wait} {.gid_sync .bmorg_trash_step} {1};
+    } {
+        get corpse;
+        sell corpse;
+        dispose corpse;
+        .gid_sync .bmorg_trash_step;
+    };
+};
+
+#NOP -- Done. %1 is a warning to show, if any. A bot trip goes back, morguenow stays here;
+#alias {.bmorg_done} {
+    #undelay {bmorg_wait};
+    #var gid[state] idle;
+    #if {"%1" != ""} {
+        .bbox_echo {%1};
+    };
+    #if {$bbox[manual]} {
+        #var bbox[state] idle;
+        #var bbox[manual] 0;
+        .bbox_echo {<afa>done, corpses donated.<088>};
+        #var bbox[kind] box;
+        #return;
+    };
+    .bbox_echo {<afa>corpses donated, going back.<088>};
+    .bbox_go_back;
+};
+
+#class {bmorgue} {close};
+
+#NOP -- Off by default. Set outside the class so a reload keeps it, btoggle.tin puts the saved value on;
+#if {!&{bmorgue_on}} {
+    #var bmorgue_on 0;
+};

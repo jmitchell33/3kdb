@@ -941,36 +941,90 @@
 
 #NOP -- Mage box trip: once the bags are full (gid[bags_full], set in gypsyid.tin during bag1) while a bot runs,;
 #NOP -- pause the bot, wait out the fight, go to the mage box, keep all worn, bag2, then get all and put all in;
-#NOP -- box until nothing is left on the floor, then go back and resume. Mages can't donate from a bag, so it;
-#NOP -- all comes out first. aboxon and aboxoff in aliases.tin turn it on and off, magebox runs it now;
+#NOP -- box until nothing is left on the floor, dispose of what the box won't take, then go back and resume.;
+#NOP -- Mages can't donate from a bag, so it all comes out first. aboxon and aboxoff in aliases.tin turn it on;
+#NOP -- and off, magebox runs it now.;
+#NOP -- The same trip goes to the bank (banknow) and the morgue (morguenow, amorgueon, see morgue.tin);
 #var bbox[on] 1;
 #var bbox[state] idle;
 #var bbox[manual] 0;
 #var bbox[timer] 0;
 #var bbox[calm] 0;
-#var bbox[noted] 0;
+#var bbox[noted] {};
+#var bbox[noted_morgue] 0;
 #NOP -- the mage_box speedrun room (common/map/speedruns.tin);
 #var bbox[room] 53386;
 #NOP -- heartbeats (2 seconds each) to wait for the walk back before giving up;
 #var bbox[timeout] 45;
-#NOP -- most get all and put all in box passes;
-#var bbox[max_passes] 30;
+#NOP -- most get all and put all in box passes, and most loads out of the bags;
+#var bbox[max_passes] 100;
+#var bbox[max_loads] 100;
+#NOP -- the trip running: box for the mage box, bank for a banknow trip (aliases.tin);
+#var bbox[kind] box;
+#NOP -- A bank trip deposits everything above keep (100 more stays for the deposit fee), or withdraws up to keep;
+#NOP -- when you have under min. During a bot, carrying max or more, or under min, starts one by itself while;
+#NOP -- bbank[on] is set (btoggle bank). wait is the seconds between those, so a bank that can't pay doesn't loop.;
+#NOP -- Badger buys lots of gems, so he always keeps 100k to 130k on him;
+#var bbank[keep] 130000;
+#var bbank[min] 100000;
+#var bbank[max] 750000;
+#var bbank[wait] 600;
+#var bbank[last] 0;
+#if {!&{bbank[on]}}
+{
+    #var bbank[on] 1;
+};
 
 #alias {.bbox_echo}
 {
-    #echo {<ceb>Mage box:<088> %1};
+    #if {"$bbox[kind]" == "bank"}
+    {
+        #echo {<ceb>Bank:<088> %1};
+    };
+    #elseif {"$bbox[kind]" == "morgue"}
+    {
+        #echo {<ceb>Morgue:<088> %1};
+    };
+    #elseif {"$bbox[kind]" == "shop"}
+    {
+        #echo {<ceb>Shop:<088> %1};
+    };
+    #else
+    {
+        #echo {<ceb>Mage box:<088> %1};
+    };
 };
 
 #NOP -- stop the trip. A bot trip leaves the bot paused where you are;
 #alias {.bbox_abort}
 {
     #var bbox[state] idle;
+    #var bbox[ident_force] 0;
+    #if {&{bid} && "$bid[state]" == "magebox"}
+    {
+        #undelay {bid_wait};
+        #class {bident_cast} {kill};
+        #class {bident_inv} {kill};
+        #var bid[state] idle;
+    };
+    #if {&{gypsyid_return} && "$gypsyid_return" == ".bbox_after_gypsy"}
+    {
+        #unvar gypsyid_return;
+    };
     #undelay {gid_wait};
     #undelay {gid_out};
+    #undelay {bmorg_wait};
     #var gid[out] 0;
     #var gid[state] idle;
     #NOP -- full bags show up again at the next bag1, so this doesn't start the trip over and over;
-    #var gid[bags_full] 0;
+    #if {"$bbox[kind]" == "box" || "$bbox[kind]" == "shop"}
+    {
+        #var gid[bags_full] 0;
+    };
+    #if {&{bid} && "$bid[after]" == ".bbox_shop_done"}
+    {
+        #var bid[after] {};
+    };
     #if {$bbox[manual]}
     {
         .bbox_echo {<faa>%1 - stopped.<088>};
@@ -980,23 +1034,16 @@
         .bbox_echo {<faa>%1 - stopped, the bot is still paused.<088>};
     };
     #var bbox[manual] 0;
+    #var bbox[kind] box;
 };
 
-#NOP -- bbox[hold] says why the trip can't start here. The zodiac steppers and the Section Z game can't be;
-#NOP -- walked out of, a walk into the sewers is already going, gypsyid is running, or shelter has the bot;
+#NOP -- bbox[hold] says why the trip can't start here. A walk into the sewers is already going, gypsyid is running, or shelter has the bot. The Section Z game is;
+#NOP -- left with pause game (.gid_go in gypsyid.tin) and gone back into with unpause game (.bbox_go_back);
 #alias {.bbox_hold_check}
 {
     #var bbox[hold] {};
     #map get roomvnum bbox[vnum];
-    #if {"$area" == "Celestial Zodiacs"}
-    {
-        #var bbox[hold] {in the Celestial Zodiacs};
-    };
-    #elseif {"$area" == "Section Z" && "$bbox[vnum]" != "24785" && "$bbox[vnum]" != "24786"}
-    {
-        #var bbox[hold] {inside the Section Z game};
-    };
-    #elseif {&{sewin} && "$sewin[state]" != "idle"}
+    #if {&{sewin} && "$sewin[state]" != "idle"}
     {
         #var bbox[hold] {walking into the sewers};
     };
@@ -1004,12 +1051,17 @@
     {
         #var bbox[hold] {gypsyid is running};
     };
+    #elseif {"$bbox[vnum]" == "54572" || ("$zodiac_portalVnum" != "" && "$zodiac_portalVnum" != "0" && "$bbox[vnum]" == "$zodiac_portalVnum") || ("$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$bbox[vnum]" == "$zodiac_riftVnum")}
+    {
+        #var bbox[hold] {at a zodiac portal or rift};
+    };
     #elseif {"$shelter_pause" != "1" || $shelter_bot_wait}
     {
         #var bbox[hold] {sheltered};
     };
 };
 
+#NOP -- .bbox_start <why>: the bot trip. Pause the bot, keep its step and wait out the fight;
 #alias {.bbox_start}
 {
     .pause;
@@ -1017,19 +1069,256 @@
     #var bbox[bot_step] $bot[step];
     #var bbox[state] wait_fight;
     #var bbox[calm] 0;
-    .bbox_echo {bags are full. Bot paused, going to the mage box once the fight is over.};
+    #if {"$bbox[kind]" == "bank"}
+    {
+        .bbox_echo {%1. Bot paused, going to the bank once the fight is over.};
+    };
+    #elseif {"$bbox[kind]" == "morgue"}
+    {
+        .bbox_echo {%1. Bot paused, going to the morgue once the fight is over.};
+    };
+    #elseif {"$bbox[kind]" == "shop"}
+    {
+        .bbox_echo {%1. Bot paused, going to the shops once the fight is over.};
+    };
+    #else
+    {
+        .bbox_echo {%1. Bot paused, going to the mage box once the fight is over.};
+    };
+};
+
+#NOP -- .bbox_now <kind>: magebox (box) and banknow (bank) in aliases.tin. The aboxon/aboxoff switch;
+#NOP -- doesn't matter. With a bot running, paused or not, it is the bot trip: pause, go, back, resume.;
+#NOP -- Without one it walks there, does it and stays;
+#alias {.bbox_now}
+{
+    #if {"$bbox[state]" != "idle"}
+    {
+        .bbox_echo {<faa>a trip is already running ($bbox[state]), magebox-stop stops it.<088>};
+        #return;
+    };
+    #NOP -- set first so the messages below say Bank or Mage box, and back to box when it doesn't start;
+    #var bbox[kind] {%1};
+    #var bbox[why] {};
+    .bbox_hold_check;
+    #if {"$bbox[hold]" != ""}
+    {
+        #var bbox[why] {$bbox[hold], try again once that's over};
+    };
+    #elseif {"%1" == "box" && ("$bagcount" == "" || "$bagcount" == "0" || "$bagcount" == "\$bagcount") && "$deeppocket" != "1"}
+    {
+        #var bbox[why] {set your bag count first with bagset <number>};
+    };
+    #elseif {"$bot[active]" != "1" && "$incombat" == "1"}
+    {
+        #var bbox[why] {finish the fight first};
+    };
+    #if {"$bbox[why]" != ""}
+    {
+        .bbox_echo {<faa>$bbox[why].<088>};
+        #var bbox[kind] box;
+        #return;
+    };
+    #if {"$bot[active]" == "1"}
+    {
+        #var bbox[manual] 0;
+        .bbox_start {started by hand};
+    };
+    #else
+    {
+        #var bbox[manual] 1;
+        .bbox_go;
+    };
 };
 
 #NOP -- .gid_go and .gid_walk (gypsyid.tin) walk out of the sewers a step at a time and check the room on;
-#NOP -- arrival. They stop when gid[state] is idle, so it says magebox for the whole trip;
+#NOP -- arrival. They stop when gid[state] is idle, so it says magebox (or bank) for the whole trip;
 #alias {.bbox_go}
 {
     #var bbox[state] to_box;
     #map get roomvnum bbox[back];
+    #if {"$bbox[kind]" == "bank"}
+    {
+        #var gid[state] bank;
+        .bbox_echo {going to the bank.};
+        .gid_go bank;
+        .gid_walk $gid[bank] .bbox_at_bank;
+    };
+    #elseif {"$bbox[kind]" == "morgue"}
+    {
+        #NOP -- morgue.tin does the donating, gid[state] morgue until it is done;
+        #var gid[state] morgue;
+        .bbox_echo {going to the morgue.};
+        .gid_go morgue;
+        .gid_walk $bmorg[room] .bmorg_at;
+    };
+    #elseif {"$bbox[kind]" == "shop"}
+    {
+        #NOP -- ident.tin (ident sell) does the shop run, then runs bid[after] (.bbox_shop_done);
+        #var bbox[state] shop;
+        #var bid[after] {.bbox_shop_done};
+        .bid_begin {sell};
+        #if {"$bid[state]" != "sell"}
+        {
+            #var bid[after] {};
+            .bbox_abort {the shop run couldn't start};
+        };
+    };
+    #elseif {"$bgypsy_on" == "1"}
+    {
+        #NOP -- gypsy on (agypsyon): gypsyid identifies and bags it all again, then .bbox_after_gypsy goes on to the box;
+        #var bbox[state] gypsy;
+        .bbox_echo {going to the gypsy first, then the mage box.};
+        #var gypsyid_return {.bbox_after_gypsy};
+        gypsyid;
+    };
+    #else
+    {
+        #var gid[state] magebox;
+        .bbox_echo {going to the mage box.};
+        .gid_go mage_box;
+        .gid_walk $bbox[room] .bbox_at_box;
+    };
+};
+
+#alias {.bbox_after_gypsy}
+{
+    #unvar gypsyid_return;
+    #if {"$bbox[state]" != "gypsy"}
+    {
+        #return;
+    };
+    #var bbox[state] to_box;
     #var gid[state] magebox;
-    .bbox_echo {going to the mage box.};
+    .bbox_echo {gypsy done, going to the mage box.};
     .gid_go mage_box;
     .gid_walk $bbox[room] .bbox_at_box;
+};
+
+#NOP -- At the bank: get a fresh coin count, then deposit everything above bbank[keep];
+#alias {.bbox_at_bank}
+{
+    .gid_here {Town Bank};
+    #if {!$gid[here]}
+    {
+        .bbox_abort {this isn't the bank, nothing was deposited};
+        #return;
+    };
+    #var bbox[state] box;
+    _status_coins;
+    .gid_sync .bbox_deposit;
+};
+
+#alias {.bbox_deposit}
+{
+    #if {"$bbox[state]" != "box"}
+    {
+        #return;
+    };
+    #math bbank[amount] {$my[score][coins] - $bbank[keep] - 100};
+    #if {$bbank[amount] > 0}
+    {
+        .bbox_echo {depositing $bbank[amount], keeping $bbank[keep].};
+        deposit $bbank[amount];
+        _status_coins;
+        .gid_sync .bbox_bank_done;
+    };
+    #elseif {$my[score][coins] < $bbank[min]}
+    {
+        #math bbank[amount] {$bbank[keep] - $my[score][coins]};
+        .bbox_echo {withdrawing $bbank[amount], up to $bbank[keep].};
+        withdraw $bbank[amount];
+        _status_coins;
+        .gid_sync .bbox_bank_done;
+    };
+    #else
+    {
+        .bbox_echo {$my[score][coins] coins on you, between $bbank[min] and $bbank[keep], nothing to do.};
+        .bbox_bank_done;
+    };
+};
+
+#NOP -- 1 when bbank[wait] seconds have passed since the last bank trip the bot started;
+#function {bbank_ready}
+{
+    #format bbank_now {%T};
+    #math bbank_age {$bbank_now - $bbank[last]};
+    #if {$bbank_age >= $bbank[wait]}
+    {
+        #return 1;
+    };
+    #return 0;
+};
+
+#alias {.bbox_bank_done}
+{
+    #var gid[state] idle;
+    #NOP -- coins that spilled outside the sewers and away from the bot's room (a shop): get them first;
+    #if {"$coins_spilled" == "1" && "$coins_spill_room" != "" && "$coins_spill_room" != "$bbox[back]"}
+    {
+        #var bbox[spill_area] {};
+        #map get roomarea bbox[spill_area] $coins_spill_room;
+        #if {"$bbox[spill_area]" != "Chaotic Sewers"}
+        {
+            .bbox_echo {going to room $coins_spill_room for the coins that spilled there.};
+            #var bbox[state] to_box;
+            #var gid[state] bank;
+            #NOP -- .gid_walk only waits for the room, go_back sends the walk (and keeps go_back as it was);
+            #var gid[keep_back] $go_back;
+            #var go_back $coins_spill_room;
+            go_back;
+            #var go_back $gid[keep_back];
+            .gid_walk $coins_spill_room .bbox_spill_get;
+            #return;
+        };
+    };
+    #if {$bbox[manual]}
+    {
+        #var bbox[state] idle;
+        #var bbox[manual] 0;
+        .bbox_echo {done, $my[score][coins] coins on you.};
+        #var bbox[kind] box;
+        #return;
+    };
+    .bbox_echo {$my[score][coins] coins on you, going back.};
+    .bbox_go_back;
+};
+
+#NOP -- banknow without a bot ends here, a bot trip goes back to the bot;
+#alias {.bbox_spill_get}
+{
+    #var gid[state] idle;
+    .bbox_spill_pickup;
+    #if {$bbox[manual]}
+    {
+        #var bbox[state] idle;
+        #var bbox[manual] 0;
+        .bbox_echo {done, $my[score][coins] coins on you.};
+        #var bbox[kind] box;
+        #return;
+    };
+    .bbox_echo {going back.};
+    .bbox_go_back;
+};
+
+#NOP -- get coins here if this is the room they spilled in, or say where they were left;
+#alias {.bbox_spill_pickup}
+{
+    #if {"$coins_spilled" != "1"}
+    {
+        #return;
+    };
+    #var coins_spilled 0;
+    #map get roomvnum bbox[vnum];
+    #if {"$bbox[vnum]" == "$coins_spill_room"}
+    {
+        .bbox_echo {picking up the coins that spilled here.};
+        get coins;
+    };
+    #else
+    {
+        .bbox_echo {<faa>coins spilled in room $coins_spill_room, they were left there.<088>};
+    };
 };
 
 #NOP -- At the box. Nothing is dropped anywhere else, or with a black stone on the floor (get all would graft;
@@ -1056,9 +1345,79 @@
     #var bbox[passes] 0;
     #var bbox[left] -1;
     #var bbox[stuck] 0;
-    .bbox_echo {emptying $bagcount bags onto the floor.};
     keep all worn;
-    bag2;
+    #NOP -- everything comes out of the bags into your inventory first, so ident.tin can identify it (ident on, or;
+    #NOP -- ident bags) and keep the potions of experience and smuggle world drops and artifacts. Then drop all;
+    #var bbox[ident_now] 0;
+    #if {"$bident_on" == "1" || "$bbox[ident_force]" == "1"}
+    {
+        #var bbox[ident_now] 1;
+    };
+    #var bbox[ident_force] 0;
+    #var bid[state] magebox;
+    #var bid[sp_out] 0;
+    #var bid[sp_wait] 0;
+    #var bbox[loads] 1;
+    .bbox_echo {emptying $bagcount bags.};
+    .bid_inv {.bbox_own};
+};
+
+#NOP -- what you carry unkept when you get to the box is yours, the end of the trip never disposes of it;
+#alias {.bbox_own}
+{
+    #if {"$bbox[state]" != "box"}
+    {
+        #return;
+    };
+    #var bbox_own {};
+    #foreach {*bid_inv[]} {bid_i}
+    {
+        #if {!$bid_inv[$bid_i][kept]}
+        {
+            #var {bbox_own[@bid_clean{$bid_inv[$bid_i][name]}]} {1};
+        };
+    };
+    .bid_unbag {.bbox_prep};
+};
+
+#alias {.bbox_prep}
+{
+    #if {$bbox[ident_now]}
+    {
+        .bid_ident {.bid_dispose_cursed {.bid_check {.bbox_unloaded}}};
+    };
+    #else
+    {
+        .bid_check {.bbox_unloaded};
+    };
+};
+
+#alias {.bbox_unloaded}
+{
+    #if {"$bbox[state]" != "box"}
+    {
+        #return;
+    };
+    #class {bident_full} {kill};
+    drop all;
+    #NOP -- more was left in the bags than you can carry (bid[full], see .bid_unbag): this load is on the floor,;
+    #NOP -- so take the next one out, until the bags are empty. The passes into the box come after the last one;
+    #NOP -- a load that picked nothing up (bid[got]) means the rest is too heavy to ever come out. Not the first;
+    #NOP -- one: with full bags the bot loots into your hands, so nothing fits until that is dropped here;
+    #if {$bid[full] && ($bid[got] > 0 || $bbox[loads] == 1) && $bbox[loads] < $bbox[max_loads]}
+    {
+        #math bbox[loads] {$bbox[loads] + 1};
+        .bbox_echo {load $bbox[loads], more is left in the bags.};
+        .bid_unbag {.bbox_prep};
+        #return;
+    };
+    #if {$bid[full]}
+    {
+        .bbox_echo {<faa>stopped after $bbox[loads] loads, the rest stays in the bags.<088>};
+    };
+    #var bid[state] idle;
+    #var bagsFull 0;
+    #var bag1_active 0;
     .gid_sync .bbox_pass;
 };
 
@@ -1071,7 +1430,7 @@
     #math bbox[passes] {$bbox[passes] + 1};
     #if {$bbox[passes] > $bbox[max_passes]}
     {
-        .bbox_done {<faa>still things on the floor after $bbox[max_passes] passes, leaving them.<088>};
+        .bbox_tidy {<faa>still things on the floor after $bbox[max_passes] passes, leaving them.<088>};
         #return;
     };
     get all;
@@ -1091,15 +1450,18 @@
     #foreach {$room[items][%*]} {bbox_item}
     {
         #var bbox[fixed] 0;
-        #regex {$bbox_item} {^The mages box} {#var bbox[fixed] 1};
+        #regex {$bbox_item} {The mages box} {#var bbox[fixed] 1};
         #if {!$bbox[fixed]}
         {
-            #math bbox[now] {$bbox[now] + 1};
+            #NOP -- a stack ({12}) counts as all of it, so taking part of one still counts as progress;
+            #var bbox_n 1;
+            #regex {$bbox_item} {7B{[0-9]+}} {#var bbox_n &1};
+            #math bbox[now] {$bbox[now] + $bbox_n};
         };
     };
     #if {$bbox[now] == 0}
     {
-        .bbox_done {};
+        .bbox_tidy {};
         #return;
     };
     #if {$bbox[left] >= 0 && $bbox[now] >= $bbox[left]}
@@ -1113,12 +1475,75 @@
     #var bbox[left] $bbox[now];
     #if {$bbox[stuck] >= 2}
     {
-        .bbox_done {<faa>$bbox[now] things on the floor won't go in the box, leaving them.<088>};
+        .bbox_tidy {<faa>$bbox[now] things on the floor won't go in the box, leaving them.<088>};
     };
     #else
     {
         .bbox_pass;
     };
+};
+
+#NOP -- What the box wouldn't take is still in your hands after the passes, so dispose of it (.bid_trash in;
+#NOP -- ident.tin), but never what you carried when you got here (bbox_own). %1 is a warning to show, if any;
+#alias {.bbox_tidy}
+{
+    #var bbox[msg] {%1};
+    #var bid_own {$bbox_own};
+    .bid_trash {.bbox_tidied};
+};
+
+#alias {.bbox_tidied}
+{
+    #if {"$bbox[state]" != "box"}
+    {
+        #return;
+    };
+    #if {$bid[trashed] > 0}
+    {
+        .bbox_echo {disposed of $bid[trashed] things the box wouldn't take.};
+    };
+    .bbox_done {$bbox[msg]};
+};
+
+#NOP -- The shop run is over (ident.tin runs this as bid[after]). A bot trip goes back, by hand you stay;
+#alias {.bbox_shop_done}
+{
+    #if {"$bbox[state]" != "shop"}
+    {
+        #return;
+    };
+    #var gid[state] idle;
+    #var gid[bags_full] 0;
+    #var bagsFull 0;
+    #var bag1_active 0;
+    #if {$bbox[manual]}
+    {
+        #var bbox[state] idle;
+        #var bbox[manual] 0;
+        #var bbox[kind] box;
+        #if {"$coins_spilled" == "1"}
+        {
+            #var coins_spilled 0;
+            .bbox_echo {<faa>coins spilled on the floor here, you can't carry more. Bank some, then get coins.<088>};
+        };
+        #return;
+    };
+    #NOP -- the sales can take you to bbank[max] or more: go to the bank now, before the walk back, instead of a;
+    #NOP -- second trip from the bot once it is back. bbox[back] stays the bot's room;
+    #NOP -- coins that spilled in the shop go to the bank too, and are picked up after it;
+    #if {"$coins_spilled" == "1" || ("$bbank[on]" == "1" && "$my[score][coins]" != "" && $my[score][coins] >= $bbank[max])}
+    {
+        #var bbox[kind] bank;
+        #var bbox[state] to_box;
+        #var gid[state] bank;
+        #format bbank[last] {%T};
+        .bbox_echo {<afa>shop run done with $my[score][coins] coins, going to the bank before going back.<088>};
+        .gid_go bank;
+        .gid_walk $gid[bank] .bbox_at_bank;
+        #return;
+    };
+    .bbox_echo {<afa>shop run done, going back.<088>};
+    .bbox_go_back;
 };
 
 #NOP -- Bags are empty now. %1 is a warning to show, if any. A bot trip goes back, magebox stays here;
@@ -1154,6 +1579,15 @@
         #var bbox[state] sewers_in;
         .sewers_in {$bbox[back]} {.bbox_back_done};
     };
+    #elseif {"$bbox[back_area]" == "Section Z" && "$bbox[back]" != "$gid[sz_arcade]" && "$bbox[back]" != "$gid[sz_title]"}
+    {
+        #NOP -- the bot paused inside the Section Z game, which .gid_go left with pause game, so go to the;
+        #NOP -- title screen and unpause game, which puts you back in that room;
+        .bbox_echo {going back into Section Z to unpause the game.};
+        #var bbox[state] to_sz;
+        go sz;
+        #var go_back $bbox[back];
+    };
     #else
     {
         #var bbox[state] to_back;
@@ -1165,31 +1599,155 @@
 {
     #var bbox[state] idle;
     #var bot[step] $bbox[bot_step];
+    #NOP -- coins that spilled in another room nearby (the bot walked on before it paused): get them, then;
+    #NOP -- come back here. spill_to in .bbox_tick runs this again once back, with coins_spilled cleared;
+    #map get roomvnum bbox[vnum];
+    #if {"$coins_spilled" == "1" && "$coins_spill_room" != "" && "$coins_spill_room" != "$bbox[vnum]"}
+    {
+        .bbox_echo {going to room $coins_spill_room for the coins that spilled there.};
+        #var bbox[state] spill_to;
+        #var bbox[timer] 0;
+        #var go_back $coins_spill_room;
+        go_back;
+        #return;
+    };
     .bbox_echo {done, back where the bot paused. Resuming.};
+    .bbox_spill_pickup;
+    #var bbox[kind] box;
     #NOP -- while the MC regen pause is waiting this .unpause lands in _regen_held_unpause, which resumes at MC > 97;
     ..;
 };
 
+#NOP -- While a trip is away the zodiac steppers' portal and rift handler (bot[zodiac_portal], bot[zodiac_rift],;
+#NOP -- common/areas/celestial_zodiacs.tin) is put aside, or a portal opening mid trip would pause the bot and;
+#NOP -- send portal or fracture from wherever you are. It comes back once the trip is over;
+#alias {.bbox_zodiac_guard}
+{
+    #if {"$bbox[state]" != "idle"}
+    {
+        #if {&bot[zodiac_portal]}
+        {
+            #var bbox[z_portal] {$bot[zodiac_portal]};
+            #unvar bot[zodiac_portal];
+        };
+        #if {&bot[zodiac_rift]}
+        {
+            #var bbox[z_rift] {$bot[zodiac_rift]};
+            #unvar bot[zodiac_rift];
+        };
+        #return;
+    };
+    #if {&bbox[z_portal]}
+    {
+        #if {"$bot[active]" == "1"}
+        {
+            #var bot[zodiac_portal] {$bbox[z_portal]};
+        };
+        #unvar bbox[z_portal];
+    };
+    #if {&bbox[z_rift]}
+    {
+        #if {"$bot[active]" == "1"}
+        {
+            #var bot[zodiac_rift] {$bbox[z_rift]};
+        };
+        #unvar bbox[z_rift];
+    };
+};
+
 #alias {.bbox_tick}
 {
+    .bbox_zodiac_guard;
     #if {"$bbox[state]" == "idle"}
     {
-        #if {!$bbox[on] || "$bot[active]" != "1" || "$bot[paused]" == "1" || "$gid[bags_full]" != "1"}
+        #if {"$bot[active]" != "1" || "$bot[paused]" == "1"}
+        {
+            #return;
+        };
+        #NOP -- one trip at a time: full bags first, then full corpse storage (morgue.tin, amorgueon);
+        #var bbox[want] {};
+        #NOP -- coins spilled on the floor (you can't carry more): the bank first, even with the bank trip off,;
+        #NOP -- but not in party mode, where you stay with the party. The coins are picked up on the way back;
+        #if {"$coins_spilled" == "1" && "$party_shelter_mode" != "1"}
+        {
+            #var bbox[want] bank;
+            #var bbox[want_why] {coins spilled on the floor, you can't carry more};
+            #var bbox[want_where] {the bank};
+        };
+        #elseif {"$bshop_on" == "1" && "$gid[bags_full]" == "1"}
+        {
+            #NOP -- ashopon: full bags are sold at the shops instead (ident sell in ident.tin);
+            #var bbox[want] shop;
+            #var bbox[want_why] {bags are full};
+            #var bbox[want_where] {the shops};
+        };
+        #elseif {$bbox[on] && "$gid[bags_full]" == "1"}
+        {
+            #var bbox[want] box;
+            #var bbox[want_why] {bags are full};
+            #var bbox[want_where] {the mage box};
+        };
+        #elseif {"$bbank[on]" == "1" && "$my[score][coins]" != "" && ($my[score][coins] >= $bbank[max] || $my[score][coins] < $bbank[min]) && @bbank_ready{}}
+        {
+            #var bbox[want] bank;
+            #if {$my[score][coins] >= $bbank[max]}
+            {
+                #var bbox[want_why] {$my[score][coins] coins on you};
+            };
+            #else
+            {
+                #var bbox[want_why] {only $my[score][coins] coins on you};
+            };
+            #var bbox[want_where] {the bank};
+        };
+        #elseif {"$bmorgue_on" == "1"}
+        {
+            .bmorg_full;
+            #if {$bmorg[full]}
+            {
+                #var bbox[want] morgue;
+                #var bbox[want_why] {corpse storage is full};
+                #var bbox[want_where] {the morgue};
+            };
+        };
+        #if {"$bbox[want]" == ""}
         {
             #return;
         };
         .bbox_hold_check;
         #if {"$bbox[hold]" != ""}
         {
-            #if {!$bbox[noted]}
+            #NOP -- say it again when a different trip is waiting, and name the morgue too when the bags or;
+            #NOP -- the coins went first, so a full coffin isn't silent behind them;
+            #if {"$bbox[noted]" != "$bbox[want]"}
             {
-                #var bbox[noted] 1;
-                .bbox_echo {bags are full but $bbox[hold], going to the mage box once that's over.};
+                #var bbox[noted] {$bbox[want]};
+                #var bbox[kind] $bbox[want];
+                .bbox_echo {$bbox[want_why] but $bbox[hold], going to $bbox[want_where] once that's over.};
+                #var bbox[kind] box;
+            };
+            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1"}
+            {
+                .bmorg_full;
+                #if {$bmorg[full]}
+                {
+                    #var bbox[noted_morgue] 1;
+                    #var bbox[kind] morgue;
+                    .bbox_echo {corpse storage is full but $bbox[hold], going to the morgue after $bbox[want_where].};
+                    #var bbox[kind] box;
+                };
             };
             #return;
         };
-        #var bbox[noted] 0;
-        .bbox_start;
+        #var bbox[noted] {};
+        #var bbox[noted_morgue] 0;
+        #var bbox[kind] $bbox[want];
+        #if {"$bbox[want]" == "bank"}
+        {
+            #format bbank[last] {%T};
+        };
+        .bbox_start {$bbox[want_why]};
+        .bbox_zodiac_guard;
         #return;
     };
     #if {$bbox[manual]}
@@ -1197,7 +1755,7 @@
         #NOP -- magebox without a bot: the walk and the box passes run on their own, only watch for a stop;
         #if {"$gid[state]" == "idle"}
         {
-            .bbox_abort {the walk to the mage box stopped};
+            .bbox_abort {the walk stopped};
         };
         #return;
     };
@@ -1234,14 +1792,38 @@
             #NOP -- .gid_walk drives the walk, idle here means it gave up;
             #if {"$gid[state]" == "idle"}
             {
-                .bbox_abort {never reached the mage box};
+                .bbox_abort {never got there};
             };
         };
         #case {"box"}
         {
             #if {"$gid[state]" == "idle"}
             {
-                .bbox_abort {the game stopped answering at the mage box};
+                .bbox_abort {the game stopped answering};
+            };
+        };
+        #case {"gypsy"}
+        {
+            #NOP -- gypsyid ends with .bbox_after_gypsy, so idle here means it stopped part way;
+            #if {"$gid[state]" == "idle"}
+            {
+                .bbox_abort {gypsyid stopped};
+            };
+        };
+        #case {"shop"}
+        {
+            #NOP -- the shop run ends with .bbox_shop_done, so ident idle here means it stopped part way;
+            #if {"$bid[state]" == "idle"}
+            {
+                .bbox_abort {the shop run stopped};
+            };
+        };
+        #case {"morgue"}
+        {
+            #NOP -- morgue.tin ends with .bmorg_done, which goes back first, so idle here means it stopped;
+            #if {"$gid[state]" == "idle"}
+            {
+                .bbox_abort {the game stopped answering};
             };
         };
         #case {"sewers_in"}
@@ -1250,6 +1832,89 @@
             #if {"$sewin[state]" == "idle"}
             {
                 .bbox_abort {could not get back into the sewers};
+            };
+        };
+        #case {"to_sz"}
+        {
+            #NOP -- the map moves as soon as the speedwalk is sent, so the room title has to be there too;
+            #map get roomvnum bbox[vnum];
+            #var bbox[at_title] 0;
+            #if {"$bbox[vnum]" == "$gid[sz_title]"}
+            {
+                #regex {$room_short} {title screen} {#var bbox[at_title] 1};
+            };
+            #if {$bbox[at_title]}
+            {
+                #var bbox[state] sz_unpause;
+                #var bbox[timer] 0;
+                #var room[updated] 0;
+                unpause game;
+            };
+            #else
+            {
+                #math bbox[timer] {$bbox[timer] + 1};
+                #if {$bbox[timer] > $bbox[timeout]}
+                {
+                    .bbox_abort {never reached the Section Z title screen};
+                };
+            };
+        };
+        #case {"sz_unpause"}
+        {
+            #NOP -- unpause game puts you back where you paused, the map doesn't follow, so check the room;
+            #NOP -- name before moving the map there;
+            #var bbox[at_title] 0;
+            #regex {$room_short} {title screen} {#var bbox[at_title] 1};
+            #if {$room[updated] && "$room_short" != "" && !$bbox[at_title]}
+            {
+                #map get roomname bbox[sz_name] {$bbox[back]};
+                #if {"@gid_base{$room_short}" == "@gid_base{$bbox[sz_name]}"}
+                {
+                    #map goto {$bbox[back]};
+                    .bbox_back_done;
+                };
+                #else
+                {
+                    .bbox_abort {unpaused into @gid_base{$room_short}, not @gid_base{$bbox[sz_name]} where the bot paused};
+                };
+            };
+            #else
+            {
+                #math bbox[timer] {$bbox[timer] + 1};
+                #if {$bbox[timer] > 5}
+                {
+                    .bbox_abort {unpause game didn't put you back in Section Z};
+                };
+            };
+        };
+        #case {"spill_to"}
+        {
+            #map get roomvnum bbox[vnum];
+            #map get roomname bbox[spill_name] {$coins_spill_room};
+            #if {"$bbox[vnum]" == "$coins_spill_room" && "$swalk[state]" == "idle" && "@swalk_exits{$room_short}" == "@swalk_exits{$bbox[spill_name]}"}
+            {
+                .bbox_spill_pickup;
+                #var bbox[state] to_back;
+                #var bbox[timer] 0;
+                #var go_back $bbox[back];
+                go_back;
+            };
+            #elseif {"$swalk[state]" != "idle"}
+            {
+                #var bbox[timer] 0;
+            };
+            #else
+            {
+                #math bbox[timer] {$bbox[timer] + 1};
+                #if {$bbox[timer] > $bbox[timeout]}
+                {
+                    #var coins_spilled 0;
+                    .bbox_echo {<faa>never got to room $coins_spill_room, the coins were left there.<088>};
+                    #var bbox[state] to_back;
+                    #var bbox[timer] 0;
+                    #var go_back $bbox[back];
+                    go_back;
+                };
             };
         };
         #case {"to_back"}
@@ -1312,9 +1977,10 @@
 #var wielded {};
 eq;
 
-#NOP -- Party shelters: mycorpsetrig-party turns both shelters and the golem tank off while partying. Once you quit or get booted;
-#NOP -- the party list (party[member], common/party.tin) empties and the badger defaults come back:;
-#NOP -- spshelter, shelter and golemtank as btoggle has them (on by default). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
+#NOP -- Party mode: mycorpsetrig-party turns off both shelters, the golem tank and the bot trips (mage box, shop,;
+#NOP -- bank, morgue), bt_party_keys in btoggle.tin. They come back as btoggle has them once the party list;
+#NOP -- (party[member], common/party.tin) empties, or when another corpsetrig set is picked (a solo bot start does;
+#NOP -- that). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
 #var party_shelter[seen] 0;
 #var party_shelter[empty] 0;
 
@@ -1326,7 +1992,12 @@ eq;
     #var sp_shelter_switch 0;
     #var secure_shelter_switch 0;
     #var golem_tank_switch 0;
-    #echo {<faa>Party: SP shelter, sat shelter and golem tank OFF until you leave the party.<088>};
+    #if {&{bt_party_keys}} {
+        #foreach {$bt_party_keys} {bt_n} {
+            #var {$bt_list[$bt_n][var]} {0};
+        };
+    };
+    #echo {<faa>Party: SP shelter, sat shelter, golem tank and the mage box, shop, bank and morgue trips OFF until you leave the party.<088>};
     members;
 };
 
@@ -1346,7 +2017,7 @@ eq;
             };
         };
     };
-    #echo {<afa>Party over: SP shelter, sat shelter and golem tank back to your btoggle settings (btoggle shows them).<088>};
+    #echo {<afa>Party over: SP shelter, sat shelter, golem tank and the bot trips back to your btoggle settings (btoggle shows them).<088>};
 };
 
 #NOP -- no #return here: it runs from the heartbeat ticker and a #return cut off the hpbar build after it;
@@ -1392,9 +2063,24 @@ eq;
     };
 };
 
+#NOP -- Deep pockets (pPocket in the corpsetrigs) holds loot, and when the spell ends what is in it is gone.;
+#NOP -- The guild heartbeat recasts it on the fade warning, but not after the deadman timeout (idle_flag), so;
+#NOP -- this does it then. deeppocket starts at 0 at login, so a pocket is made after a boot too;
+#if {!&{deeppocket}} {
+    #var deeppocket 0;
+};
+
+#alias {_deeppocket_idle_tick} {
+    #if {$idle_flag && "$deeppocket" == "0" && $my[sp][current] > 500 && "$incombat" != "1"} {
+        cast extension 3;
+        cast deeppockets;
+    };
+};
+
 #alias {_player_heartbeat} {
     #NOP -- my[mfocus] comes back from vars.tin after aliases.tin set mantle_cmd, so keep it in step every tick;
     _mantle_cmd;
+    _deeppocket_idle_tick;
     #if {!$idle_flag} {
         _report_trim_tick;
         _party_shelter_tick;

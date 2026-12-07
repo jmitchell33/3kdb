@@ -1,0 +1,713 @@
+#NOP -- Shop run for jesse: instead of the necro box, full bags are identified at the gypsy and sold at the best;
+#NOP -- of the 13 shops, in loads of what you can carry. Kept items, potions of experience, world drops, artifacts;
+#NOP -- and the phylactery are never sold. What no shop buys is disposed of (loot only, never what you carried in).;
+#NOP -- One echo and one ptell with the coins made at the end. ashopon and ashopoff (jtoggle shop, off by default);
+#NOP -- turn it on for bags full trips during a bot, shopsell runs it now (a running bot is paused and resumed);
+
+#class {jshop} {kill};
+#class {jshop} {open};
+
+#var jsl[state] idle;
+#var jsl[after] {};
+#var jsl[force] 0;
+
+#alias {.jsl_echo} {
+    #echo {<ceb>Shop:<088> %1};
+};
+
+#NOP -- .jsl_sync <alias>: glance, then run <alias> once the room comes back. Like .gid_sync (gypsyid.tin), but it;
+#NOP -- works while gid[state] is idle too;
+#alias {.jsl_sync} {
+    #var jsl[sync_next] {%1};
+    #var jsl[sync_ticks] 0;
+    #var jsl[sync_tries] 0;
+    #var room[updated] 0;
+    glance;
+    #delay {jsl_sync} {.jsl_sync_wait} {0.2};
+};
+
+#alias {.jsl_sync_wait} {
+    #if {$room[updated]} {
+        $jsl[sync_next];
+        #return;
+    };
+    #math jsl[sync_ticks] {$jsl[sync_ticks] + 1};
+    #if {$jsl[sync_ticks] <= 75} {
+        #delay {jsl_sync} {.jsl_sync_wait} {0.2};
+        #return;
+    };
+    #math jsl[sync_tries] {$jsl[sync_tries] + 1};
+    #if {$jsl[sync_tries] > 3} {
+        .jsl_echo {<faa>no reply from the game.<088>};
+        #if {"$jsl[state]" != "idle"} {
+            .jsl_finish {<faa>stopped.<088>};
+        };
+        #return;
+    };
+    #var jsl[sync_ticks] 0;
+    #var room[updated] 0;
+    glance;
+    #delay {jsl_sync} {.jsl_sync_wait} {0.2};
+};
+
+#NOP -- ---------- inventory: .jsl_inv <alias> sends i and fills jsl_inv, a list of {name} {qty} {kept} ----------;
+#NOP -- The actions are made inside an alias, so their own %%1 and %%2 are written with two percent signs;
+#NOP -- Only one action fires per line, so the row actions (class jshop_rows) are only made once the list's;
+#NOP -- header shows, and killed at its end. Their patterns fit only list rows, never "4 gold coins." or a room.;
+#NOP -- Kept items (a * before the name) are caught by their own row action before the text reaches an alias,;
+#NOP -- since a * before a lowercase word is the tt++ keys operator and gets eaten;
+#alias {.jsl_inv} {
+    #var jsl[inv_next] {%1};
+    #var jsl_inv {};
+    #var jsl[reading] 0;
+    #class {jshop_rows} {kill};
+    #class {jshop_inv} {kill};
+    #class {jshop_inv} {open};
+    #action {^-- ----------%*$} {
+        .jsl_rows_on {plain};
+    } {5};
+    #NOP -- in a shop i is the shop's list instead, with what it pays: "12 : Cloak of Fear   50" (keeping if not);
+    #action {^#%s Items%s Sell Value%*$} {
+        .jsl_rows_on {shop};
+    } {5};
+    #action {^%d coins (weightless)$} {
+        #class {jshop_rows} {kill};
+        #var jsl[reading] 0;
+    } {5};
+    #class {jshop_inv} {close};
+    #NOP -- a necro's i is sorted into sections, ii is the plain numbered list. In a shop it is the shop's list;
+    #send {ii};
+    #NOP -- the glance answer comes after the whole list;
+    .jsl_sync {.jsl_inv_end};
+};
+
+#alias {.jsl_rows_on} {
+    #var jsl[reading] 1;
+    #class {jshop_rows} {kill};
+    #class {jshop_rows} {open};
+    #if {"%1" == "plain"} {
+        #action {{^ ?([0-9]+) [*](.+)$}} {
+            .jsl_inv_kept {%%1} {%%2};
+        } {7};
+        #action {{^ ?([0-9]+) ([^ *].*)$}} {
+            .jsl_inv_line {%%0};
+        } {8};
+    } {
+        #action {{^([0-9]+) +: [*](.*?) +(keeping|[0-9]+) *$}} {
+            .jsl_inv_kept {1} {%%2};
+        } {7};
+        #action {{^([0-9]+) +: ([^ *].*?) +(keeping|[0-9]+) *$}} {
+            .jsl_inv_shopline {%%0};
+        } {8};
+    };
+    #NOP -- a long name goes on under it, indented;
+    #action {{^     +([^ ].*)$}} {
+        .jsl_inv_cont {%%1};
+    } {8};
+    #class {jshop_rows} {close};
+};
+
+#alias {.jsl_inv_kept} {
+    #if {!$jsl[reading]} {
+        #return;
+    };
+    #list jsl_inv add {{{name} {%2} {qty} {%1} {kept} {1}}};
+};
+
+#alias {.jsl_inv_shopline} {
+    #if {!$jsl[reading]} {
+        #return;
+    };
+    #var jsl_line {%1};
+    #var jsl_name {};
+    #var jsl_kept 0;
+    #regex {$jsl_line} {{^([0-9]+) +: ([*]?)(.*?) +([^ ]+) *$}} {
+        #if {"&3" != ""} {
+            #var jsl_kept 1;
+        };
+        #var jsl_name {&4};
+    };
+    #if {"$jsl_name" == ""} {
+        #return;
+    };
+    #list jsl_inv add {{{name} {$jsl_name} {qty} {1} {kept} {$jsl_kept}}};
+};
+
+#NOP -- %1 is the whole line, like " 2 *Cloth Cloak." (a star means kept);
+#alias {.jsl_inv_line} {
+    #if {!$jsl[reading]} {
+        #return;
+    };
+    #var jsl_line {%1};
+    #var jsl_q 0;
+    #var jsl_name {};
+    #var jsl_kept 0;
+    #NOP -- The * of a kept item is its own group. A value starting with * in braces is a tt++ operator that eats it;
+    #regex {$jsl_line} {{^ *([0-9]+) ([*]?)(.*)$}} {
+        #var jsl_q &2;
+        #if {"&3" != ""} {
+            #var jsl_kept 1;
+        };
+        #var jsl_name {&4};
+    };
+    #if {$jsl_q < 1 || "$jsl_name" == ":%*"} {
+        #return;
+    };
+    #list jsl_inv add {{{name} {$jsl_name} {qty} {$jsl_q} {kept} {$jsl_kept}}};
+};
+
+#NOP -- a long name goes on to a second line, indented;
+#alias {.jsl_inv_cont} {
+    #if {!$jsl[reading] || &jsl_inv[] == 0} {
+        #return;
+    };
+    #var jsl_last &jsl_inv[];
+    #var {jsl_inv[$jsl_last][name]} {$jsl_inv[$jsl_last][name] %1};
+};
+
+#alias {.jsl_inv_end} {
+    #class {jshop_inv} {kill};
+    #class {jshop_rows} {kill};
+    #var jsl[reading] 0;
+    #NOP -- drop the full stop at the end of each name;
+    #foreach {*jsl_inv[]} {jsl_i} {
+        #var jsl_name {$jsl_inv[$jsl_i][name]};
+        #regex {$jsl_name} {{^(.*)[.]$}} {
+            #var {jsl_inv[$jsl_i][name]} {&2};
+        };
+    };
+    $jsl[inv_next];
+};
+
+#NOP -- @jsl_clean{name}: lowercase, without (..) [..] <..> tags or a leading a, an or the. "Lead flask (empty)" is lead flask;
+#function {jsl_clean} {
+    #var result {%0};
+    #replace result {(%*)} {};
+    #replace result {[%*]} {};
+    #replace result {<%*>} {};
+    #format result {%l} {$result};
+    #regex {$result} {{^(?:a|an|the) (.*)$}} {
+        #var result {&2};
+    };
+    #format result {%p} {$result};
+};
+
+#NOP -- @jsl_word{clean name}: its last word, or the last word before "of" (gold amulet of the frog is amulet);
+#function {jsl_word} {
+    #var jsl_wn {%0};
+    #regex {$jsl_wn} {{^(.*?) of }} {
+        #var jsl_wn {&2};
+    };
+    #var jsl_words {$jsl_wn};
+    #list jsl_words explode { };
+    #var result {$jsl_words[-1]};
+};
+
+#NOP -- ---------- keep and smuggle: .jsl_check <alias> ----------;
+#NOP -- Potions of experience are kept. World drops and artifacts are smuggled (smuggle.tin), or kept when smuggling is off;
+#alias {.jsl_check} {
+    #var jsl[check_next] {%1};
+    .jsl_inv {.jsl_check_inv};
+};
+
+#alias {.jsl_check_inv} {
+    #var jsl[potions] 0;
+    #var jsl[smuggled] 0;
+    #foreach {*jsl_inv[]} {jsl_i} {
+        #if {!$jsl_inv[$jsl_i][kept]} {
+            #var jsl_n {$jsl_inv[$jsl_i][name]};
+            #regex {$jsl_n} {{(?i)potion of experience}} {
+                #math jsl[potions] {$jsl[potions] + $jsl_inv[$jsl_i][qty]};
+            };
+            #if {"$smug[on]" == "1"} {
+                .jsl_smuggle_one {$jsl_n};
+            };
+            #elseif {@jsl_protected{$jsl_n}} {
+                #NOP -- smuggling is off, so keep it, or put all and the shops would take it;
+                #send {keep @jsl_word{@jsl_clean{$jsl_n}}};
+            };
+        };
+    };
+    #if {$jsl[potions] > 0} {
+        keep all potion of experience;
+        .jsl_echo {kept $jsl[potions] potions of experience.};
+    };
+    #if {$jsl[smuggled] > 0} {
+        .jsl_echo {smuggling $jsl[smuggled] world drops and artifacts.};
+    };
+    .jsl_sync {$jsl[check_next]};
+};
+
+#NOP -- 1 for what is never sold or disposed of: potions of experience, world drops, artifacts, the phylactery;
+#function {jsl_protected} {
+    #var jsl_pr {%1};
+    #var result 0;
+    #regex {$jsl_pr} {{(?i)potion of experience|[a-z]+ flask [(]purple liquid[)]|phylactery|zot boon}} {
+        #var result 1;
+    };
+    #if {!$result && &worldDropNames && "$worldDropNames" != ""} {
+        #regex {$jsl_pr} {{(?i)^(?:(?:a|an|the) )?(?:$worldDropNames)}} {
+            #var result 1;
+        };
+    };
+    #if {!$result && &artifactNames && "$artifactNames" != ""} {
+        #regex {$jsl_pr} {{(?i)^(?:(?:a|an|the) )?(?:$artifactNames)}} {
+            #var result 1;
+        };
+    };
+};
+
+#alias {.jsl_smuggle_one} {
+    #var jsl_hit 0;
+    #NOP -- purple flasks by their base name, like smuggle.tin does;
+    #regex {%1} {{(?i)^(?:(?:a|an|the) )?([a-z]+ flask) [(]purple liquid[)]}} {
+        #format jsl_flask {%l} {&2};
+        #send {smuggle $jsl_flask};
+        #var jsl_hit 1;
+    };
+    #if {!$jsl_hit} {
+        #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$worldDropNames)}} {
+            #send {smuggle @smugDropKey{@worldDropBaseName{%1}}};
+            #var jsl_hit 1;
+        };
+    };
+    #if {!$jsl_hit && &artifactNames && "$artifactNames" != ""} {
+        #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$artifactNames)}} {
+            .smug_artifact {%1} {scan};
+            #var jsl_hit 1;
+        };
+    };
+    #if {$jsl_hit} {
+        #math jsl[smuggled] {$jsl[smuggled] + 1};
+    };
+};
+
+#NOP -- ---------- the bags ----------;
+#NOP -- .jsl_unbag <alias>: take everything out of every bag into your inventory (nothing is dropped), then <alias>;
+#NOP -- A get you can't carry leaves the item in the bag, never on the floor. get all from bag answers "Name: Too heavy.";
+#NOP -- for each one, a single get says "You cannot carry that much.". jsl[full] notes either, so shopsell knows more is left for another load;
+#alias {.jsl_unbag} {
+    #var jsl[full] 0;
+    #var jsl[got] 0;
+    #class {jshop_full} {kill};
+    #class {jshop_full} {open};
+    #NOP -- these patterns differ from the ones in common/actions.tin and the heartbeat on purpose. An action with;
+    #NOP -- the same pattern would replace that one. Only one action fires per line, so they set the encumbrance too;
+    #action {{^You cannot carry that much\.$}} {
+        #var jsl[full] 1;
+        #var inventory[encumberance] 100;
+    } {1};
+    #action {{^(.+): Too heavy\.$}} {
+        #var jsl[full] 1;
+        #var inventory[encumberance] 100;
+    } {1};
+    #NOP -- what the gets picked up, a load with nothing means the rest is too heavy to ever come out;
+    #action {{^(.+): Ok\.$}} {
+        #math jsl[got] {$jsl[got] + 1};
+        #var inventory[encumberance] 0;
+    } {3};
+    #class {jshop_full} {close};
+    #format jsl_bags {%d} {$bagcount};
+    #if {$jsl_bags > 0} {
+        #loop @bag_first{} $jsl_bags jsl_b {
+            #send {get all from bag $jsl_b};
+        };
+    };
+    .jsl_sync {%1};
+};
+
+#NOP -- ---------- the shop run ----------;
+#NOP -- In a shop, i lists what you carry with what that shop pays ("keeping" means it won't buy it). So one i per;
+#NOP -- shop prices everything. First every shop in jsell_shops is visited and priced, then only the shops that pay;
+#NOP -- most for something are visited again, and there each item is sold by its number (sell #), highest number;
+#NOP -- first so the others keep theirs. What no shop buys is disposed of. One echo and one ptell at the end;
+#var jsell_shops {shop;shop1;shop2;shop3;shop4;shop5;shop6;shop7;shop8;shop9;shop10;shop11;shop12};
+
+#NOP -- The trip (heartbeat.tin, gypsy kind with the shop on, or shopsell): .jsell_trip notes what you carry,;
+#NOP -- gypsyid identifies the bags and runs .jsell_after_gypsy (gypsyid_after), the shop run sells it all in;
+#NOP -- loads, then .jsell_gid_done hands back to gypsyid (.gid_after_done), which goes on to gypsyid_return;
+#alias {.jsell_trip} {
+    #var gid[state] shop_own;
+    .jsl_inv {.jsell_trip_own};
+};
+
+#NOP -- What you carry before the trip is yours, not loot: it is never disposed of at the end, even when no;
+#NOP -- shop buys it. Identified loot gets a new name, so it never matches this;
+#alias {.jsell_trip_own} {
+    #var jsell_own {};
+    #foreach {*jsl_inv[]} {jsl_i} {
+        #var {jsell_own[@jsl_clean{$jsl_inv[$jsl_i][name]}]} {1};
+    };
+    #var gid[state] idle;
+    gypsyid;
+    #if {"$gid[state]" == "idle"} {
+        .jsl_echo {<faa>gypsyid didn't start, no shop run.<088>};
+    };
+};
+
+#alias {.jsell_after_gypsy} {
+    #var jsl[state] sell;
+    #var jsl[after] {.jsell_gid_done};
+    #var jsell[made] 0;
+    #var jsell[sold] 0;
+    #var jsell[trashed] 0;
+    #var jsell[load] 0;
+    #var jsell[start_coins] {};
+    .jsell_load;
+};
+
+#alias {.jsell_gid_done} {
+    #unvar gypsyid_after;
+    #var gid[bags_full] 0;
+    #var bagsFull 0;
+    #var bag1_active 0;
+    #var gid[state] after;
+    .gid_after_done;
+};
+
+#NOP -- One load: as much as you can carry out of the bags (the gypsy identified it all), priced, sold, the rest;
+#NOP -- disposed of. Totals add up over all the loads;
+#var jsell[max_loads] 100;
+#alias {.jsell_load} {
+    #math jsell[load] {$jsell[load] + 1};
+    .jsl_unbag {.jsl_check {.jsell_start}};
+};
+
+#NOP -- Every load comes through here, so no load walks to the shops with nothing to sell. jsl_inv is the;
+#NOP -- inventory read by .jsl_check just before;
+#alias {.jsell_start} {
+    #class {jshop_full} {kill};
+    #var jsell[cand] 0;
+    #foreach {*jsl_inv[]} {jsl_i} {
+        #var jsl_clean {@jsl_clean{$jsl_inv[$jsl_i][name]}};
+        #if {!$jsl_inv[$jsl_i][kept] && "$jsl_clean" != "%*coffin%*" && "$jsl_clean" != "corpse%*" && "$jsl_clean" != "%*corpse of %*" && "$jsl_clean" != "remains%*" && "$jsl_clean" != "%*remains of %*"} {
+            #math jsell[cand] {$jsell[cand] + $jsl_inv[$jsl_i][qty]};
+        };
+    };
+    #if {$jsell[cand] == 0} {
+        #var jsl[full] 0;
+        #if {$jsell[load] > 1 || $jsell[sold] > 0} {
+            .jsell_report;
+        } {
+            .jsl_finish {nothing to sell, no shops visited.};
+            #NOP -- anything the run took out of the bags goes back in;
+            bag1;
+        };
+        #return;
+    };
+    #var jsell_price {};
+    #var jsell_best {};
+    #var jsell[phase] price;
+    #var jsell[n] 0;
+    #var jsell_list {$jsell_shops};
+    #list jsell_list explode {;};
+    #if {$jsl[full]} {
+        .jsl_echo {load $jsell[load] (more is left in the bags), pricing at &jsell_list[] shops first.};
+    } {
+        .jsl_echo {pricing at &jsell_list[] shops first.};
+    };
+    .jsell_next;
+};
+
+#NOP -- walk to the next shop of this phase (jsell_list), or end the phase;
+#alias {.jsell_next} {
+    #if {"$jsl[state]" != "sell"} {
+        #return;
+    };
+    #math jsell[n] {$jsell[n] + 1};
+    #if {$jsell[n] > &jsell_list[]} {
+        #if {"$jsell[phase]" == "price"} {
+            .jsell_plan;
+        } {
+            .jsell_end;
+        };
+        #return;
+    };
+    #var jsell[shop] {$jsell_list[$jsell[n]]};
+    #var jsell[vnum] {};
+    .jsell_vnum {$jsell[shop]};
+    #var gid[state] sell;
+    .gid_go $jsell[shop];
+    .gid_walk $jsell[vnum] .jsell_at;
+};
+
+#NOP -- the shop rooms, from common/map/speedruns.tin;
+#alias {.jsell_vnum} {
+    #switch {"%1"} {
+        #case {"shop"} {#var jsell[vnum] 2};
+        #case {"shop1"} {#var jsell[vnum] 16080};
+        #case {"shop2"} {#var jsell[vnum] 19836};
+        #case {"shop3"} {#var jsell[vnum] 3580};
+        #case {"shop4"} {#var jsell[vnum] 21312};
+        #case {"shop5"} {#var jsell[vnum] 23331};
+        #case {"shop6"} {#var jsell[vnum] 7355};
+        #case {"shop7"} {#var jsell[vnum] 26172};
+        #case {"shop8"} {#var jsell[vnum] 25782};
+        #case {"shop9"} {#var jsell[vnum] 14845};
+        #case {"shop10"} {#var jsell[vnum] 25835};
+        #case {"shop11"} {#var jsell[vnum] 4734};
+        #case {"shop12"} {#var jsell[vnum] 7411};
+    };
+};
+
+#NOP -- At a shop: read its i list into jsell_rows ({num} {name} {value}), then price or sell;
+#alias {.jsell_at} {
+    #var jsell_rows {};
+    #class {jshop_shop} {kill};
+    #class {jshop_shop} {open};
+    #action {^You have %d coins.$} {
+        #if {"$jsell[start_coins]" == ""} {
+            #var jsell[start_coins] %%1;
+        };
+    } {9};
+    #NOP -- kept rows (*) are never priced or sold, even when the shop shows a price for them. The patterns fit;
+    #NOP -- only shop list rows;
+    #action {{^([0-9]+) +: [*](.*?) +(keeping|[0-9]+) *$}} {
+        #nop;
+    } {7};
+    #action {{^([0-9]+) +: ([^ *].*?) +(keeping|[0-9]+) *$}} {
+        .jsell_row {%%0};
+    } {8};
+    #class {jshop_shop} {close};
+    i;
+    .jsl_sync {.jsell_read};
+};
+
+#alias {.jsell_row} {
+    #var jsell_line {%1};
+    #NOP -- kept is 1 for a kept item (*), which is never priced or sold even when the shop shows a price;
+    #regex {$jsell_line} {{^([0-9]+) +: ([*]?)(.*?) +([^ ]+) *$}} {
+        #var jsell_k 0;
+        #if {"&3" != ""} {
+            #var jsell_k 1;
+        };
+        #list jsell_rows add {{{num} {&2} {kept} {$jsell_k} {name} {&4} {value} {&5}}};
+    };
+};
+
+#NOP -- gid[state] stays after (gypsyid's own step) between walks, the heartbeat's gypsy trip stops on idle;
+#alias {.jsell_read} {
+    #class {jshop_shop} {kill};
+    #var gid[state] after;
+    #if {&jsell_rows[] == 0} {
+        .jsl_echo {<faa>no price list at $jsell[shop], skipping it.<088>};
+        .jsell_next;
+        #return;
+    };
+    #if {"$jsell[phase]" == "price"} {
+        #foreach {*jsell_rows[]} {jsell_i} {
+            #var jsell_v {$jsell_rows[$jsell_i][value]};
+            #var jsell_nm {$jsell_rows[$jsell_i][name]};
+            #if {"$jsell_v" == "%d" && !$jsell_rows[$jsell_i][kept] && !@jsl_protected{$jsell_nm}} {
+                #var {jsell_price[$jsell_nm][$jsell[shop]]} {$jsell_v};
+            };
+        };
+        .jsell_next;
+        #return;
+    };
+    #NOP -- sell phase: the items this shop pays most for. The list is in number order, so walking it backwards;
+    #NOP -- sells the highest number first and the others keep theirs;
+    #var jsell_c 0;
+    #var jsell_r &jsell_rows[];
+    #while {$jsell_r > 0} {
+        #var jsell_nm {$jsell_rows[$jsell_r][name]};
+        #if {"$jsell_best[$jsell_nm]" == "$jsell[shop]" && "$jsell_rows[$jsell_r][value]" == "%d" && !$jsell_rows[$jsell_r][kept]} {
+            #send {sell $jsell_rows[$jsell_r][num]};
+            #math jsell_c {$jsell_c + 1};
+        };
+        #math jsell_r {$jsell_r - 1};
+    };
+    #if {$jsell_c > 0} {
+        #NOP -- the shop's name from the speedrun list (common/map/speedruns.tin), else the speedrun;
+        #var jsell_where {$jsell[shop]};
+        #list speedruns_name find {$jsell[shop]} jsell_idx;
+        #if {$jsell_idx} {
+            #var jsell_where {$speedruns_desc[$jsell_idx]};
+        };
+        .jsl_echo {sold $jsell_c items at $jsell_where.};
+        #math jsell[sold] {$jsell[sold] + $jsell_c};
+    };
+    .jsl_sync {.jsell_next};
+};
+
+#NOP -- The best shop for each item. Items no shop buys are disposed of at the end;
+#alias {.jsell_plan} {
+    #var jsell_visit {};
+    #var jsell[total] 0;
+    #foreach {*jsell_price[]} {jsell_nm} {
+        #var jsell_top 0;
+        #var jsell_at {};
+        #foreach {*jsell_price[$jsell_nm][]} {jsell_s} {
+            #if {$jsell_price[$jsell_nm][$jsell_s] > $jsell_top} {
+                #var jsell_top $jsell_price[$jsell_nm][$jsell_s];
+                #var jsell_at {$jsell_s};
+            };
+        };
+        #if {$jsell_top > 0} {
+            #var {jsell_best[$jsell_nm]} {$jsell_at};
+            #var {jsell_visit[$jsell_at]} {1};
+            #math jsell[total] {$jsell[total] + $jsell_top};
+        };
+    };
+    #if {&jsell_visit[] == 0} {
+        .jsl_echo {no shop buys any of it.};
+        .jsell_end;
+        #return;
+    };
+    #NOP -- visit them in the jsell_shops order;
+    #var jsell_list {};
+    #var jsell_all {$jsell_shops};
+    #list jsell_all explode {;};
+    #foreach {$jsell_all[%*]} {jsell_s} {
+        #if {&jsell_visit[$jsell_s]} {
+            #list jsell_list add {$jsell_s};
+        };
+    };
+    #var jsell[phase] sell;
+    #var jsell[n] 0;
+    .jsl_echo {best prices add up to about $jsell[total] coins (one of each name), selling at &jsell_list[] shops.};
+    .jsell_next;
+};
+
+#NOP -- One echo and one ptell for the whole run: a fresh coin count against the first shop's;
+#alias {.jsell_end} {
+    #var gid[state] after;
+    #var jsell[pass] 0;
+    #class {jshop_trash} {kill};
+    #class {jshop_trash} {open};
+    #action {^You dispose of %*.$} {
+        #math jsell[trashed] {$jsell[trashed] + 1};
+    } {5};
+    #NOP -- dispose answers either way, and the second one wraps. Priority 6 so the cooler's own action wins;
+    #action {^You decide %* isn't worth keeping} {
+        #math jsell[trashed] {$jsell[trashed] + 1};
+    } {6};
+    #class {jshop_trash} {close};
+    .jsl_inv {.jsell_leftovers};
+};
+
+#NOP -- What no shop buys is disposed of, loot only (jsell_own). dispose skips kept items, so;
+#NOP -- dispose <keyword> takes the first unkept one. The coffin and any corpses are left alone. The game can;
+#NOP -- drop a repeated dispose sent in one go, so the inventory is read again after each pass, at most 3 passes;
+#alias {.jsell_leftovers} {
+    #math jsell[pass] {$jsell[pass] + 1};
+    #var jsell[left] 0;
+    #foreach {*jsl_inv[]} {jsl_i} {
+        #var jsl_clean {@jsl_clean{$jsl_inv[$jsl_i][name]}};
+        #if {!$jsl_inv[$jsl_i][kept] && "$jsl_clean" != "%*coffin%*" && "$jsl_clean" != "corpse%*" && "$jsl_clean" != "%*corpse of %*" && "$jsl_clean" != "remains%*" && "$jsl_clean" != "%*remains of %*" && !@jsl_protected{$jsl_inv[$jsl_i][name]} && !&jsell_own[$jsl_clean]} {
+            #NOP -- two words (sardonyx ring) so an owned ring isn't taken first, one word on the last pass;
+            #var jsl_w {@jsl_word{$jsl_clean}};
+            #if {$jsell[pass] < 3} {
+                #var jsl_w2 {$jsl_clean};
+                #regex {$jsl_clean} {{^(.*?) of }} {
+                    #var jsl_w2 {&2};
+                };
+                #regex {$jsl_w2} {{^(?:a|an|the) (.+)$}} {
+                    #var jsl_w2 {&2};
+                };
+                #regex {$jsl_w2} {{([^ ]+ [^ ]+)$}} {
+                    #var jsl_w {&2};
+                };
+            };
+            #loop 1 $jsl_inv[$jsl_i][qty] jsl_k {
+                #send {dispose $jsl_w};
+                #math jsell[left] {$jsell[left] + 1};
+            };
+        };
+    };
+    #if {$jsell[left] > 0 && $jsell[pass] < 3} {
+        .jsl_sync {.jsl_inv {.jsell_leftovers}};
+        #return;
+    };
+    _status_coins;
+    .jsl_sync {.jsell_report};
+};
+
+#alias {.jsell_report} {
+    #class {jshop_trash} {kill};
+    #NOP -- the first load always goes on: what you carried is sold now, so the bags fit next time;
+    #if {$jsl[full] && ($jsl[got] > 0 || $jsell[load] == 1) && $jsell[load] < $jsell[max_loads] && "$jsl[state]" == "sell"} {
+        .jsell_load;
+        #return;
+    };
+    #if {$jsl[full]} {
+        .jsl_echo {<faa>stopped after $jsell[load] loads, more is left in the bags.<088>};
+    };
+    #var jsell[made] 0;
+    #if {"$jsell[start_coins]" != ""} {
+        #math jsell[made] {$my[score][coins] - $jsell[start_coins]};
+    };
+    .jsl_finish {done, sold $jsell[sold] items for $jsell[made] coins, disposed of $jsell[trashed] that no shop buys.};
+    ptell Shop run: sold $jsell[sold] items for $jsell[made] coins.;
+    bag1;
+    #class {jshop_trash} {kill};
+};
+
+#alias {.jsl_finish} {
+    #undelay {jsl_sync};
+    #class {jshop_inv} {kill};
+    #class {jshop_rows} {kill};
+    #class {jshop_shop} {kill};
+    #class {jshop_trash} {kill};
+    #class {jshop_full} {kill};
+    #var jsl[state] idle;
+    .jsl_echo {%1};
+    #if {"$jsl[after]" != ""} {
+        #var jsl_after_run {$jsl[after]};
+        #var jsl[after] {};
+        $jsl_after_run;
+    };
+};
+
+#NOP -- shopsell: the trip now. shopsell stop stops it, a bot stays paused;
+#alias {shopsell} {
+    #if {"%1" == "stop"} {
+        #if {"$jsl[state]" == "idle" && "$gid[state]" == "idle"} {
+            .jsl_echo {not running.};
+            #return;
+        };
+        #var jsl[after] {};
+        #var jsl[force] 0;
+        #if {"$jsl[state]" != "idle"} {
+            #var jsl_was_sell 0;
+            #if {"$jsl[state]" == "sell"} {
+                #var jsl_was_sell 1;
+            };
+            .jsl_finish {<faa>stopped.<088>};
+            #NOP -- anything the shop run took out of the bags goes back in;
+            #if {$jsl_was_sell} {
+                bag1;
+            };
+        };
+        #if {"$gid[state]" != "idle"} {
+            .gid_abort {stopped by you};
+        };
+        #return;
+    };
+    #if {"$jsl[state]" != "idle"} {
+        .jsl_echo {already running, shopsell stop stops it.};
+        #return;
+    };
+    #if {"$bagcount" == "" || "$bagcount" == "0" || "$bagcount" == "\$bagcount"} {
+        .jsl_echo {<faa>set your bag count first with bagset <number>.<088>};
+        #return;
+    };
+    #NOP -- the heartbeat's gypsy trip (pause, wait out the fight, leave the sewers or Section Z, come back);
+    #var jsl[force] 1;
+    .jdonate_now {gypsy};
+    #if {"$jdonate[state]" == "idle"} {
+        #var jsl[force] 0;
+    };
+};
+
+#NOP -- shopnow is the same as shopsell, named like morguenow and banknow;
+#alias {shopnow} {
+    shopsell %1;
+};
+
+#class {jshop} {close};
+
+#NOP -- Off by default. Set outside the class so a reload keeps it, jtoggle.tin puts the saved value on;
+#if {!&{jdonate[shop_on]}} {
+    #var jdonate[shop_on] 0;
+};
