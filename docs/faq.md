@@ -47,6 +47,7 @@ Anything in a grey box is something to type or paste. `byron` is an example, so 
   - [How do I find a command?](#how-do-i-find-a-command)
   - [How do I see what's changed in 3kdb?](#how-do-i-see-whats-changed-in-3kdb)
   - [How do I walk somewhere?](#how-do-i-walk-somewhere)
+  - [How do I add my own place to go?](#how-do-i-add-my-own-place-to-go)
   - [The map is showing the wrong place](#the-map-is-showing-the-wrong-place)
   - [How do I log out?](#how-do-i-log-out)
   - [How do I close the whole program?](#how-do-i-close-the-whole-program)
@@ -361,6 +362,10 @@ Add words to search, or use `file`, `by <name>` or `since 2w`. `show` gives the 
 ```text
 go shop
 ```
+
+### How do I add my own place to go?
+
+Add a line like `.add_speedrun {mytarget} {misc} {13717} {My description};` to your character's `aliases.tin`, with the room's vnum from `infoPane`. See [Add a speedrun](manual.md#add-a-speedrun), which also covers adding one for everyone.
 
 ### The map is showing the wrong place
 

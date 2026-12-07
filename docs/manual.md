@@ -32,6 +32,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
 - [Getting around](#getting-around)
   - [Make sure the map knows where you are](#make-sure-the-map-knows-where-you-are)
   - [Walk to a place](#walk-to-a-place)
+  - [Add a speedrun](#add-a-speedrun)
   - [Search the map](#search-the-map)
   - [Update the map](#update-the-map)
 - [Bots](#bots)
@@ -468,6 +469,25 @@ If a bot is running, `go` pauses it first. With a bot loaded, `go_back` goes to 
 Inside the Section Z game, `go` leaves by pausing the game, which doesn't work in a fight, so in a fight it waits until the fight is over. `go_back` takes you back in through the title screen with `unpause game`.
 
 In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.
+
+### Add a speedrun
+
+The room must already be on the map. Stand in it and type `infoPane` to see its vnum (room number).
+
+**Just for you:** add a line to the bottom of `chars/<yourname>/aliases.tin`:
+
+```text
+.add_speedrun {mytarget} {misc} {13717} {My description};
+```
+
+- `mytarget` is what you type after `go`.
+- `misc` is the type the `speedruns` filter uses: `shop`, `mob`, `area`, `eq`, `item` or `misc`.
+- `13717` is the vnum.
+- The last part is the description `speedruns` shows.
+
+Log out and back in, then `go mytarget`. A name that's already in the list is replaced by yours.
+
+**For everyone:** add the same line to `common/map/speedruns.tin`, in the group it fits. Use a name that isn't taken (check with `speedruns`). If you mapped new rooms to get there, run `mapsave` so they're in the shared map too. Then send both files in a [pull request](github.md).
 
 ### Search the map
 
