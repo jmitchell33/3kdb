@@ -1357,7 +1357,7 @@ menu_close_classes;
 };
 #event {SESSION DEACTIVATED} {
     #gts {
-        #if {"$menu_refresh_on" == "1"} {
+        #if {"$menu_refresh_on" == "1" || &{menu_swt}} {
             #delay {menu_back} {_menu_back_check} {0.02};
         } {
             #delay {menu_back} {_menu_back_check} {0.5};
@@ -1368,4 +1368,15 @@ menu_close_classes;
 #NOP -- The mouse makes the menu clickable. Hold shift to select text while it's on;
 #config mouse on;
 menu_load;
-#if {"$menu_refresh_on" == "1"} {menu_refresh_next} {menu_draw};
+#if {&{menu_swt}} {
+    #var menu_swt_c {$menu_swt};
+    #unvar menu_swt;
+    #var menu_swt_i 0;
+    #if {$menu[count] > 0} {#loop 1 $menu[count] i {#if {"$menu_chars[$i]" == "$menu_swt_c"} {#var menu_swt_i $i}}};
+    #if {$menu_swt_i} {menu_login $menu_swt_i} {
+        #var menu[msg] {<faa>swt: $menu_swt_c isn't on the character list<088>};
+        menu_draw;
+    };
+} {
+    #if {"$menu_refresh_on" == "1"} {menu_refresh_next} {menu_draw};
+};
