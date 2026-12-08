@@ -5,7 +5,71 @@
 
 #echo {<afb>----            Lost Woods            ----<088>};
 
-#var {bot[path]} {e;n;w;w;s;w;n;n;n;e;s;{push log;enter hole};w;{get crystal;e};out;n;e;s;e;n;{put crystal in hole;enter};nw;ne;portal;portal;sw;se;out;s;w;n;w;s;w;s;s;e;n;e;e;s;w};
+#var {bot[path]} {e;n;w;w;s;w;n;n;n;e;s;{push log;enter hole};w;{.lw_get_crystal;e};out;n;e;s;e;n;.lw_put_crystal;nw;ne;portal;portal;sw;se;out;s;w;n;w;s;w;s;s;e;n;e;e;s;w};
+
+#NOP -- The Keeper drops a small dark crystal. Step 14 picks it up and step 21 puts it in the hole to get into the;
+#NOP -- tower. A kill's bag step can put it in a bag first (get all, then put all in each bag), and then the;
+#NOP -- put failed and enter didn't go anywhere, while the map and the bot still moved on;
+#NOP -- .lw_get_crystal: get it and keep it, so no bag step takes it before the hole. None on the floor means a;
+#NOP -- bag step took it, so get it back out of every bag and the deep pocket;
+#alias {.lw_get_crystal} {
+    #line oneshot {#action {^There is no crystal here.$} {.lw_crystal_from_bags} {1}};
+    #delay {lw_crystal_look} {#unaction {^There is no crystal here.$}} {3};
+    get crystal;
+    keep crystal;
+};
+
+#alias {.lw_crystal_from_bags} {
+    #format lw_bags {%d} {$bagcount};
+    #if {$lw_bags > 0} {
+        #loop @bag_first{} $lw_bags lw_i {
+            get crystal from bag $lw_i;
+        };
+    };
+    #NOP -- only mages have a deep pocket;
+    #if {"$guild" == "mage" && "$deeppocket" == "1"} {
+        get crystal from deep pocket;
+    };
+    keep crystal;
+};
+
+#NOP -- .lw_put_crystal: enter only once the crystal went in. Without one, look in the bags and try once more,;
+#NOP -- then pause a step back, so the map and the bot stay in the clearing and .. tries the hole again;
+#alias {.lw_put_crystal} {
+    #var lw_put_tries 0;
+    .lw_put_try;
+};
+
+#alias {.lw_put_try} {
+    #line oneshot {#action {^As you insert the crystal, a small opening appears on the tower.$} {
+        #unaction {^You don't have a crystal! You better go find one!$};
+        enter;
+    } {1}};
+    #line oneshot {#action {^You don't have a crystal! You better go find one!$} {
+        #unaction {^As you insert the crystal, a small opening appears on the tower.$};
+        .lw_put_failed;
+    } {1}};
+    #delay {lw_put_wait} {
+        #unaction {^As you insert the crystal, a small opening appears on the tower.$};
+        #unaction {^You don't have a crystal! You better go find one!$};
+    } {5};
+    put crystal in hole;
+};
+
+#alias {.lw_put_failed} {
+    #math lw_put_tries {$lw_put_tries + 1};
+    #if {$lw_put_tries == 1} {
+        .lw_crystal_from_bags;
+        .lw_put_try;
+        #return;
+    };
+    #NOP -- no enter was sent, so the map is still in the clearing. Take the step back like mapUndo does;
+    #var bot[await] 0;
+    #var bot[move_sent] 0;
+    #math bot[step] {$bot[step] - 1};
+    #echo {<faa>Lost Woods: no small dark crystal to open the tower. Paused back at step $bot[step], .. tries the hole again.<088>};
+    .pause;
+};
 
 #list botmobs clear;
 

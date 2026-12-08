@@ -369,6 +369,18 @@
 } {1};
 
 
+#NOP -- The mob the bot went for left the room before the kill reached it (There is no horse herd here.),;
+#NOP -- so nothing starts a fight and the bot waited for the stuck kick. Carry on now instead. Priority 9 so;
+#NOP -- any other action on a There is no line still runs;
+#action {^There is no %* here.$} {
+    #if {$bot[active] && !$bot[paused] && !$incombat && "%1" == "$mob[target]"} {
+        #var bot[foundmob] 0;
+        #undelay {bot_kick};
+        #undelay {bot_restart};
+        #delay {bot_resume} {#if {!$bot[walk] && !$incombat} {.bot}} {.5};
+    };
+} {9};
+
 #NOP -- If you're not in combat and not walking, then begin walking;
 #ticker {bot_ticker} {
     #if !$bot[paused] {
