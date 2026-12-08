@@ -1,6 +1,7 @@
 #NOP -- Tracks Next Circle % from gs while fighting, to compare gxp between attacks and powers;
 #NOP -- NOTE: only works up to circle 59. From tier I up gs no longer shows percentages, so the;
-#NOP -- tracker turns itself off with a message the first time it sees a gs like that in combat;
+#NOP -- tracker turns itself off when the chalice is drunk, when score shows a tier, or the first;
+#NOP -- time it sees a gs like that in combat. It can't be turned on at a tier;
 #NOP -- 'toggle circle_tracker' turns it on or off (off by default) and adds a line to the hpbar;
 #NOP -- 'circle_tracker' shows the details, 'circle_tracker reset' clears them. So does recover;
 #NOP -- Every gs reply counts as a sample, hidden or typed, so the hpbar always matches the last gs seen;
@@ -427,10 +428,35 @@
     };
 };
 
+#NOP -- Score's Circle: line shows a tier (I, II, IV...) or the chalice was just drunk. gs has no;
+#NOP -- Next Circle % from tier I up, so the tracker turns off. Score (modules/score) and actions.tin call it;
+#alias {.circle_tracker_tier}
+{
+    #if {"$toggles[circle_tracker]" != "1"}
+    {
+        #return;
+    };
+    #var toggles[circle_tracker] 0;
+    #delay {0}
+    {
+        #showme {<faa>Circle tracker: you are a tier now, gs has no Next Circle percentage, turning it off<088>};
+        .circle_tracker_toggled;
+    };
+};
+
 #NOP -- Called by the toggle alias. A new baseline keeps time spent off out of the rates;
 #NOP -- Adding or removing an hpbar line changes the screen split, so it needs a full redraw;
+#NOP -- Turning it on at a tier (score's Circle: line is roman numerals) turns it straight back off;
 #alias {.circle_tracker_toggled}
 {
+    #if {"$toggles[circle_tracker]" == "1"}
+    {
+        #regex {$my[score][circle]} {^{[IVXLC]+}$}
+        {
+            #var toggles[circle_tracker] 0;
+            #echo {<faa>   -----  circle_tracker turned back off: score shows tier $my[score][circle] and gs has no Next Circle % from tier I up -----<088>};
+        };
+    };
     #var circle_tracker[pct] {};
     #unvar circle_tracker[active];
     #var circle_tracker[misses] 0;

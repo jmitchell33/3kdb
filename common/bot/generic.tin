@@ -32,6 +32,14 @@
 
 #var bot[corpsetrigfailed] 1;
 
+#NOP -- A bot whose last step takes a while to come out (a swim or a fall back to the dungeon entrance) sets;
+#NOP -- bot_finish_on to a line that shows up once it gets there. The bot then holds after its last step;
+#NOP -- and finishes on that line, so a loop or bot cycle starts from the right room (see .botFinishWait);
+#var bot[finish_wait] 0;
+#if {&{bot_finish_on}} {
+    #action {$bot_finish_on} {.botFinishArrived} {1};
+};
+
 #format {bot[start-time]} {%T} {};
 
 #NOP -- pre_bot check is loaded via the char/user/config.tin;
@@ -125,6 +133,7 @@
     #undelay {bot_restart};
     #undelay {bot_resume};
     #undelay {bot_loop};
+    #undelay {bot_finish};
     #NOP -- A +name typed just before would still load its bot 4 seconds after it was typed;
     #undelay {bot_start};
     #NOP -- The walk into the Chaos Sewers (common/areas/chaos_sewers.tin) runs on its own timer;
@@ -159,6 +168,16 @@
 
 #alias .botStep {
     #if !$bot[paused] {
+        #NOP -- The last step is sent and the bot waits for bot_finish_on, so there is nothing to send;
+        #if {"$bot[finish_wait]" == "1"} {
+            #return;
+        };
+        #NOP -- bot_finish_on came while the bot was paused, so finish now that it carries on;
+        #if {"$bot[finish_wait]" == "2"} {
+            #var bot[finish_wait] 0;
+            .botComplete;
+            #return;
+        };
         #if {$bloodarc_active} {
             #NOP -- Bloodarc is up so hold in this room, .bloodarcEnd in common/guilds/necromancer/actions.tin restarts the bot when it is over;
             #if !$bot[holding] {
@@ -173,13 +192,19 @@
             #var bot[fight_vnum] 0;
             #NOP -- The move is on its way, so .bot holds off until its room (or a slip or block) comes back;
             #format bot[await] {%T};
+            #NOP -- A glance sets bot[await] too, this one is only for a real move (see .botPausedMoveLost);
+            #format bot[move_sent] {%T};
             #if {$bot[reverse]} {
                 @oppositeDir{${bot[steps][${bot[step]}]}};
                 #math bot[step] {$bot[step] - 1};
             } {
                 #if {$bot[step] >= &bot[steps][]} {
                     ${bot[steps][${bot[step]}]};
-                    .botComplete;
+                    #if {&{bot_finish_on}} {
+                        .botFinishWait;
+                    } {
+                        .botComplete;
+                    };
                 } {
                     ${bot[steps][${bot[step]}]};
                     #math bot[step] {$bot[step] + 1};
@@ -199,6 +224,7 @@
     #NOP -- A room came, so the loop restart in .botComplete doesn't need its kick;
     #var bot[loop_wait] 0;
     #var bot[await] 0;
+    #var bot[move_sent] 0;
     #if !$bot[paused] {
         .botStopWalking;
         #if {$bot[foundplayer]} {
@@ -343,6 +369,35 @@
 } {1};
 
 
+#NOP -- The mob the bot went for left the room before the kill reached it (There is no horse herd here.),;
+#NOP -- so nothing starts a fight and the bot waited for the stuck kick. Carry on now instead, unless bloodarc;
+#NOP -- holds it. Priority 9 so any other action on a There is no line still runs;
+#action {^There is no %* here.$} {
+    #if {$bot[active] && !$bot[paused] && !$incombat && !$bloodarc_active && "%1" == "$mob[target]"} {
+        #var bot[foundmob] 0;
+        #undelay {bot_kick};
+        #undelay {bot_restart};
+        #delay {bot_resume} {#if {!$bot[walk] && !$incombat} {.bot}} {.5};
+    };
+} {9};
+
+#NOP -- Blinded at the kill (the hockey Cup's skeleton blinds), the corpse actions and the glance only get;
+#NOP -- You are blind. back, so no room line comes and the bot waited for the stuck kick. Carry on as soon as;
+#NOP -- sight returns, unless bloodarc holds it. The glance sent while blind never got its room, so clear;
+#NOP -- bot[await] first. Priority 9 so a bot's own action on this line (the zodiac bots unpause and;
+#NOP -- glance) still runs instead;
+#action {^Sight returns to your eyes, darkness becomes light again.$} {
+    #if {$bot[active] && !$bot[paused] && !$incombat && !$bot[walk] && !$bloodarc_active} {
+        #undelay {bot_kick};
+        #undelay {bot_restart};
+        #var bot[await] 0;
+        #if {"$bot[corpsetrigfailed]" == "1"} {
+            #showme {----- CORPSETRIG FAILED -----};
+        };
+        #delay {bot_restart} {#if {!$bot[walk] && !$incombat} {.bot}} {1};
+    };
+} {9};
+
 #NOP -- If you're not in combat and not walking, then begin walking;
 #ticker {bot_ticker} {
     #if !$bot[paused] {
@@ -399,7 +454,33 @@
     };
 } {2};
 
-/* Bot end actions... */
+#NOP -- The last step is on its way. Hold until bot_finish_on shows up, or 60 seconds in case it never does;
+#alias {.botFinishWait} {
+    #var bot[finish_wait] 1;
+    #echo {<ffa>Last step sent, the bot finishes once it gets there.<088>};
+    #delay {bot_finish} {
+        #if {"$bot[finish_wait]" == "1"} {
+            #echo {<faa>The bot's finish line never came, finishing here.<088>};
+            .botFinishArrived;
+        };
+    } {60};
+};
+
+#NOP -- bot_finish_on came. A paused bot finishes on its next step, once it carries on;
+#alias {.botFinishArrived} {
+    #if {"$bot[finish_wait]" != "1"} {
+        #return;
+    };
+    #undelay {bot_finish};
+    #if {$bot[paused]} {
+        #var bot[finish_wait] 2;
+    } {
+        #var bot[finish_wait] 0;
+        .botComplete;
+    };
+};
+
+#NOP -- Bot end actions;
 #alias {.botComplete} {
     #NOP -- We do a BOT COMPLETE here to give a pattern for kayos stepper to match and start loading;
     #NOP -- the bunker botpaths;

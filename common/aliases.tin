@@ -36,17 +36,26 @@
     #delay {bag_gag} {#class {bag_gag} {kill}} {4};
 };
 
+#NOP -- @bag_first{}: the first bag the bag loops use. A character's bagcount can set bag_first to 2 when bag 1 is;
+#NOP -- something that answers to bag but isn't one, like the Celestial Satchel of Balance (food and zodiac souls only);
+#function {bag_first} {
+    #if {&{bag_first} && "$bag_first" == "2"} {
+        #return 2;
+    };
+    #return 1;
+};
+
 #NOP -- .bagloop <bags>: put all in bag <bags>;
 #alias {.bagloop} {
     .bag_gag;
-    #loop %1 1 bagloop_i {put all in bag $bagloop_i};
+    #loop %1 @bag_first{} bagloop_i {put all in bag $bagloop_i};
 };
 
 #alias {bagall} {
     .bag_gag;
     #var bagsFull 1;
     #format tmpBagCount {%d} %0;
-    #loop $tmpBagCount 1 tmpBag {
+    #loop $tmpBagCount @bag_first{} tmpBag {
         put all in bag $tmpBag
     };
     #line oneshot #action {You put %* in %*.} {#var bagsFull 0};
@@ -56,7 +65,7 @@
 #alias {unbagall} {
     #format tmpBagCount {%d} %0;
     drop all;
-    #loop 1 $tmpBagCount tmpBag {
+    #loop @bag_first{} $tmpBagCount tmpBag {
         get all from bag $tmpBag;drop all
     };
     #var bagsFull 0;

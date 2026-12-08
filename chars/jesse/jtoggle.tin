@@ -18,6 +18,9 @@
     {beloch} {{var} {auto_beloch} {def} {0} {on} {belochboton} {off} {belochbotoff} {desc} {Beloch bot}}
     {coins} {{var} {jdonate[coin_on]} {def} {1} {on} {acoinson} {off} {acoinsoff} {desc} {Bank coins over 500k during a bot}}
     {donate} {{var} {jdonate[on]} {def} {1} {on} {adonateon} {off} {adonateoff} {desc} {Auto donate corpses during a bot}}
+    {morgue} {{var} {jdonate[morgue_on]} {def} {0} {on} {amorgueon} {off} {amorgueoff} {desc} {Full corpse storage during a bot goes to the morgue, not Duncan}}
+    {shop} {{var} {jdonate[shop_on]} {def} {0} {on} {ashopon} {off} {ashopoff} {desc} {Full bags go to the gypsy, then are sold at the best shops instead of the necro box}}
+    {illume} {{var} {jillume[on]} {def} {1} {on} {aillumeon} {off} {aillumeoff} {desc} {Use up spare glamors with illume before repower, even over 50k NP}}
     {gypsy} {{var} {jdonate[gypsy_on]} {def} {1} {on} {agypsyon} {off} {agypsyoff} {desc} {Full bags go to the gypsy and necro box}}
     {reagents} {{var} {jdonate[reag_on]} {def} {1} {on} {areagon} {off} {areagoff} {desc} {Top up reagents at 0 during a bot}}
     {smuggle} {{var} {smug[on]} {def} {1} {on} {asmuggleon} {off} {asmuggleoff} {desc} {Smuggle world drops and artifacts when picked up}}
@@ -105,6 +108,8 @@
 
 #alias {.jt_show} {
     #echo {<ceb>----  JESSE TOGGLES  ----<088>  jtoggle <name> to flip, jtoggle defaults};
+    #NOP -- as wide as the columns before the description: name 10, state 3, default and the spaces;
+    #format jt_pad {%-33s} {};
     #foreach {*jt_list[]} {jt_n} {
         .jt_get {$jt_n};
         #if {$jt_val} {
@@ -117,10 +122,32 @@
         } {
             #var jt_def {off};
         };
-        #format jt_row {  %-10s %s  (default %-3s)  %s} {$jt_n} {$jt_state} {$jt_def} {$jt_list[$jt_n][desc]};
-        #echo {$jt_row};
+        #format jt_row {  %-10s %s  (default %-3s)  } {$jt_n} {$jt_state} {$jt_def};
+        #NOP -- the description wraps itself at 70 characters, later lines start under its first word;
+        #var jt_text {$jt_list[$jt_n][desc]};
+        #replace {jt_text} { } {;};
+        #list jt_words create {$jt_text};
+        #var jt_line {};
+        #foreach {$jt_words[%*]} {jt_word} {
+            #format jt_len {%L} {$jt_line $jt_word};
+            #if {"$jt_line" != "" && $jt_len > 70} {
+                #echo {$jt_row$jt_line};
+                #var jt_row {$jt_pad};
+                #var jt_line {$jt_word};
+            };
+            #elseif {"$jt_line" == ""} {
+                #var jt_line {$jt_word};
+            };
+            #else {
+                #var jt_line {$jt_line $jt_word};
+            };
+        };
+        #echo {$jt_row$jt_line};
     };
 };
+
+#NOP -- The party code (heartbeat.tin) turns these off while partying and puts your saved choice back after;
+#var jt_party_keys {donate;morgue;shop;gypsy;coins;reagents};
 
 #class {jtoggle} {close};
 
@@ -130,6 +157,12 @@
 #foreach {*jt_list[]} {jt_n} {
     #if {&jt_saved[$jt_n]} {
         #var {$jt_list[$jt_n][var]} {$jt_saved[$jt_n]};
+    };
+};
+#NOP -- Still in a party from before the relog: the party switches stay off until the party check says;
+#if {"$jparty_mode" == "1"} {
+    #foreach {$jt_party_keys} {jt_n} {
+        #var {$jt_list[$jt_n][var]} {0};
     };
 };
 #var jt_last {};

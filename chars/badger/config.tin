@@ -12,19 +12,28 @@
 
 #NOP -- When a bot starts (+name or the bcy cycler) the corpsetrig and strategy follow the bot:;
 #NOP --   sewers: mycorpsetrig-sewers (ground loot whitelist, bags).;
-#NOP --   badger_donate_bots (exact names): mycorpsetrig-donates (bag1 bags the loot for the mage box).;
-#NOP --   A dungeon bot only gets bag1 when its area is in badger_bag1_areas, any other dungeon bot in;
-#NOP --   badger_donate_bots gets mycorpsetrig instead.;
+#NOP --   badger_donate_bots (exact names, dungeon bots too): mycorpsetrig-donates.;
 #NOP --   Bots whose start room is in badger_bag1_areas: mycorpsetrig-donates.;
-#NOP --   Celestial Zodiacs bots: mycorpsetrig-zodiacs (zsatchel puts the soul in the satchel before bag1).;
+#NOP --   mycorpsetrig-donates uses bag1 to bag the loot for the mage box.;
+#NOP --   Celestial Zodiacs bots: mycorpsetrig-zodiacs (zsatchel too when you carry the satchel).;
 #NOP --   Section Z bots (names starting with sectionz): mycorpsetrig-sz (cap eating).;
+#NOP --   badger_plain_bots: mycorpsetrig, whatever the lines above would pick.;
 #NOP --   Any other bot: mycorpsetrig.;
-#NOP -- The corpsetrig only switches when the set changes. Every bot runs mystrategy, which only runs again;
-#NOP -- when something else set the strategies since, so a strategy you toggle yourself stays. Then epowers;
-#NOP -- is on for a dungeon bot and off for any other, never on for badger_no_epower_bots, and off when the;
-#NOP -- dungeon's own scaled level (the scaler command) is under badger_epower_min_scaler;
-#var badger_donate_bots {catacombs|catacombs2|pol|pol2|pol3|land|land2|hippies|icyblue|chin1|chin2|banshees|banshees13};
-#var badger_no_epower_bots {inductor|crack|angels2|icyblue};
+#NOP -- The corpsetrig only switches when the set changes.;
+#NOP -- Every bot runs mystrategy, but only when something else set the strategies since. A strategy you toggle yourself stays.;
+#NOP -- Epowers is on for a dungeon bot and off for any other bot.;
+#NOP -- It is never on for badger_no_epower_bots, and is off when the dungeon's scaled level (the scaler command) is under badger_epower_min_scaler.;
+#NOP -- It is on for badger_xp_bots and every Section Z bot, but the scaler rule above still turns it off.;
+#NOP -- badger_cycle_bots: the bots bcycle-donates (aliases.tin) adds to the cycle, minus sewers, which has its own corpsetrig;
+#NOP -- Every bot in this list donates its corpses and never gets epowers;
+#var badger_cycle_bots {alphabet|android|angels2|bombfreaks|carnegie2|catacombs|catacombs2|cowville|cowville-arena|cubes|elven-woods|encampment|enchanted-spring|fire-giants|halo|hippies|hyperfunk2|land|land2|larem-cemetery|lost-woods|mtg|murus1|observatory|orc-village|pol|pol2|pol3|rimalkins|stonemaze|whores};
+#var badger_donate_bots {$badger_cycle_bots|tao|icyblue|chin1|chin2|banshees|banshees13};
+#var badger_no_epower_bots {$badger_cycle_bots|tao|inductor|crack|icyblue|lucky-charms|longshadow|longshadow-elf|longshadow-orc};
+#NOP -- badger_xp_bots: the bots bcycle-xp (aliases.tin) adds to the cycle. They get epowers unless the scaler is under badger_epower_min_scaler;
+#var badger_xp_bots {mahjong|aegis|sectionz-arcade|zodiacs|zodiacs2};
+#NOP -- badger_plain_bots: these use plain mycorpsetrig, whatever set their area or name would pick;
+#NOP -- Aegis and Longshadow don't bag their loot here, and sectionz-40 doesn't eat caps;
+#var badger_plain_bots {aegis|mahjong|sectionz-40|longshadow|longshadow-elf|longshadow-orc};
 #var badger_epower_min_scaler 100;
 #var badger_epw[asked] 0;
 #NOP -- map areas whose bots bag the loot (mycorpsetrig-donates), dungeons included;
@@ -79,10 +88,6 @@
     #var badger_bot_kind normal;
     #regex {$bot[alias]} {^sectionz} {#var badger_bot_kind sz};
     #regex {$bot[alias]} {^{$badger_donate_bots}$} {#var badger_bot_kind donate};
-    #if {"$badger_bot_kind" == "donate" && $badger_epw[dungeon]}
-    {
-        #var badger_bot_kind normal;
-    };
     #foreach {$badger_bag1_areas[%*]} {badger_item}
     {
         #if {"$badger_item" == "$badger_epw[area]"}
@@ -98,7 +103,15 @@
     {
         #var badger_bot_kind sewers;
     };
-    #if {"$badger_trigset" != "$badger_bot_kind"}
+    #regex {$bot[alias]} {^{$badger_plain_bots}$} {#var badger_bot_kind normal};
+    #NOP -- still in a party with mycorpsetrig-party on: keep it, so the bot trips stay off until the party ends;
+    #var badger_keep_party 0;
+    #if {"$party_shelter_mode" == "1" && &party[member][] > 0}
+    {
+        #var badger_keep_party 1;
+        #echo {<faa>Party: still in a party, keeping mycorpsetrig-party (no box, shop, bank or morgue trips).<088>};
+    };
+    #if {"$badger_trigset" != "$badger_bot_kind" && !$badger_keep_party}
     {
         #switch {"$badger_bot_kind"}
         {
@@ -164,6 +177,8 @@
         #return;
     };
     #var badger_epw[want] $badger_epw[dungeon];
+    #regex {$bot[alias]} {^{$badger_xp_bots}$} {#var badger_epw[want] 1};
+    #regex {$bot[alias]} {^sectionz} {#var badger_epw[want] 1};
     #regex {$bot[alias]} {^{$badger_no_epower_bots}$} {#var badger_epw[want] 0};
     #if {"$badger_epw[scaler]" != ""}
     {

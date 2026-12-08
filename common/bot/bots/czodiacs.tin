@@ -253,9 +253,18 @@ touch demon rune;
 } {1};
 
 #NOP -- Keep from autolooping if you lost the key somehow;
+#NOP -- An early unlock right after Warrior of the Rat dies can say this too (common/areas/celestial_zodiacs.tin),;
+#NOP -- and that one is not the walk into the door, so it is let go;
 #action {You do not have the proper key.} {
-    #math bot[step] {$bot[step] + 2};
+    .zodiac_key_skip_check;
+    #if {!$zodiac_key_skip} {
+        #math bot[step] {$bot[step] + 2};
+    };
 } {1};
+
+#NOP -- The last step (swim) takes a few rounds to come out at the Threshold of Destiny, so the bot finishes;
+#NOP -- there, not as soon as it sends the swim (see .botFinishWait in common/bot/generic.tin);
+#var bot_finish_on {Type 'help dungeons' for details.};
 
 #class {bot} {close};
 #read common/bot/generic.tin;

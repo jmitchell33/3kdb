@@ -236,4 +236,48 @@
     };
 };
 
+#nop - Light side: Warrior of the Rat drops the ancient bronze key for the locked door north of the Rat's Nook,;
+#nop - the room he dies in. The key is inside his corpse, so it is taken from there first, then the floor in;
+#nop - case a corpse action already spilled it. corpse_trig (common/corpsetrig.tin) calls this before any corpse;
+#nop - action, so the key is picked up and the door unlocked before a bag or pocket action can put the key away.;
+#nop - If the key is gone, the unlock says 'You do not have the proper key.' The zodiac bots skip the door on that;
+#nop - line, so .zodiac_key_skip_check tells them to let this early one go. The walk north does its own;
+#nop - get key and unlock door (map exit), and its 'proper key' line still skips the door as before.;
+#var zodiac_key[ignore] 0;
+#var zodiac_key[time] 0;
+
+#alias {.zodiac_key_hold} {
+    #if {"$deathReport[mob_killed]" != "Warrior of the Rat"} {
+        #return;
+    };
+    get ancient bronze key from corpse;
+    get ancient bronze key;
+    unlock door;
+    .zodiac_key_ignore_next;
+};
+
+#nop - the next 'proper key' line within 20 seconds comes from the early unlock, not the walk north;
+#alias {.zodiac_key_ignore_next} {
+    #var zodiac_key[ignore] 1;
+    #format zodiac_key[time] {%T};
+};
+
+#nop - the door is open. If the walk's own unlock door then says 'proper key' (the key is bagged by then),;
+#nop - that line is ignored too, so the bot doesn't skip past an open door;
+#action {^You feel a click as the key turns in the ancient lock.$} {
+    .zodiac_key_ignore_next;
+} {4};
+
+#nop - called by the zodiac bots' 'proper key' action: sets zodiac_key_skip 1 when that line should be ignored;
+#alias {.zodiac_key_skip_check} {
+    #var zodiac_key_skip 0;
+    #if {"$zodiac_key[ignore]" == "1"} {
+        #var zodiac_key[ignore] 0;
+        #format zodiac_key_now {%T};
+        #if {$zodiac_key_now - $zodiac_key[time] <= 20} {
+            #var zodiac_key_skip 1;
+        };
+    };
+};
+
 #class {area_celestial_zodiacs} {close};

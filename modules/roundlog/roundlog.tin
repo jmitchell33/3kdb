@@ -8,7 +8,8 @@
 #NOP --   <character>_rounds.log        what happened and when, in plain words, one line per event;
 #NOP --   <character>_rounds_state.tin  the counts, saved every round so a crash or lost connection loses at most one;
 #NOP -- Guild level comes from score (modules/score/score.tin, which never stores bank, quests, title and so on);
-#NOP -- Levels can be numbers or tiers like I, II, IV;
+#NOP -- Levels can be numbers or tiers like I, II, IV. Necros read it from score's Circle: line, since the;
+#NOP -- Guild line stays at (59) after the chalice. Drinking the chalice is logged like a recover;
 #NOP -- recover (common/aliases.tin, any guild) is logged and sends a hidden score 3 seconds later. A new level;
 #NOP -- then counts its rounds up to that recover;
 #NOP -- 'rounds' shows the counts, 'rounds note <text>' adds a line to the log, 'rounds check' reads score again;
@@ -150,7 +151,11 @@
     #if {"$roundlog[recover][pending]" == "1"} {
         #var roundlog_mark $roundlog[recover][at];
         #format roundlog_upto {%g} {$roundlog_mark};
-        #var roundlog_upto { Counted up to the recover at round $roundlog_upto.};
+        #var roundlog_upto_what {recover};
+        #if {"$roundlog[recover][what]" != ""} {
+            #var roundlog_upto_what {$roundlog[recover][what]};
+        };
+        #var roundlog_upto { Counted up to the $roundlog_upto_what at round $roundlog_upto.};
     };
     #math roundlog_took {$roundlog_mark - $roundlog[level][start]};
     #format roundlog_took_str {%g} {$roundlog_took};
@@ -197,6 +202,22 @@
         .roundlog_write {RECOVER} {$roundlog_since rounds since the last recover.};
     };
     #var roundlog[recover][at] $roundlog[total];
+    #var roundlog[recover][what] {recover};
+    #var roundlog[recover][pending] 1;
+    .roundlog_save;
+    #delay {roundlog_recover_pending} {#var roundlog[recover][pending] 0} {30};
+};
+
+#NOP -- Necros: drinking the chalice (common/guilds/necromancer/actions.tin) makes a new tier. Like recover,;
+#NOP -- the old level's rounds are counted up to here. The chalice action then sends a hidden score, which;
+#NOP -- reads the tier from its Circle: line;
+#alias {.roundlog_tier} {
+    #if {"$toggles[rounds]" != "1" || "$roundlog[char]" != "$user"} {
+        #return;
+    };
+    .roundlog_write {CHALICE} {Drank the chalice, a new tier starts here.};
+    #var roundlog[recover][at] $roundlog[total];
+    #var roundlog[recover][what] {chalice};
     #var roundlog[recover][pending] 1;
     .roundlog_save;
     #delay {roundlog_recover_pending} {#var roundlog[recover][pending] 0} {30};
@@ -244,6 +265,8 @@
     #echo {<fff>    level you track says partway, because rounds before you turned it on aren't in it.<088>};
     #echo {<fff>  - recover is logged, then a hidden score checks for a new guild level (circle or tier for<088>};
     #echo {<fff>    necros). If there is one, the old level's rounds are counted up to that recover.<088>};
+    #echo {<fff>  - Necros: the tier comes from score's Circle: line (I, II, IV...), since the Guild line stays<088>};
+    #echo {<fff>    at 59. Drinking the chalice is logged like a recover, and the new tier starts there.<088>};
     #echo {<fff>  - The counts are saved every round, so a crash, linkdeath or lost connection loses at most one.<088>};
     #echo {};
     #echo {<fff>Files (in logs/, which is never sent to git):<088>};
