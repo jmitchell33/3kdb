@@ -1238,6 +1238,31 @@
     };
 };
 
+#NOP -- @bbox_room_line{<vnum>}: 1 when the room line you got is that room. The map is there as soon as a;
+#NOP -- speedwalk is sent and a blocked move leaves you short of it, so the room line has to fit too. Map names;
+#NOP -- that keep their exits (the Chaos Sewers, all Sewer Maze) are checked by the exits, the rest by the name;
+#function {bbox_room_line}
+{
+    #map get roomname bbox_rl_name {%1};
+    #var bbox_rl_exits {@swalk_exits{$bbox_rl_name}};
+    #if {"$bbox_rl_exits" != ""}
+    {
+        #if {"@swalk_exits{$room_short}" == "$bbox_rl_exits"}
+        {
+            #return 1;
+        };
+        #return 0;
+    };
+    #var bbox_rl_line {$room_short};
+    #NOP -- the room line without the -R-_ markers and the exits;
+    #regex {$room_short} {{^(?:-R-_)?(.*?)(?: \([a-z,]+\))?\s*(?:-R-_)?$}} {#var bbox_rl_line {&2}};
+    #if {"$bbox_rl_line" == "$bbox_rl_name"}
+    {
+        #return 1;
+    };
+    #return 0;
+};
+
 #NOP -- 1 when bbank[wait] seconds have passed since the last bank trip the bot started;
 #function {bbank_ready}
 {
@@ -1890,8 +1915,7 @@
         #case {"spill_to"}
         {
             #map get roomvnum bbox[vnum];
-            #map get roomname bbox[spill_name] {$coins_spill_room};
-            #if {"$bbox[vnum]" == "$coins_spill_room" && "$swalk[state]" == "idle" && "@swalk_exits{$room_short}" == "@swalk_exits{$bbox[spill_name]}"}
+            #if {"$bbox[vnum]" == "$coins_spill_room" && "$swalk[state]" == "idle" && @bbox_room_line{$coins_spill_room}}
             {
                 .bbox_spill_pickup;
                 #var bbox[state] to_back;
@@ -1920,10 +1944,8 @@
         #case {"to_back"}
         {
             #map get roomvnum bbox[vnum];
-            #NOP -- the map is there as soon as a speedwalk is sent, and a blocked move leaves you short of it,;
-            #NOP -- so the exits in the room line have to match the room too;
-            #map get roomname bbox[back_name] {$bbox[back]};
-            #if {"$bbox[vnum]" == "$bbox[back]" && "$swalk[state]" == "idle" && "@swalk_exits{$room_short}" == "@swalk_exits{$bbox[back_name]}"}
+            #NOP -- the room line has to be that room too, see @bbox_room_line;
+            #if {"$bbox[vnum]" == "$bbox[back]" && "$swalk[state]" == "idle" && @bbox_room_line{$bbox[back]}}
             {
                 .bbox_back_done;
             };
