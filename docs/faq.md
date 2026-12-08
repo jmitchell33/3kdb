@@ -58,6 +58,7 @@ Anything in a grey box is something to type or paste. `byron` is an example, so 
   - [How do I use the mouse?](#how-do-i-use-the-mouse)
   - [How do I change colours?](#how-do-i-change-colours)
   - [How do I hide the map?](#how-do-i-hide-the-map)
+  - [How do I change what the data panel shows?](#how-do-i-change-what-the-data-panel-shows)
   - [How do I make the chat window bigger?](#how-do-i-make-the-chat-window-bigger)
   - [How do I hide combat spam?](#how-do-i-hide-combat-spam)
   - [How do I turn a feature on or off?](#how-do-i-turn-a-feature-on-or-off)
@@ -430,6 +431,10 @@ theme bright
 Type `hidemap`, and the data panel moves up into its space. `go`, `findhere` and bots still work. Type `showmap` to bring it back. It's saved for each character, and the map shows by default.
 
 `hidecaption` hides the data panel the same way and the map grows into its space, and `showcaption` brings it back. With both hidden, chat and game text use the full width.
+
+### How do I change what the data panel shows?
+
+Type `caption` to see what's on the panel and what you can add, then `caption+ <item>` or `caption- <item>`. There's a corpse line without the skulls (`corpses_plain`) and separate Bot Status, Playercheck, Loop and path lines for a running bot. `caption-layout joao` switches to a whole ready-made layout, and `caption-layout default` puts the standard one back. Eternals pick which epowers show with `caption-epowers`. Your choices are saved for each character. See [Data panel](manual.md#data-panel).
 
 ### How do I make the chat window bigger?
 

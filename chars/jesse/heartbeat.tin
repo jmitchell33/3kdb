@@ -45,6 +45,9 @@
 #var jdonate[coin_keep] 50000;
 #var jdonate[coin_wait] 600;
 #var jdonate[coin_last] 0;
+#NOP -- 1 when Mushroom can't contribute for worth because you carry no coins (actions.tin sets it).;
+#NOP -- The coin trip then withdraws up to coin_keep at the bank and goes back. Cleared once coins come back;
+#var jdonate[coin_low] 0;
 #NOP -- what wait_fight leads to: empty for a corpse donate, gypsy for full bags;
 #var jdonate[next] {};
 #NOP -- stone trip: the black stone grafted to your hand (actions.tin sets it) pauses the bot to go to the gypsy,;
@@ -174,6 +177,10 @@
     #elseif {"$jparty_mode" != "1" && "$coins_spilled" == "1" && "%1" != "coins"} {
         #var jdonate[want] coins;
     };
+    #NOP -- no coins for contribute, worth drops without it. Not in party mode, like spilled coins;
+    #elseif {$jdonate[coin_on] && "$jparty_mode" != "1" && $jdonate[coin_low] && @jdonate_coin_ready{} && "%1" != "coins"} {
+        #var jdonate[want] coins;
+    };
     #elseif {($jdonate[on] || $jdonate[morgue_on]) && $jdonate[full] && "%1" != "corpses" && "%1" != "morgue"} {
         #if {$jdonate[morgue_on]} {
             #var jdonate[want] morgue;
@@ -251,7 +258,11 @@
             #if {"$coins_spilled" == "1"} {
                 #math jdonate[spill_trips] {$jdonate[spill_trips] + 1};
                 #var jdonate[why] {coins spilled on the floor};
-            } {
+            };
+            #elseif {$jdonate[coin_low]} {
+                #var jdonate[why] {no coins on you for contribute};
+            };
+            #else {
                 #var jdonate[why] {$my[score][coins] coins on you};
             };
         };
@@ -494,10 +505,17 @@
     #return 0;
 };
 
-#NOP -- At the bank: get a fresh coin count, then deposit everything above coin_keep;
+#NOP -- At the bank: get a fresh coin count, then deposit everything above coin_keep.;
+#NOP -- With less than coin_keep (no coins for contribute, or banknow with little on you) it withdraws up to it instead;
 #alias {.jdonate_bank_at} {
     _status_coins;
     .gid_sync .jdonate_bank_deposit;
+};
+
+#NOP -- Coins are back after a bank trip, so Mushroom's no coins lines show again (actions.tin hides them);
+#alias {.jdonate_coins_back} {
+    #var jdonate[coin_low] 0;
+    #ungag {^Mushroom tells you:%s$};
 };
 
 #alias {.jdonate_bank_deposit} {
@@ -509,6 +527,13 @@
         deposit $jdonate[coin_amount];
         _status_coins;
     };
+    #elseif {$my[score][coins] < $jdonate[coin_keep]} {
+        #math jdonate[coin_amount] {$jdonate[coin_keep] - $my[score][coins]};
+        .jdonate_echo {withdrawing $jdonate[coin_amount], up to $jdonate[coin_keep].};
+        withdraw $jdonate[coin_amount];
+        _status_coins;
+    };
+    .jdonate_coins_back;
     #var go_back $jdonate[coin_back];
     #var jdonate[state] coin_done;
     #var jdonate[wait] 2;

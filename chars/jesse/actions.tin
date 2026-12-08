@@ -244,6 +244,40 @@
 #ticker pipe {#if {$pipe && !$idle_flag} {smoke pipe}} 63;
 #ticker pipe2 {#if {$pipe && !$idle_flag} {smoke pipe}} 75;
 
+#NOP -- No coins for contribute: the gp2 reflex (setup_reflex) has Mushroom run con every 2 seconds, and with no coins on you it says so each time.;
+#NOP -- The first one says so here and starts a bank trip to withdraw up to coin_keep (heartbeat.tin).;
+#NOP -- The rest, and Mushroom's lines before them, are hidden until coins are back.;
+#NOP -- With a bot running, the heartbeat takes the trip once the fight is over, like the other trips.;
+#NOP -- With no bot it starts one by hand. In party mode or with auto coins off (acoinsoff), it only says so;
+#action {^%sYou do not have %d gold coins to contribute master.} {
+    #line gag;
+    #if {!$jdonate[coin_low]} {
+        #var jdonate[coin_low] 1;
+        #gag {^Mushroom tells you:%s$};
+        #if {!$jdonate[coin_on] || "$jparty_mode" == "1"} {
+            .jdonate_echo {<faa>no coins on you for contribute (auto coins off or party mode), withdraw some.<088>};
+        };
+        #elseif {"$bot[active]" != "1" && "$jdonate[state]" == "idle" && "$gid[state]" == "idle" && @jdonate_coin_ready{}} {
+            .jdonate_now coins;
+        };
+        #elseif {"$bot[active]" != "1"} {
+            .jdonate_echo {<faa>no coins on you for contribute, withdraw some.<088>};
+        };
+    };
+} {1};
+
+#NOP -- Coins again (a contribute went through, or a withdraw): Mushroom's lines show again;
+#action {^You hand %d coins to Mushroom, who then} {
+    #if {$jdonate[coin_low]} {
+        .jdonate_coins_back;
+    };
+} {1};
+#action {^The machine gives you %d coins.$} {
+    #if {$jdonate[coin_low]} {
+        .jdonate_coins_back;
+    };
+} {1};
+
 #NOP -- Touch aegis rune immediately on seeing inductor;
 #act {^-M-_A Colossal Inductor} {touch aegis rune} {1};
 

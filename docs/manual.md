@@ -548,6 +548,8 @@ If you're not in the right room, you get three choices for 5 seconds:
 
 The map can't walk into the Chaos Sewers. If you start `+sewers` from outside, or the cycler gets to it, it takes you in through the bowl to its start room first, then starts by itself.
 
+Hotel Transylvania needs a ticket to get past the usher in the Chaos Cinemaplex lobby. Any walk in (`go hotel`, `+hoteltrans`, the cycler, or a walk back after a trip) stops at the usher, steps back to the booth and buys one with `buy 5` for 75 coins, then goes in and carries on. With no coins on you it gets 75 from the bank first. The game never sells you a second ticket, so this costs nothing when you already have one.
+
 Bots that loop start their path again by themselves when they reach the end. They take one step per room, the same as the first time round, so they stop for the first mob after the loop, and a slip in the sewers can't send them the wrong way.
 
 The Section Z bots can start from anywhere. `+sectionz` and `+sectionz-fast` press start. `+sectionz-20` and `+sectionz-40` read your continues and code with `tagcheck` and run `set20` or `set40` for you, which uses a continue, but only when you have no paused game. With no continues left the bot stops (or the cycler moves on). If you stop a Section Z bot partway, starting it again carries on from the room you're in, as long as that room is on the bot's path. From outside the game it always tries `unpause game` first: a paused game is never used up, it stays until your next `pause game`, even after `ld`, a winch, dying, or running other bots. If that room is on the path it carries on from there, otherwise `+sectionz-20` and `+sectionz-40` stop and tell you, instead of spending a continue. Inside the game, off the path, they also stop and tell you: walk back onto the path, or `pause game` and `set20`/`set40` to start over. A stop, a death or a winch while the bot is still getting in stops it before any continue is used. After Brain the Section Z bots pick up the barrier shield (`toggle sz_shield`), visit the Developer, and finish in the arcade, so they work in a bot cycle. With `toggle sz_dev` off they skip the Developer, `pause game` out to the arcade and finish there.
@@ -1121,8 +1123,12 @@ That lists the groups you can hide, such as combat spam and blank lines.
 ### Data panel
 
 - `caption-help` explains the panel.
-- `caption` shows the panel's items.
-- `caption+` adds an item, and `caption-` removes one.
+- `caption` shows the panel's items, with the ones you can add.
+- `caption+` adds an item, and `caption-` removes one. Your picks are saved for each character.
+- Besides the default items there are extra ones you can add: `corpses_plain` (where your corpses are, like `C: 36`, without the skull line), and separate `bot_status`, `playercheck`, `loop` and `bot_stats` lines for a running bot. Adding `corpses_plain` takes `corpses` off and the other way round, since both show your corpses. Take off `bot` if you use the separate bot lines.
+- `caption-layout joao` loads a whole layout at once: no skull line, labeled Bot Status, Playercheck and Loop lines, and the HA, IMMORTALITY and EMBIGGEN epowers. `caption-layout default` puts the standard panel back.
+- `caption-style labeled` shows RUNNING and PAUSED on the Bot tab, and a warning sign when playercheck is off. `caption-style default` goes back.
+- Eternals: `caption-epowers` lists every epower and which ones show. `caption-epower+ HA` adds one and `caption-epower- fry` takes one off, by full or short name. `caption-epowers all` shows every one, `caption-epowers none` empties the list, and `caption-epowers default` goes back to the standard ones. `caption- eternal` hides the whole line, and the epowers are still tracked and used.
 
 ### Hide the map
 
@@ -1691,8 +1697,10 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `draw_all`: redraw hpbar chat caption and room strips that are toggled on.
 - `caption-help`: caption panel commands help.
 - `caption`: show data caption panel.
-- `caption+`: caption panel next tab.
-- `caption-`: caption panel previous tab.
+- `caption+`: add an item to the General tab of the caption panel, saved per character. Usage: `caption+ <item>`
+- `caption-`: take an item off the General tab of the caption panel, saved per character. Usage: `caption- <item>`
+- `caption-layout`: load a whole caption panel layout - joao has no skull line, labeled Bot Status, Playercheck and Loop lines and HA, IMMORTALITY and EMBIGGEN epowers. Usage: `caption-layout <joao/default>`
+- `caption-style`: Bot tab icons - labeled shows RUNNING, PAUSED and a warning sign for playercheck off. Usage: `caption-style <labeled/default>`
 - `deadman`: idle deadman arm disarm and timers. Usage: `deadman help for syntax`
 - `deadman-help`: show deadman client help.
 - `deadman-list`: list deadman presets.
@@ -1948,6 +1956,9 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `summ2`: summon another players party to CoT. Usage: `summ2 <playername>`
 - `em`: increase your stats upto a max of 50 percent for 1 hour.
 - `hw`: xp bonus upto to a max of 32 percent for 1 hour.
+- `caption-epowers`: list every epower and which ones the caption shows - all shows every one, none empties it, default goes back to the standard ones. Usage: `caption-epowers or caption-epowers <all/none/default>`
+- `caption-epower+`: show an epower in the caption, full or short name. Usage: `caption-epower+ <power>`
+- `caption-epower-`: take an epower off the caption, it is still tracked. Usage: `caption-epower- <power>`
 
 ### ROLM
 

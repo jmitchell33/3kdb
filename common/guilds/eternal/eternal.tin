@@ -32,7 +32,46 @@
 	};
 } {2};
 
+#NOP -- Every epower the powers screen lists, with the short name the caption shows for it;
+#var eternal_epowers {
+	{bolster} {BOLSTER}
+	{destroy} {DESTROY}
+	{divine insight} {INSIGHT}
+	{duplicate creature} {DUPE-C}
+	{duplicate item} {DUPE-I}
+	{embiggen} {EMBIGGEN}
+	{energy well} {EWELL}
+	{enlarge} {ENLARGE}
+	{farsight} {FARSIGHT}
+	{fry} {FRY}
+	{hasten} {HASTEN}
+	{heal} {HEAL}
+	{heightened awareness} {HA}
+	{immortality} {IMMORTALITY}
+	{pick pocket} {PICKPOCKET}
+	{protection} {PROT}
+	{quicken} {QUICKEN}
+	{redact} {REDACT}
+	{refresh area} {REFRESH-A}
+	{refresh item} {REFRESH-I}
+	{refresh room} {REFRESH-R}
+	{reload item} {RELOAD}
+	{reset dungeon} {RESET-D}
+	{resurrect} {RESURRECT}
+	{shred} {SHRED}
+	{summon} {SUMMON}
+	{teleport} {TELEPORT}
+	{unload room} {UNLOAD}
+};
+
+#NOP -- The epowers the caption shows until you pick your own with caption-epower+ and caption-epower-;
+#var eternal_epowers_default {{1}{energy well}{2}{heal}{3}{shred}{4}{duplicate creature}{5}{enlarge}{6}{fry}{7}{protection}};
+
+#NOP -- The epowers caption-layout joao shows;
+#var eternal_epowers_joao {{1}{energy well}{2}{heightened awareness}{3}{shred}{4}{immortality}{5}{embiggen}{6}{fry}{7}{protection}};
+
 #alias {_update_eternal_status} {
+	#NOP -- These per power strings are still set for miphp files that build their own eternal line from them;
 	#if {$my[eternal][heal]} {#format {heal_string} {<bfa>HEAL<088>}} {#format {heal_string} {<faa>HEAL<088>}};
 	#if {$my[eternal][energy well]} {#format {ewell_string} {<bfa>EWELL<088>}} {#format {ewell_string} {<faa>EWELL<088>}};
 	#if {$my[eternal][shred]} {#format {shred_string} {<bfa>SHRED<088>}} {#format {shred_string} {<faa>SHRED<088>}};
@@ -40,8 +79,149 @@
 	#if {$my[eternal][enlarge]} {#format {enlarge_string} {<bfa>ENLARGE<088>}} {#format {enlarge_string} {<faa>ENLARGE<088>}};
 	#if {$my[eternal][fry]} {#format {fry_string} {<bfa>FRY<088>}} {#format {fry_string} {<faa>FRY<088>}};
 	#if {$my[eternal][protection]} {#format {protection_string} {<bfa>PROT<088>}} {#format {protection_string} {<faa>PROT<088>}};
-	#var eternal_string {<fff>Eternal: $ewell_string $heal_string $shred_string $dupec_string $enlarge_string $fry_string $protection_string<088>};
+	#NOP -- The caption line shows the epowers you picked (caption[epowers], saved per character) or the default ones;
+	#NOP -- Green is ready, red is used or not learned yet;
+	.eternal_epowers_shown;
+	#var eternal_string {<fff>Eternal:};
+	#foreach {$tmpEpShown[%*]} {tmpEp} {
+		.eternal_epower_label {$tmpEp};
+		#if {$my[eternal][$tmpEp]} {
+			#cat eternal_string { <bfa>$tmpEpLabel<088>};
+		} {
+			#cat eternal_string { <faa>$tmpEpLabel<088>};
+		};
+	};
+	#cat eternal_string {<088>};
 	#if {"$draw[caption][active]" == "on"} {_caption_data_eternal};
+};
+
+#NOP -- Puts the list of epowers the caption shows in tmpEpShown;
+#alias {.eternal_epowers_shown} {
+	#if {"$caption[epowers_set]" == "1"} {
+		#var tmpEpShown {$caption[epowers]};
+	} {
+		#var tmpEpShown {$eternal_epowers_default};
+	};
+};
+
+#NOP -- Puts the short caption name of an epower in tmpEpLabel;
+#alias {.eternal_epower_label} {
+	#if {&eternal_epowers[%1]} {
+		#var tmpEpLabel {$eternal_epowers[%1]};
+	} {
+		#format tmpEpLabel {%u} {%1};
+	};
+};
+
+#NOP -- Finds an epower from its full name (heightened awareness) or its caption name (HA) and puts it in tmpEpFound;
+#alias {.eternal_epower_find} {
+	#format tmpEpWant {%l} {%1};
+	#format tmpEpWant {%p} {$tmpEpWant};
+	#var tmpEpFound {};
+	#foreach {*eternal_epowers[]} {tmpEpKey} {
+		#format tmpEpShort {%l} {$eternal_epowers[$tmpEpKey]};
+		#if {"$tmpEpWant" == "$tmpEpKey" || "$tmpEpWant" == "$tmpEpShort"} {
+			#var tmpEpFound {$tmpEpKey};
+		};
+	};
+};
+
+#NOP -- caption-epowers lists every epower and which ones the caption shows.;
+#NOP -- caption- eternal hides the whole line, and the epowers are still tracked and used the same way;
+#alias {caption-epowers} {
+	#format tmpEpArg {%l} {%0};
+	#format tmpEpArg {%p} {$tmpEpArg};
+	#if {"$tmpEpArg" == "default"} {
+		#unvar caption[epowers];
+		#var caption[epowers_set] 0;
+		#echo {<cfb>   -----  The caption shows the default epowers again.  -----<088>};
+		.eternal_epowers_refresh;
+		#return;
+	};
+	#NOP -- all shows every epower in the list above, none empties it;
+	#if {"$tmpEpArg" == "all" || "$tmpEpArg" == "none"} {
+		#var caption[epowers] {};
+		#if {"$tmpEpArg" == "all"} {
+			#foreach {*eternal_epowers[]} {tmpEpKey} {
+				#list caption[epowers] add {$tmpEpKey};
+			};
+		};
+		#var caption[epowers_set] 1;
+		#echo {<cfb>   -----  The caption shows $tmpEpArg of the epowers.  -----<088>};
+		.eternal_epowers_refresh;
+		#return;
+	};
+	.eternal_epowers_shown;
+	#echo {    <ced>=======================================<088>};
+	#echo {    <ced>=========== <cac>CAPTION EPOWERS<ced> ===========<088>};
+	#echo {    <ced>=======================================<088>};
+	#echo {\n<ddd>Shown in the caption, in this order:<088>};
+	#if {&tmpEpShown[] == 0} {
+		#echo {  <fbb>None. Add one with <afc>caption-epower+ <name><088>};
+	};
+	#foreach {$tmpEpShown[%*]} {tmpEp} {
+		.eternal_epower_label {$tmpEp};
+		#if {$my[eternal][$tmpEp]} {#var tmpEpState {<bfa>ready<088>}} {#var tmpEpState {<faa>not ready<088>}};
+		#format tmpEpLine {  <efc>%-12s<088> %-22s %s} {$tmpEpLabel} {$tmpEp} {$tmpEpState};
+		#echo {$tmpEpLine};
+	};
+	#echo {\n<ddd>Not shown, add one with <afc>caption-epower+ <name><088>};
+	#foreach {*eternal_epowers[]} {tmpEpKey} {
+		#list tmpEpShown find {$tmpEpKey} {tmpEpIndex};
+		#if {$tmpEpIndex == 0} {
+			#format tmpEpLine {  <bfb>%-12s<088> %s} {$eternal_epowers[$tmpEpKey]} {$tmpEpKey};
+			#echo {$tmpEpLine};
+		};
+	};
+	#echo {\n<ddd>Remove one with <afc>caption-epower- <name><ddd>, go back with <afc>caption-epowers default<ddd>.<088>};
+	#echo {<ddd>Show them all with <afc>caption-epowers all<ddd>, or none with <afc>caption-epowers none<ddd>.<088>};
+	#echo {<ddd>Either name works, like <afc>caption-epower+ HA<ddd> or <afc>caption-epower+ heightened awareness<ddd>.<088>};
+	#echo {<ddd>Hide the whole line with <afc>caption- eternal<ddd>, the epowers are still tracked.<088>};
+	#echo {    <ced>=======================================<088>};
+};
+
+#NOP -- caption-epower+ adds an epower to the end of the caption line;
+#alias {caption-epower+} {
+	.eternal_epower_find {%0};
+	#if {"$tmpEpFound" == ""} {
+		#echo {   <ffc>  %0 <eab> is not an epower. Type caption-epowers to see them all.<088>};
+		#return;
+	};
+	.eternal_epowers_shown;
+	#list tmpEpShown find {$tmpEpFound} {tmpEpIndex};
+	#if {$tmpEpIndex > 0} {
+		#echo {   <ffc>  $tmpEpFound <ded> is already shown in the caption.<088>};
+		#return;
+	};
+	#list tmpEpShown add {$tmpEpFound};
+	#var caption[epowers] {$tmpEpShown};
+	#var caption[epowers_set] 1;
+	#echo {   <ffc>  $tmpEpFound <bfc> has been added to the caption.<088>};
+	.eternal_epowers_refresh;
+};
+
+#NOP -- caption-epower- takes an epower off the caption line;
+#alias {caption-epower-} {
+	.eternal_epower_find {%0};
+	#if {"$tmpEpFound" == ""} {
+		#echo {   <ffc>  %0 <eab> is not an epower. Type caption-epowers to see them all.<088>};
+		#return;
+	};
+	.eternal_epowers_shown;
+	#list tmpEpShown find {$tmpEpFound} {tmpEpIndex};
+	#if {$tmpEpIndex == 0} {
+		#echo {   <ffc>  $tmpEpFound <ded> is not shown in the caption.<088>};
+		#return;
+	};
+	#list tmpEpShown delete $tmpEpIndex;
+	#var caption[epowers] {$tmpEpShown};
+	#var caption[epowers_set] 1;
+	#echo {   <ffc>  $tmpEpFound <dbb> has been taken off the caption.<088>};
+	.eternal_epowers_refresh;
+};
+
+#alias {.eternal_epowers_refresh} {
+	#if {$eternal} {_update_eternal_status};
 };
 
 
@@ -77,11 +257,19 @@
 
 #NOP -- Shortcuts for powers;
 
+#NOP -- em, hw and imm have no cast message to catch, so they read the powers screen again after use.;
+#NOP -- That turns the power red in the caption until it is ready again.;
 #NOP -- embiggen - boost your stats;
-#alias {em} {eternal embiggen};
+#alias {em} {
+	eternal embiggen;
+	_check_eternal_powers;
+};
 
 #NOP -- heightened awareness - xp bonus for 1hr;
-#alias {hw} {eternal heightened awareness};
+#alias {hw} {
+	eternal heightened awareness;
+	_check_eternal_powers;
+};
 
 #NOP -- duplicate creature;
 #alias {dc} {
@@ -167,6 +355,7 @@
 #alias {imm} {
 	#echo {<efb>========== <baf>IMMORTALITY <efb>==========<088>};
 	#send {eternal immortality};
+	_check_eternal_powers;
 };
 
 #NOP -- protection;
@@ -308,7 +497,12 @@
 			};
 		};
 		#case {"unload room"} {
+			update_eternal_delay {$temp} %5 %2;
 			#class tmpEternalCapture kill;
+		};
+		#NOP -- Every other epower is tracked the same way, so the caption can show any of them;
+		#default {
+			update_eternal_delay {$temp} %5 %2;
 		};
 	};
 };	
@@ -423,7 +617,7 @@
 } {2};
 
 #action {{^\s*(\d+)\s*/\s*(\d+)\s+resurrect\s*:\s*(\d+)\s+([0-9a-zA-Z.]+)\s+(RDY|--|\S+)}} {
-	update_eternal_power {resurrrect} %2 %4 %5 %6;
+	update_eternal_power {resurrect} %2 %4 %5 %6;
 } {2};
 
 #action {{^\s*(\d+)\s*/\s*(\d+)\s+shred\s*:\s*(\d+)\s+([0-9a-zA-Z.]+)\s+(RDY|--|\S+)}} {
