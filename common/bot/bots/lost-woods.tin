@@ -7,14 +7,24 @@
 
 #var {bot[path]} {e;n;w;w;s;w;n;n;n;e;s;{push log;enter hole};w;{.lw_get_crystal;e};out;n;e;s;e;n;.lw_put_crystal;nw;ne;portal;portal;sw;se;out;s;w;n;w;s;w;s;s;e;n;e;e;s;w};
 
-#NOP -- The Keeper drops a small dark crystal. Step 14 picks it up and step 21 puts it in the hole to get into the;
-#NOP -- tower. A kill's bag step can put it in a bag first (get all, then put all in each bag), and then the;
-#NOP -- put failed and enter didn't go anywhere, while the map and the bot still moved on;
-#NOP -- .lw_get_crystal: get it and keep it, so no bag step takes it before the hole. None on the floor means a;
-#NOP -- bag step took it, so get it back out of every bag and the deep pocket;
+#NOP -- The Keeper drops a small dark crystal. Step 14 picks it up and step 21 puts it in the hole to open the tower.;
+#NOP -- A kill in the lair already gets and keeps it before any corpse action runs (common/areas/lost_woods.tin).;
+#NOP -- .lw_get_crystal gets and keeps it again in case that missed, for example with the map in the wrong room.;
+#NOP -- The first keep shows whether it's already carried. If so, no crystal on the floor is fine.;
+#NOP -- Not carried and none on the floor means a corpse action bagged it, so it is fetched back out of the bags.;
 #alias {.lw_get_crystal} {
-    #line oneshot {#action {^There is no crystal here.$} {.lw_crystal_from_bags} {1}};
-    #delay {lw_crystal_look} {#unaction {^There is no crystal here.$}} {3};
+    #var lw_have_crystal 0;
+    #line oneshot {#action {^You keep A small dark crystal.$} {#var lw_have_crystal 1} {1}};
+    #line oneshot {#action {^There is no crystal here.$} {
+        #if {!$lw_have_crystal} {
+            .lw_crystal_from_bags;
+        };
+    } {1}};
+    #delay {lw_crystal_look} {
+        #unaction {^You keep A small dark crystal.$};
+        #unaction {^There is no crystal here.$};
+    } {3};
+    keep crystal;
     get crystal;
     keep crystal;
 };
@@ -33,8 +43,8 @@
     keep crystal;
 };
 
-#NOP -- .lw_put_crystal: enter only once the crystal went in. Without one, look in the bags and try once more,;
-#NOP -- then pause a step back, so the map and the bot stay in the clearing and .. tries the hole again;
+#NOP -- .lw_put_crystal: enter is only sent once the crystal went in. Without one, the bags are searched once more.;
+#NOP -- If that fails too, the bot pauses a step back, so the map and the bot stay in the clearing for .. to retry.;
 #alias {.lw_put_crystal} {
     #var lw_put_tries 0;
     .lw_put_try;
