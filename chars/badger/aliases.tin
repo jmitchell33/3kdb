@@ -302,12 +302,61 @@
     #delay {bag_gag} {#class {bag_gag} {kill}} {4};
 };
 
-#NOP -- .bget_all: the corpse steps' get all. When two mobs die at once, the first kill's get all takes the;
-#NOP -- second corpse off the floor before its own corpse step can store or blast it, and a corpse you carry;
-#NOP -- never leaves (every bag1 says it is too big). So drop it straight back for the next corpse step;
+#NOP -- .bget_all is the corpse steps' get all.;
+#NOP -- When two mobs die at once, get all can take the second corpse before its own corpse step stores it.;
+#NOP -- A corpse you carry never leaves (bags say it is too big), so that corpse is dropped back for its step.;
+#NOP -- Only a corpse this get all picked up is dropped, not one every kill.;
+#NOP -- A drop corpse with no corpse gets You have no corpse. and corpsemanager answers that with an i.;
+#NOP -- The cooler step's get corpse answers in the same burst, so markers fence off get all's own lines.;
+#NOP -- get bgetmark and get bgetend answer There is no bgetmark here. and the pickups between them count;
+#NOP -- In the Chaos Sewers there is no get all at all.;
+#NOP -- A black stone lying there (or blasted out of a corpse) grafts to your hand when get all takes it.;
 #alias {.bget_all} {
+    #map get roomarea bget_area;
+    #var bget_sewers 0;
+    #if {"$area" == "Chaotic Sewers" || "$bget_area" == "Chaotic Sewers"} {
+        #var bget_sewers 1;
+    };
+    #regex {$room_short} {{^(-R-_)?(Sewer Maze|Sewer Portal) \(}} {
+        #var bget_sewers 1;
+    };
+    #if {$bget_sewers} {
+        #return;
+    };
     .bag_gag;
+    #class {bget_watch} {kill};
+    #class {bget_watch} {open};
+    #var bget_armed 0;
+    #action {^There is no bgetmark here.$} {
+        #line gag;
+        #var bget_armed 1;
+    } {1};
+    #action {^You pick up %*corpse%*} {
+        #if {$bget_armed} {
+            .bget_drop;
+        };
+    } {1};
+    #action {^There is no bgetend here.$} {
+        #line gag;
+        #undelay {bget_watch};
+        #class {bget_watch} {kill};
+    } {1};
+    #class {bget_watch} {close};
+    get bgetmark;
     get all;
+    get bgetend;
+    #delay {bget_watch} {
+        #class {bget_watch} {kill};
+    } {5};
+};
+
+#NOP -- Drops the corpse get all picked up. check_corpses is muted for 3 seconds in case the pickup went;
+#NOP -- straight into a coffin or cooler and the drop gets You have no corpse. back;
+#alias {.bget_drop} {
+    #var corpse_check_toggle 0;
+    #delay {bget_mute} {
+        #var corpse_check_toggle 1;
+    } {3};
     drop corpse;
 };
 
