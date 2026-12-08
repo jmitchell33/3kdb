@@ -1,0 +1,1265 @@
+#NOP -- ident: identify items with the mage identify spell (55 sp each), one cast at a time and only on what is;
+#NOP -- really there. It reads your inventory, skips kept and worn things, targets each item by its name (aquamarine;
+#NOP -- ring 2) and falls back to its last word (wand 3) if the game can't find that. Items under a name identify gave;
+#NOP -- this session (malachite ring of adornment) are skipped. It never casts below sp_danger (the mage heartbeat's low sp line) plus one cast, so the bot sp;
+#NOP -- pause, heals, immersion and the sp shelter never start because of it. It waits for fights, and when sp;
+#NOP -- runs low it waits for sp to come back to half before going on. Big bags and boxes go in loads.;
+#NOP --   ident inv     identify what you carry, nothing else;
+#NOP --   ident sell    empty the bags in loads of what you can carry, identify, sell each item at the shop that;
+#NOP --                 pays most, dispose of the loot no shop buys. Kept items, potions of experience, world drops;
+#NOP --                 and artifacts are never sold. One echo and ptell with the coins. A running bot is paused,;
+#NOP --                 then resumed. ashopon (btoggle shop, off by default) does this for full bags during a bot;
+#NOP --   ident bags    empty the bags in loads, identify, cursed ones are disposed of (the box refuses them), then;
+#NOP --                 donate at the mage box (the magebox trip). What the box won't take is disposed of;
+#NOP --   ident floor   pick up what is on the floor, identify it, drop it again;
+#NOP --   ident box     take everything out of the box here in loads, identify it, put it all back;
+#NOP --   ident stop    stop;
+#NOP -- .bid_check (also run by the mage box trip and gypsyid) keeps potions of experience and smuggles world drops;
+#NOP -- and artifacts. ident and gypsy (btoggle) pick how the mage box trip identifies: ident on (the default);
+#NOP -- identifies with the spell at the box, gypsy on goes through the gypsy first. Turning one on turns the other off;
+
+#class {bident} {kill};
+#class {bident} {open};
+
+#var bid[state] idle;
+#NOP -- run when a run finishes, set by the shop trip in heartbeat.tin;
+#var bid[after] {};
+#NOP -- identify costs 55 sp. The floor is the higher of this and sp_danger plus a cast;
+#var bid[sp_min] 60;
+#NOP -- seconds sp can stay flat while waiting before the run gives up casting, and seconds to wait for a cast's answer;
+#var bid[sp_wait_max] 180;
+#var bid[sp_wait] 0;
+#var bid[sp_out] 0;
+#var bid[reply_wait] 4;
+
+#alias {.bid_echo} {
+    #echo {<ceb>Ident:<088> %1};
+};
+
+#NOP -- .bid_sync <alias>: glance, then run <alias> once the room comes back. Like .gid_sync (gypsyid.tin), but it;
+#NOP -- works with no trip running too, ident inv, floor and box have none;
+#alias {.bid_sync} {
+    #var bid[sync_next] {%1};
+    #var bid[sync_ticks] 0;
+    #var bid[sync_tries] 0;
+    #var room[updated] 0;
+    glance;
+    #delay {bid_sync} {.bid_sync_wait} {0.2};
+};
+
+#alias {.bid_sync_wait} {
+    #if {$room[updated]} {
+        $bid[sync_next];
+        #return;
+    };
+    #math bid[sync_ticks] {$bid[sync_ticks] + 1};
+    #if {$bid[sync_ticks] <= 75} {
+        #delay {bid_sync} {.bid_sync_wait} {0.2};
+        #return;
+    };
+    #math bid[sync_tries] {$bid[sync_tries] + 1};
+    #if {$bid[sync_tries] > 3} {
+        .bid_echo {<faa>no reply from the game.<088>};
+        #if {"$bid[state]" != "idle" && "$bid[state]" != "magebox"} {
+            .bid_finish {<faa>stopped.<088>};
+        };
+        #return;
+    };
+    #var bid[sync_ticks] 0;
+    #var room[updated] 0;
+    glance;
+    #delay {bid_sync} {.bid_sync_wait} {0.2};
+};
+
+#NOP -- ---------- inventory: .bid_inv <alias> sends i and fills bid_inv, a list of {name} {qty} {kept} ----------;
+#NOP -- The actions are made inside an alias, so their own %%1 and %%2 are written with two percent signs;
+#NOP -- Only one action fires per line, so the row actions (class bident_rows) are only made once the list's;
+#NOP -- header shows, and killed at its end. Their patterns fit only list rows, never "4 gold coins." or a room.;
+#NOP -- Kept items (a * before the name) are caught by their own row action before the text reaches an alias,;
+#NOP -- since a * before a lowercase word is the tt++ keys operator and gets eaten;
+#alias {.bid_inv} {
+    #var bid[inv_next] {%1};
+    #var bid_inv {};
+    #var bid[reading] 0;
+    #class {bident_rows} {kill};
+    #class {bident_inv} {kill};
+    #class {bident_inv} {open};
+    #action {^-- ----------%*$} {
+        .bid_rows_on {plain};
+    } {5};
+    #NOP -- in a shop i is the shop's list instead, with what it pays: "12 : Cloak of Fear   50" (keeping if not);
+    #action {^#%s Items%s Sell Value%*$} {
+        .bid_rows_on {shop};
+    } {5};
+    #action {^%d coins (weightless)$} {
+        #class {bident_rows} {kill};
+        #var bid[reading] 0;
+    } {5};
+    #class {bident_inv} {close};
+    #send {i};
+    #NOP -- the glance answer comes after the whole list;
+    .bid_sync {.bid_inv_end};
+};
+
+#alias {.bid_rows_on} {
+    #var bid[reading] 1;
+    #class {bident_rows} {kill};
+    #class {bident_rows} {open};
+    #if {"%1" == "plain"} {
+        #action {{^ ?([0-9]+) [*](.+)$}} {
+            .bid_inv_kept {%%1} {%%2};
+        } {7};
+        #action {{^ ?([0-9]+) ([^ *].*)$}} {
+            .bid_inv_line {%%0};
+        } {8};
+    } {
+        #action {{^([0-9]+) +: [*](.*?) +(keeping|[0-9]+) *$}} {
+            .bid_inv_kept {1} {%%2};
+        } {7};
+        #action {{^([0-9]+) +: ([^ *].*?) +(keeping|[0-9]+) *$}} {
+            .bid_inv_shopline {%%0};
+        } {8};
+    };
+    #NOP -- a long name goes on under it, indented;
+    #action {{^     +([^ ].*)$}} {
+        .bid_inv_cont {%%1};
+    } {8};
+    #class {bident_rows} {close};
+};
+
+#alias {.bid_inv_kept} {
+    #if {!$bid[reading]} {
+        #return;
+    };
+    #list bid_inv add {{{name} {%2} {qty} {%1} {kept} {1}}};
+};
+
+#alias {.bid_inv_shopline} {
+    #if {!$bid[reading]} {
+        #return;
+    };
+    #var bid_line {%1};
+    #var bid_name {};
+    #var bid_kept 0;
+    #regex {$bid_line} {{^([0-9]+) +: ([*]?)(.*?) +([^ ]+) *$}} {
+        #if {"&3" != ""} {
+            #var bid_kept 1;
+        };
+        #var bid_name {&4};
+    };
+    #if {"$bid_name" == ""} {
+        #return;
+    };
+    #list bid_inv add {{{name} {$bid_name} {qty} {1} {kept} {$bid_kept}}};
+};
+
+#NOP -- %1 is the whole line, like " 2 *Cloth Cloak." (a star means kept);
+#alias {.bid_inv_line} {
+    #if {!$bid[reading]} {
+        #return;
+    };
+    #var bid_line {%1};
+    #var bid_q 0;
+    #var bid_name {};
+    #var bid_kept 0;
+    #NOP -- The * of a kept item is its own group. A value starting with * in braces is a tt++ operator that eats it;
+    #regex {$bid_line} {{^ *([0-9]+) ([*]?)(.*)$}} {
+        #var bid_q &2;
+        #if {"&3" != ""} {
+            #var bid_kept 1;
+        };
+        #var bid_name {&4};
+    };
+    #if {$bid_q < 1 || "$bid_name" == ":%*"} {
+        #return;
+    };
+    #list bid_inv add {{{name} {$bid_name} {qty} {$bid_q} {kept} {$bid_kept}}};
+};
+
+#NOP -- a long name goes on to a second line, indented;
+#alias {.bid_inv_cont} {
+    #if {!$bid[reading] || &bid_inv[] == 0} {
+        #return;
+    };
+    #var bid_last &bid_inv[];
+    #var {bid_inv[$bid_last][name]} {$bid_inv[$bid_last][name] %1};
+};
+
+#alias {.bid_inv_end} {
+    #class {bident_inv} {kill};
+    #class {bident_rows} {kill};
+    #var bid[reading] 0;
+    #NOP -- drop the full stop at the end of each name;
+    #foreach {*bid_inv[]} {bid_i} {
+        #var bid_name {$bid_inv[$bid_i][name]};
+        #regex {$bid_name} {{^(.*)[.]$}} {
+            #var {bid_inv[$bid_i][name]} {&2};
+        };
+    };
+    $bid[inv_next];
+};
+
+#NOP -- @bid_clean{name}: lowercase, without (..) [..] <..> tags or a leading a, an or the. "Lead flask (empty)" is lead flask;
+#function {bid_clean} {
+    #var result {%0};
+    #replace result {(%*)} {};
+    #replace result {[%*]} {};
+    #replace result {<%*>} {};
+    #format result {%l} {$result};
+    #regex {$result} {{^(?:a|an|the) (.*)$}} {
+        #var result {&2};
+    };
+    #format result {%p} {$result};
+};
+
+#NOP -- @bid_word{clean name}: its last word, or the last word before "of" (gold amulet of the frog is amulet);
+#function {bid_word} {
+    #var bid_wn {%0};
+    #regex {$bid_wn} {{^(.*?) of }} {
+        #var bid_wn {&2};
+    };
+    #var bid_words {$bid_wn};
+    #list bid_words explode { };
+    #var result {$bid_words[-1]};
+};
+
+#NOP -- ---------- identify ----------;
+#NOP -- .bid_ident <alias>: identify every unkept item you carry, then run <alias>;
+#alias {.bid_ident} {
+    #var bid[ident_next] {%1};
+    .bid_inv {.bid_ident_plan};
+};
+
+#NOP -- bid_todo: one entry per item, {target} {fallback}. Target is the clean name and its number among the;
+#NOP -- items with that name, fallback the last word and its number among everything with that word in it;
+#alias {.bid_ident_plan} {
+    #var bid_todo {};
+    #var bid_seen_name {};
+    #var bid_seen_word {};
+    #var bid[skipped] 0;
+    #foreach {*bid_inv[]} {bid_i} {
+        #var bid_clean {@bid_clean{$bid_inv[$bid_i][name]}};
+        #var bid_w {@bid_word{$bid_clean}};
+        #var bid_q $bid_inv[$bid_i][qty];
+        #var bid_skip 0;
+        #if {$bid_inv[$bid_i][kept] || "$bid_clean" == "%*coffin%*" || "$bid_clean" == "%*coins%*"} {
+            #var bid_skip 1;
+        };
+        #if {&bid_known[$bid_clean]} {
+            #var bid_skip 1;
+            #math bid[skipped] {$bid[skipped] + $bid_q};
+        };
+        #loop 1 $bid_q bid_k {
+            #math {bid_seen_name[$bid_clean]} {$bid_seen_name[$bid_clean] + 1};
+            #NOP -- the words of this name all count, kept items too, so the fallback number lines up;
+            #var bid_ws {$bid_clean};
+            #list bid_ws explode { };
+            #foreach {$bid_ws[%*]} {bid_x} {
+                #if {"$bid_x" == "$bid_w"} {
+                    #math {bid_seen_word[$bid_w]} {$bid_seen_word[$bid_w] + 1};
+                };
+            };
+            #if {!$bid_skip} {
+                #if {$bid_seen_name[$bid_clean] > 1} {
+                    #var bid_t {$bid_clean $bid_seen_name[$bid_clean]};
+                } {
+                    #var bid_t {$bid_clean};
+                };
+                #list bid_todo add {{{target} {$bid_t} {fallback} {$bid_w $bid_seen_word[$bid_w]} {name} {$bid_clean}}};
+            };
+        };
+    };
+    #var bid[total] &bid_todo[];
+    #var bid[done] 0;
+    #var bid[cursed] 0;
+    #var bid_cursed {};
+    #var bid[missed] 0;
+    #var bid[sp_wait] 0;
+    #NOP -- sp ran out earlier in this run and never came back, so the rest goes on unidentified;
+    #if {$bid[sp_out] && $bid[total] > 0} {
+        .bid_echo {<faa>out of sp, $bid[total] items left unidentified.<088>};
+        #var bid[missed] $bid[total];
+        $bid[ident_next];
+        #return;
+    };
+    #if {$bid[total] == 0} {
+        #if {$bid[skipped] > 0} {
+            .bid_echo {nothing new to identify ($bid[skipped] identified before).};
+        } {
+            .bid_echo {nothing to identify.};
+        };
+        $bid[ident_next];
+        #return;
+    };
+    #math bid[sp_need] {$bid[total] * 55};
+    #if {$bid[skipped] > 0} {
+        .bid_echo {identifying $bid[total] items (about $bid[sp_need] sp), $bid[skipped] identified before.};
+    } {
+        .bid_echo {identifying $bid[total] items (about $bid[sp_need] sp).};
+    };
+    #var bid[i] 0;
+    #var bid[sp_waited] 0;
+    .bid_ident_next;
+};
+
+#alias {.bid_ident_next} {
+    #if {"$bid[state]" == "idle"} {
+        #return;
+    };
+    #math bid[i] {$bid[i] + 1};
+    #if {$bid[i] > &bid_todo[]} {
+        .bid_ident_end;
+        #return;
+    };
+    #var bid[try] target;
+    .bid_cast;
+};
+
+#NOP -- waits for a fight to end and for sp first, then casts and waits for the answer (bident_cast actions);
+#alias {.bid_cast} {
+    #if {"$bid[state]" == "idle"} {
+        #return;
+    };
+    #var bid[floor] $bid[sp_min];
+    #if {&{sp_danger}} {
+        #math bid[floor] {$sp_danger + 55};
+    };
+    #if {$bid[floor] < $bid[sp_min]} {
+        #var bid[floor] $bid[sp_min];
+    };
+    #if {"$incombat" == "1"} {
+        #delay {bid_wait} {.bid_cast} {2};
+        #return;
+    };
+    #NOP -- Out of sp: wait until it is back to half your max (or the floor, if that is higher) and go on, so a;
+    #NOP -- big run doesn't cast one identify per tick. It only gives up when sp stops going up for sp_wait_max;
+    #if {$my[sp][current] < $bid[floor] || $bid[sp_wait]} {
+        #var bid[sp_resume] $bid[floor];
+        #math bid_half {$my[sp][max] / 2};
+        #if {$bid_half > $bid[sp_resume]} {
+            #var bid[sp_resume] $bid_half;
+        };
+        #if {!$bid[sp_wait]} {
+            #var bid[sp_wait] 1;
+            #var bid[sp_waited] 0;
+            #var bid[sp_last] $my[sp][current];
+            .bid_echo {sp at $my[sp][current], waiting for $bid[sp_resume] ($bid[done] of $bid[total] identified so far).};
+        };
+        #if {$my[sp][current] < $bid[sp_resume]} {
+            #NOP -- the hpbar doesn't come through while you regen out of combat, so ask for it;
+            hp;
+            #if {$my[sp][current] > $bid[sp_last]} {
+                #var bid[sp_last] $my[sp][current];
+                #var bid[sp_waited] 0;
+            } {
+                #math bid[sp_waited] {$bid[sp_waited] + 3};
+            };
+            #if {$bid[sp_waited] > $bid[sp_wait_max]} {
+                .bid_echo {<faa>sp isn't coming back, $bid[done] of $bid[total] identified, no more casts this run.<088>};
+                #var bid[sp_wait] 0;
+                #var bid[sp_out] 1;
+                .bid_ident_end;
+                #return;
+            };
+            #delay {bid_wait} {.bid_cast} {3};
+            #return;
+        };
+        #var bid[sp_wait] 0;
+        .bid_echo {sp back to $my[sp][current], going on.};
+    };
+    #var bid_target {$bid_todo[$bid[i]][$bid[try]]};
+    #var bid[answer] {};
+    #class {bident_cast} {kill};
+    #class {bident_cast} {open};
+    #NOP -- only the new name is known now. The old one (malachite ring) is shared by rings and potions that;
+    #NOP -- identify as something else, and the liquid colour is cleaned off it;
+    #action {^You identify the %* as %*.$} {
+        #var {bid_known[@bid_clean{%%2}]} {1};
+        #var bid[answer] ok;
+        #delay {bid_wait} {.bid_answer} {0.3};
+    } {4};
+    #NOP -- the game wraps long lines. This one and the Cannot find one below still match when the end goes on;
+    #NOP -- to the next line, the full line above goes first when it fits;
+    #action {^You identify the %* as %*} {
+        #var bid[answer] ok;
+        #delay {bid_wait} {.bid_answer} {0.3};
+    } {5};
+    #action {^There is nothing to identify about %*} {
+        #var {bid_known[$bid_todo[$bid[i]][name]]} {1};
+        #var bid[answer] ok;
+        #delay {bid_wait} {.bid_answer} {0.3};
+    } {4};
+    #action {^This item is cursed.$} {
+        #math bid[cursed] {$bid[cursed] + 1};
+        #list bid_cursed add {$bid_target};
+    } {4};
+    #action {^Cannot find %*.  What would you like to} {
+        #var bid[answer] missing;
+        #delay {bid_wait} {.bid_answer} {0.1};
+    } {4};
+    #class {bident_cast} {close};
+    #send {cast identify on $bid_target};
+    #delay {bid_wait} {.bid_answer} {$bid[reply_wait]};
+};
+
+#alias {.bid_answer} {
+    #undelay {bid_wait};
+    #class {bident_cast} {kill};
+    #if {"$bid[answer]" == "ok"} {
+        #math bid[done] {$bid[done] + 1};
+    };
+    #elseif {"$bid[answer]" == "missing" && "$bid[try]" == "target"} {
+        #NOP -- a name with "of" in it is one identify already gave, so it is done. Others try the last word;
+        #if {"$bid_todo[$bid[i]][name]" == "%* of %*"} {
+            #var {bid_known[$bid_todo[$bid[i]][name]]} {1};
+            #math bid[done] {$bid[done] + 1};
+        } {
+            #var bid[try] fallback;
+            .bid_cast;
+            #return;
+        };
+    };
+    #else {
+        #math bid[missed] {$bid[missed] + 1};
+    };
+    .bid_ident_next;
+};
+
+#alias {.bid_ident_end} {
+    #class {bident_cast} {kill};
+    #var bid_note {};
+    #if {$bid[cursed] > 0} {
+        #var bid_note {, $bid[cursed] cursed};
+    };
+    #if {$bid[missed] > 0} {
+        #var bid_note {$bid_note, $bid[missed] not identified (weapons can't be)};
+    };
+    .bid_echo {identified $bid[done] of $bid[total]$bid_note.};
+    $bid[ident_next];
+};
+
+#NOP -- .bid_dispose_cursed <alias>: dispose of what identify said was cursed (the mage box won't take it), last;
+#NOP -- first so the numbers of the ones before it don't change. dispose never touches kept items;
+#alias {.bid_dispose_cursed} {
+    #if {&bid_cursed[] > 0} {
+        .bid_echo {disposing of &bid_cursed[] cursed items.};
+        #var bid_c &bid_cursed[];
+        #while {$bid_c > 0} {
+            #send {dispose $bid_cursed[$bid_c]};
+            #math bid_c {$bid_c - 1};
+        };
+        #var bid_cursed {};
+    };
+    .bid_sync {%1};
+};
+
+#NOP -- ---------- keep and smuggle: .bid_check <alias> ----------;
+#NOP -- Potions of experience are kept. World drops and artifacts (not your own guild's) are smuggled, see smuggle.tin;
+#alias {.bid_check} {
+    #var bid[check_next] {%1};
+    .bid_inv {.bid_check_inv};
+};
+
+#alias {.bid_check_inv} {
+    #var bid[potions] 0;
+    #var bid[smuggled] 0;
+    #foreach {*bid_inv[]} {bid_i} {
+        #if {!$bid_inv[$bid_i][kept]} {
+            #var bid_n {$bid_inv[$bid_i][name]};
+            #regex {$bid_n} {{(?i)potion of experience}} {
+                #math bid[potions] {$bid[potions] + $bid_inv[$bid_i][qty]};
+            };
+            #if {"$smug[on]" == "1"} {
+                .bid_smuggle_one {$bid_n};
+            };
+            #elseif {"$bid[state]" != "floor" && "$bid[state]" != "box" && @bid_protected{$bid_n}} {
+                #NOP -- smuggling is off, so keep it, or put all and the shops would take it;
+                #send {keep @bid_word{@bid_clean{$bid_n}}};
+            };
+        };
+    };
+    #if {$bid[potions] > 0} {
+        keep all potion of experience;
+        .bid_echo {kept $bid[potions] potions of experience.};
+    };
+    #if {$bid[smuggled] > 0} {
+        .bid_echo {smuggling $bid[smuggled] world drops and artifacts.};
+    };
+    .bid_sync {$bid[check_next]};
+};
+
+#NOP -- 1 for what is never sold or disposed of: potions of experience, world drops and artifacts;
+#function {bid_protected} {
+    #var bid_pr {%1};
+    #var result 0;
+    #regex {$bid_pr} {{(?i)potion of experience|[a-z]+ flask [(]purple liquid[)]|phylactery|zot boon}} {
+        #var result 1;
+    };
+    #if {!$result && &worldDropNames && "$worldDropNames" != ""} {
+        #regex {$bid_pr} {{(?i)^(?:(?:a|an|the) )?(?:$worldDropNames)}} {
+            #var result 1;
+        };
+    };
+    #if {!$result && &artifactNames && "$artifactNames" != ""} {
+        #regex {$bid_pr} {{(?i)^(?:(?:a|an|the) )?(?:$artifactNames)}} {
+            #var result 1;
+        };
+    };
+};
+
+#alias {.bid_smuggle_one} {
+    #var bid_hit 0;
+    #NOP -- purple flasks by their base name, like smuggle.tin does;
+    #regex {%1} {{(?i)^(?:(?:a|an|the) )?([a-z]+ flask) [(]purple liquid[)]}} {
+        #format bid_flask {%l} {&2};
+        #send {smuggle $bid_flask};
+        #var bid_hit 1;
+    };
+    #if {!$bid_hit} {
+        #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$worldDropNames)}} {
+            #send {smuggle @smugDropKey{@worldDropBaseName{%1}}};
+            #var bid_hit 1;
+        };
+    };
+    #if {!$bid_hit && &artifactNames && "$artifactNames" != ""} {
+        #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$artifactNames)}} {
+            .smug_artifact {%1} {scan};
+            #var bid_hit 1;
+        };
+    };
+    #if {$bid_hit} {
+        #math bid[smuggled] {$bid[smuggled] + 1};
+    };
+};
+
+#NOP -- ---------- the bags ----------;
+#NOP -- .bid_unbag <alias>: take everything out of every bag into your inventory (nothing is dropped), then <alias>;
+#NOP -- A get you can't carry leaves the item in the bag, never on the floor. get all from bag answers "Name: Too heavy.";
+#NOP -- for each one, a single get says "You cannot carry that much.". bid[full] notes either, so ident sell knows more is left for another load;
+#alias {.bid_unbag} {
+    .bid_full_on;
+    #format bid_bags {%d} {$bagcount};
+    #if {$bid_bags > 0} {
+        #loop @bag_first{} $bid_bags bid_b {
+            #send {get all from bag $bid_b};
+        };
+    };
+    #NOP -- the deep pocket (pPocket) holds loot too. deep pocket, so the pocket watch is never the one;
+    #if {"$deeppocket" == "1"} {
+        #send {get all from deep pocket};
+    };
+    .bid_sync {%1};
+};
+
+#NOP -- .bid_full_on: watch the gets for things you can't carry (bid[full]) and count what they pick up (bid[got]).;
+#NOP -- The patterns differ from the ones in common/actions.tin and jesse's heartbeat on purpose. An action with the;
+#NOP -- same pattern would replace that one. Only one action fires per line (the lowest priority number), so these;
+#NOP -- set the encumbrance like the common ones do. Artifacts and capsules (priority 1 and 2) aren't counted;
+#alias {.bid_full_on} {
+    #var bid[full] 0;
+    #var bid[got] 0;
+    #class {bident_full} {kill};
+    #class {bident_full} {open};
+    #action {{^You cannot carry that much\.$}} {
+        #var bid[full] 1;
+        #var inventory[encumberance] 100;
+    } {1};
+    #action {{^(.+): Too heavy\.$}} {
+        #var bid[full] 1;
+        #var inventory[encumberance] 100;
+    } {1};
+    #action {{^(.+): Ok\.$}} {
+        #math bid[got] {$bid[got] + 1};
+        #var inventory[encumberance] 0;
+    } {3};
+    #NOP -- a house box answers each get with this instead;
+    #action {{^You get (.+) from the (.+)\.$}} {
+        #math bid[got] {$bid[got] + 1};
+    } {3};
+    #class {bident_full} {close};
+};
+
+#NOP -- ---------- the ident command ----------;
+#alias {ident} {
+    #switch {"%1"} {
+        #case {"stop"} {
+            .bid_stop {ident stop};
+        };
+        #case {"inv"} {
+            .bid_begin {inv};
+        };
+        #case {"bags"} {
+            #if {"$bid[state]" != "idle"} {
+                .bid_echo {already running ($bid[state]), ident stop stops it.};
+                #return;
+            };
+            #NOP -- the mage box trip (heartbeat.tin) identifies at the box whatever the toggle says;
+            #var bbox[ident_force] 1;
+            .bbox_now {box};
+        };
+        #case {"sell"} {
+            #if {"$bid[state]" != "idle"} {
+                .bid_echo {already running ($bid[state]), ident stop stops it.};
+                #return;
+            };
+            #NOP -- through the trip in heartbeat.tin, which pauses a running bot, waits out the fight, leaves the;
+            #NOP -- sewers or Section Z, and goes back and resumes after;
+            .bbox_now {shop};
+        };
+        #case {"floor"} {
+            .bid_begin {floor};
+        };
+        #case {"box"} {
+            .bid_begin {box};
+        };
+        #default {
+            .bid_echo {ident inv | bags | sell | floor | box | stop};
+            .bid_echo {inv: what you carry. bags: then donate at the mage box. sell: then sell at the best shops.};
+            .bid_echo {floor: pick up, identify, drop again. box: take out of the box here, identify, put back.};
+        };
+    };
+};
+
+#alias {.bid_begin} {
+    #if {"$bid[state]" != "idle"} {
+        .bid_echo {already running ($bid[state]), ident stop stops it.};
+        #return;
+    };
+    #if {"$gid[state]" != "idle"} {
+        .bid_echo {<faa>another trip is running ($gid[state]).<088>};
+        #return;
+    };
+    #NOP -- floor and box move your things around (box walks home), not while a bot is moving you;
+    #if {("%1" == "floor" || "%1" == "box") && "$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        .bid_echo {<faa>a bot is running, pause it first (or use ident sell or ident bags, which pause it for you).<088>};
+        #return;
+    };
+    #var bid[state] {%1};
+    #var bid[smug_was] {$smug[on]};
+    #var bid[sp_out] 0;
+    #var bid[sp_wait] 0;
+    #switch {"%1"} {
+        #case {"inv"} {
+            .bid_ident {.bid_check {.bid_finish {done.}}};
+        };
+        #case {"sell"} {
+            #var bsell[made] 0;
+            #var bsell[sold] 0;
+            #var bsell[trashed] 0;
+            #var bsell[load] 0;
+            #var bsell[start_coins] {};
+            .bsell_load;
+        };
+        #case {"floor"} {
+            .bid_floor_start;
+        };
+        #case {"box"} {
+            .bid_box_start;
+        };
+    };
+};
+
+#NOP -- floor and box put everything back, so nothing is smuggled or kept while they run. What you carry that;
+#NOP -- isn't kept goes in your bags first (bag1), so it doesn't end up on the floor or in the box;
+#alias {.bid_floor_start} {
+    #var bid[stone] 0;
+    #foreach {$room[items][%*]} {bid_item} {
+        #regex {$bid_item} {{black stone|Stone of Grafting}} {#var bid[stone] 1};
+    };
+    #if {$bid[stone]} {
+        .bid_stop {<faa>a black stone is on the floor, get all would graft it to your hand<088>};
+        #return;
+    };
+    #var smug[on] 0;
+    bag1;
+    get all;
+    .bid_sync {.bid_ident {.bid_floor_end}};
+};
+
+#alias {.bid_floor_end} {
+    drop all;
+    .bid_finish {done, everything is back on the floor.};
+};
+
+#NOP -- A box can hold hundreds of items, more than you can carry, so box goes in loads. get all from box takes;
+#NOP -- what you can carry, that is identified and dropped on the floor, and the next load comes out, until the;
+#NOP -- box is empty. Then get all and put all in box passes put it all back. Anything already lying loose on;
+#NOP -- the floor goes in the box too. ident stop (or a stop part way) still puts everything back;
+#var bid[box_max_loads] 100;
+#var bid[box_max_passes] 100;
+
+#NOP -- @bid_floor_count{}: how many things the room shows. A stack shows as one line with its number ({12}),;
+#NOP -- which room.tin keeps as \x7B12\x7D, so a pass that takes part of a stack still counts as progress;
+#function {bid_floor_count} {
+    #var result 0;
+    #foreach {$room[items][%*]} {bid_fl} {
+        #var bid_fn 1;
+        #regex {$bid_fl} {7B{[0-9]+}} {#var bid_fn &1};
+        #math result {$result + $bid_fn};
+    };
+};
+
+#alias {.bid_box_start} {
+    #var bid[box] 0;
+    #foreach {$room[items][%*]} {bid_item} {
+        #regex {$bid_item} {{(?i)(^|[^a-z])box([^a-z]|$)}} {#var bid[box] 1};
+    };
+    #if {!$bid[box]} {
+        .bid_stop {<faa>no box in this room<088>};
+        #return;
+    };
+    #NOP -- what the room shows before anything is dropped (the box, fixtures), the passes stop at this many;
+    #var bid[floor_base] @bid_floor_count{};
+    #var smug[on] 0;
+    #var bid[load] 0;
+    #var bid[box_done] 0;
+    #var bid[box_skipped] 0;
+    #var bid[box_cursed] 0;
+    #var bid[box_missed] 0;
+    bag1;
+    .bid_sync {.bid_box_load};
+};
+
+#alias {.bid_box_load} {
+    #if {"$bid[state]" != "box"} {
+        #return;
+    };
+    #math bid[load] {$bid[load] + 1};
+    .bid_full_on;
+    get all from box;
+    .bid_sync {.bid_box_got};
+};
+
+#NOP -- @bid_box_left{}: what the box here says it holds, "A large box (contains 17 items)." is 17, (empty) is 0;
+#function {bid_box_left} {
+    #var result 0;
+    #foreach {$room[items][%*]} {bid_bl} {
+        #regex {$bid_bl} {{(?i)box \(contains ([0-9]+) items?\)}} {
+            #var result &2;
+        };
+    };
+};
+
+#NOP -- The glance after the get shows what is still in the box. Something left means another load. Something;
+#NOP -- left with nothing picked up means it won't come out (too heavy), so it goes back with the rest left in it;
+#alias {.bid_box_got} {
+    #class {bident_full} {kill};
+    #if {"$bid[state]" != "box"} {
+        #return;
+    };
+    #var bid[box_left] @bid_box_left{};
+    #var bid[more] 0;
+    #if {$bid[box_left] > 0} {
+        #var bid[more] 1;
+    };
+    #if {$bid[got] == 0} {
+        #if {$bid[more]} {
+            .bid_echo {<faa>nothing more comes out of the box, $bid[box_left] left in it unidentified.<088>};
+        };
+        .bid_box_back;
+        #return;
+    };
+    #if {$bid[more]} {
+        .bid_echo {load $bid[load]: $bid[got] items out, $bid[box_left] still in the box.};
+    };
+    .bid_ident {.bid_box_ided};
+};
+
+#alias {.bid_box_ided} {
+    #if {"$bid[state]" != "box"} {
+        #return;
+    };
+    #math bid[box_done] {$bid[box_done] + $bid[done]};
+    #math bid[box_skipped] {$bid[box_skipped] + $bid[skipped]};
+    #math bid[box_cursed] {$bid[box_cursed] + $bid[cursed]};
+    #math bid[box_missed] {$bid[box_missed] + $bid[missed]};
+    drop all;
+    #if {!$bid[more]} {
+        .bid_box_back;
+        #return;
+    };
+    #if {$bid[load] >= $bid[box_max_loads]} {
+        .bid_echo {<faa>stopped after $bid[box_max_loads] loads, the rest stays in the box unidentified.<088>};
+        .bid_box_back;
+        #return;
+    };
+    .bid_sync {.bid_box_load};
+};
+
+#NOP -- put it all back: get all, put all in box, until the floor shows no more than it did at the start. Two;
+#NOP -- passes in a row that leave as much as before means the rest won't go;
+#alias {.bid_box_back} {
+    #NOP -- a stop part way can land in the middle of a cast or an inventory read, end those first;
+    #undelay {bid_wait};
+    #undelay {bid_sync};
+    #class {bident_cast} {kill};
+    #class {bident_inv} {kill};
+    #class {bident_rows} {kill};
+    #class {bident_full} {kill};
+    #var bid[state] boxback;
+    #var bid[pass] 0;
+    #var bid[left] -1;
+    #var bid[stuck] 0;
+    #NOP -- a house box can ban things. What identify renamed into something banned stays with you;
+    #var bid_banned {};
+    #class {bident_full} {open};
+    #action {{^The (.+) is banned from the box\.$}} {
+        #var {bid_banned[%%2]} {1};
+    } {3};
+    #class {bident_full} {close};
+    .bid_box_pass;
+};
+
+#alias {.bid_box_pass} {
+    #if {"$bid[state]" != "boxback"} {
+        #return;
+    };
+    #math bid[pass] {$bid[pass] + 1};
+    #if {$bid[pass] > $bid[box_max_passes]} {
+        .bid_box_end {<faa>still things on the floor after $bid[box_max_passes] passes, left there.<088>};
+        #return;
+    };
+    get all;
+    put all in box;
+    .bid_sync {.bid_box_check};
+};
+
+#alias {.bid_box_check} {
+    #if {"$bid[state]" != "boxback"} {
+        #return;
+    };
+    #var bid[now] @bid_floor_count{};
+    #if {$bid[now] <= $bid[floor_base]} {
+        .bid_box_end {};
+        #return;
+    };
+    #if {$bid[left] >= 0 && $bid[now] >= $bid[left]} {
+        #math bid[stuck] {$bid[stuck] + 1};
+    } {
+        #var bid[stuck] 0;
+    };
+    #var bid[left] $bid[now];
+    #if {$bid[stuck] >= 2} {
+        #math bid[now] {$bid[now] - $bid[floor_base]};
+        .bid_box_end {<faa>$bid[now] things on the floor won't go in the box, left there.<088>};
+        #return;
+    };
+    .bid_box_pass;
+};
+
+#NOP -- %1 is a warning to show, if any;
+#alias {.bid_box_end} {
+    #class {bident_full} {kill};
+    #if {"%1" != ""} {
+        .bid_echo {%1};
+    };
+    #if {&bid_banned[] > 0} {
+        .bid_echo {<faa>the box bans &bid_banned[] of them, they go in your bags instead.<088>};
+        bag1;
+    };
+    #var bid_note {};
+    #if {$bid[box_skipped] > 0} {
+        #var bid_note {, $bid[box_skipped] identified before};
+    };
+    #if {$bid[box_cursed] > 0} {
+        #var bid_note {$bid_note, $bid[box_cursed] cursed};
+    };
+    #if {$bid[box_missed] > 0} {
+        #var bid_note {$bid_note, $bid[box_missed] not identified};
+    };
+    .bid_finish {done, identified $bid[box_done] in $bid[load] loads$bid_note, everything is back in the box.};
+};
+
+#alias {.bid_finish} {
+    #undelay {bid_wait};
+    #undelay {bid_sync};
+    #class {bident_cast} {kill};
+    #class {bident_inv} {kill};
+    #class {bident_rows} {kill};
+    #class {bident_shop} {kill};
+    #class {bident_trash} {kill};
+    #class {bident_full} {kill};
+    #if {"$bid[smug_was]" != ""} {
+        #var smug[on] {$bid[smug_was]};
+    };
+    #var bid[state] idle;
+    .bid_echo {%1};
+    #NOP -- a trip that started this (the shop trip in heartbeat.tin) goes on from here;
+    #if {"$bid[after]" != ""} {
+        #var bid_after_run {$bid[after]};
+        #var bid[after] {};
+        $bid_after_run;
+    };
+};
+
+#alias {.bid_stop} {
+    #if {"$bid[state]" == "idle"} {
+        .bid_echo {not running.};
+        #return;
+    };
+    #NOP -- box puts back what it took out first, then finishes;
+    #if {"$bid[state]" == "box"} {
+        .bid_echo {<faa>%1, putting everything back in the box.<088>};
+        .bid_box_back;
+        #return;
+    };
+    #if {"$bid[state]" == "boxback"} {
+        .bid_echo {already putting everything back in the box.};
+        #return;
+    };
+    #var bid_was_sell 0;
+    #if {"$bid[state]" == "sell"} {
+        #var gid[state] idle;
+        #var bid_was_sell 1;
+    };
+    #NOP -- stopped, so a trip waiting on it isn't carried on. The heartbeat sees ident idle and stops the trip;
+    #var bid[after] {};
+    .bid_finish {<faa>%1 - stopped.<088>};
+    #NOP -- anything the shop run took out of the bags goes back in;
+    #if {$bid_was_sell} {
+        bag1;
+    };
+};
+
+#NOP -- ---------- ident sell ----------;
+#NOP -- In a shop, i lists what you carry with what that shop pays ("keeping" means it won't buy it). So one i per;
+#NOP -- shop prices everything. First every shop in bsell_shops is visited and priced, then only the shops that pay;
+#NOP -- most for something are visited again, and there each item is sold by its number (sell #), highest number;
+#NOP -- first so the others keep theirs. What no shop buys is disposed of. One echo and one ptell at the end;
+#var bsell_shops {shop;shop1;shop2;shop3;shop4;shop5;shop6;shop7;shop8;shop9;shop10;shop11;shop12};
+
+#NOP -- One load: as much as you can carry out of the bags, identified, priced, sold, the rest disposed of.;
+#NOP -- Cursed items are not disposed of first, shops buy them. Totals add up over all the loads;
+#var bsell[max_loads] 100;
+#alias {.bsell_load} {
+    #math bsell[load] {$bsell[load] + 1};
+    #if {$bsell[load] == 1} {
+        .bid_inv {.bsell_own};
+        #return;
+    };
+    .bid_unbag {.bid_ident {.bid_check {.bsell_start}}};
+};
+
+#NOP -- What you carry before the first load is yours, not loot: it is never disposed of at the end, even;
+#NOP -- when no shop buys it. Identified loot gets a new name, so it never matches this;
+#alias {.bsell_own} {
+    #var bsell_own {};
+    #foreach {*bid_inv[]} {bid_i} {
+        #var {bsell_own[@bid_clean{$bid_inv[$bid_i][name]}]} {1};
+    };
+    .bid_unbag {.bid_ident {.bid_check {.bsell_start}}};
+};
+
+#NOP -- Every way into a shop run comes through here (ident sell, each load, the automatic trip), so none of them;
+#NOP -- walks to the shops with nothing to sell. bid_inv is the inventory read by .bid_ident just before;
+#alias {.bsell_start} {
+    #class {bident_full} {kill};
+    #var bsell[cand] 0;
+    #foreach {*bid_inv[]} {bid_i} {
+        #var bid_clean {@bid_clean{$bid_inv[$bid_i][name]}};
+        #if {!$bid_inv[$bid_i][kept] && "$bid_clean" != "%*coffin%*" && "$bid_clean" != "corpse%*" && "$bid_clean" != "%*corpse of %*" && "$bid_clean" != "remains%*" && "$bid_clean" != "%*remains of %*"} {
+            #math bsell[cand] {$bsell[cand] + $bid_inv[$bid_i][qty]};
+        };
+    };
+    #if {$bsell[cand] == 0} {
+        #var bid[full] 0;
+        #if {$bsell[load] > 1 || $bsell[sold] > 0} {
+            .bsell_report;
+        } {
+            .bid_finish {nothing to sell, no shops visited.};
+            #NOP -- anything the run took out of the bags goes back in;
+            bag1;
+        };
+        #return;
+    };
+    #var bsell_price {};
+    #var bsell_best {};
+    #var bsell[phase] price;
+    #var bsell[n] 0;
+    #var bsell_list {$bsell_shops};
+    #list bsell_list explode {;};
+    #if {$bid[full]} {
+        .bid_echo {load $bsell[load] (more is left in the bags), pricing at &bsell_list[] shops first.};
+    } {
+        .bid_echo {pricing at &bsell_list[] shops first.};
+    };
+    .bsell_next;
+};
+
+#NOP -- walk to the next shop of this phase (bsell_list), or end the phase;
+#alias {.bsell_next} {
+    #if {"$bid[state]" != "sell"} {
+        #return;
+    };
+    #math bsell[n] {$bsell[n] + 1};
+    #if {$bsell[n] > &bsell_list[]} {
+        #if {"$bsell[phase]" == "price"} {
+            .bsell_plan;
+        } {
+            .bsell_end;
+        };
+        #return;
+    };
+    #var bsell[shop] {$bsell_list[$bsell[n]]};
+    #var bsell[vnum] {};
+    .bsell_vnum {$bsell[shop]};
+    #var gid[state] sell;
+    .gid_go $bsell[shop];
+    .gid_walk $bsell[vnum] .bsell_at;
+};
+
+#NOP -- the shop rooms, from common/map/speedruns.tin;
+#alias {.bsell_vnum} {
+    #switch {"%1"} {
+        #case {"shop"} {#var bsell[vnum] 2};
+        #case {"shop1"} {#var bsell[vnum] 16080};
+        #case {"shop2"} {#var bsell[vnum] 19836};
+        #case {"shop3"} {#var bsell[vnum] 3580};
+        #case {"shop4"} {#var bsell[vnum] 21312};
+        #case {"shop5"} {#var bsell[vnum] 23331};
+        #case {"shop6"} {#var bsell[vnum] 7355};
+        #case {"shop7"} {#var bsell[vnum] 26172};
+        #case {"shop8"} {#var bsell[vnum] 25782};
+        #case {"shop9"} {#var bsell[vnum] 14845};
+        #case {"shop10"} {#var bsell[vnum] 25835};
+        #case {"shop11"} {#var bsell[vnum] 4734};
+        #case {"shop12"} {#var bsell[vnum] 7411};
+    };
+};
+
+#NOP -- At a shop: read its i list into bsell_rows ({num} {name} {value}), then price or sell;
+#alias {.bsell_at} {
+    #var bsell_rows {};
+    #class {bident_shop} {kill};
+    #class {bident_shop} {open};
+    #action {^You have %d coins.$} {
+        #if {"$bsell[start_coins]" == ""} {
+            #var bsell[start_coins] %%1;
+        };
+    } {9};
+    #NOP -- kept rows (*) are never priced or sold, even when the shop shows a price for them. The patterns fit;
+    #NOP -- only shop list rows;
+    #action {{^([0-9]+) +: [*](.*?) +(keeping|[0-9]+) *$}} {
+        #nop;
+    } {7};
+    #action {{^([0-9]+) +: ([^ *].*?) +(keeping|[0-9]+) *$}} {
+        .bsell_row {%%0};
+    } {8};
+    #class {bident_shop} {close};
+    #NOP -- sent past the i alias. It clears the freezer and cooler flags and waits for your inventory lines to set;
+    #NOP -- them back, but a shop lists them as sell rows, so after a shop run the morgue check thought you had neither;
+    #send {i};
+    .bid_sync {.bsell_read};
+};
+
+#alias {.bsell_row} {
+    #var bsell_line {%1};
+    #NOP -- kept is 1 for a kept item (*), which is never priced or sold even when the shop shows a price;
+    #regex {$bsell_line} {{^([0-9]+) +: ([*]?)(.*?) +([^ ]+) *$}} {
+        #var bsell_k 0;
+        #if {"&3" != ""} {
+            #var bsell_k 1;
+        };
+        #list bsell_rows add {{{num} {&2} {kept} {$bsell_k} {name} {&4} {value} {&5}}};
+    };
+};
+
+#alias {.bsell_read} {
+    #class {bident_shop} {kill};
+    #var gid[state] idle;
+    #if {&bsell_rows[] == 0} {
+        .bid_echo {<faa>no price list at $bsell[shop], skipping it.<088>};
+        .bsell_next;
+        #return;
+    };
+    #if {"$bsell[phase]" == "price"} {
+        #foreach {*bsell_rows[]} {bsell_i} {
+            #var bsell_v {$bsell_rows[$bsell_i][value]};
+            #var bsell_nm {$bsell_rows[$bsell_i][name]};
+            #if {"$bsell_v" == "%d" && !$bsell_rows[$bsell_i][kept] && !@bid_protected{$bsell_nm}} {
+                #var {bsell_price[$bsell_nm][$bsell[shop]]} {$bsell_v};
+            };
+        };
+        .bsell_next;
+        #return;
+    };
+    #NOP -- sell phase: the items this shop pays most for. The list is in number order, so walking it backwards;
+    #NOP -- sells the highest number first and the others keep theirs;
+    #var bsell_c 0;
+    #var bsell_r &bsell_rows[];
+    #while {$bsell_r > 0} {
+        #var bsell_nm {$bsell_rows[$bsell_r][name]};
+        #if {"$bsell_best[$bsell_nm]" == "$bsell[shop]" && "$bsell_rows[$bsell_r][value]" == "%d" && !$bsell_rows[$bsell_r][kept]} {
+            #send {sell $bsell_rows[$bsell_r][num]};
+            #math bsell_c {$bsell_c + 1};
+        };
+        #math bsell_r {$bsell_r - 1};
+    };
+    #if {$bsell_c > 0} {
+        #NOP -- the shop's name from the speedrun list (common/map/speedruns.tin), else the speedrun;
+        #var bsell_where {$bsell[shop]};
+        #list speedruns_name find {$bsell[shop]} bsell_idx;
+        #if {$bsell_idx} {
+            #var bsell_where {$speedruns_desc[$bsell_idx]};
+        };
+        .bid_echo {sold $bsell_c items at $bsell_where.};
+        #math bsell[sold] {$bsell[sold] + $bsell_c};
+    };
+    .bid_sync {.bsell_next};
+};
+
+#NOP -- The best shop for each item. Items worth nothing anywhere stay with you;
+#alias {.bsell_plan} {
+    #var bsell_visit {};
+    #var bsell[total] 0;
+    #foreach {*bsell_price[]} {bsell_nm} {
+        #var bsell_top 0;
+        #var bsell_at {};
+        #foreach {*bsell_price[$bsell_nm][]} {bsell_s} {
+            #if {$bsell_price[$bsell_nm][$bsell_s] > $bsell_top} {
+                #var bsell_top $bsell_price[$bsell_nm][$bsell_s];
+                #var bsell_at {$bsell_s};
+            };
+        };
+        #if {$bsell_top > 0} {
+            #var {bsell_best[$bsell_nm]} {$bsell_at};
+            #var {bsell_visit[$bsell_at]} {1};
+            #math bsell[total] {$bsell[total] + $bsell_top};
+        };
+    };
+    #if {&bsell_visit[] == 0} {
+        .bid_echo {no shop buys any of it.};
+        .bsell_end;
+        #return;
+    };
+    #NOP -- visit them in the bsell_shops order;
+    #var bsell_list {};
+    #var bsell_all {$bsell_shops};
+    #list bsell_all explode {;};
+    #foreach {$bsell_all[%*]} {bsell_s} {
+        #if {&bsell_visit[$bsell_s]} {
+            #list bsell_list add {$bsell_s};
+        };
+    };
+    #var bsell[phase] sell;
+    #var bsell[n] 0;
+    .bid_echo {best prices add up to about $bsell[total] coins (one of each name), selling at &bsell_list[] shops.};
+    .bsell_next;
+};
+
+#NOP -- One echo and one ptell for the whole run: a fresh coin count against the first shop's;
+#alias {.bsell_end} {
+    #var gid[state] idle;
+    #NOP -- what no shop buys, the mage box won't take either, so it is disposed of;
+    #var bid_own {};
+    #foreach {*bsell_own[]} {bid_o} {
+        #var {bid_own[$bid_o]} {1};
+    };
+    .bid_trash {.bsell_trashed};
+};
+
+#alias {.bsell_trashed} {
+    #math bsell[trashed] {$bsell[trashed] + $bid[trashed]};
+    _status_coins;
+    .bid_sync {.bsell_report};
+};
+
+#NOP -- .bid_trash <alias>: dispose of every unkept thing you carry, then <alias>. Never the coffin, corpses,;
+#NOP -- potions of experience, world drops, artifacts or anything named in bid_own (what you had before the run).;
+#NOP -- bid[trashed] counts them. dispose skips kept items, so dispose <keyword> takes the first unkept one. The;
+#NOP -- game can drop a repeated dispose sent in one go, so the inventory is read again after each pass, at most 3;
+#alias {.bid_trash} {
+    #var bid[trash_next] {%1};
+    #var bid[trash_pass] 0;
+    #var bid[trashed] 0;
+    #class {bident_trash} {kill};
+    #class {bident_trash} {open};
+    #action {^You dispose of %*.$} {
+        #math bid[trashed] {$bid[trashed] + 1};
+    } {5};
+    #NOP -- dispose answers either way, and the second one wraps. Priority 6 so the cooler's own action wins;
+    #action {^You decide %* isn't worth keeping} {
+        #math bid[trashed] {$bid[trashed] + 1};
+    } {6};
+    #class {bident_trash} {close};
+    .bid_inv {.bid_trash_pass};
+};
+
+#alias {.bid_trash_pass} {
+    #math bid[trash_pass] {$bid[trash_pass] + 1};
+    #var bid[trash_left] 0;
+    #foreach {*bid_inv[]} {bid_i} {
+        #var bid_clean {@bid_clean{$bid_inv[$bid_i][name]}};
+        #if {!$bid_inv[$bid_i][kept] && "$bid_clean" != "%*coffin%*" && "$bid_clean" != "corpse%*" && "$bid_clean" != "%*corpse of %*" && "$bid_clean" != "remains%*" && "$bid_clean" != "%*remains of %*" && !@bid_protected{$bid_inv[$bid_i][name]} && !&bid_own[$bid_clean]} {
+            #NOP -- two words (sardonyx ring) so an owned ring isn't taken first, one word on the last pass;
+            #var bid_w {@bid_word{$bid_clean}};
+            #if {$bid[trash_pass] < 3} {
+                #var bid_w2 {$bid_clean};
+                #regex {$bid_clean} {{^(.*?) of }} {
+                    #var bid_w2 {&2};
+                };
+                #regex {$bid_w2} {{^(?:a|an|the) (.+)$}} {
+                    #var bid_w2 {&2};
+                };
+                #regex {$bid_w2} {{([^ ]+ [^ ]+)$}} {
+                    #var bid_w {&2};
+                };
+            };
+            #loop 1 $bid_inv[$bid_i][qty] bid_k {
+                #send {dispose $bid_w};
+                #math bid[trash_left] {$bid[trash_left] + 1};
+            };
+        };
+    };
+    #if {$bid[trash_left] > 0 && $bid[trash_pass] < 3} {
+        .bid_sync {.bid_inv {.bid_trash_pass}};
+        #return;
+    };
+    .bid_sync {.bid_trash_end};
+};
+
+#alias {.bid_trash_end} {
+    #class {bident_trash} {kill};
+    $bid[trash_next];
+};
+
+#alias {.bsell_report} {
+    #class {bident_trash} {kill};
+    #NOP -- a load that picked nothing up (bid[got]) means the rest is too heavy to ever come out. Not the first;
+    #NOP -- one: with full bags the bot loots into your hands, so nothing fits until that is sold;
+    #if {$bid[full] && ($bid[got] > 0 || $bsell[load] == 1) && $bsell[load] < $bsell[max_loads] && "$bid[state]" == "sell"} {
+        .bsell_load;
+        #return;
+    };
+    #if {$bid[full]} {
+        .bid_echo {<faa>stopped after $bsell[load] loads, more is left in the bags.<088>};
+    };
+    #var bsell[made] 0;
+    #if {"$bsell[start_coins]" != ""} {
+        #math bsell[made] {$my[score][coins] - $bsell[start_coins]};
+    };
+    .bid_finish {done, sold $bsell[sold] items for $bsell[made] coins, disposed of $bsell[trashed] that no shop buys.};
+    ptell Shop run: sold $bsell[sold] items for $bsell[made] coins.;
+    bag1;
+    #class {bident_trash} {kill};
+};
+
+#class {bident} {close};
+
+#NOP -- items identified this session (by clean name), kept outside the class so a reload remembers them;
+#if {!&{bid_known}} {
+    #var bid_known {};
+};
+
+#NOP -- ident on, gypsy off by default. Set outside the class so a reload keeps them, btoggle.tin puts the saved values on;
+#if {!&{bident_on}} {
+    #var bident_on 1;
+};
+#if {!&{bgypsy_on}} {
+    #var bgypsy_on 0;
+};
+
+#NOP -- The shop trip is off by default. Set outside the class so a reload keeps it;
+#if {!&{bshop_on}} {
+    #var bshop_on 0;
+};

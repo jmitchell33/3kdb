@@ -1,29 +1,68 @@
 #class {score_reader} {kill};
 #class {score_reader} {open};
 
-#NOP -- Reads a few fields from score into my[score] whenever score is shown, and at every login or return from;
-#NOP -- linkdeath (hidden, see .score_quiet), whether toggle rounds is on or not. my is saved in vars.tin, so only;
-#NOP -- harmless fields are kept. Never stored: Exp, Money, Bank, Quests, your title line, best kills,;
-#NOP -- arch foe, hp/sp/gp. Each pattern starts at its score line, so other lines with these words don't match;
+#NOP -- Reads score into my[score] whenever score is shown, and at every login or return from linkdeath (hidden,;
+#NOP -- see .score_quiet), whether toggle rounds is on or not. my is saved in vars.tin. Everything in score is kept;
+#NOP -- except Bank. Each pattern starts at its score line, so other lines with these words don't match;
 #NOP --   my[score][level_title] my[score][level]   e.g. Oracle, 135   (Level    : Oracle (135));
 #NOP --   my[score][guild] my[score][guild_level]   e.g. Necromancer, 54 or a tier like IV (Guild    : Necromancer (54));
 #NOP --   my[score][status]                         e.g. Lich, Black Pearl;
 #NOP --   my[score][age]                            e.g. 80 d 15 h 54 m;
 #NOP --   my[score][explore] my[score][kills] my[score][deaths];
 #NOP --   my[score][circle]                         necros only, the Circle: line;
+#NOP --   my[score][coins]                          coins on you, from Money here and from coins after fights;
+#NOP --   my[score][stats][str] ... [cha]           now, base and boost, e.g. Wis: 318 (275) is 318, 275, 43;
 #NOP --   my[score][updated]                        when score was last read;
+#NOP --   and the rest of score_live below except bank and money, copied when the Resistances line comes;
 
-#NOP -- The rest of score goes in score_live, for this session only. It's made here, inside score_reader, so it isn't;
-#NOP -- in the global class that vars.tin saves, and these fields never reach the disk. apiPostCharacter (common/3kpi.tin);
-#NOP -- sends them to 3kpi;
+#NOP -- .set_coins <n>: the one place coins are set. Scripts read my[score][coins]. my[coins] gets the same number,;
+#NOP -- it's only kept for older scripts that still read it. Commas are taken out, 93,763 is kept as 93763;
+#alias {.set_coins} {
+    #local coins_new {%1};
+    #replace coins_new {,} {};
+    #if {"$coins_new" == ""} {
+        #return;
+    };
+    #format my[score][coins] {%d} {$coins_new};
+    #var my[coins] {$my[score][coins]};
+};
+
+#NOP -- The rest of score also goes in score_live, made here inside score_reader so it isn't in the global class;
+#NOP -- that vars.tin saves. It's the only place Bank is kept. apiPostCharacter (common/3kpi.tin) sends these to 3kpi;
 #NOP --   score_live[title]                         your title line, BBB Byron Brings Bloodbaths ... (demonic);
 #NOP --   score_live[exp] [money] [bank] [quests]   e.g. 11,444,046,127,104 and 3395(3224/171/0);
 #NOP --   score_live[arch_foe] [best_kill] [best_solo];
 #NOP --   score_live[hp] [hp_max] [sp] [sp_max] [gp] [gp_max];
 #NOP --   score_live[hunted_by] [wimpy] [defense] [resistances];
-#NOP --   score_live[you_are_hp] [you_are_sp] [you_are_gp]   the You are: on the Hps, Sps and Gps lines;
+#NOP --   score_live[you_are_drunk] [you_are_thirsty] [you_are_hungry]   the You are: on the Hps, Sps and Gps lines,;
+#NOP --                                             e.g. Sober, Able to drink tons, Able to eat tons;
+#NOP --   score_live[stats]                         the same as my[score][stats];
 #NOP --   score_live[updated];
 #var score_live {};
+
+#NOP -- .score_stat <name> <now> <base>: the base is in brackets on the full score, (275). Without it the boost is 0;
+#alias {.score_stat} {
+    #if {"%2" == ""} {
+        #return;
+    };
+    #var score_live[stats][%1][now] {%2};
+    #if {"%3" == ""} {
+        #var score_live[stats][%1][base] {%2};
+    } {
+        #var score_live[stats][%1][base] {%3};
+    };
+    #math score_live[stats][%1][boost] {$score_live[stats][%1][now] - $score_live[stats][%1][base]};
+};
+
+#NOP -- .score_keep: copy score_live into my[score], all but bank, money and the title line reader's own field.;
+#NOP -- Money is my[score][coins], set on the Dex line;
+#alias {.score_keep} {
+    #foreach {*score_live[]} {score_key} {
+        #if {"$score_key" != "bank" && "$score_key" != "money" && "$score_key" != "title_seen"} {
+            #var my[score][$score_key] {$score_live[$score_key]};
+        };
+    };
+};
 
 #NOP -- Only one action fires on a line, so each score line has one action that reads all of it. A second action on;
 #NOP -- the same line would never run;
@@ -33,29 +72,26 @@
     #format score_live[updated] {%t} {%Y-%m-%d %H:%M:%S};
 };
 
-#NOP -- The title line is matched by your name, which isn't known when this file loads, so its action is made when;
-#NOP -- score is sent. The line comes just before Str, so the Str action keeps the last one seen as the title;
+#NOP -- The title line is matched by your name. $user in the pattern is filled in when a line is checked, and %%2;
+#NOP -- is the match, a plain %2 would be this alias's own argument. The line comes just before Str, so the Str action;
+#NOP -- keeps the last one seen as the title;
 #alias {.score_title_reader} {
-    #var score_title_pat {(?i)^(?:>\s)?(.*\b};
-    #cat score_title_pat {$user};
-    #cat score_title_pat {\b.*\([^()]+\))\s*$};
     #class score_reader open;
-    #action {{$score_title_pat}} {#var score_live[title_seen] {%2}} {5};
+    #action {{(?i)^(?:>\s)?\s*(.*\b$user\b.*\([^()]+\))\s*$}} {#var score_live[title_seen] {%%2}} {5};
     #class score_reader close;
 };
 
 #NOP -- .score_quiet: send score with its output gagged, so my[score] fills in without the spam. Login,;
 #NOP -- linkdeath return, recover (any guild) and rounds check use it. Each gag matches one score;
-#NOP -- line only, and they all go 3 seconds later. A guild's own extra score line can still show;
+#NOP -- line only. In a fight the game can run score many seconds after it's sent, so the gags stay;
+#NOP -- until the Resistances line, which every guild's score has, and go 1 second after it. That leaves time;
+#NOP -- for the guild's own lines under it, like the necro Circle: line. If score never comes they go after 20 seconds;
 #alias {.score_quiet} {
     .score_title_reader;
     #class score_quiet kill;
     #class score_quiet open;
     #NOP -- First line: your name and title (the name can be first or not), then your alignment in brackets;
-    #var score_title_pat {(?i)^.*\b};
-    #cat score_title_pat {$user};
-    #cat score_title_pat {\b.*\([^()]+\)\s*$};
-    #gag {{$score_title_pat}};
+    #gag {{(?i)^.*\b$user\b.*\([^()]+\)\s*$}};
     #gag {{^\s*$}};
     #NOP -- (?:>\s)? lets each line start with a "> " prompt;
     #gag {{^(?:>\s)?Str:\s.*\bLevel\s+:}};
@@ -73,9 +109,11 @@
     #gag {{^(?:>\s)?Your wimpy is }};
     #gag {{^(?:>\s)?Circle:\s\S+\s+NP:}};
     #gag {{^(?:>\s)?Type 'gscore' or 'gs' to see your guild score\.$}};
+    #NOP -- Made in the class so it goes with it. The Resistances action below looks for it;
+    #var score_quiet_wait 1;
     #class score_quiet close;
     #send {score};
-    #delay {score_quiet} {#class score_quiet kill} {3};
+    #delay {score_quiet} {#class score_quiet kill} {20};
 };
 
 #NOP -- Typing score or sc yourself always shows it: this drops any gags left from .score_quiet first;
@@ -103,42 +141,51 @@
 
 #NOP -- Each pattern allows a "> " prompt at the start of the line. The parts after the field my[score] needs are;
 #NOP -- optional, so a line laid out a little differently still gives my[score] what it always got;
-#action {{^(?:>\s)?Str:.*\bLevel\s+:\s(.+?)\s\((\d+)\)(?:\s+Exp\s*:\s*([\d,]+))?}} {
-    #var my[score][level_title] {%2};
-    #var my[score][level] {%3};
-    #var score_live[exp] {%4};
+#NOP -- Str: to Cha: start with the stat, now then base in brackets: Str: 175 (175);
+#action {{^(?:>\s)?Str:\s*(\d+)?\s*(?:\((\d+)\))?.*\bLevel\s+:\s(.+?)\s\((\d+)\)(?:\s+Exp\s*:\s*([\d,]+))?}} {
+    .score_stat {str} {%2} {%3};
+    #var my[score][level_title] {%4};
+    #var my[score][level] {%5};
+    #var score_live[exp] {%6};
     #if {&score_live[title_seen]} {#var score_live[title] {$score_live[title_seen]}};
     .score_updated;
 } {5};
 
-#action {{^(?:>\s)?Dex:.*\bAge\s+:\s(.+?)\s\s+Money\s(?:\s*:\s*([\d,]+))?}} {
-    #var my[score][age] {%2};
-    #var score_live[money] {%3};
+#action {{^(?:>\s)?Dex:\s*(\d+)?\s*(?:\((\d+)\))?.*\bAge\s+:\s(.+?)\s\s+Money\s(?:\s*:\s*([\d,]+))?}} {
+    .score_stat {dex} {%2} {%3};
+    #var my[score][age] {%4};
+    #var score_live[money] {%5};
+    .set_coins {%5};
 } {5};
 
 #NOP -- The guild level in brackets can be missing. Necros then get it from the Circle: line below;
-#NOP -- The round tracker (modules/roundlog) also uses the guild level;
-#action {{^(?:>\s)?Wis:.*\bGuild\s+:\s(.+?)(?:\s\(([^()]+)\))?\s\s+Bank\s(?:\s*:\s*([\d,]+))?}} {
-    #var my[score][guild] {%2};
-    #var my[score][guild_level] {%3};
-    #var score_live[bank] {%4};
+#NOP -- The round tracker (modules/roundlog) also uses the guild level. Necros stay at (59) here after;
+#NOP -- the chalice, only the Circle: line shows the tier, so for them the round tracker reads that line;
+#action {{^(?:>\s)?Wis:\s*(\d+)?\s*(?:\((\d+)\))?.*\bGuild\s+:\s(.+?)(?:\s\(([^()]+)\))?\s\s+Bank\s(?:\s*:\s*([\d,]+))?}} {
+    .score_stat {wis} {%2} {%3};
+    #var my[score][guild] {%4};
+    #var my[score][guild_level] {%5};
+    #var score_live[bank] {%6};
     .score_updated;
-    #if {"%3" != "" && "$toggles[rounds]" == "1"} {
-        .roundlog_level {%2} {%3};
+    #if {"%5" != "" && "$toggles[rounds]" == "1" && "%4" != "Necromancer"} {
+        .roundlog_level {%4} {%5};
     };
 } {5};
 
-#action {{^(?:>\s)?Int:.*\bStatus\s+:\s(.+?)\s\s+Quests\s(?:\s*:\s*(\S+))?}} {
-    #var my[score][status] {%2};
-    #var score_live[quests] {%3};
+#action {{^(?:>\s)?Int:\s*(\d+)?\s*(?:\((\d+)\))?.*\bStatus\s+:\s(.+?)\s\s+Quests\s(?:\s*:\s*(\S+))?}} {
+    .score_stat {int} {%2} {%3};
+    #var my[score][status] {%4};
+    #var score_live[quests] {%5};
 } {5};
 
-#action {{^(?:>\s)?Con:.*\bArch foe\s*:\s*(.+?)\s*$}} {
-    #var score_live[arch_foe] {%2};
+#action {{^(?:>\s)?Con:\s*(\d+)?\s*(?:\((\d+)\))?.*\bArch foe\s*:\s*(.+?)\s*$}} {
+    .score_stat {con} {%2} {%3};
+    #var score_live[arch_foe] {%4};
 } {5};
 
-#action {{^(?:>\s)?Cha:.*\bBest kill\s*:\s*(.+?)\s*$}} {
-    #var score_live[best_kill] {%2};
+#action {{^(?:>\s)?Cha:\s*(\d+)?\s*(?:\((\d+)\))?.*\bBest kill\s*:\s*(.+?)\s*$}} {
+    .score_stat {cha} {%2} {%3};
+    #var score_live[best_kill] {%4};
 } {5};
 
 #action {{^(?:>\s)?Expl:\s+([\d,]+)\s(?:.*\bBest solo\s*:\s*(.+?)\s*$)?}} {
@@ -151,21 +198,21 @@
     #var score_live[hp] {%2};
     #var score_live[hp_max] {%3};
     #var my[score][deaths] {%4};
-    #var score_live[you_are_hp] {%5};
+    #var score_live[you_are_drunk] {%5};
 } {5};
 
 #action {{^(?:>\s)?Sps\s+:\s*(?:(\d+)\s*/\s*(\d+))?.*\bKills\s+:\s(\d+)(?:.*\bYou are\s*:\s*(.+?))?\s*$}} {
     #var score_live[sp] {%2};
     #var score_live[sp_max] {%3};
     #var my[score][kills] {%4};
-    #var score_live[you_are_sp] {%5};
+    #var score_live[you_are_thirsty] {%5};
 } {5};
 
 #action {{^(?:>\s)?Gps\s+:\s*(?:(\d+)\s*/\s*(\d+))?.*\bHunted by\s*:\s*(.+?)(?:\s{2,}You are\s*:\s*(.+?))?\s*$}} {
     #var score_live[gp] {%2};
     #var score_live[gp_max] {%3};
     #var score_live[hunted_by] {%4};
-    #var score_live[you_are_gp] {%5};
+    #var score_live[you_are_hungry] {%5};
 } {5};
 
 #action {{^(?:>\s)?\s*(?:Wimpy:\s*(.*?)\s{2,})?Defense\s+:\s*(.+?)\s*$}} {
@@ -173,16 +220,25 @@
     #var score_live[defense] {%3};
 } {5};
 
-#NOP -- eq ends with the same Resistances line, which is fine, it's the same resistances;
+#NOP -- eq ends with the same Resistances line, which is fine, it's the same resistances. It's the last line every;
+#NOP -- guild's score has, so the rest of score is copied into my[score] here;
 #action {{^(?:>\s)?Resistances:\s+(.+?)\s*$}} {
     #var score_live[resistances] {%2};
+    .score_keep;
+    #if {&score_quiet_wait} {
+        #delay {score_quiet} {#class score_quiet kill} {1};
+    };
 } {5};
 
-#NOP -- Necros: Circle: is a number, or a tier in roman numerals (I, II, IV...);
+#NOP -- Necros: Circle: is a number, or a tier in roman numerals (I, II, IV...) after the chalice;
+#NOP -- The round tracker uses it for necros. A tier also turns the circle tracker off (gs has no % then);
 #action {{^(?:>\s)?Circle:\s(\S+)\s+NP:}} {
     #var my[score][circle] {%2};
-    #if {"$my[score][guild_level]" == "" && "$toggles[rounds]" == "1"} {
-        .roundlog_level {$my[score][guild]} {%2};
+    #if {"$toggles[rounds]" == "1"} {
+        .roundlog_level {Necromancer} {%2};
+    };
+    #if {"$toggles[circle_tracker]" == "1"} {
+        #regex {%2} {^{[IVXLC]+}$} {.circle_tracker_tier};
     };
 } {5};
 

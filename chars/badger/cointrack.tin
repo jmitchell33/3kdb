@@ -1,0 +1,90 @@
+#NOP -- earned: coins made this boot, from mobs (your share of each gold divvy) and from selling to shops (each;
+#NOP -- "<item> : for <n> coins." a shop answers). Guild box donations don't count. The totals belong to one boot,;
+#NOP -- a new boot number (boot_number, read from !uptime at login) starts them over. They live in xctrack in the;
+#NOP -- global class, so vars.tin keeps them over a relog like the other saved values.;
+#NOP --   earned          show the totals;
+#NOP --   earned reset    start them over by hand;
+
+#class {cointrack} {kill};
+#class {cointrack} {open};
+
+#NOP -- The necro box answers donations with the same line as a shop sale, so that room never counts;
+#var ctrack_not_rooms {Equipment Room};
+
+#alias {.ctrack_init} {
+    #class {global} {open};
+    #var xctrack {{boot} {$boot_number} {mobs} {0} {sales} {0} {since} {@ctrack_now{}}};
+    #class {global} {close};
+};
+
+#NOP -- @ctrack_fmt{n}: the whole number with commas, 1,234,567;
+#function {ctrack_fmt} {
+    #format result {%g} {%1};
+};
+
+#function {ctrack_now} {
+    #format result {%T};
+};
+
+#NOP -- A new boot starts the totals over. Before !uptime has answered, boot_number is still the saved one;
+#alias {.ctrack_check} {
+    #if {!&{xctrack[boot]}} {
+        .ctrack_init;
+        #return;
+    };
+    #if {"$boot_number" != "" && "$boot_number" != "$xctrack[boot]"} {
+        .ctrack_init;
+    };
+};
+
+#alias {.ctrack_add} {
+    .ctrack_check;
+    #format ctrack_n {%d} {%2};
+    #math {xctrack[%1]} {$xctrack[%1] + $ctrack_n};
+};
+
+#alias {.ctrack_sale} {
+    #foreach {$ctrack_not_rooms} {ctrack_r} {
+        #if {"$room_short" == "%*$ctrack_r%*"} {
+            #return;
+        };
+    };
+    .ctrack_add {sales} {%1};
+};
+
+#NOP -- 726 or 1,234: the commas come out before the number is added;
+#action {^Your share of the GOLD: %*.$} {
+    #var ctrack_g {%1};
+    #replace ctrack_g {,} {};
+    .ctrack_add {mobs} {$ctrack_g};
+} {5};
+
+#action {^%* : for %d coins.$} {
+    .ctrack_sale {%2};
+} {5};
+
+#alias {earned} {
+    #if {"%1" == "reset"} {
+        .ctrack_init;
+        #echo {<ceb>Earned:<088> started over.};
+        #return;
+    };
+    .ctrack_check;
+    #math ctrack_total {$xctrack[mobs] + $xctrack[sales]};
+    #math ctrack_hours {(@ctrack_now{} - $xctrack[since]) / 3600.0};
+    #echo {<ceb>Earned this boot (#$xctrack[boot]):<088>};
+    #echo {  Mobs:  @ctrack_fmt{$xctrack[mobs]}};
+    #echo {  Sales: @ctrack_fmt{$xctrack[sales]}};
+    #NOP -- the rate only means something after a few minutes;
+    #if {$ctrack_hours >= 0.1} {
+        #math ctrack_rate {$ctrack_total / $ctrack_hours};
+        #format ctrack_rate {%d} {$ctrack_rate};
+        #echo {  Total: @ctrack_fmt{$ctrack_total} (@ctrack_fmt{$ctrack_rate} an hour)};
+    } {
+        #echo {  Total: @ctrack_fmt{$ctrack_total}};
+    };
+};
+
+#class {cointrack} {close};
+
+.ctrack_check;

@@ -11,19 +11,24 @@
 #var gid[state] idle;
 #var gid[gypsy] 17;
 #var gid[bank] 7;
-#var gid[min_coins] 50000;
+#var gid[min_coins] 100000;
 #NOP -- a bank trip at the end tops you up to this much;
-#var gid[withdraw_to] 100000;
+#var gid[withdraw_to] 130000;
 #NOP -- out of coins at the gypsy tops you up to this much, identifying full bags can cost over 100k;
 #var gid[id_withdraw_to] 300000;
 #NOP -- most get, identify and bag passes before giving up;
-#var gid[max_passes] 40;
+#var gid[max_passes] 100;
 #var gid[bags_full] 0;
 #NOP -- things in the gypsy's room that are always there;
 #list gid_fixtures create {A Trashcan;%*Comment Board%*;A services offered sign};
 
+#NOP -- the mage box and bank trips (heartbeat.tin) walk with .gid_go too, so they say Mage box or Bank;
 #alias {.gid_echo} {
-    #echo {<ceb>Gypsy id:<088> %1};
+    #if {&{bbox[state]} && "$bbox[state]" != "idle"} {
+        .bbox_echo {%1};
+    } {
+        #echo {<ceb>Gypsy id:<088> %1};
+    };
 };
 
 #alias {.gid_abort} {
@@ -150,17 +155,67 @@
 };
 
 #NOP -- .gid_go <speedrun>: go there, keeping go_back as it was. A speedwalk out of the Chaos Sewers breaks;
-#NOP -- when you slip, so from there walk one step at a time to the Sewer Portal, go up, then go;
+#NOP -- when you slip, so from there walk one step at a time to the Sewer Portal, go up, then go. Inside the;
+#NOP -- Section Z game you can't walk out, pause game puts you in the arcade first (.gid_sz_pause);
+#var gid[sz_arcade] 24785;
+#var gid[sz_title] 24786;
 #alias {.gid_go} {
     #var gid[dest] {%1};
     #map get roomarea gid[area];
+    #map get roomvnum gid[vnum];
     #if {"$gid[area]" == "Chaotic Sewers"} {
         #var gid[out] 1;
         #var gid[out_steps] 0;
         .gid_echo {walking out of the sewers to the portal first.};
         .gid_out_step;
-    } {
+    };
+    #elseif {"$gid[area]" == "Section Z" && "$gid[vnum]" != "$gid[sz_arcade]" && "$gid[vnum]" != "$gid[sz_title]"} {
+        #var gid[out] 1;
+        #var gid[sz_tries] 0;
+        .gid_echo {pausing the Section Z game first.};
+        .gid_sz_pause;
+    };
+    #else {
         .gid_go_now;
+    };
+};
+
+#NOP -- pause game doesn't work in a fight, so wait those out, and try again if the game doesn't answer;
+#alias {.gid_sz_pause} {
+    #if {"$gid[out]" != "1"} {
+        #return;
+    };
+    #if {"$incombat" == "1"} {
+        #delay {gid_out} {.gid_sz_pause} {1};
+        #return;
+    };
+    #math gid[sz_tries] {$gid[sz_tries] + 1};
+    #if {$gid[sz_tries] > 10} {
+        #var gid[out] 0;
+        .gid_abort {couldn't pause the Section Z game};
+        #return;
+    };
+    #NOP -- the title screen's unpause game exit goes where you paused, like the map's own pause game exits;
+    #line quiet {#map at {$gid[sz_title]} {#map link {unpause game} {$gid[vnum]}}};
+    pause game;
+    #delay {gid_out} {.gid_sz_check} {2};
+};
+
+#NOP -- Paused when the room is the arcade. common/actions.tin already has the pause line for following, and;
+#NOP -- only one action fires per line, so this reads the room instead. The map doesn't follow, so put it;
+#NOP -- in the arcade and go on from there;
+#alias {.gid_sz_check} {
+    #if {"$gid[out]" != "1"} {
+        #return;
+    };
+    #var gid[sz_paused] 0;
+    #regex {$room_short} {The Arcade} {#var gid[sz_paused] 1};
+    #if {$gid[sz_paused]} {
+        #var gid[out] 0;
+        #map goto {$gid[sz_arcade]};
+        .gid_go_now;
+    } {
+        .gid_sz_pause;
     };
 };
 
@@ -303,6 +358,11 @@
     #var gid[state] cycle;
     .gid_echo {emptying $bagcount bags onto the floor.};
     unbagall $bagcount;
+    #NOP -- the deep pocket (pPocket) holds loot too, onto the floor with the rest;
+    #if {"$deeppocket" == "1"} {
+        get all from deep pocket;
+        drop all;
+    };
     .gid_sync .gid_pass;
 };
 
@@ -317,9 +377,20 @@
     };
     get all;
     identify all;
-    keep all potion of experience;
+    #NOP -- keep the potions of experience and smuggle world drops and artifacts before bagging (ident.tin);
+    .bid_check {.gid_pass_bag};
+};
+
+#alias {.gid_pass_bag} {
+    #if {"$gid[state]" != "cycle"} {
+        #return;
+    };
     .bag_gag;
     bagall $bagcount;
+    #NOP -- what the bags can't take goes in the deep pocket, like pPocket does after bag1;
+    #if {"$deeppocket" == "1"} {
+        put all in deep pocket;
+    };
     .gid_sync .gid_check;
 };
 
@@ -384,7 +455,7 @@
     };
 };
 
-#NOP -- Called when the character's gypsyid_after step is done, or straight away without one. my[coins] is;
+#NOP -- Called when the character's gypsyid_after step is done, or straight away without one. my[score][coins] is;
 #NOP -- only as fresh as the last coins command, so ask first;
 #alias {.gid_after_done} {
     #if {"$gid[state]" == "idle"} {
@@ -395,7 +466,7 @@
 };
 
 #alias {.gid_end_coins} {
-    #if {$my[coins] < $gid[min_coins]} {
+    #if {$my[score][coins] < $gid[min_coins]} {
         #var gid[resume] .gid_finish;
         #var gid[bank_to] $gid[withdraw_to];
         .gid_bank;
@@ -408,8 +479,8 @@
 #alias {.gid_bank} {
     #var gid[state_before] $gid[state];
     #var gid[state] bank;
-    #math gid[amount] {$gid[bank_to] - $my[coins]};
-    .gid_echo {$my[coins] coins on you, going to the bank for $gid[amount].};
+    #math gid[amount] {$gid[bank_to] - $my[score][coins]};
+    .gid_echo {$my[score][coins] coins on you, going to the bank for $gid[amount].};
     .gid_go bank;
     .gid_walk $gid[bank] .gid_withdraw;
 };
@@ -451,7 +522,7 @@
 };
 
 #alias {.gid_spill_deposit} {
-    #math gid[amount] {$my[coins] - $gid[min_coins] - 100};
+    #math gid[amount] {$my[score][coins] - $gid[min_coins] - 100};
     #if {$gid[amount] > 0} {
         deposit $gid[amount];
     };
@@ -467,7 +538,7 @@
     };
     #NOP -- a spill from a withdraw you typed: what was picked up goes in the bank too;
     #if {"$gid[state_before]" == "idle"} {
-        #math gid[amount] {$my[coins] - $gid[min_coins] - 100};
+        #math gid[amount] {$my[score][coins] - $gid[min_coins] - 100};
         #if {$gid[amount] > 0} {
             deposit $gid[amount];
             _status_coins;
@@ -478,7 +549,7 @@
 };
 
 #NOP -- Coins that don't fit spill on the floor. At the bank .gid_banked deals with it, anywhere else;
-#NOP -- coins_spilled tells the character (jesse's heartbeat takes them to the bank);
+#NOP -- coins_spilled tells the character (the heartbeat's trip takes them to the bank, see bbox_tick);
 #action {^Money spills over your arms onto the ground.} {
     #if {"$gid[state]" == "bank"} {
         #var gid[spill] 1;
@@ -493,6 +564,8 @@
     };
     #else {
         #var coins_spilled 1;
+        #NOP -- the coins are picked up again only in this room;
+        #map get roomvnum coins_spill_room;
     };
 } {2};
 
@@ -522,7 +595,7 @@
 #alias {.gid_finish} {
     #var gid[state] idle;
     #var go_back $gid[back];
-    .gid_echo {done, $my[coins] coins on you.};
+    .gid_echo {done, $my[score][coins] coins on you.};
     #if {&{gypsyid_return}} {
         $gypsyid_return;
     };

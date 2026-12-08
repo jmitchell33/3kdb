@@ -285,7 +285,7 @@ You can also click names, guild arrows and buttons. Hold **Shift** to select tex
 
 The list shows as many characters as your screen has room for and scrolls as you move. `▲ 3 above   ▼ 5 below` under it shows how many are hidden. You can tap or click that row to page through the list, or use the mouse wheel.
 
-To change guild while logged in, use `gswap` as usual, such as `gswap mage`. 3kdb reloads its scripts for the new guild and remembers it for next time.
+To change guild while logged in, use `gswap` as usual, such as `gswap mage`. 3kdb reloads its scripts for the new guild, puts back the strategies, mob kill actions, corpse actions, reflexes and ktrig you last used in it, and remembers it for next time.
 
 ## Getting updates
 

@@ -191,6 +191,16 @@
 		#if {$corpses[cooler] > 0} {#var corpses[cooler] @min{$corpses[cooler];50};#var corpse_string $corpse_string Clr: $corpses[cooler];};
 		#if {$corpses[servant] > 0} {#var corpse_string $corpse_string Srv: $corpses[servant];};
 		#if {$corpses[golem] > 0} {#var corpse_string $corpse_string Gol: $corpses[golem];};
+		#NOP -- corpse_string_plain is the same count without the skull line, for the corpses_plain caption item;
+		#var corpse_string_plain {};
+		#if {$corpses[coffin] > 0} {#cat corpse_string_plain { C: $corpses[coffin]}};
+		#if {$corpses[inventory] > 0} {#cat corpse_string_plain { I: $corpses[inventory]}};
+		#if {$corpses[smuggle] > 0} {#cat corpse_string_plain { S: $corpses[smuggle]}};
+		#if {$corpses[freezer] > 0} {#cat corpse_string_plain { F: $corpses[freezer]}};
+		#if {$corpses[cooler] > 0} {#cat corpse_string_plain { Clr: $corpses[cooler]}};
+		#if {$corpses[servant] > 0} {#cat corpse_string_plain { Srv: $corpses[servant]}};
+		#if {$corpses[golem] > 0} {#cat corpse_string_plain { Gol: $corpses[golem]}};
+		#format corpse_string_plain {%p} {$corpse_string_plain};
 		#if {"$draw[caption][active]" == "on"} {_caption_data_corpses};
 	};
 };
@@ -372,6 +382,7 @@
 };
 
 #NOP -- Normal Coffin;
+#NOP -- [FULL] on the line means the coffin holds all it can, so that count is its max;
 #action {%*An enchanted coffin (%d %*.$} {
 	#var inventory[coffin] 1;
 	#if $corpse_check {
@@ -379,6 +390,31 @@
 			#var corpses[coffin] %2;
 		};
 	};
+	#regex {%3} {[FULL]} {
+		#var corpses[coffin] %2;
+		#var corpses[coffin_max] %2;
+	};
+} {2};
+
+#NOP -- The Pinnacle Morgue's answers to donate coffin. Only corpses donated from the coffin count for coffin;
+#NOP -- upgrades. Cloned corpses (the Mask of Gemino Mortis copies) are refused and stay in the coffin, and;
+#NOP -- morgue_reply tells a donate trip what happened: accepted, refused (some stayed) or empty;
+#var morgue_reply {{accepted}{0}{refused}{0}{empty}{0}};
+#action {^The Mortician says: Your generous donation of %* corpse} {
+	#var morgue_reply[accepted] 1;
+	#var corpses[coffin] 0;
+	_update_corpse_string;
+} {2};
+#action {^The Mortician says: Hrm, perusing your coffin, I only see unsuitable} {
+	#var morgue_reply[refused] 1;
+} {2};
+#action {^The Mortician says: Sorry I can not accept %* of your corpses as they} {
+	#var morgue_reply[refused] 1;
+} {2};
+#action {^The Mortician says: But, your coffin is empty} {
+	#var morgue_reply[empty] 1;
+	#var corpses[coffin] 0;
+	_update_corpse_string;
 } {2};
 
 #NOP -- Coffin for Necromancers;
@@ -590,6 +626,9 @@
 #NOP -- since the corpsetrig's own glance can come back before the examine does. The stone only counts once;
 #NOP -- the examine's "It contains:" line is seen, since a black stone on the floor shows in the room glance too.;
 #NOP -- examine corpse and drop corpse both pick the same corpse, so the one checked is the one dropped;
+#NOP -- cooler_stone_after: a command to run after a black stone corpse is dropped, like cast corpse blast.;
+#NOP -- Empty does nothing. Set it in your own character files;
+#var cooler_stone_after {};
 #var cooler_looking 0;
 #var cooler_contents 0;
 #var cooler_stone 0;
@@ -631,6 +670,9 @@
 		#echo {<faa>Cooler: %1, dropping it instead of emptying it.<088>};
 		.cooler_refused_clear;
 		drop corpse;
+		#if {"$cooler_stone_after" != ""} {
+			$cooler_stone_after;
+		};
 	} {
 		.cooler_empty;
 		cooler corpse;

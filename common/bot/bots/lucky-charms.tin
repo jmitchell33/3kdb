@@ -7,9 +7,10 @@
 #var bot_message_2 '---- LUCKY CHARMS ----';
 #show $bot_message_1;#show $bot_message_2;
 
-#if {!&{luckyRotate}} {#var luckyRotate hat};
-
-#var {bot[path]} {e;e;{search tree;glance};{get charm;e};e;e;sw;{search rocks;search rocks;se};n;{search river;s};w;{search trees;glance};{get charm;w};{search rock;glance};{search rock;w};w;w;s;s;se;e;ne;n;{get charm;s};sw;w;nw;n;n;w;w;w;w;{search trees;get charm;w};{get charm;n};n;e;e;e;e;{snatch moon;e};e;e;e;e;e;.luckyGive};
+#NOP -- The first step reads the inventory (.charmScan in common/areas/charms.tin) and .luckyPlan swaps in a path;
+#NOP -- that only goes for the charms you don't have yet. The charms are kept as they are picked up, and at Lucky;
+#NOP -- charmgive hands them over if you have all 8, or says what is still missing;
+#var {bot[path]} {.luckyScan;glance;glance};
 
 #list botmobs clear;
 #list botmobs add {{{long} {A squirrel in the treetops} {target} {squirrel}}};
@@ -18,55 +19,92 @@
 #list botmobs add {{{long} {Thorn the Guardian} {target} {guardian}}};
 #list botmobs add {{{long} {A rabid squirrel} {target} {squirrel}}};
 
-#alias {.luckyGive} {
-    #class {lucky_give} {kill};
-    #class {lucky_exa} {kill};
-    #class {lucky_exa} {open};
-    #action {^%*charm bracelet%*} {.luckyHave {%%0} {base}} {1};
-    #action {^Attached bracelets: %*} {.luckyHave {%%1}} {1};
-    #action {^- %*} {.luckyHave {%%1}} {1};
-    #action {^This item is legendary} {#delay {lucky_exa} {#class {lucky_exa} {kill}} {0}} {1};
-    #class {lucky_exa} {close};
-    #class {lucky_give} {open};
-    #var lucky_rotate {$luckyRotate};
-    #var lucky_list {rainbow;unicorn;balloon;moon;hat;star;horseshoe;heart};
-    #var lucky_have {};
-    #var lucky_pick {};
-    #var lucky_base {};
-    #alias {.luckyHave} {
-        #format lucky_line {%l} {%%1};
-        #foreach {$lucky_list} {lucky_w} {
-            #if {"$lucky_line" == "%*$lucky_w%*"} {
-                #var lucky_have[$lucky_w] 1;
-                #if {"%%2" == "base" && "$lucky_base" == ""} {#var lucky_base $lucky_w};
-            };
-        };
+#NOP -- Hold the bot while the inventory is read, then start the real path;
+#alias {.luckyScan} {
+    .pause;
+    .charmScan {.luckyPlan};
+};
+
+#NOP -- The path from the start room (53483). Each charm you already have swaps its search or fight for a plain move;
+#alias {.luckyPlan} {
+    .charmSort;
+    #var lucky_gone {};
+    #if {"$lucky_missing" == ""} {
+        #echo {<afa>Lucky charms: you have all 8, walking to Lucky.<088>};
+    } {
+        #echo {<afa>Lucky charms: going for$lucky_missing.<088>};
     };
-    #alias {.luckyRotate} {
-        #if {!&lucky_have[$lucky_rotate]} {#var lucky_pick {$lucky_rotate}} {
-            #foreach {$lucky_list} {lucky_w} {#if {"$lucky_pick" == "" && !&lucky_have[$lucky_w]} {#var lucky_pick {$lucky_w}}};
+    #NOP -- The key only matters for the rainbow, and only if you don't have one already;
+    #var lucky_need_key 0;
+    #if {"$lucky_missing" == "%* rainbow%*" && !$lucky_key} {
+        #var lucky_need_key 1;
+    };
+    #var lucky_path {e;e};
+    #if {"$lucky_missing" == "%* balloon%*"} {
+        #var lucky_path {$lucky_path;{search tree;glance};{.charmGet balloon;e}};
+    } {
+        #var lucky_path {$lucky_path;e};
+    };
+    #var lucky_path {$lucky_path;e;e};
+    #if {"$lucky_missing" == "%* heart%*"} {
+        #NOP -- The searches can turn up nut bags first, .charmHeart searches until the heart and then walks se;
+        #var lucky_path {$lucky_path;sw;{.charmHeart se}};
+        #if {$lucky_need_key} {
+            #var lucky_path {$lucky_path;n;{search river;s}};
         };
-        #if {"$lucky_pick" == ""} {
-            #show {Lucky: your bracelet has all 8 charms, the new one stays plain.};
+    } {
+        #if {$lucky_need_key} {
+            #var lucky_path {$lucky_path;s;{search river;s}};
         } {
-            rotate $lucky_pick;
-            #if {"$lucky_base" != ""} {
-                #show {Lucky: rotated $lucky_pick, attaching it to your $lucky_base bracelet.};
-                remove $lucky_base;
-                attach $lucky_pick to $lucky_base;
-                wear $lucky_base;
-                exa $lucky_base;
-            };
+            #var lucky_path {$lucky_path;s;s};
         };
     };
-    #action {^Lucky says: Thank ya fer finding me} {give charm to lucky} {1};
-    #action {^Lucky hands you a beautiful charm bracelet.} {#delay {lucky_give} {.luckyRotate;#class {lucky_give} {kill}} {0}} {1};
-    #action {^There is no charm here.} {#delay {lucky_give} {#class {lucky_give} {kill}} {0}} {1};
-    #class {lucky_give} {close};
-    #delay {lucky_give} {#class {lucky_give} {kill}} {60};
-    #delay {lucky_exa} {#class {lucky_exa} {kill}} {5};
-    exa bracelet;
-    give charm to lucky;
+    #var lucky_path {$lucky_path;w};
+    #if {"$lucky_missing" == "%* unicorn%*"} {
+        #var lucky_path {$lucky_path;{search trees;glance};{.charmGet unicorn;w}};
+    } {
+        #var lucky_path {$lucky_path;w};
+    };
+    #if {"$lucky_missing" == "%* horseshoe%*"} {
+        #NOP -- A fluffy squirrel blocks the first search, the second one finds the charm;
+        #var lucky_path {$lucky_path;{search rock;glance};{search rock;keep all charm;w}};
+    } {
+        #var lucky_path {$lucky_path;w};
+    };
+    #var lucky_path {$lucky_path;w;w};
+    #if {"$lucky_missing" == "%* rainbow%*"} {
+        #NOP -- The first s is the faerie ring. Without the key .charmRingBlocked (common/areas/charms.tin) skips the loop;
+        #var lucky_path {$lucky_path;s;s;se;e;ne;n;{.charmGet rainbow;s};sw;w;nw;n;n};
+    };
+    #var lucky_path {$lucky_path;w;w;w;w};
+    #if {"$lucky_missing" == "%* hat%*"} {
+        #var lucky_path {$lucky_path;{search trees;.charmGet hat;w}};
+    } {
+        #var lucky_path {$lucky_path;w};
+    };
+    #if {"$lucky_missing" == "%* star%*"} {
+        #var lucky_path {$lucky_path;{.charmGet star;n}};
+    } {
+        #var lucky_path {$lucky_path;n};
+    };
+    #var lucky_path {$lucky_path;n;e;e;e;e};
+    #NOP -- Snatching the moon or not, e slides back down to the start room;
+    #if {"$lucky_missing" == "%* moon%*"} {
+        #var lucky_path {$lucky_path;{snatch moon;keep all charm;e}};
+    } {
+        #var lucky_path {$lucky_path;e};
+    };
+    #var lucky_path {$lucky_path;e;e;e;e;e;.luckyGive};
+    #list bot[steps] create {$lucky_path};
+    #var bot[step] 1;
+    ..;
+};
+
+#NOP -- Last step, at Lucky. charmgive gives the charms if you have all 8, or says which ones are missing;
+#alias {.luckyGive} {
+    #delay {lucky_give_start} {
+        charmgive;
+    } {1};
 };
 
 #class {bot} {close}

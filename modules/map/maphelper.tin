@@ -313,6 +313,9 @@
 #NOP Banshees Lair;
 #action {The elven guardian stands firmly in your way.} {mapUndo} {2};
 #action {The elven shade pushes you away from the passage downward.} {mapUndo} {2};
+#NOP -- The forcefield guardian is still there (turn undead resisted, or it cowered but stayed).;
+#NOP -- mapUndo puts the map back and the bot tries d again, and the d exit casts turn undead once more.;
+#action {^You attempt to pass, but the massive guardian blocks your passage.$} {mapUndo} {2};
 
 #NOP Battlestar Galactica;
 #action {^The simulation screens fade to black.} {#map goto 29532};
@@ -430,6 +433,10 @@
 #action {^You are unable to penetrate the wall that %* has %*} {#if $bot[active] {.pause;mapUndo}} {2};
 #action {^The giant wall collapses, unblocking the escape routes.$} {#if $bot[active] {..}} {2};
 #action {^You can't go forward while enemies are present.$} {mapUndo} {2};
+#NOP -- Carnegie Hall: both staircases to the second floor are shut while it is renovated, so the map stays put;
+#action {^It looks as if the second floor is being renovated.$} {mapUndo} {2};
+#NOP -- Forest of Charms faerie ring without the river key, see common/areas/charms.tin;
+#action {^You try to step inside the faerie ring, but it feels like an invisible} {.charmRingBlocked} {2};
 #action {^You touch the beacon, and a friendly ship belonging to The Vigilant swings by.} {#map goto 10278} {2};
 
 #NOP Chaos Sewers;
@@ -506,6 +513,7 @@
 
 #NOP Necromancers;
 #action {^You tumble down the river and find yourself on a rocky bank inside} {#map goto 7613}
+#action {^The shade floats to block your path.$} {mapUndo};
 
 #NOP Night of Colour;
 #action {^The balloon softly touches down, basket bumps lightly.} {exit}
@@ -702,12 +710,14 @@
 #action {^Your legs run away with you %w.} {.followMapMove %1} {9};
 
 #NOP -- function to also take a step back on the mapper if we undo a map. Only a walking bot sent the move,;
-#NOP -- so a paused bot (during a go or a walk by hand) keeps its step;
+#NOP -- so a paused bot (during a go or a walk by hand) keeps its step, unless the bot's own last move was;
+#NOP -- still on its way when it paused (.botPausedMoveLost);
 #alias mapUndo {
 	#map undo;
 	#if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
 		#NOP -- The move came back, so .bot can glance again;
 		#var bot[await] 0;
+		#var bot[move_sent] 0;
 		#math bot[step] {$bot[step] - 1};
 		#NOP -- Count failures on the same step, a missing exit never clears so pause instead of looping;
 		#if {"$bot[retry][step]" == "$bot[step]"} {
@@ -725,19 +735,38 @@
 			#var bot[walk] 0;
 			#line substitute variables {#if !$incombat {.bot}};
 		};
+	} {
+		.botPausedMoveLost;
+	};
+};
+
+#NOP -- The bot paused (auto donate, a corpse action) while its own last move was still on its way, and;
+#NOP -- that move failed (a slip or a blocked exit). The bot never left the room, but bot[step] already;
+#NOP -- points past that move, so take it back off. Otherwise a resume sends the next room's move from here.;
+#NOP -- bot[move_sent] is set by .botStep and cleared when the move's room comes. 5 seconds, like .bot;
+#alias {.botPausedMoveLost} {
+	#if {"$bot[active]" == "1" && "$bot[move_sent]" != "" && "$bot[move_sent]" != "0"} {
+		#format bot_now {%T};
+		#if {$bot_now - $bot[move_sent] < 5} {
+			#math bot[step] {$bot[step] - 1};
+			#echo {<ffa>The bot's last move failed after it paused. Back to step $bot[step] (${bot[steps][$bot[step]]}).<088>};
+		};
+		#var bot[move_sent] 0;
 	};
 };
 
 
 #NOP -- A slip stops a move by chance, so unlike a blocked exit it shouldn't count towards BOT BLOCKED after;
 #NOP -- 5 tries. Step back, wait a second and try again, and only pause after 20 slips on the same step.;
-#NOP -- With the bot paused (a walk back or walk out) it is a plain mapUndo;
+#NOP -- With the bot paused (a walk back or walk out) it is a plain mapUndo, which also fixes the step when;
+#NOP -- the slipped move was the bot's own, sent just before it paused;
 #NOP -- bot[walk] stays 1 during the wait, so bot_ticker doesn't call it stuck and send its own glance;
 #NOP -- (and corpsetrig's) on top of the retry. Two glances would send two moves at once;
 #alias {.mapSlip} {
 	#if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
 		#map undo;
 		#var bot[await] 0;
+		#var bot[move_sent] 0;
 		#undelay {bot_kick};
 		#undelay {bot_restart};
 		#math bot[step] {$bot[step] - 1};
@@ -754,12 +783,32 @@
 		} {
 			#delay {botSlip} {
 				#var bot[walk] 0;
-				#if {!$incombat} {.bot};
+				#var bot[slip][wait] 0;
+				.mapSlipRetry;
 			} {1};
 		};
 	} {
 		mapUndo;
 		#if {&{swalk}} {.swalk_slipped};
+	};
+};
+
+#NOP -- The slip's move again. incombat is only updated every 4 seconds (check_combat, common/config.tin), so it;
+#NOP -- can still be 1 from the last fight while the bot walks on. Then it looks again every second until it is 0.;
+#NOP -- A kill in between starts the bot itself (bot[walk] is 1 then), and those looks also wait out the 4 seconds;
+#NOP -- after a kill (botTickler) so the corpse actions go first. A pause stops it, and after 30 tries bot_ticker's;
+#NOP -- stuck check takes over;
+#alias {.mapSlipRetry} {
+	#if {"$bot[active]" != "1" || "$bot[paused]" == "1" || "$bot[walk]" == "1"} {
+		#return;
+	};
+	#if {!$incombat && ($bot[slip][wait] == 0 || "$botTickler" != "0")} {
+		.bot;
+		#return;
+	};
+	#math bot[slip][wait] {$bot[slip][wait] + 1};
+	#if {$bot[slip][wait] < 30} {
+		#delay {botSlip} {.mapSlipRetry} {1};
 	};
 };
 
@@ -820,8 +869,7 @@
 #action {^Trixie Hilton blocks the exit.} {mapUndo}
 #action {The Usher says: Could I check your ticket, please?} {mapUndo};
 
-#NOP Chaos Cinemaplex;
-#action {^The movie usher asks for your movie ticket. When you fail to come up with} {mapUndo}
+#NOP Chaos Cinemaplex: the Hotel Transylvania ticket and usher are in common/areas/chaos_cinemaplex.tin;
 
 #NOP Cove of the Three (Lost Soul);
 #action {^A magical force pushes you back, and you hear a voice} {mapUndo}
@@ -956,7 +1004,23 @@
 #action {^The troll will not let you pass.} {mapUndo};
 
 #NOP Whorehouse;
-#action {^Doh shoves you backwards with a scowl.} {mapUndo};
+#NOP -- Doh lets you in once you have paid him 10000 coins since the last boot. Pay him and go in again.;
+#NOP -- A walking bot sends the move again itself after mapUndo, so enter is only sent for a go or a;
+#NOP -- bot start. Shoved again within 10 seconds of paying means the coins didn't go through, so stop there;
+#action {^Doh shoves you backwards with a scowl.} {
+    #format doh_now {%T};
+    #if {"$doh_paid" != "" && $doh_now - $doh_paid < 10} {
+        mapUndo;
+        #echo {<faa>Doh still won't let you in. Do you have 10000 coins on you?<088>};
+        #return;
+    };
+    #var doh_paid $doh_now;
+    #send {fork over 10000};
+    mapUndo;
+    #if {"$bot[active]" != "1" || "$bot[paused]" == "1"} {
+        enter;
+    };
+};
 #action {^Your feet are mired in the bird poop, you can't seem to move!!} {mapUndo};
 
 #NOP Camazots;
@@ -978,8 +1042,7 @@
 #action {You are corraled by the mass of people and carried out the doors.} {#map goto 1818} {2};
 
 #NOP Carnegie Hall;
-#action {^The Usher says: Excuse me, may I see your ticket?$} {mapUndo} {2}:
-#action {^The movie usher asks for your movie ticket. When you fail to come up with} {mapUndo} {2};
+#action {^The Usher says: Excuse me, may I see your ticket?$} {mapUndo} {2};
 
 #action {You fight against the current but are unable to move!} {mapUndo};
 #action {The weeds tangle up your legs and you are stuck!} {mapUndo};

@@ -2,10 +2,161 @@
 #class {area_charms} {open};
 
 #NOP -- LUCKY CHARMS;
-#action {Lucky says: Ah, me charms! You've done it,} {
-    charmbracelet
+#NOP -- Lucky (northeast edge of the forest) trades 8 charms for a charm bracelet, then vanishes until the area;
+#NOP -- comes back. The lucky-charms bot collects them, charmcheck shows which ones you have, charmgive hands them over.;
+#NOP -- Charms are kept as soon as they are picked up, so a corpse action that bags loot leaves them alone.;
+#NOP -- Set charm_rotate to a colour (rainbow, unicorn, balloon, moon, hat, star, horseshoe, heart) in your;
+#NOP -- character files to rotate the new bracelet to it straight away. Unset, you pick it yourself;
+#var lucky_list {rainbow;unicorn;balloon;moon;hat;star;horseshoe;heart};
+#NOP -- Full names for unkeep and give. The one word names (hat, star) could pick another item, and star charm doesn't work;
+#var lucky_id[rainbow] {rainbow charm};
+#var lucky_id[unicorn] {unicorn charm};
+#var lucky_id[balloon] {red balloon charm};
+#var lucky_id[moon] {blue moon charm};
+#var lucky_id[hat] {green hat charm};
+#var lucky_id[star] {yellow star charm};
+#var lucky_id[horseshoe] {purple horseshoe charm};
+#var lucky_id[heart] {pink heart charm};
+#NOP -- Where each charm is, for the reports;
+#var lucky_where[rainbow] {Thorn the Guardian, through the portal (needs the key from the river)};
+#var lucky_where[unicorn] {the mimic (search trees)};
+#var lucky_where[balloon] {the squirrel in the treetops (search tree)};
+#var lucky_where[moon] {the top of the mountain (snatch moon)};
+#var lucky_where[hat] {the dark forest (search trees)};
+#var lucky_where[star] {the rabid squirrel};
+#var lucky_where[horseshoe] {under the rock (search rock)};
+#var lucky_where[heart] {behind the waterfall (search rocks)};
+#NOP -- The river key opens the portal to Thorn once, so a run that misses the rainbow needs a new key;
+#if {!&{lucky_key}} {
+    #var lucky_key 0;
+};
+#NOP -- Charms handed to Lucky this session, so charmgive can carry on after a stop;
+#if {!&{lucky_given}} {
+    #var lucky_given {};
+};
+
+#action {^You found a key!} {
+    #var lucky_key 1;
 } {2};
 
+#action {^Your key vanishes.} {
+    #var lucky_key 0;
+} {2};
+
+#NOP -- What the game says when someone already got a charm (or the key) since the area reset;
+#if {!&{lucky_gone}} {
+    #var lucky_gone {};
+};
+#alias {.charmGone} {
+    #if {"$lucky_gone" != "%* %1%*"} {
+        #var lucky_gone {$lucky_gone %1};
+    };
+};
+
+#action {^Never mind, it must have just been a branch.} {
+    .charmGone balloon;
+} {2};
+
+#NOP -- Behind the waterfall each search rocks turns up a Bag of Honey Nut Clusters or the heart, in no set order,;
+#NOP -- until both are gone. .charmHeart (the bot's step there) searches until the heart or nothing is left;
+#action {^After searching the rocks again, you come across a bag!} {
+    .charmHeartNext;
+} {2};
+
+#action {^Continusously hurling rocks into the cascading 'water'fall, you come} {
+    .charmHeartEnd;
+} {2};
+
+#action {^Thoughts of tossing all the rocks into the 'water'fall crossed your} {
+    .charmGone heart;
+    .charmHeartEnd;
+} {2};
+
+#NOP -- .charmHeart <command>: search rocks until the heart turns up or nothing's left, keep it, then run the command;
+#alias {.charmHeart} {
+    #var lucky_heart[on] 1;
+    #var lucky_heart[tries] 0;
+    #var lucky_heart[then] {%1};
+    .charmHeartNext;
+};
+
+#alias {.charmHeartNext} {
+    #if {"$lucky_heart[on]" != "1"} {
+        #return;
+    };
+    #if {$lucky_heart[tries] >= 5} {
+        .charmHeartEnd;
+        #return;
+    };
+    #math lucky_heart[tries] {$lucky_heart[tries] + 1};
+    search rocks;
+    #NOP -- In case no answer comes;
+    #delay {lucky_heart} {
+        .charmHeartEnd;
+    } {5};
+};
+
+#alias {.charmHeartEnd} {
+    #if {"$lucky_heart[on]" != "1"} {
+        #return;
+    };
+    #var lucky_heart[on] 0;
+    #undelay {lucky_heart};
+    keep all charm;
+    $lucky_heart[then];
+};
+
+#action {^You thrust your hand into the milk, wave it around, and feel nothing but} {
+    .charmGone key;
+} {2};
+
+#action {^You thought you saw something in the trees, but after searching, you} {
+    .charmGone unicorn;
+} {2};
+
+#NOP -- The second search rock says this too when the first one already found the horseshoe, so a charm you;
+#NOP -- have is never reported as gone;
+#action {^You thought you saw something, but after searching, you find nothing of} {
+    .charmGone horseshoe;
+} {2};
+
+#action {^Feeling around the trees, now your hands are just wet from rain.} {
+    .charmGone hat;
+} {2};
+
+#action {^into nothingness. Someone must have already obtained the actual charm.} {
+    .charmGone moon;
+} {2};
+
+#NOP -- The faerie ring (s from 53495) is blocked without the river key, the action is in modules/map/maphelper.tin.;
+#NOP -- On the lucky-charms bot the map goes back and the bot drops the 11 steps of the Thorn loop and the w they;
+#NOP -- would have ended on, then walks on west. Anywhere else it's a plain mapUndo;
+#alias {.charmRingBlocked} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "lucky-charms"} {
+        mapUndo;
+        #return;
+    };
+    #map undo;
+    #var lucky_key 0;
+    #if {"$lucky_gone" == "%* key%*"} {
+        #echo {<faa>Lucky charms: someone already got the river key this reset, skipping Thorn and the rainbow.<088>};
+    } {
+        #echo {<faa>Lucky charms: no key, skipping Thorn and the rainbow this run.<088>};
+    };
+    #list bot[steps] delete {$bot[step]} {12};
+    #var bot[await] 0;
+    #var bot[move_sent] 0;
+    w;
+};
+
+#NOP -- Lucky's thanks and the bracelet lines come together, so the colour list waits a moment and shows last.;
+#NOP -- charmgive with charm_rotate set cancels it (.charmDone), the bracelet is rotated already;
+#action {^Lucky says: Ah, me charms! You've done it,} {
+    #delay {lucky_menu} {
+        charmbracelet;
+        #echo {<afa>Pick your bracelet now with rotate <color>, you only get to pick once.<088>};
+    } {1.5};
+} {2};
 
 #alias charmbracelet {
     #echo {<fff>You can 'rotate <color> to one of the following colors<088>};
@@ -17,6 +168,258 @@
     #echo {<ffa>Yellow<088> star bracelet: +3 light, +3 power mskill, electric AC, chance to block electric damage};
     #echo {<faf>Purple<088> horseshoe bracelet: 30% chance to heal, +3 focus mskill, mind AC, chance to block mind damage};
     #echo {<fef>Pink<088> heart bracelet: 30% chance to heal hp, +3 fortitude mskill, energy AC, chance to block energy damage};
+};
+
+#NOP -- .charmGet <charm>: pick a charm up from a corpse or the ground and keep it. keep all charm keeps every;
+#NOP -- charm you carry. The corpse get is for corpsetrig off, with it on .lucky_charm_hold already got it;
+#alias {.charmGet} {
+    get charm from corpse;
+    get $lucky_id[%1];
+    keep all charm;
+};
+
+#NOP -- Called by corpse_trig (common/corpsetrig.tin) before any corpse action, so a charm is kept before one;
+#NOP -- bags it. Any kill in the Forest of Charms counts, the mobs die under other names (Thorn dies as The Guard);
+#alias {.lucky_charm_hold} {
+    #map get roomarea lucky_area;
+    #if {"$lucky_area" == "Forest of Charms"} {
+        get charm from corpse;
+        keep all charm;
+    };
+};
+
+#NOP -- .charmScan <command>: read the inventory for charms, then run the command. Every guild's inventory looks;
+#NOP -- different, so the whole listing is hidden from the i to the answer to lucky_iend, a command the game;
+#NOP -- doesn't know. The 5 second delay is in case that answer never comes;
+#alias {.charmScan} {
+    #unvar lucky_have;
+    #var lucky_scan_then {%1};
+    #class {lucky_scan} {kill};
+    #class {lucky_scan} {open};
+    #gag {%*};
+    #action {^%i%*{balloon|unicorn|heart|rainbow|star|horseshoe|hat|moon} charm%*$} {
+        .charmSeen {%%0};
+    } {1};
+    #NOP -- Its own gag, since .charmScanDone takes the class gag away while this line is still on its way;
+    #action {^There is no reason to 'lucky_iend' here.$} {
+        #line gag;
+        .charmScanDone;
+    } {1};
+    #class {lucky_scan} {close};
+    #send {i};
+    #send {lucky_iend};
+    #delay {lucky_scan} {
+        .charmScanDone;
+    } {5};
+};
+
+#alias {.charmScanDone} {
+    #undelay {lucky_scan};
+    #class {lucky_scan} {kill};
+    $lucky_scan_then;
+};
+
+#alias {.charmSeen} {
+    #format lucky_line {%l} {%1};
+    #if {"$lucky_line" == "%*bracelet%*" || "$lucky_line" == "%*says%*"} {
+        #return;
+    };
+    #foreach {$lucky_list} {lucky_w} {
+        #if {"$lucky_line" == "%*$lucky_w charm%*"} {
+            #var lucky_have[$lucky_w] 1;
+        };
+    };
+};
+
+#NOP -- Sets lucky_got and lucky_missing from the last scan. Charms given to Lucky this session count as had;
+#alias {.charmSort} {
+    #var lucky_got {};
+    #var lucky_missing {};
+    #foreach {$lucky_list} {lucky_w} {
+        #if {&lucky_have[$lucky_w] || "$lucky_given" == "%* $lucky_w%*"} {
+            #var lucky_got {$lucky_got $lucky_w};
+        } {
+            #var lucky_missing {$lucky_missing $lucky_w};
+        };
+    };
+};
+
+#alias {charmcheck} {
+    .charmScan {.charmReport};
+};
+
+#alias {.charmReport} {
+    .charmSort;
+    #echo {<fff>---- Lucky's charms ----<088>};
+    #foreach {$lucky_list} {lucky_w} {
+        #if {&lucky_have[$lucky_w]} {
+            #echo {  <afa>have<088>     $lucky_w};
+        };
+        #elseif {"$lucky_given" == "%* $lucky_w%*"} {
+            #echo {  <ffa>given<088>    $lucky_w (handed to Lucky already)};
+        };
+        #elseif {"$lucky_gone" == "%* $lucky_w%*"} {
+            #echo {  <faa>missing<088>  $lucky_w - $lucky_where[$lucky_w], someone got it first this reset};
+        };
+        #else {
+            #echo {  <faa>missing<088>  $lucky_w - $lucky_where[$lucky_w]};
+        };
+    };
+    #if {"$lucky_missing" == ""} {
+        #echo {<afa>All 8. Go to Lucky (northeast edge of the forest) and type charmgive.<088>};
+    } {
+        #echo {<ffa>Missing:$lucky_missing. Run +lucky-charms after the area resets, it only goes for the missing ones.<088>};
+        #if {"$lucky_missing" == "%* rainbow%*"} {
+            #echo {<ffa>The rainbow needs the key from the river, the bot searches for a new one each time.<088>};
+        };
+    };
+    #echo {<fff>charmcheck<088>: this list.  <fff>charmgive<088>: at Lucky with all 8, unkeeps and gives them one at a time,};
+    #echo {           then you pick your bracelet with rotate <color>. <fff>charmgive force<088> skips the check for others giving.};
+};
+
+#NOP -- charmgive: at Lucky with all 8 charms, unkeep and give them one at a time, then pick the bracelet.;
+#NOP -- 'charmgive force' gives even with another player in the room;
+#alias {charmgive} {
+    .charmScan {.charmGiveCheck %1};
+};
+
+#alias {.charmGiveCheck} {
+    .charmSort;
+    #if {"$lucky_missing" != ""} {
+        #echo {<faa>charmgive: not giving, you're missing:$lucky_missing.<088>};
+        .charmReport;
+        #return;
+    };
+    #var lucky_here 1;
+    #class {lucky_look} {kill};
+    #class {lucky_look} {open};
+    #action {^That is not here or it is uninteresting. (lucky?)} {
+        #var lucky_here 0;
+    } {1};
+    #class {lucky_look} {close};
+    exa lucky;
+    glance;
+    #delay {lucky_look} {
+        #class {lucky_look} {kill};
+        .charmGiveStart %1;
+    } {1.5};
+};
+
+#alias {.charmGiveStart} {
+    #if {!$lucky_here} {
+        #echo {<faa>charmgive: Lucky isn't here. Someone else got the bracelet first (he vanishes after giving one).<088>};
+        #echo {<faa>Your charms are kept. Come back after the area resets and type charmgive at the northeast edge of the forest.<088>};
+        #return;
+    };
+    #NOP -- Someone idling here doesn't matter, someone giving Lucky charms does. He thanks out loud for each one,;
+    #NOP -- so with other players here watch him for 6 seconds first;
+    #if {&room[players][] > 0 && "%1" != "force"} {
+        #var lucky_names {};
+        #foreach {$room[players][%*]} {lucky_w} {
+            #var lucky_names {$lucky_names $lucky_w};
+        };
+        #var lucky_busy 0;
+        #class {lucky_watch} {kill};
+        #class {lucky_watch} {open};
+        #action {^Lucky says: Thank ya fer finding me %* Charm!} {
+            #var lucky_busy 1;
+        } {1};
+        #class {lucky_watch} {close};
+        #echo {<ffa>charmgive: other players are here:$lucky_names. Watching Lucky for 6 seconds in case one is giving him charms.<088>};
+        #delay {lucky_watch} {
+            #class {lucky_watch} {kill};
+            #if {$lucky_busy} {
+                #echo {<faa>charmgive: not giving, Lucky is thanking someone else for charms.<088>};
+                #echo {<faa>Wait until they're done and type charmgive, or charmgive force to give anyway.<088>};
+            } {
+                .charmGiveGo;
+            };
+        } {6};
+        #return;
+    };
+    .charmGiveGo;
+};
+
+#alias {.charmGiveGo} {
+    #list lucky_queue clear;
+    #foreach {$lucky_list} {lucky_w} {
+        #if {"$lucky_given" != "%* $lucky_w%*"} {
+            #list lucky_queue add {$lucky_w};
+        };
+    };
+    #class {lucky_give} {kill};
+    #class {lucky_give} {open};
+    #action {^Lucky says: Thank ya fer finding me %* Charm!} {
+        .charmThanks {%%1};
+    } {1};
+    #action {^Lucky hands you a beautiful charm bracelet.} {
+        .charmDone;
+    } {1};
+    #action {^Lucky vanishes in a shower of sparkling lights.} {
+        .charmVanished;
+    } {1};
+    #class {lucky_give} {close};
+    #echo {<afa>charmgive: giving Lucky your charms one at a time.<088>};
+    .charmGiveNext;
+};
+
+#alias {.charmGiveNext} {
+    #if {&lucky_queue[] == 0} {
+        #return;
+    };
+    #list lucky_queue get 1 lucky_giving;
+    #list lucky_queue delete 1;
+    unkeep $lucky_id[$lucky_giving];
+    give $lucky_id[$lucky_giving] to lucky;
+    #delay {lucky_give} {
+        .charmStop {Lucky never answered the $lucky_giving charm.};
+    } {15};
+};
+
+#alias {.charmThanks} {
+    #format lucky_said {%l} {%1};
+    #NOP -- The name can be more than one word, so check how it ends;
+    #if {"$lucky_said" == "%*$lucky_giving"} {
+        #undelay {lucky_give};
+        #var lucky_given {$lucky_given $lucky_giving};
+        .charmGiveNext;
+    } {
+        .charmStop {Lucky thanked someone else for a $lucky_said charm, another player is giving him charms.};
+    };
+};
+
+#alias {.charmDone} {
+    #undelay {lucky_give};
+    #class {lucky_give} {kill};
+    #var lucky_given {};
+    #if {&{charm_rotate} && "$charm_rotate" != ""} {
+        #undelay {lucky_menu};
+        rotate $charm_rotate;
+        #delay {lucky_menu} {
+            #echo {<afa>charmgive: rotated your bracelet to $charm_rotate (charm_rotate).<088>};
+        } {1.5};
+    };
+};
+
+#NOP -- Lucky comes back without the charms he was given, so they no longer count as given;
+#alias {.charmVanished} {
+    .charmStop {Lucky vanished before giving you the bracelet, someone else finished first.};
+    #if {"$lucky_given" != ""} {
+        #echo {<faa>The charms you gave him went with him:$lucky_given.<088>};
+    };
+    #var lucky_given {};
+};
+
+#alias {.charmStop} {
+    #undelay {lucky_give};
+    #class {lucky_give} {kill};
+    #NOP -- A charm unkept for a give that didn't go through is kept again;
+    keep all charm;
+    #echo {<faa>charmgive stopped: %1<088>};
+    #if {"$lucky_given" != ""} {
+        #echo {<faa>Already given to Lucky this session: $lucky_given<088>};
+    };
+    #echo {<faa>charmcheck shows what you still have. charmgive carries on from here while Lucky is around.<088>};
 };
 
 #class {area_charms} {close};

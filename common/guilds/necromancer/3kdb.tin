@@ -15,6 +15,28 @@
 } {1};
 
 #NOP ----- Necromancer Deathsave Calculation/Summary Line ------;
+#NOP -- dsaveKey <name>: the pending key for a mob name, lower case without a leading a/an/the, so the;
+#NOP -- enemy name (a Spiral Gun) and the death line name (Spiral Gun) match;
+#function {dsaveKey} {
+    #format result {%l} {%1};
+    #replace result {^{a|an|the} } {};
+};
+
+#NOP -- dsave[pend][<key>]: saves taken against a mob that hasn't died yet, per mob, so a kill only gets;
+#NOP -- its own. The key is the name in lower case without a/an/the (see dsaveKey). They stay through a;
+#NOP -- death or a fight with something else, and are cleared at login and gswap (.dsaveMobSave);
+#NOP -- Saves from before this file was read again go to their mob's pending, not to the next kill;
+#if {&dsave[mob][count]} {
+    #if {$dsave[mob][count] > 0 && "$dsave[mob][name]" != ""} {
+        #var dsk_key {@dsaveKey{$dsave[mob][name]}};
+        #if {!&dsave[pend][$dsk_key][count]} {
+            #var {dsave[pend][$dsk_key]} {{name} {$dsave[mob][name]} {count} {$dsave[mob][count]} {np} {$dsave[mob][np]}};
+        };
+    };
+};
+#if {!&dsave[pend]} {
+    #var dsave[pend] {};
+};
 #var dsave[total][count] 0;
 #var dsave[total][np] 0;
 #var dsave[total][avg] 0;
@@ -38,10 +60,24 @@
         #math dsave[round][np] {$dsave[round][np] + %%1};
         #math dsave[round][avg] {$dsave[round][np] / $dsave[round][count]};
 
-        #math dsave[mob][count] {$dsave[mob][count] + 1};
-        #math dsave[mob][np] {$dsave[mob][np] + %%1};
+        #NOP -- Pending for the mob being fought, dsave[mob] shows that mob's pending;
+        #var dsk_name {$enemy[name]};
+        #if {"$dsk_name" == ""} {
+            #var dsk_name {$enemy[last][name]};
+        };
+        #if {"$dsk_name" == ""} {
+            #var dsk_name {unknown};
+        };
+        #var dsk_key {@dsaveKey{$dsk_name}};
+        #if {!&dsave[pend][$dsk_key][count]} {
+            #var {dsave[pend][$dsk_key]} {{name} {$dsk_name} {count} {0} {np} {0}};
+        };
+        #math {dsave[pend][$dsk_key][count]} {$dsave[pend][$dsk_key][count] + 1};
+        #math {dsave[pend][$dsk_key][np]} {$dsave[pend][$dsk_key][np] + %%1};
+        #var dsave[mob][name] {$dsave[pend][$dsk_key][name]};
+        #var dsave[mob][count] {$dsave[pend][$dsk_key][count]};
+        #var dsave[mob][np] {$dsave[pend][$dsk_key][np]};
         #math dsave[mob][avg] {$dsave[mob][np] / $dsave[mob][count]};
-        #if {"$dsave[mob][name]" == ""} {#var dsave[mob][name] $enemy[name]};
         #if {$dsave[max][np] < %%1} {#var dsave[max][np] %%1};
     } {1};
     #line oneshot #action {From afar, Death favors you.} {#if $gags[combat_guild] {#line gag}} {1};
@@ -70,13 +106,26 @@
 #var dsave[kills_saved] 0;
 #var dsave[kept] 0;
 
-#NOP -- .dsaveKill <mob> <count> <np>: called by common/corpsetrig.tin for each kill, with the death saves taken;
-#NOP -- when the mob died. Saves that came after (the next mob, in the second before the counters reset) stay;
+#NOP -- .dsaveForMob <mob>: puts the dead mob's own pending saves in deathReport (common/corpsetrig.tin);
+#alias .dsaveForMob {
+    #var dsk_key {@dsaveKey{%1}};
+    #var deathReport[dsave_count] 0;
+    #var deathReport[dsave_nps] 0;
+    #if {&dsave[pend][$dsk_key][count]} {
+        #var deathReport[dsave_count] $dsave[pend][$dsk_key][count];
+        #var deathReport[dsave_nps] $dsave[pend][$dsk_key][np];
+    };
+};
+
+#NOP -- .dsaveKill <mob>: called by common/corpsetrig.tin for each kill. The mob's own pending saves move to;
+#NOP -- dsave[mobs] and its pending is cleared. It reads the pending itself, the count and np corpsetrig passes;
+#NOP -- after the name are not used. Two mobs with the same name share one pending, the first to die gets both;
 #alias .dsaveKill {
     #var dsk_name {%1};
     #if {"$dsk_name" == ""} {#var dsk_name {unknown}};
-    #format dsk_count {%d} {%2};
-    #format dsk_np {%d} {%3};
+    .dsaveForMob {$dsk_name};
+    #format dsk_count {%d} {$deathReport[dsave_count]};
+    #format dsk_np {%d} {$deathReport[dsave_nps]};
     #math dsave[kills] {$dsave[kills] + 1};
     #if {!&dsave[mobs][$dsk_name]} {
         #var {dsave[mobs][$dsk_name]} {{kills}{0}{saved}{0}{count}{0}{np}{0}};
@@ -88,31 +137,27 @@
         #math {dsave[mobs][$dsk_name][count]} {$dsave[mobs][$dsk_name][count] + $dsk_count};
         #math {dsave[mobs][$dsk_name][np]} {$dsave[mobs][$dsk_name][np] + $dsk_np};
     };
-    #math dsave[mob][count] {$dsave[mob][count] - $dsk_count};
-    #math dsave[mob][np] {$dsave[mob][np] - $dsk_np};
-    #if {$dsave[mob][count] <= 0} {
-        #var dsave[mob][count] 0;
-        #var dsave[mob][np] 0;
-        #var dsave[mob][avg] 0;
-        #var dsave[mob][name] {};
-    } {
-        #math dsave[mob][avg] {$dsave[mob][np] / $dsave[mob][count]};
-        #var {dsave[mob][name]} {$enemy[name]};
-    };
-    #var dsave[kept] 1;
-};
-
-#NOP -- From _mob_status_clear (common/status.tin). After a kill .dsaveKill has already moved the dead mob's;
-#NOP -- saves, so whatever is left belongs to the next mob and stays. Anywhere else (login, reset) it starts over;
-#alias .dsaveMobSave {
-    #if {$dsave[kept]} {
-        #var dsave[kept] 0;
-        #return;
-    };
+    #var dsk_key {@dsaveKey{$dsk_name}};
+    #unvar {dsave[pend][$dsk_key]};
     #var dsave[mob][count] 0;
     #var dsave[mob][np] 0;
     #var dsave[mob][avg] 0;
     #var dsave[mob][name] {};
+    #var dsave[kept] 1;
+};
+
+#NOP -- From _mob_status_clear (common/status.tin). After a kill it does nothing, .dsaveKill has done it.;
+#NOP -- Anywhere else (login, gswap) the pending saves start over;
+#alias .dsaveMobSave {
+    #if {$dsave[kept]} {
+        #var dsave[kept] 0;
+    } {
+        #var dsave[pend] {};
+        #var dsave[mob][count] 0;
+        #var dsave[mob][np] 0;
+        #var dsave[mob][avg] 0;
+        #var dsave[mob][name] {};
+    };
 };
 
 #NOP -- .dsaveReportLine <color> <name> <np> <dsaves> <avg> <kills saved>: color goes around the whole line,;
@@ -146,17 +191,30 @@
         };
     };
     #list dsr_order sort;
-    #if {&dsr_order[] == 0} {
+    #if {&dsr_order[] == 0 && &dsave[pend][] == 0} {
         #echo {<888>  No mob has needed a death save yet.<088>};
         #return;
     };
-    #loop &dsr_order[] 1 dsr_i {
-        #regex {$dsr_order[$dsr_i]} {^{[0-9]+}={.*}$} {#var dsr_mob {&2}};
-        #format dsr_np {%g} {$dsave[mobs][$dsr_mob][np]};
-        #format dsr_count {%g} {$dsave[mobs][$dsr_mob][count]};
-        #math dsr_avg {$dsave[mobs][$dsr_mob][np] / $dsave[mobs][$dsr_mob][count]};
-        #format dsr_avg {%g} {$dsr_avg};
-        .dsaveReportLine {<fff>} {$dsr_mob} {$dsr_np} {$dsr_count} {$dsr_avg} {$dsave[mobs][$dsr_mob][kills]/$dsave[mobs][$dsr_mob][saved]};
+    #NOP -- A loop from 0 to 1 would run twice, so only with rows;
+    #if {&dsr_order[] > 0} {
+        #loop &dsr_order[] 1 dsr_i {
+            #regex {$dsr_order[$dsr_i]} {^{[0-9]+}={.*}$} {#var dsr_mob {&2}};
+            #format dsr_np {%g} {$dsave[mobs][$dsr_mob][np]};
+            #format dsr_count {%g} {$dsave[mobs][$dsr_mob][count]};
+            #math dsr_avg {$dsave[mobs][$dsr_mob][np] / $dsave[mobs][$dsr_mob][count]};
+            #format dsr_avg {%g} {$dsr_avg};
+            .dsaveReportLine {<fff>} {$dsr_mob} {$dsr_np} {$dsr_count} {$dsr_avg} {$dsave[mobs][$dsr_mob][kills]/$dsave[mobs][$dsr_mob][saved]};
+        };
+    };
+    #NOP -- Saves on mobs that haven't died (yet), so they still show somewhere;
+    #foreach {*dsave[pend][]} {dsr_key} {
+        #if {$dsave[pend][$dsr_key][count] > 0} {
+            #format dsr_np {%g} {$dsave[pend][$dsr_key][np]};
+            #format dsr_count {%g} {$dsave[pend][$dsr_key][count]};
+            #math dsr_avg {$dsave[pend][$dsr_key][np] / $dsave[pend][$dsr_key][count]};
+            #format dsr_avg {%g} {$dsr_avg};
+            .dsaveReportLine {<888>} {$dsave[pend][$dsr_key][name] (not killed)} {$dsr_np} {$dsr_count} {$dsr_avg} {0/0};
+        };
     };
 };
 

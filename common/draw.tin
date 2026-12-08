@@ -33,21 +33,43 @@
 
 #if {"${caption[tab]}" === ""} {#var caption[tab] general};
 
-#var caption_toggle[corpses][active] 1;
-#var caption_toggle[eternal][active] 1;
-#var caption_toggle[strategy][active] 1;
-#var caption_toggle[bot][active] 1;
-#var caption_toggle[xp][active] 1;
-#var caption_toggle[bot_cycle][active] 1;
-#var caption_toggle[map][active] 1;
+#NOP -- Every item the General tab can show. on is whether it shows by default, order is where it goes.;
+#NOP -- Items in the same group sit on the lines right under each other, with no blank line between them;
+#var caption_items {
+    {corpses} {{on} {1} {order} {1} {group} {} {desc} {Corpse count with the skull line, and where they are}}
+    {corpses_plain} {{on} {0} {order} {2} {group} {} {desc} {Where your corpses are, like C: 36, without the skull line}}
+    {eternal} {{on} {1} {order} {3} {group} {} {desc} {Epowers, green when ready. Eternal only, pick them with caption-epowers}}
+    {bot} {{on} {1} {order} {4} {group} {} {desc} {Bot status and playercheck icons, path and kills in one block}}
+    {bot_status} {{on} {0} {order} {5} {group} {bot} {desc} {Bot Status line: RUNNING, PAUSED or OFF}}
+    {playercheck} {{on} {0} {order} {6} {group} {bot} {desc} {Playercheck line: ACTIVE or OFF, while a bot runs}}
+    {loop} {{on} {0} {order} {7} {group} {bot} {desc} {Loop line: ON or OFF, while a bot runs}}
+    {bot_stats} {{on} {0} {order} {8} {group} {bot} {desc} {Bot path and kills lines, while a bot runs}}
+    {xp} {{on} {1} {order} {9} {group} {} {desc} {XP tracker, when no bot is running}}
+    {strategy} {{on} {1} {order} {10} {group} {} {desc} {Your active strategies}}
+    {bot_cycle} {{on} {1} {order} {11} {group} {} {desc} {Bots in the bot cycler}}
+    {map} {{on} {1} {order} {12} {group} {} {desc} {Blank line at the end of the panel}}
+};
 
-#var caption_toggle[corpses][order] 1;
-#var caption_toggle[eternal][order] 2;
-#var caption_toggle[bot][order] 3;
-#var caption_toggle[xp][order] 4;
-#var caption_toggle[strategy][order] 5;
-#var caption_toggle[bot_cycle][order] 6;
-#var caption_toggle[map][order] 7;
+#NOP -- Sets each item to its default, then to what you picked with caption+, caption- and caption-layout.;
+#NOP -- Your picks are kept in caption[show], which is saved in vars.tin with the rest of caption;
+#alias {.caption_apply}
+{
+    #foreach {*caption_items[]} {tmpCapKey}
+    {
+        #var caption_toggle[$tmpCapKey][active] $caption_items[$tmpCapKey][on];
+        #var caption_toggle[$tmpCapKey][order] $caption_items[$tmpCapKey][order];
+        #var caption_toggle[$tmpCapKey][group] {$caption_items[$tmpCapKey][group]};
+        #if {&caption[show][$tmpCapKey]}
+        {
+            #var caption_toggle[$tmpCapKey][active] $caption[show][$tmpCapKey];
+        };
+    };
+    #if {"$caption[style]" == ""}
+    {
+        #var caption[style] default;
+    };
+};
+.caption_apply;
 #format caption_title_string {%+9sGeneral    Bot    Map%-9s};
 
 #NOP -- Mouse press events;
@@ -367,6 +389,13 @@
     #echo {$tmpItem};
     #format tmpItem {%-15s %-50s} {    <fbc>caption--} {<ddd>Lower an item up on the display. (soon-TH)<088>};
     #echo {$tmpItem};
+    #format tmpItem {%-15s %-50s} {    <bfc>caption-layout} {<ddd>joao or default: load a whole layout of items, epowers and icons<088>};
+    #echo {$tmpItem};
+    #format tmpItem {%-15s %-50s} {    <bfc>caption-style} {<ddd>labeled or default: the icons on the Bot tab<088>};
+    #echo {$tmpItem};
+    #format tmpItem {%-15s %-50s} {    <bfc>caption-epowers} {<ddd>List the epowers and pick which ones the caption shows<088>};
+    #echo {$tmpItem};
+    #echo {\n <dee>Your picks are saved for each character.<088>};
 
     #echo {    <cde>=============================================<088>};
 };
@@ -384,7 +413,7 @@
         };
     };
     #foreach *tmpList[] item {
-        #echo {  <efc>[$item]<088> : <bfb>$tmpList[$item]<088>};
+        .caption_list_line {$tmpList[$item]};
     };
 
     #echo {\n<ddd>Available caption data to add with <afc>caption+<088>};
@@ -400,10 +429,11 @@
         #echo {\n<fbb>You have added all available captions. Remove them with <afc>caption-<088>};
     } {
         #foreach *tmpList[] item {
-            #echo {  <efc>[$item]<088> : <bfb>$tmpList[$item]<088>};
+            .caption_list_line {$tmpList[$item]};
         };
     };
 
+    #echo {\n<ddd>Layout: <bfb>$caption[style]<ddd> bot tab icons. <afc>caption-layout joao<ddd> loads the whole joao layout.<088>};
     #echo {\n<ddd>Type <cfd>caption-help <ddd>to see all available commands.<088>};
     #echo {    <ced>=======================================<088>};
 };
@@ -417,7 +447,18 @@
             #echo {   <ffc>  $tmpLookup <ded> is already active in the caption data.<088>};
         } {
             #var caption_toggle[$tmpLookup][active] 1;
+            #var caption[show][$tmpLookup] 1;
             #echo {   <ffc>  $tmpLookup <bfc> has been added to the caption data.<088>};
+            #NOP -- corpses already has the plain corpse line under its skull line, so only one of the two shows;
+            #if {"$tmpLookup" == "corpses" || "$tmpLookup" == "corpses_plain"} {
+                #if {"$tmpLookup" == "corpses"} {#var tmpCapOther corpses_plain} {#var tmpCapOther corpses};
+                #if {$caption_toggle[$tmpCapOther][active]} {
+                    #var caption_toggle[$tmpCapOther][active] 0;
+                    #var caption[show][$tmpCapOther] 0;
+                    #echo {   <ffc>  $tmpCapOther <dbb> has been removed, it shows the same corpses.<088>};
+                };
+            };
+            .caption_redraw;
         };
     };
 } {3};
@@ -429,13 +470,90 @@
     } {
         #if {$caption_toggle[$tmpLookup][active]} {
             #var caption_toggle[$tmpLookup][active] 0;
+            #var caption[show][$tmpLookup] 0;
             #echo {   <ffc>  $tmpLookup <dbb> has been removed from the caption data.<088>};
+            .caption_redraw;
         } {
             #echo {   <ffc>  $tmpLookup <ded> has already been removed from the caption data.<088>};
         };
     };
 } {3};
 
+
+#alias {.caption_list_line}
+{
+    #format tmpItem {  <efc>%-14s<088> <bfb>%s<088>} {%1} {$caption_items[%1][desc]};
+    #echo {$tmpItem};
+};
+
+#alias {.caption_redraw}
+{
+    #if {$draw[initiated] && "$draw[caption][active]" == "on"}
+    {
+        #if {$eternal}
+        {
+            _update_eternal_status;
+        };
+        _update_caption_data;
+    };
+};
+
+#NOP -- caption-layout loads a whole look at once. default is the 3kdb panel.;
+#NOP -- joao has no skull line, labeled Bot Status, Playercheck and Loop lines, and HA, IMMORTALITY and EMBIGGEN epowers.;
+#NOP -- Anything can still be changed after with caption+, caption-, caption-style and caption-epower+;
+#alias {caption-layout}
+{
+    #format tmpLayout {%l} {%0};
+    #format tmpLayout {%p} {$tmpLayout};
+    #switch {"$tmpLayout"}
+    {
+        #case {"default"}
+        {
+            #unvar caption[show];
+            #var caption[style] default;
+            #unvar caption[epowers];
+            #var caption[epowers_set] 0;
+        };
+        #case {"joao"}
+        {
+            #unvar caption[show];
+            #var caption[show][corpses] 0;
+            #var caption[show][corpses_plain] 1;
+            #var caption[show][bot] 0;
+            #var caption[show][bot_status] 1;
+            #var caption[show][playercheck] 1;
+            #var caption[show][loop] 1;
+            #var caption[show][bot_stats] 1;
+            #var caption[style] labeled;
+            #var caption[epowers] {$eternal_epowers_joao};
+            #var caption[epowers_set] 1;
+        };
+        #default
+        {
+            #echo {<ddd>Usage: <afc>caption-layout joao<ddd> or <afc>caption-layout default<088>};
+            #return;
+        };
+    };
+    .caption_apply;
+    #echo {<cfb>   -----  Caption layout: $tmpLayout  -----<088>};
+    .caption_redraw;
+};
+
+#NOP -- caption-style picks the Bot tab icons. labeled shows RUNNING, PAUSED and a warning sign for playercheck off.;
+#NOP -- default is the 3kdb look;
+#alias {caption-style}
+{
+    #format tmpStyle {%l} {%0};
+    #format tmpStyle {%p} {$tmpStyle};
+    #if {"$tmpStyle" != "default" && "$tmpStyle" != "labeled"}
+    {
+        #echo {<ddd>Usage: <afc>caption-style labeled<ddd> or <afc>caption-style default<ddd>. Now: <bfb>$caption[style]<088>};
+        #return;
+    };
+    #var caption[style] $tmpStyle;
+    #echo {<cfb>   -----  Bot tab icons: $tmpStyle  -----<088>};
+    .caption_redraw;
+};
 
 #NOP -- Placeholder for the caption ++ and and -- when I have a moment;
 #NOP    #alias caption++ {        ;
@@ -535,6 +653,7 @@
 
 #alias _caption_data_corpses {
     #var caption_toggle[corpses][string] $corpse_string;
+    #var caption_toggle[corpses_plain][string] {$corpse_string_plain};
     draw_caption;
 };
 
@@ -648,9 +767,16 @@
     
     #if {"$caption[tab]" == "general"} {
         #var tmpFirst 1;
+        #var tmpLastGroup {};
         #foreach $caption_order[] key {
             #NOP -- A running bot shows its own xp, so the xp tracker steps aside;
             #if {"$key" == "xp" && "$bot[active]" == "1"} {#continue};
+            #NOP -- Playercheck, loop and the path and kills only mean something while a bot runs;
+            #if {"$key" == "playercheck" || "$key" == "loop" || "$key" == "bot_stats"} {
+                #if {"$bot[active]" != "1"} {#continue};
+            };
+            #NOP -- No corpses anywhere leaves the plain corpse line empty, so there is nothing to show;
+            #if {"$key" == "corpses_plain" && "$caption_toggle[corpses_plain][string]" == ""} {#continue};
             #NOP -- Not an eternal, or no eternal status yet, so there is no eternal line to show;
             #if {"$key" == "eternal"} {
                 #if {"$eternal" != "1"} {#continue};
@@ -661,12 +787,14 @@
                 };
             };
             #if $caption_toggle[$key][active] {
-                #if $tmpFirst {
+                #NOP -- An item in the same group as the one above goes on the next line, others get a blank line first;
+                #if {$tmpFirst || ("$caption_toggle[$key][group]" != "" && "$caption_toggle[$key][group]" == "$tmpLastGroup")} {
                     #list caption_data add {$caption_toggle[$key][string]};
                     #var tmpFirst 0;
                 } {
                     #list caption_data add {\n $caption_toggle[$key][string]};
                 };
+                #var tmpLastGroup {$caption_toggle[$key][group]};
             };
         };
     };
@@ -779,7 +907,20 @@
         .xp_rate {$bot[stats][xp]} {$bot[start-time]};
         #var temp_xp @thousandsFormatNumber{$bot[stats][xp]};
 
-        #if {"$caption[tab]" == "bot"} {
+        #if {"$caption[tab]" == "bot" && "$caption[style]" == "labeled"} {
+            #if $bot[paused] {
+                #var bot_string {<088>Bot Status:<DAA><aaa> ⏸  PAUSED <088>};
+            } {
+                #var bot_string {Bot Status:<ACA><fff> ▶ RUNNING <088>};
+            };
+
+            #if $bot[playercheck] {
+                #cat bot_string {\n<cde>Playercheck:<dfc> ✔    ACTIVE <088>};
+            } {
+                #cat bot_string {\n<cde>Playercheck:<eab> ⚠    OFF <088>};
+            };
+        };
+        #if {"$caption[tab]" == "bot" && "$caption[style]" != "labeled"} {
             #if $bot[paused] {
                 #var bot_string {<088>Bot Status:<DAA><aaa> ⏸ PAUSED ⏸ <088>};
             } {
@@ -826,8 +967,27 @@
             #cat bot_string {\n Kills: $bot[stats][mobs] XP: $temp_xp ($xp_rate_str/hr)};
         };
 
+        #NOP -- The separate General tab lines (caption+ bot_status, playercheck, loop, bot_stats);
+        #if $bot[paused] {
+            #var caption_toggle[bot_status][string] {<088>Bot Status:<DAA><aaa> ⏸  PAUSED <088>};
+        } {
+            #var caption_toggle[bot_status][string] {Bot Status:<ACA><fff> ▶ RUNNING <088>};
+        };
+        #if $bot[playercheck] {
+            #var caption_toggle[playercheck][string] {<088>Playercheck:<dfc> ✔    ACTIVE <088>};
+        } {
+            #var caption_toggle[playercheck][string] {<088>Playercheck:<eab> ⚠    OFF <088>};
+        };
+        #if $bot[loop] {
+            #var caption_toggle[loop][string] {<088>Loop:<dfc> ✔    ON <088>};
+        } {
+            #var caption_toggle[loop][string] {<088>Loop:<eab> ✖    OFF <088>};
+        };
+        #var caption_toggle[bot_stats][string] {Path: $bot_current_room/$bot_total_rooms ($bot_progress% in $xp_time_str)\n Kills: $bot[stats][mobs] XP: $temp_xp ($xp_rate_str/hr)};
+
     } {
         #var bot_string {<ccc>Bot: <fff>OFF<088>};
+        #var caption_toggle[bot_status][string] {<088>Bot Status:<eab> ✖    OFF <088>};
         .xp_caption;
     };
 

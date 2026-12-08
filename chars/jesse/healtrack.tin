@@ -1,46 +1,90 @@
-#NOP -- healtrack: adds up the plus and minus line the game prints each round;
-#NOP -- (<<< HP: +27 >>> : === SP: 0 === : <<< NP: +281 >>>) and works out what the heals give.;
+#NOP -- healtrack: reads the plus and minus line the game prints each round;
+#NOP -- (<<< HP: +27 >>> : === SP: 0 === : <<< NP: +281 >>>) and works out what each heal gives.;
 #NOP -- It only reads lines and variables, it never sends anything to the game.;
-#NOP -- healtrack shows the report, healtrack reset starts again.;
 #NOP --;
-#NOP -- How a heal gets its number: each round is tagged with the heals seen since the last plus and;
-#NOP -- minus line. A round with no heals is a plain round, kept apart for combat and out of combat.;
-#NOP -- A round with just one heal, minus the average plain round, is what that heal gave.;
-#NOP -- Rounds with two or more heals still count as procs but are left out of the numbers.;
+#NOP -- It starts when the file loads and runs all session. healtrack shows the report, healtrack reset;
+#NOP -- clears it and keeps going. healtrack start <min> clears it and runs for that many minutes, then stops;
+#NOP -- and shows the report. healtrack stop stops it, healtrack reset starts it again.;
+#NOP --;
+#NOP -- Each line is tagged with the heals seen since the line before (a heal lands in the next line).;
+#NOP -- Lines with the same sources, state and near-max flags are added into one bucket: the line count, the;
+#NOP -- HP/SP/NP sums and each source's total count. The fit is linear, so this gives the same numbers as;
+#NOP -- fitting every line, and the buckets only grow with new mixes of sources, a few dozen, not with time.;
+#NOP -- The report fits every heal at once: a heal's number is what rounds with it give over a round;
+#NOP -- without it, after taking off the other heals in those rounds. Rounds with no heal give the plain round,;
+#NOP -- kept apart for combat and out of combat. Damage taken isn't shown by the game, so in combat it;
+#NOP -- averages out over the rounds, more rounds give better numbers.;
+#NOP --;
+#NOP -- A gain is cut off at max, even partway through a round, so a line that ends near max is left out of;
+#NOP -- that stat: NP within ht_np_margin, SP within ht_sp_margin. A line with an absorb is only kept for NP;
+#NOP -- when NP was more than ht_abs_room per corpse under max right before the batch, more than one gives.;
+#NOP -- The plus and minus line is what's counted. MIP current and max are only read to see that.;
+#NOP -- HP can go over max, so HP rows are always kept.;
 #NOP --;
 #NOP -- Corpses: the absorb line comes right after the Taken line with the size gauge, ~(--|--) or ~[*****].;
 #NOP -- The Taken line belongs to corpsemanager, so it is read back from the scrollback, not matched.;
-#NOP -- The NP from absorbing goes to that size, rounds with mixed sizes go to mixed.;
+#NOP -- A corpse absorbed off the floor has no Taken line, its size shows as room.;
+#NOP -- The plus and minus line is the change in that one round, and the game only prints it in combat.;
+#NOP -- An absorb with a line within 3 seconds goes in the fit with that line. With no line (out of combat);
+#NOP -- the NP is read from MIP: before the first absorb and 3 seconds later. Nothing else moves NP then.;
+#NOP -- If NP is at max after, the gain may be cut off, so it's left out.;
 #NOP --;
+#NOP -- Death saves (Death's Favor) are counted by common/guilds/necromancer/3kdb.tin in dsave[total].;
+#NOP -- Their NP cost is exact, so it's added back to the row's NP and shown on its own.;
 #NOP -- Lines that istats (common/eq/item_tracker.tin) already matches are not matched again. Their;
 #NOP -- itemTracker counters are read instead, see ht_items.;
 
 #class {jesse_healtrack} {kill};
 #class {jesse_healtrack} {open};
 
-#NOP -- itemTracker counters to watch: item, counter name, the tag it gives;
+#NOP -- itemTracker counters to watch: item, counter name, the source name it gives.;
+#NOP -- The headband fires on each hit you take, about 3 a round, so its number is mostly the damage of a hit.;
+#NOP -- Keeping it in the fit takes that damage out of the other heals' numbers;
 #var ht_items {
     {1} {{item} {rolm} {key} {phoenix heal} {tag} {phoenix}}
     {2} {{item} {rolm} {key} {skull siphon} {tag} {siphon}}
     {3} {{item} {guyahi's amulet} {key} {heal} {tag} {amulet}}
     {4} {{item} {Ring of Spite - Obsidian Stone} {key} {Lifesteal} {tag} {lifesteal}}
+    {5} {{item} {zelligar's headband} {key} {heal} {tag} {headband}}
+    {6} {{item} {adamantite bracers} {key} {hp heal} {tag} {bracers}}
+    {7} {{item} {Helmet of Aeonos} {key} {heal} {tag} {aeonos}}
 };
+
+#NOP -- Most buckets kept. Lines with a mix of heals not seen before are only added to the totals after that;
+#var ht_max_buckets 600;
+#var ht_np_margin 100;
+#var ht_sp_margin 200;
+#var ht_abs_room 5000;
+#var ht_min_plain 5;
 
 #alias {.ht_reset} {
     #var ht_loaded 1;
-    #var ht {};
+    #var ht {
+        {lines} {0}
+        {corpses} {0}
+        {hp} {{gain} {0} {loss} {0}}
+        {sp} {{gain} {0} {loss} {0}}
+        {np} {{gain} {0} {loss} {0}}
+        {capped} {{sp} {0} {np} {0}}
+        {ds} {{n} {0} {np} {0} {max} {0}}
+        {regen} {{n} {0} {pos} {0} {sum} {0}}
+        {plain} {{idle} {0} {combat} {0}}
+        {procs} {}
+        {skipped} {0}
+        {cmip} {{capped} {0} {sz} {}}
+    };
+    #var ht_b {};
+    #var ht_nb 0;
     #format {ht[start]} {%T};
     #var ht_tags {};
-    #var ht_abs {{n} {0} {sizes} {} {wait} {0}};
-    #if {&mip[round]} {
-        #var ht_round $mip[round];
-    } {
-        #var ht_round 0;
-    };
+    #undelay {ht_abs_wait};
+    #var ht_abs {{n} {0} {sizes} {}};
     #foreach {*ht_items[]} {ht_i} {
         .ht_item_count $ht_i;
         #var {ht_item_last[$ht_i]} {$ht_c};
     };
+    .ht_ds_now;
+    #var ht_ds_last {$ht_ds};
 };
 
 #NOP -- Puts the current itemTracker count for ht_items entry %1 in ht_c;
@@ -51,48 +95,146 @@
     };
 };
 
+#NOP -- Puts the death save count and NP so far in ht_ds;
+#alias {.ht_ds_now} {
+    #var ht_ds {{n} {0} {np} {0}};
+    #if {&dsave[total][count]} {
+        #var {ht_ds[n]} {$dsave[total][count]};
+        #var {ht_ds[np]} {$dsave[total][np]};
+    };
+};
+
+#NOP -- .ht_tag <source> [count]: a heal seen since the last line;
 #alias {.ht_tag} {
-    #var {ht_tags[%1]} {1};
+    #if {$ht_on == 1} {
+        #var ht_tn 1;
+        #if {"%2" != ""} {
+            #var ht_tn %2;
+        };
+        #math {ht_tags[%1]} {$ht_tags[%1] + $ht_tn};
+    };
 };
 
 #NOP -- The plus and minus line;
 #action {{^(?:<<<|>>>|===) HP: ([+-]?\d+) (?:<<<|>>>|===) : (?:<<<|>>>|===) SP: ([+-]?\d+) (?:<<<|>>>|===) : (?:<<<|>>>|===) NP: ([+-]?\d+) (?:<<<|>>>|===)$}} {
-    .ht_line {%2} {%3} {%4};
+    #if {$ht_on == 1} {
+        .ht_line {%2} {%3} {%4};
+    };
 };
 
 #alias {.ht_line} {
     #format ht_h {%d} {%1};
     #format ht_s {%d} {%2};
     #format ht_n {%d} {%3};
+    #NOP -- MIP's round number doesn't move every round, so combat is read from incombat;
+    #var ht_state idle;
+    #if {"$incombat" == "1"} {
+        #var ht_state combat;
+    };
+    #foreach {*ht_items[]} {ht_i} {
+        .ht_item_count $ht_i;
+        #math ht_d {$ht_c - $ht_item_last[$ht_i]};
+        #if {$ht_d > 0} {
+            .ht_tag $ht_items[$ht_i][tag] $ht_d;
+        };
+        #var {ht_item_last[$ht_i]} {$ht_c};
+    };
+    #NOP -- Death saves: count them, and add their exact NP cost back so it doesn't count against the rest;
+    .ht_ds_now;
+    #math ht_dn {$ht_ds[n] - $ht_ds_last[n]};
+    #math ht_dnp {$ht_ds[np] - $ht_ds_last[np]};
+    #var ht_ds_last {$ht_ds};
+    #NOP -- The necro file was read again and dsave started over, so only take the new starting point;
+    #if {$ht_dn <= 0 || $ht_dnp < 0} {
+        #var ht_dn 0;
+        #var ht_dnp 0;
+    };
+    #if {$ht_dn > 0} {
+        .ht_tag deathsave $ht_dn;
+        #math {ht[ds][n]} {$ht[ds][n] + $ht_dn};
+        #math {ht[ds][np]} {$ht[ds][np] + $ht_dnp};
+        #if {$ht_dnp > $ht[ds][max]} {
+            #var {ht[ds][max]} {$ht_dnp};
+        };
+    };
+    #math ht_nfit {$ht_n + $ht_dnp};
+    #NOP -- Near max after the line, so a gain may have been cut off;
+    #var ht_cs 0;
+    #var ht_cn 0;
+    #if {&my[sp][max]} {
+        #if {$my[sp][current] > $my[sp][max] - $ht_sp_margin} {
+            #var ht_cs 1;
+        };
+    };
+    #if {&my[gp1][max]} {
+        #if {$my[gp1][current] > $my[gp1][max] - $ht_np_margin} {
+            #var ht_cn 1;
+        };
+        #if {$ht_abs[n] > 0} {
+            #math ht_room {$my[gp1][max] - $ht_abs[np0]};
+            #if {$ht_room < $ht_abs_room * $ht_abs[n]} {
+                #var ht_cn 1;
+            };
+        };
+    };
+    #NOP -- Corpses absorbed since the last line, one source per size;
+    #if {$ht_abs[n] > 0} {
+        #undelay {ht_abs_wait};
+        #foreach {*ht_abs[sizes][]} {ht_t} {
+            .ht_tag {corpse$ht_t} {$ht_abs[sizes][$ht_t]};
+        };
+        #math {ht[corpses]} {$ht[corpses] + $ht_abs[n]};
+    };
+    #var ht_abs {{n} {0} {sizes} {}};
     #math {ht[lines]} {$ht[lines] + 1};
     .ht_add {hp} $ht_h;
     .ht_add {sp} $ht_s;
     .ht_add {np} $ht_n;
-    #NOP -- A combat round went by since the last line;
-    #var ht_state idle;
-    #if {&mip[round]} {
-        #if {$mip[round] != $ht_round} {
-            #var ht_state combat;
-        };
-        #var ht_round $mip[round];
+    #math {ht[capped][sp]} {$ht[capped][sp] + $ht_cs};
+    #math {ht[capped][np]} {$ht[capped][np] + $ht_cn};
+    #format ht_time {%t} {%H:%M:%S};
+    #NOP -- Procs, plain rounds and the NP regen seen in plain rounds not at max;
+    #foreach {*ht_tags[]} {ht_t} {
+        #math {ht[procs][$ht_t]} {$ht[procs][$ht_t] + $ht_tags[$ht_t]};
     };
-    #foreach {*ht_items[]} {ht_i} {
-        .ht_item_count $ht_i;
-        #if {$ht_c > $ht_item_last[$ht_i]} {
-            .ht_tag $ht_items[$ht_i][tag];
+    #if {&ht_tags[] == 0} {
+        #math {ht[plain][$ht_state]} {$ht[plain][$ht_state] + 1};
+        #if {$ht_cn == 0} {
+            #math {ht[regen][n]} {$ht[regen][n] + 1};
+            #if {$ht_n > 0} {
+                #math {ht[regen][pos]} {$ht[regen][pos] + 1};
+                #math {ht[regen][sum]} {$ht[regen][sum] + $ht_n};
+            };
         };
-        #var {ht_item_last[$ht_i]} {$ht_c};
     };
-    #NOP -- A round with corpses being absorbed is neither a plain round nor a heal round;
-    #if {$ht_abs[n] > 0} {
-        .ht_absorb_line;
+    #NOP -- The bucket key: state, near-max flags, then each source seen (table keys come sorted);
+    #var ht_key {${ht_state}_${ht_cs}_${ht_cn}};
+    #foreach {*ht_tags[]} {ht_t} {
+        #var ht_key {${ht_key}_${ht_t}};
+    };
+    #if {!&ht_b[$ht_key][w]} {
+        #if {$ht_nb < $ht_max_buckets} {
+            #math ht_nb {$ht_nb + 1};
+            #var {ht_b[$ht_key]} {{st} {$ht_state} {cs} {$ht_cs} {cn} {$ht_cn} {w} {0} {h} {0} {s} {0} {n} {0}};
+            #foreach {*ht_tags[]} {ht_t} {
+                #var {ht_b[$ht_key][t][$ht_t]} {0};
+            };
+        };
+    };
+    #if {&ht_b[$ht_key][w]} {
+        #math {ht_b[$ht_key][w]} {$ht_b[$ht_key][w] + 1};
+        #math {ht_b[$ht_key][h]} {$ht_b[$ht_key][h] + $ht_h};
+        #math {ht_b[$ht_key][s]} {$ht_b[$ht_key][s] + $ht_s};
+        #math {ht_b[$ht_key][n]} {$ht_b[$ht_key][n] + $ht_nfit};
+        #foreach {*ht_tags[]} {ht_t} {
+            #math {ht_b[$ht_key][t][$ht_t]} {$ht_b[$ht_key][t][$ht_t] + $ht_tags[$ht_t]};
+        };
     } {
-        #if {&ht_tags[] == 0} {
-            .ht_bucket {base} {$ht_state};
-        } {
-            .ht_sources;
-        };
+        #math {ht[skipped]} {$ht[skipped] + 1};
     };
+    .ht_best {hp} $ht_h;
+    .ht_best {sp} $ht_s;
+    .ht_best {np} $ht_n;
     #var ht_tags {};
 };
 
@@ -105,85 +247,69 @@
     };
 };
 
-#NOP -- Adds this line to ht[%1][%2];
-#alias {.ht_bucket} {
-    #math {ht[%1][%2][n]} {$ht[%1][%2][n] + 1};
-    #math {ht[%1][%2][hp]} {$ht[%1][%2][hp] + $ht_h};
-    #math {ht[%1][%2][sp]} {$ht[%1][%2][sp] + $ht_s};
-    #math {ht[%1][%2][np]} {$ht[%1][%2][np] + $ht_n};
+#NOP -- Best single round for stat %1: the gain, when, and what fired that round;
+#alias {.ht_best} {
+    #var ht_bv 0;
+    #if {&ht[best][%1][v]} {
+        #var ht_bv $ht[best][%1][v];
+    };
+    #if {%2 > 0 && %2 > $ht_bv} {
+        #var {ht[best][%1]} {{v} {%2} {time} {$ht_time} {state} {$ht_state}};
+        #var {ht[best][%1][t]} {$ht_tags};
+    };
 };
 
-#alias {.ht_sources} {
-    #foreach {*ht_tags[]} {ht_t} {
-        #math {ht[src][$ht_t][procs]} {$ht[src][$ht_t][procs] + 1};
-    };
-    #if {&ht_tags[] == 1} {
-        #foreach {*ht_tags[]} {ht_t} {
-            #var ht_bh 0;
-            #var ht_bs 0;
-            #var ht_bn 0;
-            #if {$ht[base][$ht_state][n] > 0} {
-                #math ht_bh {$ht[base][$ht_state][hp] * 1.0 / $ht[base][$ht_state][n]};
-                #math ht_bs {$ht[base][$ht_state][sp] * 1.0 / $ht[base][$ht_state][n]};
-                #math ht_bn {$ht[base][$ht_state][np] * 1.0 / $ht[base][$ht_state][n]};
-            };
-            #math {ht[src][$ht_t][n]} {$ht[src][$ht_t][n] + 1};
-            #math {ht[src][$ht_t][hp]} {$ht[src][$ht_t][hp] + $ht_h - $ht_bh};
-            #math {ht[src][$ht_t][sp]} {$ht[src][$ht_t][sp] + $ht_s - $ht_bs};
-            #math {ht[src][$ht_t][np]} {$ht[src][$ht_t][np] + $ht_n - $ht_bn};
+#NOP -- Absorb: find the Taken line just above in the scrollback and read its size gauge;
+#action {^You chant softly, casting your own soul over the fallen.$} {
+    #if {$ht_on == 1} {
+        #NOP -- The first absorb of a batch: NP now, and wait for a line;
+        #if {$ht_abs[n] == 0} {
+            #var {ht_abs[np0]} {$my[gp1][current]};
+            #delay {ht_abs_wait} {.ht_abs_mip} {3};
         };
+        #math {ht_abs[n]} {$ht_abs[n] + 1};
+        #var ht_gauge room;
+        #buffer get {ht_buf} {-4} {-1};
+        #foreach {*ht_buf[]} {ht_i} {
+            #regex {$ht_buf[$ht_i]} {{[\(\[]([-|*]{5})[\)\]] .*: Taken\.}} {
+                #var ht_gauge {&2};
+            };
+        };
+        #NOP -- The gauge has * and |, which can't be a table key, so the key is its rank;
+        .ht_size_rank {$ht_gauge};
+        #var {ht[size_label][$ht_rank]} {$ht_gauge};
+        #math {ht_abs[sizes][$ht_rank]} {$ht_abs[sizes][$ht_rank] + 1};
     };
 };
 
-#NOP -- Absorbed corpses waiting for their NP. The NP can land a line late, so a line with no NP gain;
-#NOP -- waits once more before the batch is dropped;
-#alias {.ht_absorb_line} {
-    #if {$ht_n <= 0 && $ht_abs[wait] < 1} {
-        #math {ht_abs[wait]} {$ht_abs[wait] + 1};
-    } {
-        #if {$ht_n > 0} {
+#NOP -- No line came after an absorb (out of combat), so the NP is read from MIP;
+#alias {.ht_abs_mip} {
+    #if {$ht_on == 1 && $ht_abs[n] > 0} {
+        #math ht_gain {$my[gp1][current] - $ht_abs[np0]};
+        #math {ht[corpses]} {$ht[corpses] + $ht_abs[n]};
+        #math ht_room {$my[gp1][max] - $ht_abs[np0]};
+        #if {$my[gp1][current] > $my[gp1][max] - $ht_np_margin || $ht_room < $ht_abs_room * $ht_abs[n]} {
+            #math {ht[cmip][capped]} {$ht[cmip][capped] + $ht_abs[n]};
+        } {
+            #NOP -- One size: NP per corpse of that size. Mixed sizes can't be split;
             #var ht_size mixed;
             #if {&ht_abs[sizes][] == 1} {
                 #foreach {*ht_abs[sizes][]} {ht_t} {
                     #var ht_size $ht_t;
                 };
             };
-            #math {ht[corpse][$ht_size][n]} {$ht[corpse][$ht_size][n] + $ht_abs[n]};
-            #math {ht[corpse][$ht_size][hp]} {$ht[corpse][$ht_size][hp] + $ht_h};
-            #math {ht[corpse][$ht_size][sp]} {$ht[corpse][$ht_size][sp] + $ht_s};
-            #math {ht[corpse][$ht_size][np]} {$ht[corpse][$ht_size][np] + $ht_n};
-            #math {ht[corpse][all][n]} {$ht[corpse][all][n] + $ht_abs[n]};
-            #math {ht[corpse][all][hp]} {$ht[corpse][all][hp] + $ht_h};
-            #math {ht[corpse][all][sp]} {$ht[corpse][all][sp] + $ht_s};
-            #math {ht[corpse][all][np]} {$ht[corpse][all][np] + $ht_n};
-        } {
-            #math {ht[corpse][lost]} {$ht[corpse][lost] + $ht_abs[n]};
-        };
-        #var ht_abs {{n} {0} {sizes} {} {wait} {0}};
-    };
-};
-
-#NOP -- Absorb: find the Taken line just above in the scrollback and read its size gauge;
-#action {^You chant softly, casting your own soul over the fallen.$} {
-    #math {ht_abs[n]} {$ht_abs[n] + 1};
-    #var ht_gauge unknown;
-    #buffer get {ht_buf} {-4} {-1};
-    #foreach {*ht_buf[]} {ht_i} {
-        #regex {$ht_buf[$ht_i]} {{[\(\[]([-|*]{5})[\)\]] .*: Taken\.}} {
-            #var ht_gauge {&2};
+            #math {ht[cmip][sz][$ht_size][n]} {$ht[cmip][sz][$ht_size][n] + $ht_abs[n]};
+            #math {ht[cmip][sz][$ht_size][np]} {$ht[cmip][sz][$ht_size][np] + $ht_gain};
         };
     };
-    .ht_size_rank {$ht_gauge};
-    #var {ht_abs[sizes][$ht_rank]} {1};
-    #var {ht[size_label][$ht_rank]} {$ht_gauge};
+    #var ht_abs {{n} {0} {sizes} {}};
 };
 
-#NOP -- Puts a sort key for gauge %1 in ht_rank: |---- is 01 up to ----| as 05, then the stars 06 to 10;
+#NOP -- Puts a sort key for gauge %1 in ht_rank: room is 00, |---- is 01 up to ----| as 05, then the stars 06 to 10;
 #alias {.ht_size_rank} {
-    #var ht_rank 99;
+    #var ht_rank 0;
     #var ht_g {%1};
-    #if {"$ht_g" != "unknown"} {
-        #var ht_rank 0;
+    #if {"$ht_g" != "room"} {
         #var ht_stars 0;
         #parse {$ht_g} {ht_ch} {
             #if {"$ht_ch" == "*"} {
@@ -208,12 +334,8 @@
     };
 };
 
-#NOP -- Dream, from your undead or your own cast;
+#NOP -- Dream, from your undead or your own cast. Every dream prints one of these, then one body line below;
 #action {{^.*(A shimmering field of soothing darkness engulfs your soul|You reach into the powers of the night and revive yourself|A bolt of lightning strikes through you, charging your soul|The powers of the negative material plane revive your soul|The mystical powers of darkness heed your call for restoration)\.$}} {
-    .ht_tag dream;
-};
-
-#action {{^(Bloody wounds stitch themselves closed|Shards of bone combine to help make you whole again|Cracked bones join again, becoming whole|Broken bones mesh together once again|Tendons come together, strengthening your body|Grisly bruises lighten and fade away|In great pleasure, you feel your body heal itself|With great pleasure, you feel your body heal itself|Ripped flesh closes upon itself|Shredded entrails pull themselves back into your abdomen|Relief spreads through your healing body|Blood, once again, flows through your body)\.$}} {
     .ht_tag dream;
 };
 
@@ -222,6 +344,7 @@
     .ht_tag phoenix;
 };
 
+#NOP -- The glow line isn't the NP regen (that comes most rounds with no line), it's kept to see what it gives;
 #action {{^The grimoire glows, (dark ambitions|malevolent thoughts|sinister desires|evil impulses) stir within you\.$}} {
     .ht_tag grimoire;
 };
@@ -232,6 +355,45 @@
 
 #action {^Freeway licks your hand and a warm surge fills you.$} {
     .ht_tag freeway;
+};
+
+#alias {healtrack} {
+    #if {"%1" == "reset"} {
+        #undelay {ht_timer};
+        .ht_reset;
+        #var ht_on 1;
+        #echo {<ccf>healtrack:<088> cleared, tracking until healtrack stop};
+    };
+    #elseif {"%1" == "start"} {
+        #format ht_mins_set {%d} {%2};
+        #if {$ht_mins_set < 1} {
+            #echo {<ccf>healtrack:<088> healtrack start <minutes>, or healtrack reset to track with no end};
+        } {
+            .ht_reset;
+            #var ht_on 1;
+            #math ht_secs_set {$ht_mins_set * 60};
+            #delay {ht_timer} {.ht_finish {the time is up}} {$ht_secs_set};
+            #echo {<ccf>healtrack:<088> cleared, tracking for $ht_mins_set min};
+        };
+    };
+    #elseif {"%1" == "stop"} {
+        #if {$ht_on == 1} {
+            .ht_finish {stopped};
+        } {
+            #echo {<ccf>healtrack:<088> not running. healtrack reset starts it again};
+        };
+    };
+    #else {
+        .ht_report;
+    };
+};
+
+#alias {.ht_finish} {
+    #var ht_on 0;
+    #undelay {ht_timer};
+    #format {ht[end]} {%T};
+    #echo {<ccf>healtrack:<088> done, %1};
+    .ht_report;
 };
 
 #NOP -- Report helpers. .ht_avg <sum> <count> puts the rounded average, signed, in ht_out;
@@ -251,22 +413,136 @@
     #format ht_out {%d} {$ht_out};
 };
 
-#alias {healtrack} {
-    #if {"%1" == "reset"} {
-        .ht_reset;
-        #echo {<ccf>healtrack:<088> reset};
-    } {
-        .ht_report;
+#NOP -- Is bucket %1 used for stat %2 (h, s or n)? Puts 1 or 0 in ht_use;
+#alias {.ht_use} {
+    #var ht_use 1;
+    #if {"%2" == "s" && $ht_b[%1][cs] == 1} {
+        #var ht_use 0;
+    };
+    #if {"%2" == "n" && $ht_b[%1][cn] == 1} {
+        #var ht_use 0;
     };
 };
 
+#NOP -- Fits stat %1 (h, s or n): ht_fit[base][<state>] and ht_fit[src][<source>], a few passes.;
+#NOP -- Each bucket counts as w lines with the sum of their values and each source's total count. The plain round comes from real plain;
+#NOP -- rounds when there are ht_min_plain of them (that state, else both states), so a fight where every;
+#NOP -- round has a heal can't push it around. With too few plain rounds it is assumed: 0 HP and SP (a hit;
+#NOP -- shows as headband/hit) and the NP regen seen, since it can't be told apart from heals in every round.;
+#NOP -- Death saves stay at 0 NP, their exact cost is added back already;
+#alias {.ht_fit} {
+    #var ht_fit {};
+    #foreach {*ht[procs][]} {ht_t} {
+        #var {ht_fit[src][$ht_t]} {0};
+    };
+    #var ht_pb {{idle} {{w} {0} {v} {0}} {combat} {{w} {0} {v} {0}} {all} {{w} {0} {v} {0}}};
+    #foreach {*ht_b[]} {ht_r} {
+        #if {&ht_b[$ht_r][t][] == 0} {
+            .ht_use $ht_r %1;
+            #if {$ht_use} {
+                #math {ht_pb[$ht_b[$ht_r][st]][w]} {$ht_pb[$ht_b[$ht_r][st]][w] + $ht_b[$ht_r][w]};
+                #math {ht_pb[$ht_b[$ht_r][st]][v]} {$ht_pb[$ht_b[$ht_r][st]][v] + $ht_b[$ht_r][%1]};
+                #math {ht_pb[all][w]} {$ht_pb[all][w] + $ht_b[$ht_r][w]};
+                #math {ht_pb[all][v]} {$ht_pb[all][v] + $ht_b[$ht_r][%1]};
+            };
+        };
+    };
+    #var ht_fixed {};
+    #foreach {idle;combat} {ht_k} {
+        #if {$ht_pb[$ht_k][w] >= $ht_min_plain} {
+            #math {ht_fit[base][$ht_k]} {$ht_pb[$ht_k][v] * 1.0 / $ht_pb[$ht_k][w]};
+            #var {ht_fixed[$ht_k]} {1};
+        };
+        #elseif {$ht_pb[all][w] >= $ht_min_plain} {
+            #math {ht_fit[base][$ht_k]} {$ht_pb[all][v] * 1.0 / $ht_pb[all][w]};
+            #var {ht_fixed[$ht_k]} {1};
+        };
+        #else {
+            #var {ht_fit[base][$ht_k]} {0};
+            #if {"%1" == "n" && $ht[regen][n] > 0} {
+                #math {ht_fit[base][$ht_k]} {$ht[regen][sum] * 1.0 / $ht[regen][n]};
+            };
+            #var {ht_fixed[$ht_k]} {1};
+            #var {ht_assumed[$ht_k]} {1};
+        };
+    };
+    #loop 1 6 ht_pass {
+        #foreach {idle;combat} {ht_k} {
+            #if {&ht_fixed[$ht_k]} {
+                #continue;
+            };
+            #var ht_sum 0;
+            #var ht_cnt 0;
+            #foreach {*ht_b[]} {ht_r} {
+                #if {"$ht_b[$ht_r][st]" == "$ht_k"} {
+                    .ht_use $ht_r %1;
+                    #if {$ht_use} {
+                        #var ht_res $ht_b[$ht_r][%1];
+                        #foreach {*ht_b[$ht_r][t][]} {ht_t} {
+                            #math ht_res {$ht_res - $ht_fit[src][$ht_t] * $ht_b[$ht_r][t][$ht_t]};
+                        };
+                        #math ht_sum {$ht_sum + $ht_res};
+                        #math ht_cnt {$ht_cnt + $ht_b[$ht_r][w]};
+                    };
+                };
+            };
+            #var {ht_fit[base][$ht_k]} {0};
+            #if {$ht_cnt > 0} {
+                #math {ht_fit[base][$ht_k]} {$ht_sum * 1.0 / $ht_cnt};
+            };
+        };
+        #foreach {*ht[procs][]} {ht_s1} {
+            #if {"%1" == "n" && "$ht_s1" == "deathsave"} {
+                #continue;
+            };
+            #var ht_sum 0;
+            #var ht_cnt 0;
+            #foreach {*ht_b[]} {ht_r} {
+                #if {&ht_b[$ht_r][t][$ht_s1]} {
+                    .ht_use $ht_r %1;
+                    #if {$ht_use} {
+                        #var ht_res $ht_b[$ht_r][%1];
+                        #math ht_res {$ht_res - $ht_fit[base][$ht_b[$ht_r][st]] * $ht_b[$ht_r][w]};
+                        #foreach {*ht_b[$ht_r][t][]} {ht_t} {
+                            #if {"$ht_t" != "$ht_s1"} {
+                                #math ht_res {$ht_res - $ht_fit[src][$ht_t] * $ht_b[$ht_r][t][$ht_t]};
+                            };
+                        };
+                        #math ht_sum {$ht_sum + $ht_res};
+                        #math ht_cnt {$ht_cnt + $ht_b[$ht_r][t][$ht_s1]};
+                    };
+                };
+            };
+            #if {$ht_cnt > 0} {
+                #math {ht_fit[src][$ht_s1]} {$ht_sum * 1.0 / $ht_cnt};
+            };
+        };
+    };
+    #var {ht_fits[%1]} {$ht_fit};
+};
+
 #alias {.ht_report} {
+    #if {!&ht[start]} {
+        #echo {<ccf>healtrack:<088> nothing tracked yet. healtrack start [min] to start};
+    } {
+        .ht_report_show;
+    };
+};
+
+#alias {.ht_report_show} {
     #format ht_now {%T};
+    #if {$ht_on != 1 && &ht[end]} {
+        #var ht_now $ht[end];
+    };
     #math ht_secs {$ht_now - $ht[start]};
     #math ht_hours {$ht_secs / 3600.0000};
-    #math ht_mins {$ht_secs / 60};
-    #format ht_mins {%d} {$ht_mins};
-    #echo {<ccf>----  HEAL TRACKER  ----<088>  $ht[lines] lines in $ht_mins min};
+    #math ht_mins {$ht_secs / 60.0};
+    #format ht_mins {%.1f} {$ht_mins};
+    #var ht_run {stopped};
+    #if {$ht_on == 1} {
+        #var ht_run {running};
+    };
+    #echo {<ccf>----  HEAL TRACKER  ----<088>  $ht[lines] rounds in $ht_mins min ($ht_run)};
     #format ht_row {  %-4s %+10s %+10s %+10s %+10s} {} {gained} {lost} {net} {net/hr};
     #echo {<fff>$ht_row<088>};
     #foreach {hp;sp;np} {ht_k} {
@@ -275,55 +551,136 @@
         #format ht_row {  %-4s %+10s %+10s %+10s %+10s} {@ht_upper{$ht_k}} {$ht[$ht_k][gain]} {$ht[$ht_k][loss]} {$ht_net} {$ht_out};
         #echo {$ht_row};
     };
-    #echo {<ccf>Plain rounds (no heal seen), average per line<088>};
-    #foreach {idle;combat} {ht_k} {
-        .ht_avg {$ht[base][$ht_k][hp]} {$ht[base][$ht_k][n]};
-        #var ht_ah $ht_out;
-        .ht_avg {$ht[base][$ht_k][sp]} {$ht[base][$ht_k][n]};
-        #var ht_as $ht_out;
-        .ht_avg {$ht[base][$ht_k][np]} {$ht[base][$ht_k][n]};
-        #format ht_row {  %-8s %+6s lines   HP %+6s  SP %+6s  NP %+6s} {$ht_k} {$ht[base][$ht_k][n]} {$ht_ah} {$ht_as} {$ht_out};
-        #echo {$ht_row};
-    };
-    #echo {<ccf>Heals, extra over a plain round (from rounds with only that heal)<088>};
-    #format ht_row {  %-10s %+6s %+6s %+7s %+7s %+7s} {source} {procs} {alone} {HP} {SP} {NP};
-    #echo {<fff>$ht_row<088>};
-    #foreach {*ht[src][]} {ht_k} {
-        .ht_avg {$ht[src][$ht_k][hp]} {$ht[src][$ht_k][n]};
-        #var ht_ah $ht_out;
-        .ht_avg {$ht[src][$ht_k][sp]} {$ht[src][$ht_k][n]};
-        #var ht_as $ht_out;
-        .ht_avg {$ht[src][$ht_k][np]} {$ht[src][$ht_k][n]};
-        #format ht_row {  %-10s %+6s %+6s %+7s %+7s %+7s} {$ht_k} {$ht[src][$ht_k][procs]} {$ht[src][$ht_k][n]} {$ht_ah} {$ht_as} {$ht_out};
-        #echo {$ht_row};
-    };
-    #echo {<ccf>Corpses absorbed, average per corpse<088>};
-    #format ht_row {  %-10s %+6s %+7s %+7s %+7s} {size} {count} {HP} {SP} {NP};
-    #echo {<fff>$ht_row<088>};
-    #foreach {*ht[corpse][]} {ht_k} {
-        #if {"$ht_k" != "all" && "$ht_k" != "lost"} {
-            .ht_corpse_row {$ht_k};
-        };
-    };
-    #if {&ht[corpse][all]} {
-        .ht_corpse_row {all};
-    };
-    #if {&ht[corpse][lost]} {
-        #echo {  $ht[corpse][lost] absorbed with no NP seen (left out)};
+    #if {$ht[lines] < 1} {
+        #echo {  No rounds yet.};
+    } {
+        .ht_report_fit;
     };
 };
 
-#alias {.ht_corpse_row} {
-    #var ht_label {%1};
-    #if {&ht[size_label][%1]} {
-        #var ht_label {$ht[size_label][%1]};
+#alias {.ht_report_fit} {
+    #var ht_assumed {};
+    .ht_fit h;
+    .ht_fit s;
+    .ht_fit n;
+    #echo {<ccf>Plain rounds (no heal seen), average per round<088>};
+    #format ht_row {  %-8s %+6s  %+7s %+7s %+7s} {} {rounds} {HP} {SP} {NP};
+    #echo {<fff>$ht_row<088>};
+    #foreach {idle;combat} {ht_k} {
+        #format ht_ah {%+d} {$ht_fits[h][base][$ht_k]};
+        #format ht_as {%+d} {$ht_fits[s][base][$ht_k]};
+        #format ht_an {%+d} {$ht_fits[n][base][$ht_k]};
+        #var ht_pn $ht[plain][$ht_k];
+        #NOP -- The game only prints the line in combat, so idle only shows if it ever had a plain round;
+        #if {"$ht_k" == "combat" || $ht_pn > 0} {
+            #var ht_note {};
+            #if {&ht_assumed[$ht_k]} {
+                #var ht_note {assumed, under $ht_min_plain plain rounds};
+            };
+            #format ht_row {  %-8s %+6s  %+7s %+7s %+7s  %s} {$ht_k} {$ht_pn} {$ht_ah} {$ht_as} {$ht_an} {$ht_note};
+            #echo {$ht_row};
+        };
     };
-    .ht_avg {$ht[corpse][%1][hp]} {$ht[corpse][%1][n]};
-    #var ht_ah $ht_out;
-    .ht_avg {$ht[corpse][%1][sp]} {$ht[corpse][%1][n]};
-    #var ht_as $ht_out;
-    .ht_avg {$ht[corpse][%1][np]} {$ht[corpse][%1][n]};
-    #format ht_row {  %-10s %+6s %+7s %+7s %+7s} {$ht_label} {$ht[corpse][%1][n]} {$ht_ah} {$ht_as} {$ht_out};
+    #if {$ht[regen][n] > 0} {
+        #math ht_pct {100 * $ht[regen][pos] / $ht[regen][n]};
+        .ht_avg {$ht[regen][sum]} {$ht[regen][pos]};
+        #echo {  NP regen: $ht_out in $ht_pct%% of plain rounds not at max NP};
+    };
+    #echo {<ccf>Heals, what one gives over a plain round<088>};
+    #format ht_row {  %-12s %+6s %+7s %+7s %+7s} {source} {procs} {HP} {SP} {NP};
+    #echo {<fff>$ht_row<088>};
+    #var ht_procs {$ht[procs]};
+    #foreach {*ht_procs[]} {ht_k} {
+        #if {"$ht_k" != "corpse%*"} {
+            #if {"$ht_k" == "headband"} {
+                .ht_src_row {$ht_k} {headband/hit};
+            } {
+                .ht_src_row {$ht_k} {$ht_k};
+            };
+        };
+    };
+    #if {&ht[procs][headband]} {
+        #echo {  headband/hit fires on each hit you take, so its HP is mostly the damage of one hit};
+    };
+    #if {$ht[ds][n] > 0} {
+        #math ht_dsavg {$ht[ds][np] / $ht[ds][n]};
+        #echo {  Death saves: $ht[ds][n], NP cost $ht[ds][np] (avg $ht_dsavg, most $ht[ds][max]). HP above is per save.};
+    };
+    #echo {<ccf>Corpses absorbed in a fight, per corpse<088>};
+    #var ht_any 0;
+    #foreach {*ht_procs[]} {ht_k} {
+        #if {"$ht_k" == "corpse%*"} {
+            #var ht_any 1;
+            #var ht_lbl {$ht_k};
+            #replace ht_lbl {corpse} {};
+            #if {&ht[size_label][$ht_lbl]} {
+                #var ht_lbl {$ht[size_label][$ht_lbl]};
+            };
+            .ht_src_row {$ht_k} {$ht_lbl};
+        };
+    };
+    #if {!$ht_any} {
+        #echo {  none in a fight yet};
+    };
+    #if {&ht[cmip][sz][]} {
+        #echo {<ccf>Corpses absorbed out of combat, NP per corpse (from MIP)<088>};
+        #format ht_row {  %-12s %+6s %+7s} {size} {count} {NP};
+        #echo {<fff>$ht_row<088>};
+        #foreach {*ht[cmip][sz][]} {ht_k} {
+            #var ht_lbl {$ht_k};
+            #if {&ht[size_label][$ht_k]} {
+                #var ht_lbl {$ht[size_label][$ht_k]};
+            };
+            .ht_avg {$ht[cmip][sz][$ht_k][np]} {$ht[cmip][sz][$ht_k][n]};
+            #format ht_row {  %-12s %+6s %+7s} {$ht_lbl} {$ht[cmip][sz][$ht_k][n]} {$ht_out};
+            #echo {$ht_row};
+        };
+    };
+    #if {$ht[cmip][capped] > 0} {
+        #echo {  $ht[cmip][capped] absorbed out of combat near max NP, left out};
+    };
+    #if {$ht[skipped] > 0} {
+        #echo {  $ht[skipped] rounds with a new mix of heals after $ht_max_buckets buckets are only in the totals};
+    };
+    #if {$ht[capped][np] > 0 || $ht[capped][sp] > 0} {
+        #echo {  Left out near max: NP $ht[capped][np] rounds, SP $ht[capped][sp] rounds. * under 10 procs, rough};
+    };
+    #echo {<ccf>Best single round<088>};
+    #foreach {hp;sp;np} {ht_k} {
+        #if {&ht[best][$ht_k][v]} {
+            #var ht_what {};
+            #foreach {*ht[best][$ht_k][t][]} {ht_t} {
+                #var ht_lbl {$ht_t};
+                #regex {$ht_t} {^corpse%d$} {
+                    #if {&ht[size_label][&1]} {
+                        #var ht_lbl {corpse $ht[size_label][&1]};
+                    };
+                };
+                #if {$ht[best][$ht_k][t][$ht_t] > 1} {
+                    #var ht_what {$ht_what $ht_lbl x$ht[best][$ht_k][t][$ht_t]};
+                } {
+                    #var ht_what {$ht_what $ht_lbl};
+                };
+            };
+            #if {"$ht_what" == ""} {
+                #var ht_what { nothing seen};
+            };
+            #format ht_row {  %-4s %+6s  at %s (%s), with:%s} {@ht_upper{$ht_k}} {+$ht[best][$ht_k][v]} {$ht[best][$ht_k][time]} {$ht[best][$ht_k][state]} {$ht_what};
+            #echo {$ht_row};
+        };
+    };
+};
+
+#NOP -- .ht_src_row <source> <label>: one row of the heal and corpse tables;
+#alias {.ht_src_row} {
+    #format ht_ah {%+d} {$ht_fits[h][src][%1]};
+    #format ht_as {%+d} {$ht_fits[s][src][%1]};
+    #format ht_an {%+d} {$ht_fits[n][src][%1]};
+    #var ht_few {};
+    #if {$ht_procs[%1] < 10} {
+        #var ht_few {*};
+    };
+    #format ht_row {  %-12s %+6s %+7s %+7s %+7s %s} {%2} {$ht_procs[%1]} {$ht_ah} {$ht_as} {$ht_an} {$ht_few};
     #echo {$ht_row};
 };
 
@@ -336,4 +693,5 @@
 #NOP -- Start counting when loaded, but keep what was counted if the file is read again;
 #if {"$ht_loaded" != "1"} {
     .ht_reset;
+    #var ht_on 1;
 };

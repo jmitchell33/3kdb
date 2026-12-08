@@ -9,21 +9,27 @@
 #var cwd $info[SYSTEM][CWD];
 #format user_cap {%n} $user;
 
-#NOP -- Ticker to set incombat variable;
+#NOP -- Ticker to set incombat variable. A round number that changed since the last tick means a fight;
+#NOP -- No combat round from MIP yet (just logged in, no fight so far) means not in combat. The first round;
+#NOP -- seen after login only sets the start (defaults_on clears incombat_last_round), it isn't a new round;
 #ticker check_combat {
-    #NOP -- No combat round from MIP yet (just logged in, no fight so far) means not in combat;
-    #if {&mip[round]} {
-        #if {$mip[round] == $incombat_last_round || $mip[round] == 0} {
-            #var incombat 0
-        } {
-            #var incombat 1;
-            #var bot[walk] 0;
-        };
-    } {
+    #if {!&mip[round]} {
         #var incombat 0;
         #var bot[walk] 0;
     };
-    #var incombat_last_round $mip[round];
+    #elseif {!&{incombat_last_round}} {
+        #var incombat 0;
+    };
+    #elseif {$mip[round] == $incombat_last_round || $mip[round] == 0} {
+        #var incombat 0;
+    };
+    #else {
+        #var incombat 1;
+        #var bot[walk] 0;
+    };
+    #if {&mip[round]} {
+        #var incombat_last_round $mip[round];
+    };
 } {4};
 
 #NOP -- In general...if you're idle >4 minutes gxp cuts off;
@@ -33,6 +39,11 @@
 #NOP -- Load variables from last session and reset all the things;
 #alias {defaults_on} {
     #echo {<fff> CONNECTED TO 3KDB -- UPDATING SCREEN IN 3 seconds...};
+    #NOP -- After ld the client keeps the last fight's round, and the first round after login looked like a;
+    #NOP -- new one (in combat for a tick, so combat checks like illume fired). Start out of combat;
+    #var incombat 0;
+    #unvar incombat_last_round;
+    #unvar mip[round];
     _variable_import;
     .sessionlog_login;
     .roundlog_login;
@@ -217,6 +228,10 @@
     #class global kill;
     #NOP -- Load previous sessions variables;
     #read chars/$user/vars.tin;
+    #NOP -- Coins are my[score][coins] now. An older vars.tin only has my[coins], so start from that;
+    #if {!&my[score][coins] && &my[coins]} {
+        #var my[score][coins] {$my[coins]};
+    };
     #NOP -- the title screen's unpause exit back on your last Section Z pause (common/areas/sectionz.tin);
     .sz_relink;
 

@@ -33,6 +33,13 @@
     };
 } {1};
 
+#nop -- out of turn undead (the forcefield guardian resisted), study one more so the next try can cast;
+#action {You don't have turn undead memorized this cycle.} {
+    #if {!$idle_flag} {
+        envision turn undead;
+    };
+} {1};
+
 #nop -- soulbind;
 #nop -- second line of the cast, because the necro action needs the first one (one action fires per line);
 #action {to do your bidding.  Lightning explodes across the sky as the fallen} {
@@ -101,24 +108,75 @@
     };
 } {1};
 
-#nop -- Duncan's reply to a cdonate3 store: send the next pass, or stop when nothing was stored;
-#action {^Duncan makes a small note in his ledger.$} {
+#nop -- cdonate3 count: every corpse handed over shows as an unkeep line just before store all;
+#action {^You unkeep ~%S a preserved, %*$} {
     #if {"$cdonate_storing" == "1"} {
+        #math cdonate_count[handed] {$cdonate_count[handed] + 1};
+        #list cdonate_load add {@cdonate_rank{%1}};
+    };
+} {1};
+
+#nop -- smart gemino (aliases.tin): the freshness of each half picked up, kept per mob;
+#action {^~%S a preserved, %*reduced corpse of %*: Taken.$} {
+    #if {"$cdonate_storing" == "1"} {
+        #format cd_hname {%l} {%3};
+        #var cd_hrank @cdonate_rank{%1};
+        #math cdonate_half[$cd_hname][$cd_hrank] {$cdonate_half[$cd_hname][$cd_hrank] + 1};
+    };
+} {1};
+
+#nop -- Duncan's reply to a cdonate3 store: add what he credited, then send the next pass or stop.;
+#nop -- He takes small corpses but gives no credit for them, so handed minus credited is the no good count;
+#action {^Duncan says: Thank you for donating %d corpse} {
+    #if {"$cdonate_storing" == "1"} {
+        #math cdonate_count[credited] {$cdonate_count[credited] + %1};
+        .cdonate_learn {%1};
         .cdonate_pass_end;
     };
 } {1};
 
-#action {^Duncan says: But you don't have any corpses!$} {
+#nop -- Duncan's other reply to a store. It gives no number, but the lookup total still goes up by;
+#nop -- about the whole load, so every corpse in this pass counts as credited (kept as an estimate).;
+#nop -- No .cdonate_learn here, since the real split between good and too small is unknown;
+#action {^Duncan says: The guild is extremely pleased!$} {
     #if {"$cdonate_storing" == "1"} {
-        .cdonate_done {nothing left to store after $cdonate_pass passes};
+        #var cd_pk &cdonate_load[];
+        #math cdonate_count[credited] {$cdonate_count[credited] + $cd_pk};
+        #math cdonate_count[est] {$cdonate_count[est] + $cd_pk};
+        .cdonate_pass_end;
     };
 } {1};
 
-#nop -- the total from lookup after cdonate3, sent to party chat;
+#nop -- nothing credited. With corpses handed over they were all too small, so keep going;
+#action {^Duncan says: But you don't have any corpses!$} {
+    #if {"$cdonate_storing" == "1"} {
+        .cdonate_learn {0};
+        .cdonate_pass_end;
+    };
+} {1};
+
+#nop -- lookup: the total before a run is kept (.cdonate_lookup_before in aliases.tin). After cdonate3 the;
+#nop -- total, the change since before and this run's counts go to party chat on one line;
 #action {^Duncan says: You've donated %* more corpses than you have borrowed.} {
-    #if {"$cdonate_lookup" == "1"} {
+    #if {"$cdonate_lookup" == "before"} {
         #var cdonate_lookup 0;
-        ptell Donated to Duncan: %1 more corpses than borrowed;
+        #var cdonate_before {%1};
+    };
+    #elseif {"$cdonate_lookup" == "1"} {
+        #var cdonate_lookup 0;
+        #math cdonate_nogood {$cdonate_count[handed] - $cdonate_count[credited]};
+        #var cdonate_runtext {This run: $cdonate_count[handed] handed in, $cdonate_count[credited] credited, $cdonate_nogood no good (too small)};
+        #if {$cdonate_count[est] > 0} {
+            #var cdonate_runtext {$cdonate_runtext, $cdonate_count[est] credited count is a guess (Duncan said extremely pleased)};
+        };
+        #if {"$cdonate_before" != ""} {
+            #math cdonate_gain {%1 - $cdonate_before};
+            ptell Donated to Duncan: %1 more corpses than borrowed (was $cdonate_before, +$cdonate_gain). $cdonate_runtext;
+        } {
+            ptell Donated to Duncan: %1 more corpses than borrowed. $cdonate_runtext;
+        };
+        #var cdonate_before {};
+        #var cdonate_run 0;
     };
 } {1};
 
@@ -173,7 +231,7 @@
 #NOP - beloch bot;
 #action {^Beloch storms out to do battle!$} {
 	#if {$auto_beloch} {
-		challenge_all;
+		challenge_beloch;
         kill beloch;
         arena_kill_all;
 	};
@@ -185,6 +243,40 @@
 
 #ticker pipe {#if {$pipe && !$idle_flag} {smoke pipe}} 63;
 #ticker pipe2 {#if {$pipe && !$idle_flag} {smoke pipe}} 75;
+
+#NOP -- No coins for contribute: the gp2 reflex (setup_reflex) has Mushroom run con every 2 seconds, and with no coins on you it says so each time.;
+#NOP -- The first one says so here and starts a bank trip to withdraw up to coin_keep (heartbeat.tin).;
+#NOP -- The rest, and Mushroom's lines before them, are hidden until coins are back.;
+#NOP -- With a bot running, the heartbeat takes the trip once the fight is over, like the other trips.;
+#NOP -- With no bot it starts one by hand. In party mode or with auto coins off (acoinsoff), it only says so;
+#action {^%sYou do not have %d gold coins to contribute master.} {
+    #line gag;
+    #if {!$jdonate[coin_low]} {
+        #var jdonate[coin_low] 1;
+        #gag {^Mushroom tells you:%s$};
+        #if {!$jdonate[coin_on] || "$jparty_mode" == "1"} {
+            .jdonate_echo {<faa>no coins on you for contribute (auto coins off or party mode), withdraw some.<088>};
+        };
+        #elseif {"$bot[active]" != "1" && "$jdonate[state]" == "idle" && "$gid[state]" == "idle" && @jdonate_coin_ready{}} {
+            .jdonate_now coins;
+        };
+        #elseif {"$bot[active]" != "1"} {
+            .jdonate_echo {<faa>no coins on you for contribute, withdraw some.<088>};
+        };
+    };
+} {1};
+
+#NOP -- Coins again (a contribute went through, or a withdraw): Mushroom's lines show again;
+#action {^You hand %d coins to Mushroom, who then} {
+    #if {$jdonate[coin_low]} {
+        .jdonate_coins_back;
+    };
+} {1};
+#action {^The machine gives you %d coins.$} {
+    #if {$jdonate[coin_low]} {
+        .jdonate_coins_back;
+    };
+} {1};
 
 #NOP -- Touch aegis rune immediately on seeing inductor;
 #act {^-M-_A Colossal Inductor} {touch aegis rune} {1};

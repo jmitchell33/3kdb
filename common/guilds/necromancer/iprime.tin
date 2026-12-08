@@ -163,8 +163,32 @@
     #replace temp { } {;};
     #list scrabble add $temp;
 
-    #delay 1 {invoke prime $ip_type};
-    #math my[necromancer][invoke-prime] {$my[necromancer][invoke-prime] - 1};
+    #NOP -- A fight that ends during the wait would waste the invoke, so don't send it then.;
+    #NOP -- The count only goes down when the invoke is really sent.;
+    #var _ip_fighting $incombat;
+    #delay 1 {
+        #if {$_ip_fighting && !$incombat} {
+            #echo {<ccf>----<088> <fff>IPRIME: the fight ended, invoke not sent<088> <ccf>----<088>};
+            #class invoke_prime kill;
+        } {
+            invoke prime $ip_type;
+            #math my[necromancer][invoke-prime] {$my[necromancer][invoke-prime] - 1};
+        };
+    };
+};
+
+#NOP -- For the strategy: ip_mob_ok is 0 when the mob is too close to dead for a prime to land.;
+#NOP -- A prime takes about 3 rounds from the corpse to the hit. Too close = at or under ip_min_hp,;
+#NOP -- or the last round took off a third of what is left.;
+#var ip_min_hp 15;
+#alias {_ip_mob_check} {
+    #var ip_mob_ok 1;
+    #format _ip_ehp {%d} {$enemy[hp]};
+    #format _ip_drop {%d} {$enemy[hp_change]};
+    #math _ip_soon {3 * $_ip_drop};
+    #if {"$enemy[hp]" == "" || $_ip_ehp <= $ip_min_hp || $_ip_ehp <= $_ip_soon} {
+        #var ip_mob_ok 0;
+    };
 };
 
 #alias {iprime-help} {
@@ -186,6 +210,8 @@
     #echo {  <ccc>A second iprime while one is still waiting for its word is refused.<088>};
     #echo {  <ccc>Invoke prime needs circle 46.<088>};
     #echo {  <ccc>The strategies iprime and iprime1 use your default type.<088>};
+    #echo {  <ccc>They skip it when the mob is nearly dead (15 hp or under, or falling<088>};
+    #echo {  <ccc>fast), and a fight that ends before the invoke doesn't use one up.<088>};
     #echo {<ccf>  ===================================================<088>};
     #echo {};
 };
