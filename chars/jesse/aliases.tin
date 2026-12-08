@@ -276,7 +276,7 @@
         sw;
     };
     #NOP -- a new run: the counts add up over every cdonate3 in it, for one party chat line at the end;
-    #var cdonate_count {{handed}{0}{credited}{0}};
+    #var cdonate_count {{handed}{0}{credited}{0}{est}{0}};
     #var cdonate_run 1;
     #var cdonate_finished 0;
     #var cdonate_glyph 1;
@@ -342,7 +342,7 @@
     #var cdonate_carryfail 0;
     #NOP -- cdonate3 on its own starts a run, after cdonate1 or a retry it adds to the same counts;
     #if {"$cdonate_run" != "1"} {
-        #var cdonate_count {{handed}{0}{credited}{0}};
+        #var cdonate_count {{handed}{0}{credited}{0}{est}{0}};
         #var cdonate_run 1;
     };
     #NOP -- in the prep room 1 sw of Duncan (jdonate[prep] in heartbeat.tin) each load is carried ne to him;
@@ -600,7 +600,11 @@
     #var cdonate_storing 0;
     #var cdonate_finished 1;
     #math cdonate_nogood {$cdonate_count[handed] - $cdonate_count[credited]};
-    #echo {<ceb>cdonate3:<088> %1. $cdonate_count[handed] handed in, $cdonate_count[credited] credited, $cdonate_nogood no good (too small).};
+    #if {$cdonate_count[est] > 0} {
+        #echo {<ceb>cdonate3:<088> %1. $cdonate_count[handed] handed in, $cdonate_count[credited] credited ($cdonate_count[est] of them from extremely pleased, no number given), $cdonate_nogood no good (too small).};
+    } {
+        #echo {<ceb>cdonate3:<088> %1. $cdonate_count[handed] handed in, $cdonate_count[credited] credited, $cdonate_nogood no good (too small).};
+    };
     #NOP -- auto donate checks the prep room floor first and may run cdonate3 again, then calls .cdonate_final;
     #if {"$jdonate[state]" == "storing"} {
         #return;
