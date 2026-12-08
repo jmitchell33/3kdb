@@ -34,8 +34,54 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 	#VAR {mip[refeed]} {0};
 };
 
+#NOP ***** Join MIP lines cut in two *********;
+#NOP -- The game sometimes sends a telnet GA in the middle of a MIP line. tt++ then takes the first half as a;
+#NOP -- whole line, and the second half shows as text (like lls~exa #N/search #N). .mipHold keeps the first;
+#NOP -- half and catches the next line. .mipJoin puts the two back together when they make a whole MIP line.;
+#NOP -- If they don't, each half goes on as it came. mip[nohold] stops a line from being held twice;
+#VAR {mip[nohold]} {0};
+#VAR {mip[held]} {};
+#ALIAS {.mipHold} {
+	#VAR {mip[held]} {%1};
+	#VAR {mip[holdtries]} {3};
+	#LINE GAG;
+	#LINE ONESHOT #ACTION {~%*} {.mipJoin {%%0}} {1};
+};
+
+#NOP -- The GA can leave an empty line before the second half, so an empty line is passed over;
+#ALIAS {.mipJoin} {
+	#LINE GAG;
+	#IF {"%1" == "" && $mip[holdtries] > 0} {
+		#MATH {mip[holdtries]} {$mip[holdtries] - 1};
+		#LINE ONESHOT #ACTION {~%*} {.mipJoin {%%0}} {1};
+		#RETURN;
+	};
+	#VAR {mip[joined]} {$mip[held]%1};
+	#VAR {mip[joinok]} {0};
+	#REGEX {$mip[joined]} {^\#K\%$mip[id]{[0-9]{3}}{[A-Z]{3}}{.*}$} {
+		#FORMAT {mip[joinlen]} {%L} {&3};
+		#IF {$mip[joinlen] == &1 - 3} {#VAR {mip[joinok]} {1}};
+	};
+	#VAR {mip[nohold]} {1};
+	#IF {$mip[joinok]} {
+		#SHOWME {$mip[joined]};
+	} {
+		#SHOWME {$mip[held]};
+		#SHOWME {%1};
+	};
+	#VAR {mip[nohold]} {0};
+	#VAR {mip[held]} {};
+};
+
 #ACTION {~{\#K\%$mip[id](.{3})(.{3})(.*)}} {
     #if {"%0" == "%*\e[0m\e[0m%*" && !$mip[refeed]} {.mipRefeed {%0};#return};
+    #NOP -- Shorter than the length the game gave: the rest is coming on the next line;
+    #if {!$mip[nohold] && !$mip[refeed]} {
+        #FORMAT {mip[gotlen]} {%L} {%4};
+        #VAR {mip[wantlen]} {0};
+        #REGEX {%2} {^{[0-9]{3}}$} {#MATH {mip[wantlen]} {&1 - 3}};
+        #if {$mip[gotlen] < $mip[wantlen]} {.mipHold {%0};#return};
+    };
     #if {$mipdebug} {
         #show MIP: %3: %4;
     };
@@ -92,7 +138,9 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 	};
 } {1};
 
+#NOP -- A MIP line too short to have its length and code is always the first half of a cut line;
 #ACTION {{\#K\%$mip[id].*}} {
+	#if {!$mip[nohold] && !$mip[refeed]} {.mipHold {%1};#return};
 	#if {!$mip[refeed]} {.mipRefeed {%1}};
 } {2};
 
