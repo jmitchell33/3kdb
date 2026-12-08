@@ -781,12 +781,32 @@
 		} {
 			#delay {botSlip} {
 				#var bot[walk] 0;
-				#if {!$incombat} {.bot};
+				#var bot[slip][wait] 0;
+				.mapSlipRetry;
 			} {1};
 		};
 	} {
 		mapUndo;
 		#if {&{swalk}} {.swalk_slipped};
+	};
+};
+
+#NOP -- The slip's move again. incombat is only updated every 4 seconds (check_combat, common/config.tin), so it;
+#NOP -- can still be 1 from the last fight while the bot walks on. Then it looks again every second until it is 0.;
+#NOP -- A kill in between starts the bot itself (bot[walk] is 1 then), and those looks also wait out the 4 seconds;
+#NOP -- after a kill (botTickler) so the corpse actions go first. A pause stops it, and after 30 tries bot_ticker's;
+#NOP -- stuck check takes over;
+#alias {.mapSlipRetry} {
+	#if {"$bot[active]" != "1" || "$bot[paused]" == "1" || "$bot[walk]" == "1"} {
+		#return;
+	};
+	#if {!$incombat && ($bot[slip][wait] == 0 || "$botTickler" != "0")} {
+		.bot;
+		#return;
+	};
+	#math bot[slip][wait] {$bot[slip][wait] + 1};
+	#if {$bot[slip][wait] < 30} {
+		#delay {botSlip} {.mapSlipRetry} {1};
 	};
 };
 

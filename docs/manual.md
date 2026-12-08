@@ -904,6 +904,8 @@ If 3kdb has no scripts for the guild you name, only the game swaps and 3kdb says
 - `rounds` is the combat round tracker. Turn it on with `toggle rounds`. It shows your rounds all time, this session, and how many each guild level took. It reads your guild level from `score`, and `recover` checks `score` by itself, for any guild. `rounds note <text>` adds your own line to the log, `rounds check` reads `score` again, and `rounds-help` explains it all. 3kdb also reads `score` (hidden) at every login and return from linkdeath; typing `score` yourself always shows it. It keeps its own count, so nothing that clears `total_rounds` touches it. The count is saved every round to `logs/<your system username>/rounds/`, so a crash or linkdeath loses at most one round.
 - `reset_xp` resets the XP tracker on the data panel.
 - After each kill, 3kdb checks `xp` and `coins` (and `(cstats` for Eternals with `toggle 3kreport` on) to track what the kill gave. `toggle kill_stats` turns those checks off. Kills still count, but the XP tracker, bot stats and `3kReport` show 0 xp and coins earned while it's off. Mages still check `coins`, since their familiar fetches need it. Turning it back on starts counting from your xp at that moment.
+- To keep those checks but not see them, `toggle hide_kill_xp` hides the xp lines, `toggle hide_kill_coins` the coins lines, and `toggle hide_kill_eternal` the Eternal `HP: ... Energy: ... G2L:` line. They're all off to start. Only the checks after a kill are hidden, so an `xp`, `coins` or `(hp` you type still shows.
+- To turn off one kind of tracking but keep the rest, `toggle xp_tracking` stops the `xp` check, `toggle coins_tracking` the `coins` check, and `toggle eternal_tracking` the Eternal `(hp` check. They're all on to start. With one off, the kill still counts and what that check measured shows 0 for the fight. Mages still check `coins`, since their familiar fetches need it. Turning one back on reads the value again first, so nothing from while it was off gets counted as one kill. `toggle 3kreport` is separate: it only stops the Eternal `(cstats` check.
 - `reset_gxp` resets guild experience tracking.
 - `.reps` is the reputation tracker. After a rep message it checks `reps -short` once to see how much changed. `toggle reps` turns that off: nothing is sent or tracked, and the rep messages just show.
 
@@ -1038,13 +1040,14 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 
 | Toggle | Starts | What it does |
 |---|---|---|
-| `3kreport` | on | Eternals: checks (cstats after a kill for the kill report |
+| `3kreport` | on | Eternals: checks (cstats after a kill for the kill report (mob class and damage taken). Only that check, xp_tracking, coins_tracking and eternal_tracking turn off the others |
 | `artifacts` | off | Grabs guild artifacts off the floor (not in Pinnacle) and puts them in your chat window and Discord |
 | `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat |
 | `capsules` | off | Section Z: swallows another blue or orange capsule when one wears off |
 | `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
 | `chatlog_says` | on | Puts people's says in your chat log |
 | `cheflog` | off | Chef logs every dish (ingredients, times, chef progress, and effects when chefeat is on) to logs/cooking.csv (chefauto, chefpick and chefreport read it) |
+| `coins_tracking` | on | Checks coins after each kill for the coins earned in bot stats and 3kReport. Off: no check, coins earned show 0. Mages still check, their familiar fetches need it. Turning it back on checks coins again first |
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
@@ -1059,6 +1062,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `emote_follow` | on | Someone taps your shoulder, you follow and assist them |
 | `emote_heal` | on | Someone gives you the Jesus Christ pose, you hmheal them |
 | `emote_rally` | on | Someone offers you a toke, you rally them |
+| `eternal_tracking` | on | Eternals: checks (hp after each kill for the G2L each fight gave in the kill report. Off: no check, the fight shows 0 G2L. Turning it back on reads G2L again first, so the next kill counts from there |
 | `farmlog` | off | Auto-farming logs every round, harvest and death to logs/farming.csv (farm_learn.py and farmreport read it) |
 | `farmtools` | off | Auto-farming reads the soil every growth round (looks, then the tools for your farming level, goblins from 25) before it pours, and logs the readings when farmlog is on |
 | `farsight_ctell` | off | Eternals: farsight_notify, and ctells your clan too |
@@ -1067,6 +1071,9 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `fracture_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a fracture (grimoire) hour |
 | `go_echo` | on | Says 'here we go!' when go finds the room |
 | `halfchat` | off | Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off |
+| `hide_kill_coins` | off | Only hides the coins lines from the coins check 3kdb sends after each kill. The check still runs, so coins earned are still counted. coins_tracking off stops the check. A coins you type still shows |
+| `hide_kill_eternal` | off | Eternals: only hides the HP/Energy/G2L line from the (hp check 3kdb sends after each kill. The check still runs, so G2L per kill is still counted. eternal_tracking off stops the check. One you type still shows |
+| `hide_kill_xp` | off | Only hides the xp lines from the xp check 3kdb sends after each kill. The check still runs, so xp earned is still counted. xp_tracking off stops the check. An xp you type still shows |
 | `hidecaption` | off | Hides the caption panel under the map, and the map stretches down into its space. With hidemap on too, chat and game text get the full width |
 | `hidemap` | off | Hides the map to give its space to the side panel. go and bots still work |
 | `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
@@ -1089,6 +1096,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `worlddrops` | off | Pauses the bot when a world drop shows up |
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
 | `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |
+| `xp_tracking` | on | Checks xp after each kill for the XP tracker, bot stats and 3kReport. Off: no check, kills still count but xp earned shows 0. Turning it back on reads your xp again first, so xp from while it was off isn't counted |
 
 ### Hide spam (gags)
 

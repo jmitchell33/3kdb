@@ -46,8 +46,15 @@
 
 
 #alias {_update_eternal_gxp} {
+	#NOP -- toggle eternal_tracking off: no (hp after a kill and the fight gave 0 G2L. Turning it on reads it again first;
+	#if {"%1" != "init" && "$toggles[eternal_tracking]" == "0"} {
+		#var my[eternal][gxp][last_fight] 0;
+		#return;
+	};
 	#if {"%1" == "init"} {#var initGxp 1} {#var initGxp 0};
 	#line oneshot #action {{^HP: (\d+)/(\d+)\s+Energy: (\d+)/(\d+)\s+G2L: (\d+)(?:\s+T:(\d+)%)?}} {
+		#NOP -- toggle hide_kill_eternal: hides this line when it is the check after a kill;
+		#if {!$initGxp && "$toggles[hide_kill_eternal]" == "1"} {#line gag};
 		#if $initGxp {
 			#format my[eternal][gxp][current] {%d} {%%6};
 			#var my[eternal][gxp][last] 0;

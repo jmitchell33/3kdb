@@ -35,8 +35,8 @@
             #math bot[stats][mobs] {$bot[stats][mobs] + 1};
         };
 
-        #NOP -- toggle kill_stats off: the kill still counts, but no xp is sent and the fight gave 0 xp;
-        #if {"$toggles[kill_stats]" == "0"}
+        #NOP -- toggle kill_stats or xp_tracking off: the kill still counts, but no xp is sent and the fight gave 0 xp;
+        #if {"$toggles[kill_stats]" == "0" || "$toggles[xp_tracking]" == "0"}
         {
             #var fight_xp 0;
             #if {"$draw[status][active]" == "on"} {#delay 2 {_caption_data_bot}};
@@ -44,6 +44,7 @@
         };
 
         #line oneshot #action {^You have %* total xp.$} {
+            #if {"$toggles[hide_kill_xp]" == "1"} {#line gag};
             #format temp_xp {%d} {%%1};
             #if {$my[xp] > 0 && "$temp_xp" != "$my[xp]"} {
                 #if {$temp_xp > $my[xp]} {
@@ -63,6 +64,7 @@
             };
             #unaction {^You have %* total xp.$};
         };
+        #if {"$toggles[hide_kill_xp]" == "1"} {.kill_xp_hide};
         xp;
         #if {"$draw[status][active]" == "on"} {#delay 2 {_caption_data_bot}};
     };
@@ -70,6 +72,19 @@
     #line oneshot #action {^At this rate you will level in %*} {
         #line gag;
     } {2};
+};
+
+#NOP -- toggle hide_kill_xp: hides the rest of the xp lines from the check after a kill. These lines only;
+#NOP -- show from xp, so the gags go once the lines are in, or after 5 seconds. An xp you type shows as usual;
+#alias {.kill_xp_hide} {
+    #line oneshot #action {^You need %* experience to achieve your next level.$} {#line gag} {5};
+    #line oneshot #action {^You have %* to spend.$} {#line gag} {5};
+    #line oneshot #action {^XP Gain for the last 30 minutes: %*$} {#line gag} {5};
+    #delay {kill_xp_hide} {
+        #unaction {^You need %* experience to achieve your next level.$};
+        #unaction {^You have %* to spend.$};
+        #unaction {^XP Gain for the last 30 minutes: %*$};
+    } {5};
 };
 
 #NOP -- Turning kill_stats back on: take the current xp as the new start, so xp gained while it was off isn't counted;
