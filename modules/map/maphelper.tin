@@ -983,7 +983,23 @@
 #action {^The troll will not let you pass.} {mapUndo};
 
 #NOP Whorehouse;
-#action {^Doh shoves you backwards with a scowl.} {mapUndo};
+#NOP -- Doh lets you in once you have paid him 10000 coins since the last boot. Pay him and go in again.;
+#NOP -- A walking bot sends the move again itself after mapUndo, so enter is only sent for a go or a;
+#NOP -- bot start. Shoved again within 10 seconds of paying means the coins didn't go through, so stop there;
+#action {^Doh shoves you backwards with a scowl.} {
+    #format doh_now {%T};
+    #if {"$doh_paid" != "" && $doh_now - $doh_paid < 10} {
+        mapUndo;
+        #echo {<faa>Doh still won't let you in. Do you have 10000 coins on you?<088>};
+        #return;
+    };
+    #var doh_paid $doh_now;
+    #send {fork over 10000};
+    mapUndo;
+    #if {"$bot[active]" != "1" || "$bot[paused]" == "1"} {
+        enter;
+    };
+};
 #action {^Your feet are mired in the bird poop, you can't seem to move!!} {mapUndo};
 
 #NOP Camazots;
