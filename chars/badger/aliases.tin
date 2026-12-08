@@ -294,8 +294,21 @@
     #gag {^You can't put a lit Orb of Light in something!$};
     #gag {^The food would spoil if stored too long.$};
     #gag {^There are no bag %* here!$};
+    #NOP -- a corpse you carry, once per bag, the bags never take one;
+    #gag {^The corpse is too big.$};
+    #NOP -- .bget_all's drop corpse when get all took none;
+    #gag {^You have no corpse.$};
     #class {bag_gag} {close};
     #delay {bag_gag} {#class {bag_gag} {kill}} {4};
+};
+
+#NOP -- .bget_all: the corpse steps' get all. When two mobs die at once, the first kill's get all takes the;
+#NOP -- second corpse off the floor before its own corpse step can store or blast it, and a corpse you carry;
+#NOP -- never leaves (every bag1 says it is too big). So drop it straight back for the next corpse step;
+#alias {.bget_all} {
+    .bag_gag;
+    get all;
+    drop corpse;
 };
 
 #alias {bag1} {
@@ -1017,7 +1030,8 @@ _mantle_cmd;
     corpsetrig+ .bblast;
     corpsetrig+ .bblast;
     corpsetrig+ divvy;
-    corpsetrig+ getAll;
+    corpsetrig+ .bget_all;
+    corpsetrig+ .bget_all;
     corpsetrig+ crafting;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
@@ -1038,7 +1052,8 @@ _mantle_cmd;
     corpsetrig+ .bblast;
     corpsetrig+ .bblast;
     corpsetrig+ divvy;
-    corpsetrig+ getAll;
+    corpsetrig+ .bget_all;
+    corpsetrig+ .bget_all;
     corpsetrig+ crafting;
     corpsetrig+ szCaps;
     corpsetrig+ szGreenCap;
@@ -1061,7 +1076,8 @@ _mantle_cmd;
     corpsetrig+ .bblast;
     corpsetrig+ .bblast;
     corpsetrig+ divvy;
-    corpsetrig+ getAll;
+    corpsetrig+ .bget_all;
+    corpsetrig+ .bget_all;
     corpsetrig+ crafting;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
@@ -1074,7 +1090,7 @@ _mantle_cmd;
     corpsetrig-on;
 };
 
-#NOP -- corpsetrig for the Celestial Zodiacs: the donates actions, and zsatchel after getAll when you carry the;
+#NOP -- corpsetrig for the Celestial Zodiacs: the donates actions, and zsatchel after .bget_all when you carry the;
 #NOP -- Celestial Satchel of Balance (bagc[satchel], bagcount.tin). bag1 skips the satchel;
 #alias {mycorpsetrig-zodiacs} {
     #var badger_trigset zodiacs;
@@ -1090,7 +1106,8 @@ _mantle_cmd;
     corpsetrig+ .bblast;
     corpsetrig+ .bblast;
     corpsetrig+ divvy;
-    corpsetrig+ getAll;
+    corpsetrig+ .bget_all;
+    corpsetrig+ .bget_all;
     #if {"$bagc[satchel]" == "1"} {
         corpsetrig+ zsatchel;
     };
