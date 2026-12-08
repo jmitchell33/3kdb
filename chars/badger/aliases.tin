@@ -886,6 +886,7 @@ _mantle_cmd;
 #NOP -- (modules/corpsemanager). No freezer: straight to the cooler step. No cooler: nothing past the freezer,;
 #NOP -- so it never picks up a corpse it can't store.;
 #alias {.corpse_cooler} {
+    #var bblast_skip 0;
     #if {"$inventory[freezer]" == "1" && $corpses[freezer] < 50} {
         slab remains;
         #return;
@@ -894,11 +895,27 @@ _mantle_cmd;
         #return;
     };
     #if {$corpses[coffin] >= $corpses[coffin_max] && $corpses[cooler] < 50} {
+        #var bblast_skip 1;
         get corpse;
         #NOP -- .cooler_get_all (modules/corpsemanager) skips this in the Chaos Sewers, a corpse there can hold the black stone;
         .cooler_get_all;
         cooler corpse;
     };
+};
+
+#NOP -- corpsetrig corpse blast step, in place of cBlast2. When .corpse_cooler took the corpse, no blast this kill.;
+#NOP -- A refused corpse (loot still on it) waits in your hands for the empty and retry, and the blast would;
+#NOP -- explode it first. In the Chaos Sewers the retry waits on the black stone check, so it always lost;
+#var bblast_skip 0;
+#NOP -- a corpse dropped for a black stone (modules/corpsemanager) gets blasted on the floor;
+#var cooler_stone_after {cast corpse blast};
+#alias {.bblast} {
+    #if {"$bblast_skip" == "1"} {
+        #var bblast_skip 0;
+        #return;
+    };
+    cast corpse blast;
+    cast corpse blast;
 };
 
 #alias {setup_reflex} {
@@ -993,7 +1010,8 @@ _mantle_cmd;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
-    corpsetrig+ cBlast2;
+    corpsetrig+ .bblast;
+    corpsetrig+ .bblast;
     corpsetrig+ divvy;
     corpsetrig+ getAll;
     corpsetrig+ crafting;
@@ -1013,7 +1031,8 @@ _mantle_cmd;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
-    corpsetrig+ cBlast2;
+    corpsetrig+ .bblast;
+    corpsetrig+ .bblast;
     corpsetrig+ divvy;
     corpsetrig+ getAll;
     corpsetrig+ crafting;
@@ -1035,7 +1054,8 @@ _mantle_cmd;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
-    corpsetrig+ cBlast2;
+    corpsetrig+ .bblast;
+    corpsetrig+ .bblast;
     corpsetrig+ divvy;
     corpsetrig+ getAll;
     corpsetrig+ crafting;
@@ -1063,7 +1083,8 @@ _mantle_cmd;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
-    corpsetrig+ cBlast2;
+    corpsetrig+ .bblast;
+    corpsetrig+ .bblast;
     corpsetrig+ divvy;
     corpsetrig+ getAll;
     #if {"$bagc[satchel]" == "1"} {
@@ -1092,7 +1113,8 @@ _mantle_cmd;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
-    corpsetrig+ cBlast2;
+    corpsetrig+ .bblast;
+    corpsetrig+ .bblast;
     corpsetrig+ divvy;
     corpsetrig+ glance;
     corpsetrig+ delay;
