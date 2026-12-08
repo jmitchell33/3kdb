@@ -90,6 +90,7 @@
     #var bmorg[probed] 0;
     #var bmorg[refused] 0;
     #var bmorg[total] 0;
+    #var bmorg[donated] 0;
     .bmorg_floor_check;
 };
 
@@ -132,7 +133,7 @@
 };
 
 #alias {.bmorg_start} {
-    .bbox_echo {donating the coffin.};
+    .bbox_echo {donating the coffin ($corpses[coffin] corpses).};
     cofscore;
     .bmorg_donate;
 };
@@ -140,6 +141,8 @@
 #NOP -- donate coffin, then see what the Mortician said (morgue_reply, set in corpsemanager);
 #alias {.bmorg_donate} {
     #var morgue_reply {{accepted}{0}{refused}{0}{empty}{0}};
+    #NOP -- every donation adds to the total the trip reports at the end;
+    #math bmorg[donated] {$bmorg[donated] + $corpses[coffin]};
     donate coffin;
     .gid_sync .bmorg_donated;
 };
@@ -209,7 +212,7 @@
 
 #alias {.bmorg_filled} {
     #if {$corpses[coffin] > 0} {
-        .bbox_echo {round $bmorg[round]: donating $corpses[coffin] corpses.};
+        .bbox_echo {refill $bmorg[round] from the freezer and cooler: donating $corpses[coffin] more corpses.};
         .bmorg_donate;
         #return;
     };
@@ -322,12 +325,22 @@
     #if {$bbox[manual]} {
         #var bbox[state] idle;
         #var bbox[manual] 0;
-        .bbox_echo {<afa>done, corpses donated.<088>};
+        .bbox_echo {<afa>done, $bmorg[donated] corpses donated in all.<088>};
+        .bmorg_clear_carried;
         #var bbox[kind] box;
         #return;
     };
-    .bbox_echo {<afa>corpses donated, going back.<088>};
+    .bbox_echo {<afa>$bmorg[donated] corpses donated in all, going back.<088>};
+    .bmorg_clear_carried;
     .bbox_go_back;
+};
+
+#NOP -- Every corpse you carried is donated or blasted by now, so a carried count left over is wrong;
+#alias {.bmorg_clear_carried} {
+    #if {$corpses[inventory] != 0} {
+        #var corpses[inventory] 0;
+        _update_corpse_string;
+    };
 };
 
 #class {bmorgue} {close};

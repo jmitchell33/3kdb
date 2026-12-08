@@ -883,14 +883,13 @@
 								};
 							} {
 								#NOP -- The tell action did not register this sender, so the tell was dropped here;
-								#NOP -- and never reached the chat window. Show it anyway, once, unless blacklisted;
+								#NOP -- and never reached the chat window. Room text and mob emotes come in the same way,;
+								#NOP -- with their first word as the sender, so .tellFallbackCheck shows it only when the;
+								#NOP -- sender's own tell line is on the screen. Blacklisted senders stay hidden;
 								_mip_chat_sender_blacklisted;
 								#if {$_mip_blacklist_hit == 0} {
-									#if {"$chat[group]" === ""} {
-										update_chat <178>$mip[comm][source]<088>: $mip[comm][data];
-									} {
-										update_chat <178>$mip[comm][source] + $chat[group]<088>: $mip[comm][data];
-									};
+									#list chat[tell_wait] add {{{source}{$mip[comm][source]}{data}{$mip[comm][data]}{group}{$chat[group]}}};
+									#delay 0.5 {.tellFallbackCheck};
 								};
 							};
 						};
@@ -942,6 +941,40 @@
 };
 
 #NOP -- .tellhdrMark <what set it>: called right after chatCategory is set to tells;
+#NOP -- .tellFallbackCheck: the tells held by the fallback above. Each one shows only when the last lines on;
+#NOP -- the screen have "<sender> tells you" or "<sender> LTs". Anything in front of the name is allowed, like a;
+#NOP -- timestamp, since that is why the tell action can miss it;
+#alias {.tellFallbackCheck} {
+	#if {&chat[tell_wait][] == 0} {
+		#return;
+	};
+	#buffer get {chat[tell_scr]} {-40} {-1};
+	#var chat[tell_text] {};
+	#foreach {*chat[tell_scr][]} {tf_k} {
+		#cat chat[tell_text] {|@ansiStrip{$chat[tell_scr][$tf_k]}};
+	};
+	#foreach {*chat[tell_wait][]} {tf_i} {
+		#var tf_src {$chat[tell_wait][$tf_i][source]};
+		#var tf_data {$chat[tell_wait][$tf_i][data]};
+		#var tf_group {$chat[tell_wait][$tf_i][group]};
+		#var tf_hit 0;
+		#regex {$chat[tell_text]} {{[|\] ]}$tf_src {tells you|LTs }} {#var tf_hit 1};
+		#if {$tf_hit} {
+			#NOP -- update_chat posts these to discord, and another message may have changed them since;
+			#var mip[comm][source] {$tf_src};
+			#var mip[comm][data] {$tf_data};
+			#if {"$tf_group" === ""} {
+				update_chat <178>$tf_src<088>: $tf_data;
+			} {
+				update_chat <178>$tf_src + $tf_group<088>: $tf_data;
+			};
+			#bell;
+		};
+	};
+	#var chat[tell_wait] {};
+	#unvar chat[tell_scr];
+};
+
 #alias .tellhdrMark {
 	#if {!$debug[tellhdr]} {#return};
 	#format chat[tdbg][at] {%U};
