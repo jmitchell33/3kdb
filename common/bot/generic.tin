@@ -370,10 +370,10 @@
 
 
 #NOP -- The mob the bot went for left the room before the kill reached it (There is no horse herd here.),;
-#NOP -- so nothing starts a fight and the bot waited for the stuck kick. Carry on now instead. Priority 9 so;
-#NOP -- any other action on a There is no line still runs;
+#NOP -- so nothing starts a fight and the bot waited for the stuck kick. Carry on now instead, unless bloodarc;
+#NOP -- holds it. Priority 9 so any other action on a There is no line still runs;
 #action {^There is no %* here.$} {
-    #if {$bot[active] && !$bot[paused] && !$incombat && "%1" == "$mob[target]"} {
+    #if {$bot[active] && !$bot[paused] && !$incombat && !$bloodarc_active && "%1" == "$mob[target]"} {
         #var bot[foundmob] 0;
         #undelay {bot_kick};
         #undelay {bot_restart};
@@ -383,10 +383,11 @@
 
 #NOP -- Blinded at the kill (the hockey Cup's skeleton blinds), the corpse actions and the glance only get;
 #NOP -- You are blind. back, so no room line comes and the bot waited for the stuck kick. Carry on as soon as;
-#NOP -- sight returns. The glance sent while blind never got its room, so clear bot[await] first. Priority 9;
-#NOP -- so a bot's own action on this line (the zodiac bots unpause and glance) still runs instead;
+#NOP -- sight returns, unless bloodarc holds it. The glance sent while blind never got its room, so clear;
+#NOP -- bot[await] first. Priority 9 so a bot's own action on this line (the zodiac bots unpause and;
+#NOP -- glance) still runs instead;
 #action {^Sight returns to your eyes, darkness becomes light again.$} {
-    #if {$bot[active] && !$bot[paused] && !$incombat && !$bot[walk]} {
+    #if {$bot[active] && !$bot[paused] && !$incombat && !$bot[walk] && !$bloodarc_active} {
         #undelay {bot_kick};
         #undelay {bot_restart};
         #var bot[await] 0;
