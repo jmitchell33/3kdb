@@ -347,6 +347,39 @@
     };
 };
 
+#NOP -- The trip goes back to the map's room, so the map has to be in the room you're really in before it leaves.;
+#NOP -- If it isn't, the map most likely missed the bot's last move. A neighbour of the map's room that matches;
+#NOP -- the room line is used, and when that exit is the bot's next step, the step moves on too.;
+#NOP -- With no single match, findhere places the map and the find_map state waits for it;
+#alias {.jdonate_map_check} {
+    #var jdonate[map_ok] 1;
+    #map get roomvnum jdonate[vnum];
+    #if {@jdonate_room_line{$jdonate[vnum]}} {
+        #return;
+    };
+    #map get roomexits jdonate_mc_exits;
+    #var jdonate_mc_count 0;
+    #foreach {*jdonate_mc_exits[]} {jdonate_mc_dir} {
+        #if {@jdonate_room_line{$jdonate_mc_exits[$jdonate_mc_dir]}} {
+            #math jdonate_mc_count {$jdonate_mc_count + 1};
+            #var jdonate_mc_found {$jdonate_mc_dir};
+        };
+    };
+    #if {$jdonate_mc_count == 1} {
+        #map goto {$jdonate_mc_exits[$jdonate_mc_found]};
+        #if {"$bot[steps][$bot[step]]" == "$jdonate_mc_found"} {
+            #math bot[step] {$bot[step] + 1};
+        };
+        .jdonate_echo {the map was a room behind, moved it $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
+        #return;
+    };
+    #var jdonate[map_ok] 0;
+    #var jdonate[state] find_map;
+    #var jdonate[timer] 0;
+    .jdonate_echo {the map doesn't match this room, finding it before going.};
+    findhere;
+};
+
 #NOP -- @jdonate_room_line{<vnum>}: 1 when the room line you got is that room. The map is there as soon as a;
 #NOP -- speedwalk is sent and a blocked move leaves you short of it, so the room line has to fit too. Map names;
 #NOP -- that keep their exits (the Chaos Sewers, all Sewer Maze) are checked by the exits, the rest by the name;
@@ -620,6 +653,10 @@
                 #NOP -- the first trip leaving keeps the bot's room. Trips in a row keep that one;
                 #NOP -- the step is taken again here, a bot move still on its way at the pause can slip after it;
                 #if {$jdonate[calm] >= 2 && !$jdonate[chain]} {
+                    .jdonate_map_check;
+                    #if {!$jdonate[map_ok]} {
+                        #return;
+                    };
                     #map get roomvnum jdonate[home];
                     #var jdonate[bot_step] $bot[step];
                     #var jdonate[chain] 1;
@@ -1019,6 +1056,22 @@
                         #var jdonate[timer] 0;
                         #var go_back $jdonate[home];
                         go_back;
+                    };
+                };
+            };
+            #case {"find_map"} {
+                #NOP -- findhere from .jdonate_map_check is still looking. Back to wait_fight once the map matches;
+                #if {"$finding_here" != "on"} {
+                    #if {@jdonate_room_line{$jdonate[vnum]}} {
+                        .jdonate_echo {map found, going.};
+                        #var jdonate[state] wait_fight;
+                    } {
+                        .jdonate_abort {the map doesn't match this room and findhere couldn't place it};
+                    };
+                } {
+                    #math jdonate[timer] {$jdonate[timer] + 1};
+                    #if {$jdonate[timer] > 45} {
+                        .jdonate_abort {findhere never finished};
                     };
                 };
             };

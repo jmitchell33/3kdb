@@ -1131,6 +1131,46 @@
     };
 };
 
+#NOP -- The trip goes back to the map's room, so the map has to be in the room you're really in before it leaves.;
+#NOP -- If it isn't, the map most likely missed the bot's last move. A neighbour of the map's room that matches;
+#NOP -- the room line is used, and when that exit is the bot's next step, the step moves on too.;
+#NOP -- With no single match, findhere places the map and the find_map state waits for it;
+#alias {.bbox_map_check}
+{
+    #var bbox[map_ok] 1;
+    #map get roomvnum bbox[vnum];
+    #if {@bbox_room_line{$bbox[vnum]}}
+    {
+        #return;
+    };
+    #map get roomexits bbox_mc_exits;
+    #var bbox_mc_count 0;
+    #foreach {*bbox_mc_exits[]} {bbox_mc_dir}
+    {
+        #if {@bbox_room_line{$bbox_mc_exits[$bbox_mc_dir]}}
+        {
+            #math bbox_mc_count {$bbox_mc_count + 1};
+            #var bbox_mc_found {$bbox_mc_dir};
+        };
+    };
+    #if {$bbox_mc_count == 1}
+    {
+        #map goto {$bbox_mc_exits[$bbox_mc_found]};
+        #if {"$bot[steps][$bbox[bot_step]]" == "$bbox_mc_found"}
+        {
+            #math bbox[bot_step] {$bbox[bot_step] + 1};
+            #var bot[step] $bbox[bot_step];
+        };
+        .bbox_echo {the map was a room behind, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
+        #return;
+    };
+    #var bbox[map_ok] 0;
+    #var bbox[state] find_map;
+    #var bbox[timer] 0;
+    .bbox_echo {the map doesn't match this room, finding it before going.};
+    findhere;
+};
+
 #NOP -- .gid_go and .gid_walk (gypsyid.tin) walk out of the sewers a step at a time and check the room on;
 #NOP -- arrival. They stop when gid[state] is idle, so it says magebox (or bank) for the whole trip;
 #alias {.bbox_go}
@@ -1809,7 +1849,36 @@
             };
             #if {$bbox[calm] >= 2}
             {
-                .bbox_go;
+                .bbox_map_check;
+                #if {$bbox[map_ok]}
+                {
+                    .bbox_go;
+                };
+            };
+        };
+        #case {"find_map"}
+        {
+            #NOP -- findhere from .bbox_map_check is still looking. Go once the map matches the room again;
+            #if {"$finding_here" != "on"}
+            {
+                #map get roomvnum bbox[vnum];
+                #if {@bbox_room_line{$bbox[vnum]}}
+                {
+                    .bbox_echo {map found, going.};
+                    .bbox_go;
+                };
+                #else
+                {
+                    .bbox_abort {the map doesn't match this room and findhere couldn't place it};
+                };
+            };
+            #else
+            {
+                #math bbox[timer] {$bbox[timer] + 1};
+                #if {$bbox[timer] > $bbox[timeout]}
+                {
+                    .bbox_abort {findhere never finished};
+                };
             };
         };
         #case {"to_box"}
