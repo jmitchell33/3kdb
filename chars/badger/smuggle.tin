@@ -72,10 +72,24 @@
 
 #NOP -- World drops. The game only takes a keyword like staff or blade, not the full name, so smuggle it by;
 #NOP -- the same keyword worldDropKeys gives (common/eq/item_checker.tin), else the name's last word;
+#NOP -- A drop not in worldDropNames still counts when the game just said "-!!!-You have found <it>!", since;
+#NOP -- Section Z items flash without that line;
+#var smug[found_window] 10;
 #action {^%* flashes brilliantly when picked up!$} {
     #NOP -- Matched on the full name, since the flask needs its (purple liquid) to count;
     #var smug_name {@worldDropBaseName{%1}};
+    #var smug_drop 0;
     #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$worldDropNames)}} {
+        #var smug_drop 1;
+    };
+    #if {!$smug_drop && &worldDropSeenAt && "$worldDropNoteKey" == "$smug_name@%*"} {
+        #format smug_now {%T};
+        #math smug_age {$smug_now - $worldDropSeenAt};
+        #if {$smug_age <= $smug[found_window]} {
+            #var smug_drop 1;
+        };
+    };
+    #if {$smug_drop} {
         .smug_item {@smugDropKey{$smug_name}};
     };
 };
