@@ -1,0 +1,162 @@
+#NOP -- Reforge trip, the reforge kind of the auto trips in heartbeat.tin (.jdonate_*), so it pauses a running bot,;
+#NOP -- waits out the fight, leaves Section Z and the sewers, and goes back and resumes the same way.;
+#NOP -- It goes to the smithy, buys a dagger for each reforge ready, goes to reforge2 and reforges each dagger with;
+#NOP -- little from edged to penetrate, disposing of it straight after.;
+#NOP -- areforgeon and areforgeoff turn it on and off (jtoggle reforge, off by default). While it is on, the trip;
+#NOP -- starts when the reforge count reaches jref[count]. reforgenow runs it now, with the toggle on or off.;
+#NOP -- The kit message on each new charge sends reforge here, and its count line starts the trip. tt++ runs one;
+#NOP -- action per line, so these two take the lines from modules/professions/reforger.tin (priority 4). They do;
+#NOP -- what that file does too: the count in my[reforger], and the NOTE and Discord post with reforge_notify on;
+
+#class {jreforge} {kill};
+#class {jreforge} {open};
+
+#var jref[on] 0;
+#NOP -- the count that starts the trip, and the daggers bought when the count isn't known;
+#var jref[count] 12;
+#NOP -- the smithy and reforge2 speedrun rooms (common/map/speedruns.tin);
+#var jref[smithy] 67;
+#var jref[forge] 4159;
+
+#alias {.jref_echo} {
+    #echo {<ceb>Auto reforge:<088> %1};
+};
+
+#NOP -- 1 once the count line says jref[count], the next heartbeat during a bot starts the trip (.jdonate_want);
+#var jref[want] 0;
+
+#NOP -- .jref_quiet: gag the reply to a reforge sent from here. Typed by hand it shows as usual. These are #gag,;
+#NOP -- so the count action still reads its line. They go once the count line is in, or after 3 seconds;
+#alias {.jref_quiet} {
+    #class {jref_quiet} {kill};
+    #class {jref_quiet} {open};
+    #gag {{^The syntax is: reforge <item>}};
+    #gag {{^  and <source> or <target> is taken from the list:}};
+    #gag {{^  edged, blunt, fire, ice, acid, electric, mind, energy, poison, radiation}};
+    #gag {{^  for armours you can include:}};
+    #gag {{^  for weapons you can include:}};
+    #gag {{^\s*$}};
+    #gag {{^You can currently reforge \d+ items.}};
+    #class {jref_quiet} {close};
+    #delay {jref_quiet} {#class {jref_quiet} {kill}} {3};
+};
+
+#NOP -- A new charge: send reforge for the count, with the trip on or reforge_notify on;
+#action {^You adjust your reforger's kit slightly, ready to do more business.$}
+{
+    #if {"$jref[on]" == "1" || "$toggles[reforge_notify]" == "1"}
+    {
+        .jref_quiet;
+        reforge;
+    };
+} {4};
+
+#action {^You can currently reforge %d items.$}
+{
+    #var my[reforger] %1;
+    #NOP -- the gags go just after this line, so it is still gagged;
+    #delay {jref_quiet} {#class {jref_quiet} {kill}} {0.5};
+    #NOP -- the NOTE and Discord post, the same as reforger.tin. No reforger webhook means general;
+    #if {"$toggles[reforge_notify]" == "1"}
+    {
+        .notify {<fcb>REFORGER<ddd> You can currently reforge %1 items.};
+        #if {&webhook[url][reforger] || &webhook[url][general]}
+        {
+            #if {&webhook[url][reforger]}
+            {
+                #var discordChannel $webhook[url][reforger];
+            };
+            #else
+            {
+                #var discordChannel $webhook[url][general];
+            };
+            postDiscord REFORGER: $user_cap can currently reforge %1 items;
+        };
+    };
+    #if {"$jref[on]" != "1" || %1 < $jref[count]}
+    {
+        #return;
+    };
+    #NOP -- a reforge trip already on its way or running needs no other;
+    #if {"$jdonate[next]" == "reforge" || "$jdonate[state]" == "reforge" || "$jdonate[state]" == "reforge_done"}
+    {
+        #return;
+    };
+    #var jref[want] 1;
+    #NOP -- with no bot running there is no heartbeat trip, so it starts here, unless another trip is running;
+    #if {"$bot[active]" != "1" && "$jdonate[state]" == "idle" && "$gid[state]" == "idle"}
+    {
+        #var jref[auto] 1;
+        .jdonate_now {reforge};
+        #var jref[auto] 0;
+    };
+} {4};
+
+#alias {areforgeon} {
+    #var jref[on] 1;
+    .jref_echo {on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {reforge};
+    };
+};
+
+#alias {areforgeoff} {
+    #var jref[on] 0;
+    #var jref[want] 0;
+    #if {"$jdonate[next]" == "reforge" || "$jdonate[state]" == "reforge" || "$jdonate[state]" == "reforge_done"} {
+        #if {"$gid[state]" == "reforge"} {
+            .gid_abort {turned off};
+        };
+        #var jdonate[next] {};
+        .jdonate_abort {auto reforge turned off};
+    } {
+        .jref_echo {off};
+    };
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {reforge};
+    };
+};
+
+#NOP -- reforgenow: the trip right now, like donatenow. A running bot is paused and resumed after;
+#alias {reforgenow} {
+    .jdonate_now {reforge};
+};
+
+#NOP -- At the smithy (.gid_walk in the heartbeat's wait_fight runs this): buy the daggers, then on to reforge2.;
+#NOP -- One dagger for each reforge ready, from the last count line, or jref[count] when that isn't known;
+#alias {.jref_smithy} {
+    .gid_here {Village Smithy};
+    #if {!$gid[here]} {
+        #var gid[state] idle;
+        .jdonate_abort {this isn't the smithy, nothing was bought};
+        #return;
+    };
+    #var jref[buy] $jref[count];
+    #if {&my[reforger] && $my[reforger] > 0 && $my[reforger] < $jref[count]} {
+        #var jref[buy] $my[reforger];
+    };
+    .jref_echo {buying $jref[buy] daggers.};
+    #loop {1} {$jref[buy]} {jref_i} {
+        buy dagger;
+    };
+    .gid_go reforge2;
+    .gid_walk $jref[forge] .jref_forge;
+};
+
+#NOP -- At reforge2: reforge and dispose of each dagger, then the heartbeat goes back (reforge_done);
+#alias {.jref_forge} {
+    #var gid[state] idle;
+    .jref_echo {reforging $jref[buy] daggers.};
+    #loop {1} {$jref[buy]} {jref_i} {
+        reforge dagger with little from edged to penetrate;
+        dispose dagger;
+    };
+    #var my[reforger] 0;
+    #var go_back $jref[back];
+    #var jdonate[state] reforge_done;
+    #var jdonate[wait] 2;
+};
+
+#class {jreforge} {close};
