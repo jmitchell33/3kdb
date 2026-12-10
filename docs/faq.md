@@ -421,7 +421,7 @@ Type `qq` to turn it on or off. Turn it off to select text normally.
 
 ### How do I change colours?
 
-`themes` lists them, and `theme <name>` switches. You may need to run `ld` and log back in to see all of it.
+`themes` lists them, and `theme <name>` switches. The themes are `default`, `bright`, `halloween`, `ocean`, `forest`, `ember` and `mono`. Your choice is saved for each character and stays after `ld`. You may need to run `ld` and log back in to see all of it.
 
 ```text
 theme bright

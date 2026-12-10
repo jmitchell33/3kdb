@@ -147,18 +147,76 @@
     } {1};
 } {2};
 
-#action {-D-_%*\n%a-D-_} {
+#NOP -- The room description comes between two -D-_ markers and often wraps over many lines.;
+#NOP -- A \n action only sees one network packet, and long descriptions like cot's often come in two.;
+#NOP -- When that happened the capture was missed and room[long] kept the last room's text.;
+#NOP -- So the start line action saves the first line, and the end line action reads the rest back.;
+#NOP -- The lines in between come from the scrollback buffer, where the end line isn't yet.;
+#NOP -- Late priorities leave these lines to any other action that wants them.;
+#NOP -- The outer braces count as a group, so the text after the marker is %2.;
+#action {{^-D-_(?!.*-D-_)(.+)$}} {
+    .room_long_start {%2};
+} {8};
+
+#NOP -- %2 is the start marker when the whole description fits on one line, %3 is the text.;
+#action {{^(-D-_)?(.*?)-D-_\s*$}} {
+    .room_long_end {%2} {%3};
+} {8};
+
+#var room_long_open 0;
+
+#NOP -- Called by the start line action above, and by the Tao bot whose action takes some start lines;
+#alias .room_long_start {
+    #format {room_long_first} {%p} {%1};
+    #NOP -- The lines are matched by hash, so quotes in a description can't break the #if.;
+    #format {room_long_hash} {%H} {$room_long_first};
+    #var room_long_open 1;
+};
+
+#alias .room_long_end {
     #NOP -- If you look, you wont get the room short, so we'll clear in that case;
     #if $got_room_short {#NOP} {.clearRoomData};
-    #unvar room[long];
-    #unvar long;
-    #format long1 {%p} {%1};
-    #format long2 {%p} {%2};
-    #var long {$long1 $long2};
-    #replace long {\n} { };
-    #var room[long] {${long}};
     #var got_room_short 0;
-} {2};
+    #if {"%1" != ""} {
+        #format {room[long]} {%p} {%2};
+        #var room_long_open 0;
+        #return;
+    };
+    #if {!$room_long_open} {
+        #return;
+    };
+    #var room_long_open 0;
+    #NOP -- Walk back through the buffer to the start line, then join the lines after it.;
+    #buffer get room_long_buf -60 -1;
+    #var room_long_at 0;
+    #var room_long_i &room_long_buf[];
+    #while {$room_long_i > 0 && $room_long_at == 0} {
+        #var room_long_line {$room_long_buf[$room_long_i]};
+        #replace room_long_line {{\e\[[0-9;]*m}} {};
+        #format {room_long_line} {%p} {$room_long_line};
+        #format {room_long_line} {%H} {$room_long_line};
+        #if {"$room_long_line" == "$room_long_hash"} {
+            #var room_long_at $room_long_i;
+        };
+        #math room_long_i {$room_long_i - 1};
+    };
+    #if {$room_long_at == 0} {
+        #unvar room_long_buf;
+        #return;
+    };
+    #var room_long_rest {};
+    #math room_long_i {$room_long_at + 1};
+    #while {$room_long_i <= &room_long_buf[]} {
+        #var room_long_line {$room_long_buf[$room_long_i]};
+        #replace room_long_line {{\e\[[0-9;]*m}} {};
+        #var room_long_rest {$room_long_rest $room_long_line};
+        #math room_long_i {$room_long_i + 1};
+    };
+    #var room_long_rest {$room_long_rest %2};
+    #format {room_long_rest} {%p} {$room_long_rest};
+    #var room[long] {$room_long_first $room_long_rest};
+    #unvar room_long_buf;
+};
 
 
 #act {^{-i-|-w-|-a-|-o-}%*.$} {

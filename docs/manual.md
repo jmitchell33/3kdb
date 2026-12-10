@@ -620,10 +620,15 @@ Keep it at 15 minutes while you run bots, so that a bot can't carry on for long 
   ```text
   deadman 15
   ```
+- `deadman off` turns it off, and `deadman on` turns it back on with your saved minutes. The status bar shows `OFF` while it's off.
 - `deadman-list` shows the extra actions you can add.
 - `deadman+ <name>` adds an action, such as `deadman+ ping`.
 - `deadman- <name>` removes an action.
 - `deadman-clear` removes them all.
+
+> **Warning:** with the deadman off, nothing pauses your bot or scripts if you walk away. You're still responsible for everything your character does, so only turn it off when you're sitting at the computer, and turn it back on before you leave.
+
+The timer and your actions are saved as soon as you change them, so they're still there the next time you log in.
 
 To run your own commands when it fires, see [The deadman alias](#the-deadman-alias).
 
@@ -1122,6 +1127,8 @@ That lists the groups you can hide, such as combat spam and blank lines.
 - `themes` lists the colour themes.
 - `themes <name>` previews one.
 - `theme <name>` switches to it, such as `theme bright`. You may need to run `ld` and log back in to see all of it.
+- The themes are `default`, `bright`, `halloween`, `ocean`, `forest`, `ember` and `mono`.
+- Your theme is saved in `vars.tin` for each character, so it stays after `ld`. Don't set `theme[name]` in your character file, or it replaces the saved one at every login.
 - `colors` shows the available colours.
 
 ### Data panel
@@ -1563,6 +1570,8 @@ To run your own commands when the [deadman timer](#deadman-timer) fires, add thi
     #echo {<faa>Deadman fired!<088>};
 };
 ```
+
+It's optional. If you don't have this alias, the deadman just skips it.
 
 ### Load your changes
 
