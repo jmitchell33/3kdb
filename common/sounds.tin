@@ -1,0 +1,84 @@
+#class {common_sounds} {kill};
+#class {common_sounds} {open};
+
+#NOP -- Sound toggles: sound_tell, sound_chat and sound_bot (common/toggles.tin) are all off to start.;
+#NOP -- With one on, its sound plays from common/sounds/ through common/sounds/play.sh, which finds a sound player.;
+#NOP -- sound_tell plays in place of the terminal bell a tell rings, so with it off tells still ring the bell.;
+#NOP -- Toggle bell_tell (on to start) is that bell. Turn it off and tells make no sound unless sound_tell is on.;
+#NOP -- sound_chat plays on channel lines (party, clan, guild and the rest) and sound_bot when a bot finishes.;
+#NOP -- Those two make no sound at all while they are off.;
+
+#var sound_player {};
+#var sound_last {};
+
+#NOP -- .sound <name>: the tell, chat or bot sound, or the bell for a tell when sound_tell is off;
+#alias {.sound} {
+    #if {"$toggles[sound_%1]" != "1"} {
+        #if {"%1" == "tell"} {
+            .sound_bell;
+        };
+        #return;
+    };
+    #NOP -- One play per sound per second, so a line two triggers both catch plays it once;
+    #format {sound_now} {%U};
+    #if {&sound_last[%1]} {
+        #math {sound_gap} {$sound_now - $sound_last[%1]};
+        #if {$sound_gap < 1000000} {
+            #return;
+        };
+    };
+    #var {sound_last[%1]} {$sound_now};
+    #if {"$sound_player" == ""} {
+        .sound_find;
+    };
+    #if {"$sound_player" == "none"} {
+        #if {"%1" == "tell"} {
+            .sound_bell;
+        };
+        #return;
+    };
+    #system {sh common/sounds/play.sh %1 >/dev/null 2>/dev/null &};
+};
+
+#NOP -- The terminal bell for a tell, unless toggle bell_tell is off;
+#alias {.sound_bell} {
+    #if {"$toggles[bell_tell]" != "0"} {
+        #bell;
+    };
+};
+
+#NOP -- .sound_only <name>: for places that never rang the bell, so it plays only with the toggle on;
+#alias {.sound_only} {
+    #if {"$toggles[sound_%1]" == "1"} {
+        .sound %1;
+    };
+};
+
+#NOP -- Looks for a sound player once, the first time a sound plays or a sound toggle is turned on;
+#alias {.sound_find} {
+    #script {sound_found} {sh common/sounds/play.sh --check 2>/dev/null};
+    #var sound_player {$sound_found[1]};
+    #if {"$sound_player" == ""} {
+        #var sound_player none;
+    };
+};
+
+#NOP -- .sound_toggled <name>: a sound toggle was turned on, so say if there is no player to play it;
+#alias {.sound_toggled} {
+    #if {"$toggles[sound_%1]" != "1"} {
+        #return;
+    };
+    #var sound_player {};
+    .sound_find;
+    #if {"$sound_player" == "none"} {
+        #echo {<faa>   -----  No sound player found. Install ffmpeg (ffplay) or pulseaudio-utils (paplay) to hear it.  -----<088>};
+        #if {"%1" == "tell" && "$toggles[bell_tell]" != "0"} {
+            #echo {<faa>   -----  Tells ring the bell until then.  -----<088>};
+        };
+    };
+    #else {
+        .sound %1;
+    };
+};
+
+#class {common_sounds} {close};

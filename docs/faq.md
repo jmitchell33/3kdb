@@ -66,6 +66,7 @@ Anything in a grey box is something to type or paste. `byron` is an example, so 
   - [Where are my chat logs?](#where-are-my-chat-logs)
   - [How do I hide someone from my chat window?](#how-do-i-hide-someone-from-my-chat-window)
   - [How do I post my chat to Discord?](#how-do-i-post-my-chat-to-discord)
+  - [How do I get sounds for tells, chat and bots?](#how-do-i-get-sounds-for-tells-chat-and-bots)
   - [What is a wizard?](#what-is-a-wizard)
 - [Bots and the deadman timer](#bots-and-the-deadman-timer)
   - [Are bots allowed?](#are-bots-allowed)
@@ -471,6 +472,20 @@ In `logs/<your system username>/chatlogs/`, inside your `3kdb` folder, one file 
 ```text
 blacklist+ <name>
 ```
+
+### How do I get sounds for tells, chat and bots?
+
+Tells ring the terminal bell. For real sounds, turn on any of these:
+
+```text
+toggle sound_tell
+toggle sound_chat
+toggle sound_bot
+```
+
+`sound_tell` plays a sound for tells in place of the bell, `sound_chat` for each channel line (party, clan, guild and the rest), and `sound_bot` when a bot finishes. They're off to start and saved for each character. To stop tells ringing the bell, turn off `bell_tell` (on to start). The sounds are in `common/sounds/`, so you can swap in your own `tell.wav`, `chat.wav` or `bot.wav`.
+
+They need a sound player. Most Ubuntu desktops already have one (paplay or aplay), WSL uses Windows' own, and a Mac uses afplay. Otherwise install ffmpeg (`sudo apt install ffmpeg`). With no player, tells still ring the bell, and turning a sound on tells you so.
 
 ### How do I post my chat to Discord?
 

@@ -1044,6 +1044,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 |---|---|---|
 | `3kreport` | on | Eternals: checks (cstats after a kill for the kill report (mob class and damage taken). Only that check, xp_tracking, coins_tracking and eternal_tracking turn off the others |
 | `artifacts` | off | Grabs guild artifacts off the floor (not in Pinnacle) and puts them in your chat window and Discord |
+| `bell_tell` | on | Rings the terminal bell for tells. Off: tells make no sound, unless sound_tell is on |
 | `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat |
 | `capsules` | off | Section Z: swallows another blue or orange capsule when one wears off |
 | `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
@@ -1091,6 +1092,9 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `reforge_notify` | off | Reforgers: NOTE in your chat window (and Discord) when you gain a reforge charge |
 | `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
 | `rounds` | off | Counts your combat rounds and how many each guild level took, saved to logs/ every round. See rounds |
+| `sound_bot` | off | Plays a sound (common/sounds/bot.wav) when a bot finishes and doesn't loop |
+| `sound_chat` | off | Plays a sound (common/sounds/chat.wav) for each channel line, like party, clan and guild |
+| `sound_tell` | off | Plays a sound (common/sounds/tell.wav) for tells in place of the terminal bell. Off: tells ring the bell as before |
 | `sessionlog` | off | Saves everything you see to a log file, one per day |
 | `sz_dev` | on | Section Z: after Brain the bots visit the Developer and finish in the arcade. Off: they pause game out to the arcade and finish there |
 | `sz_shield` | on | Section Z: the bots pick up and keep the barrier shield Brain drops (it binds on pickup) before leaving Brain's room |
