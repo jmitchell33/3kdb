@@ -262,6 +262,7 @@ Once you're logged in, the screen has these areas. Their exact size depends on y
 - `mapFull` switches the map to full screen. Run it again to switch back.
 - `hidemap` hides the map and gives its space to the data panel. `showmap` brings it back. See [Hide the map](#hide-the-map).
 - `hidecaption` hides the data panel and stretches the map down into its space. `showcaption` brings it back. With both hidden, chat and game text use the full width.
+- `hidechat` hides the chat window and `hideticker` hides the Idle/Deadman box, for more game text room. `showchat` and `showticker` bring them back. See [Hide the chat window](#hide-the-chat-window).
 - `toggle halfchat` makes the chat window take the top half of the screen. `toggle bigchat` stretches it down to the HP bars and hides game text. See [Bigger chat window](#bigger-chat-window).
 - `caption_view general` or `caption_view bot` switches data panel tabs.
 - `caption-help` explains the data panel.
@@ -1039,18 +1040,18 @@ To put every toggle back to how it started, use `toggle-reset`. It lists what wo
 toggle-reset confirm
 ```
 
-Some toggles let other 3kdb players ask you for things with a soul, like `jc <name>` for an hmheal or `tap <name>` to have you follow and assist. They're the `emote_` toggles: `toggle-list emote` shows yours. `emotes` lists every soul, who answers it and the toggle that goes with it. A few have no toggle, and nobody answers while their deadman has timed out.
+Some toggles let other 3kdb players ask you for things with a soul, like `jc <name>` for an hmheal or `tap <name>` to have you follow and assist. They're the `emote_` toggles: `toggle-list emote` shows yours. `emotes` lists every soul, who answers it and the toggle that goes with it. Every one has a toggle and they're all on to start with. Nobody answers while their deadman has timed out.
 
 #### Every toggle
 
-**Starts** is how a new character has it. `circle_tracker`, `emote_aid` and `recover_parser_off` are for necros only. Fremen also have guild toggles of their own (`fblock`, `audible`, `litany`, `quasibrief`, `showdodge`), which `toggle` passes to the game.
+**Starts** is how a new character has it. Some toggles are only for one guild. Every character sees them all in `toggle-list` and can set them, but they only do something for that guild: `circle_tracker`, `emote_aid`, `emote_graft`, `emote_preserve`, `emote_rapture` and `recover_parser_off` for necros, `emote_defend`, `emote_identify`, `emote_laugh`, `emote_lore`, `emote_songs`, `emote_soothe` and `emote_tune` for bards, `emote_invigorate`, `emote_radiance` and `emote_wine` for priests, `emote_water` for fremen, `emote_cbs` for gentechs and `emote_strength` for mages. Fremen also have guild toggles of their own (`fblock`, `audible`, `litany`, `quasibrief`, `showdodge`), which `toggle` passes to the game.
 
 | Toggle | Starts | What it does |
 |---|---|---|
 | `3kreport` | on | Eternals: checks (cstats after a kill for the kill report (mob class and damage taken). Only that check, xp_tracking, coins_tracking and eternal_tracking turn off the others |
 | `artifacts` | off | Grabs guild artifacts off the floor (not in Pinnacle) and puts them in your chat window and Discord |
 | `bell_tell` | on | Rings the terminal bell for tells. Off: tells make no sound, unless sound_tell is on |
-| `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat |
+| `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat. Does nothing while hidechat is on |
 | `capsules` | off | Section Z: swallows another blue or orange capsule when one wears off |
 | `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
 | `chatlog_says` | on | Puts people's says in your chat log |
@@ -1064,12 +1065,29 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `dog_care` | off | Looks after your dog: feeds and pets it, digs in each new room. Vets also heal it when it's low and incite it at full vet commands |
 | `dungeons_clear` | off | At a dungeon entrance, checks dungeons and runs dungeons clear all when one can reset now, before your preferred scaler is set |
 | `emote_aid` | on | Necros: someone clubs you like a baby seal, you aid them |
+| `emote_capsules` | on | Someone begs you, you give them your blue and orange capsules (Section Z) |
+| `emote_cbs` | on | Gentechs: someone eeps at you, you cbs |
 | `emote_corpse` | on | Someone says 'Greetings, Comrade!' to you, you hand them corpses |
+| `emote_defend` | on | Bards: someone eeps at you, you defend them |
 | `emote_dungeon_clear` | on | Someone does the alien emote at you, you run dungeons clear all |
 | `emote_eheal` | on | Someone gives you the Anti-Christ pose, you (heal them |
 | `emote_follow` | on | Someone taps your shoulder, you follow and assist them |
+| `emote_graft` | on | Necros: someone gives you a low-five, you daemon graft them, and graft them again when it wears off |
 | `emote_heal` | on | Someone gives you the Jesus Christ pose, you hmheal them |
+| `emote_identify` | on | Bards: someone brandishes their weapon at you, you identify everything in the room |
+| `emote_invigorate` | on | Priests: someone pulls your leg, you cast invigorate on them |
+| `emote_laugh` | on | Bards: someone acks at you, you do a heartening laugh |
+| `emote_lore` | on | Bards: someone whispers you lore `<item>`, you lore that item for them |
+| `emote_preserve` | on | Necros: someone does blaw (Breakin the law) at you, you preserve the corpses in the room |
+| `emote_radiance` | on | Priests: someone tugs your sleeve, you cast radiance on them |
 | `emote_rally` | on | Someone offers you a toke, you rally them |
+| `emote_rapture` | on | Necros: someone brandishes their weapon at you, you rapture them |
+| `emote_songs` | on | Bards: someone does rock at you, you say your songs, then perform the one they pick with `say select <song>` |
+| `emote_soothe` | on | Bards: someone grovels before you, you soothe them |
+| `emote_strength` | on | Mages: someone gives you a low-five, you cast giant strength and strength on them |
+| `emote_tune` | on | Bards: someone gives you a low-five, you perform invigorating tune for them |
+| `emote_water` | on | Fremen: someone tugs your sleeve, you offer them 200 water |
+| `emote_wine` | on | Priests: someone moans Braaaainnnnnsssss! to you, you make wine (createbw wine) and give it to them |
 | `eternal_tracking` | on | Eternals: checks (hp after each kill for the G2L each fight gave in the kill report. Off: no check, the fight shows 0 G2L. Turning it back on reads G2L again first, so the next kill counts from there |
 | `farmlog` | off | Auto-farming logs every round, harvest and death to logs/farming.csv (farm_learn.py and farmreport read it) |
 | `farmtools` | off | Auto-farming reads the soil every growth round (looks, then the tools for your farming level, goblins from 25) before it pours, and logs the readings when farmlog is on |
@@ -1078,12 +1096,15 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `fracture_ctell` | off | Zodiacs: fracture_notify, and ctells your clan too |
 | `fracture_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a fracture (grimoire) hour |
 | `go_echo` | on | Says 'here we go!' when go finds the room |
-| `halfchat` | off | Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off |
+| `halfchat` | off | Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off. Does nothing while hidechat is on |
 | `hide_kill_coins` | off | Only hides the coins lines from the coins check 3kdb sends after each kill. The check still runs, so coins earned are still counted. coins_tracking off stops the check. A coins you type still shows |
 | `hide_kill_eternal` | off | Eternals: only hides the HP/Energy/G2L line from the (hp check 3kdb sends after each kill. The check still runs, so G2L per kill is still counted. eternal_tracking off stops the check. One you type still shows |
 | `hide_kill_xp` | off | Only hides the xp lines from the xp check 3kdb sends after each kill. The check still runs, so xp earned is still counted. xp_tracking off stops the check. An xp you type still shows |
 | `hidecaption` | off | Hides the caption panel under the map, and the map stretches down into its space. With hidemap on too, chat and game text get the full width |
+| `hidechat` | off | Hides the chat window so game text gets more room. Chat is still logged and tracked, and the one row TELLS/PARTY/CLAN/GUILD/HM header still shows and lights up (hidechat_header hides that too). Same as hidechat/showchat |
+| `hidechat_header` | off | With hidechat on, hides the TELLS/PARTY/CLAN/GUILD/HM header row too. Turning hidechat off turns this off too |
 | `hidemap` | off | Hides the map to give its space to the side panel. go and bots still work |
+| `hideticker` | off | Hides the Idle/Deadman/uptime/reboot/round box so game text gets more room. Deadman, idle and the timers still run. Same as hideticker/showticker |
 | `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
 | `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
 | `map_vnum` | off | Shows the room number in the bottom right corner of the map |
@@ -1160,6 +1181,24 @@ showmap
 `toggle hidemap` does the same thing, and `toggle-reset` shows the map again. `mapFull` still opens the full screen map while it's hidden.
 
 The data panel can be hidden the same way with `hidecaption` (or `toggle hidecaption`), and `showcaption` brings it back. With the map showing, the map stretches down the whole right side for a bigger view. Hide both, and the right side goes away: the chat window, the status bar and the game text use the full width of the screen.
+
+### Hide the chat window
+
+For more room for game text, the chat window can be hidden:
+
+```text
+hidechat
+```
+
+Only the window goes. Chat is still logged, tracked and posted to Discord like before, and the one row TELLS / PARTY / CLAN / GUILD / HM header stays at the top and still lights up when something comes in. To hide that header too, also type `toggle hidechat_header`. `showchat` brings the window back and turns `hidechat_header` off again. `halfchat` and `bigchat` do nothing while it's hidden.
+
+The Idle/Deadman box under the chat (idle, deadman, uptime, reboot, round and mob) can be hidden the same way:
+
+```text
+hideticker
+```
+
+Deadman, the idle timer and everything in the box keep running, it's just not drawn. `showticker` brings it back. Both are saved for each character, and `toggle hidechat` or `toggle hideticker` do the same thing.
 
 ### Bigger chat window
 
@@ -1708,6 +1747,10 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `setsplit`: reapply split layout after resize.
 - `init_screen`: full screen redraw and layout.
 - `draw_all`: redraw hpbar chat caption and room strips that are toggled on.
+- `hidechat`: hide the chat window for more game text room, chat is still logged and the TELLS/PARTY header row stays, saved per character.
+- `showchat`: show the chat window again after hidechat.
+- `hideticker`: hide the Idle/Deadman/round box for more game text room, deadman and the timers still run, saved per character.
+- `showticker`: show the Idle/Deadman box again after hideticker.
 - `caption-help`: caption panel commands help.
 - `caption`: show data caption panel.
 - `caption+`: add an item to the General tab of the caption panel, saved per character. Usage: `caption+ <item>`

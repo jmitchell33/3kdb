@@ -177,9 +177,26 @@
         #var draw[side][hidden] 1;
     };
 
-    #NOP -- bigchat and halfchat need the map in its top spot, there's no room for it under the chat;
+    #NOP -- hidechat hides the chat window and hideticker the Idle/Deadman box. Only the drawing goes,;
+    #NOP -- chat is still logged and tracked and the timers still run. hidechat keeps the one row;
+    #NOP -- TELLS/PARTY/CLAN/GUILD/HM header, which still lights up, unless hidechat_header is on too;
+    #var draw[chat][active] on;
+    #var draw[chat][header] 0;
+    #if {"$toggles[hidechat]" == "1"} {
+        #var draw[chat][active] off;
+        #if {"$toggles[hidechat_header]" != "1"} {
+            #var draw[chat][header] 1;
+        };
+    };
+    #var draw[ticker][active] on;
+    #if {"$toggles[hideticker]" == "1"} {
+        #var draw[ticker][active] off;
+    };
+
+    #NOP -- bigchat and halfchat need the map in its top spot, there's no room for it under the chat.;
+    #NOP -- With the chat hidden there's no chat to go under, so the map goes on top then too;
     #var draw[map][istop] 0;
-    #if {"$draw[map][position]" == "top" || "$toggles[bigchat]" == "1" || "$toggles[halfchat]" == "1"} {
+    #if {"$draw[map][position]" == "top" || "$toggles[bigchat]" == "1" || "$toggles[halfchat]" == "1" || "$draw[chat][active]" == "off"} {
         #var draw[map][istop] 1;
     };
 
@@ -279,23 +296,23 @@
         };
     };
 
-    #NOP -- Ticker goes right under the chatlog;
+    #NOP -- Ticker goes right under the chatlog. With the chat hidden it goes under the header row, or at;
+    #NOP -- the very top with no header. chat[height] is how many rows the chat uses at the top;
     #if {"$draw[chat][active]" == "on"} {
         #math chat[height] {$chat[rows] + 1};
         #math ticker[top] {$chat[height]};
-        #math ticker[bottom] {$ticker[top] + @draw_ticker_rows{} + 1};
-        #NOP -- Hiding the map keeps this column for the caption, so chat stays out of it;
-        #if {$draw[map][istop] && !$draw[side][hidden]} {
-            #math {chat[right]} {-$map[width]-1};
-            #var ticker[right] $chat[right];
-        } {
-            #var chat[right] -1;
-            #var ticker[right] -1;
-        };
     } {
-        #var ticker[top] 1;
-        #math ticker[bottom] {$ticker[top] + @draw_ticker_rows{} + 1};
-        #var chat[height] 0;
+        #var chat[height] $draw[chat][header];
+        #math ticker[top] {$chat[height] + 1};
+    };
+    #math ticker[bottom] {$ticker[top] + @draw_ticker_rows{} + 1};
+    #NOP -- Hiding the map keeps this column for the caption, so chat stays out of it;
+    #if {$draw[map][istop] && !$draw[side][hidden]} {
+        #math {chat[right]} {-$map[width]-1};
+        #var ticker[right] $chat[right];
+    } {
+        #var chat[right] -1;
+        #var ticker[right] -1;
     };
 
     #NOP -- The caption goes right below the map;
@@ -312,15 +329,12 @@
     #screen clear all;
     #buffer end;
 
-    #NOP -- If there is the chat window, split the # of rows required to display it;
-    #if {"$draw[chat][active]" == "on"} {
-        #math split[top] {$chat[height]};
+    #NOP -- Game text starts under the chat window, or under the ticker when it's showing;
+    #if {"$draw[ticker][active]" == "on"} {
+        #var split[top] $ticker[bottom];
     } {
-        #var split[top] 0;
+        #var split[top] $chat[height];
     };
-
-    #NOP -- If there is a ticker, then adjust the split;
-    #if {"$draw[ticker][active]" == "on"} {#math split[top] {$split[top] + @draw_ticker_rows{} + 1}};
 
     #NOP -- bigchat's game text row is the box's bottom border row;
     #if {"$draw[bigchat][cover]" == "1"} {
@@ -621,7 +635,7 @@
 #alias draw_all {
     #NOP -- Chat and HP gauges always draw, the side column only when it's showing;
     #if {"$draw[hpbar][active]" == "on"} { draw_hpbar };
-    #if {"$draw[chat][active]" == "on"} { draw_chat };
+    #if {"$draw[chat][active]" == "on" || "$draw[chat][header]" == "1"} { draw_chat };
 
     #if {!$draw[side][hidden]} {
         #if {"$draw[caption][active]" == "on"} { _update_caption_data;draw_caption};
@@ -1154,6 +1168,34 @@
     #var toggles[hidecaption] 0;
     .toggleChanged {hidecaption};
     #echo {<cfb>   -----  Caption panel is showing again.  -----<088>};
+};
+
+#alias {hidechat}
+{
+    #var toggles[hidechat] 1;
+    .toggleChanged {hidechat};
+    #echo {<cfb>   -----  Chat window hidden, chat is still logged. Type showchat to bring it back.  -----<088>};
+};
+
+#alias {showchat}
+{
+    #var toggles[hidechat] 0;
+    .toggleChanged {hidechat};
+    #echo {<cfb>   -----  Chat window is showing again.  -----<088>};
+};
+
+#alias {hideticker}
+{
+    #var toggles[hideticker] 1;
+    .toggleChanged {hideticker};
+    #echo {<cfb>   -----  Idle/Deadman box hidden, its timers still run. Type showticker to bring it back.  -----<088>};
+};
+
+#alias {showticker}
+{
+    #var toggles[hideticker] 0;
+    .toggleChanged {hideticker};
+    #echo {<cfb>   -----  Idle/Deadman box is showing again.  -----<088>};
 };
 
 #NOP -- Rotation/SSH/tmux size changes reuse initialization after the existing delay.;

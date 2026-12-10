@@ -11,24 +11,32 @@
     {2} {{who} {Anyone} {soul} {comrade <name>} {toggle} {emote_corpse} {does} {they drop 10 corpses on the floor for you, from their coffin first, then freezer, cooler and golem}}
     {3} {{who} {Anyone} {soul} {toke <name>} {toggle} {emote_rally} {does} {they rally you, which adds you to their party}}
     {4} {{who} {Anyone} {soul} {alien <name>} {toggle} {emote_dungeon_clear} {does} {they leave all their dungeon IDs (dungeons clear all) so they can join yours}}
-    {5} {{who} {Anyone} {soul} {beg <name>} {toggle} {-} {does} {they give you their blue and orange capsules (Section Z)}}
+    {5} {{who} {Anyone} {soul} {beg <name>} {toggle} {emote_capsules} {does} {they give you their blue and orange capsules (Section Z)}}
     {6} {{who} {Highmortals and eternals, from anywhere} {soul} {jc <name>} {toggle} {emote_heal} {does} {a highmortal hmheals you, once a reset. Healing others needs Crusader, from afar Inquisitor}}
     {7} {{who} {Highmortals and eternals, from anywhere} {soul} {acp <name>} {toggle} {emote_eheal} {does} {an eternal uses (heal on you}}
     {8} {{who} {Necromancer} {soul} {club <name>} {toggle} {emote_aid} {does} {they aid you with half their NP, 50,000 at most, when they are over half full}}
-    {9} {{who} {Fremen} {soul} {tug <name>} {toggle} {-} {does} {they offer you 200 water, only of use to another fremen}}
-    {10} {{who} {Priest} {soul} {tug <name>} {toggle} {-} {does} {they cast radiance on you}}
-    {11} {{who} {Priest} {soul} {pull <name>} {toggle} {-} {does} {they cast invigorate on you}}
-    {12} {{who} {Bard} {soul} {rock <name>} {toggle} {-} {does} {they say the songs they can play, then say select <song> and they perform it for you}}
-    {13} {{who} {Bard} {soul} {grovel <name>} {toggle} {-} {does} {they cast soothe on you}}
-    {14} {{who} {Bard} {soul} {ack <name>} {toggle} {-} {does} {they do a heartening laugh}}
-    {15} {{who} {Bard} {soul} {brandish <name>} {toggle} {-} {does} {they identify everything in the room}}
-    {16} {{who} {Bard} {soul} {whisper <name>} {toggle} {-} {does} {lore <item> as the whisper: they lore that item for you}}
+    {9} {{who} {Necromancer} {soul} {low5 <name>} {toggle} {emote_graft} {does} {they daemon graft you, and graft you again when it wears off}}
+    {10} {{who} {Necromancer} {soul} {blaw <name>} {toggle} {emote_preserve} {does} {they preserve the corpses in the room (qtrance preserve)}}
+    {11} {{who} {Necromancer} {soul} {brandish <name>} {toggle} {emote_rapture} {does} {they cast rapture on you}}
+    {12} {{who} {Fremen} {soul} {tug <name>} {toggle} {emote_water} {does} {they offer you 200 water, only of use to another fremen}}
+    {13} {{who} {Priest} {soul} {tug <name>} {toggle} {emote_radiance} {does} {they cast radiance on you}}
+    {14} {{who} {Priest} {soul} {pull <name>} {toggle} {emote_invigorate} {does} {they cast invigorate on you}}
+    {15} {{who} {Priest} {soul} {moan Braaaains} {toggle} {emote_wine} {does} {the line <name> moans to you: Braaaainnnnnsssss! gets you wine they make (createbw wine)}}
+    {16} {{who} {Bard} {soul} {rock <name>} {toggle} {emote_songs} {does} {they say the songs they can play, then say select <song> and they perform it for you}}
+    {17} {{who} {Bard} {soul} {low5 <name>} {toggle} {emote_tune} {does} {they perform invigorating tune for you}}
+    {18} {{who} {Bard} {soul} {eep <name>} {toggle} {emote_defend} {does} {they defend you}}
+    {19} {{who} {Bard} {soul} {grovel <name>} {toggle} {emote_soothe} {does} {they cast soothe on you}}
+    {20} {{who} {Bard} {soul} {ack <name>} {toggle} {emote_laugh} {does} {they do a heartening laugh}}
+    {21} {{who} {Bard} {soul} {brandish <name>} {toggle} {emote_identify} {does} {they identify everything in the room}}
+    {22} {{who} {Bard} {soul} {whisper <name>} {toggle} {emote_lore} {does} {lore <item> as the whisper: they lore that item for you}}
+    {23} {{who} {Gentech} {soul} {eep <name>} {toggle} {emote_cbs} {does} {they use cbs}}
+    {24} {{who} {Mage} {soul} {low5 <name>} {toggle} {emote_strength} {does} {they cast giant strength and strength on you}}
 };
 
 #alias {emotes} {
     #echo {<ffa>Souls other 3kdb players answer. Same room unless it says from anywhere.<088>};
     #echo {<ffa>The toggle is the other player's, they type it to turn that answer on or off.<088>};
-    #echo {<ffa>Nobody answers while they are idle (deadman timed out).<088>};
+    #echo {<ffa>All of them are on to start with. Nobody answers while they are idle (deadman timed out).<088>};
     #format emote_out {  <fff>%-16s %-44s %s<088>} {Soul} {What you get} {Their toggle};
     #echo {$emote_out};
     #var emote_group {};
@@ -66,15 +74,10 @@
     .emote_print {%1} {$emote_line};
 };
 
-#NOP -- .emote_print <n> <text>: the first line has the soul and the toggle command (no toggle when there is;
-#NOP -- none), later lines only the text;
+#NOP -- .emote_print <n> <text>: the first line has the soul and the toggle command, later lines only the text;
 #alias {.emote_print} {
     #if {$emote_first} {
-        #if {"$emote_rows[%1][toggle]" == "-"} {
-            #var emote_tog {no toggle};
-        } {
-            #var emote_tog {toggle $emote_rows[%1][toggle]};
-        };
+        #var emote_tog {toggle $emote_rows[%1][toggle]};
         #format emote_out {  <afa>%-16s<088> %-44s %s} {$emote_rows[%1][soul]} {%2} {$emote_tog};
         #var emote_first 0;
     } {

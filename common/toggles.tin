@@ -20,6 +20,7 @@
     {dmg_total} {1}
     {dog_care} {0}
     {dungeons_clear} {0}
+    {emote_capsules} {1}
     {emote_corpse} {1}
     {emote_dungeon_clear} {1}
     {emote_eheal} {1}
@@ -39,7 +40,10 @@
     {hide_kill_eternal} {0}
     {hide_kill_xp} {0}
     {hidecaption} {0}
+    {hidechat} {0}
+    {hidechat_header} {0}
     {hidemap} {0}
+    {hideticker} {0}
     {kill_stats} {1}
     {map_follow} {1}
     {map_vnum} {0}
@@ -64,12 +68,38 @@
     {xp_tracking} {1}
 };
 
-#NOP -- Same, but only for that guild;
+#NOP -- Toggles for one guild. Every character gets them all so toggle-list shows every toggle, only that guild's code reads them;
 #var toggleDefaultsGuild {
+    {bard} {
+        {emote_defend} {1}
+        {emote_identify} {1}
+        {emote_laugh} {1}
+        {emote_lore} {1}
+        {emote_songs} {1}
+        {emote_soothe} {1}
+        {emote_tune} {1}
+    }
+    {fremen} {
+        {emote_water} {1}
+    }
+    {gentech} {
+        {emote_cbs} {1}
+    }
+    {mage} {
+        {emote_strength} {1}
+    }
     {necromancer} {
         {circle_tracker} {0}
         {emote_aid} {1}
+        {emote_graft} {1}
+        {emote_preserve} {1}
+        {emote_rapture} {1}
         {recover_parser_off} {0}
+    }
+    {priest} {
+        {emote_invigorate} {1}
+        {emote_radiance} {1}
+        {emote_wine} {1}
     }
 };
 
@@ -77,8 +107,10 @@
     #foreach *toggleDefaults[] toggleKey {
         #if {"$toggles[$toggleKey]" == ""} {#var toggles[$toggleKey] $toggleDefaults[$toggleKey]};
     };
-    #foreach *toggleDefaultsGuild[$guild][] toggleKey {
-        #if {"$toggles[$toggleKey]" == ""} {#var toggles[$toggleKey] $toggleDefaultsGuild[$guild][$toggleKey]};
+    #foreach *toggleDefaultsGuild[] toggleGuild {
+        #foreach *toggleDefaultsGuild[$toggleGuild][] toggleKey {
+            #if {"$toggles[$toggleKey]" == ""} {#var toggles[$toggleKey] $toggleDefaultsGuild[$toggleGuild][$toggleKey]};
+        };
     };
     #NOP -- bothportals_notify/bothportals_ctell were removed, drop them from saved toggles;
     #unvar toggles[bothportals_notify];
@@ -95,7 +127,7 @@
 #NOP -- What each toggle does, shown in toggle-list;
 #var toggleDesc {
     {artifacts} {Grabs guild artifacts off the floor (not in Pinnacle) and puts them in your chat window and Discord}
-    {bigchat} {Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat}
+    {bigchat} {Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat. Does nothing while hidechat is on}
     {3kreport} {Eternals: checks (cstats after a kill for the kill report (mob class and damage taken). Only that check, xp_tracking, coins_tracking and eternal_tracking turn off the others}
     {capsules} {Section Z: swallows another blue or orange capsule when one wears off}
     {capsules_green} {Section Z: swallows another green capsule when one wears off}
@@ -114,6 +146,23 @@
     {dog_care} {Looks after your dog: feeds and pets it, digs in each new room. Vets also heal it when it's low and incite it at full vet commands}
     {dungeons_clear} {At a dungeon entrance, checks dungeons and runs dungeons clear all when one can reset now, before your preferred scaler is set}
     {emote_aid} {Necros: someone clubs you like a baby seal, you aid them}
+    {emote_capsules} {Someone begs you, you give them your blue and orange capsules (Section Z)}
+    {emote_cbs} {Gentechs: someone eeps at you, you cbs}
+    {emote_defend} {Bards: someone eeps at you, you defend them}
+    {emote_graft} {Necros: someone gives you a low-five, you daemon graft them, and graft them again when it wears off}
+    {emote_identify} {Bards: someone brandishes their weapon at you, you identify everything in the room}
+    {emote_invigorate} {Priests: someone pulls your leg, you cast invigorate on them}
+    {emote_laugh} {Bards: someone acks at you, you do a heartening laugh}
+    {emote_lore} {Bards: someone whispers you lore <item>, you lore that item for them}
+    {emote_preserve} {Necros: someone does blaw (Breakin the law) at you, you preserve the corpses in the room}
+    {emote_radiance} {Priests: someone tugs your sleeve, you cast radiance on them}
+    {emote_rapture} {Necros: someone brandishes their weapon at you, you rapture them}
+    {emote_songs} {Bards: someone does rock at you, you say your songs, then perform the one they pick with say select <song>}
+    {emote_soothe} {Bards: someone grovels before you, you soothe them}
+    {emote_strength} {Mages: someone gives you a low-five, you cast giant strength and strength on them}
+    {emote_tune} {Bards: someone gives you a low-five, you perform invigorating tune for them}
+    {emote_water} {Fremen: someone tugs your sleeve, you offer them 200 water}
+    {emote_wine} {Priests: someone moans Braaaainnnnnsssss! to you, you make wine (createbw wine) and give it to them}
     {emote_corpse} {Someone says 'Greetings, Comrade!' to you, you hand them corpses}
     {emote_dungeon_clear} {Someone does the alien emote at you, you run dungeons clear all}
     {emote_eheal} {Someone gives you the Anti-Christ pose, you (heal them}
@@ -128,12 +177,15 @@
     {fracture_ctell} {Zodiacs: fracture_notify, and ctells your clan too}
     {fracture_notify} {Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a fracture (grimoire) hour}
     {go_echo} {Says 'here we go!' when go finds the room}
-    {halfchat} {Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off}
+    {halfchat} {Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off. Does nothing while hidechat is on}
     {hide_kill_coins} {Only hides the coins lines from the coins check 3kdb sends after each kill. The check still runs, so coins earned are still counted. coins_tracking off stops the check. A coins you type still shows}
     {hide_kill_eternal} {Eternals: only hides the HP/Energy/G2L line from the (hp check 3kdb sends after each kill. The check still runs, so G2L per kill is still counted. eternal_tracking off stops the check. One you type still shows}
     {hide_kill_xp} {Only hides the xp lines from the xp check 3kdb sends after each kill. The check still runs, so xp earned is still counted. xp_tracking off stops the check. An xp you type still shows}
     {hidecaption} {Hides the caption panel under the map, and the map stretches down into its space. With hidemap on too, chat and game text get the full width}
+    {hidechat} {Hides the chat window so game text gets more room. Chat is still logged and tracked, and the one row TELLS/PARTY/CLAN/GUILD/HM header still shows and lights up (hidechat_header hides that too). Same as hidechat/showchat}
+    {hidechat_header} {With hidechat on, hides the TELLS/PARTY/CLAN/GUILD/HM header row too. Turning hidechat off turns this off too}
     {hidemap} {Hides the map to give its space to the side panel. go and bots still work}
+    {hideticker} {Hides the Idle/Deadman/uptime/reboot/round box so game text gets more room. Deadman, idle and the timers still run. Same as hideticker/showticker}
     {kill_stats} {After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar}
     {map_vnum} {Shows the room number in the bottom right corner of the map}
     {map_follow} {While you follow someone, moves your map with you each time they lead you to another room}
@@ -214,7 +266,13 @@
         #var toggles[bigchat] 0;
         #echo {<faa>   -----  bigchat has been turned off -----<088>};
     };
-    #if {"%1" == "bigchat" || "%1" == "halfchat" || "%1" == "phone" || "%1" == "phone_layout"}
+    #NOP -- hidechat_header only works with hidechat, so showing the chat again turns it off too;
+    #if {"%1" == "hidechat" && "$toggles[hidechat]" == "0" && "$toggles[hidechat_header]" == "1"}
+    {
+        #var toggles[hidechat_header] 0;
+        #echo {<faa>   -----  hidechat_header has been turned off -----<088>};
+    };
+    #if {"%1" == "bigchat" || "%1" == "halfchat" || "%1" == "phone" || "%1" == "phone_layout" || "%1" == "hidechat" || "%1" == "hidechat_header" || "%1" == "hideticker"}
     {
         init_screen;
     };
@@ -292,7 +350,7 @@
     } {30};
 };
 
-#NOP -- Goes through every toggle. Another guild's toggles only count if they're there. sessionlog's default lives in;
+#NOP -- Goes through every toggle, every guild's included. sessionlog's default lives in;
 #NOP -- modules/sessionlog/sessionlog.tin;
 #alias {.toggleResetWalk} {
     #var toggleResetCount 0;
@@ -301,9 +359,7 @@
     };
     #foreach *toggleDefaultsGuild[] toggleGuild {
         #foreach *toggleDefaultsGuild[$toggleGuild][] toggleKey {
-            #if {"$toggleGuild" == "$guild" || "$toggles[$toggleKey]" != ""} {
-                .toggleResetOne {$toggleKey} {$toggleDefaultsGuild[$toggleGuild][$toggleKey]};
-            };
+            .toggleResetOne {$toggleKey} {$toggleDefaultsGuild[$toggleGuild][$toggleKey]};
         };
     };
     #if {"$toggles[sessionlog]" != ""} {
