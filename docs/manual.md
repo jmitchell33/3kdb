@@ -1662,7 +1662,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `speedruns`: displays all available speedruns.
 - `emotes`: lists the souls (tap, jc, acp, club and the guild ones) that make other 3kdb players do something for you, which guild answers, and the toggle they need on.
 - `ld`: go linkdead saving certain variable values.
-- `swt`: go linkdead on this character and log in to another one from the startup menu. Usage: `swt <character>`
+- `swt`: save variables and go linkdead on this character like ld, then log in to another one from the startup menu. Usage: `swt <character>`
 - `th`: check tellhist.
 - `exa`: examine & search stuff. Usage: `exa <thing>`
 - `cwho1`: list currently online clan members.
