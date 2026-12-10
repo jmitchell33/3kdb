@@ -508,6 +508,27 @@
     #echo {<cfa>9 Your goal draws closer than you realize<088>};
     #echo {<fca>10 There remains but only a few steps in your quest<088>};
     #echo {<feb>11 You are ready to ascend in the ranks of the Ordained<088>};
+    #var necro_runes_wait 1;
+    #delay {necro_runes_wait} {#var necro_runes_wait 0} {3};
+} {2};
+
+#NOP -- The start of each tier message, in order, so the line after the runes can be read as a number;
+#list necro_tier_msg_start create {The path before you is a long and hard one} {The path before you is a long one} {A long road remains before you} {A portion complete} {More remains of your path} {The end of your journey is not yet in sight} {The road before you is long} {The end draws near} {Your goal draws closer} {There remains but only a few steps} {You are ready to ascend};
+
+#NOP -- The game's own line after the runes is your tier message with your name on the end. Only that;
+#NOP -- line is read, while necro_runes_wait is on. The round tracker counts rounds for each message;
+#action {^{The path before you is a long and hard one|The path before you is a long one|A long road remains before you|A portion complete|More remains of your path|The end of your journey is not yet in sight|The road before you is long|The end draws near|Your goal draws closer|There remains but only a few steps|You are ready to ascend}%*$} {
+    #if {"$necro_runes_wait" != "1"}
+    {
+        #return;
+    };
+    #var necro_runes_wait 0;
+    #undelay {necro_runes_wait};
+    #list necro_tier_msg_start find {%1} necro_tier_msg_num;
+    #if {$necro_tier_msg_num > 0}
+    {
+        .roundlog_tier_msg $necro_tier_msg_num;
+    };
 } {2};
 
 #NOP -- Drinking the chalice makes you a tier (score's Circle: line then shows I, II...). The round;

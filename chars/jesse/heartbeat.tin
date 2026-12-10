@@ -368,6 +368,12 @@
     #if {@jdonate_room_line{$jdonate[vnum]}} {
         #return;
     };
+    #NOP -- the room findhere just placed the map in counts even when its map name is wrong;
+    #if {"$jdonate[placed]" == "$jdonate[vnum]"} {
+        #var jdonate[placed] {};
+        #return;
+    };
+    #var jdonate[placed] {};
     #map get roomexits jdonate_mc_exits;
     #var jdonate_mc_count 0;
     #foreach {*jdonate_mc_exits[]} {jdonate_mc_dir} {
@@ -1090,7 +1096,14 @@
                     #if {@jdonate_room_line{$jdonate[vnum]}} {
                         .jdonate_echo {map found, going.};
                         #var jdonate[state] wait_fight;
-                    } {
+                    };
+                    #elseif {&findroom[$find_count][] == 1} {
+                        #NOP -- findhere placed it in one room whose map name doesn't fit the room line (a wrong map name);
+                        .jdonate_echo {findhere placed the map in room $jdonate[vnum], its map name doesn't match the room line. Going anyway.};
+                        #var jdonate[placed] $jdonate[vnum];
+                        #var jdonate[state] wait_fight;
+                    };
+                    #else {
                         .jdonate_abort {the map doesn't match this room and findhere couldn't place it};
                     };
                 } {

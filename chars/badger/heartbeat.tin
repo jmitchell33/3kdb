@@ -695,7 +695,7 @@
     #NOP -- treasure room out of combat: the mimic is dead (or no chest opened yet) and the stepper takes you out, shelter once outside;
     #NOP -- anywhere else _zodiac_hold holds the steppers' portal/rift entry and exit while sheltered, _zodiac_replay sends them once we're back;
     #var shelter_defer 0;
-    #if {("$tmp_shelter_vnum" == "53914" || "$tmp_shelter_vnum" == "54572") && !$incombat}
+    #if {("$tmp_shelter_vnum" == "56138" || "$tmp_shelter_vnum" == "54572") && !$incombat}
     {
         #var shelter_defer 1;
     };
@@ -741,7 +741,7 @@
     #NOP -- bot already paused by someone else (a zodiac stepper in its treasure room): leave its resume to it;
     #var shelter_bot_foreign 0;
     #NOP -- bot_toggle 1 with bot[autopause] cleared: the guild rest had it, then a death or the player paused it;
-    #if {$bot[active] && (("$tmp_shelter_vnum" == "53914" || "$tmp_shelter_vnum" == "54572") || ($bot[paused] && ("$bot_toggle" != "1" || ("$bot[autopause]" != "1" && !$shelter_bot_wait)) && "$pausedtoregen" == "1"))} {#var shelter_bot_foreign 1};
+    #if {$bot[active] && (("$tmp_shelter_vnum" == "56138" || "$tmp_shelter_vnum" == "54572") || ($bot[paused] && ("$bot_toggle" != "1" || ("$bot[autopause]" != "1" && !$shelter_bot_wait)) && "$pausedtoregen" == "1"))} {#var shelter_bot_foreign 1};
     #NOP -- shelter's own pause is not someone else taking the bot from the MC regen pause;
     #var regen_foreign_keep $regen_bot_foreign;
     #if {$bot[active]} {.pause};
@@ -749,19 +749,27 @@
     _shelter_hold_bot;
     #var shelter_pause 0;
     #var tmp_shelter_return 0;
-    #if {"$tmp_shelter_vnum" == "53914"}
+    #NOP -- Shelter fails in the zodiac treasure rooms (portal 56138, fracture 54572), so step out to the room;
+    #NOP -- the portal or rift opened in and shelter there. The map follows both ways;
+    #if {"$tmp_shelter_vnum" == "56138"}
     {
         #var tmp_shelter_return 1;
         #var tmp_shelter_command {portal};
+        #var tmp_shelter_outside {$zodiac_portalVnum};
     };
     #elseif {"$tmp_shelter_vnum" == "54572"}
     {
         #var tmp_shelter_return 1;
         #var tmp_shelter_command {fracture};
+        #var tmp_shelter_outside {$zodiac_riftVnum};
     };
     #if {$tmp_shelter_return}
     {
         $tmp_shelter_command;
+        #if {"$tmp_shelter_outside" != "" && "$tmp_shelter_outside" != "0"}
+        {
+            #map goto {$tmp_shelter_outside};
+        };
     };
     cast secure shelter;
     _zodiac_hold;
@@ -804,6 +812,7 @@
     #if {$tmp_shelter_return}
     {
         $tmp_shelter_command;
+        #map goto {$tmp_shelter_vnum};
     };
     _shelter_release_bot;
     _zodiac_replay;
@@ -1051,7 +1060,7 @@
     {
         #var bbox[hold] {gypsyid is running};
     };
-    #elseif {"$bbox[vnum]" == "54572" || ("$zodiac_portalVnum" != "" && "$zodiac_portalVnum" != "0" && "$bbox[vnum]" == "$zodiac_portalVnum") || ("$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$bbox[vnum]" == "$zodiac_riftVnum")}
+    #elseif {"$bbox[vnum]" == "54572" || "$bbox[vnum]" == "56138" || ("$zodiac_portalVnum" != "" && "$zodiac_portalVnum" != "0" && "$bbox[vnum]" == "$zodiac_portalVnum") || ("$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$bbox[vnum]" == "$zodiac_riftVnum")}
     {
         #var bbox[hold] {at a zodiac portal or rift};
     };
@@ -1779,6 +1788,21 @@
         {
             #return;
         };
+        #NOP -- No trip starts in the rooms that end the zodiac bots: Aeonos 53914, Zephyrak 54566 and the lost souls behind them, 53915 and 54571;
+        #NOP -- The bot finishes there, and the next bot or a trip you start yourself takes care of it;
+        #map get roomvnum bbox[vnum];
+        #if {"$bbox[vnum]" == "53914" || "$bbox[vnum]" == "53915" || "$bbox[vnum]" == "54566" || "$bbox[vnum]" == "54571"}
+        {
+            #if {"$bbox[noted_boss]" != "$bbox[want]"}
+            {
+                #var bbox[noted_boss] {$bbox[want]};
+                #var bbox[kind] $bbox[want];
+                .bbox_echo {$bbox[want_why], but this is the end of the zodiac run, so no trip. Letting the bot finish.};
+                #var bbox[kind] box;
+            };
+            #return;
+        };
+        #var bbox[noted_boss] {};
         .bbox_hold_check;
         #if {"$bbox[hold]" != ""}
         {
@@ -1865,6 +1889,12 @@
                 #if {@bbox_room_line{$bbox[vnum]}}
                 {
                     .bbox_echo {map found, going.};
+                    .bbox_go;
+                };
+                #elseif {&findroom[$find_count][] == 1}
+                {
+                    #NOP -- findhere placed it in one room whose map name doesn't fit the room line (a wrong map name);
+                    .bbox_echo {findhere placed the map in room $bbox[vnum], its map name doesn't match the room line. Going anyway.};
                     .bbox_go;
                 };
                 #else
@@ -2243,7 +2273,7 @@
             _shelter_tick;
         };
         #if {$bot[active] && $my[mental_cognition] < 85 && "$pausedtoregen" == "1"} {
-            #if {"$roomvnum" != "54572" || "$zodiac_riftVnum" || "$zodiac_portalVnum"} {
+            #if {("$roomvnum" != "54572" && "$roomvnum" != "56138") || "$zodiac_riftVnum" || "$zodiac_portalVnum"} {
                 #NOP -- bot already paused by someone else (a zodiac stepper): the MC > 97 resume leaves it to them;
                 #var regen_bot_foreign 0;
                 #NOP -- bot_toggle 1 with bot[autopause] cleared: the guild rest had it, then a death or the player paused it;

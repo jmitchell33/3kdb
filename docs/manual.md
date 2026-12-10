@@ -918,7 +918,7 @@ If 3kdb has no scripts for the guild you name, only the game swaps and 3kdb says
 - `reset_gxp` resets guild experience tracking.
 - `.reps` is the reputation tracker. After a rep message it checks `reps -short` once to see how much changed. `toggle reps` turns that off: nothing is sent or tracked, and the rep messages just show.
 
-Some guilds have more. Check `dblib trackers` and `dblib <your guild>`. For example, necromancers can turn on `toggle circle_tracker` to add their Next Circle progress to the health bar, and `circle_tracker` shows a table of guild experience by Comtrance mode and power. `gs` has no Next Circle % once you're a tier, so the tracker turns itself off when you drink the chalice or `score` shows a tier. For a tiered necro the health bar's `Cr[]` shows the tier, and `rounds` reads it from score's `Circle:` line and logs the chalice like a recover.
+Some guilds have more. Check `dblib trackers` and `dblib <your guild>`. For example, necromancers can turn on `toggle circle_tracker` to add their Next Circle progress to the health bar, and `circle_tracker` shows a table of guild experience by Comtrance mode and power. `gs` has no Next Circle % once you're a tier, so the tracker turns itself off when you drink the chalice or `score` shows a tier. For a tiered necro the health bar's `Cr[]` shows the tier, and `rounds` reads it from score's `Circle:` line and logs the chalice like a recover. When a necro does `read runes` at the well, `rounds` also tracks the tier message (msg 1 to 11): each new message is logged with how many rounds the last one took, counted from the read it was first seen to the read that showed the next. A message isn't a tier, so the tier's own count goes on too, and messages that came and went between two reads are just skipped.
 
 [Back to top](#3kdb-manual)
 
@@ -1824,8 +1824,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 ### Mapping
 
 - `maphelp`: echo map helper quick reference.
-- `mapon`: start live mapping: brief off, static off.
-- `mapoff`: stop live mapping: brief on, static on.
+- `mapon`: start live mapping: saves your brief setting, then brief off and static off. Each new room gets its name, description and area when you step in, and a mapped room with a wrong name is renamed when its description matches.
+- `mapoff`: stop live mapping: your brief setting back, static on.
 - `mapsearch`: search map rooms by name and note text. Usage: `mapsearch <text>`
 - `findhere2`: narrow findhere by walking one exit direction. Usage: `findhere2 <direction>`
 - `findhere-auto`: findhere, then walk the exits that narrow it down until the room is found. Usage: `findhere-auto [steps] / findhere-auto stop`
@@ -1954,7 +1954,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `defStats`: defense tracking report.
 - `istats`: item tracker extraordinaire.
 - `istats_reset`: reset item tracker.
-- `rounds`: combat rounds all time, this session and per guild level. Turn on with toggle rounds. Usage: `rounds`, `rounds note <text>` or `rounds check`
+- `rounds`: combat rounds all time, this session and per guild level, plus each necro tier message from read runes. Turn on with toggle rounds. Usage: `rounds`, `rounds note <text>` or `rounds check`
 - `rounds-help`: what the round tracker does and its commands.
 - `defStats_reset`: reset defense stats tracker.
 - `spellDmg-clear`: clear spell damage tracker.
