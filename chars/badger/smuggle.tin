@@ -3,9 +3,12 @@
 #NOP -- Artifacts for your own guild are left in your inventory too.;
 #NOP -- A world drop says "<item> flashes brilliantly when picked up!", but so do some Section Z items, so;
 #NOP -- only names in worldDropNames (common/eq/item_checker.tin) count.;
+#NOP -- Only the first pickup of a drop flashes. One picked up before just answers Ok. to the get, or;
+#NOP -- "<name>: Ok." to a get all (like the cooler's get all from corpse), and both of those are smuggled too.;
 #NOP -- Artifacts: "<name>: Taken." from a get, "<name>: Ok." from a get all. The Ok line belongs to the;
 #NOP -- artifacts_watch action (common/eq/artifacts.tin), so this one runs first and passes it on to .artifactSeen.;
-#NOP -- If bag1 went out in the last few seconds the item may already be in a bag, so it is taken back out first.;
+#NOP -- If bag1 or bpocket went out in the last few seconds the item may already be in a bag or the deep;
+#NOP -- pocket, so it is taken back out first.;
 #NOP -- asmuggleoff and asmuggleon turn it off and on.;
 
 #class {char_smuggle} {kill};
@@ -18,6 +21,11 @@
 #var smug[fetching] 0;
 #NOP -- Seconds after bag1 that a pickup counts as maybe already bagged;
 #var smug[bag_window] 5;
+#NOP -- One pickup can be seen twice, the flash and then its Ok. So the same keyword again within;
+#NOP -- smug[again] seconds is skipped;
+#var smug[last] {};
+#var smug[last_time] 0;
+#var smug[again] 3;
 
 #alias {asmuggleon} {
     #var smug[on] 1;
@@ -37,22 +45,29 @@
     };
 };
 
-#NOP -- bag1 calls this so a pickup right after it knows to look in the bags;
+#NOP -- bag1 and bpocket call this so a pickup right after them knows to look in the bags and the pocket;
 #alias {.smug_bagged} {
     #format {smug[bag_time]} {%T};
 };
 
-#NOP -- .smug_item <name>: smuggle it, from the bags first if bag1 just ran;
+#NOP -- .smug_item <name>: smuggle it, from the bags or pocket first if bag1 or bpocket just ran;
 #alias {.smug_item} {
+    #var smug_key {@worldDropBaseName{%1}};
+    #format smug_now {%T};
+    #math smug_since {$smug_now - $smug[last_time]};
     #if {"$smug[on]" != "1" || "$smug[fetching]" == "1"} {
         #NOP;
-    } {
-        #var smug_key {@worldDropBaseName{%1}};
-        #format smug_now {%T};
+    };
+    #elseif {"$smug[last]" == "$smug_key" && $smug_since <= $smug[again]} {
+        #NOP;
+    };
+    #else {
+        #var smug[last] {$smug_key};
+        #var smug[last_time] $smug_now;
         #math smug_age {$smug_now - $smug[bag_time]};
         #if {$smug_age <= $smug[bag_window]} {
             #var smug[fetching] 1;
-            #echo {<ceb>Smuggle drops:<088> $smug_key may be in a bag, getting it back out.};
+            #echo {<ceb>Smuggle drops:<088> $smug_key may be in a bag or the pocket, getting it back out.};
             #line substitute variables {#delay {2} {.smug_fetch {$smug_key}}};
         } {
             #send {smuggle $smug_key};
@@ -60,11 +75,14 @@
     };
 };
 
-#NOP -- Bags are got from one at a time, a bag without it just says so;
+#NOP -- Bags are got from one at a time, a bag without it just says so. Then the deep pocket, if one is up;
 #alias {.smug_fetch} {
     #format smug_bags {%d} {$bagcount};
     #loop @bag_first{} $smug_bags smug_bag {
         #send {get %1 from bag $smug_bag};
+    };
+    #if {"$deeppocket" == "1"} {
+        #send {get %1 from deep pocket};
     };
     #send {smuggle %1};
     #delay {3} {#var smug[fetching] 0};
@@ -94,37 +112,62 @@
     };
 };
 
-#NOP -- Purple flasks never flash when picked up. .notifyWorldDrop gets them with get flask from corpse, which;
-#NOP -- only answers Ok., so an Ok. within a few seconds of that get (worldDropSeenAt, common/eq/item_checker.tin);
-#NOP -- smuggles it, once per sighting. A get all answers "<name>: Ok." instead.;
+#NOP -- A drop picked up before, and purple flasks, never flash. .notifyWorldDrop gets them with a get from the;
+#NOP -- corpse, which only answers Ok., so an Ok. within a few seconds of that get (worldDropSeenAt,;
+#NOP -- common/eq/item_checker.tin) smuggles it, once per sighting. A get all answers "<name>: Ok." instead.;
 #NOP -- A flask is smuggled by its base name, like electrum flask, since plain flask can match another flask.;
 #NOP -- No bag fetch for flasks: the Ok. comes before bag1 can bag it, and electrum flask in a bag can be;
-#NOP -- another liquid;
-#var smug[flask_done] {};
+#NOP -- another liquid.;
+#NOP -- With worlddrops2 off, .worldDropGet sends no get when you already have one (worldDropHave), so an Ok.;
+#NOP -- then is for something else;
+#var smug[get_done] {};
 #NOP -- Seconds after the get that an Ok. counts as its answer. The no-worlddrops2 get waits 1.5s first;
-#var smug[flask_window] 4;
+#var smug[get_window] 4;
 
 #action {^{Ok\.}$} {
-    #if {"$smug[on]" == "1" && &worldDropSeenAt && "$smug[flask_done]" != "$worldDropNoteKey $worldDropSeenAt"} {
+    #if {"$smug[on]" == "1" && &worldDropSeenAt && "$smug[get_done]" != "$worldDropNoteKey $worldDropSeenAt"} {
         #format smug_now {%T};
         #math smug_age {$smug_now - $worldDropSeenAt};
-        #if {$smug_age <= $smug[flask_window]} {
-            #regex {$worldDropNoteKey} {{^([a-z]+ flask)@}} {
-                #var smug[flask_done] {$worldDropNoteKey $worldDropSeenAt};
-                #send {smuggle &2};
+        #if {"$toggles[worlddrops2]" != "1" && "$worldDropHave" == "1"} {
+            #NOP;
+        };
+        #elseif {$smug_age <= $smug[get_window]} {
+            #var smug[get_done] {$worldDropNoteKey $worldDropSeenAt};
+            #var smug_got {};
+            #regex {$worldDropNoteKey} {{^(.+)@}} {
+                #var smug_got {&2};
             };
+            .smug_drop_got {$smug_got};
         };
     };
 } {3};
 
-#NOP -- Priority 3 so it runs before the %*: Ok. encumbrance action (common/actions.tin), and does its job too;
-#action {^{(?i)(?:a |an |the )?([a-z]+ flask) [(]purple liquid[)]}: {Ok|Taken}.$} {
-    #var inventory[encumberance] 0;
-    #if {"$smug[on]" == "1"} {
-        #format smug_flask {%l} {%2};
+#NOP -- .smug_drop_got <base name>: a world drop just came into your inventory, smuggle it;
+#alias {.smug_drop_got} {
+    #var smug_flask {};
+    #regex {%1} {{^([a-z]+ flask)$}} {
+        #var smug_flask {&2};
+    };
+    #if {"%1" == "" || "$smug[on]" != "1"} {
+        #NOP;
+    };
+    #elseif {"$smug_flask" != ""} {
         #send {smuggle $smug_flask};
     };
-} {3};
+    #else {
+        .smug_item {@smugDropKey{%1}};
+    };
+};
+
+#NOP -- "<name>: Ok." from a get all, or "<name>: Taken." from a get. Made after item_checker.tin has built;
+#NOP -- worldDropNames. Priority 3 so it runs before the %*: Ok. encumbrance action (common/actions.tin),;
+#NOP -- and it does that job too;
+#alias {.smug_drop_actions} {
+    #class {char_smuggle_drop} {kill};
+    #class {char_smuggle_drop} {open};
+    #line substitute variables {#action {^{(?i)((?:(?:a|an|the) )?(?:$worldDropNames)(?: [(<\[][^:]*)?): (?:Ok|Taken)[.]$}} {#var inventory[encumberance] 0;.smug_drop_got {@worldDropBaseName{%%2}}} {3}};
+    #class {char_smuggle_drop} {close};
+};
 
 #NOP -- @smugDropKey{base name}: the keyword to get or smuggle a world drop by;
 #function {smugDropKey} {
@@ -175,4 +218,8 @@
 
 #if {&artifactNames} {
     .smug_artifact_actions;
+};
+
+#if {&worldDropNames} {
+    .smug_drop_actions;
 };

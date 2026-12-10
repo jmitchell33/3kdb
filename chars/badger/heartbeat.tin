@@ -2063,10 +2063,55 @@
     };
 };
 
-#NOP -- The wielded value saved in vars.tin can be from an old session. Clear it at login;
-#NOP -- and let the eq Wielded line set what is really wielded now;
-#var wielded {};
-eq;
+#NOP -- The login eq: tickers.tin sends it once btoggle.tin has put the saved switches on, see .eq_login;
+#NOP -- aeqhideon and aeqhideoff: hide that eq or show it. On by default, and the saved switch file keeps your choice;
+#if {!&{eq_login_hide}} {
+    #var eq_login_hide 1;
+};
+
+#alias {aeqhideon} {
+    #var eq_login_hide 1;
+    #echo {<ceb>Hide the login eq:<088> on};
+    #NOP -- btoggle.tin saves the switches;
+    #if {&{bt_list}} {
+        .bt_save {eqhide};
+    };
+};
+
+#alias {aeqhideoff} {
+    #var eq_login_hide 0;
+    #echo {<ceb>Hide the login eq:<088> off};
+    #NOP -- btoggle.tin saves the switches;
+    #if {&{bt_list}} {
+        .bt_save {eqhide};
+    };
+};
+
+#NOP -- .eq_login: the wielded value saved in vars.tin can be from an old session, so clear it and let the eq;
+#NOP -- Wielded line set what is really wielded now;
+#alias {.eq_login} {
+    #var wielded {};
+    #if {"$eq_login_hide" != "0"} {
+        .eq_quiet;
+    };
+    eq;
+};
+
+#NOP -- .eq_quiet: hide the next eq, whatever slots it shows. Each eq line is its slot name padded to 14 columns,;
+#NOP -- like "Around neck:  ", then the item, and a second item on a slot is indented 14 spaces. Resistances: is;
+#NOP -- the last line. These are #gag, so the Wielded and Resistances actions still read them. They only match;
+#NOP -- that layout, and they go after 3 seconds, before the login score comes;
+#alias {.eq_quiet} {
+    #class {eq_quiet} {kill};
+    #class {eq_quiet} {open};
+    #gag {{^(?=[A-Z][A-Za-z ]*:\s+\S)[A-Za-z :]{14}\S}};
+    #gag {{^\s{14}\S}};
+    #NOP -- Resistances: has its numbers in columns, so its first one can start past column 15;
+    #gag {{^Resistances:\s}};
+    #gag {{^\s*$}};
+    #class {eq_quiet} {close};
+    #delay {eq_quiet} {#class {eq_quiet} {kill}} {3};
+};
 
 #NOP -- Party mode: mycorpsetrig-party turns off both shelters, the golem tank and the bot trips (mage box, shop,;
 #NOP -- bank, morgue), bt_party_keys in btoggle.tin. They come back as btoggle has them once the party list;

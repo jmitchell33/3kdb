@@ -133,7 +133,8 @@
         #var my[necromancer][skullfire] 0;
         #var my[necromancer][unholy_ground] 0;
         #math my[necromancer][repower][total] {$my[necromancer][repower][total] + 1};
-        #send {!repower};
+        #NOP -- After the game's own repower messages, so the hidden list (.repower_quiet) can't take their tell line;
+        #delay {repower_send} {.repower_send} {2};
     };
 } {2};
 #action {The powerful force of your beastly nature wells a great power within and} {
@@ -199,8 +200,40 @@
     #delay 1 {
         #unaction {-> %* - %*};
         #unaction {'Soulbound' essences  - You have %w souls bound with your own};
+        #NOP -- The list is in by now, so a repower you type next shows;
+        #class {repower_quiet} {kill};
+        #undelay {repower_quiet};
     };
 } {2};
+
+#NOP -- .repower_send: the repower 3kdb sends itself, at login, after a repower and when a soulbind breaks. It reads;
+#NOP -- which repower powers are ready for the hpbar and strategies. toggle repower_check off: never sent.;
+#NOP -- toggle hide_repower: the list is hidden. A repower you type yourself always shows;
+#alias {.repower_send} {
+    #if {"$toggles[repower_check]" != "0"} {
+        #if {"$toggles[hide_repower]" != "0"} {
+            .repower_quiet;
+        };
+        #send {!repower};
+    };
+};
+
+#NOP -- .repower_quiet: hide the next repower list, its top line and every -> and <*> line under it, however many;
+#NOP -- powers you have. A familiar can pass the list on as "<familiar> tells you:" with nothing after it, then the;
+#NOP -- list indented, then blank lines. That empty tell line is hidden too, whatever the familiar's name. A tell;
+#NOP -- from a player always has text after the colon, so it still shows. These are #gag, so the actions above;
+#NOP -- still read the list. They go 1 second after the top line, or after 15 seconds if no list comes;
+#alias {.repower_quiet} {
+    #class {repower_quiet} {kill};
+    #class {repower_quiet} {open};
+    #gag {{^\s*Your repower-restricted abilities are listed below }};
+    #gag {{^\s*-> \S.*\s-\s+\S}};
+    #gag {{^\s*<\*> }};
+    #gag {{^\S.* tells you:\s*$}};
+    #gag {{^\s*$}};
+    #class {repower_quiet} {close};
+    #delay {repower_quiet} {#class {repower_quiet} {kill}} {15};
+};
 
 #NOP -- General Necro Power Tracking;
 #action {You scream with the power of the netherworld and thrust your hands toward} {
@@ -252,7 +285,7 @@
 } {2};
 
 #action {In a bright crimson flash, the soulbind is broken!} {
-    #send {!repower};
+    .repower_send;
 } {2}
 
 #NOP -- Tracking Lich abilities (bloodarc/conjure undead);

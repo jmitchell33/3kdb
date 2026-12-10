@@ -52,10 +52,32 @@
     #read common/draw.tin;
     loadmap;
     postload;
-	i;
-    examine cooler;
-    #NOP -- Hidden score fills my[score] (and the guild level for toggle rounds), modules/score;
-    #delay {score_login} {.score_quiet} {3};
+    #NOP -- toggle login_inventory: an i at login fills in the corpse, cooler and freezer counts, hidden with toggle;
+    #NOP -- hide_login_inventory. The i alias examines the cooler (hidden) once the listing is done. Off: no i, the;
+    #NOP -- cooler is still examined;
+    #if {"$toggles[login_inventory]" != "0"} {
+        #if {"$toggles[hide_login_inventory]" != "0"} {
+            .inv_quiet;
+        } {
+            .inv_quiet show;
+        };
+        i;
+    } {
+        .cooler_examine_quiet;
+    };
+    #NOP -- toggle login_score: a score fills my[score] (and the guild level for toggle rounds), modules/score,;
+    #NOP -- hidden with toggle hide_login_score. Off: no score, and coins and the necro Cr[] tier go back to what;
+    #NOP -- they show before score is read;
+    #var score_seen 0;
+    #if {"$toggles[login_score]" != "0"} {
+        #if {"$toggles[hide_login_score]" != "0"} {
+            #delay {score_login} {.score_quiet} {3};
+        } {
+            #delay {score_login} {score} {3};
+        };
+    } {
+        .score_login_off;
+    };
     touch diamond rune;
     #send {(powers};
     
@@ -115,9 +137,25 @@
      #delay {6} {_area_speedruns;_area_bots;3kdb_banner};
      #NOP -- The end of the who2 list shows the dblog notice, once per login (common/dblog.tin);
      #var dblog_login_pending 1;
-     #delay {10} {_update_players};
+     #delay {10} {.login_who};
      #NOP -- Necromancer: repower a couple of seconds after who2 so the hpbar picks up repower status;
-     #delay {12} {#if {"$guild" == "necromancer"} {#send {repower}}};
+     #delay {12} {#if {"$guild" == "necromancer"} {.repower_send}};
+     #NOP -- The last login step, after the necro repower above;
+     #NOP -- It also comes after the maint resume or hint, which common/maint.tin sends 15 seconds in;
+     #NOP -- toggle login_look: one look first, and the echo 1 second later so it shows under the room;
+     #delay {16} {
+         #if {"$toggles[login_look]" != "0"} {
+             look;
+             #delay {login_done} {.login_done_echo} {1};
+         } {
+             .login_done_echo;
+         };
+     };
+};
+
+#NOP -- The line that says every login step has been sent, framed so it stands out from game text;
+#alias {.login_done_echo} {
+    #echo {<afa>==========  <ffa>3kdb has finished loading<afa>  ==========<088>};
 };
 
 #alias {load_guild} {
@@ -174,6 +212,39 @@
     };
 };
 
+#NOP -- toggle login_who: who2 at login fills the players list, hidden with toggle hide_login_who. Off: no who2,;
+#NOP -- players found in rooms still count (room.tin reads the name from the room), and the dblog notice still comes;
+#alias {.login_who} {
+    #if {"$toggles[login_who]" == "0"} {
+        dblog_after_who2;
+    } {
+        #if {"$toggles[hide_login_who]" == "1"} {
+            .who_quiet;
+        };
+        _update_players;
+    };
+};
+
+#NOP -- .who_quiet: hide the next who2 list, from its blank first line and Lev Name header to its last line.;
+#NOP -- These are #gag, so _update_players still reads every row. If no list comes in 8 seconds, nothing is hidden;
+#alias {.who_quiet} {
+    #class {who_quiet} {kill};
+    #class {who_quiet} {open};
+    #gag {{^\s*$}};
+    #gag {{^Lev\s+Name\s}};
+    #gag {{^\d+\s+\S}};
+    #gag {^This list is sorted by level, type: who2 <xp/age>};
+    #gag {^to get a list sorted differently.$};
+    #class {who_quiet} {close};
+    #var who_quiet_on 1;
+    #delay {who_quiet} {.who_quiet_off} {8};
+};
+
+#alias {.who_quiet_off} {
+    #class {who_quiet} {kill};
+    #var who_quiet_on 0;
+};
+
 #NOP -- Get online players and monitor as they fall off/on with notify;
 #alias _update_players {
     #send {who2};
@@ -192,7 +263,13 @@
         #var players $tmpList;
         #unvar tmpList;
         #class tmp kill;
-        #if {&players > 0} {#echo {<ffd>3kdb -- Successfully updated players list with &players[] players added.}};
+        #NOP -- A hidden list (.who_quiet) hides this line too, and its gags go 1 second after the last line;
+        #if {"$who_quiet_on" == "1"} {
+            #delay {who_quiet} {.who_quiet_off} {1};
+        };
+        #elseif {&players > 0} {
+            #echo {<ffd>3kdb -- Successfully updated players list with &players[] players added.};
+        };
         dblog_after_who2;
     };
 };
@@ -300,8 +377,63 @@
     } {1};
     #class tmp_profession close;
 
+    #NOP -- toggle hide_login_profs. vars.tin was just read, so its saved toggles (xtoggles) say what you picked;
+    #if {"$xtoggles[hide_login_profs]" != "0"} {
+        .profs_quiet;
+    };
     #send {profs};
     #delay 3 {#class tmp_profession kill};
+};
+
+#NOP -- .profs_quiet: hide the next profs list, from its first ~~~ ... PROFESSIONS ~~~ header to its closing line;
+#NOP -- of ~ only and the blank line under it, whatever professions you have. These are #gag, so the profession;
+#NOP -- actions above still read every line. If no list comes in 8 seconds, nothing is hidden any more;
+#alias {.profs_quiet} {
+    .profs_quiet_off;
+    #var profs_quiet_armed 1;
+    #class {profs_quiet} {open};
+    #action {{^~+ [A-Z][A-Z ]* PROFESSIONS ~+\s*$}} {
+        #if {"$profs_quiet_armed" == "1"} {
+            #var profs_quiet_armed 0;
+            .profs_quiet_on;
+        };
+    } {1};
+    #class {profs_quiet} {close};
+    #delay {profs_quiet} {.profs_quiet_off} {8};
+};
+
+#NOP -- The first header: hide every line from here on, the header too, until the closing line;
+#alias {.profs_quiet_on} {
+    #class {profs_quiet_list} {kill};
+    #class {profs_quiet_list} {open};
+    #gag {%*};
+    #class {profs_quiet_list} {close};
+    #class {profs_quiet_end} {kill};
+    #class {profs_quiet_end} {open};
+    #action {{^~+\s*$}} {.profs_quiet_tail} {1};
+    #class {profs_quiet_end} {close};
+};
+
+#NOP -- The closing line. A class is killed on a delay, not inside its own action. The blank line under it is;
+#NOP -- hidden for 1 second more;
+#alias {.profs_quiet_tail} {
+    #line gag;
+    #class {profs_quiet_list} {kill};
+    #class {profs_quiet_tail} {kill};
+    #class {profs_quiet_tail} {open};
+    #gag {{^\s*$}};
+    #class {profs_quiet_tail} {close};
+    #delay {profs_quiet_end} {#class {profs_quiet_end} {kill}} {0};
+    #delay {profs_quiet} {.profs_quiet_off} {1};
+};
+
+#alias {.profs_quiet_off} {
+    #var profs_quiet_armed 0;
+    #class {profs_quiet} {kill};
+    #class {profs_quiet_list} {kill};
+    #class {profs_quiet_end} {kill};
+    #class {profs_quiet_tail} {kill};
+    #undelay {profs_quiet};
 };
 
 #NOP -- Auto defaults_on - the primary reason for turning this off is to debug things since the mip;
