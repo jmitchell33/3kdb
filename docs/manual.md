@@ -1050,8 +1050,11 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | Toggle | Starts | What it does |
 |---|---|---|
 | `3kreport` | on | Eternals: checks (cstats after a kill for the kill report (mob class and damage taken). Only that check, xp_tracking, coins_tracking and eternal_tracking turn off the others |
+| `area_ptells` | on | Party tells when you find quest items: the Erah necropolis key, orbs, journal, dynamite and necklace, and Section Z white capsules (they're still kept). Off: nothing is sent |
 | `artifacts` | off | Grabs guild artifacts off the floor (not in Pinnacle) and puts them in your chat window and Discord |
 | `bell_tell` | on | Rings the terminal bell for tells. Off: tells make no sound, unless sound_tell is on |
+| `beloch_echo` | on | Shows a BELOCH LIFE DOWN banner each time Beloch shakes off a killing blow |
+| `beloch_fight` | off | Deep Mountain Arena: when Beloch storms out (your challenge or anyone's), attacks him. Only Beloch, challenge_all brings out the other fighters. It never challenges Beloch by itself, and does nothing outside the arena |
 | `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat. Does nothing while hidechat is on |
 | `capsules` | off | Section Z: swallows another blue or orange capsule when one wears off |
 | `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
@@ -1061,14 +1064,18 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
+| `delivery_echo` | on | Shows SPECIAL DELIVERY!!!! with the item when a psicorps delivery lands on the ground in front of you |
+| `delivery_get` | off | Sends get all when a psicorps delivery lands in front of you, so it grabs everything else on the floor too |
 | `discord_post` | off | Sends your chat over to Discord |
 | `dmg_total` | on | Adds a [TOTAL] line after each round where you hit 2 or more monsters |
 | `dog_care` | off | Looks after your dog: feeds and pets it, digs in each new room. Vets also heal it when it's low and incite it at full vet commands |
 | `dungeons_clear` | off | At a dungeon entrance, checks dungeons and runs dungeons clear all when one can reset now, before your preferred scaler is set |
+| `eat_pride` | on | Eats another Pride of the Kwik-E-Mart (from Apu's store in Simpsons 2.0) when the last one wears off. If your last i showed a Celestial Satchel of Balance, it gets the pride from the satchel first |
 | `emote_aid` | on | Necros: someone clubs you like a baby seal, you aid them |
 | `emote_capsules` | on | Someone begs you, you give them your blue and orange capsules (Section Z) |
 | `emote_cbs` | on | Gentechs: someone eeps at you, you cbs |
 | `emote_corpse` | on | Someone says 'Greetings, Comrade!' to you, you hand them corpses |
+| `emote_decline` | on | When one of your emote_ toggles is off, tells or says no to whoever asked (hmheal, (heal, corpses, rally, dungeon clear). Off: their soul is ignored quietly. The on cooldown tells still go |
 | `emote_defend` | on | Bards: someone eeps at you, you defend them |
 | `emote_dungeon_clear` | on | Someone does the alien emote at you, you run dungeons clear all |
 | `emote_eheal` | on | Someone gives you the Anti-Christ pose, you (heal them |
@@ -1090,6 +1097,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `emote_water` | on | Fremen: someone tugs your sleeve, you offer them 200 water |
 | `emote_wine` | on | Priests: someone moans Braaaainnnnnsssss! to you, you make wine (createbw wine) and give it to them |
 | `eternal_tracking` | on | Eternals: checks (hp after each kill for the G2L each fight gave in the kill report. Off: no check, the fight shows 0 G2L. Turning it back on reads G2L again first, so the next kill counts from there |
+| `ewell_echo` | on | Shows EWELL IS ACTIVE when the brilliant sphere flashes. Does nothing while the combat_generic gag hides the sphere's line |
 | `farmlog` | off | Auto-farming logs every round, harvest and death to logs/farming.csv (farm_learn.py and farmreport read it) |
 | `farmtools` | off | Auto-farming reads the soil every growth round (looks, then the tools for your farming level, goblins from 25) before it pours, and logs the readings when farmlog is on |
 | `farsight_ctell` | off | Eternals: farsight_notify, and ctells your clan too |
@@ -1097,6 +1105,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `fracture_ctell` | off | Zodiacs: fracture_notify, and ctells your clan too |
 | `fracture_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a fracture (grimoire) hour |
 | `go_echo` | on | Says 'here we go!' when go finds the room |
+| `graft_yes` | on | Says yes when the daemon asks if you choose to graft with it |
 | `halfchat` | off | Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off. Does nothing while hidechat is on |
 | `hide_kill_coins` | off | Only hides the coins lines from the coins check 3kdb sends after each kill. The check still runs, so coins earned are still counted. coins_tracking off stops the check. A coins you type still shows |
 | `hide_kill_eternal` | off | Eternals: only hides the HP/Energy/G2L line from the (hp check 3kdb sends after each kill. The check still runs, so G2L per kill is still counted. eternal_tracking off stops the check. One you type still shows |
@@ -1111,23 +1120,34 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `hidechat_header` | off | With hidechat on, hides the TELLS/PARTY/CLAN/GUILD/HM header row too. Turning hidechat off turns this off too |
 | `hidemap` | off | Hides the map to give its space to the side panel. go and bots still work |
 | `hideticker` | off | Hides the Idle/Deadman/uptime/reboot/round box so game text gets more room. Deadman, idle and the timers still run. Same as hideticker/showticker |
+| `input_echo` | on | Keeps your last command on the input line, highlighted, after you send it. Any key but enter clears it |
 | `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
+| `knight_shield` | on | When bash fails (There is no reason to 'bash' here) outside a song, removes your shield and wears the knight shield again |
+| `login_dblog` | on | At login, says how many new 3kdb changes came in since dblog last showed the list. Off: dblog doesn't check at login, typing dblog still works |
 | `login_inventory` | on | Sends i at login to count the corpses in your inventory and spot a cooler or freezer. Off: no i at login, the cooler is still examined, a freezer and its corpse count are remembered from last time, and corpses already in your inventory count from your next i. hide_login_inventory hides it instead |
 | `login_look` | on | Sends one look at login, just before 3kdb says it has finished loading. Off: no look |
+| `login_pinnacle_map` | on | Puts your map in Pinnacle at login, and coming back from linkdeath at the Pinnacle entrance. Off: the map stays where it was, type findhere if it's lost |
 | `login_score` | on | Sends score at login for coins, guild level and the necro tier. Off: no score at login, coins show 0 until the next coins check and the necro Cr[] shows the next circle % until a score. toggle rounds can still send one score if it has no guild level. hide_login_score hides it instead |
 | `login_who` | on | Sends who2 at login to fill the list of players online. Off: no who2 at login, players in a room are still spotted by name and the dblog notice still shows. hide_login_who hides it instead |
+| `map_click_walk` | on | Clicking a room on the map walks you there. Off: clicks on the map do nothing |
 | `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
 | `map_vnum` | off | Shows the room number in the bottom right corner of the map |
 | `mission` | off | Asks for a mission when you find a mission giver |
+| `mission_accept` | on | Accepts every mission you're offered. Bots that need a mission still accept their own |
 | `numbers` | on | Numbers vaf perk: 3kdb checks for it at login (or from your first damage line), then loads dstats and aims at mobs by the name in that line. Off: sends numbers off to the game and 3kdb acts like you don't have the perk. Typing numbers on/off in the game flips it too. See numbers-info |
+| `party_bot_replies` | on | While your bot runs, answers party members who ptell 3kdb bot status, path-find, tao or help. Off: no answer. Corpse requests still work |
+| `party_nofollow` | on | The party member you follow can make you send a command with a nofollow: ptell. Bots like sopem use it, so leave it on for them |
+| `party_whitelist` | on | Keeps your whitelist matched to your party as people join and leave, and answers whitelist room and whitelist me ptells. Off: the whitelist is left alone |
 | `phone` | off | On a phone, held upright or sideways, hides the map and caption panel so chat and game text get the full width. Off: a phone shows them like a PC does, just narrower (phone_layout still covers upright). Does nothing on a PC |
 | `phone_layout` | on | On a phone held upright, shrinks the chat window to 5 rows and hides the map and caption panel. Off: an upright phone gets the PC layout, just smaller. Does nothing on a PC |
+| `pol_torch` | on | Lights and keeps the torch the Wisewoman gives you in PoL |
 | `portal_ctell` | off | Zodiacs: portal_notify, and ctells your clan too |
 | `portal_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a portal (tome) hour |
 | `recover_parser_off` | off | Necros: recover also sends parser off |
 | `repower_check` | on | Necros: 3kdb sends repower at login, after each repower and when a soulbind breaks, to read which repower powers are ready. Off, for players with their own hpbar: never sent, so the hpbar's Prime, Bfuse, Maim, Di/Nocturnum, GH, BA, Soulbind, Skullfire, CU, UG and Souls stop updating, and after your next repower the strategies stop using invoke prime, diurnum/nocturnum, bloodfuse, unholy ground, soulbind, bloodarc and grim harvest, since they only use powers repower showed as ready |
 | `reforge_notify` | off | Reforgers: NOTE in your chat window (and Discord) when you gain a reforge charge |
 | `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
+| `rewield` | on | Wields your weapon again when you're disarmed. Bots that need it, like the zodiac ones, still rewield |
 | `rounds` | off | Counts your combat rounds and how many each guild level took, saved to logs/ every round. See rounds |
 | `sound_bot` | off | Plays a sound (common/sounds/bot.wav) when a bot finishes and doesn't loop |
 | `sound_chat` | off | Plays a sound (common/sounds/chat.wav) for each channel line, like party, clan and guild |
@@ -1136,6 +1156,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `sz_dev` | on | Section Z: after Brain the bots visit the Developer and finish in the arcade. Off: they pause game out to the arcade and finish there |
 | `sz_shield` | on | Section Z: the bots pick up and keep the barrier shield Brain drops (it binds on pickup) before leaving Brain's room |
 | `teleport` | on | Pulls the rope when someone offers you a teleport |
+| `tskill` | on | Sends tskill when the game tells you a skill is ready to train |
 | `worlddrops` | off | Pauses the bot when a world drop shows up |
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
 | `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |

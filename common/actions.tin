@@ -5,9 +5,14 @@
 #var my[hm][heal_other] 1;
 #var inventory[encumberance] 0;
 
-#NOP -- Psicorp delivery;
+#NOP -- Psicorp delivery. toggle delivery_echo shows it, toggle delivery_get picks it up with get all;
 #action {^**ZZZZOTTT** **PING** %* appears on the ground before you!} {
-    #echo {   <efc>SPECIAL DELIVERY!!!! You have been sent a <dfc> %1};
+    #if {"$toggles[delivery_echo]" != "0"} {
+        #echo {   <efc>SPECIAL DELIVERY!!!! You have been sent a <dfc> %1};
+    };
+    #if {"$toggles[delivery_get]" == "1" && !$idle_flag} {
+        get all;
+    };
 } {2};
 
 #NOP -- Inventory;
@@ -79,7 +84,13 @@
         give orange to $lower;
     };
 } {6};
-#action {^The daemon hisses: Dost thou choose to graft with me %w?} {#format {graft} {%l} {%1};#if {"$user" == "$graft"} {say yes}};
+#NOP -- toggle graft_yes: say yes when the daemon offers you a graft;
+#action {^The daemon hisses: Dost thou choose to graft with me %w?} {
+    #format {graft} {%l} {%1};
+    #if {"$user" == "$graft" && "$toggles[graft_yes]" != "0"} {
+        say yes;
+    };
+};
 #action {^%1 begins to follow %2\.$} {
     #format {follower} {%l} {%1};
     #if {"$user" == "$follower"} {#format {following} {%n} {%2}};
@@ -272,9 +283,9 @@
     };
 } {5};
 
-#NOP -- Rewear the knight shield if you use the wrong one;
+#NOP -- Rewear the knight shield if you use the wrong one, toggle knight_shield;
 #action {There is no reason to 'bash' here.} {
-    #if {$my[song][rounds] == 0} {
+    #if {$my[song][rounds] == 0 && "$toggles[knight_shield]" != "0"} {
         remove shield;give knight shield to $user;keep knight shield;wear knight shield;
     };
 } {2};
@@ -304,6 +315,8 @@
     };
 } {2};
 
+#NOP -- With an emote_ toggle off, toggle emote_decline answers no to whoever asked;
+#NOP -- Each answer's delay is named for the emote and the asker, whose name goes in when the emote comes. That way everyone asking gets their own answer;
 #action {^From afar, %w stares at you in %w Jesus Christ pose.$} {
     #if !$idle_flag {
         #format healtarget {%l} {%1};
@@ -312,7 +325,9 @@
             #action {^You need rest to use that power again.$} {tell $healtarget No, die.  Hmheal is on cooldown.} {2};
             #delay 2 {#unaction {^You need rest to use that power again.$}};
         } {
-            #delay tmpResponse {tell $healtarget No, die.  Hmheal is not currently being offered.} {3};
+            #if {"$toggles[emote_decline]" != "0"} {
+                #delay {emoteDeclineHeal%1} {tell %1 No, die.  Hmheal is not currently being offered.} {3};
+            };
         };
     };
 } {2};
@@ -325,7 +340,9 @@
             #action {^You need rest to use that power again.$} {tell $healtarget No, die.  Hmheal is on cooldown.} {2};
             #delay 2 {#unaction {^You need rest to use that power again.$}};
         } {
-            #delay tmpResponse {tell $healtarget No, die.  Hmheal is not currently being offered.} {3};
+            #if {"$toggles[emote_decline]" != "0"} {
+                #delay {emoteDeclineHeal%1} {tell %1 No, die.  Hmheal is not currently being offered.} {3};
+            };
         };
     };
 } {2};
@@ -338,7 +355,9 @@
             #action {^You must wait %* to use that ability.$} {tell $healtarget No, die.  (heal is on cooldown for another %%1.} {1};
             #delay 2 {#unaction {^You must wait %* to use that ability.$}};
         } {
-            #delay tmpResponse {tell $healtarget No, die.  Eternal heal is not currently being offered.} {3};
+            #if {"$toggles[emote_decline]" != "0"} {
+                #delay {emoteDeclineEheal%1} {tell %1 No, die.  Eternal heal is not currently being offered.} {3};
+            };
         };
     };
 } {2};
@@ -351,7 +370,9 @@
             #action {^You must wait %* to use that ability.$} {tell $healtarget No, die.  (heal is on cooldown for another %%1.} {1};
             #delay 2 {#unaction {^You must wait %* to use that ability.$}};
         } {
-            #delay tmpResponse {tell $healtarget No, die.  Eternal heal is not currently being offered.} {3};
+            #if {"$toggles[emote_decline]" != "0"} {
+                #delay {emoteDeclineEheal%1} {tell %1 No, die.  Eternal heal is not currently being offered.} {3};
+            };
         };
     };
 } {2};
@@ -361,21 +382,29 @@
         #if $toggles[emote_corpse] {
             #10 corpse_select
         } {
-            #delay tmpResponse {say Sorry, corpse sharing is not currently enabled.} {3};
+            #if {"$toggles[emote_decline]" != "0"} {
+                #delay {emoteDeclineCorpse%1} {say Sorry, corpse sharing is not currently enabled.} {3};
+            };
         };
     };
 } {2};
 
 
-#NOP -- Skill Training;
-#action {^To do so, type: tskill %1$} {#if {!$idle_flag} {tskill %1}} {2};
+#NOP -- Skill Training, toggle tskill;
+#action {^To do so, type: tskill %1$} {
+    #if {!$idle_flag && "$toggles[tskill]" != "0"} {
+        tskill %1;
+    };
+} {2};
 
 
-#NOP -- Mob Life Counting;
+#NOP -- Mob Life Counting, toggle beloch_echo;
 #action {^Beloch falters slightly but shakes off the assault.} {
-    #showme -------------------------------------------------;
-    #showme ---------        BELOCH LIFE DOWN         -------;
-    #showme -------------------------------------------------;
+    #if {"$toggles[beloch_echo]" != "0"} {
+        #showme -------------------------------------------------;
+        #showme ---------        BELOCH LIFE DOWN         -------;
+        #showme -------------------------------------------------;
+    };
 } {2};
 
 #NOP -- AUTO PULLING ROPE TO AND FROM PLAYER;
@@ -386,8 +415,20 @@
     #if {$toggles[teleport] && !$idle_flag} {pull rope};
 };
 
-#NOP -- Message for Pride of the Kwik-e Mart Wearing Off;
-#action {^The last of the oil leaks from your body.$} {eat pride} {2};
+#NOP -- Pride of the Kwik-E-Mart (Apu's store, Simpsons 2.0) wore off, eat another, toggle eat_pride.;
+#NOP -- With a Celestial Satchel of Balance in your last i, get one out of the satchel first;
+#action {^The last of the oil leaks from your body.$} {
+    #if {"$toggles[eat_pride]" != "0"} {
+        #if {!$idle_flag && "$inventory[satchel]" == "1"} {
+            get pride from satchel;
+        };
+        eat pride;
+    };
+} {2};
+
+#NOP -- inventory[satchel] is 1 while your last i listed a Celestial Satchel of Balance (the i alias sets it back to 0).;
+#NOP -- Inventory line: normal is " 1 *Celestial Satchel of Balance." and necro is " *Celestial Satchel of Balance";
+#action {^{\s*(?:\d+\s+)?\*?}Celestial Satchel of Balance{\.?}$} {#var inventory[satchel] 1} {2};
 
 #NOP --- Play Cult;
 #action {Gargoyle <cgame>: The remaining roles were:} {#if {$toggles[cult] && !$idle_flag} {#delay 6 {cult join}}} {2};
