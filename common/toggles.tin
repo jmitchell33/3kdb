@@ -394,6 +394,7 @@
     #format tmpFilter {%l} {%0};
     #format tmpFilter {%p} {$tmpFilter};
     #var tmpShown 0;
+    #var tmpShownOn 0;
     #echo {<cfb>   ---++---       3kdb Current Toggle Status      ---++---<088>};
     #format tmpLine {        %-21s%-8s%s} {Toggle Alias} {Status} {What it does};
     #echo {<fdc>$tmpLine<088>};
@@ -411,6 +412,7 @@
         #if {$tmpMatch} {
             #math tmpShown {$tmpShown + 1};
             #if {$toggles[$item]} {
+                #math tmpShownOn {$tmpShownOn + 1};
                 #format tmpLine {        %-21s%-8s} {$item} {on};
                 #var tmpLine {<dfc>$tmpLine};
             } {
@@ -422,6 +424,15 @@
     };
     #if {$tmpShown == 0} {
         #echo {<faa>        No toggles match '$tmpFilter'<088>};
+    };
+    #NOP -- Counter under the list: how many toggles are shown and how many of those are on or off;
+    #math tmpShownOff {$tmpShown - $tmpShownOn};
+    #NOP -- Nothing is counted when no toggle matched, the line above already says so;
+    #if {"$tmpFilter" == ""} {
+        #echo {<fff>        Total: $tmpShown toggles, <dfc>$tmpShownOn on<fff>, <fbb>$tmpShownOff off<088>};
+    };
+    #elseif {$tmpShown > 0} {
+        #echo {<fff>        Showing $tmpShown of &toggles[] toggles for '$tmpFilter', <dfc>$tmpShownOn on<fff>, <fbb>$tmpShownOff off<088>};
     };
     #echo {<cfb>   ---++---        ---++---        ---++---       ---++---<088>};
     #echo {<fff>       Usage: toggle <toggle alias> <088>};

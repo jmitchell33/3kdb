@@ -1022,13 +1022,13 @@ Toggles turn small features on or off. They're saved for each character.
 toggle-list
 ```
 
-That shows them all, whether each is on, and what it does. To flip one:
+That shows them all, whether each is on, and what it does. The bottom line counts them and how many are on or off. To flip one:
 
 ```text
 toggle mission
 ```
 
-To find one, add a word. It matches part of a name or description, and `on` or `off` lists by status:
+To find one, add a word. It matches part of a name or description, and `on` or `off` lists by status. The bottom line then says how many of all the toggles matched:
 
 ```text
 toggle-list notify
