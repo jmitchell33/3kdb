@@ -34,6 +34,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Walk to a place](#walk-to-a-place)
   - [Add a speedrun](#add-a-speedrun)
   - [Search the map](#search-the-map)
+  - [Look up an area](#look-up-an-area)
   - [Update the map](#update-the-map)
 - [Bots](#bots)
   - [Start a bot](#start-a-bot)
@@ -497,6 +498,33 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 - `mapfind <text>` lists rooms matching your text.
 - `mapsearch <text>` searches room names and notes.
 - `mappath <text>` finds a path to a matching room and shows it.
+
+### Look up an area
+
+`adata` shows what 3kdb knows about an area: mob class range, alignment, reset and timer, rewards, how to walk there and back, notes, and which mobs the 3kdb bots kill there. On its own it shows the area you're standing in. `adata help` lists everything.
+
+- `adata <name>` finds areas by name. One match shows its card, more show a list. `adata section z` shows Section Z.
+- `adata <size>` or `adata class <size>` lists areas whose mobs span that class. Sizes can be `1m`, `1.5m`, `620k`, `2b` or a plain `1000000`. `class 1m-5m` takes a range.
+- `adata realm <realm>` lists one realm: chaos, fantasy, science, pinnacle or newbieland. A few letters will do, like `realm sci`.
+- `adata align <word>` matches the alignment, like `good`, `evil` or `neutral`.
+- `adata creator <name>` (or `by <name>`) lists the areas one wizard made.
+- `adata mob <name>` lists areas where the 3kdb bots kill that mob. Only bot mobs are known, not every mob in the game.
+- `adata reward <text>` matches rewards, like `quest`, `stat boost` or `coins`.
+- `adata find <text>` searches every field: notes, rewards, directions and mobs.
+- `adata dungeons` lists areas that scale, and `adata bots` lists areas that have a 3kdb bot.
+- `adata realms` shows the realms and how many areas each has, plus the bots that search a whole realm (like `findtv` in Chaos and `findevent` in Fantasy). `adata realm <realm>` lists those bots under its areas too.
+
+Filters can be mixed, and an area has to match them all. A filter's text runs until the next filter word:
+
+```text
+adata realm chaos class 2m align evil
+adata dungeons realm fantasy class 10m
+adata mob clone soldier realm science
+```
+
+A name with no match tries mob names next, then any text, so `adata groma` finds Section Z. In a list, `bot` at the end of a line means a 3kdb bot runs there.
+
+Every area is also in [areas.md](areas.md), to read outside the game.
 
 ### Update the map
 
@@ -1716,8 +1744,8 @@ Run `ld` and log back in, or run `.reload`, to load the new code. If only one fi
 - **`modules/`:** bigger features, like the map, crafting and trackers
 - **`logs/`:** your chat and session logs
 - **`vars/`:** the saved reboot times, door combos, Rastafan Hell's exit words and dblog's list of changes, shared by all your characters
-- **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub
-- **`docs/`:** these guides
+- **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub. `build_area_docs.py` remakes `adata`'s bot mob list and `docs/areas.md` after the area data or a bot changes. Players never need to run it
+- **`docs/`:** these guides, and `areas.md`, every area `adata` knows about
 
 [Back to top](#3kdb-manual)
 
@@ -1824,7 +1852,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `toggle dungeons_clear`: at a dungeon entrance, check `dungeons` and run `dungeons clear all` when one says it can reset `now`, before your preferred scaler is set. Off by default.
 - `3kdb_dungeon_data`: dungeon mob class sizes by scaler with filters. Usage: `3kdb_dungeon_data <dungeon|scaler n|class size|town name|jumps|fixed|help>`
 - `ddata`: short form of 3kdb_dungeon_data. Usage: `ddata help`
-- `3kdb_area_data`: area info for every realm: class range, alignment, directions and notes. Usage: `3kdb_area_data <name|class size|help>`, nothing for the area you are in
+- `3kdb_area_data`: area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix. Usage: `3kdb_area_data <name|size|class|realm|align|creator|mob|reward|find|dungeons|bots|realms|help>`, nothing for the area you are in
 - `adata`: short form of 3kdb_area_data. Usage: `adata help`
 
 ### Mapping

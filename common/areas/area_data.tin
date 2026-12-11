@@ -3,6 +3,7 @@
 
 #NOP ---------------------------------------------------------------------------;
 #NOP -- Area reference for every realm, queried with 3kdb_area_data or adata;
+#NOP -- The mobs and bots for each area are in common/areas/area_mobs.tin, made by scripts/build_area_docs.py.;
 #NOP -- Data gathered from the realm pages of wemudtogether.com/areas;
 #NOP -- Dungeon scaler tables are in common/areas/dungeon_data.tin (ddata);
 
@@ -23,6 +24,11 @@
 
 #var adRealms {chaos;fantasy;science;pinnacle;newbieland};
 #var adMapKey {};
+
+#NOP -- Bots that search a whole realm instead of one area, kept by hand.;
+#NOP -- adata realms and adata realm <name> show them, and so does docs/areas.md.;
+#var {adRealmBots_chaos} {findtv;findhat;findtruck};
+#var {adRealmBots_fantasy} {findevent;findevent2};
 
 #NOP -------------------------- Areas -------------------------------------;
 #var {adInfo_3kraft} {{name}{3Kraft}{realm}{Chaos}{creator}{Kendric}{low}{35}{high}{269k}{lon}{35}{hin}{269000}{align}{}{reset}{}{hit}{}{rewards}{}{rep}{}{timer}{}{scaling}{}{rooms}{1}{from}{enter, 4w, e, s, w, s, 2e, grab joystick, 2s, play 3kraft}{back}{windows, 2n, out, 2w, n, e, n, 2w, 3e, vortex}{note}{Once inside the area, you can choose 'easy' or 'hard' mode to explore, and it is a very peculiar area to explore (as none of the rooms count towards your explorers rating, though you will encounter roughly 230 rooms within both easy and hard modes).}};
@@ -875,6 +881,10 @@
 #var {adMapKey[The Village of Erah]} {villageoferah};
 #var {adMapKey[The Zodiac]} {zodiac};
 #var {adMapKey[The big red shoe]} {bigredshoe};
+#var {adMapKey[Borg Cubes]} {borgcube};
+#var {adMapKey[The City of Westersea (Chasm)]} {cityofwestersea};
+#var {adMapKey[Mystic Seal - Lair of the Kraken]} {seal};
+#var {adMapKey[Simpsons Expansion]} {simpsons20};
 
 #NOP ---------------------------------------------------------------------------;
 #NOP -------------------------- Display -------------------------------------;
@@ -902,7 +912,8 @@
     #list adWords create {$adText};
     #foreach {$adWords[%*]} {adWord} {
         #format {adLen} {%L} {$adLine $adWord};
-        #if {$adLen > 62 && "$adLine" != ""} {
+        #format {adLineLen} {%L} {$adLine};
+        #if {$adLen > 62 && $adLineLen > 0} {
             #if {$adFirst} {
                 #format {adOut} {  <ceb>%-11s<def>%s<088>} {%1} {$adLine};
                 #var adFirst 0;
@@ -912,7 +923,7 @@
             #echo {$adOut};
             #var adLine {$adWord};
         } {
-            #if {"$adLine" == ""} {
+            #if {$adLineLen == 0} {
                 #var adLine {$adWord};
             } {
                 #var adLine {$adLine $adWord};
@@ -954,13 +965,31 @@
     .ad_row {there} {$adCur[from]};
     .ad_row {back} {$adCur[back]};
     .ad_row {note} {$adCur[note]};
+    #if {&{adMobs_%1}} {
+        #var adMobText {${adMobs_%1}};
+        #replace {adMobText} {;} {, };
+        .ad_row {bot mobs} {$adMobText};
+    };
+    #if {&{adBots_%1}} {
+        #var adMobText {${adBots_%1}};
+        #replace {adMobText} {;} {, };
+        .ad_row {bots} {$adMobText};
+    };
     .ad_rule;
 } {2};
 
-#NOP -- One line in a list of areas;
+#NOP -- One line in a list of areas. bot at the end means a 3kdb bot runs there;
 #alias .ad_list_row {
     .ad_get {%1};
-    #format {adOut} {  <cff>%-36.36s <eaf>%-11s <fff>%+7s <ccc>to <fff>%-7s<088>} {$adCur[name]} {$adCur[realm]} {$adCur[low]} {$adCur[high]};
+    #var adMark {};
+    #if {&{adBots_%1}} {
+        #var adMark {<cfc>bot};
+    };
+    #var adTo {to};
+    #if {"$adCur[low]$adCur[high]" == ""} {
+        #var adTo {  };
+    };
+    #format {adOut} {  <cff>%-36.36s <eaf>%-11s <fff>%+7s <ccc>%s <fff>%-7s %s<088>} {$adCur[name]} {$adCur[realm]} {$adCur[low]} {$adTo} {$adCur[high]} {$adMark};
     #echo {$adOut};
 } {2};
 
@@ -1002,73 +1031,416 @@
     .ad_show {$adKey};
 } {2};
 
-#NOP -- Areas whose name contains the text. One match shows its card, more show a list;
-#alias .ad_find {
-    #var adNeedle {%0};
-    #var adAsked {%0};
-    #var adKey {};
-    #var adHay {};
+#NOP -- .ad_parse_size <word>: reads a class size into adSizeN, 0 when it can't be read.;
+#NOP -- Takes 1m 1.5m 620k 2b or a plain number, commas allowed.;
+#alias .ad_parse_size {
+    #var adSizeN 0;
+    #var adNum {};
+    #var adSuf {};
+    #var adQ {%1};
+    #format {adQ} {%l} {$adQ};
+    #replace {adQ} {,} {};
+    #regex {$adQ} {^{[0-9]+|[0-9]*\.[0-9]+}{k|m|b|}$} {
+        #var adNum {&1};
+        #var adSuf {&2};
+    };
+    #if {"$adNum" == ""} {
+        #return;
+    };
+    #switch {"$adSuf"} {
+        #case {"k"} {
+            #math {adSizeN} {$adNum * 1000};
+        };
+        #case {"m"} {
+            #math {adSizeN} {$adNum * 1000000};
+        };
+        #case {"b"} {
+            #math {adSizeN} {$adNum * 1000000000};
+        };
+        #default {
+            #math {adSizeN} {$adNum};
+        };
+    };
+    #format {adSizeN} {%d} {$adSizeN};
+} {2};
+
+#NOP -- .ad_parse_class {<text>}: reads one size or a low-high range into adLo and adHi.;
+#NOP -- Both stay 0 when the text can't be read.;
+#alias .ad_parse_class {
+    #var adLo 0;
+    #var adHi 0;
+    #var adRange {%1};
+    #replace {adRange} { } {};
+    #var adRangeLo {$adRange};
+    #var adRangeHi {$adRange};
+    #regex {$adRange} {^{[^-]+}-{[^-]+}$} {
+        #var adRangeLo {&1};
+        #var adRangeHi {&2};
+    };
+    .ad_parse_size {$adRangeLo};
+    #var adLo {$adSizeN};
+    .ad_parse_size {$adRangeHi};
+    #var adHi {$adSizeN};
+    #if {$adLo == 0 || $adHi == 0} {
+        #var adLo 0;
+        #var adHi 0;
+        #return;
+    };
+    #if {$adLo > $adHi} {
+        #var adSizeN {$adLo};
+        #var adLo {$adHi};
+        #var adHi {$adSizeN};
+    };
+} {2};
+
+#NOP -- .ad_exact {<text>}: leaves the key of the area with exactly that name in adExact, or empty.;
+#alias .ad_exact {
+    #var adExact {};
+    #var adNeedle {%1};
     #format {adNeedle} {%l} {$adNeedle};
-    #list adHits clear;
     #foreach {$adRealms} {adRealm} {
         #foreach {${adKeys_$adRealm}} {adKey} {
             .ad_get {$adKey};
             #format {adHay} {%l} {$adCur[name]};
-            #if {"$adHay" == "%*$adNeedle%*"} {
-                #list adHits add {$adKey};
+            #replace {adHay} {"} {'};
+            #if {"$adHay" == "$adNeedle"} {
+                #var adExact {$adKey};
+                #return;
             };
         };
     };
-    #if {&adHits[] == 0} {
-        #echo {  <fab>No area matches <efc>$adAsked<fab>. Try fewer letters<088>};
+} {2};
+
+#NOP -- .ad_mob_hits <key> <text>: leaves that area's bot mobs whose name has the text in adMobHit.;
+#alias .ad_mob_hits {
+    #var adMobHit {};
+    #if {!&{adMobs_%1}} {
         #return;
     };
-    #if {&adHits[] == 1} {
-        .ad_show {$adHits[1]};
-        #return;
+    #var adNeedle {%2};
+    #foreach {${adMobs_%1}} {adMob} {
+        #format {adHay} {%l} {$adMob};
+        .ad_has {$adNeedle};
+        #if {$adHas} {
+            #if {"$adMobHit" == ""} {
+                #var adMobHit {$adMob};
+            } {
+                #var adMobHit {$adMobHit, $adMob};
+            };
+        };
     };
-    #NOP -- A name typed in full shows that area even when longer names also contain it;
-    #foreach {$adHits[%*]} {adKey} {
-        .ad_get {$adKey};
+} {2};
+
+#NOP -- .ad_has {<text>}: sets adHas to 1 when adHay has the text in it.;
+#NOP -- A double quote in adHay would break the compare, so it is swapped for a single one first.;
+#alias .ad_has {
+    #var adHas 0;
+    #replace {adHay} {"} {'};
+    #if {"$adHay" == "%*%1%*"} {
+        #var adHas 1;
+    };
+} {2};
+
+#NOP -- .ad_match <key>: sets adOk to 1 when that area passes every filter in adF.;
+#alias .ad_match {
+    #var adOk 0;
+    .ad_get {%1};
+    #if {"$adF[name]" != ""} {
         #format {adHay} {%l} {$adCur[name]};
-        #if {"$adHay" == "$adNeedle"} {
-            .ad_show {$adKey};
+        .ad_has {$adF[name]};
+        #if {!$adHas} {
             #return;
         };
     };
-    .ad_rule;
-    #echo {  <ffa>&adHits[] areas match <efc>$adAsked<088>};
-    .ad_rule;
-    #foreach {$adHits[%*]} {adKey} {
-        .ad_list_row {$adKey};
+    #if {$adF[hi] > 0} {
+        #if {$adCur[lon] == 0 || $adCur[lon] > $adF[hi] || $adCur[hin] < $adF[lo]} {
+            #return;
+        };
     };
-    .ad_rule;
-    #echo {  <cfc>Add more of the name to see one area<088>};
-} {2};
-
-#NOP -- Areas whose mobs span the given class size;
-#alias .ad_class {
-    .dd_parse {%1};
-    #if {$ddArgN == 0} {
-        #echo {  <fab>Could not read <efc>%1<fab> as a class size. Try <fff>5m<fab> <fff>620k<fab> or <fff>5200000<088>};
+    #if {"$adF[align]" != ""} {
+        #format {adHay} {%l} {$adCur[align]};
+        .ad_has {$adF[align]};
+        #if {!$adHas} {
+            #return;
+        };
+    };
+    #if {"$adF[creator]" != ""} {
+        #format {adHay} {%l} {$adCur[creator]};
+        .ad_has {$adF[creator]};
+        #if {!$adHas} {
+            #return;
+        };
+    };
+    #if {"$adF[reward]" != ""} {
+        #format {adHay} {%l} {$adCur[rewards]};
+        .ad_has {$adF[reward]};
+        #if {!$adHas} {
+            #return;
+        };
+    };
+    #if {$adF[dungeon]} {
+        #format {adHay} {%l} {$adCur[scaling]};
+        #if {"$adHay" != "yes%*"} {
+            #return;
+        };
+    };
+    #if {$adF[bots] && !&{adBots_%1}} {
         #return;
     };
+    #if {"$adF[mob]" != ""} {
+        .ad_mob_hits {%1} {$adF[mob]};
+        #if {"$adMobHit" == ""} {
+            #return;
+        };
+    };
+    #if {"$adF[text]" != ""} {
+        #var adHay {$adCur[name] $adCur[creator] $adCur[align] $adCur[reset] $adCur[hit] $adCur[rewards] $adCur[rep] $adCur[timer] $adCur[from] $adCur[back] $adCur[note]};
+        #if {&{adMobs_%1}} {
+            #var adHay {$adHay ${adMobs_%1}};
+        };
+        #format {adHay} {%l} {$adHay};
+        .ad_has {$adF[text]};
+        #if {!$adHas} {
+            #return;
+        };
+    };
+    #var adOk 1;
+} {2};
+
+#NOP -- .ad_search: fills adHits with the keys of every area that passes the filters in adF.;
+#alias .ad_search {
+    #list adHits clear;
     #var adKey {};
-    #var adFound 0;
-    .ad_rule;
-    #echo {  <ffa>AREAS WITH MOBS AROUND %1<088>};
-    .ad_rule;
     #foreach {$adRealms} {adRealm} {
-        #foreach {${adKeys_$adRealm}} {adKey} {
-            .ad_get {$adKey};
-            #if {$adCur[lon] > 0 && $adCur[lon] <= $ddArgN && $adCur[hin] >= $ddArgN} {
-                #math adFound {$adFound + 1};
-                .ad_list_row {$adKey};
+        #if {"$adF[realm]" == "" || "$adF[realm]" == "$adRealm"} {
+            #foreach {${adKeys_$adRealm}} {adKey} {
+                .ad_match {$adKey};
+                #if {$adOk} {
+                    #list adHits add {$adKey};
+                };
             };
         };
     };
+} {2};
+
+#NOP -- .ad_describe: puts the filters in adF into words in adDesc, for list headers.;
+#alias .ad_describe {
+    #var adDesc {};
+    #foreach {name;realm;align;creator;reward;mob;text} {adFld} {
+        #if {"$adF[$adFld]" != ""} {
+            #var adDesc {$adDesc $adFld <efc>$adF[$adFld]<ffa>};
+        };
+    };
+    #if {$adF[hi] > 0} {
+        #if {$adF[lo] == $adF[hi]} {
+            #format {adOut} {%g} {$adF[lo]};
+        } {
+            #format {adOut} {%g to %g} {$adF[lo]} {$adF[hi]};
+        };
+        #var adDesc {$adDesc class <efc>$adOut<ffa>};
+    };
+    #if {$adF[dungeon]} {
+        #var adDesc {$adDesc <efc>dungeons<ffa>};
+    };
+    #if {$adF[bots]} {
+        #var adDesc {$adDesc <efc>with bots<ffa>};
+    };
+    #replace {adDesc} {^ } {};
+} {2};
+
+#NOP -- .ad_results: prints adHits as one card or a list. adWhy is the header line.;
+#alias .ad_results {
+    #if {&adHits[] == 1} {
+        .ad_show {$adHits[1]};
+        #if {"$adF[mob]" != ""} {
+            .ad_mob_hits {$adHits[1]} {$adF[mob]};
+            #echo {  <cfc>Matching mobs: <fff>$adMobHit<088>};
+        };
+        #return;
+    };
     .ad_rule;
-    #echo {  <cfc>$adFound areas. A wide range means the area mixes small mobs with bosses<088>};
+    #echo {  <ffa>$adWhy<088>};
+    .ad_rule;
+    #foreach {$adHits[%*]} {adKey} {
+        .ad_list_row {$adKey};
+        #if {"$adF[mob]" != ""} {
+            .ad_mob_hits {$adKey} {$adF[mob]};
+            #echo {      <ccc>mobs: <fff>$adMobHit<088>};
+        };
+    };
+    .ad_rule;
+    #echo {  <cfc>&adHits[] areas. adata <full name> shows one. A wide class range mixes small mobs with bosses<088>};
+} {2};
+
+#NOP -- .ad_query <words>: reads filter words into adF, runs the search and prints the result.;
+#NOP -- Words before any filter word are the name. A filter's text runs until the next filter word.;
+#alias .ad_query {
+    #var adF {{name}{}{realm}{}{align}{}{creator}{}{reward}{}{mob}{}{text}{}{lo}{0}{hi}{0}{dungeon}{0}{bots}{0}};
+    #var adAsked {%0};
+    #var adRaw {%0};
+    #var adClass {};
+    #var adSet {name};
+    #replace {adRaw} { } {;};
+    #list adArgs create {$adRaw};
+    #foreach {$adArgs[%*]} {adW} {
+        #format {adW} {%l} {$adW};
+        #if {"$adW" == ""} {
+            #continue;
+        };
+        #switch {"$adW"} {
+            #case {"{name|realm|align|creator|reward|mob|find|class}"} {
+                #var adSet {$adW};
+            };
+            #case {"{rewards|mobs|search|text|by|dungeon|dungeons|bot|bots}"} {
+                #switch {"$adW"} {
+                    #case {"rewards"} {
+                        #var adSet {reward};
+                    };
+                    #case {"mobs"} {
+                        #var adSet {mob};
+                    };
+                    #case {"by"} {
+                        #var adSet {creator};
+                    };
+                    #case {"{search|text}"} {
+                        #var adSet {find};
+                    };
+                    #case {"{dungeon|dungeons}"} {
+                        #var adF[dungeon] 1;
+                        #var adSet {name};
+                    };
+                    #case {"{bot|bots}"} {
+                        #var adF[bots] 1;
+                        #var adSet {name};
+                    };
+                };
+            };
+            #default {
+                #switch {"$adSet"} {
+                    #case {"class"} {
+                        #var adClass {$adClass$adW};
+                    };
+                    #case {"find"} {
+                        #var adF[text] {$adF[text] $adW};
+                    };
+                    #default {
+                        #var adF[$adSet] {$adF[$adSet] $adW};
+                    };
+                };
+            };
+        };
+    };
+    #foreach {name;realm;align;creator;reward;mob;text} {adFld} {
+        #var adVal {$adF[$adFld]};
+        #replace {adVal} {^ } {};
+        #var adF[$adFld] {$adVal};
+    };
+    #NOP -- A name that is only a size, like 1m or 5000000, is a class search.;
+    #if {"$adF[name]" != "" && "$adClass" == ""} {
+        .ad_parse_class {$adF[name]};
+        #if {$adHi > 0} {
+            #var adClass {$adF[name]};
+            #var adF[name] {};
+        };
+    };
+    #if {"$adClass" != ""} {
+        .ad_parse_class {$adClass};
+        #if {$adHi == 0} {
+            #echo {  <fab>Could not read <efc>$adClass<fab> as a class size. Try <fff>1m<fab> <fff>620k<fab> <fff>5000000<fab> or a range like <fff>1m-5m<088>};
+            #return;
+        };
+        #var adF[lo] {$adLo};
+        #var adF[hi] {$adHi};
+    };
+    #if {"$adF[realm]" != ""} {
+        #var adWant {$adF[realm]};
+        #var adF[realm] {};
+        #foreach {$adRealms} {adRealm} {
+            #if {"$adRealm" == "$adWant%*"} {
+                #var adF[realm] {$adRealm};
+            };
+        };
+        #if {"$adF[realm]" == ""} {
+            #echo {  <fab>No realm called <efc>$adWant<fab>. The realms are <fff>chaos fantasy science pinnacle newbieland<088>};
+            #return;
+        };
+    };
+    #NOP -- A name typed in full shows that area even when longer names also contain it.;
+    #if {"$adF[name]" != ""} {
+        .ad_exact {$adF[name]};
+        #if {"$adExact" != ""} {
+            .ad_show {$adExact};
+            #return;
+        };
+    };
+    .ad_search;
+    .ad_describe;
+    #var adWhy {&adHits[] areas: $adDesc};
+    #if {&adHits[] > 0} {
+        .ad_results;
+        #if {"$adF[realm]" != "" && &{adRealmBots_$adF[realm]}} {
+            #var adMobText {${adRealmBots_$adF[realm]}};
+            #replace {adMobText} {;} {, };
+            #echo {  <cfc>Bots for the whole realm: <fff>$adMobText<088>};
+        };
+        #return;
+    };
+    #NOP -- A name with no matches tries mob names, then any text, before giving up.;
+    #var adOnlyName 1;
+    #foreach {realm;align;creator;reward;mob;text} {adFld} {
+        #if {"$adF[$adFld]" != ""} {
+            #var adOnlyName 0;
+        };
+    };
+    #if {$adF[hi] > 0 || $adF[dungeon] || $adF[bots]} {
+        #var adOnlyName 0;
+    };
+    #if {$adOnlyName && "$adF[name]" != ""} {
+        #var adF[mob] {$adF[name]};
+        #var adF[name] {};
+        .ad_search;
+        #if {&adHits[] > 0} {
+            #echo {  <cfc>No area name has <efc>$adF[mob]<cfc>, so these are areas where the bots kill a mob by that name<088>};
+            #var adWhy {&adHits[] areas with a mob named <efc>$adF[mob]<ffa>};
+            .ad_results;
+            #return;
+        };
+        #var adF[text] {$adF[mob]};
+        #var adF[mob] {};
+        .ad_search;
+        #if {&adHits[] > 0} {
+            #echo {  <cfc>No area name or bot mob has <efc>$adF[text]<cfc>, so these are areas that mention it anywhere<088>};
+            #var adWhy {&adHits[] areas that mention <efc>$adF[text]<ffa>};
+            .ad_results;
+            #return;
+        };
+    };
+    #echo {  <fab>No area matches <efc>$adAsked<fab>. Try fewer letters, fewer filters or <fff>adata help<088>};
+    #if {$adF[hi] > 0} {
+        .ad_describe;
+        #echo {  <fab>The class part reads as <efc>$adDesc<088>};
+    };
+} {2};
+
+#NOP -- Every realm with how many areas it has;
+#alias .ad_realms {
+    .ad_rule;
+    #echo {  <ffa>REALMS<088>};
+    .ad_rule;
+    #foreach {$adRealms} {adRealm} {
+        #list adCount create {${adKeys_$adRealm}};
+        #var adN {&adCount[]};
+        #var adMobText {};
+        #if {&{adRealmBots_$adRealm}} {
+            #var adMobText {${adRealmBots_$adRealm}};
+            #replace {adMobText} {;} {, };
+            #var adMobText {realm bots: $adMobText};
+        };
+        #format {adOut} {  <cff>%-14s <fff>%+4s <ccc>areas  <cfc>%s<088>} {$adRealm} {$adN} {$adMobText};
+        #echo {$adOut};
+    };
+    .ad_rule;
+    #echo {  <cfc>adata realm <name> lists one, like adata realm sci<088>};
 } {2};
 
 #alias .ad_help {
@@ -1077,8 +1449,29 @@
     .ad_rule;
     .dd_help_row {adata} {the area you are standing in};
     .dd_help_row {adata <name>} {areas whose name has that text, one match shows its card};
-    .dd_help_row {adata class <size>} {areas whose mobs span that size, like 5m or 620k};
+    .dd_help_row {adata <size>} {areas whose mobs span that class, like 1m 620k 5000000};
+    .dd_help_row {adata class <size>} {the same, or a range like class 1m-5m};
+    .dd_help_row {adata realm <realm>} {every area in that realm, a few letters will do};
+    .dd_help_row {adata align <word>} {areas with that alignment, like good evil neutral};
+    .dd_help_row {adata creator <name>} {areas made by that wizard, by works too};
+    .dd_help_row {adata mob <name>} {areas where 3kdb bots kill that mob};
+    .dd_help_row {adata reward <text>} {rewards, like quest, stat boost, coins};
+    .dd_help_row {adata find <text>} {any text at all: notes, rewards, directions, mobs};
+    .dd_help_row {adata dungeons} {areas that scale};
+    .dd_help_row {adata bots} {areas that have a 3kdb bot};
+    .dd_help_row {adata realms} {the realms and how many areas each has};
     .dd_help_row {ddata} {scaler tables for dungeons};
+    .ad_rule;
+    #echo {  <cfc>Mix filters in one line, they all have to match:<088>};
+    #echo {    <fff>adata realm chaos class 2m align evil<088>};
+    #echo {    <fff>adata dungeons realm fantasy class 10m<088>};
+    #echo {    <fff>adata bots reward stat boost<088>};
+    #echo {  <cfc>A filter's text runs until the next filter word:<088>};
+    #echo {    <fff>adata mob clone soldier realm science<088>};
+    #echo {  <cfc>A name with no match tries mob names, then any text, so <fff>adata groma<cfc> finds Section Z<088>};
+    #echo {  <cfc>Sizes: <fff>1m 1.5m 620k 2b<cfc> or a plain <fff>1000000<cfc>, commas are fine<088>};
+    #echo {  <cfc>Bot mobs are only the mobs 3kdb bots kill, not every mob in the area<088>};
+    #echo {  <cfc>Every area out of game: <fff>docs/areas.md<088>};
     .ad_rule;
 } {2};
 
@@ -1091,20 +1484,20 @@
         .ad_here;
         #return;
     };
-    #if {"%1" == "help"} {
+    #if {"%0" == "help"} {
         .ad_help;
         #return;
     };
-    #if {"%1" == "class"} {
-        .ad_class {%2};
+    #if {"%0" == "realms"} {
+        .ad_realms;
         #return;
     };
-    .ad_find %0;
+    .ad_query %0;
 };
 
 #alias {adata} {3kdb_area_data %0};
 
-.add_library {3kdb_area_data} {misc} {area info for every realm: class range, alignment, directions and notes} {3kdb_area_data <name|class size|help>, nothing for the area you are in} {common/areas/area_data.tin};
+.add_library {3kdb_area_data} {misc} {area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix} {3kdb_area_data <name|size|class|realm|align|creator|mob|reward|find|dungeons|bots|realms|help>, nothing for the area you are in} {common/areas/area_data.tin};
 .add_library {adata} {misc} {short form of 3kdb_area_data} {adata help} {common/areas/area_data.tin};
 
 #class {area_data} {close};
