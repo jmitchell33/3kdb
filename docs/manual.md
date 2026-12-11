@@ -36,6 +36,8 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Search the map](#search-the-map)
   - [Look up an area](#look-up-an-area)
   - [Update the area data](#update-the-area-data)
+  - [Look up a quest](#look-up-a-quest)
+  - [Update the quest data](#update-the-quest-data)
   - [Update the map](#update-the-map)
 - [Bots](#bots)
   - [Start a bot](#start-a-bot)
@@ -546,6 +548,44 @@ You only need this if you're changing what `adata` knows: an area in `common/are
    Then run the script again.
 5. To see the change in game, `#read common/areas/area_data.tin` and then `#read common/areas/area_mobs.tin`, or log in again.
 6. Send the changed files, including the two the script made, in a [pull request](github.md).
+
+### Look up a quest
+
+`qdata` shows how to solve a quest, step by step: the commands to type, what the game says back and which mobs you'll fight. The numbers are the same as the game's `questlist`, and a line under `questlist` reminds you of `qdata`. On its own it shows the quests, marbles and scavenger hunt items in the area you're standing in. `qdata help` lists everything.
+
+- `qdata <number>` shows one quest, like `qdata 2` for BBN Planet.
+- `qdata <name>` finds quests by name. One match shows it, more show a list.
+- `qdata list` lists every quest with its level, quest points and realm, like `questlist` does. A `*` after the name means newbies can do it too. Quests the site has no walkthrough for yet, and ones taken out of the game, say so.
+- `qdata realm <realm>` lists one realm's quests, plus the ones that run across every realm. A few letters will do, like `realm sci`.
+- `qdata level <level>` lists the quests made for that level or lower.
+- `qdata newbie` lists the quests newbies can do.
+- `qdata marbles` shows the marble quest and every marble it knows. `qdata marbles <name>` shows one marble, by its color or by its area, like `qdata marbles agate` or `qdata marbles jaffa`.
+- `qdata marbles todo` lists the marbles you still need: the ones with walkthroughs and where they are, the ones the site only knows by name, and areas the site says hold a marble it has no walkthrough for. `qdata marbles done` lists the ones you've returned.
+- `qdata hunt <item>` shows one scavenger hunt item.
+- `qdata find <text>` searches every walkthrough, like `qdata find jabberwocky`.
+
+A name that isn't a quest tries marbles and hunt items next, then every walkthrough, so `qdata agate` shows the agate marble. Commands to type are white, game text is grey and mobs are red. The `adata` card for an area also lists its quests.
+
+The game's `marbles` command lists only the marbles you've returned. When you type it, 3kdb remembers that list for your character (in `logs/<character>/marbles.tin`) and says how many marbles with walkthroughs you still need. After that, `qdata marbles` shows the ones you've returned in green, and a single marble says whether you've returned it. Type `marbles` again after handing more in.
+
+Every quest is also in [quests.md](quests.md), to read or search outside the game.
+
+### Update the quest data
+
+You only need this when the quest pages on [We Mud Together](https://wemudtogether.com/quests/) change, or the game adds a quest. Players never need it.
+
+1. From the 3kdb folder, run:
+
+   ```text
+   python3 scripts/build_quest_docs.py
+   ```
+
+   It downloads every quest page again. To keep the pages for another run, add a folder for them: `--cache ~/quest-pages`.
+
+   The site numbers quests its own way, so the numbers come from the game's `questlist`, kept in `common/quests/quest_numbers.txt`. When the game adds a quest, save the output of `questlist` to a file and add `--questlist <file>`. Only the numbers, points and names are kept, not what you've solved. Quests the site doesn't have are listed as having no walkthrough yet.
+2. It remakes `common/quests/quest_index.tin` (one line per quest), the walkthroughs in `common/quests/info/` (one file per quest, and a folder of one file per marble or hunt item) and `docs/quests.md`. It prints one line per quest with how many lines and parts it found.
+3. To see the change in game, `#read common/quests/quest_index.tin`, or log in again. The walkthrough files are read each time a quest is shown.
+4. Send the changed files in a [pull request](github.md).
 
 ### Update the map
 
@@ -1765,8 +1805,8 @@ Run `ld` and log back in, or run `.reload`, to load the new code. If only one fi
 - **`modules/`:** bigger features, like the map, crafting and trackers
 - **`logs/`:** your chat and session logs
 - **`vars/`:** the saved reboot times, door combos, Rastafan Hell's exit words and dblog's list of changes, shared by all your characters
-- **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub. `build_area_docs.py` remakes `adata`'s bot mob list and `docs/areas.md` after the area data or a bot changes. Players never need to run it
-- **`docs/`:** these guides, and `areas.md`, every area `adata` knows about
+- **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub. `build_area_docs.py` remakes `adata`'s bot mob list and `docs/areas.md` after the area data or a bot changes, and `build_quest_docs.py` remakes `qdata`'s walkthroughs and `docs/quests.md` from the quest site. Players never need to run them
+- **`docs/`:** these guides, `areas.md`, every area `adata` knows about, and `quests.md`, every quest `qdata` knows about
 
 [Back to top](#3kdb-manual)
 
@@ -1875,6 +1915,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `ddata`: short form of 3kdb_dungeon_data. Usage: `ddata help`
 - `3kdb_area_data`: area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix. Usage: `3kdb_area_data <name|size|class|realm|align|creator|mob|reward|find|dungeons|bots|realms|help>`, nothing for the area you are in
 - `adata`: short form of 3kdb_area_data. Usage: `adata help`
+- `3kdb_quest_data`: how to solve each quest in questlist, step by step, plus every known marble and scavenger hunt item, with searches. Type marbles in game and qdata marbles todo lists the ones you still need. Usage: `3kdb_quest_data <number|name|list|realm|level|newbie|marbles|hunt|find|help>`, nothing for the area you are in
+- `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
 
 ### Mapping
 
