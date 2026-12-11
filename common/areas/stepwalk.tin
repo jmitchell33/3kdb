@@ -13,17 +13,21 @@
 #NOP --   before the next step, never walked past.;
 #NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
 #NOP -- speedwalks the rest.;
+#NOP -- A zone with fast_go 1 lets go to a speedrun inside it speedwalk, from inside or outside the zone, so;
+#NOP -- players can rush through it (Aegis speedruns like aegis7 and aegis_passcard). go_back and a go from;
+#NOP -- inside it to somewhere else still step.;
 #NOP --;
 #NOP -- .swalk_back <vnum>: walk to that room. .swalk_stop: stop where you are.;
 #NOP -- swalk_zone: the map area, the start room (empty when it can't be walked into), the room names (a regex,;
 #NOP -- empty for every room), out (1 to step on the way out too) and wait (1 to wait out every fight) of each zone;
+#NOP -- fast_go 1 in a zone makes go to a speedrun inside it a plain speedwalk;
 #var swalk_zone {
     {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
     {Catacombs 2}{{area}{Catacombs 2}{start}{20967}{names}{}{out}{0}}
     {Doriendor}{{area}{The Land}{start}{3644}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
     {Doriendor 2}{{area}{The Land v2.0}{start}{3798}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
     {Chaos Sewers}{{area}{Chaotic Sewers}{start}{}{names}{}{out}{1}}
-    {Aegis}{{area}{Aegis Global}{start}{2476}{names}{}{out}{1}{wait}{1}}
+    {Aegis}{{area}{Aegis Global}{start}{2476}{names}{}{out}{1}{wait}{1}{fast_go}{1}}
 };
 #var swalk[zone] {};
 #var swalk[area] {};
@@ -122,6 +126,17 @@
     };
     #elseif {"$swn_here" != "" && "$swn_here" == "$swn_to"} {
         #var result 1;
+    };
+};
+
+#NOP -- @swalk_go_needed{<vnum>}: @swalk_needed for go to a speedrun. A room in a zone with fast_go 1 is a;
+#NOP -- plain speedwalk, wherever you are;
+#function {swalk_go_needed} {
+    #var swg_to {@swalk_zone{%1}};
+    #if {"$swg_to" != "" && "$swalk_zone[$swg_to][fast_go]" == "1"} {
+        #var result 0;
+    } {
+        #var result @swalk_needed{%1};
     };
 };
 
