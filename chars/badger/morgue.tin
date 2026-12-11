@@ -4,12 +4,15 @@
 #NOP -- At the Pinnacle Morgue only corpses donated from the coffin count, so everything goes through it:;
 #NOP --   1. Wait until no corpses lie on the floor, since wrap all would take them and the leftovers get blasted.;
 #NOP --      Corpses with no players here for empty_max looks in a row are left over: pick them up and donate them too.;
+#NOP --      Corpses with players here for busy_max looks: donate only the coffin and go back to the bot.;
+#NOP --      The bot trip comes back for the rest after retry_wait seconds. Any morgue trip that starts ends that wait.;
 #NOP --   2. donate coffin. Cloned corpses (Mask of Gemino Mortis copies) are refused and stay in it, so unwrap all;
 #NOP --      puts them on the floor and they get corpse blasted (then sold, then disposed, if the blast doesn't work).;
 #NOP --   3. Rounds: wrap all (corpses you carry), then deslab and uncooler only as many as the coffin has room for,;
 #NOP --      wrap all, donate coffin. Until a round wraps nothing, then one more deslab and uncooler to check.;
 #NOP --   4. Preserved corpses you carry are corpse blasted too, the coffin is set to refuse them.;
-#NOP -- Still corpses on the floor after floor_max looks: only the coffin is donated, nothing is dropped or blasted;
+#NOP -- Still corpses on the floor after floor_max looks with nobody here: only the coffin is donated, nothing is;
+#NOP -- dropped or blasted.;
 
 #class {bmorgue} {kill};
 #class {bmorgue} {open};
@@ -19,8 +22,14 @@
 #NOP -- seconds between looks while corpses lie on the floor, and how many looks before donating the coffin only;
 #var bmorg[floor_wait] 15;
 #var bmorg[floor_max] 20;
-#NOP -- looks in a row with corpses on the floor and no players here before picking them up (3 looks, about 30s);
-#var bmorg[empty_max] 3;
+#NOP -- looks in a row with corpses on the floor and no players here before picking them up (2 looks, about 15s);
+#var bmorg[empty_max] 2;
+#NOP -- looks with corpses on the floor and players here before donating only the coffin and going back;
+#var bmorg[busy_max] 2;
+#NOP -- seconds after that before a bot trip comes back for the rest;
+#var bmorg[retry_wait] 900;
+#NOP -- when the bot trip may come back (a %T time), 0 for any time;
+#var bmorg[retry_at] 0;
 #NOP -- most corpses picked up off the floor in one go, and how many times;
 #var bmorg[pick_max] 50;
 #var bmorg[picks_max] 3;
@@ -82,6 +91,9 @@
         #return;
     };
     #var bbox[state] morgue;
+    #NOP -- this trip is the one the wait was for, so the bot may come back any time again;
+    #var bmorg[retry_at] 0;
+    #var bmorg[busy] 0;
     #var bmorg[looks] 0;
     #var bmorg[empty] 0;
     #var bmorg[picks] 0;
@@ -114,6 +126,13 @@
         .bbox_echo {$bmorg[floor] corpses on the floor and nobody here, picking them up and donating them with yours.};
         #${bmorg[n]} {get corpse};
         .gid_sync .bmorg_floor_check;
+        #return;
+    };
+    #if {&room[players][] > 0 && $bmorg[looks] >= $bmorg[busy_max]} {
+        #var bmorg[busy] 1;
+        .bbox_echo {<faa>still $bmorg[floor] corpses on the floor with players here, only donating the coffin.<088>};
+        #var bmorg[coffin_only] 1;
+        .bmorg_start;
         #return;
     };
     #if {$bmorg[looks] > $bmorg[floor_max]} {
@@ -331,8 +350,24 @@
         #return;
     };
     .bbox_echo {<afa>$bmorg[donated] corpses donated in all, going back.<088>};
+    #NOP -- players kept the floor busy, so the bot trip waits before it comes back for the freezer and cooler;
+    #if {$bmorg[busy]} {
+        #format bmorg[retry_at] {%T};
+        #math bmorg[retry_at] {$bmorg[retry_at] + $bmorg[retry_wait]};
+        #math bmorg[retry_min] {$bmorg[retry_wait] / 60};
+        .bbox_echo {coming back for the rest in $bmorg[retry_min] minutes, or now with morguenow.};
+    };
     .bmorg_clear_carried;
     .bbox_go_back;
+};
+
+#NOP -- @bmorg_ready{} is 1 once a bot trip may go to the morgue again (heartbeat.tin);
+#function {bmorg_ready} {
+    #format bmorg_now {%T};
+    #if {$bmorg_now >= $bmorg[retry_at]} {
+        #return 1;
+    };
+    #return 0;
 };
 
 #NOP -- Every corpse you carried is donated or blasted by now, so a carried count left over is wrong;
