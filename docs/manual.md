@@ -35,6 +35,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Add a speedrun](#add-a-speedrun)
   - [Search the map](#search-the-map)
   - [Look up an area](#look-up-an-area)
+  - [Update the area data](#update-the-area-data)
   - [Update the map](#update-the-map)
 - [Bots](#bots)
   - [Start a bot](#start-a-bot)
@@ -525,6 +526,26 @@ adata mob clone soldier realm science
 A name with no match tries mob names next, then any text, so `adata groma` finds Section Z. In a list, `bot` at the end of a line means a 3kdb bot runs there.
 
 Every area is also in [areas.md](areas.md), to read outside the game.
+
+### Update the area data
+
+You only need this if you're changing what `adata` knows: an area in `common/areas/area_data.tin`, a bot in `common/bot/bots/`, the bot list in `common/bot/bots.tin`, or the map. Players never need it.
+
+1. Make your change.
+2. From the 3kdb folder, run:
+
+   ```text
+   python3 scripts/build_area_docs.py
+   ```
+
+3. It remakes `common/areas/area_mobs.tin` (the mobs and bots for each area) and `docs/areas.md`, then says how many areas and bots it found, like `788 areas, 86 with bots`.
+4. If it lists "Bots with no area data", the map's area for that bot's start room doesn't match any area. Fix it in `area_data.tin`:
+   - If the map calls the area something else, add an `adMapKey` line with the map's name and the area's key, like `#var {adMapKey[Simpsons Expansion]} {simpsons20};`. The key is the area's name in lower case with only letters and digits.
+   - If the bot searches a whole realm, add it to that realm's `adRealmBots_<realm>` list.
+
+   Then run the script again.
+5. To see the change in game, `#read common/areas/area_data.tin` and then `#read common/areas/area_mobs.tin`, or log in again.
+6. Send the changed files, including the two the script made, in a [pull request](github.md).
 
 ### Update the map
 
