@@ -767,15 +767,15 @@
 };
 
 #NOP -- Mantle focus: cast mantle as focus blunt or edged puts the mantle on one damage type. A mob that hits;
-#NOP -- that way leaks through it about half as often. my[mfocus] is blunt, edged or none. The GC keeps;
+#NOP -- that way leaks through it about half as often. mfset[focus] is blunt, edged or none. The GC keeps;
 #NOP -- the text it was made with, so mfocus swaps the mantle GC (one GC cast). Plain cast mantle from the;
 #NOP -- guild heartbeat is turned into the focused one by the alias below;
 #NOP -- Only blunt and edged are focuses. Anything else (none, or not loaded yet) is a plain cast mantle;
 #alias {_mantle_cmd}
 {
-    #if {"$my[mfocus]" == "blunt" || "$my[mfocus]" == "edged"}
+    #if {"$mfset[focus]" == "blunt" || "$mfset[focus]" == "edged"}
     {
-        #var mantle_cmd {cast mantle as focus $my[mfocus]};
+        #var mantle_cmd {cast mantle as focus $mfset[focus]};
     };
     #else
     {
@@ -801,7 +801,7 @@ _mantle_cmd;
         #case {"none"} {#var mfocus_want none};
         #default
         {
-            #echo {<ffa>Mantle focus is $my[mfocus]. mfocus blunt, edged or none swaps the mantle GC.<088>};
+            #echo {<ffa>Mantle focus is $mfset[focus]. mfocus blunt, edged or none swaps the mantle GC.<088>};
             #var mfocus_want {};
         };
     };
@@ -835,10 +835,11 @@ _mantle_cmd;
                 };
             };
         };
-        #var my[mfocus] $mfocus_want;
+        #var mfset[focus] $mfocus_want;
+        _mfl_save;
         _mantle_cmd;
         cast greater contingency as mantle#$mage[contingencies][mantle]#$mantle_cmd;
-        #echo {<afa>Mantle focus now $my[mfocus].<088>};
+        #echo {<afa>Mantle focus now $mfset[focus].<088>};
     };
 };
 
@@ -1631,11 +1632,8 @@ _mantle_cmd;
 #NOP -- mantle focus learner, see mfocus.tin;
 #read chars/$user/mfocus.tin;
 
-#NOP -- mantle focus lives in my[], which vars.tin saves (xmy), so it matches the GC on the server after a relog;
-#if {!&{my[mfocus]}}
-{
-    #var my[mfocus] blunt;
-};
+#NOP -- mantle focus is kept in mfset[focus], saved to mfocus_data.tin by mfocus.tin, so it matches the GC on;
+#NOP -- the server after a relog;
 
 #NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
 #read chars/$user/smuggle.tin;

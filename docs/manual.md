@@ -1150,6 +1150,8 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `reforge_notify` | off | Reforgers: NOTE in your chat window (and Discord) when you gain a reforge charge |
 | `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
 | `rewield` | on | Wields your weapon again when you're disarmed. Bots that need it, like the zodiac ones, still rewield |
+| `rolm_runes` | on | Rod of Lordly Might: when a bot starts with the rod wielded, touches the angel rune for evil mobs or the demon rune for good ones. Does nothing without the rod or an attuned rune |
+| `rolm_runes_echo` | on | Rod of Lordly Might: says what rolm_runes did when a bot starts, like which rune it touched, that it was already set, or that no rod is wielded |
 | `rounds` | off | Counts your combat rounds and how many each guild level took, saved to logs/ every round. See rounds |
 | `sound_bot` | off | Plays a sound (common/sounds/bot.wav) when a bot finishes and doesn't loop |
 | `sound_chat` | off | Plays a sound (common/sounds/chat.wav) for each channel line, like party, clan and guild |
@@ -2059,7 +2061,9 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `port`: teleport to saved anchor point.
 - `dove`: stops all combat in room.
 
-When a bot starts with the rod wielded, it sets the angel or demon rune for you: angel for evil mobs, demon for good ones. The side each bot wants is listed in `common/eq/rolm_runes.tin`. A bot that isn't listed uses its area's alignment from `adata`, but only when that says just Good or Evil. The first time, it checks `examine runes` to see if the rune is attuned. It never touches a rune you haven't attuned, or one that is already on the right side.
+When a bot starts with the rod wielded (in any of its forms, like PsiMace), it sets the angel or demon rune for you: angel for evil mobs, demon for good ones. The side each bot wants is listed in `common/eq/rolm_runes.tin`. A bot that isn't listed uses its area's alignment from `adata`, but only when that says just Good or Evil. The first time, it checks `examine runes` to see if the rune is attuned. It never touches a rune you haven't attuned, or one that is already on the right side.
+
+A `ROLM rune:` line says what it did: which rune it touched, that the rune was already on the right side, that no rod is wielded, that the bot has no side, or that the rune isn't attuned. `toggle rolm_runes` turns the rune switching on or off, and `toggle rolm_runes_echo` turns that line on or off. Both are on to start.
 
 ### Chaos areas
 
