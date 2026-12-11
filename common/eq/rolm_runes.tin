@@ -110,7 +110,7 @@
     #if {"$rolm_grace" == ""} {
         .rolm_say {checking examine runes to see if the rune is attuned};
         #var rolm_exam 1;
-        examine runes;
+        .rolm_exam_quiet;
         #return;
     };
     .rolm_touch_side;
@@ -127,23 +127,13 @@
     touch $rolm_want rune;
 } {2};
 
-#NOP -- In examine runes an attuned rune is bright cyan, and the triplet names the side it is on;
-#action {~\e[36;1mangel\e[0m} {
-    #if {$rolm_exam} {
-        #var rolm_grace 1;
-        #var rolm_side angel;
-    };
-} {4};
-#action {~\e[36;1mdemon\e[0m} {
-    #if {$rolm_exam} {
-        #var rolm_grace 1;
-        #var rolm_side demon;
-    };
-} {4};
+#NOP -- examine runes sets rolm_grace and rolm_side through .rolmFace in common/eq/rolm.tin.;
+#NOP -- The last line action below also ends that reading, through .rolm_exam_end.;
 
 #NOP -- Last line of examine runes. No attuned angel or demon by then means the rune isn't attuned.;
 #NOP -- The text wraps differently for each form of the rod, so only the end of the line is matched;
-#action {^%*that you never even knew were missing.$} {
+#action {~^%*that you never even knew were missing.%*$} {
+    .rolm_exam_end {%0};
     #if {!$rolm_exam} {#return};
     #var rolm_exam 0;
     #if {"$rolm_grace" == ""} {#var rolm_grace 0};
