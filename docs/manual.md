@@ -471,6 +471,8 @@ Inside the Section Z game, `go` leaves by pausing the game, which doesn't work i
 
 In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.
 
+Aegis Global's mobs are aggressive, so `go` and `go_back` walk carefully there, both into the building and out of it. They walk one room at a time. If a mob attacks, they stop and fight until the room is quiet, then take the next step. Outside the building it's a normal speedwalk again.
+
 ### Add a speedrun
 
 The room must already be on the map. Stand in it and type `infoPane` to see its vnum (room number).
@@ -549,7 +551,7 @@ If you're not in the right room, you get three choices for 5 seconds:
 
 The map can't walk into the Chaos Sewers. If you start `+sewers` from outside, or the cycler gets to it, it takes you in through the bowl to its start room first, then starts by itself.
 
-Hotel Transylvania needs a ticket to get past the usher in the Chaos Cinemaplex lobby. Any walk in (`go hotel`, `+hoteltrans`, the cycler, or a walk back after a trip) stops at the usher, steps back to the booth and buys one with `buy 5` for 75 coins, then goes in and carries on. With no coins on you it gets 75 from the bank first. The game never sells you a second ticket, so this costs nothing when you already have one.
+Every movie in the Chaos Cinemaplex (Hotel Transylvania, Anchorman, Pulp Fiction and the two upstairs) has an usher who wants a ticket for it. Any walk in (`go hotel`, `go anchorman`, `+hoteltrans`, `+anchorman`, the cycler, or a walk back after a trip) stops at the usher, steps back to the booth and buys that movie's ticket for 75 coins (`buy 5` for Hotel Transylvania, `buy 4` for Anchorman), then goes in and carries on. With no coins on you it gets 75 from the bank first. The game never sells you a second ticket for the same movie, so this costs nothing when you already have one.
 
 Bots that loop start their path again by themselves when they reach the end. They take one step per room, the same as the first time round, so they stop for the first mob after the loop, and a slip in the sewers can't send them the wrong way.
 
@@ -1820,6 +1822,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `toggle dungeons_clear`: at a dungeon entrance, check `dungeons` and run `dungeons clear all` when one says it can reset `now`, before your preferred scaler is set. Off by default.
 - `3kdb_dungeon_data`: dungeon mob class sizes by scaler with filters. Usage: `3kdb_dungeon_data <dungeon|scaler n|class size|town name|jumps|fixed|help>`
 - `ddata`: short form of 3kdb_dungeon_data. Usage: `ddata help`
+- `3kdb_area_data`: area info for every realm: class range, alignment, directions and notes. Usage: `3kdb_area_data <name|class size|help>`, nothing for the area you are in
+- `adata`: short form of 3kdb_area_data. Usage: `adata help`
 
 ### Mapping
 
@@ -1864,7 +1868,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `mapfind`: list rooms matching pattern in desc name and note. Usage: `mapfind pattern text`
 - `mappath`: map find path to pattern then path show. Usage: `mappath pattern text`
 - `mapicons`: echo unicode icon palette for map symbols.
-- `go_back`: map run back to vnum saved by go alias (with a bot loaded, the room the bot was paused in). In the Catacombs it walks one step at a time and kills statues that block the way.
+- `go_back`: map run back to vnum saved by go alias (with a bot loaded, the room the bot was paused in). In the Catacombs it walks one step at a time and kills statues that block the way. In Aegis Global it walks one step at a time and waits out every fight.
 
 ### Bot commands
 
@@ -2054,6 +2058,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `setport`: sets an anchor to your current room.
 - `port`: teleport to saved anchor point.
 - `dove`: stops all combat in room.
+
+When a bot starts with the rod wielded, it sets the angel or demon rune for you: angel for evil mobs, demon for good ones. The side each bot wants is listed in `common/eq/rolm_runes.tin`. A bot that isn't listed uses its area's alignment from `adata`, but only when that says just Good or Evil. The first time, it checks `examine runes` to see if the rune is attuned. It never touches a rune you haven't attuned, or one that is already on the right side.
 
 ### Chaos areas
 

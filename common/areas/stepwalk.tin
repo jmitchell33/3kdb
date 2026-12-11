@@ -9,18 +9,21 @@
 #NOP --   The Land, Doriendor Corishev and Doom's Retreat: the four winds and the vortexes block exits;
 #NOP --   (The Westron Wind takes you and throws you violently to the ground).;
 #NOP --   Chaos Sewers: a slip on the wet floor (You lose your footing) loses the move, so it is sent again.;
+#NOP --   Aegis Global: the mobs are aggressive. A mob that attacks is fought until the room is quiet again;
+#NOP --   before the next step, never walked past.;
 #NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
 #NOP -- speedwalks the rest.;
 #NOP --;
 #NOP -- .swalk_back <vnum>: walk to that room. .swalk_stop: stop where you are.;
 #NOP -- swalk_zone: the map area, the start room (empty when it can't be walked into), the room names (a regex,;
-#NOP -- empty for every room) and out (1 to step on the way out too) of each zone;
+#NOP -- empty for every room), out (1 to step on the way out too) and wait (1 to wait out every fight) of each zone;
 #var swalk_zone {
     {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
     {Catacombs 2}{{area}{Catacombs 2}{start}{20967}{names}{}{out}{0}}
     {Doriendor}{{area}{The Land}{start}{3644}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
     {Doriendor 2}{{area}{The Land v2.0}{start}{3798}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
     {Chaos Sewers}{{area}{Chaotic Sewers}{start}{}{names}{}{out}{1}}
+    {Aegis}{{area}{Aegis Global}{start}{2476}{names}{}{out}{1}{wait}{1}}
 };
 #var swalk[zone] {};
 #var swalk[area] {};
@@ -31,6 +34,8 @@
 #var swalk[walk_max] 3000;
 #NOP -- blocks to fight before giving up;
 #var swalk[block_max] 10;
+#NOP -- ticks to stand in each new room of a wait zone before the next step (0 steps on at once);
+#var swalk[settle_max] 0;
 
 #alias {.swalk_echo} {
     #echo {<ceb>Walk back:<088> %1};
@@ -79,13 +84,24 @@
     };
 };
 
-#NOP -- @swalk_map_ok{}: 1 when the map is in the zone's area and the room line has the same exits;
+#NOP -- @swalk_map_ok{}: 1 when the map is in the zone's area and the room line has the same exits.;
+#NOP -- Some rooms were mapped without the exits in their name, for those the room name has to match instead;
 #function {swalk_map_ok} {
     #var swo_ok 0;
     #map get roomarea swo_area;
     #map get roomname swo_name;
-    #if {"$swo_area" == "$swalk[area]" && "@swalk_exits{$swo_name}" == "@swalk_exits{$room_short}"} {
-        #var swo_ok 1;
+    #if {"$swo_area" == "$swalk[area]"} {
+        #if {"@swalk_exits{$swo_name}" != ""} {
+            #if {"@swalk_exits{$swo_name}" == "@swalk_exits{$room_short}"} {
+                #var swo_ok 1;
+            };
+        } {
+            #var swo_line {$room_short};
+            #regex {$room_short} {{^(?:-R-_)?(.*?)(?: \([a-z,]+\))?\s*(?:-R-_)?$}} {#var swo_line {&2}};
+            #if {"$swo_line" == "$swo_name"} {
+                #var swo_ok 1;
+            };
+        };
     };
     #var result $swo_ok;
 };
@@ -143,6 +159,12 @@
     #var swalk[blocked] 0;
     #var swalk[blocks] 0;
     #var swalk[calm] 0;
+    #var swalk[settle] 0;
+    #var swalk[wait] 0;
+    #if {"$swalk_zone[$swalk[zone]][wait]" == "1"} {
+        #var swalk[wait] 1;
+    };
+    .swalk_mark_round;
     #NOP -- a bot that is started, resumed or stopped on the way ends the walk;
     #var swalk[bot] {@swalk_bot{}};
     #if {"$swalk[here_zone]" == "$swalk[zone]"} {
@@ -190,7 +212,8 @@
 };
 
 #NOP -- One step, then wait for its room (room[updated] is set at the prompt), the block line or 3 seconds. Mobs;
-#NOP -- that attack on the way are walked past like a speedwalk does;
+#NOP -- that attack on the way are walked past like a speedwalk does, except in a wait zone, where the walk stands;
+#NOP -- settle_max ticks in each room and stops for any fight until it is over;
 #alias {.swalk_walk} {
     #if {$swalk[blocked]} {
         .swalk_kill_blocker;
@@ -202,6 +225,20 @@
             #return;
         };
         #var swalk[stepping] 0;
+        #var swalk[settle] 0;
+    };
+    #if {$swalk[wait]} {
+        #if {"$incombat" == "1" || @swalk_new_round{}} {
+            .swalk_echo {attacked, waiting out the fight before the next step.};
+            #var swalk[state] fight;
+            #var swalk[calm] 0;
+            .swalk_mark_round;
+            #return;
+        };
+        #if {$swalk[settle] < $swalk[settle_max]} {
+            #math swalk[settle] {$swalk[settle] + 1};
+            #return;
+        };
     };
     #map get roomvnum swalk[vnum];
     #if {"$swalk[mode]" == "out" && "@swalk_zone{$swalk[vnum]}" != "$swalk[zone]"} {
@@ -225,6 +262,7 @@
     #var room[updated] 0;
     #var swalk[step_wait] 0;
     #var swalk[stepping] 1;
+    .swalk_mark_round;
     #map find {$swalk[target]};
     #path walk;
 };
@@ -263,15 +301,33 @@
     };
 };
 
+#NOP -- swalk[round] is the MIP combat round when the last step was sent. incombat is only set every 4 seconds,;
+#NOP -- a new round number shows a fight sooner;
+#alias {.swalk_mark_round} {
+    #var swalk[round] {};
+    #if {&mip[round]} {
+        #var swalk[round] {$mip[round]};
+    };
+};
+
+#function {swalk_new_round} {
+    #var result 0;
+    #if {&mip[round] && "$mip[round]" != "0" && "$mip[round]" != "$swalk[round]"} {
+        #var result 1;
+    };
+};
+
 #NOP -- 3 seconds out of combat before going on, which also covers the fight not having started yet;
 #alias {.swalk_fight} {
-    #if {"$incombat" == "1"} {
+    #if {"$incombat" == "1" || @swalk_new_round{}} {
         #var swalk[calm] 0;
+        .swalk_mark_round;
     } {
         #math swalk[calm] {$swalk[calm] + 1};
     };
     #if {$swalk[calm] >= 15} {
         #var swalk[state] walk;
+        #var swalk[settle] 0;
     };
 };
 

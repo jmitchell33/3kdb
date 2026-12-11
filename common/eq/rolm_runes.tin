@@ -1,0 +1,124 @@
+#class {eq_rolm_runes} {kill};
+#class {eq_rolm_runes} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Angel and demon rune of the Rod of Lordly Might, set when a bot starts.;
+#NOP -- The angel side is for evil mobs and the demon side is for good mobs.;
+#NOP -- common/bot/generic.tin runs .rolm_bot_rune each time a bot file loads.;
+#NOP -- It only touches the rune while the rod is wielded and the rune is attuned.;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- The side each bot wants. A bot that isn't listed uses the alignment of its area;
+#NOP -- from common/areas/area_data.tin, but only when that says just Good or Evil.;
+#var rolmBotSide {
+    {aegis-14} {angel}
+    {aegis-15} {angel}
+    {aegis5-7} {angel}
+    {aegis7} {angel}
+    {aegis_all} {angel}
+    {aegis} {angel}
+    {carebears_all} {demon}
+    {carebears} {demon}
+    {carebears_most} {demon}
+    {crack} {angel}
+    {czodiacs2} {angel}
+    {czodiacs2-easy} {angel}
+    {czodiacs2_noboss} {angel}
+    {czodiacs} {demon}
+    {czodiacs-easy} {demon}
+    {czodiacs_noboss} {demon}
+    {czodiacs_spitering} {angel}
+    {inductor} {angel}
+    {mahjong} {demon}
+    {mahjong-easy} {demon}
+    {sectionz-20} {angel}
+    {sectionz-40} {angel}
+    {sectionz} {angel}
+    {sectionz-arcade} {angel}
+    {sectionz-fast} {angel}
+    {serinth-castle} {demon}
+    {serinth-castle-easy} {demon}
+    {serinth-wex} {demon}
+    {stonemaze} {demon}
+    {troopers} {angel}
+};
+
+#NOP -- rolm_grace is 1 when the rune is attuned, 0 when it isn't, and empty until known.;
+#NOP -- rolm_side is the side the rod is on now (angel or demon), empty until known.;
+#if {!&{rolm_grace}} {#var rolm_grace {}};
+#if {!&{rolm_side}} {#var rolm_side {}};
+#var rolm_exam 0;
+#var rolm_want {};
+
+#NOP -- Leaves the side this bot wants in rolm_want, empty for none;
+#alias {.rolm_want_side} {
+    #var rolm_want {};
+    #var rolm_key {$bot[file]};
+    #if {"$rolm_key" == ""} {#var rolm_key {$bot[alias]}};
+    #if {"$rolm_key" != "" && "$rolmBotSide[$rolm_key]" != ""} {
+        #var rolm_want {$rolmBotSide[$rolm_key]};
+        #return;
+    };
+    #map get roomarea rolm_area;
+    #if {"$rolm_area" == "" || "$areaMapKey[$rolm_area]" == ""} {#return};
+    #var rolm_align {$areaInfo[$areaMapKey[$rolm_area]][align]};
+    #if {"$rolm_align" == "Evil"} {#var rolm_want {angel}};
+    #if {"$rolm_align" == "Good"} {#var rolm_want {demon}};
+} {2};
+
+#NOP -- Run when a bot file loads. The runes are examined once when it isn't known yet if this one is attuned;
+#alias {.rolm_bot_rune} {
+    #if {"$wielded" != "rod"} {#return};
+    .rolm_want_side;
+    #if {"$rolm_want" == ""} {#return};
+    #if {"$rolm_grace" == "0"} {#return};
+    #if {"$rolm_grace" == ""} {
+        #var rolm_exam 1;
+        examine runes;
+        #return;
+    };
+    .rolm_touch_side;
+} {2};
+
+#alias {.rolm_touch_side} {
+    #if {"$rolm_want" == "" || "$rolm_side" == "$rolm_want"} {#return};
+    touch $rolm_want rune;
+} {2};
+
+#NOP -- In examine runes an attuned rune is bright cyan, and the triplet names the side it is on;
+#action {~\e[36;1mangel\e[0m} {
+    #if {$rolm_exam} {
+        #var rolm_grace 1;
+        #var rolm_side angel;
+    };
+} {4};
+#action {~\e[36;1mdemon\e[0m} {
+    #if {$rolm_exam} {
+        #var rolm_grace 1;
+        #var rolm_side demon;
+    };
+} {4};
+
+#NOP -- Last line of examine runes. No attuned angel or demon by then means the rune isn't attuned;
+#action {^your soul that you never even knew were missing.} {
+    #if {!$rolm_exam} {#return};
+    #var rolm_exam 0;
+    #if {"$rolm_grace" == ""} {#var rolm_grace 0};
+    #if {"$rolm_grace" == "1"} {.rolm_touch_side};
+} {4};
+
+#NOP -- Touching the rune, or the rod working, also tells which side it is on;
+#action {^The {angel|demon} rune {cackles|weeps} {softly|quietly} as it flips over to the {angel|demon} rune.} {
+    #var rolm_grace 1;
+    #var rolm_side %4;
+} {4};
+#action {^The %* spirit of the {Angel|Demon} is already aligned with the relic.} {
+    #var rolm_grace 1;
+    #format rolm_side {%l} {%2};
+} {4};
+#action {^A wave of {warmth|coolness} flows from the {angel|demon} rune into} {
+    #var rolm_grace 1;
+    #var rolm_side %2;
+} {4};
+
+#class {eq_rolm_runes} {close};
