@@ -414,7 +414,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Urian
 - **Rooms:** 34
-- **Getting back:** out
+- **Getting there:** Locate the roaming 'A bouncing bingo ball.' catch ball
+- **Getting back:** out - this will put you inside Chaos wherever the ball happens to be at the time you leave.
 
 <a id="atlantis"></a>
 ### Atlantis
@@ -434,7 +435,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Adalius
 - **Rooms:** 16
-- **Getting there:** enter
+- **Getting there:** enter. Locate the roaming 'A hip doorway' enter door
 - **Getting back:** This area moves each boot, return directions unavailable.
 
 <a id="barneysstudio"></a>
@@ -482,8 +483,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Glorfindel
 - **Rooms:** 10
-- **Getting there:** enter
-- **Getting back:** untie
+- **Getting there:** enter. Locate the roaming 'A big red shoe.' put on shoe
+- **Getting back:** untie and you'll be dropped off randomly in Chaos.
 
 <a id="billybobsbigtopcircus"></a>
 ### Billy Bob's Big Top Circus
@@ -542,7 +543,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Talismon
 - **Rooms:** 29
-- **Getting there:** enter, 2e, 2s, sw
+- **Getting there:** enter, 2e, 2s, sw. Note: *this area is intended for players between the lvl's 5-15. The rating goes up to 2.6M only because of a specific character that is inside the area.
 - **Getting back:** ne, 2n, 2w, vortex
 
 <a id="browningestate"></a>
@@ -596,7 +597,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Mission - Soggie War! Mission - Eliminate the Competition
 - **Rooms:** 22
 - **Getting there:** enter, 3w, s, u, slide spoon
-- **Getting back:** boat, say crunch ...wait fore, kill cap'n
+- **Getting back:** boat, say crunch ...wait fore, kill cap'n 26k : Cap'n steer, plank, jump, w, nw, enter basket, d, n, 3e, vortex
 
 <a id="carebears"></a>
 ### Care Bears
@@ -610,6 +611,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Quest - #1 Marbles Stat Boosts and Gear Coins - 13,810 (varies with scaler)
 - **Timer:** 2 hours
 - **Scaling:** Yes (from level 1 - 150)
+- **Getting there:** enter, 3e, s, climb rainbow
 - **Getting back:** slide rainbow, n, 3w, vortex
 - **Note:** Note titled 'Something strange is happening... (Turnhold, Wed Nov 09 09:13:10 2022): To whom it may concern: There's been alot of noise coming from over the rainbow lately, in the ever-changing Realm of Chaos.
 - **Bot mobs:** Birthday Bear, Bedtime Bear, Wish Bear, Luck Bear, Cheer Bear, Share Bear, Tenderheart, Stupidheart Bear, Bitterheart Bear, Bleedingheart Bear, Smallheart Bear, Grumpy Bear, Burning Bear, Sunshine Bear, The Doctor, Swedish Heart Bear, Professor Cold-Heart, Swiftheart the Rabbit, TreatHeart Pig, Lots-a-Heart Elephant, Playful Heart Monkey, Cowardly Heart Bear, Weak Heart Bear, Gramms Bear, Champ Bear, Brave Heart Lion, Bright Heart Raccoon, Bathroom Bear, Tugs, Hugs, NoHeart, Screetchie, Secret Bear, BlackHeart Bear, DemonHeart Bear, Toxic Waste Bear
@@ -665,7 +667,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 149 to 1.9M*
 
 - **Creator:** Kintax
-- **Getting there:** enter, 2n, u
+- **Getting there:** enter, 2n, u. Note: *this area is intended for players between the lvl's 5-15. The rating goes up to 1.9m only because of the guard in front of the area.
 - **Getting back:** d, 2s, vortex
 - **Note:** Mall renovations completed February 2026 by Mimic and Quirk. Additional information is not available for this area. Complete the area feedback form if you'd like to add data.
 
@@ -697,8 +699,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Align:** Evil
 - **Reset:** Natural, 30m-45m
 - **Rooms:** 101
-- **Getting there:** enter
-- **Getting back:** surrender to reality
+- **Getting there:** enter - Locate the roaming 'A patch of mist' - let myself go
+- **Getting back:** surrender to reality and you're dropped off in a random place inside Chaos.
 - **Note:** This forest is very sneaky and will move you at any given moment, A flash of lightning catches your eye. The wood around you seems somehow changed... It is unknown at this time how to move from one section to another, therefore, half of this area has not yet been explored. If you know the way, please contact Locrian.
 
 <a id="chaoticsewers"></a>
@@ -709,6 +711,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Mischief
 - **Reset:** Natural
 - **Rewards:** Quest - #1 Marbles
+- **Getting there:** enter, 2e, s, 2e, look at hole, 2n, 2w, s, enter, kill rat (kill all 3 rats) 21k : Hissing Rat 20k : Hissing Rat 19k : Hissing Rat search twigs, get wand, out, n, 6e, 3n, enter ...wait to be flushed and you'll randombly be placed inside the sewer
 - **Getting back:** hold wand, click my heels
 - **Note:** Don't forget to get the Septic tank wand (as per directions on how to get into the sewers), as this will allow you to teleport directly to the Center of Chaos from anywhere within the sewers once you 'click my heels'. At the time you're flushed into the sewers, you're placed randomly within the maze.
 - **Bot mobs:** Slug, Muck Monster, Venomous sludge, Thorn beast, Grimy Beast, Mudman, Living Fungus
@@ -777,6 +780,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Align:** Neutral Good Evil
 - **Rewards:** Lights
 - **Rooms:** 22
+- **Getting there:** enter, 3e, 2s, 2e, skip rope, enter
 - **Getting back:** leave, exit, 2w, 2n, 3w, vortex
 - **Note:** Depending on when you go, a different band may be playing (and possibly even a different map layout). Additionally, while you'll need a light source to explore the area, you'll also obtain some flashlights in the process.
 
@@ -790,6 +794,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Quest - #1 Marble Quest - #62 Scavenger Hunt
 - **Reputation:** Cow Haters Anonymous Cowville
 - **Rooms:** 113
+- **Getting there:** enter, 3e, 2s, ride cow
 - **Getting back:** path, 2n, 3w, vortex
 - **Note:** At least 2 rooms have not been located yet.
 - **Bot mobs:** Private Wallace, Private Denis, Private Benjamin, Rascal the Student Cow, Lily the Teaching Cow, Jasmine the Moo-viegoing Cow, Honeydew the Usherette Cow, Francis the Hippie Cow, Boris the Red Cow, Carnation the Arty Cow, Mosely the Police Cow, Frederick the Ice-Cream Vendor, Julio the Spanish Cow, Herbert the Police Cow, Murdoc the Mad Cow, Angus the Farming Cow, Clover the Receptionist Cow, Tangerine the Calf, Sweetpea the Calf, Harvey the Wondercow, Cowptain Pritchard, Flowerpot the Technical Cow, Roland the Busking Cow, Aristotle the Wise Cow, Marigold the Cheerleading Cow, A shiny new Moo-Cedes, Buttercup the Mother Cow, Tully the Sick Cow, Spiro the Branding Cow, Mooleone, Don Mooleone, Mickey the steak, Johnny the snitchzel, Bobby the fillet, Billy the calf, DJ Moo, Mario the mince
@@ -815,6 +820,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Slick
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 143
+- **Getting there:** enter, 4w, e, s, w, s, 2e, u
 - **Getting back:** u, 2w, n, e, n, 2w, 3e, vortex
 
 <a id="dafreezer"></a>
@@ -824,8 +830,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Artex
 - **Rooms:** 11
-- **Getting there:** enter
-- **Getting back:** d, w, jump, 2n, jump, e, leave
+- **Getting there:** enter - Locate the roaming 'A HUGE Refrigerator' - open refrigerator, w, jump, 2s, jump, e, kill lightbulb 27k : Lightbulb enter socket
+- **Getting back:** d, w, jump, 2n, jump, e, leave - you'll be dropped off in a random spot in Chaos.
 
 <a id="darkmoore"></a>
 ### Darkmoore
@@ -887,7 +893,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Timer:** 8 hours
 - **Scaling:** Yes
 - **Getting there:** enter, 4w, e, n, w, 2n, taco
-- **Getting back:** out, 2s, e, s, 2w, 3e, vortex
+- **Getting back:** out, 2s, e, s, 2w, 3e, vortex. Return to Chaos if you're still in the ingredients area: d, (all) w, break grate, w, door, out. Return to Chaos if you've finished killing the taco(s): push door, out
 - **Note:** Stat Boosts available with combat against assembled tacos. Death Taco is a small but fairly diverse dungeon when it comes to equipment and items that come from it. You can go into Death Taco and only kill ingredients for xp/gxp if you want or continue on to assemble your different type of taco mob boss.
 
 <a id="dexterslaboratory"></a>
@@ -897,8 +903,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Adalius
 - **Rooms:** 42
-- **Getting there:** enter
-- **Getting back:** enter door
+- **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 3 enter screen
+- **Getting back:** enter door and you'll be dropped off somewhere random inside Chaos
 - **Bot mobs:** Dexter's Mother, Dexter's Dad, Dee Dee, Dexter, Dexter's dog, Rover, Charlie the Chupacabra, Ultrabot 6000, The Dex Transformer, Grandpa Dexter
 - **Bots:** `dexter_lab`
 
@@ -911,8 +917,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Mission - Kill...
 - **Reputation:** Global Security
 - **Rooms:** 32
-- **Getting there:** enter
-- **Getting back:** press button, e, u, sw, e, input exit, w, s, 2w, d, 2e, n, enter door
+- **Getting there:** enter. Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 3 enter screen, s, 2w, u, 2e, n, e, kill dexter 50k : Dexter pull book, se, 2d, w, press button
+- **Getting back:** press button, e, u, sw, e, input exit, w, s, 2w, d, 2e, n, enter door and you'll be dropped off somewhere random inside Chaos
 - **Note:** Visit the Missions page for detailed instructions on the 'Kill...' mission! Detailed information is not available for this area yet. Complete the area feedback form if you'd like to add data.
 
 <a id="diabloii"></a>
@@ -922,6 +928,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Kendric
 - **Align:** Evil
+- **Getting there:** enter, 4w, e, s, w, s, 2e, grab joystick, 2s, play diablo 2
 - **Getting back:** windows, 2n, out, 2w, n, e, n, 2w, 3e, vortex
 - **Note:** TLDR, provided by Giorgi It is indicated that the area layout (map) for this area changes each reboot, but the given layout for that boot is the same for all three levels (normal, nightmare, hell). If you've played the game, Diablo II before, you'll have an easier time going through the area.
 
@@ -962,7 +969,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Aneki
 - **Rewards:** Quest - #66 Dragonball Z
 - **Rooms:** 134
-- **Getting back:** enter vortex
+- **Getting there:** enter. Locate the roaming 'A Small ChaosBrand(tm) Television Set.' - turn knob to channel 1. Once it indicates you turn the knob to channel 1, enter screen
+- **Getting back:** enter vortex (gets you back to where the Television Set is in Chaos)
 - **Note:** Dragon Ball Z is based off the popular manga/television show. This is a quest area that focuses on many of the characters and locations from the series.
 
 <a id="dragonlancesolace"></a>
@@ -1041,8 +1049,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 92 to 2k
 
 - **Creator:** Glorfindel
-- **Getting there:** enter, 3e, 5s, sideways, u, board
-- **Getting back:** 2s, u
+- **Getting there:** enter, 3e, 5s, sideways, u, board ...wait (do not exit at the first stop) ...wait for the second stop exit, d, deposit 100 coins in slot, 2n
+- **Getting back:** 2s, u (wait for monorail if it's not there) board ...wait exit, 2d, out2, w
 
 <a id="erratioforest"></a>
 ### Erratio Forest
@@ -1050,8 +1058,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**
 
 - **Creator:** Mud
-- **Getting there:** enter
-- **Getting back:** 5s, enter gap
+- **Getting there:** enter. Locate the roaming 'Erratio Forest.' enter forest
+- **Getting back:** 5s, enter gap (gets you back to wherever the forest is inside Chaos)
 - **Note:** Within this roamind forest, you're able to gain access to the areas: The Dragonbone Chair Evil Squirrel Tree The Tabard Inn
 
 <a id="evilsquirreltree"></a>
@@ -1062,8 +1070,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Machina
 - **Hit around:** No
 - **Rooms:** 10
-- **Getting there:** enter
-- **Getting back:** climb down, n, nw, w, 5s, enter gap
+- **Getting there:** enter. Locate the roaming Erratio Forest. enter forest, e, se, s, climb tree
+- **Getting back:** climb down, n, nw, w, 5s, enter gap (gets you back to where the forest is currently located at inside Chaos)
 - **Note:** While the squirrels are not inherently aggro, if you bring a dog with you into the area, they will attack the squirrels.
 
 <a id="fidohell"></a>
@@ -1186,7 +1194,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Santiago
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
 - **Rooms:** 9
-- **Getting there:** enter
+- **Getting there:** enter - Locate the roaming 'The Good Humor, Ice Cream Truck' - enter truck
 - **Getting back:** out, vortex
 - **Note:** Ice Cream Wrapper Void where prohibited by law. See the Ice Cream Man to redeem your prize. Some of the available prizes: # wrappers Prize 1 t-shirt 2 shot glass 3 beer mug 4 stuffed animal 5 good humor hat 6 plastic ring 7 plastic boots 8 plastic amulet 9+ ????
 - **Bot mobs:** Strawberry Shortcake Bar, Screw Ball, Creamsicle Bar, Giant Vanilla Sandwich, Giant Neapolitan Sandwich, Candy Center Crunch Bar, Rainbow Sherbet Pop-Up, Fudgesicle Bar, Snow Cone, The Great White, Choco Taco, Orange Sherbet Pop-Up, Toasted Almond Bar, King Cone Bar, Chocolate Eclair Bar, Spider-Man Bar
@@ -1200,8 +1208,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Toasty
 - **Reset:** Natural
 - **Rooms:** 15
-- **Getting there:** enter
-- **Getting back:** follow trail
+- **Getting there:** enter - Locate the roaming 'A [random color] mutant plant - embrace plant
+- **Getting back:** follow trail - this should put you back inside Chaos in whatever room the plant was in at the time you left the Greenhouse
 - **Note:** Brother to the Frenzied Farmer, Edward is a botanist on a mission to win their mothers approval as "favorite son". Within this area you'll find many colorful plants, and depending on how you adjust the control panel, will determine which plant you may be battling.
 
 <a id="gremlins"></a>
@@ -1235,7 +1243,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Vraal
 - **Rewards:** Quest - #96 Evil God
 - **Rooms:** 20
-- **Getting there:** enter, 3e, 2s, 2e, n, 8e, 4s, kill caretaker
+- **Getting there:** enter, 3e, 2s, 2e, n, 8e, 4s, kill caretaker 2k : The graveyard caretaker 2s, dig (continue digging in different rooms of the graveyard until you fall through to the city)
 - **Getting back:** n, 3u, 6n, 8w, s, 2w, 2n, 3w, vortex
 - **Note:** Gug City doesn't take too kindly to visitors, most will attack you on sight. This area is, however, a great place to get meat to make you feel better or feed it to your dog (if you own a dog...and have it with you). Also visit the Darkmoore area since you need to travel through Darkmoore to get to Gug City.
 
@@ -1250,6 +1258,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Mission - Disarm!
 - **Timer:** 2 hours
 - **Scaling:** Yes
+- **Getting there:** enter, 4w, e, s, w, s, 2e, grab joystick, w, s, play halo
 - **Getting back:** lie down, n, e, out, 2w, n, e, n, 2w, 3e, vortex
 - **Note:** Halo has an armor type "other" belt which will need to be acquired through a sequence of steps for the best possible result. There are two types of the belt which can be obtained here: 'jury rigged' and 'shiny'. The shiny version is the more powerful of the two, and is semi-unique (and often bind on pickup).
 - **Bot mobs:** A short yellow-armoured creature, Captain Keyes, A tall marine, A pale marine, A stocky marine, A brawny marine, A muscular marine, A dark-skinned marine, A nervous-looking marine, A thin marine, A pimply marine, A lightly-armoured marine, A blue-armoured elite, A technician in an orange jump-suit, A technician in a tattered orange jump-suit
@@ -1349,6 +1358,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Coins - 11,929
 - **Timer:** 3 hours
 - **Scaling:** Yes
+- **Getting there:** enter, 3e, 2s, 2e, s, 2w, buy 5, theatre, e, enter, pull rug, n
 - **Getting back:** s, out, out, w, s, 2e, n, 2w, 2n, 3w, vortex
 - **Note:** Zombies: All zombies in this area are effectively the same, despite some differing names. There is a large class jump when moving from scaler 117 to 118. Vampires: At the entrance to the area, there is a down exit which takes you to vampires.
 - **Bot mobs:** A zombie bell hop waiting to carry your things, A zombie waiter offering drinks, A zombie cook looking for something to chop, An ugly vampire, A buff vampire, A chubby vampire
@@ -1363,6 +1373,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Reset:** Normal
 - **Rewards:** Mskill boost Stat boost Healing gear and light source
 - **Rooms:** 10
+- **Getting there:** enter, 3n, w, s, pull tab
 - **Getting back:** u, n, e, 3s, vortex
 - **Note:** Note titled 'A new kind of cereal (Mimic, Thu Oct 19 23:33:53 2023): Whispers have spread throughout the town about a strange box within an old grocery store, where mischievous children gather to create colorful chaos.
 
@@ -1396,7 +1407,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Artex
 - **Getting there:** enter, n, leap into haze
-- **Getting back:** 4s, 10e, defunkt
+- **Getting back:** 4s, 10e, defunkt (spits you out somewhere in chaos)
 - **Bot mobs:** Funk on the Move, funkmonk, A purple splotted four legged bush, A wadded up lump of pure funk, A dark blotch of nofunk
 - **Bots:** `hyperfunk2`
 
@@ -1418,8 +1429,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Jaxom
 - **Rooms:** 22
-- **Getting there:** enter
-- **Getting back:** out
+- **Getting there:** enter - Locate the roaming 'An Illuminati Pyramid' - enter pyramid
+- **Getting back:** out - you'll be dropped off somehwere randomly inside Chaos
 - **Note:** Additional detailed information is not available for this area yet. Complete the area feedback form if you'd like to add data.
 
 <a id="innofthelasthome"></a>
@@ -1500,8 +1511,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Wizwise
 - **Rooms:** 5
-- **Getting there:** enter
-- **Getting back:** leave
+- **Getting there:** enter - Locate the roaming 'Arena Ticket' - grab ticket
+- **Getting back:** leave and you'll be dropped off somewhere randomly in Chaos
 
 <a id="kyoto"></a>
 ### Kyoto
@@ -1511,8 +1522,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Dozy
 - **Rewards:** Quest - #71 Miyu
 - **Rooms:** 30
-- **Getting there:** enter
-- **Getting back:** left, right, 4forward, left, forward, right, forward, buy dose of reality
+- **Getting there:** enter. Find A strange boy wandering around Chaos, trace symbol
+- **Getting back:** left, right, 4forward, left, forward, right, forward, buy dose of reality (when you leave Kyoto, it drops you off at wherever the boy wandered to)
 
 <a id="laboratorymaze"></a>
 ### Laboratory Maze
@@ -1568,8 +1579,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Tiro
 - **Rooms:** 1
-- **Getting there:** enter, 2e, 4s, w, s
-- **Getting back:** climb ledge, nw, n, ne, n, crawl through hole, n, e
+- **Getting there:** enter, 2e, 4s, w, s. Continue to travel s until you're unable to. push block, crawl through hole, s, sw, s, se, push block, enter hole
+- **Getting back:** climb ledge, nw, n, ne, n, crawl through hole, n, e. Continue to travel e until you're unable to. 4n, 2w, vortex
 
 <a id="leprechaunvillage"></a>
 ### Leprechaun Village
@@ -1696,7 +1707,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Reset:** Natural
 - **Rewards:** Quest - #62 Scavenger Hunt
 - **Rooms:** 90
-- **Getting back:** portal
+- **Getting there:** enter, 3w, s, read runes
+- **Getting back:** portal you'll be dropped off randomly inside Chaos
 - **Note:** The land of Norse mythology is available for you to explore. Sail the ships, climb the castle, and find the secrets of Midgard and Valhalla.
 
 <a id="monkeytown"></a>
@@ -1707,7 +1719,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Chris
 - **Align:** Neutral
 - **Rooms:** 18
-- **Getting there:** enter
+- **Getting there:** enter - Locate the roaming 'A little brown monkey doll' - squeeze doll
+- **Getting back:** unknown at this time (please let me know if you have return directions -Locrian)
 - **Note:** A relatively small area providing a few class 5 weapons to wield and fruit to eat. If you locate and kill the king, the remainder of the town will attack you once you enter a room with a monkey.
 
 <a id="mortalkombat"></a>
@@ -1718,7 +1731,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Nanook
 - **Rewards:** Quest - #75 Mortal Kombat
 - **Rooms:** 98
-- **Getting back:** exit, 2s, 2e, vortex
+- **Getting there:** (entrance through A fortune cookie) enter, 2w, 2n, break cookie
+- **Getting back:** exit, 2s, 2e, vortex. From Chaos: (entrance through Book Nook) enter, 4w, e, s, w, s, 3e, enter, ne, press play. Return to Chaos: enter mist, sw, 4w, n, e, n, 2e, 2w, 3e, vortex
 
 <a id="mousehouse"></a>
 ### Mouse House
@@ -1760,8 +1774,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**
 
 - **Creator:** Glorfindel
-- **Getting there:** enter
-- **Getting back:** follow bubble, u
+- **Getting there:** enter. Locate the roaming 'A mud puddle.' puddle
+- **Getting back:** follow bubble, u - you'll be put back inside Chaos wherever the puddle happens to be upon your depareture of the area.
 
 <a id="murkyswamps"></a>
 ### Murky Swamps
@@ -1771,6 +1785,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Tharog
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 30
+- **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, enter, 2n, e, open door, enter wormhole
 - **Getting back:** w, nw, nw, climb boulder, enter wormhole, out, w, 2s, out, n, 3w, s, 2w, 2n, 3w, vortex
 - **Note:** While this area may look like it can go on and on with no end in sight, you've been tricked by cleverly placed repeating rooms. The swamps are home to Aselena, not that she's happy about living in the disgusting swamp full of swamplings.
 
@@ -1794,6 +1809,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Siona
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 93
+- **Getting there:** enter, chase fairy
 - **Getting back:** leave
 
 <a id="nethack"></a>
@@ -1802,7 +1818,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 37 to 78k
 
 - **Creator:** Infiniti
-- **Getting there:** enter, 3e, n, climb staircase
+- **Getting there:** enter, 3e, n, climb staircase - (A staircase)
 - **Getting back:** u, s, 3w, vortex
 
 <a id="newlegoland"></a>
@@ -1813,6 +1829,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Vermillion
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 50
+- **Getting there:** enter, 2e, 3s
 - **Getting back:** 3n, 2w, vortex
 - **Note:** Entering the legoland castle, you're able to kill various sized lego monsters and obtain their legos. Find the body of the king, take his vest, and you can attach the legos to the vest.
 
@@ -1904,6 +1921,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Quest - #1 Marbles
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 21
+- **Getting there:** enter, 3w, 3n, d, cave, squeeze between stalagmites
 - **Getting back:** n, ne, nw, n, ne, kill phish, eat head, enter hole, n, pull cord, 3s, 3e, vortex
 - **Note:** There are many aggressive enemies in the area that will begin attacking you as soon as you enter the room. The Otyugh's though, are not aggressive. Travel through the cave, you'll come across a Pile of Dung which drops the Fecal gear. Fecal Cloak A cloak made from feces. It doesn't smell very protective.
 
@@ -1961,8 +1979,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Caelestis
 - **Align:** Neutral Evil
 - **Rooms:** 9
-- **Getting there:** enter
-- **Getting back:** exit
+- **Getting there:** enter - Locate the roaming 'A very greasy hamburger' - eat hamburger
+- **Getting back:** exit - you'll be dropped off at wherever the hamburger is at the time of your departure
 - **Note:** This disgusting restaurant is serving....people, to people. Turns out that PG has set up a contract with Microdork GenInc. to 'take care of' the failed genetic experiments. PG's decision was/is to serve the corpses to his customers.
 
 <a id="phantomoftheopera"></a>
@@ -1973,6 +1991,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Nanook
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 33
+- **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, 2n, sit
 - **Getting back:** out, 2s, se, 4w, n, e, n, 2e, 2w, 3e, vortex
 
 <a id="physicslab"></a>
@@ -2054,6 +2073,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Kintax
 - **Align:** Neutral - 9 Evil - 82 Repulsive and Loathsome - 1
 - **Rooms:** 64
+- **Getting there:** enter, 3w, 3n, d, cave, squeeze between stalagmites, n, ne, nw, n, ne, enter hole, n, pod 3
 - **Getting back:** 2s, 5e, 3se, dropoff ...wait pull cord, 3s, 3e, vortex
 
 <a id="radioactivesewer"></a>
@@ -2075,7 +2095,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Wizwise
 - **Rooms:** 20
-- **Getting there:** enter, s, turn flag
+- **Getting there:** enter, s, turn flag at 'A piglet'
 - **Getting back:** leave, n, vortex
 
 <a id="redbarchetta"></a>
@@ -2159,8 +2179,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 39k to 1.7B
 
 - **Creator:** Frank
-- **Getting there:** enter
-- **Getting back:** n, enter, stairs, w, enter screen
+- **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 4 enter screen
+- **Getting back:** n, enter, stairs, w, enter screen and you'll be dropped off somewhere random inside Chaos
 - **Bot mobs:** A BurnsTech(tm) Robotic Guard (95% loyal), A BurnsTech(tm) Deluxe Robotic Guard (100% loyal), A Burns Laboratories Winged Monkey (experiment #11D), A Burns Laboratories Winged Monkey (experiment #14B), A Burns Laboratories Winged Monkey (experiment #9A), A floating hand, The Ghost of Jebediah Springfield (arisen), A Gigantic Electric Bumblebee (buzzing), Radioactive Man (superhero), Fallout Boy, Waylon Smithers, Mr. Burns, The Reactor Core
 - **Bots:** `simpsons-plant`, `simpsons-plant-short`
 
@@ -2170,8 +2190,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 149 to 18k
 
 - **Creator:** Stelari
-- **Getting there:** enter
-- **Getting back:** redeem myself
+- **Getting there:** enter - Locate the roaming 'A Chocolate Cake' - indulge cake
+- **Getting back:** redeem myself - you'll end up inside Chaos at whatever location 'A Chocolate Cake' was currently in at the time you redeemed yourself.
 - **Note:** Collect all 7 essences from the sins, visit the church and 'worship sins'. Information missing or incorrect for this area? Complete the Area Feedback form.
 
 <a id="smileyland"></a>
@@ -2198,6 +2218,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Quest - #1 Marbles Mission - Death to Gargamel! Coins - 12,696
 - **Timer:** 12 hours
 - **Scaling:** Yes
+- **Getting there:** enter, e, s
 - **Getting back:** 2n, w, vortex
 - **Note:** While this dungeon scales, mobs remain the same from scaler levels 1 to 99 ( 50k). Beyond this, they scale up quickly, and become considerably more difficult above 111. At 111 and beyond they can summon mobs to assist, cast fear spells, use room damage as well as gain some immunities and regeneration.
 - **Bot mobs:** An ugly and disgusting Smurf-Eater, Smurfette, Smurf, A very large rat, A large furry spider, Azrael, Gargamel, A cute and fuzzy Squirrel
@@ -2222,8 +2243,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Crossbone
 - **Rooms:** 54
-- **Getting there:** enter
-- **Getting back:** wash ball
+- **Getting there:** enter - Locate the roaming 'An eighteenth hole flag' - pull flag
+- **Getting back:** wash ball - this will put you back inside Chaos into whatever room An eighteenth hole flag was in when you left Spooky Pines.
 
 <a id="starbuckscoffee"></a>
 ### Starbuck's Coffee
@@ -2295,6 +2316,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Quest - 1. Marbles
 - **Timer:** 2 hours
 - **Scaling:** No
+- **Getting there:** enter, 4w, e, n, w, pull fence
 - **Getting back:** pull fence, e, s, 2w, 3e, vortex
 - **Note:** Note titled 'A strange tale... (Someone, Sat May 20 16:47:58 2023): An adventurer has returned from the Realms of Chaos, with tales of a magical place where the cows and rabbits are life-threatening.
 - **Bot mobs:** Rabbit, Cow, Sheep, Duck, Duckling, Chestnut, Hainthinnang, Silfthan, Puffball, Nyreem, Centany, Hlessinen
@@ -2341,6 +2363,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**
 
 - **Creator:** Nanook
+- **Getting there:** Yes, I know where the Town of Tencho is, but when you type rating, it still says Mortal Kombat. Refer to Mortal Kombat for now until this one gets special attention.
 
 <a id="terrasterrifictreehouse"></a>
 ### Terra's Terrific Treehouse
@@ -2354,6 +2377,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** A strangely dense, wooden ring
 - **Timer:** 2 hours
 - **Scaling:** Yes
+- **Getting there:** enter, 3w, n, enter
 - **Getting back:** out, s, 3e, vortex
 - **Note:** Warning: If you're going after the ring, obtain an axe prior to entering this area. Axe can be found in: Smithy (in town) for 240 coins.
 - **Bot mobs:** A Root Warrior, An Earthen Spirit, A Guardian Branch, Tree Guardian, Earth Elemental, Earth Elemental Lord, Minor Earth Elemental, Terra, Knight of Earth
@@ -2366,6 +2390,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Tiro
 - **Rewards:** Quest - #73 Covenant
+- **Getting there:** enter, 4w, e, s, w, s, read book
 - **Getting back:** s, n, e, n, 2w, 3e, vortex
 - **Note:** Based on the Novels.
 
@@ -2378,7 +2403,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Align:** 5 - Good 4 - Neutral 2 - Evil
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 98
-- **Getting back:** portal, 2ne, 5s, enter gap
+- **Getting there:** enter. Locate the roaming 'Erratio Forest.' enter forest, 2sw, climb tree
+- **Getting back:** portal, 2ne, 5s, enter gap (gets you back to where you entered the forest at)
 - **Note:** A book This book is entitled 'The Sovran Remedies of the Wranna Healers', and contains instructions, and diagrams, of how to heal various wounds. There seem to be two parts to the book: health, and mind. It looks light.
 
 <a id="enchangedkingdom"></a>
@@ -2421,7 +2447,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Jr
 - **Rooms:** 13
-- **Getting there:** enter
+- **Getting there:** enter. Locate the roaming 'A plastic magnifying glass' gaze through glass
 - **Getting back:** climb grass, vortex
 
 <a id="outhouse"></a>
@@ -2432,7 +2458,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Tiro
 - **Rooms:** 2
 - **Getting there:** enter, 4w, e, s, w, s, e, enter outhouse
-- **Getting back:** kill bundy
+- **Getting back:** kill bundy 6k : Bundy flush toilet. Two brown turds will block your way, kill them both 1k : Turd 1k : Turd search monolith ...wait vortex
 
 <a id="paraelementalplaneofsoy"></a>
 ### The Para-Elemental Plane of Soy
@@ -2477,7 +2503,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Samiel
 - **Rewards:** Quest - #76 The Secret of Nimh
 - **Getting there:** enter, 3e, 5s, press play
-- **Getting back:** out, out2, e, vortex
+- **Getting back:** out, out2, e, vortex. Return to Chaos (if you continued your journey into the area by traveling s, enter haze): 3s, 2w, 2n, search wheat, n, touch reflection ...wait n, out, out2, e, vortex
 
 <a id="simpsons"></a>
 ### The Simpsons
@@ -2487,8 +2513,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Doh
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl
 - **Rooms:** 130
-- **Getting there:** enter
-- **Getting back:** n, enter, stairs, w, enter screen
+- **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 2 enter screen
+- **Getting back:** n, enter, stairs, w, enter screen and you'll be dropped off somewhere random inside Chaos
 
 <a id="sodajerk"></a>
 ### The Soda Jerk
@@ -2508,8 +2534,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Barrayani
 - **Rooms:** 32
-- **Getting there:** enter
-- **Getting back:** leave, 2se, enter gap
+- **Getting there:** enter. Locate the roaming 'Erratio Forest'. enter forest, 2sw, s, enter inn
+- **Getting back:** leave, 2se, enter gap (gets you back to where the forest randomly is inside Chaos)
 
 <a id="tencommandments"></a>
 ### The Ten Commandments
@@ -2519,6 +2545,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Distortion
 - **Reset:** Natural
 - **Rooms:** 16
+- **Getting there:** Locate 'An Old Man' enter, 3e, 2s, 2e, n, 3e, n, 2w, 2n, 2e, study book
 - **Getting back:** forsake, 2w, 2s, 2e, s, 3w, s, 2w, 2n, 3w, vortex
 - **Note:** Study the book, transform into Moses, and be transported to the city of Jericho. Climb the mountain, study commandments and defeat the Pharaoh Ramses to free the people!
 
@@ -2529,7 +2556,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Takamori
 - **Rewards:** Quest - #47 Heart of the Cosmos Stat Boost item
-- **Getting back:** portal
+- **Getting there:** enter, study horoscopes
+- **Getting back:** portal (you'll be transported to wherever the newspaper is in Chaos at the time you type this)
 - **Note:** IMPORTANT NOTE: The area is a big circle of astrological houses (going left or right will inevitably get you back to the same room you're in), with hallways in-between each house.
 
 <a id="toddlerhouse"></a>
@@ -2657,7 +2685,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 59k to 291k
 
 - **Creator:** Talismon
-- **Getting there:** enter, 2s, 2w, enter, 4n, 2e, stairs, s, w, enter 72176 into touchpad, e, n, stairs, 2w, n, buy suit, wear suit, buy transponder, s, flip switch, input x 70, input y 40, linkup coordinates, peer through telescope, 2e, kick stair, kill technician
+- **Getting there:** enter, 2s, 2w, enter, 4n, 2e, stairs, s, w, enter 72176 into touchpad, e, n, stairs, 2w, n, buy suit, wear suit, buy transponder, s, flip switch, input x 70, input y 40, linkup coordinates, peer through telescope, 2e, kick stair, kill technician 43k : Observatory technician push button, enter pod, push button, engage capacitor
 - **Getting back:** press thumb, push button, out, u, 2w, 3s, leave, 2e, 2n, vortex
 
 <a id="waldoshouse"></a>
@@ -2690,8 +2718,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Ulme
 - **Rewards:** Quest - #1 Marbles
-- **Getting there:** enter
-- **Getting back:** leave
+- **Getting there:** enter - Locate the roaming 'A HUGE Refrigerator' - open refrigerator
+- **Getting back:** leave - you'll be dropped off in a random spot in Chaos.
 
 <a id="warnerbrosinuitvillage"></a>
 ### Warner Bros Inuit Village
@@ -2722,8 +2750,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Canislupus
 - **Align:** Neutral
 - **Rooms:** 191
-- **Getting there:** enter
-- **Getting back:** ground
+- **Getting there:** enter. Locate the roaming 'A velvet witch hat.' - grab hat, (enter tear)
+- **Getting back:** ground (gets you back to where the hat is in Chaos)
 - **Note:** Note titled 'Witch's Hat (Canislupus, Fri Jun 24 19:49:29 2022): The realm of Chaos was saturated with multiple flashes of blinding light and loud rumblings were heard across the realm. The massive lightning storm lasted only moments.
 - **Bot mobs:** A small ball of fuzz, A large ball of fuzz, A sparking arc of electricity, An arcing spark of electricity
 - **Bots:** `witchhat`
@@ -2896,7 +2924,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Harpy Forest](#harpyforest) | 373 to 2M |  |  |  |
 | [Haunted Manor](#hauntedmanor) | 7k to 71k |  |  |  |
 | [Heaven](#heaven) | 4k to 175k |  |  | heaven |
-| [Hell](#hell) | 47 to 32M |  |  |  |
+| [Hell](#hell) | 47 to 32M |  |  | hell, hell2 |
 | [Hell](#hell2) | 538k to 10.5M |  |  |  |
 | [Hobgoblin Cave](#hobgoblincave) | 34 to 6k |  |  |  |
 | [Hole](#hole) | 80k to 83k |  |  |  |
@@ -3139,6 +3167,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Rastafan
 - **Rewards:** Quest - #24 Rampart
 - **Rooms:** 13
+- **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, 3e, 2se, 5s, 2sw, s, 3d, 6n, nw, 6w, 10s, 3w, sw, se, 2e, se, enter portal, e, n, u, n, 2e, 2n, 2u, n, 2e, 2n, 2u, n, 2e, 2n, 2u, 2n, e, n, u, s, scale mountain, scale, scale, cross, portal
 - **Note:** This area is located within Hell and is the beginning of the quest, Balance.
 
 <a id="abandoneddrowtemple"></a>
@@ -3149,6 +3178,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Peeron
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 2
+- **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, ne, 3e, 4s, search, s. HM Directions: portal eforest, e, 8s, 1w, 6s, 2w, s, 3d, 3n, ne, 3e, 4s, search, s
 - **Getting back:** 5n, 3w, sw, 3s, 3u, out, 2e, 9n, 11w, enter, 15w, portal
 - **Note:** Unable to hmflee. It seems as though this area may have been created solely for a quest. Refer to the Spirit Marble for more detailed information on how to access the second room.
 
@@ -3160,7 +3190,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Salrylia
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
 - **Rooms:** 6
-- **Getting there:** portal, 15e, leave, 17e, 6n
+- **Getting there:** portal, 15e, leave, 17e, 6n. HM Directions: portal eforest, 6e, n
 - **Getting back:** s, 6w, portal
 
 <a id="abbey"></a>
@@ -3171,6 +3201,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Druss
 - **Rewards:** Gear
 - **Rooms:** 38
+- **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist, in, n, nw, 2e, 2n, e, n. HM Directions: portal eforest, 2s, sw, w, nw, enter mist, in, n, nw, 2e, 2n, e, n
 - **Getting back:** s, w, 2s, 2w, se, s, enter mist, e, n, portal
 - **Note:** Once inside the area, you can obtain the Tarnished breastplate and amulet. Travel 2e, se, e, s, se, 2e, get shovel, get all 'ne, desecrate grave, d, kill saren' 109k : Sir Saren the skeletal knight 'get breastplate' u, 2n, climb vines, wrench symbol, kill ghost 107k : The ghost of Sarnlec, high priest 'wrench symbol' ...
 
@@ -3183,6 +3214,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Repulsive and Loathsome - 1
 - **Rewards:** Quests - #1 - Marbles
 - **Rooms:** 6
+- **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist ...wait in, n, nw, n, ne, n, nw, n, ne, n, 5w, 11n, 11w, n, 3w, 2n, w. HM Directions: portal eforest, 2s, sw, w, nw, enter mist ...wait in, n, nw, n, ne, n, nw, n, ne, n, 5w, 11n, 11w, n, 3w, 2n, w
 - **Getting back:** e, 2s, 3e, s, 11e, 11s, 5e, s, sw, s, se, s, sw, s, se, s, enter mist, e, n, portal
 - **Note:** To fully enter the crypt, make sure to 'look at trunk, search niche' so that you can find the button to push. Traveling deep into the crypt you'll find the sarcophagus of Aiden Tremayne, Fallen Prince of the Clan Dracul. Leader of a band of undead warriors, he was imprisoned by the mortals who rose up against him.
 
@@ -3193,7 +3225,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Devesine
 - **Rooms:** 14
-- **Getting there:** portal, 12w, leave, 2w, 7n, enter
+- **Getting there:** portal, 12w, leave, 2w, 7n, enter. HM Directions: portal wforest, 7e, 4s, enter
 - **Getting back:** leave, 7s, 2e, enter, 12e, portal
 - **Note:** Note titled 'Alagon's Hill (Devesine, Sun Jun 24 00:41:19 2007): Somewhere in the forest north of Wayhaven, a playground forgotten by almost everyone has slipped back into the world. Haunting music fills the woods around Alagon's Hill.
 
@@ -3204,7 +3236,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Solo
 - **Rooms:** 4
-- **Getting there:** portal, 12n, leave, 9n, 3w, enter
+- **Getting there:** portal, 12n, leave, 9n, 3w, enter. HM Directions: portal wforest, 7e, 1s, enter
 - **Getting back:** leave, n, 7w, portal
 - **Note:** (last updated: January 2021) The purpose of this area is to allow you to turn good equipment into a ring, therefore, keeping its special powers, etc. Note that the eternal powers, (unload room and (refresh room, do not seem to have an effect on the room when Zosimus is 'tired' of transmooting things.
 
@@ -3216,8 +3248,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Darrkin
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
 - **Rooms:** 82
-- **Getting there:** portal, 12w, leave, 4w, 11n, 5w, nw, sw, se, sw, n, recite teleuteiu
-- **Getting back:** n, sw, s, w, search rugs
+- **Getting there:** portal, 12w, leave, 4w, 11n, 5w, nw, sw, se, sw, n, recite teleuteiu ...wait recite teleisthai ...wait e, n, ne, s. HM Directions: portal wforest, nw, sw, se, sw, n, recite teleuteiu ...wait recite teleisthai ...wait e, n, ne, s
+- **Getting back:** n, sw, s, w, search rugs ...wait ne, nw, ne, se, portal
 
 <a id="alizariantower"></a>
 ### Alizarian Tower
@@ -3227,7 +3259,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Darrkin
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 34
-- **Getting there:** portal, 12w, leave, 4w, 11n, 5w, nw, sw, se, sw
+- **Getting there:** portal, 12w, leave, 4w, 11n, 5w, nw, sw, se, sw. HM Directions: portal wforest, nw, sw, se, sw
 - **Getting back:** ne, nw, ne, se, portal
 - **Bot mobs:** Planar Spirit, Undead Werebeast, Undead Vampire, Undead Reaper, Undead Ghost, Undead Lich, Undead Mummy, Lesser Demon
 - **Bots:** `alizarian`
@@ -3240,7 +3272,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Rakk
 - **Reputation:** Brotherhood of the Blade (decreased) Wayhaven Consortium (increased)
 - **Rooms:** 9
-- **Getting there:** portal, 12e, 2n, 4w, 2n, e
+- **Getting there:** portal, 12e, 2n, 4w, 2n, e. Once inside the area, 3e, force grate, d to explore more of the area.
 - **Getting back:** w, 2s, 4e, 2s, 12w, portal
 - **Note:** A relatively small area consisting of at least 2 mobs (A giant albino alligator and The Butcher of the Sewers). Find the butcher, kill him, and you'll obtain a hunting knife.
 
@@ -3250,6 +3282,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**
 
 - **Creator:** Rastafan
+- **Getting there:** please let us know the directions on how to get here
 
 <a id="anamethysttower"></a>
 ### An Amethyst Tower
@@ -3259,7 +3292,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Peeron
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 1
-- **Getting there:** portal, 12n, leave, 7n, 5e
+- **Getting there:** portal, 12n, leave, 7n, 5e (to get inside the Amethyst Tower, you need something with the name 'Amethyst' in your inventory, such as an Amethyst Ring.)
 - **Getting back:** leave, 5w, 7s, enter, 12s, portal
 - **Note:** As indicated within the directions, you need something with amethyst to gain entry into the tower. Once you've entered the tower, you will not be able to re-enter it again.
 
@@ -3348,6 +3381,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Vraal
 - **Rewards:** Quest - #43 Attrition
+- **Getting there:** portal, 12w, leave, 4nw, w, sw, nw, enter, w, enter mirror
+- **Getting back:** From Mirror 1 s, out, 2n, 4e, 6n, 7e, portal. From Mirror 2 From Mirror 3 From Mirror 4 s, out, w, n, swim, 3n, 3w, nw, 3w, portal
 
 <a id="auntmayscottage"></a>
 ### Aunt May's Cottage
@@ -3366,6 +3401,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 13k to 68k
 
 - **Creator:** Tarin
+- **Getting there:** portal, 12n, leave, 9nw, w, nw, e, ne, n, ne, cut brush
 - **Getting back:** e, sw, s, sw, w, se, e, n, w, portal
 
 <a id="azralstower"></a>
@@ -3383,7 +3419,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 574k to 599k
 
 - **Creator:** Lostar
-- **Getting there:** portal, 12n, leave, 11n, 6e, 11n
+- **Getting there:** portal, 12n, leave, 11n, 6e, 11n - you'll need a way to fly - u
 - **Getting back:** d, 3w, 2n, portal
 - **Note:** A colossal stone sphere streaks down from the cloud-filled skies over the frozen realms of northern Fantasy. Its edges are tinted with flame as the massive form slams into the ice and snow, creating a massive crater in the frozen wastes.
 
@@ -3396,7 +3432,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Quest - #99 Balooga Falls
 - **Rooms:** 159
 - **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 13w, enter
-- **Getting back:** leave, 4e, portal
+- **Getting back:** leave, 4e, portal. South side entrance - From Fantasy: portal, 12w, leave, 7w, 11n, 2w, nw, ne, e, n, d. Return to Fantasy: u, s, w, sw, se, portal
 
 <a id="balurscave"></a>
 ### Balur's Cave
@@ -3428,6 +3464,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Hit around:** No
 - **Timer:** 3 hours
 - **Scaling:** Yes
+- **Getting there:** portal, 12w, leave, 4nw, 2w, nw, enter, 2s, 2e, clear debris, enter
 - **Getting back:** exit, 2w, 2n, leave, 6n, 2w, portal
 - **Note:** Stat Boost (INT) available when you wear Guyahi's Amulet and enter combat. This dungeon is designed to work with party members from various guilds. Level 1: You need to be able to remove magic.
 - **Bot mobs:** A thin ghost elf, A scared ghost elf, A fat ghost elf, A frightened ghost elf, A young ghost elf, A loyal hound (undead), A huge elven skeleton, A nimble elven archer (undead), Yihan, the Elven Shade
@@ -3479,6 +3516,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 31k to 59k
 
 - **Creator:** Tuesdai
+- **Getting there:** portal, 5e, 3s, w
 
 <a id="blackpyramid"></a>
 ### Black Pyramid
@@ -3509,7 +3547,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Natural (30-45 minutes)
 - **Rewards:** Medal - Scared
 - **Rooms:** 21
-- **Getting there:** portal, 12w, leave, sw, trail
+- **Getting there:** portal, 12w, leave, sw, trail (Level restricted area)
 - **Getting back:** trail, ne, enter, 12e, portal
 - **Note:** Once you've entered the area, 'search grass, enter valley' to continue exploring. If you're higher level though, you'll need a low level player to enter the area and obtain the 'Helm of special vision' from the monument that is southeast of the entrance.
 
@@ -3539,7 +3577,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Distortion
 - **Rooms:** 7
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, ne
 - **Getting back:** sw, w, n, ne, nw, portal, 3s, portal
 - **Note:** Located within The Overlands, Casaria is a small village and home to the all powerful mage Javelin. Interested in reading the history? Visit the Library of Minassian, or our library page here.
 
@@ -3550,6 +3588,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Nanook
 - **Rooms:** 116
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 2nw, d
 - **Getting back:** u, e, 4s, 3w, 11s, enter, 12s, portal
 - **Bot mobs:** A Ghoul Militia, A ghoul, A statue of a dwarf, A vampire soldier, A Vampire, Duke of Vampires, A wandering vampire, A large Rat, A rotting corpse, A small skeleton, An ancient skeleton
 - **Bots:** `catacombs`, `catacombs2`, `catacombs2-easy`
@@ -3560,6 +3599,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 64k to 707k
 
 - **Creator:** Nanook
+- **Getting there:** portal, 12n, leave, 11n, 3e, 4n, w, down hard
 - **Getting back:** u, e, 4s, 3w, 11s, enter, 12s, portal
 
 <a id="catapult"></a>
@@ -3581,7 +3621,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 11
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, s, e, enter
 - **Getting back:** s, w, n, 2nw, w, n, ne, nw, portal, 3s, portal
 - **Note:** Samantha's Cathedral, a monumental shrine built to honor the gods of Overlands. Be warned, not all statues are merely statues.
 
@@ -3611,6 +3651,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Wain
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 3
+- **Getting there:** portal, 12w, leave, 4nw, w, 2nw, 3w, nw, w
 - **Getting back:** 4e, 4n, w, portal
 
 <a id="cavern"></a>
@@ -3634,6 +3675,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reputation:** Zodiacs of Aeonos Zodiacs of Zephyrak
 - **Timer:** 8 hours
 - **Scaling:** Yes
+- **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, 4ne, 6e, se, 2e, ne, step
 - **Getting back:** leave, 7w, portal
 - **Note:** Items located within the dungeon: \*Helmet of Aeonos (transcendent) (worn on head) Note: This helmet increases your wisdom and intelligence, randomly heals hp and sp, and increases mskills for perception and magic resistance.
 - **Bot mobs:** Lost Soul of the Zodiac, Guardian of Anubis, Guardian of Bastet, Guardian of Horus, Guardian of Sobek, Guardian of Ra, Guardian of Ptah, Guardian of Isis, Guardian of Thoth, Guardian of Sekhmet, Guardian of Osiris, Guardian of Ma'at, Guardian of Hathor, Deva of Brahma, Deva of Durga, Deva of Vishnu, Deva of Ganesha, Deva of Shiva, Deva of Saraswati, Deva of Krishna, Deva of Hanuman, Deva of Kali, Deva of Rama, Deva of Lakshmi, Deva of Parvati, Druid of Holly, Druid of Oak, Druid of Alder, Druid of Willow, Druid of Ivy, Druid of Hazel, Druid of Hawthorn, Druid of Birch, Druid of Rowan, Druid of Vine, Druid of Ash, Druid of Elder, Sage of Al-'Ilm, Sage of Al-Mal, Sage of Al-Zawaj, Sage of Al-Karir, Sage of Al-Sihha, Sage of Al-Sa'a, Sage of Al-Samt, Sage of Al-Nasr, Sage of Al-Sa'ada, Sage of Al-Mawt, Sage of Al-Qisma, Sage of Al-Rizq, Lama of the Sheep, Lama of the Yeti, Lama of the Monkey, Lama of the Tiger, Lama of the Rabbit, Lama of the Yak, Lama of the Horse, Lama of the Garuda, Lama of the Snow Lion, Lama of the Elephant, Lama of the Dragon, Lama of the Partridge, Shaman of Kukulkan, Shaman of Itzamna, Shaman of Hunahpu, Shaman of Ixtab, Shaman of Akbal, Shaman of Ahau Can, Shaman of K'inich Ahau, Shaman of Yum Kaax, Shaman of Chac, Shaman of Ixchel, Shaman of Ix, Shaman of Ah Puch, Spirit Warrior of the Otter, Spirit Warrior of the Falcon, Spirit Warrior of the Beaver, Spirit Warrior of the Woodpecker, Spirit Warrior of the Bear, Spirit Warrior of the Snake, Spirit Warrior of the Raven, Spirit Warrior of the Salmon, Spirit Warrior of the Goose, Spirit Warrior of the Owl, Spirit Warrior of the Deer, Spirit Warrior of the Wolf, Warrior of the Snake, Warrior of the Goat, Warrior of the Dragon, Warrior of the Rabbit, Warrior of the Rooster, Warrior of the Pig, Warrior of the Monkey, Warrior of the Horse, Warrior of the Tiger, Warrior of the Rat, Warrior of the Dog, Warrior of the Ox, Knight of Libra, Knight of Gemini, Knight of Sagittarius, Knight of Leo, Knight of Taurus, Knight of Scorpio, Knight of Capricorn, Knight of Virgo, Knight of Pisces, Knight of Aquarius, Knight of Cancer, Knight of Aries, Aeonos, the Celestial Nexus, Warrior of the Cat, , the Colossus, Treasure Chest of Amalgamation, Mimic, Desecrator of Anubis, Desecrator of Thoth, Desecrator of Hathor, Desecrator of Isis, Desecrator of Sekhmet, Desecrator of Ptah, Desecrator of Ra, Desecrator of Osiris, Desecrator of Sobek, Desecrator of Bastet, Desecrator of Ma'at, Desecrator of Horus, Asura of Brahma, Asura of Durga, Asura of Shiva, Asura of Saraswati, Asura of Hanuman, Asura of Krishna, Asura of Lakshmi, Asura of Parvati, Asura of Rama, Asura of Ganesha, Asura of Kali, Asura of Vishnu, Rotseer of Alder, Rotseer of Holly, Rotseer of Willow, Rotseer of Birch, Rotseer of Rowan, Rotseer of Oak, Rotseer of Hazel, Rotseer of Ash, Rotseer of Hawthorn, Rotseer of Elder, Rotseer of Ivy, Rotseer of Vine, Deceiver of Al-'Ilm, Deceiver of Al-Mawt, Deceiver of Al-Ta'asa, Deceiver of Al-Qisma, Deceiver of Al-Zawaj, Deceiver of Al-Sihha, Deceiver of Al-Sa'a, Deceiver of Al-Nasr, Deceiver of Al-Samt, Deceiver of Al-Rizq, Deceiver of Al-Mal, Deceiver of Al-Karir, Heretic of the Dragon, Heretic of the Snow Lion, Heretic of the Garuda, Heretic of the Yeti, Heretic of the Tiger, Heretic of the Yak, Heretic of the Rabbit, Heretic of the Monkey, Heretic of the Horse, Heretic of the Sheep, Heretic of the Elephant, Heretic of the Partridge, Bloodseer of Yum Kaax, Bloodseer of Ix, Bloodseer of Ixchel, Bloodseer of Hunahpu, Bloodseer of Kinich Ahau, Bloodseer of Akbal, Bloodseer of Ahau, Bloodseer of Chac, Bloodseer of Kukulkan, Bloodseer of Ah Puch, Bloodseer of Itzamna, Bloodseer of Ixtab, Skinwalker of the Rodent, Skinwalker of the Falcon, Skinwalker of the Otter, Skinwalker of the Wolf, Skinwalker of the Deer, Skinwalker of the Woodpecker, Skinwalker of the Bear, Skinwalker of the Raven, Skinwalker of the Goose, Skinwalker of the Salmon, Skinwalker of the Snake, Skinwalker of the Owl, Warlord of the Snake, Warlord of the Monkey, Warlord of the Ox, Warlord of the Goat, Warlord of the Dragon, Warlord of the Rabbit, Warlord of the Dog, Warlord of the Rat, Warlord of the Cat, Warlord of the Horse, Warlord of the Tiger, Warlord of the Rooster, Warlord of the Pig, Blackguard of Cancer, Blackguard of Libra, Blackguard of Aries, Blackguard of Aquarius, Blackguard of Pisces, Blackguard of Gemini, Blackguard of Capricorn, Blackguard of Virgo, Blackguard of Leo, Blackguard of Sagittarius, Blackguard of Taurus, Blackguard of Scorpio, Nyxara, Warlord of the Cat, Zephyrak, the Void Sunderer, Treasure Chest of Corruption, , the Abomination
@@ -3710,6 +3752,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Kohl
 - **Rooms:** 43
+- **Getting there:** portal, 12n, leave, 4n, 4ne, n, 11ne, d, in, 3n, w, n, 2w, s, w, 3n, 2e, n, e, s, e, d, 4s, 3e, 2n, e, s, e, 2s, e, s, e, s, w, 2s, e, s, 3e, n, d
+- **Getting back:** Step 1 - u, s, 3w, n, w, s, w. Step 2 - n, 2w, s, 4w, n, e, 3n. Step 3 - e, n, w, 5n, u, w, n. Step 4 - w, s, 2w, 3s, e, n, 2e, s, e, 4s. Step 5 - u, w, 2s, 16w, 4s, 3w, portal
 
 <a id="darkcavern"></a>
 ### Dark Cavern
@@ -3718,6 +3762,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** To
 - **Rooms:** 9
+- **Getting there:** portal, 12n, leave, 7n, ne, 2nw, search leaves
 - **Getting back:** u, 9w, portal
 - **Note:** You'll need two light sources while traversing this area. It appears as though only 4 mobs reside in this area, and they're all aggressive. To locate the hide armor, you'll need to 'search inner wall' while you're in the northeast corner of the cavern. Information missing from this area?
 
@@ -3747,7 +3792,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mors
 - **Getting there:** portal, 15e, leave, 6e, 4n, 3e, se, enter
-- **Getting back:** leave, nw, ne, e, portal
+- **Getting back:** leave, nw, ne, e, portal. From Fantasy to northwest Demon Summoners: portal, 12n, leave, 11n, 3e, 11n, 3w, enter. Return to Fantasy: leave, 3e, 2n, portal
 
 <a id="derthalas"></a>
 ### Der'Thalas
@@ -3757,6 +3802,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Tensor
 - **Rewards:** Quest - #62 Scavenger Hunt
 - **Rooms:** 765
+- **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist, n, nw, n, ne, n, nw, n, ne, n, 10w, s, 4sw, 6w, sw, s, sw
 - **Getting back:** ne, n, ne, 6e, 4ne, n, 10e, s, sw, s, se, s, sw, s, se, s, enter mist, e, n, portal
 - **Note:** A popular area to acquire the Mask of Gemino Mortis, after the first mask is acquired, it has a 10 pct drop rate. Xenocles (commonly referred to as Xeno - and has 5 lives) can be dealt with in ~30 rounds using the Eternals (energy well spell. Prior to its death, you can also (duplicate creature.
 - **Bot mobs:** Elven skeleton, A deer, Skeletal elf, Elven zombie, A ghoul (elvish), Undead elf, An elven ghoul, A bear, A skeletal bear, A zombie deer, An elf, Dark treant, Elven hunter, Elven Hunter-killer, Elven Huntress-killer, Elvish ghoul, Mountain lion, Undead mountain lion, Rotted deer buck, Shadow creature, Skeletal bat, Skeletal elven hunter, Undead bear, Undead elven hunter, Undead elven huntress, Undead wolf, Will o' wisp, Wolf beast, Wolf zombie, Zombie elf, Vampiress, Vampire, Dark vampiress, Dark vampire, Elven vampire, Black raven
@@ -3768,8 +3814,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 11k to 42k
 
 - **Creator:** Vexorg
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e
-- **Getting back:** desert, 2n, 8w, 11s, 6w, board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 6e, 11n, 8e, 2s, stronghold
+- **Getting back:** desert, 2n, 8w, 11s, 6w, board ship ...wait gangplank, 5w, nw, 3w, portal
 
 <a id="desertnomadvillage"></a>
 ### Desert Nomad Village
@@ -3777,8 +3823,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 18k to 48k
 
 - **Creator:** Blazen
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e
-- **Getting back:** 2w, nw, 23w, board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 23e, se, 2e
+- **Getting back:** 2w, nw, 23w, board ship ...wait gangplank, 5w, nw, 3w, portal
 
 <a id="desertpalace"></a>
 ### Desert Palace
@@ -3797,7 +3843,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 19k to ?
 
 - **Creator:** Vexorg
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank. Tent #1 - 3e, n, tent. Tent #2 - 13e, 5n, tent
+- **Getting back:** From Tent #1 - desert, s, 3w. From Tent #2 - desert, 5s, 13w board ship ...wait gangplank, 5w, nw, 3w, portal
 
 <a id="deserttomb"></a>
 ### Desert Tomb
@@ -3807,8 +3854,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Dozy
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 10
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e
-- **Getting back:** 4w, 4s, 23w, board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 23e, 4n, 6e, s, burrow
+- **Getting back:** 4w, 4s, 23w, board ship ...wait gangplank, 5w, nw, 3w, portal
 
 <a id="deserttomb2"></a>
 ### Desert Tomb
@@ -3818,8 +3865,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Vivianne
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 10
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e
-- **Getting back:** 4w, 4s, 23w, board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 23e, 4n, 6e, s, burrow
+- **Getting back:** 4w, 4s, 23w, board ship ...wait gangplank, 5w, nw, 3w, portal
 
 <a id="devourercavern"></a>
 ### Devourer Cavern
@@ -3856,6 +3903,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 184 to 996k
 
 - **Creator:** Kohl and Timescape
+- **Getting there:** portal, 7w, 8s, e, charter tapan, 2e, se, 3s, se, 2s, climb cliff, cave, get coins
+- **Getting back:** out, w, out, d, sw, s, 2se, 4e, ne, e, 2ne, river, beach, climb onto raft, push off ...wait climb, 2n, nw, 3n, nw, 2w, board ferry ...wait w, 8n, 7e, portal
 
 <a id="dragonisle2"></a>
 ### Dragon Isle
@@ -3865,7 +3914,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Polanna
 - **Rewards:** Quest - #87 Prismatic Jewel
 - **Rooms:** 257
-- **Getting back:** out, w, out, d, sw, s, 2se, 4e, ne, e, 2ne, river, beach, climb onto raft, push off
+- **Getting there:** portal, 7w, 8s, e, (buy pass), pay tapan ...wait 3s, 3e, 4s, e, climb, cave, take coins ...wait
+- **Getting back:** out, w, out, d, sw, s, 2se, 4e, ne, e, 2ne, river, beach, climb onto raft, push off ...wait climb, 2n, nw, 3n, nw, 2w, board ferry ...wait w, 8n, 7e, portal
 
 <a id="dragonlabyrinth"></a>
 ### Dragon Labyrinth
@@ -3929,8 +3979,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 21k to 63k
 
 - **Creator:** Lockheed
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e
-- **Getting back:** desert, e, 6s, 3w, board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 3e, 6n, w, cavern
+- **Getting back:** desert, e, 6s, 3w, board ship ...wait gangplank, 5w, nw, 3w, portal
 
 <a id="durhalsantcaves"></a>
 ### Durhal's Ant Caves
@@ -4010,7 +4060,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Tensor
 - **Rewards:** Quest - #103 Epic
-- **Getting back:** leave, 3s, 5w, portal
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 4nw, enter
+- **Getting back:** leave, 3s, 5w, portal. From Fantasy: Location inside Taslen - portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 22e, 11n, sinkway. Return to Fantasy: desert, 11s, 22w, board ship ...wait gangplank, 5w, nw, 3w, portal
 - **Note:** Visiting the areas of Epic will require some extensive traveling, as it is broken up around the regions of Fantasy. Additionally, some rooms of Epic are only accessible while working on the quest.
 
 <a id="etherealtower"></a>
@@ -4019,6 +4070,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 9k to 73k
 
 - **Creator:** Tarin
+- **Getting there:** portal, 12n, leave, 5nw, n, 4nw, w, sw, nw, w, nw, 4w, sw, 2nw, 3n, nw, 9w, n
+- **Getting back:** Step 1 - s, e, 2s, e, se, s, 2w. Step 2 - sw, se, 2s, se, 3e, se, e. Step 3 - se, e, se, 6e, 5se, e, 5se. Step 4 - e, n, w, portal
 
 <a id="everlyndparkmaze"></a>
 ### Everlynd Park Maze
@@ -4028,6 +4081,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Ryft
 - **Rewards:** Quest - #62, Scavenger Hunt
 - **Rooms:** 38
+- **Getting there:** portal, 7w, 3n, w, 2n
 - **Getting back:** 2s, e, 3s, 7e, portal
 - **Note:** Note from Ryft: This maze is completely mappable, but due to the magical nature of the area, things are apt to change without notice.
 
@@ -4065,6 +4119,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reputation:** Wheel of Dragons
 - **Timer:** 2 hours
 - **Scaling:** No
+- **Getting there:** portal, 12n, leave, 2e, ne, 2e, 3se, 3s, 2w, s
 - **Getting back:** n, 2e, 4n, 6w, enter, 15w, portal
 - **Note:** This is a non scaling dungeon with a relatively small number of mobs.
 
@@ -4089,6 +4144,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Neutral Repulsive and Loathsome
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 401
+- **Getting there:** portal, 12n, leave, 9nw, w, 2nw, n, ne, 3n, nw, enter
 - **Getting back:** (climb up), leave, se, 3s, sw, s, 2se, e, n, w, portal
 - **Note:** This area is located within Murus Faralain
 
@@ -4123,8 +4179,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pfunk
 - **Rewards:** Quest - #42 Accipiter
 - **Rooms:** 34
-- **Getting there:** portal, 12n, leave, 6n, 8e, 11n, say father, get note, 9s, 17w, give note to grus
-- **Getting back:** out, 2n, w, portal
+- **Getting there:** portal, 12n, leave, 6n, 8e, 11n, say father, get note, 9s, 17w, give note to grus ...wait enter opening
+- **Getting back:** out, 2n, w, portal. From Wayhaven Docks: portal, 7w, 8s, e (buy pass if you don't already have one) charter forest of types. Return to Wayhaven Docks: board ferry ...wait w, 8n, 7e, portal
 - **Note:** This area is quite certainly for the quest, Accipter, and at this time, we're not sure if it's made for anything else (but have fun exploring it).
 
 <a id="fortinthewoods"></a>
@@ -4135,8 +4191,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Mischief
 - **Align:** Good
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl
-- **Getting there:** portal, 7w, 8s, e, (buy pass), pay serinth
-- **Getting back:** s, n, 7w, 9n, 7e, 3n, w, 4n, e, 5n, w, 3nw, board ferry
+- **Getting there:** portal, 7w, 8s, e, (buy pass), pay serinth ...wait 3se, e, 5s, w, 4s, e, 3s, 7w, 9s, 7e, s, enter fort
+- **Getting back:** s, n, 7w, 9n, 7e, 3n, w, 4n, e, 5n, w, 3nw, board ferry ...wait w, 8n, 7e, portal
 
 <a id="frostgiantlair"></a>
 ### Frost Giant Lair
@@ -4154,7 +4210,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 1
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, s, 2sw, w, cottage
 - **Getting back:** leave, e, 2ne, n, 2nw, w, n, ne, nw, portal, 3s, portal
 - **Note:** A small little cottage within the Overlands, you can visit with Fwiffo, a small metal slime.
 
@@ -4175,7 +4231,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 27
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, 3e, 2ne, 2e, enter
 - **Getting back:** leave, 2w, 2sw, 3w, 2nw, w, n, ne, nw, portal, 3s, portal
 - **Note:** Located on the rocky trails of Overlands, this Gargoyle Den can be found on your way to the Mountain.
 
@@ -4214,8 +4270,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Kohl
 - **Rooms:** 1
-- **Getting there:** portal, 12w, leave
-- **Getting back:** out
+- **Getting there:** portal, 12w, leave - Stick to the roads of Fantasy and search for "A strange cottage on stilts." - climb up to cottage
+- **Getting back:** out - unable to give further directions since this area roams
 
 <a id="giantcamp"></a>
 ### Giant Camp
@@ -4268,7 +4324,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Ryft
 - **Rooms:** 5
-- **Getting there:** portal, 15e, leave, 13e, 7s
+- **Getting there:** portal, 15e, leave, 13e, 7s (enter)
+- **Getting back:** (out) 7n, 13w, enter, 15w, portal
 
 <a id="greatwellofcrenda"></a>
 ### Great Well of Crenda
@@ -4372,6 +4429,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Tarin
 - **Rewards:** Quest - #46 Haunted Manor
 - **Rooms:** 35
+- **Getting there:** portal, 12w, leave, 9nw, w
 - **Getting back:** 2e, 2n, w, portal
 
 <a id="heaven"></a>
@@ -4396,7 +4454,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Rastafan
 - **Rooms:** 165
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, nw, 3w, 10s, 3e, se, sw, 2w, sw, enter portal
+- **Getting back:** leave, 19w, portal
 - **Note:** Recent information has been gathered regarding entrances into Hell. Travelling to Hell when bypassing the dog (on level 2 of the maze) will transport you to a random room within Hell. Travelling to Hell using the southern point (on your way to Deep Mountain) will transport you to a specific room in Hell.
+- **Bot mobs:** Cerberus, Lesser Devil, Large Devil, Greater Devil, Devil Prince, Devil Lord, Devil Guard, Riioul, Ibnixis, Rabsitho, Blood Beast, Haggard Beast
+- **Bots:** `hell`, `hell2`
 
 <a id="hell2"></a>
 ### Hell
@@ -4405,6 +4466,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Tensor
 - **Rooms:** 12
+- **Getting there:** portal, 12n, leave, 10n, 9e, enter
 - **Getting back:** leave, 19w, portal
 
 <a id="hobgoblincave"></a>
@@ -4433,7 +4495,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 3k to 22k
 
 - **Creator:** Bran
-- **Getting back:** leave, 2s, 7e, portal
+- **Getting there:** Hackaway Estate - portal, 7w, 2n, enter
+- **Getting back:** leave, 2s, 7e, portal. From Fantasy: Stolenway Estate - portal, 7w, 3n, 3w, enter. Return to Fantasy: leave, 3e, 3s, 7e, portal. From Fantasy: Taxmore Estate - portal, 7w, 3n, 2w, enter. Return to Fantasy: leave, 2e, 3s, 7e, portal
 
 <a id="hovel"></a>
 ### Hovel
@@ -4502,6 +4565,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Polanna
 - **Rewards:** Quest - #90 Mira
 - **Rooms:** 118
+- **Getting there:** portal, 7w, 8s, e, charter tapan
 - **Getting back:** board ferry, w, 8n, 7e, portal
 
 <a id="isleofao"></a>
@@ -4533,8 +4597,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Rumor
 - **Rooms:** 10
-- **Getting there:** portal, 12w, leave, 12w, s, rent carpet, 4e, 4s, w, s, board ship
-- **Getting back:** board ship
+- **Getting there:** portal, 12w, leave, 12w, s, rent carpet, 4e, 4s, w, s, board ship ...wait
+- **Getting back:** board ship ...wait n, e, 4n, 4w, hop carpet, 4e, 2s, portal
 
 <a id="isleofkimlark"></a>
 ### Isle of Kimlark
@@ -4543,7 +4607,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Tiro
 - **Rewards:** Quest - #70 Kimlark
-- **Getting back:** embark, aft, bridge, tell captain mainland
+- **Getting there:** portal, 15e, leave, 4e, 2ne, n, 2ne, 6e, se, 4e, n, embark, fore, bridge, tell captain kimlark ...wait deck, fore, disembark
+- **Getting back:** embark, aft, bridge, tell captain mainland ...wait deck, aft, disembark, s, 4w, nw, 6w, 2sw, s, 2sw, 4w, enter, 15w, portal *Note: Isle of Kimlark has many different areas ranging in Monster class sizes. You can easily enter this area as a low level character, make sure you type rating often to guarantee you're not entering an area that you cannot handle.
 
 <a id="isleofvilanthia"></a>
 ### Isle of Vilanthia
@@ -4553,7 +4618,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Lostar
 - **Rooms:** 71
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay vilanthia
-- **Getting back:** board ferry, w, 8n, 7e, portal
+- **Getting back:** board ferry, w, 8n, 7e, portal. Alternate route from Fantasy: portal, 12w, leave, 2w, 6s, 2e, swim. Return to Fantasy: swim, 2w, 5n, 2e, enter, 12e, portal
 
 <a id="jaffaslair"></a>
 ### Jaffa's Lair
@@ -4573,8 +4638,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Distortion
 - **Rooms:** 6
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
-- **Getting back:** w, ne, n, ne, nw, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, sw, study field, study shimmer, ignore illusion
+- **Getting back:** w, ne, n, ne, nw, portal ...wait 3s, portal
 - **Note:** The great and powerful mage, Javelin, explored The Overlands and has now put a barrier around his tower. study field, study shimmer, ignore illusion should grant you passage beyond the front gates. Once inside the tower, climb, push button, rub statue (to go east), deduce pattern (to go west).
 
 <a id="jigokudani"></a>
@@ -4585,6 +4650,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Indium
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 8
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 3nw, n, 6ne, climb
 - **Getting back:** d, portal
 
 <a id="kalaenasfountain"></a>
@@ -4764,6 +4830,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Slister
 - **Align:** Evil
 - **Rooms:** 22
+- **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, 3e, 3ne, e, grove
 - **Getting back:** leave, 2n, 2w, portal
 - **Note:** Traversing the area, it's easy to take a wrong turn and get lost. Rooms do not always have the same exits available as before, but the layout appears to be the same. Look for the 'fallen tree', and 'push log' to reveal a small hole that leads deep into the ground. Here you'll find the Keeper of Souls.
 - **Bot mobs:** A hideous beast, Keeper of Souls, A vile beast, A flesh-devouring beast, Lost Souls, Celestian the Arch-Mage of Death
@@ -4788,6 +4855,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Neutral : 3 Good : 15 Honorable : 7
 - **Rewards:** Gear - Silver earring with golden bands (regens 2 sp/rd)
 - **Rooms:** 33
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 4n, 3ne
 - **Getting back:** leave, 12w, s, portal
 - **Note:** The Mage Tower is visited quite frequently with mudders seeking out the High Colonic Mage for his highly sought after silver earring with golden bands. Be warned, he may also drop a lesser version which also may drain your hit points. He'll also have an 'unknown' item, a blue and yellow pointy hat.
 
@@ -4831,6 +4899,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 92k to 272k
 
 - **Creator:** Talismon
+- **Getting there:** Step 1 - portal, 15e, leave, 4e, 2ne, n, 2ne, 3e, 2s, sw, w, nw, enter mist. Step 2 - n, nw, n, ne, n, nw, n, ne, n, 11w, n, s, e, s, 4sw, nw, 2ne, n, nw, w, sw, s, w
 
 <a id="maze"></a>
 ### Maze
@@ -4850,6 +4919,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pistil
 - **Rewards:** Quest - #1 Marble Quest - #39 Free Stag
 - **Rooms:** 66
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 5nw, w, path
 - **Getting back:** path, 4s, 3w, portal
 - **Note:** Explorer's Note: You are unable to re-enter this area once you've completed the quest, Free Stag. Information missing or incorrect for this area? Complete the Area Feedback form.
 
@@ -4871,7 +4941,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 9
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, 3e, 2ne, 2e, se, 2e, mountain, se, e, se, u, mine
 - **Getting back:** out, d, nw, w, nw, d, 2w, nw, 2w, 2sw, 3w, 2nw, w, n, se, sw, portal, 3s, portal
 - **Note:** Climbing the mountain in Overlands, some call it the Diamond Mine. You'll find this Dwarven occupied area to be somewhat hazardous as you might fall down the mine shaft, or possibly locate the canabalistic dwarves that have been stuck in the mines for who knows how long.
 
@@ -4896,6 +4966,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Monte
 - **Rooms:** 5
 - **Getting there:** portal, 12n, leave, 5n, 15w, nw, w, nw, w, sw, 8s, w, enter well
+- **Getting back:** Option 1 - levitate or fly, and then u, e, 8n, ne, e, se, e, se, 6e, 5n, w, portal. Option 2 - get a friend to come by the well and turn crank then e, 8n, ne, e, se, e, se, 6e, 5n, w, portal
 
 <a id="mordenheimsmanor"></a>
 ### Mordenheim's Manor
@@ -4916,7 +4987,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Talismon
 - **Rewards:** Quest - #23 Orc Slayer
 - **Rooms:** 97
-- **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 13w, 2n, path, enter
+- **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 13w, 2n, path, enter. Note: Once you complete the quest, you may enter freely. Until then, you'll have to kill the guards.
 - **Getting back:** s, path, 2s, 4e, portal
 
 <a id="mountknivurexpansion"></a>
@@ -4926,7 +4997,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Groosh
 - **Rooms:** 21
-- **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 13w, 2n, path, enter
+- **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 13w, 2n, path, enter. Note: Once you complete the quest, you may enter freely. Until then, you'll have to kill the guards. Then 5n, 2w, nw, 3n, 4e, d
 - **Getting back:** u, 4w, 3s, se, 2e, 6s, path, 2s, 4e, portal
 
 <a id="mountperplexus"></a>
@@ -4947,6 +5018,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 15
+- **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, 6ne, e, n, portal, se, sw, s, e, 2se, 3e, 2ne, 2e, se, 2e, mountain, se, e, se, u, 2e, ne, e, ne, n, 2nw, w, nw, u, w, 2sw, 3w, sw, w, sw, 3s, 2se, e, ne, n, 2nw, w
+- **Getting back:** Step 1 - d, se, e, 2se, s, sw, w, sw, 2w, d, nw, w, nw. Step 2 - d, 2w, nw, 2w, 2sw, 3w, 2nw, w, n, se, sw, portal, 3s, portal
 - **Note:** Located within the Overlands, climb the Mountain to reach the peak, Mount Silvermoon to challenge Arcadia.
 
 <a id="mountain"></a>
@@ -4956,7 +5029,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 35
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, 3e, 2ne, 2e, se, 2e, mountain
 - **Getting back:** d, 2w, nw, 2w, 2sw, 3w, 2nw, w, n, se, sw, portal, 3s, portal
 - **Note:** Located in the Overlands, you'll climb the Mountain on your way to Mount Silvermoon.
 
@@ -4967,6 +5040,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Bran
 - **Rooms:** 319
+- **Getting there:** portal, 12n, leave, 9nw, w
 - **Getting back:** e, n, w, portal
 - **Note:** While exploring the area, a Myril Aura (an other item) was found when the Osyluth was killed \[class 21k\]. This item provides an Indefinite +3 Dexterity when the item is worn.
 - **Bot mobs:** Hippie, Jaguarundi, Barbazu, An Archaeologist, A Grizzled Explorer, A tropical fern, Hairy Spider, Banana Spider, Brown Spinagon, Black Spinagon, Blue Erinyes, Green Erinyes, Gray Erinyes, Osyluth, Dark spotted jaguar lays in wait, Red jaguarundi stalking the rubble, Black Abishai, Green Abishai, Red Abishai, Hamatula, Green Spinagon, Black panther hunting in the dark, Starling, Dark jaguarundi hunting in the dark
@@ -5004,6 +5078,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Normal, 30m - 45m
 - **Rewards:** SP regen item
 - **Rooms:** 97
+- **Getting there:** portal, 12n, leave, 5nw, n, 2nw, enter
 - **Getting back:** leave, 2n, 3w, portal
 - **Note:** Primarily a neutral aligned area, this lair certainly has more to it than meets the eye. Once you 'enter pool', you'll be dropped in randomly on level 1, you're then able to explore the rest of the area (which has 5 levels to it, not including the room with the pool you just entered).
 
@@ -5061,7 +5136,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pfunk
 - **Align:** Neutral Good
 - **Rooms:** 77
-- **Getting there:** portal, 12n, leave, 6n, 8w, enter
+- **Getting there:** portal, 12n, leave, 6n, 8w, enter. HM Directions: portal wforest, 2e, 4s, enter
 - **Getting back:** leave, 4n, 2w, portal
 - **Note:** If you enjoy exploring, it is certain you'll like this rea. Locked doors and secret rooms, chests and mazes, this area has so much to figure out. At this time, the nuances of the area have yet to be 100 pct completed.
 
@@ -5072,7 +5147,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Skinless
 - **Rooms:** 12
-- **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 13w, 2n, path, enter
+- **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 13w, 2n, path, enter (Once you complete the quest, you may enter Mount Knivur freely. Until then, you'll have to kill the guards.) 5n, 2w, nw, 3n, 3w, sw, enter crack
 - **Getting back:** move rock, u, ne, 3e, 3s, se, 2e, 6s, path, 2s, 4e, portal
 - **Note:** This is a go-between area which serves as a bridge between the mines in Knivur and Balooga Falls
 
@@ -5169,6 +5244,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Keeble
 - **Rewards:** Quest - #1 Marbles Quest - #93 Dragon Knight
 - **Rooms:** 374
+- **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, e, ne, portal
 - **Getting back:** portal, 6w, sw, w, enter, 15w, portal
 - **Note:** \* Primarily, this area is great to fight in if you can handle 18k - 50k mobs, as this is what the area consists of. You will only encounter the high rating of 6M - 7M if you begin combat with a tower dragon and then leave the room, whereupon running into a Demonic Minion (of class 6M - 7M).
 - **Bot mobs:** Wild Stag, Faerie Lizard, Baby Dragon, Rabid Wolf, Ragged Peasant, Sylvan Elf, Wyvern, Shadow Guard, Black Patrol Leader, Black Patrol Captain, Black Patrol Guard, Queen's Elite Guardswoman
@@ -5207,7 +5283,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Some puzzles are once per boot
 - **Rewards:** Quest - #92 Pyron
 - **Rooms:** 135
-- **Getting back:** ne, climb
+- **Getting there:** portal, 12n, leave, n, 9ne, enter, n, nw, n, ne, n, d, sw
+- **Getting back:** ne, climb ...continue to climb (a lot) s, sw, s, se, s, leave, 19w, portal
 - **Note:** Hidden within Tensor's Hell, you'll find Pyron, a fire lich that is determined to have you fail at solving his puzzles.
 
 <a id="rabbitfields"></a>
@@ -5251,7 +5328,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Tensor
 - **Rooms:** 31
-- **Getting there:** portal, 15e, leave, 12e, 5n, w, s
+- **Getting there:** portal, 15e, leave, 12e, 5n, w, s. HM Directions: portal eforest, s
 - **Getting back:** n, portal
 - **Note:** Once you've reached the area, travel 's, sw, w, nw, enter mist' ...wait and a nightmare of yourself will attack you (the class on this nightmare enemy is around 96). If this is the first time you're traveling to Ravenloft since reboot, you'll then need go 'in'
 
@@ -5263,7 +5340,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Tensor
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 31
-- **Getting back:** carriage, say return
+- **Getting there:** Step 1 - Travel to Ravenloft - portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist ...wait in. Step 2 - Obtain the lantern from the corpse (doesn't always drop it and you need it) - n, nw, n, ne, n, nw, n, ne, n, 2ne, 2e, s, get all from corpse 163k : Sylth (rotted) Step 3 - n, 2w, 2sw, 10w, s, 4sw, 6w, nw, n, enter carriage, say home ...wait
+- **Getting back:** carriage, say return ...wait s, se, 6e, 4ne, n, 10e, s, sw, s, se, s, sw, s, se, s, enter mist ...wait e, n, portal
 
 <a id="ravenloftofthepast"></a>
 ### Ravenloft of the Past
@@ -5271,6 +5349,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**
 
 - **Creator:** Tensor
+- **Getting there:** not yet known
+- **Getting back:** not yet known
 
 <a id="realmoftheverbeeg"></a>
 ### Realm of the Verbeeg
@@ -5328,6 +5408,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
 - **Timer:** 2 hours
 - **Scaling:** No
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, nw, 6w, s, slide rock
 - **Getting back:** leave, n, 2w, portal
 - **Note:** Originally created by Tharog and remade into a dungeon by Turnhold, Rimalkins 2.0 are a non scaling dungeon cave area consisting of one upper and one lower level. While rating shows a low end mob class of 809k, the range is really around 13m for "Small" rimalkins, around 19m for "Large", and 26m for "Very Large".
 
@@ -5338,7 +5419,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 11
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, 3e, 2ne, 2e, se, 2e, mountain, se, e, se, u, e, nest
 - **Getting back:** out, w, d, nw, w, nw, d, 2w, nw, 2w, 2sw, 3w, 2nw, w, n, se, sw, portal, 3s, portal
 - **Note:** Climbing the mountain within Overlands, you'll encounter a large Roc Nest. It is not yet known if a roc monster will come and take you away.
 
@@ -5360,8 +5441,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Vexorg
 - **Rooms:** 5
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e
-- **Getting back:** desert, 3w, 9s, 6w, board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 6e, 9n, 3e, rocks
+- **Getting back:** desert, 3w, 9s, 6w, board ship ...wait gangplank, 5w, nw, 3w, portal
 - **Note:** This area is inside Mountain (which is inside The Overlands).
 
 <a id="rockyhill"></a>
@@ -5395,7 +5476,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Neutral
 - **Rewards:** Quest - #1 Marbles Stat bonus
 - **Rooms:** 27
-- **Getting there:** portal, 12w, leave, 8w, 4s
+- **Getting there:** portal, 12w, leave, 8w, 4s. HM Directions: portal desert, s
 - **Getting back:** n, portal
 - **Note:** A great city is now in ruins, devastated by the attack from above, where fires and stone consumed the streets, and demons ran rampant. Below the city is the tomb of warriors, find the sarcophagi for your treasure.
 
@@ -5405,8 +5486,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**
 
 - **Creator:** Aneki
-- **Getting there:** portal, 7w, 8s, e, (buy pass), pay ryogi
-- **Getting back:** 4w, board ferry
+- **Getting there:** portal, 7w, 8s, e, (buy pass), pay ryogi ...wait 4e. Presumably, the area is beyond the gates. Please let us know how to get inside the gates.
+- **Getting back:** 4w, board ferry ...wait w, 8n, 7e, portal
 - **Note:** This area is unknown and possibly not even created. Until further exploration yields positive results, this area will remain a mystery. Refer to Ryogi-Pei Docks for more information.
 
 <a id="ryogipeidocks"></a>
@@ -5418,7 +5499,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** 1 - Honorable 2 - Good 5 - Neutral
 - **Rooms:** 9
 - **Getting there:** portal, 7w, 8s, e, (buy pass), charter ryogi
-- **Getting back:** board ferry
+- **Getting back:** board ferry ...wait w, 8n, 7e, portal
 - **Note:** Once you've reached the docks, herein lies the city of Ryogi Pei. At this time, it is not known how to get inside the city. Please let us know if you find out. Note: Killing Yung Kai the merchant will gain you an official seal, though there is another way to obtain a seal too. How to use it is unknown.
 
 <a id="sandpit"></a>
@@ -5476,6 +5557,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Cirrus
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 11
+- **Getting there:** portal, 7w, 8s, e, charter vilanthia, swim, s, se
 - **Getting back:** 2nw, w, 6n, 2e, enter, 12e, portal
 - **Note:** While exploring the Seacave, don't forget to 'gather' along the way, especially if you're looking for the swimming trunks. You can 'gather' multiple times in each of the rooms 'On the Rocks'. Once you find The freshly slain corpse of A swimmer, 'search corpse' and 'get all from corpse'.
 
@@ -5487,6 +5569,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Cirrus
 - **Rewards:** Quest - #88 Seahaven
 - **Rooms:** 11
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 3nw, 6ne, 2e, n, e, n
 - **Getting back:** (d), s, 2w, s, 5w, 2n, portal
 - **Note:** Obtain the shovel from the southeast shores of Fantasy - Seacave ('portal, 12w, leave, 3w, 5s, se, e, 2se') Once inside, 'climb, cross bridge' you'll fall 'dig snow'
 
@@ -5498,6 +5581,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Tramane, Thyros, Kend
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 49
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, nw, 12w, 2n, climb
 - **Getting back:** leave, 2s, 4e, portal
 - **Note:** Note titled 'Mystic Seal Expansion (Thyros, Tue Oct 10 20:07:42 2006): Arlane the Sorceress has been devoting her considerable intellectual faculties toward the study of a crystal matrix hidden in the hills of the Realm of Fantasy. It would seem she's finally close to cracking the enchantments protecting it.
 - **Bot mobs:** A huge elven skeleton, A nimble elven archer (undead)
@@ -5511,6 +5595,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Bran
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl
 - **Rooms:** 32
+- **Getting there:** portal, 7w, 8s, e, charter serinth
 - **Getting back:** board ferry, w, 8n, 7e, portal
 
 <a id="serinththe2nddimension"></a>
@@ -5520,6 +5605,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Revelation
 - **Rewards:** Gear
+- **Getting there:** portal, 7w, 8s, e, charter serinth, enter tear
 - **Getting back:** enter tear, board ferry, w, 8n, 7e, portal
 - **Bot mobs:** Castle guard, Gate guard, Citizen of Keyloncia, Syrena the Queen of the Knights, Salinsha Maduric, Champion of the Mirage, Minotaur Guard, Minotaur Citizen, Royal Minotaur Guard, Umber Hulk, Mind Flayer, A blacksmith, A black dragon, A common elf, A fighter, A hill giant guard, A hill giant, A huge bugbear, A kobold, A large gator, A ranger, A small green dragon, A stone giant boss, A stone giant, A very large Ogre, A wolf, An elven guard, An ogre guard, An ogre, An orc, Baby blue dragon, Black dragon, Bogon lizard, Brown tetrihopper, Brownleaf gnome, Brytex the hill giant king, Cave dragon, Collioke Mosquito Trap, Common lizardman, Cow, Crop spider, Ebony werewolf, Eldainian meadow butterfly, Electrapede, Elven sage, Elven scout, Farmer, Fog rat, Forest goblin, Forest walker, Giant, Gonlom worm, Gore leech, Green tetrihopper, Gruntt the Ogre guard, Herder, Howler monkey, Hurinteon the Grand Master Mage, Large green dragon, Light keeper, Lizardman guard, Lizardman shaman, Lizardman Warrior, Lomite, Mist snail, Mouse deer, Puma, Red tetrihopper, Red-bellied sapsucker, Sabrena the Mystic Mage, Savage warrior, Sedge viper, Sholitia Nothorin, Skeletal Warrior, Small black bat, Small blue dragon, Sunset Pygmy, Surus, Swamp troll, Torician beetle, Villager ghost, Villager, Yellow tetrihopper, Young mage of the
 - **Bots:** `serinth-castle`, `serinth-castle-easy`, `serinth-wex`, `lucanus`
@@ -5542,6 +5628,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Bake
 - **Rooms:** 3
+- **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, 4ne, 6e, 2se, enter tree
 - **Getting back:** 3n, 5w, portal
 - **Note:** You will need at least 3 light sources to see all rooms within this area. You have taken a right turn from normal reality and have left the prime material plane behind. You can still see the forest where you stumbled into here, but it seems very distant and hazy.
 
@@ -5566,6 +5653,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Good Honorable
 - **Rewards:** Stat bonus of +5 WIS
 - **Rooms:** 25
+- **Getting there:** portal, 12n, leave, 2e, ne, 3e, 5ne, n
 - **Getting back:** 3s, 2e, portal
 - **Note:** This is a peaceful and serene temple, with pleasant smells of cooking and incense. Relax in the library, and perhaps you'll gain some wisdom along the way.
 
@@ -5598,7 +5686,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 12
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, s, 2sw, 2w, nw, 2w, cave
 - **Getting back:** leave, 2e, se, 2e, 2ne, n, 2nw, w, n, ne, nw, portal, 3s, portal
 - **Note:** Deep within the Overlands is a cave. Venturing within this cave you can board a raft and travel to the evil hag, Sin'Jun.
 
@@ -5682,6 +5770,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 1
+- **Getting there:** Locate The Holy Lance of St. Elmo (random magical weapon drop that will need to be identified), wield lance and you will eventually be transported to St. Elmo's Grave
 
 <a id="stonemazepass2"></a>
 ### Stonemaze Pass
@@ -5697,7 +5786,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Theseus
 - **Rooms:** 8
-- **Getting back:** swim, 2nw, sw, 2w, sw, 3s, sw, board ferry
+- **Getting there:** portal, 7w, 8s, e, charter vilanthia, ne, 3n, ne, 2e, ne, 2se, swim
+- **Getting back:** swim, 2nw, sw, 2w, sw, 3s, sw, board ferry ...wait w, 8n, 7e, portal
 
 <a id="stormrockcastledarkforest"></a>
 ### Stormrock Castle: Dark Forest
@@ -5719,6 +5809,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Druss
 - **Rooms:** 23
+- **Getting there:** portal, 12n, leave, 5nw, n, 4nw, w, sw, nw, w, nw, 4w, sw, 2nw, 3n, nw, 13w, sw, s, 2w, n, enter crypt
+- **Getting back:** Step 1 - out, s, 2e, n, ne, 5e, 2s, e. Step 2 - se, s, 2w, sw, se, 2s, se, 3e. Step 3 - se, e, se, e, se, 6e, 5se. Step 4 - 3, 5se, e, n, w, portal
 - **Note:** No teleport/hmflee zone. This area is inside Murus Faralain and is a no teleport/hmflee zone. It's also home to the famous Isleth the Widowmaker. A sword that has progress linked to your character. (learn about other linked items here)
 
 <a id="talbosforesthome"></a>
@@ -5739,8 +5831,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Tensor
 - **Rooms:** 404
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e
-- **Getting back:** board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e (...wait for ship board ship ...wait gangplank) HM Directions: portal eforest, 7e, s, 2e (...wait for ship board ship ...wait gangplank)
+- **Getting back:** board ship ...wait gangplank, 5w, nw, 3w, portal
 - **Note:** There is an area within Taslen where the rating changes quite a bit, 'A small stone entranceway, half-buried int the sand' - 'in' This area has 6 discovered rooms, class 853k - 1.2m and has a death trap room in it.
 
 <a id="teeksisland"></a>
@@ -5771,7 +5863,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Rampage and Vraal
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt Gear - Sword of Lazarus
 - **Rooms:** 139
-- **Getting back:** trail, 2e, 2s, portal
+- **Getting there:** portal, 12w, leave, 3w, nw, sw, 4w, sw, trail
+- **Getting back:** trail, 2e, 2s, portal. From Fantasy to entrance near Road portal: portal, 12n, leave, 11n, 3e, 3n, 7w, 2n, path, e. Return to Fantasy: w, path, 2s, w, portal
 - **Note:** Further exploration of the Temple (through the blood pool) is as follows: n, nw, sw, e, ne, n, nw, w, sw, se, dive into pool swim n, swim e, swim s, swim s (again), swim w, swim s, swim s (again), 2s To return to Fantasy from this point, travel: n, swim n, swim e, swim n, swim n (again), swim w, swim s, surface, nw, ...
 
 <a id="templeoflight"></a>
@@ -5792,6 +5885,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Thyros
 - **Rooms:** 134
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 5nw, n, 2ne, enter, 5se, 5ne, 2nw, d, 2se, 4sw, enter
 - **Getting back:** u, 4nw, n, 4ne, 5se, 5sw, 5nw, u, 2e, 3n, portal
 - **Note:** Accessible via the Excavation Site area, which will not be fully excavated at the beginning of reboot. Therefore, this area may not be available to explore until about two hours after reboot. Within the entrance of the area, make sure to search the floor and and read the inscription.
 
@@ -5814,7 +5908,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Pistil
 - **Rooms:** 31
-- **Getting back:** u, w, 3s, 4e, 2s, 12w, portal
+- **Getting there:** (to Wyk, inside Wayhaven) portal, 12e, 2n, 4w, 3n, e, d
+- **Getting back:** u, w, 3s, 4e, 2s, 12w, portal. From Fantasy: (to Temple, inside Ravenloft) portal, 15e, leave, 4e, 2ne, n, 2ne, 3e, 2s, sw, w, nw, enter mist, in, n, nw, e, 3n, nw, n, ne, n, 10w, s, 4sw, 6w, sw, s, se. Return to Fantasy: nw, n, ne, 6e, 4ne, n, 10e, s, sw, s, se, 3s, w, se, s, enter mist, e, n, portal
 
 <a id="abyss"></a>
 ### The Abyss
@@ -5822,6 +5917,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 24k to 95.7M
 
 - **Creator:** Rastafan
+- **Getting there:** (Note: Kill anything that stands in your way) Step 1 - portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, ne, d. Step 2 - 3e, s, w, 3s, 3e, 2s, dd. Step 3 - n, 2e, s, 2e, s, e, s, e, s, w, 2s, e, kill hellhound. Step 4 - d, 2s, 2e, 2s, 3e, 2n, 2e, 2n, 2w, 2n, w, s, w, s, d. Step 5 - e, s, w, 2s, e, 2s, 3w, n, portal
+- **Getting back:** Step 1 - u, s, 3e, 2n, w, 2n, e, n, w, u. Step 2 - n, e, n, e, 2s, 2e, 2s, 2w, 2s, 3w, 2n, 2w, 2n, u. Step 3 - w, 2n, e, n, w, n, w, n, 2w, n, 2w, s, u. Step 4 - 2n, 2w, 2n, w, n, e, n, 3w, u. Step 5 - sw, 3s, 3u, n, 2e, 9n, 11w, enter, 15w, portal
 - **Bot mobs:** A small fire mite
 - **Bots:** `abyss`
 
@@ -5890,6 +5987,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Rastafan
 - **Rewards:** Quest - #1 Marbles Quest - #89 Kill Bahamut Quest - #94 Vole the Hateful
 - **Rooms:** 252
+- **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, 3e, 2se, 5s, 2sw
 - **Getting back:** out, 2e, 9n, 11w, enter, 15w, portal
 - **Bot mobs:** Cerberus, Devil
 - **Bots:** `hell`
@@ -5901,7 +5999,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Seiger
 - **Rooms:** 8
-- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal
+- **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, 3e, 2ne, 2e, se, 2e, mountain, se, gate
 - **Getting back:** out, nw, d, 2w, nw, 2w, 2sw, 3w, 2nw, w, n, se, sw, portal, 3s, portal
 - **Note:** Climbing the mountain within the Overlands, you'll come across a graveyard. Battle a demon knight and you'll find the coffin of Pytheria. Pray to Erderick for protection and speak the name of her lover, Dimitrius, to gain the chance of battling her to the death.
 
@@ -5912,7 +6010,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mud
 - **Getting there:** portal, 15e, leave, 6e, 2s
-- **Getting back:** 2n, 6w, enter, 15w, portal
+- **Getting back:** 2n, 6w, enter, 15w, portal. From Fantasy, Wayhaven Docks: portal, 7w, 8s, e (buy pass if you don't already have one) charter swamp. Return to Fantasy: board ferry, w, 8n, 7e, portal
 
 <a id="greenlion"></a>
 ### The Green Lion
@@ -5931,7 +6029,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Tarin
 - **Rooms:** 2
-- **Getting there:** portal, 12n, leave, 4n, 2w, enter
+- **Getting there:** portal, 12n, leave, 4n, 2w, enter (sleep)
+- **Getting back:** (wake) leave, 2e, 4s, enter, 12s, portal
 
 <a id="kayoswars"></a>
 ### The Kayos Wars
@@ -5945,6 +6044,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reputation:** The Vigilant
 - **Timer:** 7 hours
 - **Scaling:** Yes
+- **Getting back:** Locate the homing beacon - touch beacon, plunge out
 - **Note:** EXPLORER NOTE: the ship may changes from reboot to reboot. It has approximately 15 rooms, therefore, it would be beneficial to continue participating in the events until you have visited all rooms in the spaceship. Stat boosting area when you purchase flasks.
 - **Bot mobs:** A demon soldier, A flameroller, A refugee, A robotic lion, A robotic hound, A robotic tiger, A robotic velociraptor, A small imp, A TANK, A time-lost pirate, A tornado of Kayos energy, A stowaway alien, Beaster the Kayotic CyberBot, Beelz, the Demon King, Captain Harneth, Commander Garn, Ethebren, The Dark Wizard, Gorian the Cloud-Eater, Harnem the Kayos-Twisted Giant, Karaket the Twisted God-King, Myrr the Robot Swarm, Omnicron the Devourer, Q-97 the Android, Ratl the Devil's Hand, Shan the Night's Shadow, Spacemancer Spiff, Szthsz the Lizard, Thill the Quill, Kayos Demon, Thorion the Hammer, Yttra the Great Worm
 - **Bots:** `kayos`
@@ -6042,8 +6142,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Requiem
 - **Align:** Repulsive and Loathsome - 1 Evil - 3
 - **Rooms:** 20
-- **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist
-- **Getting back:** exit, 9e, s, sw, s, se, s, sw, s, se, s, enter mist
+- **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist ...wait in, n, nw, n, ne, n, nw, n, ne, n, 9w, n
+- **Getting back:** exit, 9e, s, sw, s, se, s, sw, s, se, s, enter mist ...wait e, n, portal
 - **Note:** Note titled 'Theatre of Souls (Requiem, Sun Mar 28 12:32:51 2004): The fifty-third Marquis of the House of Bathory has reopened his ancient theatre in Barovia and welcomes the public to view the finest ballet in the land. This area is recommended for levels 45 and above.
 
 <a id="thistlebeardsgalleon"></a>
@@ -6063,8 +6163,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Chewbacon and Bebe
 - **Rooms:** 7
-- **Getting there:** portal, 15e, leave, 17e, 4n, 3e, board ship
-- **Getting back:** u, 2s, 5w, 11s, 6w, board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e, board ship ...wait 6e, 11n, 5e, 2n, search sand, lift slab, d
+- **Getting back:** u, 2s, 5w, 11s, 6w, board ship ...wait gangplank, 8w, n, w, portal
 - **Note:** To access the hidden room: Step 1: Once you've descended the stairs (in room with pots), 'clean dust, read glyphs'. Additionally, the inscriptions on the floor read, from west, north, and east respectively: Ptendu, Opener of the Ways, Khal, God of Knowledge, Beshet, God of Magic and Fertility...
 
 <a id="tombofkingalaren"></a>
@@ -6087,7 +6187,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Good Neutral Evil
 - **Rewards:** Quest - #84 Rutha-Al
 - **Rooms:** 34
-- **Getting back:** desert, 7w, n, w, board ship
+- **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 8e, s, dunes. HM Directions: portal eforest, 7e, s, 2e ...wait for ship board ship ...wait gangplank, 8e, s, dunes
+- **Getting back:** desert, 7w, n, w, board ship ...wait gangplank, 5w, nw, 3w, portal
 - **Note:** This area can be found within Taslen.
 
 <a id="tookwich"></a>
@@ -6129,6 +6230,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Nanook
 - **Rooms:** 13
+- **Getting there:** portal, 7w, 8s, e, charter vilanthia, swim, se, 3e, ne, enter
 - **Getting back:** leave, sw, 3w, nw, 2w, 6n, 2e, enter, 12e, portal
 - **Note:** The Tower of Fire is a lighthouse located off the southern peninsula of Fantasy. When you've climbed the lighthouse, you can even see the docks of Wayhaven city. Venturing into the secret passage, you can find a key hidden inside the wax. Further adventuring will bring you to a dark priest.
 
@@ -6150,6 +6252,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**
 
 - **Creator:** Bran
+- **Getting there:** location unknown at this time
 
 <a id="towerofpaktor"></a>
 ### Tower of Pak-Tor
@@ -6160,6 +6263,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** 1 : Neutral
 - **Rewards:** Mission - Free Hamstel!
 - **Rooms:** 6
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 3n, 7ne, 2n
 - **Getting back:** 6s, 16w, portal
 - **Note:** Accept the mission that is offered and learn the history of Pak-Tor as well as the powerful mage, Hamstel.
 
@@ -6282,8 +6386,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Kinslayer
 - **Rooms:** 16
-- **Getting there:** portal, 12n, leave, 3n, 4e, swim, swim, swim, swim
-- **Getting back:** out
+- **Getting there:** portal, 12n, leave, 3n, 4e, swim, swim, swim, swim (that's swimming for 4 times)
+- **Getting back:** out if you're in the cavern, swim if you're at the main entrance. Provided that you land in a room with (ne, s, e) exits, ne, 5e, portal
 - **Note:** The Story of the Undead Knight From entrance of Unicorn area - 's, w, sw, s, dig bone, assemble bones' You separate and sort the bones to the best of your ability. As you lay the last bone in place, a scene begins to unfold in front of you. A vision appears over the assembled skeleton.
 
 <a id="unknown2"></a>
@@ -6294,8 +6398,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Peeron
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 2
-- **Getting there:** portal, 12n, leave, 7n, 3e, enter, s, kill soldier
-- **Getting back:** u, 3n, leave, 3n, 13w, portal
+- **Getting there:** portal, 12n, leave, 7n, 3e, enter, s, kill soldier 412 : A soldier 300 : A soldier 2s, lower rope, enter well
+- **Getting back:** u, 3n, leave, 3n, 13w, portal. Ice Dragon's Treasure Cove From Fantasy: portal, 12n, leave, 5n, 6e, 17n, 3e, s, 3d, enter, kill dragon 212k : A Magnificent Ice Dragon move facet, n. Return to Fantasy: s, out, 3u, n, 6w, 2n, portal
 
 <a id="unknownicecavelonelykeepobsidiantower"></a>
 ### Unknown (Ice Cave, Lonely Keep, Obsidian Tower)
@@ -6315,6 +6419,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Vryce
 - **Rooms:** 24
+- **Getting there:** 4s, u, 3n, enter mirror 4
 - **Getting back:** leave, n, 5w, enter, 15w, portal
 - **Note:** While battling Uslopta, she will cause you to runaway in fear. Once she dies, you can 'search books' and find her journal.
 
@@ -6361,6 +6466,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Eek
 - **Rewards:** Quest - #55 Van Richten Quest - #62 Scavenger Hunt
 - **Rooms:** 18
+- **Getting there:** portal, 15e, leave, 4e, 2ne, n, 2ne, 3e, 2s, sw, w, nw, enter mist, in, n, nw, n, ne, n, nw, n, ne, n, 10w, s, 4sw, 6w, nw, 2w, sw, w, n
 - **Getting back:** s, e, ne, 2e, se, 6e, 4ne, n, 10e, s, sw, s, se, s, sw, s, se, s, enter mist, e, n, portal
 - **Note:** To gain entrance into the house, follow the beginning steps given for either the Van Richten quest or the Scavenger Hunt quest item.
 
@@ -6371,7 +6477,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Tiro
 - **Rewards:** Stat boost item
-- **Getting there:** portal
+- **Getting there:** portal (bam, you're there)
 - **Getting back:** portal
 
 <a id="wayhavenarena"></a>
@@ -6418,6 +6524,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** 7 - Honorable 1 - Good
 - **Rewards:** Quest - #62 Scavenger Hunt Stat Boost
 - **Rooms:** 13
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 3nw, 6ne, e, 2n, path
 - **Getting back:** path, 2s, 5w, 2n, portal
 - **Note:** For awesome ASCII art, visit the whale in the area. Once inside the belly of a whale, move closer, search shelter, kill ogre (class 47k), search shelter (you should now have a feather in your inventory) 'tickle whale'
 
@@ -6492,6 +6599,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Temporary Stat Boost and Stat Boosting Gear Coins - None
 - **Timer:** 2 hours
 - **Scaling:** Yes
+- **Getting there:** portal, 12n, leave, 3nw, w, enter
 - **Getting back:** leave, 4s, 3e, enter, 12e, portal
 - **Note:** Stat Boost available when you wear the Headband dropped by Zelligar. Most rooms of this dungon, upon entering, will contain a single aggro golem. During the fight, a second aggro golem will often appear. This second golem will attack the last person that entered the room, so be aware of this when considering tanking.
 - **Bot mobs:** Glass Golem, Clay Golem, Flesh Golem, Straw Golem, Mud Golem, Stone Golem, Steel Golem
@@ -6504,6 +6612,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mosiah
 - **Rooms:** 49
+- **Getting there:** Step 1 - Locate 'The old guy, wandering aimlessly [scratched] [99 pct]' within the Wayhaven Bazaar - (Directions from Fantasy) portal, e, 2s (if he's not in this room, continue looking around the Bazaar for him). Step 2 - say scroll. Step 3 - Locate a skull (one can easily be found in the Dryad Tree, directions from The old guy) - 2n, 14e, leave, 16e, s, clearing, kill dryad 316k : A dryad stands here Step 4 - climb tree, 3u, get skull, 4d, forest, n. Step 5 - Prior to the next steps, make sure that you're standing in the realm of Fantasy (not within a wizards area), and the room does not have 'enter' as a direction - read scroll, focus on skull. Step 6 - incant Carash-melanasta!. Step 7 - incant Harkhonistrasmylikikumahli-olratohin kailistahk!. Step 8 - incant Ahlahspereojihezrahilkma beriosparath-mistokiai!. Step 9 - incant Sa-doora-na! Open portal!. Step 10 - enter portal
 - **Getting back:** trace rune, forest, 6n, 5w, portal
 
 <a id="science"></a>
@@ -6747,6 +6856,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 48k to 92M
 
 - **Creator:** Kikipopo and Slister
+- **Getting there:** enter, u, 4n, d, 3n, e, enter large truck
 - **Getting back:** out, w, 3s, u, 4s, d, out
 
 <a id="antimammonistvault"></a>
@@ -6804,8 +6914,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 48k to 133k
 
 - **Creator:** Green
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** exit, 2n, e, 2u, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, w, 2s, enter pod
+- **Getting back:** exit, 2n, e, 2u, 4e, board shuttle ...wait exit, 2d, out
 
 <a id="bombshelter"></a>
 ### Bomb Shelter
@@ -6841,8 +6951,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 9k to 10k
 
 - **Creator:** Cirrus
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** portal, w, s, 2u, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, n, e, enter pod
+- **Getting back:** portal, w, s, 2u, 4e, board shuttle ...wait exit, 2d, out
 - **Bot mobs:** Small Borg, Strange Borg
 - **Bots:** `borg`
 
@@ -6852,8 +6962,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 8k to 41k
 
 - **Creator:** Toad
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** s, sw, 2d, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2u, ne, n
+- **Getting back:** s, sw, 2d, 4e, board shuttle ...wait exit, 2d, out
 
 <a id="buriedtrailer"></a>
 ### Buried Trailer
@@ -6886,7 +6996,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Pfunk
 - **Rooms:** 90
-- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, 2e, n, enter
+- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, 2e, n, enter. Return to Pinnacle (Chaos): out, s, 2e, enter
 - **Note:** Carnegie Hall is a concert venue in Midtown Manhattan in New York City. The ushers within this area are determined for you to show your ticket before they let you pass onto the next room while the members of the audience yell at you to get out of their way.
 - **Bot mobs:** A New Yorker (waiting in line), An Usher, A Large Usher, A bodyguard (ex-mafia), A Lady (waiting to use the toilet), A polite audience member, An angry audience member, A sleeping audience member, A New Yorker trying to find his seat, A New Yorker trying to find her seat, A member of the audience hurrying to her seat, A member of the audience hurrying to his seat, An audience member rushing to get to his seat, An audience member rushing to get to her seat, A lady in a hurry to find her seat, A man in a hurry to find his seat
 - **Bots:** `carnegie1`
@@ -6902,7 +7012,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Hit around:** No, but there are room effects on the 2nd floor.
 - **Timer:** 8 hours
 - **Scaling:** Yes
-- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, 2e, n (find 'Scruffy looking man' in the area, he wanders, and buy ticket) enter
+- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, 2e, n (find 'Scruffy looking man' in the area, he wanders, and buy ticket) enter. Note: Entrance is the same as the 1.0 version, but if you have the ticket from the Scruffy looking man, you will be placed in 2.0. Return to Pinnacle (Chaos): out, s, 2e, enter
 - **Bot mobs:** A New Yorker (waiting in line), An Usher, A Large Usher, A bodyguard (ex-mafia), A Lady (waiting to use the toilet), A polite audience member, An angry audience member, A sleeping audience member, A New Yorker trying to find his seat, A New Yorker trying to find her seat, A member of the audience hurrying to her seat, A member of the audience hurrying to his seat, An audience member rushing to get to his seat, An audience member rushing to get to her seat, A lady in a hurry to find her seat, A man in a hurry to find his seat, Billy Crystal
 - **Bots:** `carnegie2`, `carnegie-celeb`
 
@@ -6985,7 +7095,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Quest - #85 Megatech
 - **Rooms:** 890
 - **Getting there:** enter, u, 3e, d, e, path, 13n, 15e, enter
-- **Getting back:** leave, 15w, 13s, path, w, u, 3w, d, out
+- **Getting back:** leave, 15w, 13s, path, w, u, 3w, d, out. From Science to Megatech: enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 2w, 3s, w. Return to Science: e, 3n, 2e, 6n, 12w, 3s, path, w, u, 3w, d, out
 - **Note:** Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 
 <a id="dcmegatech20"></a>
@@ -7087,8 +7197,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 92 to 39k*
 
 - **Creator:** Leto
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** exit, s, 2u, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, n, enter pod
+- **Getting back:** exit, s, 2u, 4e, board shuttle ...wait exit, 2d, out *Note: Area rating is inflated to 600k due to shopkeeper's class only.
 
 <a id="dunebuggy"></a>
 ### Dunebuggy
@@ -7096,8 +7206,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**
 
 - **Creator:** Vermillion
-- **Getting there:** enter, u, 3e, d, e, path, 12n, 9e
-- **Getting back:** out
+- **Getting there:** enter, u, 3e, d, e, path, 12n, 9e (look around for a roaming 'A Dusty Old Dunebuggy')
+- **Getting back:** out (you'll be dropped off relatively close to the Collapsed Subway area)
 
 <a id="emacomplex"></a>
 ### EMA Complex
@@ -7158,6 +7268,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Cletus
 - **Rooms:** 13
+- **Getting there:** Guessing this is the church area in Atlanta - enter, u, 3e, d, e, path, 3n, 12e, road, s, 2e, n, e, n
 - **Getting back:** s, w, s, 2w, 2n, 12w, 3s, path, w, u, 3w, d, out
 - **Note:** This may be the area located in Atlanta where the Cyberpope can be found, however, the areas rating does not indicate it is the First Church of Christ, therefore, it is highly suspected that this is its own area that has not been located yet.
 
@@ -7181,6 +7292,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Muzicchik
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 87
+- **Getting there:** enter, u, 3e, d, e, path, 6n, e, 13n, d
 - **Getting back:** climb ladder, w, 19s, path, w, u, 3w, d, out
 
 <a id="fuzzyaliensofmars"></a>
@@ -7192,8 +7304,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** 7- Evil 1 - Good
 - **Rewards:** Quest - #1, Marbles Quest - #62, Scavenger Hunt
 - **Rooms:** 43
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** door, w, 2u, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, e, enter pod
+- **Getting back:** door, w, 2u, 4e, board shuttle ...wait exit, 2d, out
 - **Note:** Within this area, you can acquire the Staff of the Grand Poobah, but you must locate the Power Crystal in order to power the staff.
 
 <a id="gasstation"></a>
@@ -7217,6 +7329,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Good
 - **Rewards:** MultiComponent Armour
 - **Rooms:** 43
+- **Getting there:** enter, u, 3e, d, e, path, 12n, road
 - **Getting back:** road, 12s, path, w, u, 3w, d, out
 - **Note:** GenCorps has been working on building the MultiComponent armour. Since the attack from the Silicon Wraiths, they've moved their armour behind locked doors. Locate the sergeant with the passcard and work your way through the guards to reach the armour. Information missing or incorrect for this area?
 
@@ -7229,6 +7342,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Good - 5 Neutral - 33 Evil - 2
 - **Rewards:** Quest - #62, Scavenger Hunt
 - **Rooms:** 19
+- **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, n, 4w, n, 4w, 14n, se
 - **Getting back:** nw, 13e, 15s, u, 4s, d, out
 - **Note:** While relatively small in size, this area does have aggressive enemies. Using the letters A.L.E.X., you can match them up to the order of the alphabet to get past the steel door with the control panel (simply 'enter 112524' so that you can continue your travels east and into the lab.
 
@@ -7268,6 +7382,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Kikipopo
 - **Rooms:** 22
+- **Getting there:** enter, e, n, climb vine, 4n, enter, n, w, door, w, ne, e, 2s, sw, smell rust
+- **Getting back:** Until specific color directions are uploaded, refer to the Haywood Annex and The Rejected Game maps to make your way to the exit.
 - **Note:** Within Section Z, there is a small chance for a Balangool enemy to drop a White capsule. This capsule can only be consumed when if you carry it to the "crack" room within the Rejected Game area. Once consumed in this room, you will go to sleep and then awaken within Haywood Annex.
 
 <a id="hiddenbunkers"></a>
@@ -7276,7 +7392,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**
 
 - **Creator:** Thyros
-- **Getting back:** u, 2w, s, u, 4s, d, out
+- **Getting there:** Bunker 1 - enter, u, 4n, d, n, 2e, d
+- **Getting back:** u, 2w, s, u, 4s, d, out. From Science: Bunker 2 - enter, u, 4n, d, 20n, d. Return to Science: u, 20s, u, 4s, d, out. From Science: Bunker 3 - enter, u, 4n, d, 14n, 22e, d. Return to Science: u, 22w, 14s, u, 4s, d, out. From Science: Bunker 4 - enter, u, 3e, d, e, path, 15n, 19e, 4n, d. Return to Pinnacle (Chaos): u, 4s, 19w, 15s, path, w, u, 3w, d, out
 
 <a id="htckiosk"></a>
 ### HTC Kiosk
@@ -7296,7 +7413,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Good
 - **Rooms:** 20
 - **Getting there:** enter, u, 4n, d, 19n, 3e
-- **Getting back:** 3w, 19s, u, 4s, d, out
+- **Getting back:** 3w, 19s, u, 4s, d, out. Note: The terminal is accesible from entrances on n/w/s/e sides.
 - **Note:** Houston Transportation Center's Northern Expansion Terminal, looks like it's in the works of being built. Guards are at every station after word got out that someone is planning to attack it. Check out the underground level, as you'll be able to find an ammo shop, light shop, pub, and trade shop.
 
 <a id="icare"></a>
@@ -7384,7 +7501,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Normal
 - **Rewards:** Quest - #59 Shadowrun
 - **Rooms:** 52
-- **Getting back:** n, 4w, 2n, 12w, 3s, path, w, u, 3w, d, out
+- **Getting there:** enter, u, 3e, d, e, path, 12e, 3n, road, s, 4e, s
+- **Getting back:** n, 4w, 2n, 12w, 3s, path, w, u, 3w, d, out. From Science: Garage entrance - enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 4e, n. Return to Science: s, 4w, 6n, 12w, 3s, path, w, u, 3w, d, out
 - **Note:** Primary access into Kord Mutual will be through the garage. Similar to Atlanta, it's full of terrible drivers that will run you over as soon as you enter the room. Offices of Kord Mutual are located on the other side of the block in Atlanta.
 
 <a id="lastchancetruckstop"></a>
@@ -7407,6 +7525,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** 4 - Good 10 - Neutral 13 - Evil
 - **Rewards:** Stat Boost item
 - **Rooms:** 46
+- **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, n, 3w, 5n, w, 12n, ne
 - **Getting back:** sw, 9e, 17s, u, 4s, d, out
 - **Note:** The enemies in this area roam, even while you're fighting them (which can make combat a bit tricky), and they also may steal your items. In Zed's room, you can find: Cleaning List: J. Binter. Fred Melamud. Eddie Vogle. The rest looks unintelligible. Information missing or incorrect for this area?
 
@@ -7447,7 +7566,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Maphingis
 - **Rewards:** Mission - Surrender Some Contraband
 - **Rooms:** 71
-- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 2n, 6e, ne
+- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 2n, 6e, ne apply for job. Return to Pinnacle (Chaos): exit exit, 2s, 3w, enter
 - **Note:** Welcome to Mantle Corps 003, New York's finest private prison facility. As a new hire you will be expected to patrol the exercise yard containing our minimum security prisoners. There is a serious gang problem, and money is always a little tight.
 
 <a id="mars"></a>
@@ -7458,7 +7577,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Nanook
 - **Rewards:** Quest - #82 The Project Quest - #1 Marbles
 - **Getting there:** enter, u, 4n, d, n, 11w, n, nw
-- **Getting back:** se, s, 11e, s, u, 4s, d, out
+- **Getting back:** se, s, 11e, s, u, 4s, d, out. Directions to area using the shuttle: From Science: enter, 2u, board shuttle ...wait exit, w, 3nw, n, board shuttle ...wait exit. Return to Science: board shuttle ...wait exit, s, 3se, e, board shuttle ...wait exit, 2d, out
 
 <a id="megatokyo"></a>
 ### Mega-Tokyo
@@ -7467,8 +7586,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mischief
 - **Rewards:** Quest - #33 Boomer Crisis Quest - #1 Marbles
-- **Getting there:** enter, u, 2w
-- **Getting back:** 2e, d, out
+- **Getting there:** enter, u, 2w ...wait for train enter ...wait leave
+- **Getting back:** 2e, d, out. From Science via Midway: enter, 2u, board shuttle ...wait exit, w, 3sw, s, board shuttle ...wait exit, 2n, enter train ...wait leave. Return to Science via Midway: n, enter train ...wait leave, 2e, d, out
 
 <a id="megatokyobikeshop"></a>
 ### mega-tokyo-bike-shop
@@ -7476,8 +7595,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 25k to 30k
 
 - **Creator:** Tuesdai
-- **Getting there:** enter, u, 2w
-- **Getting back:** leave, 10e, 3n
+- **Getting there:** enter, u, 2w ...wait for train enter ...wait leave, 2s, u, 10w, door
+- **Getting back:** leave, 10e, 3n ...wait for train enter ...wait leave, 2e, d, out
 
 <a id="mercenarytent"></a>
 ### Mercenary Tent
@@ -7496,6 +7615,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Vaix
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 21
+- **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, 9n, w, 18n, path
 - **Getting back:** path, 6e, 26s, u, 4s, d, out
 
 <a id="midwaysspacestation"></a>
@@ -7504,8 +7624,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**
 
 - **Creator:** Nanook
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit
+- **Getting back:** board shuttle ...wait exit, 2d, out
 
 <a id="militarybunker"></a>
 ### Military Bunker
@@ -7538,7 +7658,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Machine \[Steel
 - **Rewards:** Medal - Mortal Kombat
 - **Rooms:** 11
-- **Getting there:** enter, u, 3n, w, insert coins
+- **Getting there:** enter, u, 3n, w, insert coins (costs 25 coins)
 - **Getting back:** unplug, e, 3s, d, out
 - **Note:** As soon as you 'insert coins', you will begin your battles. Your first randomly generated opponent (names listed below) will range in class from 15k to 20k. Upon each victory, you will be given time to regenerate before the next battle begins with a tougher enemy.
 
@@ -7559,8 +7679,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Gerin
 - **Rewards:** Quest - #61 Pub Crawl
 - **Rooms:** 28
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** s
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, w, n, enter pod ...wait n
+- **Getting back:** s ...wait door, s, e, 2u, 4e, board shuttle ...wait exit, 2d, out
 
 <a id="murdockchickenplant"></a>
 ### Murdock Chicken Plant
@@ -7596,7 +7716,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Sorva
 - **Rewards:** Quest - #21 NY Mugger
-- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e
+- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e. Return to Pinnacle (Chaos): 3e, enter
 
 <a id="nypd"></a>
 ### NYPD
@@ -7607,7 +7727,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** 10 - Good
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 10
-- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 3se, enter
+- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 3se, enter. Return to Pinnacle (Chaos): out, 3n, enter
 - **Note:** A small, but decent area, offering several mobs of good alignment. Officer Mitten is weirdly waiting for a chopper on the roof though, and talking about clowns.
 
 <a id="ohareinternationalairport"></a>
@@ -7627,7 +7747,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Lipscom
 - **Rewards:** Quest - #51 Nuke
 - **Getting there:** enter, u, 4n, d, 9n, 8e, se
-- **Getting back:** nw, 8w, 9s, u, 4s, d, out
+- **Getting back:** nw, 8w, 9s, u, 4s, d, out. Note: Second Oasis location accessible only as part of the "Nuke" quest: From Science to Oasis near Acid Eaten Forests: enter, u, 4n, d, 9n, 13e, 14n, se. Return to Science: nw, 14s, 13w, 9s, u, 4s, d, out
 
 <a id="oilstoragecave"></a>
 ### Oil Storage Cave
@@ -7636,6 +7756,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Ulme
 - **Rooms:** 4
+- **Getting there:** enter, u, 3e, d, e, path, 13e, 11n, enter
 - **Getting back:** leave, 13w, 11s, path, w, u, 3w, d, out
 
 <a id="oldguardtower"></a>
@@ -7645,6 +7766,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Ulme
 - **Rooms:** 5
+- **Getting there:** enter, u, 3e, d, e, path, w, s, 2w, tower
 - **Getting back:** leave, 3w, 3s, u, 4s, d, out
 
 <a id="outlawstrain"></a>
@@ -7792,6 +7914,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Timer:** 8 hours
 - **Scaling:** Yes
 - **Getting there:** enter, u, 3n, w, n, play, press start
+- **Getting back:** (from anywhere inside, but not during combat) pause game, s, e, 3s, d, out
 - **Note:** Within approximately 441 rooms, the class scaling for Section Z is very linear and should offer a good place to fight for all levels. Each of the mobs has a chance to drop a capsule, which will either be blue, orange, green, or white.
 - **Bot mobs:** A Spiral Gun, A Groma, A Cloud Eye, A Clone Soldier, A Leago, A Leeva, A Ripper, A Massive Generator, Zamuza, Balba, Brain, Galga
 - **Bots:** `sectionz`, `sectionz-arcade`, `sectionz-fast`, `sectionz-20`, `sectionz-40`
@@ -7804,6 +7927,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Nermal
 - **Rewards:** Quest - #1 Marbles Stat Boost
 - **Rooms:** 39
+- **Getting there:** enter, u, 3e, d, e, path, 8e, 17n, e, enter, 10e, 10ne, w, n
 - **Getting back:** s, e, 10sw, 10w, s, 2w, 12s, 13w, 9s, u, 4s, d, out
 - **Note:** Found within Detroit, you've entered the headquarters for the Silicon Wraiths. You need at least 1 light source to explore this area. Your goal is to obtain the coveted Battleshroud, made by Sonybishi or to obtain permission to enter the Underground Bunker. To do so, follow the directions below.
 
@@ -7827,8 +7951,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Quest - #62 Scavenger Hunt
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 26
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** d, e, n, 2u, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, w, s, enter pod
+- **Getting back:** d, e, n, 2u, 4e, board shuttle ...wait exit, 2d, out
 
 <a id="starcraftbroodwar"></a>
 ### Starcraft:Broodwar
@@ -7836,8 +7960,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 20k to 2B
 
 - **Creator:** Kikipopo and Arrion
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** d, e, 2u, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, w, enter pod
+- **Getting back:** d, e, 2u, 4e, board shuttle ...wait exit, 2d, out
 - **Note:** The area scales depending on which day (and time) of the boot it is. The major draw for the area it the huge firebat at the end who carries the CMC-660 Heavy Combat Suit. The CMC is a very popular piece of gear, is unique, and each day's version is different.
 - **Bot mobs:** Terran Marine, Terran Firebat, Terran SCV
 - **Bots:** `starcraft2`
@@ -7856,7 +7980,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Malaclypse
 - **Rooms:** 4
-- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 2se, ne
+- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 2se, ne. Return to Pinnacle (Chaos): sw, 2n, e, enter
 
 <a id="supplyshuttle"></a>
 ### Supply Shuttle
@@ -7865,8 +7989,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Talimar
 - **Rooms:** 5
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** out, ne, w, 3nw, 2d, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2u, 3se, door, sw, enter shuttle
+- **Getting back:** out, ne, w, 3nw, 2d, 4e, board shuttle ...wait exit, 2d, out
 - **Note:** A small area consisting of only five rooms, you'll be greeted by an aggressive 'Ferocious Beast' if you travel to the cargo area and open the 2nd container.
 
 <a id="swamplake"></a>
@@ -7886,7 +8010,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 4k to 5k
 
 - **Creator:** Ulme
-- **Getting back:** u, n, 12w, path, w, u, 3w, d, out
+- **Getting there:** enter, u, 3e, d, e, path, 12e, s, d
+- **Getting back:** u, n, 12w, path, w, u, 3w, d, out. From Science (Entrance 2): enter, u, 3e, d, e, path, 14e, 3s, d. Return to Science: u, 3n, 14w, path, w, u, 3w, d, out
 
 <a id="swederesearchcenter"></a>
 ### Swede Research Center
@@ -7934,6 +8059,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Evil
 - **Reset:** Natural
 - **Rooms:** 7
+- **Getting there:** enter, u, 3e, d, e, path, 13e, 6n, 6e, board
 - **Getting back:** leave, 19w, 6s, path, w, u, 3w, d, out
 - **Note:** Patrol aircraft have spotted a submarine that has run aground on the east coast of Science. A team was dispatched to investigate but they haven reported in at the appointed time. The sub is Russian and was supposed to be part of the first strike team, however, something happened in their reactor core.
 
@@ -7945,6 +8071,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Kikipopo
 - **Rooms:** 90
 - **Getting there:** enter, u, 3n, 2w
+- **Getting back:** Directions change based on the color/rotation of the area.
 - **Note:** After the brain is defeated within Section Z, you can go down to meet the Developer.
 - **Bot mobs:** A Jacked Transistor, A Yoked Resistor, A Swole Capacitor
 - **Bots:** `inductor`, `crack`
@@ -7975,7 +8102,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Smoof
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 6
-- **Getting there:** enter, u, 3e, d, e, path, 2e, n, 13e, n, e, n, e, 11n, 2e, 4n, e, bridge, e, 2se, e, 4n, enter
+- **Getting there:** enter, u, 3e, d, e, path, 2e, n, 13e, n, e, n, e, 11n, 2e, 4n, e, bridge, e, 2se, e, 4n, enter. Return to Pinnacle (Chaos): out, 2s, enter
 - **Note:** This area has two spectacular items available - the hover board \[1,500 coins\] and the ball dispenser \[3,000 coins\]. The hover board allows you to levitate (replaces the levitate power for guilds that do not have it - like Knights). Levitation is needed in popular areas such as Aegis Global, and Banshee's Lair.
 
 <a id="uedinstallation"></a>
@@ -7996,6 +8123,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Neutral : 1
 - **Rewards:** Monitoring device
 - **Rooms:** 5
+- **Getting there:** enter, u, 3e, d, e, path, 8e, 17n, e, enter, 7n, 9e, ne, 2e, 2n, sw
 - **Getting back:** ne, 7s, 12w, 4s, 2w, 12s, 13w, 9s, u, 4s, d, out
 - **Note:** Within the Underground Bunker you can purchase a high-tech drone/monitoring device. This device will cost you 25,000 coins. To gain entry into the Underground Bunker, you must first visit Silicon Wraiths Headquarters and speak with Azrael.
 
@@ -8016,8 +8144,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Tensor
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
 - **Rooms:** 19
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** beam, door, n, w, 2u, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, e, s, enter pod ...wait just a moment beam
+- **Getting back:** beam, door, n, w, 2u, 4e, board shuttle ...wait exit, 2d, out
 
 <a id="valleyofthetribes"></a>
 ### Valley of the Tribes
@@ -8045,8 +8173,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 71 to 10k
 
 - **Creator:** Horus
-- **Getting there:** enter, 2u, board shuttle
-- **Getting back:** door, e, n, w, 3ne, 2d, 4e, board shuttle
+- **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2u, 3sw, e, door, w, enter pod
+- **Getting back:** door, e, n, w, 3ne, 2d, 4e, board shuttle ...wait exit, 2d, out
 
 <a id="watertower"></a>
 ### Water Tower
@@ -8068,7 +8196,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pfunk
 - **Align:** Repulsive and Loathsome Neutral Good
 - **Rooms:** 40
-- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, 2e, n, e
+- **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, 2e, n, e. Return to Pinnacle (Chaos): out, s, 2e, enter
 - **Note:** You will need 1k coins on you to purchase a ticket in order to gain access to the museum. This area is peculiar in that alarms will begin to go off while you're in the museum and guards will drag you to a room right outside the entrance of the museum. At this time, it is unknown why they do this.
 
 <a id="weatherstation"></a>
@@ -8081,7 +8209,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 17
 - **Getting there:** enter, u, 4n, d, 8n, 5w, enter
-- **Getting back:** leave, 5e, 8s, u, 4s, d, out
+- **Getting back:** leave, 5e, 8s, u, 4s, d, out. From Science to Satellite: enter, 2u, board shuttle ...wait exit, 4w, 2u, 3sw, n, door, board shuttle ...wait exit. Return to Science: board shuttle ...wait exit, e, s, 3ne, 2d, 4e, board shuttle ...wait exit, 2d, out
 - **Note:** Located within two separate areas of Science, the weather station is partly on ground and then you'll need to take a shuttle to reach the satellite.
 
 <a id="whorehouse"></a>
@@ -8092,6 +8220,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Doh and Rumor
 - **Align:** Evil Good
 - **Rooms:** 88
+- **Getting there:** enter, u, 3e, d, e, path, 13e, 18n, 7e, bridge, 5e, n, w
 - **Bot mobs:** A midget whore, A male midget whore, A mentally disturbed homeless man, A bitter homeless man, An expensive-looking whore, Guardian Whore, An awfully tough whore, A big fat whore, A cheap-looking whore, An old, wrinkled whore, A skinny whore, A naked female customer, A rich customer, An undressed male customer, Netta the CyberWhore, Candi the PleasureMaster, Bertolo the Master Pimp, A New York pigeon, Nigel Grant, Zachary Sheen, Savon the Adept
 - **Bots:** `whores`, `whores-easy`
 
@@ -8105,7 +8234,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Natural
 - **Rewards:** Gear - See below Quest - 1. Marble
 - **Rooms:** 6
-- **Getting back:** d, s, 12e, s, u, 4s, d, out
+- **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, n, 4w, n, 3w, n, climb tank
+- **Getting back:** d, s, 12e, s, u, 4s, d, out. From Science to Tank 2: enter, u, 4n, d, 18n, 23e, punch steps, climb tank. Return to Science: d, 23w, 18s, u, 4s, d, out. Note: the two tanks are actually the same 6 rooms, they can simply be found in two different locations within science.
 - **Note:** As the Cold War continued, stealth technology became a reality with the advent of the stealth fighter and the stealth bomber. DenCom Ltd, a highly secretive defense contractor was developing the first stealth tank.
 
 <a id="pinnacle"></a>
@@ -8726,6 +8856,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Neutral
 - **Rewards:** Quest - #62 Scavenger Hunt
 - **Reputation:** Pinnacle Tower
+- **Getting there:** n, 2e, 2n, d
 - **Getting back:** u, 2s, 2w, s
 
 <a id="pinnaclesportsbar"></a>
@@ -8746,7 +8877,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** House
 - **Rewards:** Quest - #1 Marbles Mission - Who is it?
 - **Getting there:** n, 2e, 2n, e
-- **Getting back:** w, 2s, 2w, s
+- **Getting back:** w, 2s, 2w, s. To A quiet cul de sac: s, 2e, 4s. Return to Center of Town from cul de sac: 4n, 2w, n
 
 <a id="pokerroom"></a>
 ### Poker Room
@@ -8918,6 +9049,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Pinnacle**
 
 - **Rewards:** Quest - #1 Marbles
+- **Getting there:** (Only when available) enter
 - **Getting back:** exit
 - **Note:** This area is actually part of Cletus' Atlanta area. The Tower of Cletus is not always available to enter either. A Wizard (Crolack) will link the entrance to the Center of Town to be entered.
 
@@ -8949,6 +9081,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Hit around:** First and last players that entered the room
 - **Rewards:** Stat boosting food
 - **Reputation:** Turkey Farm
+- **Getting there:** (Only when available) n, w, 2n, nod, enter, I am sure
 - **Getting back:** out, out
 - **Note:** The Turkey Farm is available for a limited amount of time, roughly through the month of November. Once you locate Harold Turk, the U-Pick Turkey Farmer, you can 'nod' to him, whereupon you'll be whisked away to the entrance of the farm.
 - **Bot mobs:** turkey
@@ -8980,7 +9113,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Thyros
 - **Rewards:** Quest - #1 Marbles Mission - Who is it?
-- **Getting there:** sw, enter the mirror
+- **Getting there:** sw, enter the mirror - Only accessible if you've found all mirror shards and returned them to Mayor Buford
 
 <a id="voluntaryaccessfeeroom"></a>
 ### Voluntary Access Fee Room
@@ -9134,7 +9267,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Newbieland**, mob class 37 to 326
 
 - **Creator:** Crolack
-- **Getting there:** 4s, u, n, enter mirror 2
+- **Getting there:** 4s, u, n, enter mirror 2 ...wait board shuttle
 - **Getting back:** mirror, s, d, 4n
 - **Note:** Halfways Space Station was a port of call for many traders. The International Trade Commission assigned its own personal to monitor ships coming in and out and to prevent trade of illegal items.
 
@@ -9304,7 +9437,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Thyros
 - **Rewards:** Skillquest - #19 The Shattered Mirror
 - **Getting there:** 4s, u, n, ne, enter mirror 6
-- **Getting back:** out
+- **Getting back:** out ...wait sw, s, d, 4n
 
 <a id="townofwoonsocket"></a>
 ### Town of Woonsocket
@@ -9342,4 +9475,4 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Thyros
 - **Rewards:** Medal - NPRM Skillquest - #19 The Shattered Mirror
-- **Getting there:** sw, enter the mirror
+- **Getting there:** sw, enter the mirror - Only accessible if you've found all mirror shards and returned them to Mayor Buford

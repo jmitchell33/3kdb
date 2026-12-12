@@ -18,6 +18,9 @@
 #NOP --   Temple of Drackonus blood pool: sharks swim into your path until they are killed.;
 #NOP --   Underwood Disease Testing Center: a patient pushes you out of the way in the halls until it is killed.;
 #NOP --   Kilton Research: a security guard at the security station blocks the way until he is killed.;
+#NOP --   Rastafan Hell way out: Devil Guards block the climb and the Blood Beast blocks the cavern until killed.;
+#NOP --   Rastafan Hell way out: a disbelieve on the Mountain Face that doesn't work is sent again.;
+#NOP --   Drow Temple: temple guards at the junction block the way to the Portal of Evil until they are killed.;
 #NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
 #NOP -- speedwalks the rest.;
 #NOP -- A zone with fast_go 1 lets go to a speedrun inside it speedwalk, from inside or outside the zone, so;
@@ -44,6 +47,8 @@
     {Drackonus Pool}{{area}{Temple of Drackonus}{start}{26619}{names}{A blood pool}{out}{1}}
     {Underwood}{{area}{Underwood Disease Testing Center}{start}{712}{names}{}{out}{1}}
     {Kilton}{{area}{Kilton Research, Inc.}{start}{14663}{names}{}{out}{1}}
+    {Hell Way Out}{{area}{Hell}{start}{}{names}{Mountain Base|Mountain Face|Cavern|The 6th Plane of Hell}{out}{1}}
+    {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{out}{1}}
 };
 #var swalk[zone] {};
 #var swalk[area] {};
@@ -187,6 +192,20 @@
     #elseif {"$swalk[zone]" == "" || ("$swalk_zone[$swalk[zone]][start]" == "" && "$swalk[here_zone]" != "$swalk[zone]")} {
         .run_to {%1};
         #return;
+    };
+    #elseif {"$swalk[here_zone]" != "$swalk[zone]" && "$swalk[here]" != "$swalk_zone[$swalk[zone]][start]"} {
+        #NOP -- The start room is only on the way when the target is further than it. A target that is nearer;
+        #NOP -- is reached another way (like out of the Hell mists onto the Portal of Evil), so it is a plain speedwalk.;
+        #map find {%1};
+        #path get length swb_to_len;
+        #path destroy;
+        #map find {$swalk_zone[$swalk[zone]][start]};
+        #path get length swb_start_len;
+        #path destroy;
+        #if {$swb_to_len > 0 && $swb_to_len <= $swb_start_len} {
+            .run_to {%1};
+            #return;
+        };
     };
     #var swalk[area] {$swalk_zone[$swalk[zone]][area]};
     #var swalk[start] {$swalk_zone[$swalk[zone]][start]};

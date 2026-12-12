@@ -123,6 +123,8 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 			#IF {!$mip[inesc] && "$i" == ";" && "$mip[char1]" === "$mip[backslash]"} {#MATH {mip[delta]} {$mip[delta] + 0.5}};
 			#NOP -- The game can put a colour code inside the MIP data without counting it in the length.;
 			#NOP -- Every character from the escape to the m that ends the code is skipped in the count.;
+			#NOP -- Those characters are also left out of the data, so a number never ends in a colour code.;
+			#VAR {mip[skipchar]} {0};
 			#IF {"$i" == "$mip[esc]"}
 			{
 				#VAR {mip[inesc]} {1};
@@ -130,6 +132,7 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 			#IF {$mip[inesc]}
 			{
 				#MATH {mip[delta]} {$mip[delta] + 1};
+				#VAR {mip[skipchar]} {1};
 				#IF {"$i" == "m"}
 				{
 					#VAR {mip[inesc]} {0};
@@ -137,7 +140,7 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 			};
 			#IF {$mip[charcount] <= $mip[delta]} {
 				#VAR {mip[%3][length]} {$mip[delta]};
-				#VAR {mip[out]} {${mip[out]}${i}};
+				#IF {!$mip[skipchar]} {#VAR {mip[out]} {${mip[out]}${i}}};
 			} {
 				#NOP -- delta can be a decimal from the half steps, and the regex needs a whole number;
 				#FORMAT {mip[deltaint]} {%d} {$mip[delta]};

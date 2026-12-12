@@ -666,7 +666,9 @@ For anything else, your character's `config.tin` can run commands before a bot s
 
 Hell's Swirling Mists, through the Portal of Evil, is a stack of dark rooms whose exits are words like `yonder` and `thisway`. The words point a different way every Wednesday, by the mud's clock (`time`). 3kdb works them out as you walk, and saves them in `vars/boot.tin` so all your characters can use them.
 
-- `+hell` starts the stepper from outside. It walks in, fights every devil on planes 1 to 4, then walks plane 5 to the mountain room and stops. `hellbot` starts it from inside the mists.
+- `+hell` starts the stepper from outside. It walks to the Portal of Evil, goes in, fights every devil on planes 1 to 4, then walks plane 5 to the mountain room and stops. `hellbot` starts it from inside the mists.
+- `+hell2` does the same clear, then takes the way out: down the mountain past the Devil Guards, `disbelieve` until the mountain fades, past the Blood Beast and through the two portals. It starts and finishes at the Portal of Evil, so it can go in a bot cycle.
+- Walks out from the mountain (`go` or a walk back) step through that same way out, killing the Devil Guards and the Blood Beast when they block and sending `disbelieve` again until it works.
 - `hnext` takes one step toward the mountain, if you'd rather walk yourself.
 - Inside the mists, `n`, `e`, `s`, `w`, `u` and `d` move by this week's words. `u`, `n` and `e` head down toward the mountain. They go back to normal as soon as you're in a room outside the mists, and `hellclear` does it straight away.
 - `hell` shows the plane you're on and this week's words, and `hell-help` lists every command.
