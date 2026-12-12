@@ -14,6 +14,9 @@
 #NOP --   before the next step, never walked past.;
 #NOP --   Mystic Seal: earth elementals step in the way of some moves until they are killed.;
 #NOP --   Fallout Shelter core: Core Guards block the passages. The walk stops at each one for you to kill.;
+#NOP --   Temple of Drackonus blood pool: sharks swim into your path until they are killed.;
+#NOP --   Underwood Disease Testing Center: a patient pushes you out of the way in the halls until it is killed.;
+#NOP --   Kilton Research: a security guard at the security station blocks the way until he is killed.;
 #NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
 #NOP -- speedwalks the rest.;
 #NOP -- A zone with fast_go 1 lets go to a speedrun inside it speedwalk, from inside or outside the zone, so;
@@ -36,6 +39,9 @@
     {Aegis}{{area}{Aegis Global}{start}{2476}{names}{}{out}{1}{wait}{1}{fast_go}{1}}
     {Mystic Seal}{{area}{Mystic Seal}{start}{31754}{names}{}{out}{1}}
     {Fallout Core}{{area}{Fallout Shelter}{start}{3094}{names}{Core Passage|Core Alcove}{out}{0}{nokill}{1}}
+    {Drackonus Pool}{{area}{Temple of Drackonus}{start}{26619}{names}{A blood pool}{out}{1}}
+    {Underwood}{{area}{Underwood Disease Testing Center}{start}{712}{names}{}{out}{1}}
+    {Kilton}{{area}{Kilton Research, Inc.}{start}{14663}{names}{}{out}{1}}
 };
 #var swalk[zone] {};
 #var swalk[area] {};
@@ -293,6 +299,12 @@
     #var swalk[stepping] 1;
     .swalk_mark_round;
     #map find {$swalk[target]};
+    #NOP -- no path from here (an avoid flag or a missing exit) would try again every tick, so stop instead;
+    #path get length swalk_len;
+    #if {"$swalk_len" == "0"} {
+        .swalk_abort {no path from here to room $swalk[target]};
+        #return;
+    };
     #path walk;
 };
 
