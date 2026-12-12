@@ -2,10 +2,71 @@
 
 #NOP -- The speedrun commands. The list itself is in common/map/speedruns.tin, which other clients read too, so it only holds .add_speedrun lines.;
 
-#alias format_speedrun {
-    #format {speed_name} {%-25s} {%1};
-    #format {speed_desc} {%-30s} {%2};
-    #echo {$speed_name $speed_desc};
+#NOP -- One speedrun line. The description wraps under its own column, and a name too long for its column gets a line to itself.;
+#alias format_speedrun
+{
+    #local sr_pad {};
+    #local sr_cols 0;
+    #local sr_width 0;
+    #local sr_len 0;
+    #local sr_lead {};
+    #local sr_line {};
+    #local sr_text {};
+    #local sr_words {};
+    #local sr_k 0;
+    #local sr_word {};
+    #local sr_wlen 0;
+    #format sr_pad {%-30s} {};
+    #screen get cols sr_cols;
+    #if {$sr_cols < 70}
+    {
+        #local sr_cols 80;
+    };
+    #math sr_width {$sr_cols - 32};
+    #NOP -- The cap keeps lines short enough for a split screen with a side panel.;
+    #if {$sr_width > 55}
+    {
+        #local sr_width 55;
+    };
+    #format sr_len {%L} {%1};
+    #if {$sr_len > 24}
+    {
+        #echo {     %s} {%1};
+        #local sr_lead {$sr_pad};
+    };
+    #else
+    {
+        #format sr_lead {     %-25s} {%1};
+    };
+    #local sr_text {%2};
+    #replace sr_text { } {;};
+    #list sr_words create {$sr_text};
+    #loop 1 &sr_words[] sr_k
+    {
+        #local sr_word {$sr_words[$sr_k]};
+        #if {"$sr_word" == ""}
+        {
+            #continue;
+        };
+        #if {"$sr_line" == ""}
+        {
+            #local sr_line {$sr_word};
+            #continue;
+        };
+        #format sr_len {%L} {$sr_line};
+        #format sr_wlen {%L} {$sr_word};
+        #if {$sr_len + 1 + $sr_wlen > $sr_width}
+        {
+            #echo {%s %s} {$sr_lead} {$sr_line};
+            #local sr_lead {$sr_pad};
+            #local sr_line {$sr_word};
+        };
+        #else
+        {
+            #local sr_line {$sr_line $sr_word};
+        };
+    };
+    #echo {%s %s} {$sr_lead} {$sr_line};
 };
 
 #alias speedruns {
@@ -17,19 +78,19 @@
         #echo {<fff>    Filters:  <ccf>shop  mob  area  eq  item  misc      <088>};
         #echo {<ccf>                 clan crafting, or any word      <088>};
         #echo {<ccf>  ---------------------------------------    <088>};
-        #echo {<ccf>     Name                 Description        <088>};
+        #echo {<ccf>     Name                      Description        <088>};
 
         #loop 1 &speedruns_name[] i {
-            format_speedrun {     $speedruns_name[$i]} {$speedruns_desc[$i]};
+            format_speedrun {$speedruns_name[$i]} {$speedruns_desc[$i]};
         };
     } {
         #format tmpType {%u} {%1};
         #echo {<ccf>  -------        $tmpType SPEEDRUNS       -------    <088>};
-        #echo {<ccf>     Name                 Description        <088>};
+        #echo {<ccf>     Name                      Description        <088>};
         #loop 1 &speedruns_type[] i {
             #if {"%1" == "$speedruns_type[$i]"} {
                 #var tmpFlag 0;
-                format_speedrun {     $speedruns_name[$i]} {$speedruns_desc[$i]};
+                format_speedrun {$speedruns_name[$i]} {$speedruns_desc[$i]};
                 #math totalType {$totalType + 1};
             };
         };
@@ -39,7 +100,7 @@
                 #format tmpLow {%l} {$speedruns_name[$i] $speedruns_desc[$i]};
                 #if {"$tmpLow" == "%*$tmpSearch%*"} {
                     #var tmpFlag 0;
-                    format_speedrun {     $speedruns_name[$i]} {$speedruns_desc[$i]};
+                    format_speedrun {$speedruns_name[$i]} {$speedruns_desc[$i]};
                     #math totalType {$totalType + 1};
                 };
             };
@@ -72,7 +133,7 @@
         #echo {   <cfc>Speedruns in $area include:<088>};
         #loop 1 &speedruns_area[] tmpItem {
             #if {"$area" == "$speedruns_area[$tmpItem]"} {
-                format_speedrun {     $speedruns_name[$tmpItem]} {$speedruns_desc[$tmpItem]};
+                format_speedrun {$speedruns_name[$tmpItem]} {$speedruns_desc[$tmpItem]};
             };
         };
     };

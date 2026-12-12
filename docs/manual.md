@@ -449,7 +449,7 @@ See where you can go:
 speedruns
 ```
 
-The list is long, so you can filter it by `shop`, `mob`, `area`, `eq`, `misc`, `clan` or `crafting`:
+The list is long, so you can filter it by `shop`, `mob`, `area`, `eq`, `misc`, `clan` or `crafting`, or by any word from a speedrun's name or description (`speedruns vampires` finds `parisvampires`):
 
 ```text
 speedruns shop
