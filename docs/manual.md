@@ -1174,8 +1174,10 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `emote_tune` | on | Bards: someone gives you a low-five, you perform invigorating tune for them |
 | `emote_water` | on | Fremen: someone tugs your sleeve, you offer them 200 water |
 | `emote_wine` | on | Priests: someone moans Braaaainnnnnsssss! to you, you make wine (createbw wine) and give it to them |
+| `eternal_levels` | on | Puts the game's [BOOM!] line in your chat window (and Discord general) when anyone reaches a new eternal level |
 | `eternal_tracking` | on | Eternals: checks (hp after each kill for the G2L each fight gave in the kill report. Off: no check, the fight shows 0 G2L. Turning it back on reads G2L again first, so the next kill counts from there |
 | `ewell_echo` | on | Shows EWELL IS ACTIVE when the brilliant sphere flashes. Does nothing while the combat_generic gag hides the sphere's line |
+| `explorer_rank` | on | A NOTE in your chat window (and Discord general) when your place on the explorer list goes up. Checks with explorer every 10 minutes out of combat |
 | `familiar_check` | on | Mages from guild level 8: every 10 minutes out of combat, 20 seconds after login or linkdeath, checks your familiar is with you (hidden fcome) and casts find familiar to bring it back if a teleport or linkdeath left it behind. Right after a rolm port or crystal matrix teleport it casts find familiar straight away |
 | `farmlog` | off | Auto-farming logs every round, harvest and death to logs/farming.csv (farm_learn.py and farmreport read it) |
 | `farmtools` | off | Auto-farming reads the soil every growth round (looks, then the tools for your farming level, goblins from 25) before it pours, and logs the readings when farmlog is on |
