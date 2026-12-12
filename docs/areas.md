@@ -6530,7 +6530,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Borg Cube](#borgcube) | 9k to 10k |  |  | borg |
 | [Bots 'R' Us](#botsrus) | 8k to 41k |  |  |  |
 | [Buried Trailer](#buriedtrailer) | 7k to 41k |  |  |  |
-| [Camazots](#camazots) | 92 to 152k | 2 Good, 3 Evil |  |  |
+| [Camazots](#camazots) | 92 to 152k | 2 Good, 3 Evil |  | camazots |
 | [Carnegie Hall](#carnegiehall) | 22k to 106k |  |  | carnegie1 |
 | [Carnegie Hall 2.0](#carnegiehall20) | 12k to 16.2M | Neutral | yes | carnegie2, carnegie-celeb |
 | [Codename: Kodiak](#codenamekodiak) | 71 to 176k |  |  |  |
@@ -6876,6 +6876,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting there:** enter, u, 4n, d, 11n, 2e, enter
 - **Getting back:** leave, 2w, 11s, u, 4s, d, out
 - **Note:** The evil demon, Icodileies, has coerced two villagers to live in this destitude area, taking all of their riches and leaving them with nothing.
+- **Bot mobs:** Demon Guard, Icodileies
+- **Bots:** `camazots`
 
 <a id="carnegiehall"></a>
 ### Carnegie Hall
