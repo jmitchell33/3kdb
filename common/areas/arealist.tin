@@ -2,7 +2,7 @@
 #class {arealist} {open};
 
 #NOP -- arealist: the game's own area list, with what 3kdb has for each area added to the end of its row.;
-#NOP -- go <name> is the speedrun into the area, bot <name> a bot that starts there, data means adata knows it,;
+#NOP -- go <name> is the speedrun into the area, Bot says yes when a bot runs there, data means adata knows it,;
 #NOP -- and dirs means adata has the walk there and back. arealist <word> shows one area, with its rooms on the map too.;
 #NOP -- A total at the bottom counts the areas listed and how many have each of those.;
 #NOP -- The speedrun and bot of each area are looked up once, the first time, and kept one variable per area.;
@@ -60,7 +60,7 @@
     #var al[data] 0;
     #var al[dirs] 0;
     #var al[card] {};
-    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-14s<088> <fca>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata};
+    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-4s<088> <fca>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata};
     #if {"%0" == ""} {
         #echo {$al_head};
     };
@@ -153,7 +153,10 @@
         #var al_go {-};
     };
     #if {"$al_bot" == ""} {
-        #var al_bot {-};
+        #var al_bot {no};
+    };
+    #else {
+        #var al_bot {yes};
     };
     #if {"$al_data" == "data+dirs"} {
         #var al_data {yes};
@@ -169,7 +172,7 @@
     #if {"$al_rcol" == "%*,%*"} {
         #var al_rcol {Several};
     };
-    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-14.14s<088> <fca>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data};
+    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-4.4s<088> <fca>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data};
     #line gag;
     #echo {$al_row};
 } {4};
@@ -216,9 +219,11 @@
         #return;
     };
     #NOP -- The list scrolls, so the bottom is what you see first: the column names again, what they mean, then the totals;
+    #echo {<ccc>============================================================================<088>};
     #echo {$al_head};
+    #echo {<ccc>============================================================================<088>};
     #echo {<aca>Speedrun<ccc>  type go <name> to walk into the area, - when there is none<088>};
-    #echo {<acf>Bot     <ccc>  type +<name> to start the bot there, - when there is none<088>};
+    #echo {<acf>Bot     <ccc>  yes when a bot runs there, botlist shows their names<088>};
     #echo {<fca>adata   <ccc>  yes = area info with the walk there and back, no dirs = info without it<088>};
     #echo {<ccc>          adata <area> shows the info, arealist <word> shows one area with its rooms on the map<088>};
     #echo {<fff>Areas: <ffa>$al[count]<fff>   with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<088>};
