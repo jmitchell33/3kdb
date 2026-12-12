@@ -1,0 +1,227 @@
+#class {arealist} {kill};
+#class {arealist} {open};
+
+#NOP -- arealist: the game's own area list, with what 3kdb has for each area added to the end of its row.;
+#NOP -- go <name> is the speedrun into the area, bot <name> a bot that starts there, data means adata knows it,;
+#NOP -- and dirs means adata has the walk there and back. arealist <word> shows one area, with its rooms on the map too.;
+#NOP -- A total at the bottom counts the areas listed and how many have each of those.;
+#NOP -- The speedrun and bot of each area are looked up once, the first time, and kept one variable per area.;
+
+#var al[on] 0;
+#var al[built] 0;
+
+#NOP -- .al_norm <text>: leaves it in alNorm, lower case with only letters and numbers;
+#alias {.al_norm} {
+    #format {alNorm} {%l} {%1};
+    #replace {alNorm} {{[^a-z0-9]}} {};
+} {2};
+
+#NOP -- .al_build: alSp_<area> and alBot_<area> from the map area of each speedrun and bot start room;
+#alias {.al_build} {
+    #unvar {alSp_*};
+    #unvar {alBot_*};
+    #loop 1 &speedruns_name[] al_k {
+        #if {"$speedruns_type[$al_k]" == "area"} {
+            #map get roomarea al_area $speedruns_vnum[$al_k];
+            .al_norm {$al_area};
+            #if {"$alNorm" != "" && !&{alSp_$alNorm}} {
+                #var {alSp_$alNorm} {$speedruns_name[$al_k]};
+            };
+        };
+    };
+    #loop 1 &botlist_alias[] al_k {
+        #map get roomarea al_area $botlist_start_vnum[$al_k];
+        .al_norm {$al_area};
+        #if {"$alNorm" != ""} {
+            #if {&{alBot_$alNorm}} {
+                #var al_have {,${alBot_$alNorm},};
+                #regex {$al_have} {,$botlist_alias[$al_k],} {
+                    #NOP;
+                } {
+                    #var {alBot_$alNorm} {${alBot_$alNorm},$botlist_alias[$al_k]};
+                };
+            } {
+                #var {alBot_$alNorm} {$botlist_alias[$al_k]};
+            };
+        };
+    };
+    #var al[built] 1;
+} {2};
+
+#alias {arealist} {
+    #if {!$al[built]} {
+        .al_build;
+    };
+    #var al[on] 1;
+    #var al[word] {%0};
+    #var al[count] 0;
+    #var al[go] 0;
+    #var al[bot] 0;
+    #var al[data] 0;
+    #var al[dirs] 0;
+    #var al[card] {};
+    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-14s<088> <fca>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata};
+    #if {"%0" == ""} {
+        #echo {$al_head};
+    };
+    #send {arealist %0};
+    #delay {al_end} {.al_end} {5};
+};
+
+#NOP -- .al_tags {<area>} {<realm>} {<1 to count rooms>}: leaves what 3kdb has for the area in al_tags;
+#alias {.al_tags} {
+    #var al_name {%1};
+    #regex {%2} {^{[A-Za-z]+}} {
+        #format {al_realm} {%l} {&1};
+    } {
+        #var al_realm {};
+    };
+    .al_norm {$al_name};
+    #var al_tags {};
+    #var al_go {};
+    #var al_bot {};
+    #var al_data {};
+    #if {&{alSp_$alNorm}} {
+        #var al_go {${alSp_$alNorm}};
+        #var al_tags {<aca>go ${alSp_$alNorm}<088>};
+        #math al[go] {$al[go] + 1};
+    };
+    #if {&{alBot_$alNorm}} {
+        #var al_bot {${alBot_$alNorm}};
+        #var al_tags {$al_tags <acf>bot ${alBot_$alNorm}<088>};
+        #math al[bot] {$al[bot] + 1};
+    };
+    #NOP -- The area data key, the next numbered key when the first one is the same name in another realm;
+    .ad_map_key {$al_name};
+    #if {"$adKey" != "" && "$al_realm" != ""} {
+        .ad_get {$adKey};
+        #format {al_kr} {%l} {$adCur[realm]};
+        #if {"$al_kr" != "$al_realm"} {
+            #var al_base {$adKey};
+            #var adKey {};
+            #loop 2 4 al_n {
+                #if {"$adKey" == "" && &{adInfo_$al_base$al_n}} {
+                    .ad_get {$al_base$al_n};
+                    #format {al_kr} {%l} {$adCur[realm]};
+                    #if {"$al_kr" == "$al_realm"} {
+                        #var adKey {$al_base$al_n};
+                    };
+                };
+            };
+        };
+    };
+    #NOP -- A bot that starts outside its area (like the Hell bots at the Portal of Evil) comes from adBots_<key>;
+    #if {"$adKey" != "" && "$al_bot" == "" && &{adBots_$adKey}} {
+        #var al_bot {${adBots_$adKey}};
+        #replace {al_bot} {;} {,};
+        #var al_tags {$al_tags <acf>bot $al_bot<088>};
+        #math al[bot] {$al[bot] + 1};
+    };
+    #if {"$adKey" != ""} {
+        #math al[data] {$al[data] + 1};
+        .ad_get {$adKey};
+        #if {"$adCur[from]" != ""} {
+            #var al_data {data+dirs};
+            #var al_tags {$al_tags <fca>data+dirs<088>};
+            #math al[dirs] {$al[dirs] + 1};
+        } {
+            #var al_data {data};
+            #var al_tags {$al_tags <fca>data<088>};
+        };
+    };
+    #if {"%3" == "1"} {
+        #var al_rooms {};
+        #map list {} {} {} {$al_name} {variable} {al_rooms};
+        #var al_tags {$al_tags <ccc>&al_rooms[] rooms on the map<088>};
+    };
+    #if {"$al_tags" == ""} {
+        #var al_tags {<faa>nothing in 3kdb<088>};
+    };
+} {2};
+
+#NOP -- One row of the full list: number, creator, area and realm, with two or more spaces between them;
+#action {{^\s*(\d+)\.\s+(.+?)\s\s+(.+?)\s\s+(\S.*?)\s*$}} {
+    #if {!$al[on]} {
+        #return;
+    };
+    #math al[count] {$al[count] + 1};
+    .al_tags {%4} {%5} {0};
+    #delay {al_end} {.al_end} {1};
+    #NOP -- The row is printed again in narrow fixed columns: number, area, realm, go, bot and adata;
+    #NOP -- The creator is left out to make room, arealist <word> still shows it.;
+    #if {"$al_go" == ""} {
+        #var al_go {-};
+    };
+    #if {"$al_bot" == ""} {
+        #var al_bot {-};
+    };
+    #if {"$al_data" == "data+dirs"} {
+        #var al_data {yes};
+    };
+    #elseif {"$al_data" == "data"} {
+        #var al_data {no dirs};
+    };
+    #else {
+        #var al_data {-};
+    };
+    #NOP -- An area in more than one realm has its realms wrapped over lines, so it says Several;
+    #var al_rcol {%5};
+    #if {"$al_rcol" == "%*,%*"} {
+        #var al_rcol {Several};
+    };
+    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-14.14s<088> <fca>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data};
+    #line gag;
+    #echo {$al_row};
+} {4};
+
+#NOP -- arealist <word> shows one area as a card: its number and name, then Creator(s) and Realm lines;
+#action {^%d. %*$} {
+    #if {$al[on]} {
+        #var al[card] {%2};
+    };
+} {5};
+
+#action {^Realm            : %*$} {
+    #if {$al[on] && "$al[card]" != ""} {
+        #var al[on] 0;
+        #undelay {al_end};
+        .al_tags {$al[card]} {%1} {1};
+        #var al[card] {};
+        #if {"$al_go" == ""} {
+            #var al_go {none};
+        };
+        #if {"$al_bot" == ""} {
+            #var al_bot {none};
+        };
+        #if {"$al_data" == "data+dirs"} {
+            #var al_data {yes, with the walk there and back};
+        };
+        #elseif {"$al_data" == "data"} {
+            #var al_data {yes, without the walk there};
+        };
+        #else {
+            #var al_data {none};
+        };
+        #echo {3kdb             : <aca>Speedrun<088> $al_go   <acf>Bot<088> $al_bot   <fca>adata<088> $al_data   Rooms on the map &al_rooms[]};
+    };
+} {4};
+
+#NOP -- The total, once the rows stop coming;
+#alias {.al_end} {
+    #if {!$al[on]} {
+        #return;
+    };
+    #var al[on] 0;
+    #if {$al[count] == 0} {
+        #return;
+    };
+    #NOP -- The list scrolls, so the bottom is what you see first: the column names again, what they mean, then the totals;
+    #echo {$al_head};
+    #echo {<aca>Speedrun<ccc>  type go <name> to walk into the area, - when there is none<088>};
+    #echo {<acf>Bot     <ccc>  type +<name> to start the bot there, - when there is none<088>};
+    #echo {<fca>adata   <ccc>  yes = area info with the walk there and back, no dirs = info without it<088>};
+    #echo {<ccc>          adata <area> shows the info, arealist <word> shows one area with its rooms on the map<088>};
+    #echo {<fff>Areas: <ffa>$al[count]<fff>   with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<088>};
+} {2};
+
+#class {arealist} {close};
