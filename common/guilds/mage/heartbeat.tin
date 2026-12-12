@@ -29,11 +29,20 @@
 };
 
 #NOP -- Mages get find familiar at guild level 8. _mfam_ok is 0 below that, and 1 while the guild level;
-#NOP -- isn't known yet (score at login fills it in);
+#NOP -- isn't known yet (score at login fills it in). It is also 0 while find familiar has to wait (_mfam_none);
 #alias {_mage_has_familiar} {
     #var _mfam_ok 1;
     #if {"$my[score][guild_level]" == "{[0-9]+}" && $my[score][guild_level] < 8} {
         #var _mfam_ok 0;
+    };
+    #if {$_mfam_none} {
+        #format _mfnow {%T};
+        #if {$_mfnow >= $_mfam_none_until} {
+            #var _mfam_none 0;
+        };
+        #else {
+            #var _mfam_ok 0;
+        };
     };
 };
 

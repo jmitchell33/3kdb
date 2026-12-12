@@ -159,6 +159,25 @@
     };
 } {1};
 
+#NOP -- After frid there is no familiar, and find familiar can't be cast again for up to a day. fcome then says;
+#NOP -- there is no reason to fcome, the same as a familiar left behind, and only the cast shows the wait.;
+#NOP -- The wait is saved in _mfam_none_until, and until then the familiar check and the gem fetch stop (heartbeat.tin);
+#ACTION {^You must wait %1 before you can summon another.$} {
+    #var _mfam_secs 0;
+    #regex {%1} {{[0-9]+} hour} {#math _mfam_secs {$_mfam_secs + &1 * 3600}};
+    #regex {%1} {{[0-9]+} minute} {#math _mfam_secs {$_mfam_secs + &1 * 60}};
+    #regex {%1} {{[0-9]+} second} {#math _mfam_secs {$_mfam_secs + &1}};
+    #format _mfnow {%T};
+    #math _mfam_none_until {$_mfnow + $_mfam_secs};
+    #if {!$_mfam_none} {
+        #var _mfam_none 1;
+        #echo {<ceb>Familiar:<088> none for %1, the familiar check and gem fetches wait until then.};
+    };
+    #if {$_mfam_calling} {
+        #line gag;
+    };
+} {1};
+
 #NOP -- The familiar is not here for the fetch. go_fetch goes back to 0 so the heartbeat fetches the gem;
 #NOP -- again once the familiar is back, before this it stayed at 1 and no gem was ever fetched again;
 #ACTION {^There is no reason to 'ffetch' here.$} {
@@ -205,7 +224,7 @@
 } {5};
 
 #action {^You don't have any basic construction materials!$} {
-    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
+    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials && $_mfam_ok} {
         ffetch materials;
         #var ffetch_materials 0;
         #delay 6 {keep materials;#var ffetch_materials 1};
@@ -213,7 +232,7 @@
 } {2};
 
 #action {^The last of your Golem Materials has been used up.$} {
-    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
+    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials && $_mfam_ok} {
         ffetch materials;
         #var ffetch_materials 0;
         #delay 6 {keep materials;#var ffetch_materials 1};
@@ -221,7 +240,7 @@
 } {2};
 
 #action {You need some basic construction materials to create a golem.} {
-    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {ffetch materials};
+    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials && $_mfam_ok} {ffetch materials};
 } {2};
 
 #action {You fumble and drop it!} {
