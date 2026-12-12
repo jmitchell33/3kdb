@@ -1,0 +1,195 @@
+#class {mage_shopfetch} {kill}
+#class {mage_shopfetch} {open}
+
+#NOP -- toggle shop_fetch (off by default): a mage with no familiar buys the gem and the golem materials at the;
+#NOP -- guild shop. It uses the same triggers as ffetch, the gem under 90% or a golem summon with no materials.;
+#NOP -- No familiar means under guild level 8 (_mfam_ok is 0), or a fetch failed because the familiar was away;
+#NOP -- and it hasn't come back since (_mfam_away, mage actions.tin). ffetch only runs with the familiar here;
+#NOP -- and this only without it, so the two never both go. During a bot it pauses, waits out the fight,;
+#NOP -- walks to the shop, buys, walks back and resumes. Without a bot it only says what is needed.;
+#NOP -- A character with its own trips sets mshop_own to 1 and calls _mage_shop_want and _mage_shop_buy itself;
+
+#NOP -- the mage_shop speedrun room (common/map/speedruns.tin);
+#var mshop[room] 53389;
+#var mshop[gem_cost] 1400;
+#var mshop[mat_cost] 1000;
+#NOP -- seconds between two trips, and the most seconds a walk there or back may take;
+#var mshop[wait] 600;
+#var mshop[walk_max] 180;
+#var mshop[state] idle;
+#var mshop[last] 0;
+#var mshop[noted] 0;
+#var mshop[gem_off] 0;
+#var mshop[why] {};
+#NOP -- _mshop_mat is 1 when a golem summon had no materials and there was no familiar to fetch them;
+#var _mshop_mat 0;
+
+#alias {_mage_shop_echo} {
+    #echo {<ceb>Mage shop:<088> %1};
+};
+
+#NOP -- No familiar to fetch with: under guild level 8, or away since a fetch failed;
+#function {mshop_nofam} {
+    #if {!$_mfam_ok || "$_mfam_away" == "1"} {
+        #return 1;
+    };
+    #return 0;
+};
+
+#NOP -- _mage_shop_want: mshop[gem] and mshop[mat] say what to buy, mshop[why] says why (empty: nothing).;
+#NOP -- Nothing while there is a familiar, within mshop[wait] of the last trip, or without the coins;
+#alias {_mage_shop_want} {
+    #var mshop[gem] 0;
+    #var mshop[mat] 0;
+    #var mshop[why] {};
+    #if {!@mshop_nofam{}} {
+        #var _mshop_mat 0;
+        #return;
+    };
+    #format mshop[now] {%T};
+    #if {$mshop[now] - $mshop[last] < $mshop[wait]} {
+        #return;
+    };
+    #format mshop[coins] {%d} {$my[score][coins]};
+    #if {!$mshop[gem_off] && "$my[gem]" != "" && $my[gem] < 90} {
+        #NOP -- each gem adds about 10%, so enough of them to get back to 90% or more;
+        #math mshop[gem] {(99 - $my[gem]) / 10};
+        #format mshop[gem] {%d} {$mshop[gem]};
+        #math mshop[afford] {$mshop[coins] / $mshop[gem_cost]};
+        #format mshop[afford] {%d} {$mshop[afford]};
+        #if {$mshop[gem] > $mshop[afford]} {
+            #var mshop[gem] $mshop[afford];
+        };
+    };
+    #if {$_mshop_mat && $mshop[coins] - $mshop[gem] * $mshop[gem_cost] >= $mshop[mat_cost]} {
+        #var mshop[mat] 1;
+    };
+    #if {$mshop[gem] && $mshop[mat]} {
+        #var mshop[why] {gem at $my[gem]% and no golem materials, with no familiar to fetch them};
+    };
+    #elseif {$mshop[gem]} {
+        #var mshop[why] {gem at $my[gem]% with no familiar to fetch one};
+    };
+    #elseif {$mshop[mat]} {
+        #var mshop[why] {no golem materials and no familiar to fetch them};
+    };
+};
+
+#NOP -- _mage_shop_buy: at the shop, buy what _mage_shop_want found. Each gem fuses into yours;
+#alias {_mage_shop_buy} {
+    #var mshop[gem_before] {$my[gem]};
+    #if {$mshop[gem] > 0} {
+        #loop 1 $mshop[gem] mshop_i {
+            buy gem;
+        };
+    };
+    #if {$mshop[mat]} {
+        buy materials;
+        #delay {mshop_keep} {
+            keep materials;
+        } {2};
+        #var _mshop_mat 0;
+    };
+    #format mshop[last] {%T};
+};
+
+#NOP -- After a trip the gem should be higher. If it isn't, buying gems stops until the next login;
+#alias {_mage_shop_gem_check} {
+    #if {$mshop[gem] > 0 && "$my[gem]" != "" && $my[gem] <= $mshop[gem_before]} {
+        #var mshop[gem_off] 1;
+        _mage_shop_echo {<faa>the gem didn't go up after buying, no more gem buying until you log in again.<088>};
+    };
+};
+
+#alias {_mage_shop_abort} {
+    #var mshop[state] idle;
+    #format mshop[last] {%T};
+    _mage_shop_echo {<faa>%1 - stopped, the bot is still paused.<088>};
+};
+
+#NOP -- Called from the mage heartbeat. It walks only for a bot, and never inside the Chaos Sewers or the;
+#NOP -- Section Z game, where go_back can't find its way back in;
+#alias {_mage_shop_tick} {
+    #if {"$toggles[shop_fetch]" != "1" || "$mshop_own" == "1"} {
+        #return;
+    };
+    #format mshop[now] {%T};
+    #map get roomvnum mshop[vnum];
+    #if {"$mshop[state]" != "idle" && "$bot[active]" != "1"} {
+        #var mshop[state] idle;
+        _mage_shop_echo {the bot was stopped, trip over.};
+        #return;
+    };
+    #switch {"$mshop[state]"} {
+        #case {"idle"} {
+            _mage_shop_want;
+            #if {"$mshop[why]" == ""} {
+                #return;
+            };
+            #if {"$bot[active]" != "1"} {
+                #if {!$mshop[noted]} {
+                    #var mshop[noted] 1;
+                    _mage_shop_echo {$mshop[why]. go mage_shop to buy it, or start a bot and it goes by itself.};
+                };
+                #return;
+            };
+            #if {"$bot[paused]" == "1"} {
+                #return;
+            };
+            #map get roomarea mshop[area];
+            #if {"$mshop[area]" == "Chaotic Sewers" || "$mshop[area]" == "Section Z"} {
+                #return;
+            };
+            #var mshop[noted] 0;
+            #format mshop[last] {%T};
+            #var mshop[state] wait_fight;
+            #var mshop[calm] 0;
+            .pause;
+            _mage_shop_echo {$mshop[why]. Bot paused, going to the mage shop once the fight is over.};
+        };
+        #case {"wait_fight"} {
+            #NOP -- two quiet heartbeats in a row, so the corpse handling after the kill can finish;
+            #if {"$incombat" == "1"} {
+                #var mshop[calm] 0;
+                #return;
+            };
+            #math mshop[calm] {$mshop[calm] + 1};
+            #if {$mshop[calm] < 2} {
+                #return;
+            };
+            #var mshop[state] to_shop;
+            #var mshop[since] $mshop[now];
+            go mage_shop;
+            #NOP -- go keeps the room the bot paused in as go_back;
+            #var mshop[back] {$go_back};
+        };
+        #case {"to_shop"} {
+            #if {"$mshop[vnum]" == "$mshop[room]"} {
+                #var mshop[state] buying;
+                _mage_shop_buy;
+                #delay {mshop_walk} {
+                    #var mshop[state] to_back;
+                    #format mshop[since] {%T};
+                    #var go_back {$mshop[back]};
+                    go_back;
+                } {4};
+            };
+            #elseif {$mshop[now] - $mshop[since] > $mshop[walk_max]} {
+                _mage_shop_abort {didn't reach the mage shop};
+            };
+        };
+        #case {"to_back"} {
+            #if {"$mshop[vnum]" == "$mshop[back]"} {
+                #var mshop[state] idle;
+                _mage_shop_gem_check;
+                _mage_shop_echo {done, back where the bot paused. Resuming.};
+                ..;
+            };
+            #elseif {$mshop[now] - $mshop[since] > $mshop[walk_max]} {
+                _mage_shop_abort {didn't get back to the bot};
+            };
+        };
+    };
+};
+
+#class {mage_shopfetch} {close}

@@ -983,6 +983,13 @@
 {
     #var bbank[on] 1;
 };
+#NOP -- Gem shop trip: with no familiar the mage shop sells the gem and golem materials (amshopon, btoggle gemshop).;
+#NOP -- mshop_own tells common/guilds/mage/shopfetch.tin these trips do it, so its own trip stays out of the way;
+#var mshop_own 1;
+#if {!&{bmshop_on}}
+{
+    #var bmshop_on 1;
+};
 
 #alias {.bbox_echo}
 {
@@ -997,6 +1004,10 @@
     #elseif {"$bbox[kind]" == "shop"}
     {
         #echo {<ceb>Shop:<088> %1};
+    };
+    #elseif {"$bbox[kind]" == "mshop"}
+    {
+        #echo {<ceb>Gem shop:<088> %1};
     };
     #else
     {
@@ -1089,6 +1100,10 @@
     #elseif {"$bbox[kind]" == "shop"}
     {
         .bbox_echo {%1. Bot paused, going to the shops once the fight is over.};
+    };
+    #elseif {"$bbox[kind]" == "mshop"}
+    {
+        .bbox_echo {%1. Bot paused, going to the mage shop once the fight is over.};
     };
     #else
     {
@@ -1201,6 +1216,13 @@
         .gid_go morgue;
         .gid_walk $bmorg[room] .bmorg_at;
     };
+    #elseif {"$bbox[kind]" == "mshop"}
+    {
+        #var gid[state] mshop;
+        .bbox_echo {going to the mage shop.};
+        .gid_go mage_shop;
+        .gid_walk $mshop[room] .bbox_at_mshop;
+    };
     #elseif {"$bbox[kind]" == "shop"}
     {
         #NOP -- ident.tin (ident sell) does the shop run, then runs bid[after] (.bbox_shop_done);
@@ -1242,6 +1264,36 @@
     .bbox_echo {gypsy done, going to the mage box.};
     .gid_go mage_box;
     .gid_walk $bbox[room] .bbox_at_box;
+};
+
+#NOP -- At the mage shop: buy what _mage_shop_want found (common/guilds/mage/shopfetch.tin), then go back;
+#alias {.bbox_at_mshop}
+{
+    .gid_here {Harthearvorin's Shop};
+    #if {!$gid[here]}
+    {
+        .bbox_abort {this isn't the mage shop, nothing was bought};
+        #return;
+    };
+    #var bbox[state] box;
+    _mage_shop_buy;
+    #delay {bmshop_done} {.bbox_mshop_done} {4};
+};
+
+#alias {.bbox_mshop_done}
+{
+    #var gid[state] idle;
+    _mage_shop_gem_check;
+    #if {$bbox[manual]}
+    {
+        #var bbox[state] idle;
+        #var bbox[manual] 0;
+        .bbox_echo {done.};
+        #var bbox[kind] box;
+        #return;
+    };
+    .bbox_echo {bought, going back.};
+    .bbox_go_back;
 };
 
 #NOP -- At the bank: get a fresh coin count, then deposit everything above bbank[keep];
@@ -1740,6 +1792,12 @@
         };
         #NOP -- one trip at a time: full bags first, then full corpse storage (morgue.tin, amorgueon);
         #var bbox[want] {};
+        #NOP -- with no familiar, the gem or golem materials (amshopon, common/guilds/mage/shopfetch.tin);
+        #var mshop[why] {};
+        #if {"$bmshop_on" == "1" && "$guild" == "mage"}
+        {
+            _mage_shop_want;
+        };
         #NOP -- coins spilled on the floor (you can't carry more): the bank first, even with the bank trip off,;
         #NOP -- but not in party mode, where you stay with the party. The coins are picked up on the way back;
         #if {"$coins_spilled" == "1" && "$party_shelter_mode" != "1"}
@@ -1773,6 +1831,12 @@
                 #var bbox[want_why] {only $my[score][coins] coins on you};
             };
             #var bbox[want_where] {the bank};
+        };
+        #elseif {"$mshop[why]" != ""}
+        {
+            #var bbox[want] mshop;
+            #var bbox[want_why] {$mshop[why]};
+            #var bbox[want_where] {the mage shop};
         };
         #elseif {"$bmorgue_on" == "1"}
         {
@@ -1835,6 +1899,10 @@
         #if {"$bbox[want]" == "bank"}
         {
             #format bbank[last] {%T};
+        };
+        #if {"$bbox[want]" == "mshop"}
+        {
+            #format mshop[last] {%T};
         };
         .bbox_start {$bbox[want_why]};
         .bbox_zodiac_guard;

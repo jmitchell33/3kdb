@@ -838,6 +838,8 @@ Your strategies, mob kill actions and corpse actions are saved for each guild, s
 
 Mages don't need to set their familiar's or golem's name in their character file. 3kdb learns the familiar's full name from its `<famlink>` lines (the familiar check's hidden `fcome` gets one about 20 seconds after login) and the golem's from `<name> (<type> Golem) assists <you> in the fight!`, and saves both with your other settings. The names mark your familiar with `[familiar]` in room lists and keep your golem and familiar out of the room's mob list. A name still set in a character file does no harm, the one the game shows replaces it. `toggle familiar_check` (on by default) also brings back a familiar a teleport or linkdeath left behind, see the toggle table.
 
+With a familiar, the gem and golem materials come from `ffetch`. A failed fetch (the familiar is away) holds the next one until the familiar is back, or 10 minutes, and casts find familiar to bring it back. With no familiar at all, `toggle shop_fetch` buys them at the guild shop during a bot instead, see the toggle table.
+
 **Monk:**
 
 - `palm`: Palm
@@ -1228,6 +1230,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `rolm_runes` | on | Rod of Lordly Might: when a bot starts with the rod wielded, touches the angel rune for evil mobs or the demon rune for good ones. Does nothing without the rod or an attuned rune |
 | `rolm_runes_echo` | on | Rod of Lordly Might: says what rolm_runes did when a bot starts, like which rune it touched, that it was already set, or that no rod is wielded |
 | `rounds` | off | Counts your combat rounds and how many each guild level took, saved to logs/ every round. See rounds |
+| `shop_fetch` | off | Mages with no familiar (under guild level 8, or away and not coming back): during a bot, the gem under 90% or a golem summon with no materials pauses the bot, walks to the guild shop, buys them, walks back and resumes. With a familiar ffetch does it instead, so only one of the two ever runs. Without a bot it says what you need. At most one trip every 10 minutes, and none in the Chaos Sewers or inside Section Z |
 | `sound_bot` | off | Plays a sound (common/sounds/bot.wav) when a bot finishes and doesn't loop |
 | `sound_chat` | off | Plays a sound (common/sounds/chat.wav) for each channel line, like party, clan and guild |
 | `sound_tell` | off | Plays a sound (common/sounds/tell.wav) for tells in place of the terminal bell. Off: tells ring the bell as before |

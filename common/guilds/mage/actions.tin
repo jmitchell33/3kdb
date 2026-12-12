@@ -81,6 +81,7 @@
 #ACTION {^%* darts out of the room.$} {#var go_fetch 1} {1};
 #ACTION {^%* darts into the room.$} {
     #NOP -- When your familiar comes back, give it 2 rounds to update your stat lines before sending it out again if necessary;
+    #var _mfam_away 0;
     #delay 5 {#var go_fetch 0};
 } {1};
 
@@ -151,6 +152,7 @@
 #ACTION {^%* says: Woa, wtf?!  Where'd you go?$} {
     #undelay {mage_fetch_retry};
     #var go_fetch 0;
+    #var _mfam_away 0;
     #if {$_mfam_calling} {
         #line gag;
     };
@@ -171,9 +173,11 @@
 
 #NOP -- The familiar is not here for the fetch. go_fetch stays 1, so no gem or materials fetch is sent again;
 #NOP -- until the familiar is back (it shows in the room or answers find familiar) or 10 minutes have passed.;
-#NOP -- If find familiar can't bring it back, that is one fetch and one cast every 10 minutes, not every round;
+#NOP -- If find familiar can't bring it back, that is one fetch and one cast every 10 minutes, not every round.;
+#NOP -- _mfam_away stays 1 until the familiar is back, so toggle shop_fetch buys instead (shopfetch.tin);
 #ACTION {^There is no reason to 'ffetch' here.$} {
     #var go_fetch 1;
+    #var _mfam_away 1;
     #delay {mage_fetch_retry} {
         #var go_fetch 0;
     } {600};
@@ -218,7 +222,15 @@
     };
 } {5};
 
+#NOP -- With no familiar to fetch them, the golem materials are noted for toggle shop_fetch (shopfetch.tin);
+#alias {_mage_mat_need} {
+    #if {!$_mfam_ok || "$_mfam_away" == "1"} {
+        #var _mshop_mat 1;
+    };
+};
+
 #action {^You don't have any basic construction materials!$} {
+    _mage_mat_need;
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
         ffetch materials;
         #var ffetch_materials 0;
@@ -227,6 +239,7 @@
 } {2};
 
 #action {^The last of your Golem Materials has been used up.$} {
+    _mage_mat_need;
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
         ffetch materials;
         #var ffetch_materials 0;
@@ -235,6 +248,7 @@
 } {2};
 
 #action {You need some basic construction materials to create a golem.} {
+    _mage_mat_need;
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {ffetch materials};
 } {2};
 
