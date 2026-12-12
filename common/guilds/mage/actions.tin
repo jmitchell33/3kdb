@@ -147,7 +147,10 @@
     };
 };
 
+#NOP -- The familiar is back, so a fetch held back after a failed one can go again;
 #ACTION {^%* says: Woa, wtf?!  Where'd you go?$} {
+    #undelay {mage_fetch_retry};
+    #var go_fetch 0;
     #if {$_mfam_calling} {
         #line gag;
     };
@@ -159,10 +162,21 @@
     };
 } {1};
 
-#NOP -- The familiar is not here for the fetch. go_fetch goes back to 0 so the heartbeat fetches the gem;
-#NOP -- again once the familiar is back, before this it stayed at 1 and no gem was ever fetched again;
+#NOP -- find familiar can't call one right now, so the familiar stays away. Hidden like the other replies;
+#ACTION {^You must wait %* before you can summon another.$} {
+    #if {$_mfam_calling} {
+        #line gag;
+    };
+} {1};
+
+#NOP -- The familiar is not here for the fetch. go_fetch stays 1, so no gem or materials fetch is sent again;
+#NOP -- until the familiar is back (it shows in the room or answers find familiar) or 10 minutes have passed.;
+#NOP -- If find familiar can't bring it back, that is one fetch and one cast every 10 minutes, not every round;
 #ACTION {^There is no reason to 'ffetch' here.$} {
-    #var go_fetch 0;
+    #var go_fetch 1;
+    #delay {mage_fetch_retry} {
+        #var go_fetch 0;
+    } {600};
     _mage_familiar_call;
 } {1};
 
