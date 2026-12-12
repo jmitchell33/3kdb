@@ -359,7 +359,7 @@ Add words to search, or use `file`, `by <name>` or `since 2w`. `show` gives the 
 
 ### How do I walk somewhere?
 
-`speedruns` lists the places, and `go` walks you there:
+`speedruns` lists the places (`speedruns chaos` or `speedruns fan mob` to filter it), and `go` walks you there:
 
 ```text
 go shop

@@ -449,10 +449,18 @@ See where you can go:
 speedruns
 ```
 
-The list is long, so you can filter it by `shop`, `mob`, `area`, `eq`, `misc`, `clan` or `crafting`, or by any word from a speedrun's name or description (`speedruns vampires` finds `parisvampires`):
+The list is long, so you can filter it. The filters and the total are at the bottom of the list too.
+
+- By type: `shop`, `mob`, `area`, `eq`, `item`, `misc`, `clan` or `crafting`.
+- By realm: `chaos`, `fantasy`, `science`, `pinnacle` or `newbieland`. The realm comes from the area the map has for the speedrun's room, so guild and clan halls are left out.
+- By any word from a speedrun's name or description (`speedruns vampires` finds `parisvampires`).
+
+The first few letters of a filter are enough (`ch`, `fan`, `sci`, `sh`, `cl`), as long as no other filter starts the same way. You can mix them, and any word that isn't a filter is searched for:
 
 ```text
 speedruns shop
+speedruns fan mob
+speedruns ch smurf
 ```
 
 Walk there:
@@ -1794,7 +1802,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `setup_3kdb`: Recommended mud prefs and first-run 3kdb client setup.
 - `dblog`: recent 3kdb changes from GitHub, 10 at a time. dblog more, dblog all, dblog <words>, file, by, since, show <hash>, new. dblog help explains. Usage: `dblog [more|all|<count>|<words>|file <part>|by <name>|since <when>|show <hash>|new|help]`
 - `dung_reset`: announce dungeon resets. Usage: `dung_reset <mj/sz/aegis/dungeonname>`
-- `speedruns`: displays all available speedruns.
+- `speedruns`: displays all available speedruns, filtered by type, realm or any word.
 - `emotes`: lists the souls (tap, jc, acp, club and the guild ones) that make other 3kdb players do something for you, which guild answers, and the toggle they need on.
 - `ld`: go linkdead saving certain variable values.
 - `swt`: save variables and go linkdead on this character like ld, then log in to another one from the startup menu. Usage: `swt <character>`

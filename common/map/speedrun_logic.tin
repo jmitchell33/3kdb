@@ -69,51 +69,222 @@
     #echo {%s %s} {$sr_lead} {$sr_line};
 };
 
-#alias speedruns {
-    #var tmpFlag 1;
-    #var totalType 0;
-    #if {"%1" == ""} {
-        #var tmpFlag 0;
-        #echo {<ccf>  -------     CURRENT SPEEDRUNS (<fff>&speedruns_name[]<ccf>)   -------    <088>};
-        #echo {<fff>    Filters:  <ccf>shop  mob  area  eq  item  misc      <088>};
-        #echo {<ccf>                 clan crafting, or any word      <088>};
-        #echo {<ccf>  ---------------------------------------    <088>};
-        #echo {<ccf>     Name                      Description        <088>};
+#NOP -- The filters speedruns takes. A type is the second part of an .add_speedrun line.;
+#NOP -- A realm comes from the area the map has for the speedrun's room.;
+#list speedruns_types create {shop;mob;area;eq;item;misc;clan;crafting};
+#list speedruns_realms create {chaos;fantasy;science;pinnacle;newbieland};
 
-        #loop 1 &speedruns_name[] i {
-            format_speedrun {$speedruns_name[$i]} {$speedruns_desc[$i]};
-        };
-    } {
-        #format tmpType {%u} {%1};
-        #echo {<ccf>  -------        $tmpType SPEEDRUNS       -------    <088>};
-        #echo {<ccf>     Name                      Description        <088>};
-        #loop 1 &speedruns_type[] i {
-            #if {"%1" == "$speedruns_type[$i]"} {
-                #var tmpFlag 0;
-                format_speedrun {$speedruns_name[$i]} {$speedruns_desc[$i]};
-                #math totalType {$totalType + 1};
-            };
-        };
-        #if {$totalType == 0} {
-            #format tmpSearch {%l} {%0};
-            #loop 1 &speedruns_name[] i {
-                #format tmpLow {%l} {$speedruns_name[$i] $speedruns_desc[$i]};
-                #if {"$tmpLow" == "%*$tmpSearch%*"} {
-                    #var tmpFlag 0;
-                    format_speedrun {$speedruns_name[$i]} {$speedruns_desc[$i]};
-                    #math totalType {$totalType + 1};
-                };
-            };
-        };
-        #echo {\n<ccf>  Total of $totalType $tmpType speedruns returned.        <088>};
-        #echo {<ccf>  Use <dfc>go name<ccf> to run to that location.        <088>};
+#NOP -- .speedrun_filter <word>: leaves the type it stands for in speedrunPickType, or the realm in speedrunPickRealm.;
+#NOP -- The start of a filter's name is enough (ch for chaos, fan for fantasy), as long as no other filter starts the same way.;
+#alias .speedrun_filter
+{
+    #local sr_word {};
+    #local sr_k 0;
+    #local sr_hits 0;
+    #local sr_hit_type {};
+    #local sr_hit_realm {};
+    #var speedrunPickType {};
+    #var speedrunPickRealm {};
+    #format sr_word {%l} {%1};
+    #if {"$sr_word" == ""}
+    {
+        #return;
     };
-    #if {$tmpFlag} {
-        #echo {<ccf>  ---------------------------------------    <088>};
-        #echo {<ccf>  No matches found for <eed>%1<def>.    <088>};
-        #echo {<ccf>  Valid choices are <eed>shop, mob, area, eq, item, misc, clan, crafting<def>, or a word from the name or description.    <088>};
-        #echo {<ccf>  ---------------------------------------    <088>};
-    }
+    #list speedruns_types find {$sr_word} sr_k;
+    #if {$sr_k}
+    {
+        #var speedrunPickType {$sr_word};
+        #return;
+    };
+    #list speedruns_realms find {$sr_word} sr_k;
+    #if {$sr_k}
+    {
+        #var speedrunPickRealm {$sr_word};
+        #return;
+    };
+    #loop 1 &speedruns_types[] sr_k
+    {
+        #if {"$speedruns_types[$sr_k]" == "$sr_word%*"}
+        {
+            #math sr_hits {$sr_hits + 1};
+            #local sr_hit_type {$speedruns_types[$sr_k]};
+        };
+    };
+    #loop 1 &speedruns_realms[] sr_k
+    {
+        #if {"$speedruns_realms[$sr_k]" == "$sr_word%*"}
+        {
+            #math sr_hits {$sr_hits + 1};
+            #local sr_hit_realm {$speedruns_realms[$sr_k]};
+        };
+    };
+    #if {$sr_hits == 1}
+    {
+        #var speedrunPickType {$sr_hit_type};
+        #var speedrunPickRealm {$sr_hit_realm};
+    };
+};
+
+#NOP -- .speedrun_realm <vnum>: leaves the realm of that room in speedrunRealm, in lower case, empty when it isn't known.;
+#NOP -- Guild halls and clan halls have no realm.;
+#alias .speedrun_realm
+{
+    #local sr_k 0;
+    #var speedrunRealm {};
+    #var speedrunArea {};
+    #map at {%1}
+    {
+        #map get roomarea speedrunArea;
+    };
+    #if {"$speedrunArea" == ""}
+    {
+        #return;
+    };
+    #NOP -- Some rooms only have their realm's name as their area, like Chaos or Pinnacle.;
+    #NOP -- The crafting rooms are all in Pinnacle.;
+    #format speedrunRealm {%l} {$speedrunArea};
+    #if {"$speedrunRealm" == "crafting"}
+    {
+        #var speedrunRealm {pinnacle};
+        #return;
+    };
+    #list speedruns_realms find {$speedrunRealm} sr_k;
+    #if {$sr_k}
+    {
+        #return;
+    };
+    #var speedrunRealm {};
+    #if {!&adRealms}
+    {
+        #return;
+    };
+    .ad_map_key {$speedrunArea};
+    #if {"$adKey" == ""}
+    {
+        #return;
+    };
+    .ad_get {$adKey};
+    #format speedrunRealm {%l} {$adCur[realm]};
+};
+
+#NOP -- .speedrun_list <type> <realm> <words>: shows the speedruns that match all three, any of them can be empty.;
+#NOP -- Leaves how many it showed in speedrunCount.;
+#alias .speedrun_list
+{
+    #local sr_k 0;
+    #local sr_low {};
+    #var speedrunCount 0;
+    #loop 1 &speedruns_name[] sr_k
+    {
+        #if {"%1" != "" && "$speedruns_type[$sr_k]" != "%1"}
+        {
+            #continue;
+        };
+        #if {"%3" != ""}
+        {
+            #format sr_low {%l} {$speedruns_name[$sr_k] $speedruns_desc[$sr_k]};
+            #if {"$sr_low" != "%*%3%*"}
+            {
+                #continue;
+            };
+        };
+        #if {"%2" != ""}
+        {
+            .speedrun_realm {$speedruns_vnum[$sr_k]};
+            #if {"$speedrunRealm" != "%2"}
+            {
+                #continue;
+            };
+        };
+        format_speedrun {$speedruns_name[$sr_k]} {$speedruns_desc[$sr_k]};
+        #math speedrunCount {$speedrunCount + 1};
+    };
+};
+
+#NOP -- speedruns [filters] [words]: the list of places go can walk to, with the filters and how to use them at the bottom.;
+#alias speedruns
+{
+    #local sr_type {};
+    #local sr_realm {};
+    #local sr_search {};
+    #local sr_text {};
+    #local sr_words {};
+    #local sr_word {};
+    #local sr_k 0;
+    #local sr_title {};
+    #format sr_text {%l} {%0};
+    #replace sr_text { } {;};
+    #list sr_words create {$sr_text};
+    #loop 1 &sr_words[] sr_k
+    {
+        #local sr_word {$sr_words[$sr_k]};
+        #if {"$sr_word" == ""}
+        {
+            #continue;
+        };
+        .speedrun_filter {$sr_word};
+        #if {"$speedrunPickType" != "" && "$sr_type" == ""}
+        {
+            #local sr_type {$speedrunPickType};
+        };
+        #elseif {"$speedrunPickRealm" != "" && "$sr_realm" == ""}
+        {
+            #local sr_realm {$speedrunPickRealm};
+        };
+        #elseif {"$sr_search" == ""}
+        {
+            #local sr_search {$sr_word};
+        };
+        #else
+        {
+            #local sr_search {$sr_search $sr_word};
+        };
+    };
+    #if {"$sr_realm$sr_type" == ""}
+    {
+        #local sr_title {ALL};
+    };
+    #elseif {"$sr_realm" == "" || "$sr_type" == ""}
+    {
+        #format sr_title {%u} {$sr_realm$sr_type};
+    };
+    #else
+    {
+        #format sr_title {%u} {$sr_realm $sr_type};
+    };
+    #echo {<ccf>  -------     $sr_title SPEEDRUNS     -------    <088>};
+    #if {"$sr_search" != ""}
+    {
+        #echo {<ccf>     matching <fff>$sr_search<088>};
+    };
+    #echo {<ccf>     Name                      Description        <088>};
+    .speedrun_list {$sr_type} {$sr_realm} {$sr_search};
+    #NOP -- A word that was read as a filter but found nothing is searched for as a word instead.;
+    #if {$speedrunCount == 0 && "$sr_search" == "" && "%0" != ""}
+    {
+        #format sr_search {%l} {%0};
+        #local sr_type {};
+        #local sr_realm {};
+        .speedrun_list {} {} {$sr_search};
+    };
+    #echo {<ccf>  ---------------------------------------    <088>};
+    #if {$speedrunCount == 0}
+    {
+        #echo {<ccf>  No speedruns match <eed>%0<ccf>.    <088>};
+    };
+    #elseif {"%0" == ""}
+    {
+        #echo {<ccf>  <fff>$speedrunCount<ccf> speedruns.    <088>};
+    };
+    #else
+    {
+        #echo {<ccf>  <fff>$speedrunCount<ccf> of <fff>&speedruns_name[]<ccf> speedruns shown.    <088>};
+    };
+    #echo {<fff>    Types:   <ccf>shop  mob  area  eq  item  misc  clan  crafting    <088>};
+    #echo {<fff>    Realms:  <ccf>chaos  fantasy  science  pinnacle  newbieland    <088>};
+    #echo {<ccf>    A few letters are enough (<dfc>fan<ccf>, <dfc>sci<ccf>, <dfc>ch<ccf>, <dfc>sh<ccf>). Mix them and add words    <088>};
+    #echo {<ccf>    from a name or description: <dfc>speedruns fan mob<ccf>, <dfc>speedruns ch smurf    <088>};
+    #echo {<ccf>  Use <dfc>go name<ccf> to run to that location.        <088>};
 };
 
 #NOP -- This alias updates the record with the area name;
