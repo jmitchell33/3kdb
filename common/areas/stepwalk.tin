@@ -13,6 +13,7 @@
 #NOP --   Aegis Global: the mobs are aggressive. A mob that attacks is fought until the room is quiet again;
 #NOP --   before the next step, never walked past.;
 #NOP --   Mystic Seal: earth elementals step in the way of some moves until they are killed.;
+#NOP --   Mystic Seal Titan ruins: a titan bars the way up the path until it is killed.;
 #NOP --   Fallout Shelter core: Core Guards block the passages. The walk stops at each one for you to kill.;
 #NOP --   Temple of Drackonus blood pool: sharks swim into your path until they are killed.;
 #NOP --   Underwood Disease Testing Center: a patient pushes you out of the way in the halls until it is killed.;
@@ -27,6 +28,7 @@
 #NOP -- swalk_zone: the map area, the start room (empty when it can't be walked into), the room names (a regex,;
 #NOP -- empty for every room), out (1 to step on the way out too) and wait (1 to wait out every fight) of each zone;
 #NOP -- fast_go 1 in a zone makes go to a speedrun inside it a plain speedwalk;
+#NOP -- The area is a regex for the whole map area name, so one zone can take in a few areas (a | between them).;
 #NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first;
 #NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted;
 #var swalk_zone {
@@ -37,7 +39,7 @@
     {Chaos Sewers}{{area}{Chaotic Sewers}{start}{}{names}{}{out}{1}}
     {Carnegie Hall}{{area}{Carnegie Hall}{start}{2160}{names}{}{out}{0}}
     {Aegis}{{area}{Aegis Global}{start}{2476}{names}{}{out}{1}{wait}{1}{fast_go}{1}}
-    {Mystic Seal}{{area}{Mystic Seal}{start}{31754}{names}{}{out}{1}}
+    {Mystic Seal}{{area}{Mystic Seal|Mystic Seal - Ruins of the Mad Titan Lord}{start}{31754}{names}{}{out}{1}}
     {Fallout Core}{{area}{Fallout Shelter}{start}{3094}{names}{Core Passage|Core Alcove}{out}{0}{nokill}{1}}
     {Drackonus Pool}{{area}{Temple of Drackonus}{start}{26619}{names}{A blood pool}{out}{1}}
     {Underwood}{{area}{Underwood Disease Testing Center}{start}{712}{names}{}{out}{1}}
@@ -75,12 +77,14 @@
     #map get roomarea swz_area {%1};
     #map get roomname swz_name {%1};
     #foreach {*swalk_zone[]} {swz_one} {
-        #if {"$result" == "" && "$swz_area" != "" && "$swz_area" == "$swalk_zone[$swz_one][area]"} {
-            #if {"$swalk_zone[$swz_one][names]" == ""} {
-                #var result {$swz_one};
-            } {
-                #regex {$swz_name} {^{$swalk_zone[$swz_one][names]}} {
+        #if {"$result" == "" && "$swz_area" != ""} {
+            #regex {$swz_area} {^{$swalk_zone[$swz_one][area]}$} {
+                #if {"$swalk_zone[$swz_one][names]" == ""} {
                     #var result {$swz_one};
+                } {
+                    #regex {$swz_name} {^{$swalk_zone[$swz_one][names]}} {
+                        #var result {$swz_one};
+                    };
                 };
             };
         };
@@ -108,7 +112,11 @@
     #var swo_ok 0;
     #map get roomarea swo_area;
     #map get roomname swo_name;
-    #if {"$swo_area" == "$swalk[area]"} {
+    #var swo_in 0;
+    #regex {$swo_area} {^{$swalk[area]}$} {
+        #var swo_in 1;
+    };
+    #if {$swo_in == 1} {
         #if {"@swalk_exits{$swo_name}" != ""} {
             #if {"@swalk_exits{$swo_name}" == "@swalk_exits{$room_short}"} {
                 #var swo_ok 1;

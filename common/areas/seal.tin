@@ -5,7 +5,8 @@
 #NOP -- A shield guards the matrix in the seal room. Once it is down it stays down for a while, and touch matrix;
 #NOP -- takes you in. To take it down, say zinfandel in Lally's Pub so Marcus walks to Arlane at the seal,;
 #NOP -- then say incantation at the seal. They open the matrix, touch it and vanish.;
-#NOP -- The rides arrive at You reach out and touch the matrix, so either way the walk goes on from there.;
+#NOP -- The rides arrive when touch matrix takes you in, and the walk goes on from there.;
+#NOP -- The matrix can also know you and let you through the shield, which counts as arriving too.;
 #var seal_marcus_wait 0;
 
 #NOP -- The seal_matrix ride boards with this when the walk starts in the seal room itself.;
@@ -29,8 +30,8 @@
         #return;
     };
     #var seal_marcus 0;
-    #foreach {$room[items][%*]} {seal_it} {
-        #regexp {$seal_it} {Marcus} {
+    #foreach {$room[mobs][%*]} {seal_it} {
+        #regexp {$seal_it[name]} {Marcus} {
             #var seal_marcus 1;
         };
     };
@@ -70,6 +71,9 @@
 #alias {.seal_enter} {
     #class {seal_enter_wait} {kill};
     #var seal_marcus_wait 0;
+    #if {"$seal_glanced" == ""} {
+        #var seal_glanced 0;
+    };
     #NOP -- The ride boards as soon as the walk is sent, so this waits until the fissure is really here.;
     #if {!@ride_waiting{}} {
         #return;
@@ -79,12 +83,20 @@
         #var seal_here 1;
     };
     #if {$seal_here == 0} {
+        #var seal_glanced 0;
         #delay {seal_enter} {.seal_enter} {0.5};
         #return;
     };
+    #NOP -- The room name shows before the mobs in it, so glance once and look at the mobs after that.;
+    #if {$seal_glanced == 0} {
+        #var seal_glanced 1;
+        #send {glance};
+        #delay {seal_enter} {.seal_enter} {1};
+        #return;
+    };
     #var seal_elemental 0;
-    #foreach {$room[items][%*]} {seal_it} {
-        #regexp {$seal_it} {Earth elemental} {
+    #foreach {$room[mobs][%*]} {seal_it} {
+        #regexp {$seal_it[name]} {Earth elemental} {
             #var seal_elemental 1;
         };
     };
@@ -104,6 +116,7 @@
         #send {kill elemental};
         #return;
     };
+    #var seal_glanced 0;
     #send {n};
     .seal_open;
 };

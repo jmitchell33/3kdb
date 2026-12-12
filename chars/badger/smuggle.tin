@@ -194,7 +194,32 @@
     #class {char_smuggle_art} {open};
     #line substitute variables {#action {^{(?i)((?:(?:a|an|the) )?(?:$artifactNames)(?: [(<\[][^:]*)?): Ok[.]$}} {.smug_artifact {%%2} {ok}} {1}};
     #line substitute variables {#action {^{(?i)((?:(?:a|an|the) )?(?:$artifactNames)(?: [(<\[][^:]*)?): Taken\.$}} {.smug_artifact {%%2} {taken}} {1}};
+    #NOP -- The artifact watch gets an artifact by its key (get sash), and then the game says "sash: Taken.";
+    #NOP -- So the keys and their last words are matched too, and the name comes from the artifact just seen.;
+    #var smug_art_keys {};
+    #foreach {*artifactTable[]} {smug_ix} {
+        #var smug_one {$artifactTable[$smug_ix][key]};
+        #if {"$smug_one" != ""} {
+            #local smug_words {$smug_one};
+            #list smug_words explode { };
+            #if {"$smug_art_keys" == ""} {
+                #var smug_art_keys {$smug_one|$smug_words[-1]};
+            } {
+                #var smug_art_keys {$smug_art_keys|$smug_one|$smug_words[-1]};
+            };
+        };
+    };
+    #if {"$smug_art_keys" != ""} {
+        #line substitute variables {#action {^{(?i)(?:$smug_art_keys)}: Taken.$} {.smug_artifact_key} {1}};
+    };
     #class {char_smuggle_art} {close};
+};
+
+#NOP -- A key pickup only counts when the artifact watch just saw an artifact and sent the get for it.;
+#alias {.smug_artifact_key} {
+    #if {"$artifactName" != "" && "$artifactLastSeen" == "$artifactName"} {
+        .smug_artifact {$artifactName} {taken};
+    };
 };
 
 #alias {.smug_artifact} {
