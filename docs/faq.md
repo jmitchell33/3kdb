@@ -359,7 +359,7 @@ Add words to search, or use `file`, `by <name>` or `since 2w`. `show` gives the 
 
 ### How do I walk somewhere?
 
-`speedruns` lists the places, and `go` walks you there:
+`speedruns` lists the places (`speedruns chaos` or `speedruns fan mob` to filter it), and `go` walks you there:
 
 ```text
 go shop
@@ -421,7 +421,7 @@ Type `qq` to turn it on or off. Turn it off to select text normally.
 
 ### How do I change colours?
 
-`themes` lists them, and `theme <name>` switches. You may need to run `ld` and log back in to see all of it.
+`themes` lists them, and `theme <name>` switches. The themes are `default`, `bright`, `halloween`, `ocean`, `forest`, `ember` and `mono`. Your choice is saved for each character and stays after `ld`. You may need to run `ld` and log back in to see all of it.
 
 ```text
 theme bright
@@ -439,7 +439,11 @@ Type `caption` to see what's on the panel and what you can add, then `caption+ <
 
 ### How do I make the chat window bigger?
 
-Type `toggle halfchat` and the chat window takes the top half of the screen, with game text in the bottom half. For even more, `toggle bigchat` stretches it down to just above the HP bars and hides game text. That's still logged and kept in your scrollback, so type it again to go back and see what came in. See [Bigger chat window](manual.md#bigger-chat-window). See [Bigger chat window](manual.md#bigger-chat-window).
+Type `toggle halfchat` and the chat window takes the top half of the screen, with game text in the bottom half. For even more, `toggle bigchat` stretches it down to just above the HP bars and hides game text. That's still logged and kept in your scrollback, so type it again to go back and see what came in. See [Bigger chat window](manual.md#bigger-chat-window).
+
+### How do I hide the chat window?
+
+Type `hidechat`. Chat is still logged and the TELLS / PARTY / CLAN / GUILD / HM header still shows at the top (`toggle hidechat_header` hides that too). `hideticker` hides the Idle/Deadman box under it, and deadman keeps working. `showchat` and `showticker` bring them back. See [Hide the chat window](manual.md#hide-the-chat-window).
 
 ### How do I hide combat spam?
 

@@ -50,7 +50,29 @@
 };
 
 #NOP Room Short with Exits;
+#NOP -- common/room.tin runs this at the prompt after each room while mapping is on;
+#NOP -- The name comes from the room line (room_short) and the description from room[long], both read before the prompt;
+#NOP -- A timer used to set the name later, and on a fast walk that gave rooms the name of the room before them;
 #alias .map_create_exits {
+	.map_game_name;
+	#map get roomvnum mapc_vnum;
+	#map get roomname mapc_name;
+	#map get roomdesc mapc_desc;
+	#map get roomarea mapc_area;
+	#format mapc_desc {%p} {$mapc_desc};
+	#var mapc_long {};
+	#if {"$room_long_fresh" == "1"} {#format mapc_long {%p} {$room[long]}};
+	#NOP -- A map room named differently from the game's room is renamed when its description matches this room;
+	#NOP -- When the description doesn't match either, the map is a room off and nothing is written to it;
+	#if {"$mapc_name" != "" && "$map_game_base" != "" && "@findhere_base{$mapc_name}" != "$map_game_base"} {
+		#if {"$mapc_long" != "" && "$mapc_desc" == "$mapc_long"} {
+			#map set roomname {$map_game_name};
+			#echo {<fca>Map: room $mapc_vnum was named $mapc_name, renamed to $map_game_name.<088>};
+		} {
+			#echo {<faa>Map: room $mapc_vnum is $mapc_name but the game shows $map_game_name. The map may be a room off, so nothing was written. findhere puts it right.<088>};
+			#return;
+		};
+	};
 	#replace room[exits] {,} {;};
 	#replace room[exits] {~} {;};
 	#foreach {$room[exits]} {eachexit} {#map dig $eachexit};
@@ -63,23 +85,32 @@
 			};
 		};
 	};
-	#NOP -- This comes from MIP, so set a check that the MIP room name has updated;
-	#NOP -- The flag is cleared even if the room already has a name, or it stays set and the next new room;
-	#NOP -- entered gets this room's name;
-	#ticker update_room_name {
-		#if $mip_room_name {
-			#if {$roomname_len == 0} {
-				#map set roomname {$room[name]};
-			};
-			#var mip_room_name 0;
-		};
-	} {.5};
-	#if {$roomarea_len == 0} {
+	#if {"$mapc_name" == "" && "$map_game_name" != ""} {
+		#map set roomname {$map_game_name};
+	};
+	#NOP -- A room saved with its name but without the exits gets the exits the game shows;
+	#if {"$mapc_name" != "" && "$mapc_name" != "%*)" && "$map_game_name" == "%*)" && "@findhere_base{$mapc_name}" == "$map_game_base"} {
+		#map set roomname {$map_game_name};
+	};
+	#if {"$mapc_area" == ""} {
 		.map_set_area;
 	};
-	#if {$roomdesc_len == 0} {
+	#if {"$mapc_desc" == "" && "$mapc_long" != ""} {
 		#map set roomdesc {$room[long]};
 	};
+};
+
+#NOP -- .map_game_name sets map_game_name to the room line the game just showed, without its -R-_ markers and padding;
+#NOP -- That is the whole "Name (exits)" the map stores, and map_game_base is the name alone;
+#NOP -- A long exit list can come cut off with no closing bracket, and then MIP's room[name] is used when there is one;
+#alias .map_game_name {
+	#var map_game_name {$room_short};
+	#replace map_game_name {-R-_} {};
+	#format map_game_name {%p} {$map_game_name};
+	#if {"$map_game_name" != "%*)" && &{room[name]}} {
+		#format map_game_name {%p} {$room[name]};
+	};
+	#var map_game_base {@findhere_base{$map_game_name}};
 };
 
 #NOP -- .map_set_area: give the map room the area you're in. A bot file sets area inside its bot class, so;
@@ -341,7 +372,14 @@
 	#map list {} {} {} {} {%i%*%0%*};
 }
 
+#NOP -- mapon asks the game for your brief setting first, and mapoff puts it back the same way;
+#NOP -- findhere.tin's brief action keeps the answer in map_brief while map_brief_ask is on;
 #alias {mapon} {
+	#if {"$mapping" != "on"} {
+		#var map_brief {};
+		#var map_brief_ask 1;
+		#send !brief;
+	};
 	#send !brief off yes;
 	#map flag static off;
 	#var mapstatic 1;
@@ -351,7 +389,13 @@
 #alias {.map_restore_static_if_not_mapping} {#if {"$mapping" != "on"} {#map flag static on};};
 
 #alias {mapoff}{
-	#send !brief on yes;
+	#var map_brief_ask 0;
+	#if {"$map_brief" == ""} {
+		#send !brief on yes;
+	} {
+		#send !brief $map_brief;
+	};
+	#var map_brief {};
 	#map flag static on;
 	#unvar mapstatic;
 	#unvar mapping;

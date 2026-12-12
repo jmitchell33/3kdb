@@ -133,7 +133,8 @@
         #var my[necromancer][skullfire] 0;
         #var my[necromancer][unholy_ground] 0;
         #math my[necromancer][repower][total] {$my[necromancer][repower][total] + 1};
-        #send {!repower};
+        #NOP -- After the game's own repower messages, so the hidden list (.repower_quiet) can't take their tell line;
+        #delay {repower_send} {.repower_send} {2};
     };
 } {2};
 #action {The powerful force of your beastly nature wells a great power within and} {
@@ -199,8 +200,40 @@
     #delay 1 {
         #unaction {-> %* - %*};
         #unaction {'Soulbound' essences  - You have %w souls bound with your own};
+        #NOP -- The list is in by now, so a repower you type next shows;
+        #class {repower_quiet} {kill};
+        #undelay {repower_quiet};
     };
 } {2};
+
+#NOP -- .repower_send: the repower 3kdb sends itself, at login, after a repower and when a soulbind breaks. It reads;
+#NOP -- which repower powers are ready for the hpbar and strategies. toggle repower_check off: never sent.;
+#NOP -- toggle hide_repower: the list is hidden. A repower you type yourself always shows;
+#alias {.repower_send} {
+    #if {"$toggles[repower_check]" != "0"} {
+        #if {"$toggles[hide_repower]" != "0"} {
+            .repower_quiet;
+        };
+        #send {!repower};
+    };
+};
+
+#NOP -- .repower_quiet: hide the next repower list, its top line and every -> and <*> line under it, however many;
+#NOP -- powers you have. A familiar can pass the list on as "<familiar> tells you:" with nothing after it, then the;
+#NOP -- list indented, then blank lines. That empty tell line is hidden too, whatever the familiar's name. A tell;
+#NOP -- from a player always has text after the colon, so it still shows. These are #gag, so the actions above;
+#NOP -- still read the list. They go 1 second after the top line, or after 15 seconds if no list comes;
+#alias {.repower_quiet} {
+    #class {repower_quiet} {kill};
+    #class {repower_quiet} {open};
+    #gag {{^\s*Your repower-restricted abilities are listed below }};
+    #gag {{^\s*-> \S.*\s-\s+\S}};
+    #gag {{^\s*<\*> }};
+    #gag {{^\S.* tells you:\s*$}};
+    #gag {{^\s*$}};
+    #class {repower_quiet} {close};
+    #delay {repower_quiet} {#class {repower_quiet} {kill}} {15};
+};
 
 #NOP -- General Necro Power Tracking;
 #action {You scream with the power of the netherworld and thrust your hands toward} {
@@ -252,7 +285,7 @@
 } {2};
 
 #action {In a bright crimson flash, the soulbind is broken!} {
-    #send {!repower};
+    .repower_send;
 } {2}
 
 #NOP -- Tracking Lich abilities (bloodarc/conjure undead);
@@ -365,8 +398,9 @@
 #act {A waning crescent moon hangs in the dark sky.} {#var my[necromancer][moon]};
 
 #NOP --------------------------------------- NECROMANCER SUPPORT ACTIONS  ------------------------------------------;
+#NOP -- low5 soul, toggle emote_graft;
 #ACTION {^%w gives you a low-five!} {
-    #if !$idle_flag {
+    #if {!$idle_flag && "$toggles[emote_graft]" != "0"} {
         #format {lower} {%l} {%1};
         daemon graft $lower;
         #if {&dgraft[] > 0} {
@@ -399,22 +433,25 @@
     };
 } {2};
 
+#NOP -- blaw soul, toggle emote_preserve;
 #ACTION {^%w goes 'Breakin the law! Breakin the law!' at you.} {
-    #if !$idle_flag {
+    #if {!$idle_flag && "$toggles[emote_preserve]" != "0"} {
         qtrance preserve remains>50;
         qtrance preserve remains>50;
     };
 } {6};
 
+#NOP -- brandish soul, toggle emote_rapture;
 #ACTION {^%w brandishes his weapon before you.$} {
-    #if !$idle_flag {
+    #if {!$idle_flag && "$toggles[emote_rapture]" != "0"} {
         #format {lower} {%l} {%1};
         rapture $lower;
     };
 } {2}
 
+#NOP -- A graft from low5 wore off, graft them again. Off with emote_graft too;
 #ACTION {You see a shadowy form escape from %w and disappear!} {
-    #if !$idle_flag {
+    #if {!$idle_flag && "$toggles[emote_graft]" != "0"} {
         #format {lower} {%l} {%1};
         #if {&dgraft[] > 0} {
             #var tmpIndex 0;
@@ -471,6 +508,27 @@
     #echo {<cfa>9 Your goal draws closer than you realize<088>};
     #echo {<fca>10 There remains but only a few steps in your quest<088>};
     #echo {<feb>11 You are ready to ascend in the ranks of the Ordained<088>};
+    #var necro_runes_wait 1;
+    #delay {necro_runes_wait} {#var necro_runes_wait 0} {3};
+} {2};
+
+#NOP -- The start of each tier message, in order, so the line after the runes can be read as a number;
+#list necro_tier_msg_start create {The path before you is a long and hard one} {The path before you is a long one} {A long road remains before you} {A portion complete} {More remains of your path} {The end of your journey is not yet in sight} {The road before you is long} {The end draws near} {Your goal draws closer} {There remains but only a few steps} {You are ready to ascend};
+
+#NOP -- The game's own line after the runes is your tier message with your name on the end. Only that;
+#NOP -- line is read, while necro_runes_wait is on. The round tracker counts rounds for each message;
+#action {^{The path before you is a long and hard one|The path before you is a long one|A long road remains before you|A portion complete|More remains of your path|The end of your journey is not yet in sight|The road before you is long|The end draws near|Your goal draws closer|There remains but only a few steps|You are ready to ascend}%*$} {
+    #if {"$necro_runes_wait" != "1"}
+    {
+        #return;
+    };
+    #var necro_runes_wait 0;
+    #undelay {necro_runes_wait};
+    #list necro_tier_msg_start find {%1} necro_tier_msg_num;
+    #if {$necro_tier_msg_num > 0}
+    {
+        .roundlog_tier_msg $necro_tier_msg_num;
+    };
 } {2};
 
 #NOP -- Drinking the chalice makes you a tier (score's Circle: line then shows I, II...). The round;

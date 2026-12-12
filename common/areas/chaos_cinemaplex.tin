@@ -1,153 +1,175 @@
 #class {chaos_cinemaplex} {kill};
 #class {chaos_cinemaplex} {open};
 
-#NOP -- Hotel Transylvania ticket. The usher in the Chaos Cinemaplex lobby (map room 1837) only lets you east into the hotel with a ticket.;
-#NOP -- The booth one room south (1836) sells it with buy 5 for 75 coins.;
-#NOP -- The game won't sell a second ticket to someone who has one, so buying every time costs nothing extra.;
-#NOP -- The map runs .hotel_door for the lobby's east exit, so every walk in goes through it (go hotel, the hoteltrans bots, a walk back after a trip, or e typed in the lobby).;
-#NOP -- A speedwalk sends every move at once, so .hotel_door keeps the rest of the walk, stops it there, steps back to the booth and buys.;
+#NOP -- Movie tickets. Every theatre in the Chaos Cinemaplex has an usher who only lets you in with a ticket for that movie.;
+#NOP -- The booth at the Theatre front entrance (map room 1836) sells them for 75 coins each with buy <number>, the number on its sign.;
+#NOP -- Downstairs from the lobby (1837): Pulp Fiction north, Anchorman west, Hotel Transylvania east.;
+#NOP -- Upstairs (2nd Floor Lobby 17802): Nightmare on Elm Street III south, Terror in the Aisles IV north.;
+#NOP -- The game won't sell a second ticket for a show you already have one for, so buying every time costs nothing extra.;
+#NOP -- The map runs .movie_door <number> for each of those doors, so every walk in goes through it (go, a bot start, a walk back after a trip, or the move typed in the lobby).;
+#NOP -- A speedwalk sends every move at once, so .movie_door keeps the rest of the walk, stops it there, steps back to the booth and buys.;
 #NOP -- Once the booth answers it goes in and runs the rest of the walk.;
 #NOP -- With no coins on you it walks to the bank first, withdraws 75 and comes back to buy.;
 #NOP -- A bot start waiting on the walk waits for this too;
-#var hotel_door[state] {};
+#var movie_door[state] {};
+#var movie_door[num] 0;
 
-#alias {.hotel_door}
+#NOP -- Each ticket number: the movie, the door it is behind and 1 when that door is upstairs;
+#var movie_door_info {
+    {1}{{name}{Nightmare on Elm Street III}{dir}{s}{upstairs}{1}}
+    {2}{{name}{Terror in the Aisles IV}{dir}{n}{upstairs}{1}}
+    {3}{{name}{Pulp Fiction}{dir}{n}{upstairs}{0}}
+    {4}{{name}{Anchorman}{dir}{w}{upstairs}{0}}
+    {5}{{name}{Hotel Transylvania}{dir}{e}{upstairs}{0}}
+};
+
+#alias {.movie_door}
 {
-    #if {"$hotel_door[state]" == "in"}
+    #if {"$movie_door[state]" == "in" && "$movie_door[num]" == "%1"}
     {
         #NOP -- The ticket was just bought, so go on in;
-        #var hotel_door[state] {};
-        e;
+        #var movie_door[state] {};
+        $movie_door_info[%1][dir];
     };
     #else
     {
-        .hotel_door_hold;
+        .movie_door_hold {%1};
     };
 };
 
 #NOP -- Keep the moves after the door, stop the walk, and hold a bot start that is waiting for it;
-#alias {.hotel_door_hold}
+#alias {.movie_door_hold}
 {
-    #var hotel_door[rest] {};
-    #line quiet {#path get position hotel_door[pos]};
-    #line quiet {#path get length hotel_door[len]};
-    #if {$hotel_door[len] > 0 && $hotel_door[pos] <= $hotel_door[len]}
+    #var movie_door[num] {%1};
+    #var movie_door[name] {$movie_door_info[%1][name]};
+    #var movie_door[rest] {};
+    #line quiet {#path get position movie_door[pos]};
+    #line quiet {#path get length movie_door[len]};
+    #if {$movie_door[len] > 0 && $movie_door[pos] <= $movie_door[len]}
     {
-        #line quiet {#path save forward hotel_door[path]};
-        #list hotel_door_steps create {$hotel_door[path]};
-        #loop {$hotel_door[pos]} {$hotel_door[len]} {hotel_door_i}
+        #line quiet {#path save forward movie_door[path]};
+        #list movie_door_steps create {$movie_door[path]};
+        #loop {$movie_door[pos]} {$movie_door[len]} {movie_door_i}
         {
-            #var hotel_door[rest] {$hotel_door[rest]$hotel_door_steps[$hotel_door_i];};
+            #var movie_door[rest] {$movie_door[rest]$movie_door_steps[$movie_door_i];};
         };
         #line quiet {#path destroy};
     };
-    #var hotel_door[bot] {};
+    #var movie_door[bot] {};
     #line quiet {#info tickers save};
-    #foreach {*info[TICKERS][]} {hotel_door_i}
+    #foreach {*info[TICKERS][]} {movie_door_i}
     {
-        #if {"$info[TICKERS][$hotel_door_i][arg1]" == "bot_start"}
+        #if {"$info[TICKERS][$movie_door_i][arg1]" == "bot_start"}
         {
-            #var hotel_door[bot] {$info[TICKERS][$hotel_door_i][arg2]};
+            #var movie_door[bot] {$info[TICKERS][$movie_door_i][arg2]};
         };
     };
-    #if {"$hotel_door[bot]" != ""}
+    #if {"$movie_door[bot]" != ""}
     {
         #undelay {bot_start};
     };
-    #var hotel_door[state] {buying};
-    #var hotel_door[bank] 0;
+    #var movie_door[state] {buying};
+    #var movie_door[bank] 0;
+    #if {"$movie_door_info[%1][upstairs]" == "1"}
+    {
+        d;
+    };
     s;
-    buy 5;
-    #NOP -- The map moves on to the castle when this exit is done, so put it back at the booth after;
+    buy %1;
+    #NOP -- The map moves on into the theatre when this exit is done, so put it back at the booth after;
     #delay {0} {#map goto 1836};
-    #delay {hotel_door_timeout} {.hotel_door_giveup {the booth never answered}} {20};
+    #delay {movie_door_timeout} {.movie_door_giveup {the booth never answered}} {20};
 };
 
 #NOP -- The booth sold a ticket, or you already have one: go in and finish the walk;
 #action {^The ticket seller takes your money through the slot in the window} {
-    #if {"$hotel_door[state]" == "buying"}
+    #if {"$movie_door[state]" == "buying"}
     {
-        .hotel_door_go;
+        .movie_door_go;
     };
 };
 #action {^You already have a ticket for that show.$} {
-    #if {"$hotel_door[state]" == "buying"}
+    #if {"$movie_door[state]" == "buying"}
     {
-        .hotel_door_go;
+        .movie_door_go;
     };
 };
 
-#alias {.hotel_door_go}
+#alias {.movie_door_go}
 {
-    #undelay {hotel_door_timeout};
+    #undelay {movie_door_timeout};
     #map goto 1836;
-    #var hotel_door[state] {in};
+    #var movie_door[state] {in};
     theatre;
-    e;
-    #foreach {$hotel_door[rest]} {hotel_door_step}
+    #if {"$movie_door_info[$movie_door[num]][upstairs]" == "1"}
     {
-        $hotel_door_step;
+        u;
     };
-    #var hotel_door[rest] {};
-    .hotel_door_bot_restart;
+    $movie_door_info[$movie_door[num]][dir];
+    #foreach {$movie_door[rest]} {movie_door_step}
+    {
+        $movie_door_step;
+    };
+    #var movie_door[rest] {};
+    .movie_door_bot_restart;
 };
 
 #NOP -- No coins on you: walk to the bank, withdraw the ticket's price, come back and buy again. Only once;
 #action {^It costs 75 coins to buy a ticket.$} {
-    #if {"$hotel_door[state]" == "buying"}
+    #if {"$movie_door[state]" == "buying"}
     {
-        #if {$hotel_door[bank]}
+        #if {$movie_door[bank]}
         {
-            .hotel_door_giveup {still no coins after the bank};
+            .movie_door_giveup {still no coins after the bank};
         };
         #else
         {
-            #var hotel_door[bank] 1;
-            #echo {<cfc>No coins for the Hotel Transylvania ticket, getting 75 from the bank.<088>};
-            #undelay {hotel_door_timeout};
+            #var movie_door[bank] 1;
+            #echo {<cfc>No coins for the $movie_door[name] ticket, getting 75 from the bank.<088>};
+            #undelay {movie_door_timeout};
             #map goto 1836;
             #map run 7;
             withdraw 75;
             #map run 1836;
-            buy 5;
-            #delay {hotel_door_timeout} {.hotel_door_giveup {the booth never answered}} {60};
+            buy $movie_door[num];
+            #delay {movie_door_timeout} {.movie_door_giveup {the booth never answered}} {60};
         };
     };
 };
 
-#NOP -- .hotel_door_giveup <why>: stop at the booth. The walk is dropped, and so is a bot start that waited;
-#alias {.hotel_door_giveup}
+#NOP -- .movie_door_giveup <why>: stop at the booth. The walk is dropped, and so is a bot start that waited;
+#alias {.movie_door_giveup}
 {
-    #undelay {hotel_door_timeout};
-    #var hotel_door[state] {};
-    #var hotel_door[rest] {};
-    #var hotel_door[bot] {};
-    #echo {<faa>No Hotel Transylvania ticket (%1). Get 75 coins, then walk in again and the booth buys it.<088>};
+    #undelay {movie_door_timeout};
+    #var movie_door[state] {};
+    #var movie_door[rest] {};
+    #var movie_door[bot] {};
+    #echo {<faa>No $movie_door[name] ticket (%1). Get 75 coins, then walk in again and the booth buys it.<088>};
 };
 
 #NOP -- Start the bot that was waiting for the walk, as the + start does;
-#alias {.hotel_door_bot_restart}
+#alias {.movie_door_bot_restart}
 {
-    #if {"$hotel_door[bot]" != ""}
+    #if {"$movie_door[bot]" != ""}
     {
-        #line substitute variables #delay {bot_start} {$hotel_door[bot]} {4};
-        #var hotel_door[bot] {};
+        #line substitute variables #delay {bot_start} {$movie_door[bot]} {4};
+        #var movie_door[bot] {};
     };
 };
 
-#NOP -- Turned away anyway: a walk that didn't go through .hotel_door because the map wasn't in the lobby.;
+#NOP -- Turned away anyway: a walk that didn't go through .movie_door because the map wasn't in the lobby.;
 #NOP -- Its later moves were already sent, so a bot start waiting for it is cancelled and a running bot pauses.;
-#NOP -- findhere then puts the map back where you are;
-#action {^The movie usher asks for your movie ticket.} {.hotel_door_blocked} {2};
-#alias {.hotel_door_blocked}
+#NOP -- findhere then puts the map back where you are. The usher says the same first words when you show a ticket, so only the refusal counts;
+#action {^The movie usher asks for your movie ticket.%sWhen you fail to come up with} {.movie_door_blocked} {2};
+#alias {.movie_door_blocked}
 {
-    #echo {<faa>The usher wants a Hotel Transylvania ticket. Carry 75 coins and walk in again, the booth buys it.<088>};
+    #echo {<faa>The usher wants a ticket for that movie. Carry 75 coins and walk in again, the booth buys it.<088>};
     #undelay {bot_start};
     #if {"$bot[active]" == "1" && "$bot[paused]" != "1"}
     {
         .pause;
     };
-    #delay {hotel_door_find} {findhere} {2};
+    #delay {movie_door_find} {findhere} {2};
 };
 
 #class {chaos_cinemaplex} {close};

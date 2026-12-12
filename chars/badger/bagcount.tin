@@ -4,13 +4,22 @@
 #NOP -- bagcount: count your bags and run bagset with the total. Bags are the Chaos Mall shopping bags,;
 #NOP -- the Bags of Honey Nut Clusters and the Celestial Satchel of Balance, which answers to bag too. With;
 #NOP -- the satchel it is dropped, picked up and kept again first. The satchel alone counts as no bags.;
-#NOP -- Runs on its own 10 seconds after login (tickers.tin), abagsoff turns that off. Sends the game's;
-#NOP -- own i, so the i alias extras don't run;
+#NOP -- Sends the game's own i, so the i alias extras don't run. bagcount quiet hides the listing;
 #alias {bagcount} {
     #if {"$incombat" == "1"} {
-        #delay {bags_count} {bagcount} {10};
-        #return;
+        #delay {bags_count} {bagcount %0} {10};
+    } {
+        .bagcount_watch;
+        #if {"%1" == "quiet"} {
+            .inv_quiet;
+        };
+        #send {i};
+        #delay {bags_count} {.bagcount_done} {3};
     };
+};
+
+#NOP -- .bagcount_watch: count the bag lines of the next inventory listing, until .bagcount_done;
+#alias {.bagcount_watch} {
     #var bagc[total] 0;
     #var bagc[satchel] 0;
     #NOP -- Matches both inventory styles: " *Bag of Honey Nut Clusters" (necromancer) and;
@@ -23,16 +32,44 @@
             #var bagc_n 1;
         };
         #math bagc[total] {$bagc[total] + $bagc_n};
-        #regex {%%4} {Satchel} {#var bagc[satchel] 1};
+        #NOP -- This takes the satchel line before common's action can, so it sets inventory[satchel] (toggle eat_pride) too;
+        #regex {%%4} {Satchel} {
+            #var bagc[satchel] 1;
+            #var inventory[satchel] 1;
+        };
     } {1};
     #NOP -- In a shop, i is the sell list, one row each: "5  : *Bag of Honey Nut Clusters   keeping";
     #action {^{\d+}{\s+}: {\*}{a Chaos Mall shopping bag|Bag of Honey Nut Clusters|Celestial Satchel of Balance}{\s+}{keeping|\d+}{\s*}$} {
         #math bagc[total] {$bagc[total] + 1};
-        #regex {%%4} {Satchel} {#var bagc[satchel] 1};
+        #NOP -- This takes the satchel line before common's action can, so it sets inventory[satchel] (toggle eat_pride) too;
+        #regex {%%4} {Satchel} {
+            #var bagc[satchel] 1;
+            #var inventory[satchel] 1;
+        };
     } {1};
     #class {bagcount_list} {close};
-    #send {i};
-    #delay {bags_count} {.bagcount_done} {3};
+};
+
+#NOP -- At login (tickers.tin) the bags are counted from the hidden login i (toggle login_inventory, common/config.tin).;
+#NOP -- inv_quiet_seen is when that listing came in (common/aliases.tin). With the toggle off there was none, so;
+#NOP -- bagcount sends its own i, hidden too unless toggle hide_login_inventory is off;
+#alias {.bagcount_login} {
+    #format bagc_now {%T};
+    #if {&{inv_quiet_seen}} {
+        #math bagc_age {$bagc_now - $inv_quiet_seen};
+    } {
+        #var bagc_age 999;
+    };
+    #if {$bagc_age <= 15} {
+        .bagcount_done;
+    } {
+        #class {bagcount_list} {kill};
+        #if {"$toggles[hide_login_inventory]" != "0"} {
+            bagcount quiet;
+        } {
+            bagcount;
+        };
+    };
 };
 
 #alias {.bagcount_done} {

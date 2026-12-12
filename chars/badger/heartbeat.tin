@@ -695,7 +695,7 @@
     #NOP -- treasure room out of combat: the mimic is dead (or no chest opened yet) and the stepper takes you out, shelter once outside;
     #NOP -- anywhere else _zodiac_hold holds the steppers' portal/rift entry and exit while sheltered, _zodiac_replay sends them once we're back;
     #var shelter_defer 0;
-    #if {("$tmp_shelter_vnum" == "53914" || "$tmp_shelter_vnum" == "54572") && !$incombat}
+    #if {("$tmp_shelter_vnum" == "56138" || "$tmp_shelter_vnum" == "54572") && !$incombat}
     {
         #var shelter_defer 1;
     };
@@ -741,7 +741,7 @@
     #NOP -- bot already paused by someone else (a zodiac stepper in its treasure room): leave its resume to it;
     #var shelter_bot_foreign 0;
     #NOP -- bot_toggle 1 with bot[autopause] cleared: the guild rest had it, then a death or the player paused it;
-    #if {$bot[active] && (("$tmp_shelter_vnum" == "53914" || "$tmp_shelter_vnum" == "54572") || ($bot[paused] && ("$bot_toggle" != "1" || ("$bot[autopause]" != "1" && !$shelter_bot_wait)) && "$pausedtoregen" == "1"))} {#var shelter_bot_foreign 1};
+    #if {$bot[active] && (("$tmp_shelter_vnum" == "56138" || "$tmp_shelter_vnum" == "54572") || ($bot[paused] && ("$bot_toggle" != "1" || ("$bot[autopause]" != "1" && !$shelter_bot_wait)) && "$pausedtoregen" == "1"))} {#var shelter_bot_foreign 1};
     #NOP -- shelter's own pause is not someone else taking the bot from the MC regen pause;
     #var regen_foreign_keep $regen_bot_foreign;
     #if {$bot[active]} {.pause};
@@ -749,19 +749,27 @@
     _shelter_hold_bot;
     #var shelter_pause 0;
     #var tmp_shelter_return 0;
-    #if {"$tmp_shelter_vnum" == "53914"}
+    #NOP -- Shelter fails in the zodiac treasure rooms (portal 56138, fracture 54572), so step out to the room;
+    #NOP -- the portal or rift opened in and shelter there. The map follows both ways;
+    #if {"$tmp_shelter_vnum" == "56138"}
     {
         #var tmp_shelter_return 1;
         #var tmp_shelter_command {portal};
+        #var tmp_shelter_outside {$zodiac_portalVnum};
     };
     #elseif {"$tmp_shelter_vnum" == "54572"}
     {
         #var tmp_shelter_return 1;
         #var tmp_shelter_command {fracture};
+        #var tmp_shelter_outside {$zodiac_riftVnum};
     };
     #if {$tmp_shelter_return}
     {
         $tmp_shelter_command;
+        #if {"$tmp_shelter_outside" != "" && "$tmp_shelter_outside" != "0"}
+        {
+            #map goto {$tmp_shelter_outside};
+        };
     };
     cast secure shelter;
     _zodiac_hold;
@@ -804,6 +812,7 @@
     #if {$tmp_shelter_return}
     {
         $tmp_shelter_command;
+        #map goto {$tmp_shelter_vnum};
     };
     _shelter_release_bot;
     _zodiac_replay;
@@ -1051,7 +1060,7 @@
     {
         #var bbox[hold] {gypsyid is running};
     };
-    #elseif {"$bbox[vnum]" == "54572" || ("$zodiac_portalVnum" != "" && "$zodiac_portalVnum" != "0" && "$bbox[vnum]" == "$zodiac_portalVnum") || ("$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$bbox[vnum]" == "$zodiac_riftVnum")}
+    #elseif {"$bbox[vnum]" == "54572" || "$bbox[vnum]" == "56138" || ("$zodiac_portalVnum" != "" && "$zodiac_portalVnum" != "0" && "$bbox[vnum]" == "$zodiac_portalVnum") || ("$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$bbox[vnum]" == "$zodiac_riftVnum")}
     {
         #var bbox[hold] {at a zodiac portal or rift};
     };
@@ -1768,7 +1777,8 @@
         #elseif {"$bmorgue_on" == "1"}
         {
             .bmorg_full;
-            #if {$bmorg[full]}
+            #NOP -- not while the wait after a busy morgue floor is on (morgue.tin);
+            #if {$bmorg[full] && @bmorg_ready{}}
             {
                 #var bbox[want] morgue;
                 #var bbox[want_why] {corpse storage is full};
@@ -1779,6 +1789,21 @@
         {
             #return;
         };
+        #NOP -- No trip starts in the rooms that end the zodiac bots: Aeonos 53914, Zephyrak 54566 and the lost souls behind them, 53915 and 54571;
+        #NOP -- The bot finishes there, and the next bot or a trip you start yourself takes care of it;
+        #map get roomvnum bbox[vnum];
+        #if {"$bbox[vnum]" == "53914" || "$bbox[vnum]" == "53915" || "$bbox[vnum]" == "54566" || "$bbox[vnum]" == "54571"}
+        {
+            #if {"$bbox[noted_boss]" != "$bbox[want]"}
+            {
+                #var bbox[noted_boss] {$bbox[want]};
+                #var bbox[kind] $bbox[want];
+                .bbox_echo {$bbox[want_why], but this is the end of the zodiac run, so no trip. Letting the bot finish.};
+                #var bbox[kind] box;
+            };
+            #return;
+        };
+        #var bbox[noted_boss] {};
         .bbox_hold_check;
         #if {"$bbox[hold]" != ""}
         {
@@ -1794,7 +1819,7 @@
             #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1"}
             {
                 .bmorg_full;
-                #if {$bmorg[full]}
+                #if {$bmorg[full] && @bmorg_ready{}}
                 {
                     #var bbox[noted_morgue] 1;
                     #var bbox[kind] morgue;
@@ -1865,6 +1890,12 @@
                 #if {@bbox_room_line{$bbox[vnum]}}
                 {
                     .bbox_echo {map found, going.};
+                    .bbox_go;
+                };
+                #elseif {&findroom[$find_count][] == 1}
+                {
+                    #NOP -- findhere placed it in one room whose map name doesn't fit the room line (a wrong map name);
+                    .bbox_echo {findhere placed the map in room $bbox[vnum], its map name doesn't match the room line. Going anyway.};
                     .bbox_go;
                 };
                 #else
@@ -2063,10 +2094,55 @@
     };
 };
 
-#NOP -- The wielded value saved in vars.tin can be from an old session. Clear it at login;
-#NOP -- and let the eq Wielded line set what is really wielded now;
-#var wielded {};
-eq;
+#NOP -- The login eq: tickers.tin sends it once btoggle.tin has put the saved switches on, see .eq_login;
+#NOP -- aeqhideon and aeqhideoff: hide that eq or show it. On by default, and the saved switch file keeps your choice;
+#if {!&{eq_login_hide}} {
+    #var eq_login_hide 1;
+};
+
+#alias {aeqhideon} {
+    #var eq_login_hide 1;
+    #echo {<ceb>Hide the login eq:<088> on};
+    #NOP -- btoggle.tin saves the switches;
+    #if {&{bt_list}} {
+        .bt_save {eqhide};
+    };
+};
+
+#alias {aeqhideoff} {
+    #var eq_login_hide 0;
+    #echo {<ceb>Hide the login eq:<088> off};
+    #NOP -- btoggle.tin saves the switches;
+    #if {&{bt_list}} {
+        .bt_save {eqhide};
+    };
+};
+
+#NOP -- .eq_login: the wielded value saved in vars.tin can be from an old session, so clear it and let the eq;
+#NOP -- Wielded line set what is really wielded now;
+#alias {.eq_login} {
+    #var wielded {};
+    #if {"$eq_login_hide" != "0"} {
+        .eq_quiet;
+    };
+    eq;
+};
+
+#NOP -- .eq_quiet: hide the next eq, whatever slots it shows. Each eq line is its slot name padded to 14 columns,;
+#NOP -- like "Around neck:  ", then the item, and a second item on a slot is indented 14 spaces. Resistances: is;
+#NOP -- the last line. These are #gag, so the Wielded and Resistances actions still read them. They only match;
+#NOP -- that layout, and they go after 3 seconds, before the login score comes;
+#alias {.eq_quiet} {
+    #class {eq_quiet} {kill};
+    #class {eq_quiet} {open};
+    #gag {{^(?=[A-Z][A-Za-z ]*:\s+\S)[A-Za-z :]{14}\S}};
+    #gag {{^\s{14}\S}};
+    #NOP -- Resistances: has its numbers in columns, so its first one can start past column 15;
+    #gag {{^Resistances:\s}};
+    #gag {{^\s*$}};
+    #class {eq_quiet} {close};
+    #delay {eq_quiet} {#class {eq_quiet} {kill}} {3};
+};
 
 #NOP -- Party mode: mycorpsetrig-party turns off both shelters, the golem tank and the bot trips (mage box, shop,;
 #NOP -- bank, morgue), bt_party_keys in btoggle.tin. They come back as btoggle has them once the party list;
@@ -2169,7 +2245,7 @@ eq;
 };
 
 #alias {_player_heartbeat} {
-    #NOP -- my[mfocus] comes back from vars.tin after aliases.tin set mantle_cmd, so keep it in step every tick;
+    #NOP -- mfset[focus] can change after aliases.tin set mantle_cmd, so keep it in step every tick;
     _mantle_cmd;
     _deeppocket_idle_tick;
     #if {!$idle_flag} {
@@ -2198,7 +2274,7 @@ eq;
             _shelter_tick;
         };
         #if {$bot[active] && $my[mental_cognition] < 85 && "$pausedtoregen" == "1"} {
-            #if {"$roomvnum" != "54572" || "$zodiac_riftVnum" || "$zodiac_portalVnum"} {
+            #if {("$roomvnum" != "54572" && "$roomvnum" != "56138") || "$zodiac_riftVnum" || "$zodiac_portalVnum"} {
                 #NOP -- bot already paused by someone else (a zodiac stepper): the MC > 97 resume leaves it to them;
                 #var regen_bot_foreign 0;
                 #NOP -- bot_toggle 1 with bot[autopause] cleared: the guild rest had it, then a death or the player paused it;

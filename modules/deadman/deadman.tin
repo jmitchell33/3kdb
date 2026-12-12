@@ -16,34 +16,70 @@
 #list deadmanPresetList add {{{name} {away} {guild} {all} {action} {#echo {<ffa>Away: no input for deadman window — review combat or linkdead.<088>}} {active} {0} {preview} {Away: no input for deadman window — review combat or linkdead.}}};
 #list deadmanPresetList add {{{name} {ping} {guild} {all} {action} {#echo {<ffb>*** DEADMAN *** idle timer — check the session window.<088>}} {active} {0} {preview} {*** DEADMAN *** idle timer — check the session window.}}};
 
+#nop -- Save the deadman settings to vars.tin right away, so a change isn't lost before the next save.;
+#alias _deadman_save {
+    #if {"$user" != ""} {_variable_export};
+};
+
 #alias deadman {
     #if {"%1" == ""} {
         _deadman_show_help;
-    } {
-        #if {"%1" == "help"} {
-            #echo {\n<fac>Type <efa>deadman<faa> alone for the full reference.<088>\n};
-        } {
-            #var _deadman_min_arg %1;
-            #format {_deadman_min_arg} {%p} {$_deadman_min_arg};
-            #format {_deadman_min_int} {%d} {$_deadman_min_arg};
-            #if {"$_deadman_min_arg" != "" && "$_deadman_min_int" == "$_deadman_min_arg" && "$_deadman_min_int" != "0"} {
-                #math deadmanIdleTimeout {60 * $_deadman_min_int};
-                #if {$deadmanIdleTimeout > 0} {
-                    #echo {\n<efd>=============== <fac>DEADMAN ENABLED FOR $_deadman_min_arg MINUTES <efd>===============<088>\n};
-                    #var idle_flag 0;
-                    #var deadman_armed 1;
-                    #var deadManTimeLeft $deadmanIdleTimeout;
-                    #delay {deadmanSwitch} {
-                        #if !$idle_flag {deadmanActions};
-                    } {$deadmanIdleTimeout};
-                } {
-                    #echo {<caa>deadman: that minute value is too large for the timer. Type <efa>deadman<faa> alone for help.<088>};
-                };
+    };
+    #elseif {"%1" == "help"} {
+        #echo {\n<fac>Type <efa>deadman<faa> alone for the full reference.<088>\n};
+    };
+    #elseif {"%1" == "off"} {
+        _deadman_off;
+    };
+    #elseif {"%1" == "on"} {
+        _deadman_on;
+    };
+    #else {
+        #var _deadman_min_arg %1;
+        #format {_deadman_min_arg} {%p} {$_deadman_min_arg};
+        #format {_deadman_min_int} {%d} {$_deadman_min_arg};
+        #if {"$_deadman_min_arg" != "" && "$_deadman_min_int" == "$_deadman_min_arg" && "$_deadman_min_int" != "0"} {
+            #math deadmanIdleTimeout {60 * $_deadman_min_int};
+            #if {$deadmanIdleTimeout > 0} {
+                #echo {\n<efd>=============== <fac>DEADMAN ENABLED FOR $_deadman_min_arg MINUTES <efd>===============<088>\n};
+                #var idle_flag 0;
+                #var deadman_armed 1;
+                #var deadManTimeLeft $deadmanIdleTimeout;
+                #delay {deadmanSwitch} {
+                    #if !$idle_flag {deadmanActions};
+                } {$deadmanIdleTimeout};
+                _deadman_save;
             } {
-                #echo {<caa>deadman: minutes must be a positive whole number. Type <efa>deadman<faa> alone for help.<088>};
+                #echo {<caa>deadman: that minute value is too large for the timer. Type <efa>deadman<faa> alone for help.<088>};
             };
+        } {
+            #echo {<caa>deadman: minutes must be a positive whole number. Type <efa>deadman<faa> alone for help.<088>};
         };
     };
+};
+
+#nop -- Turn the deadman off. Nothing sets idle_flag while it's off, so every action that checks it keeps running.;
+#alias _deadman_off {
+    #var deadman_armed 0;
+    #var idle_flag 0;
+    #undelay {deadmanSwitch};
+    #var deadManTimeLeft $deadmanIdleTimeout;
+    #echo {\n<efd>=============== <fac>DEADMAN OFF <efd>===============<088>};
+    #echo {<faa>Nothing will pause your bot or scripts while you're away. Type <efa>deadman on<faa> to turn it back on.<088>\n};
+    _deadman_save;
+};
+
+#nop -- Turn the deadman back on with the saved timer.;
+#alias _deadman_on {
+    #var deadman_armed 1;
+    #var idle_flag 0;
+    #var deadManTimeLeft $deadmanIdleTimeout;
+    #delay {deadmanSwitch} {
+        #if !$idle_flag {deadmanActions};
+    } {$deadmanIdleTimeout};
+    #math _dm_on_min {$deadmanIdleTimeout / 60};
+    #echo {\n<efd>=============== <fac>DEADMAN ON FOR $_dm_on_min MINUTES <efd>===============<088>\n};
+    _deadman_save;
 };
 
 #alias _deadman_show_help {
@@ -52,6 +88,10 @@
     #format deadmanFmtLine {  <efa>%-18s<fdc>%s<088>} {deadman} {Show this reference screen (no arguments).};
     #echo {$deadmanFmtLine};
     #format deadmanFmtLine {  <efa>%-18s<fdc>%s<088>} {deadman N} {N = positive whole minutes only. Any input resets the countdown.};
+    #echo {$deadmanFmtLine};
+    #format deadmanFmtLine {  <efa>%-18s<fdc>%s<088>} {deadman off} {Turn the deadman off. Nothing pauses while you're away, so use it with care.};
+    #echo {$deadmanFmtLine};
+    #format deadmanFmtLine {  <efa>%-18s<fdc>%s<088>} {deadman on} {Turn it back on with your saved minutes. deadman N also turns it on.};
     #echo {$deadmanFmtLine};
     #echo {\n<fbb>ON TIMEOUT<088>};
     #echo {  <fdc>Pauses the bot if active, runs <efa>_player_deadmanActions<fdc>, then runs each\n     <efa>deadmanTimeoutActions<fdc> entry in list order.<088>};
@@ -67,7 +107,7 @@
     #echo {$deadmanFmtLine};
     #echo {                    <fdc>within 10s to confirm it.<088>};
     #echo {\n<fbb>PERSISTENCE<088>};
-    #echo {  <fdc>Saved with <efa>_variable_export<fdc> and restored on <efa>_variable_import<fdc>\n     (e.g. ld) and on the periodic status export.<088>};
+    #echo {  <fdc>Saved to vars.tin as soon as you change it, and loaded again when you log in.<088>};
     #echo {\n<ffb>============================================================<088>\n};
 };
 
@@ -167,6 +207,7 @@
     } {
         #echo {<fac>Usage: <efa>deadman+ <bcc>name-or-command <faa>(see bare <efa>deadman<faa>)<088>};
     };
+    _deadman_save;
 };
 
 #alias deadman- {
@@ -191,18 +232,25 @@
     } {
         #echo {<fac>Usage: <efa>deadman- <bcc>name <faa>or <bcc>#<088>};
     };
+    _deadman_save;
 };
 
 #alias deadman-clear {
     #list deadmanTimeoutActions clear;
     #echo {<caa>----  <fff>deadmanTimeoutActions <faa>cleared  <caa>----<088>};
+    _deadman_save;
 };
 
 #alias deadmanActions {
     #if $bot[active] {.pause};
-    #nop {-- Gag MUD error if _player_deadmanActions alias is missing; oneshot + delayed #unaction clears stray trigger when alias exists};
-    #line oneshot #action {^There is no reason to '_player_deadmanActions' here.} {#line gag};
-    _player_deadmanActions;
+    #nop -- Some players still keep their own _player_deadmanActions alias from the old deadman, so run it if it exists.;
+    #nop -- Without the alias the name would go to the game, which shows a There is no reason to... error.;
+    #line quiet {#info aliases save};
+    #var _dm_has_player_alias 0;
+    #foreach {*info[ALIASES][]} {_dm_alias_idx} {
+        #if {"$info[ALIASES][$_dm_alias_idx][arg1]" == "_player_deadmanActions"} {#var _dm_has_player_alias 1};
+    };
+    #if {$_dm_has_player_alias} {_player_deadmanActions};
     #if {&deadmanTimeoutActions[] > 0} {
         #loop 1 &deadmanTimeoutActions[] deadmanActionIdx {
             $deadmanTimeoutActions[$deadmanActionIdx][action];
@@ -210,7 +258,6 @@
     };
     #var idle_flag 1;
     #echo {\n<efd>=============== <fac>DEADMAN TIMEOUT <efd>===============<088>\n};
-    #delay 5 {#unaction {^There is no reason to '_player_deadmanActions' here.}};
 };
 
 #var chat_delay 1;

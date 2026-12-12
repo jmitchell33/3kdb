@@ -90,9 +90,16 @@
 		#CASE {"M"} {};
 		#NOP N = Combat round and round-based state;
 		#CASE {"N"} {
-			#var {mip[last_round]} {$mip[round]};
-			#NOP -- %d like the others, a colour code left on the number kept incombat at 1 forever;
-			#format {mip[round]} {%d} {%2};
+			#NOP -- defaults_on clears mip[round] at login. The first round seen after that only sets the start, it isn't a new round;
+			#NOP -- After ld MIP sends a round number even out of combat, and it counted as a fight, so combat checks like illume fired;
+			#if {&mip[round]} {
+				#var {mip[last_round]} {$mip[round]};
+				#NOP -- %d like the others, a colour code left on the number kept incombat at 1 forever;
+				#format {mip[round]} {%d} {%2};
+			} {
+				#format {mip[round]} {%d} {%2};
+				#var {mip[last_round]} {$mip[round]};
+			};
 			#NOP If round same or 0 you are no longer in combat. Ticker also checks since this does not always fire at fight end;
 			#if {$mip[round] == $mip[last_round] || $mip[round] == 0} {
 				#var incombat 0;

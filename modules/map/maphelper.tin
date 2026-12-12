@@ -119,7 +119,8 @@
 				#var roomfound 1;
                 #if {"$toggles[go_echo]" != "0"} {#echo {Found room %1 - here we go!}};
                 #NOP -- in or out of a step walk zone it walks one room at a time (common/areas/stepwalk.tin);
-                #if {@swalk_needed{$speedruns_vnum[$tmpItem]}} {
+                #NOP -- a speedrun inside a fast_go zone like Aegis is a plain speedwalk instead;
+                #if {@swalk_go_needed{$speedruns_vnum[$tmpItem]}} {
                     .swalk_back $speedruns_vnum[$tmpItem];
                 } {
                     #map run $speedruns_vnum[$tmpItem];
@@ -275,8 +276,13 @@
 #action {-R-_Abyssmal Portal (s,portal)} {#map goto 5159} {1};
 
 #NOP Alien Ship;
+#NOP -- A walk that boarded the jeep with .ride (common/map/rides.tin) carries on by itself, so only a jeep;
+#NOP -- you got on by hand goes straight on to the shuttle;
 #action {The jeep comes to a *SCREECHING* halt as you arrive at the HQ!} {
-	out;enter shuttle;
+	#if {"$ride[state]" != "wait"} {
+		out;
+		enter shuttle;
+	};
 } {1};
 
 #action {-R-_Reactor Control Console (n)} {
@@ -389,6 +395,10 @@
 #NOP Dragon Realms;
 #action {^You have to retreat against the onslaught of fire!} {#map move vortex}
 
+#NOP Disney World;
+#NOP -- press button on the monorail drops you at whichever monorail station is nearest, so findhere places the map;
+#action {^into a golf cart and shove you out at the nearest monorail station.} {findhere} {2};
+
 #NOP Dragonball Z;
 #action {-R-_Capsule Corp Lobby (nw)} {#map goto 28835} {1};
 #action {^S P L A S H!} {#map goto 29792};
@@ -454,6 +464,48 @@
     .swalk_blocked {statue};
 } {2};
 
+#NOP Carnegie Hall: an usher stops every move north out of the lobby until it is killed;
+#action {^The Usher steps in your path and says: May I see your ticket please?$}
+{
+    mapUndo;
+    .swalk_blocked {usher};
+} {2};
+
+#NOP Chaos Cinemaplex asylum: TV Fred stops the way on through the TV studio until he is killed;
+#action {^%w says: 'You'll have to go through me first, if you dare.'$}
+{
+    mapUndo;
+    .swalk_blocked {%1};
+} {2};
+
+#NOP Chaos Cinemaplex asylum: the nasty looking wheelchair blocks the hall north until it is killed;
+#action {^The chair blocks your passage.$}
+{
+    mapUndo;
+    .swalk_blocked {wheelchair};
+} {2};
+
+#NOP Security Station guard on the upper floors stops you leaving the room until he is dead;
+#action {^A Stern Security Guard is not going to let you by.}
+{
+    mapUndo;
+    .swalk_blocked {security guard};
+} {2};
+
+#NOP Fallout Shelter: a Core Guard in the core passages stops you until he is dead;
+#action {^Core Guard jumps in your way, blocking your path!}
+{
+    mapUndo;
+    .swalk_blocked {core guard};
+} {2};
+
+#NOP Underwood Disease Testing Center: a patient pushes past you in the halls until he is dead;
+#action {^The patient pushes you out of the way and shouts: Me first!!}
+{
+    mapUndo;
+    .swalk_blocked {patient};
+} {2};
+
 #NOP The Land, Doriendor Corishev: the winds and the vortexes stop a move until they are killed;
 #action {^The %* takes you and throws you violently to the ground.$}
 {
@@ -488,12 +540,50 @@
 #NOP The Lost Village of Willothorn;
 #action {^You swim for your life for the surface and end up back where} {#map goto 14087}
 
-#NOP Mystic Seal;
-#action {^The Elemental steps in the way as you attempt to go %*!$} {mapUndo} {2};
-#action {^You can't get past the huge earth elemental in front of you.$} {mapUndo} {2};
-#action {^The Elemental blocks your path as you try to go %*!$} {mapUndo} {2};
-#action {^The elemental stands in your way!$} {mapUndo} {2};
+#NOP MK ][ Machine;
+#NOP -- unplug leaves the Mortal Kombat game for the airport arcade from any of its rooms;
+#action {^The world goes black..$} {
+	#map get roomarea mk_area;
+	#if {"$mk_area" == "MK ][ Machine"} {
+		#map goto 378;
+	};
+} {2};
+
+#NOP Mystic Seal: earth elementals block some moves until they are dead, in a few wordings;
+#action {^The Elemental steps in the way as you %*}
+{
+    mapUndo;
+    .swalk_blocked {elemental};
+} {2};
+#action {^You can't get past the huge earth elemental in front of you.$}
+{
+    mapUndo;
+    .swalk_blocked {elemental};
+} {2};
+#action {^The Elemental blocks your path as you %*}
+{
+    mapUndo;
+    .swalk_blocked {elemental};
+} {2};
+#action {^The elemental stands in your way!$}
+{
+    mapUndo;
+    .swalk_blocked {elemental};
+} {2};
 #action {^As you near the crystal matrix, the blue aura surrounding it} {mapUndo} {2};
+#NOP Mystic Seal Titan ruins: a titan bars the way up the path until it is dead;
+#action {^The titan bars your way up the path!$}
+{
+    mapUndo;
+    .swalk_blocked {titan};
+} {2};
+
+#NOP Temple of Drackonus: sharks in the blood pool stop you leaving a room until they are dead, in a few wordings;
+#action {^The shark {swims into your path|prevents you}}
+{
+    mapUndo;
+    .swalk_blocked {shark};
+} {2};
 
 
 
@@ -535,6 +625,10 @@
 }
 
 
+
+#NOP The Outhouse;
+#NOP -- After kill bundy, flush toilet and killing both turds, search monolith grows you out to the center of Chaos;
+#action {^lurch off the `monolith' which is now.....a PLAQUE!} {#map goto 196} {2};
 
 #NOP Overlands;
 #action {^After an unknown amount of time, you wake up and find yourself on} {#map goto 26024}
@@ -819,6 +913,12 @@
 	}
 };
 #action {^You cannot get it up.} {
+	#if {$mapstatic} {
+		mapUndo
+	}
+};
+#NOP -- The blood pool in the Temple of Drackonus says this for a way it has no exit;
+#action {^Maybe you should swim in that direction.} {
 	#if {$mapstatic} {
 		mapUndo
 	}

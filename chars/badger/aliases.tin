@@ -405,6 +405,8 @@
         #return;
     };
     .bag_gag;
+    #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the pocket;
+    .smug_bagged;
     put all in deep pocket;
 };
 
@@ -552,6 +554,8 @@
 #alias {amorgueon}
 {
     #var bmorgue_on 1;
+    #NOP -- ends the wait after a busy morgue floor (morgue.tin);
+    #var bmorg[retry_at] 0;
     #echo {<ceb>Morgue:<088> on, full corpse storage during a bot goes to the morgue.};
     #NOP -- btoggle.tin saves the switches;
     #if {&{bt_list}} {
@@ -562,6 +566,8 @@
 #alias {amorgueoff}
 {
     #var bmorgue_on 0;
+    #NOP -- ends the wait after a busy morgue floor (morgue.tin);
+    #var bmorg[retry_at] 0;
     #echo {<ceb>Morgue:<088> off.};
     #NOP -- btoggle.tin saves the switches;
     #if {&{bt_list}} {
@@ -573,6 +579,8 @@
 #NOP -- a running bot is paused and resumed after, without one it walks there, donates and stays;
 #alias {morguenow}
 {
+    #NOP -- ends the wait after a busy morgue floor (morgue.tin);
+    #var bmorg[retry_at] 0;
     .bbox_now {morgue};
 };
 
@@ -765,15 +773,15 @@
 };
 
 #NOP -- Mantle focus: cast mantle as focus blunt or edged puts the mantle on one damage type. A mob that hits;
-#NOP -- that way leaks through it about half as often. my[mfocus] is blunt, edged or none. The GC keeps;
+#NOP -- that way leaks through it about half as often. mfset[focus] is blunt, edged or none. The GC keeps;
 #NOP -- the text it was made with, so mfocus swaps the mantle GC (one GC cast). Plain cast mantle from the;
 #NOP -- guild heartbeat is turned into the focused one by the alias below;
 #NOP -- Only blunt and edged are focuses. Anything else (none, or not loaded yet) is a plain cast mantle;
 #alias {_mantle_cmd}
 {
-    #if {"$my[mfocus]" == "blunt" || "$my[mfocus]" == "edged"}
+    #if {"$mfset[focus]" == "blunt" || "$mfset[focus]" == "edged"}
     {
-        #var mantle_cmd {cast mantle as focus $my[mfocus]};
+        #var mantle_cmd {cast mantle as focus $mfset[focus]};
     };
     #else
     {
@@ -799,7 +807,7 @@ _mantle_cmd;
         #case {"none"} {#var mfocus_want none};
         #default
         {
-            #echo {<ffa>Mantle focus is $my[mfocus]. mfocus blunt, edged or none swaps the mantle GC.<088>};
+            #echo {<ffa>Mantle focus is $mfset[focus]. mfocus blunt, edged or none swaps the mantle GC.<088>};
             #var mfocus_want {};
         };
     };
@@ -833,10 +841,11 @@ _mantle_cmd;
                 };
             };
         };
-        #var my[mfocus] $mfocus_want;
+        #var mfset[focus] $mfocus_want;
+        _mfl_save;
         _mantle_cmd;
         cast greater contingency as mantle#$mage[contingencies][mantle]#$mantle_cmd;
-        #echo {<afa>Mantle focus now $my[mfocus].<088>};
+        #echo {<afa>Mantle focus now $mfset[focus].<088>};
     };
 };
 
@@ -1056,7 +1065,8 @@ _mantle_cmd;
     strategy spelltap;
     strategy gstrength;
     #nop strategy shoosummons;
-    strategy rolm;
+    #NOP -- rolm only goes on with the rod wielded, the same check heartbeat.tin runs every tick;
+    .brolm_strategy_check;
 };
 
 #alias {stclear} {
@@ -1104,8 +1114,10 @@ _mantle_cmd;
     corpsetrig+ .bget_all;
     corpsetrig+ .bget_all;
     corpsetrig+ crafting;
-    corpsetrig+ szCaps;
-    corpsetrig+ szGreenCap;
+    corpsetrig+ .szcaps;
+    corpsetrig+ .szcaps;
+    corpsetrig+ .szcapg;
+    corpsetrig+ .szcapg;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -1330,6 +1342,7 @@ _mantle_cmd;
     bcy+ android;
     bcy+ angels2;
     bcy+ bombfreaks;
+    bcy+ camazots;
     bcy+ carnegie2;
     bcy+ catacombs;
     bcy+ catacombs2;
@@ -1355,9 +1368,9 @@ _mantle_cmd;
     bcy+ pol2;
     bcy+ pol3;
     bcy+ rimalkins;
+    bcy+ seal;
     bcy+ stonemaze;
     bcy+ whores;
-    nextarea;
 };
 
 #NOP -- Add the xp bots to the bot cycle. Some are in it twice on purpose. config.tin gives them epowers;
@@ -1370,7 +1383,6 @@ _mantle_cmd;
     bcy+ zodiacs2;
     bcy+ mahjong;
     bcy+ aegis;
-    nextarea;
 };
 
 #NOP -- debug stuff;
@@ -1566,7 +1578,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {amy3} {type} {areas} {desc} {Freeway bear (amy): walk part 3}}};
 #list badger3kdb add {{{name} {amy4} {type} {areas} {desc} {Freeway bear (amy): smash the grate, squeeze through, pry the crack}}};
 #list badger3kdb add {{{name} {amy5} {type} {areas} {desc} {Freeway bear (amy): go through the crack and walk the last part}}};
-#list badger3kdb add {{{name} {bcycle-donates} {type} {areas} {desc} {Bot cycle add: sewers, then alphabet, android, angels2, bombfreaks, carnegie2, catacombs, catacombs2, cowville, cowville-arena, cubes, elven-woods, encampment, enchanted-spring, fire-giants, halo, hippies, hyperfunk2, land, land2, larem-cemetery, lost-woods, mtg, murus1, observatory, orc-village, pol, pol2, pol3, rimalkins, stonemaze, whores}}};
+#list badger3kdb add {{{name} {bcycle-donates} {type} {areas} {desc} {Bot cycle add: sewers, then alphabet, android, angels2, bombfreaks, camazots, carnegie2, catacombs, catacombs2, cowville, cowville-arena, cubes, elven-woods, encampment, enchanted-spring, fire-giants, halo, hippies, hyperfunk2, land, land2, larem-cemetery, lost-woods, mtg, murus1, observatory, orc-village, pol, pol2, pol3, rimalkins, seal, stonemaze, whores}}};
 #list badger3kdb add {{{name} {bcycle-xp} {type} {areas} {desc} {Bot cycle add: mahjong, aegis, sectionz-arcade, zodiacs, zodiacs2, mahjong, aegis}}};
 
 #nop -- guild;
@@ -1607,12 +1619,85 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {pkmf} {type} {spells} {desc} {Offensive: Toggle Casting mf on Phantasmal Killer on & off}}};
 #list badger3kdb add {{{name} {summd} {type} {spells} {desc} {defending summon config monster summoning three args}}};
 #list badger3kdb add {{{name} {summa} {type} {spells} {desc} {assisting summon config monster summoning three args}}};
+#list badger3kdb add {{{name} {aeqhideon} {type} {misc} {desc} {Hide the eq sent at login}}};
+#list badger3kdb add {{{name} {aeqhideoff} {type} {misc} {desc} {Show the eq sent at login}}};
 #list badger3kdb add {{{name} {asmuggleon} {type} {misc} {desc} {Smuggle world drops and artifacts when picked up}}};
 #list badger3kdb add {{{name} {asmuggleoff} {type} {misc} {desc} {Stop smuggling world drops and artifacts}}};
 
 .add_speedrun {home} {misc} {13717} {Jesse's house (home 986)};
 
+#NOP -- Section Z capsules for the corpsetrig (.szcaps for blue and orange, .szcapg for green). They hide;
+#NOP -- the game's answer when there is no capsule to swallow.;
+#NOP -- sz_quiet counts the swallow answers still to come from them. Answers come back in order, so a swallow;
+#NOP -- typed by hand after them still shows its answer.;
+#var sz_quiet 0;
+
+#alias {.szcaps}
+{
+    #math sz_quiet {$sz_quiet + 2};
+    swallow blue capsule;
+    swallow orange capsule;
+    #delay {sz_quiet_reset} {#var sz_quiet 0} {10};
+};
+
+#alias {.szcapg}
+{
+    #math sz_quiet {$sz_quiet + 1};
+    swallow green capsule;
+    #delay {sz_quiet_reset} {#var sz_quiet 0} {10};
+};
+
+#NOP -- One swallow answer came back. %1 is 1 to hide it when it came from .szcaps or .szcapg;
+#alias {.sz_quiet_answer}
+{
+    #if {$sz_quiet > 0}
+    {
+        #math sz_quiet {$sz_quiet - 1};
+        #if {%1}
+        {
+            #line gag;
+        };
+    };
+};
+
+#action {^There is no reason to 'swallow' here.$}
+{
+    .sz_quiet_answer 1;
+} {4};
+
+#action {^You swallow the pale %w capsule and feel}
+{
+    .sz_quiet_answer 0;
+} {4};
+
+#action {^You eat the pale %w capsule and feel}
+{
+    .sz_quiet_answer 0;
+} {4};
+
+#NOP -- A saved corpsetrig list may still have szCaps or szGreenCap, so they are swapped for the quiet ones.;
+#NOP -- It runs after the class closes, so corpseActions never becomes part of this class.;
+#alias {.sz_quiet_swap}
+{
+    #foreach {*corpseActions[]} {sz_i}
+    {
+        #if {"$corpseActions[$sz_i][name]" == "szCaps"}
+        {
+            #var corpseActions[$sz_i][name] {.szcaps};
+            #var corpseActions[$sz_i][action] {.szcaps};
+        };
+        #elseif {"$corpseActions[$sz_i][name]" == "szGreenCap"}
+        {
+            #var corpseActions[$sz_i][name] {.szcapg};
+            #var corpseActions[$sz_i][action] {.szcapg};
+        };
+    };
+};
+
 #class {player_aliases} {close};
+
+#NOP -- swap a saved szCaps or szGreenCap in the corpsetrig list for the quiet ones;
+.sz_quiet_swap;
 
 #NOP -- gypsyid: identify the bags at the town gypsy, see gypsyid.tin;
 #read chars/$user/gypsyid.tin;
@@ -1626,11 +1711,8 @@ _mantle_cmd;
 #NOP -- mantle focus learner, see mfocus.tin;
 #read chars/$user/mfocus.tin;
 
-#NOP -- mantle focus lives in my[], which vars.tin saves (xmy), so it matches the GC on the server after a relog;
-#if {!&{my[mfocus]}}
-{
-    #var my[mfocus] blunt;
-};
+#NOP -- mantle focus is kept in mfset[focus], saved to mfocus_data.tin by mfocus.tin, so it matches the GC on;
+#NOP -- the server after a relog;
 
 #NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
 #read chars/$user/smuggle.tin;

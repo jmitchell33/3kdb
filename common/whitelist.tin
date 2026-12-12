@@ -2,8 +2,11 @@
 #class {3kdb_whitelist} {open}
 
 #NOP -- These also keep party[member] up to date, see .party_add and .party_remove in common/party.tin;
+#NOP -- toggle party_whitelist off leaves the whitelist alone, party[member] still updates;
 #action {^[PARTY] %w joins the party.$} {
-    whitelist+ %1;
+    #if {"$toggles[party_whitelist]" != "0"} {
+        whitelist+ %1;
+    };
     #NOP -- Joining a party doesn't name who is already in it, so get the full list from members;
     #if {"%1" == "$user_cap"} {
         members;
@@ -16,10 +19,14 @@
     #NOP -- If you were booted, clear whitelist and update to default;
     #if {"%1" == "$user_cap"} {
         #var party[member] {};
-        whitelist-clear;
-        whitelist_default;
+        #if {"$toggles[party_whitelist]" != "0"} {
+            whitelist-clear;
+            whitelist_default;
+        };
     } {
-        whitelist- %1;
+        #if {"$toggles[party_whitelist]" != "0"} {
+            whitelist- %1;
+        };
         .party_remove {%1};
     };
 } {2};
@@ -28,10 +35,14 @@
     #NOP -- If you quit the party, clear whitelist and update to default;
     #if {"%1" == "$user_cap"} {
         #var party[member] {};
-        whitelist-clear;
-        whitelist_default;
+        #if {"$toggles[party_whitelist]" != "0"} {
+            whitelist-clear;
+            whitelist_default;
+        };
     } {
-        whitelist- %1;
+        #if {"$toggles[party_whitelist]" != "0"} {
+            whitelist- %1;
+        };
         .party_remove {%1};
     };
 } {2};
@@ -43,11 +54,15 @@
 } {2};
 
 #action {^[PARTY] %w: whitelist room} {
-    whitelist-room;
+    #if {"$toggles[party_whitelist]" != "0"} {
+        whitelist-room;
+    };
 } {2};
 
 #action {^[PARTY] %w: whitelist me} {
-    whitelist+ %1;
+    #if {"$toggles[party_whitelist]" != "0"} {
+        whitelist+ %1;
+    };
 } {2};
 
 #NOP -- Player whitelist;

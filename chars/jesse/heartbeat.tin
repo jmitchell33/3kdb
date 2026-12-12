@@ -157,7 +157,7 @@
 
 #NOP -- jdonate[want] is the next trip waiting, empty for none. One at a time in this order: black stone,;
 #NOP -- spilled coins (they lie on the floor), corpses, coins, reagents, then full bags. %1 is a kind to leave;
-#NOP -- out, the trip just done. All but the stone have their own on/off. None start while gypsyid runs;
+#NOP -- out, the trip just done. Reforging comes last of all. All but the stone have their own on/off. None start while gypsyid runs;
 #alias {.jdonate_want} {
     #var jdonate[want] {};
     #if {"$gid[state]" != "idle"} {
@@ -181,7 +181,8 @@
     #elseif {$jdonate[coin_on] && "$jparty_mode" != "1" && $jdonate[coin_low] && @jdonate_coin_ready{} && "%1" != "coins"} {
         #var jdonate[want] coins;
     };
-    #elseif {($jdonate[on] || $jdonate[morgue_on]) && $jdonate[full] && "%1" != "corpses" && "%1" != "morgue"} {
+    #NOP -- with the morgue on, nothing goes while the wait after a busy morgue floor is on (morgue.tin);
+    #elseif {($jdonate[on] || $jdonate[morgue_on]) && $jdonate[full] && "%1" != "corpses" && "%1" != "morgue" && (!$jdonate[morgue_on] || @jmorg_ready{})} {
         #if {$jdonate[morgue_on]} {
             #var jdonate[want] morgue;
         } {
@@ -196,6 +197,10 @@
     };
     #elseif {($jdonate[gypsy_on] || $jdonate[shop_on]) && "$gid[bags_full]" == "1" && "%1" != "gypsy"} {
         #var jdonate[want] gypsy;
+    };
+    #NOP -- the reforge count line said 12 with jtoggle reforge on, see reforge.tin;
+    #elseif {"$jref[on]" == "1" && "$jref[want]" == "1" && "%1" != "reforge"} {
+        #var jdonate[want] reforge;
     };
 };
 
@@ -271,6 +276,12 @@
             #var jdonate[why] {out of a reagent};
             #var jdonate[where] {topup};
         };
+        #case {"reforge"} {
+            #NOP -- cleared as it starts, so a trip that stops part way doesn't go again until the next count line;
+            #var jref[want] 0;
+            #var jdonate[why] {reforges ready};
+            #var jdonate[where] {the smithy and reforge2};
+        };
         #case {"gypsy"} {
             #var jdonate[why] {bags are full};
             #var jdonate[where] {the gypsy and the necro box};
@@ -280,9 +291,11 @@
         };
     };
     #NOP -- the first trip of one started by hand says so, whatever the storage, coins or bags look like;
-    #if {$jdonate[manual] && $jdonate[first]} {
+    #NOP -- not for a reforge trip the count line started with no bot running (reforge.tin sets jref[auto]);
+    #if {$jdonate[manual] && $jdonate[first] && "$jref[auto]" != "1"} {
         #var jdonate[why] {started by hand};
     };
+    #var jref[auto] 0;
     .jdonate_echo {$jdonate[why]. $jdonate[then] $jdonate[where] $jdonate[when].};
 };
 
@@ -368,6 +381,12 @@
     #if {@jdonate_room_line{$jdonate[vnum]}} {
         #return;
     };
+    #NOP -- the room findhere just placed the map in counts even when its map name is wrong;
+    #if {"$jdonate[placed]" == "$jdonate[vnum]"} {
+        #var jdonate[placed] {};
+        #return;
+    };
+    #var jdonate[placed] {};
     #map get roomexits jdonate_mc_exits;
     #var jdonate_mc_count 0;
     #foreach {*jdonate_mc_exits[]} {jdonate_mc_dir} {
@@ -723,6 +742,15 @@
                     .gid_go morgue;
                     .gid_walk $jmorg[room] .jmorg_at;
                 };
+                #elseif {$jdonate[calm] >= 2 && "$jdonate[next]" == "reforge"} {
+                    #var jdonate[state] reforge;
+                    #var jref[back] $jdonate[home];
+                    #var go_back $jref[back];
+                    #NOP -- .gid_go and .gid_walk (gypsyid.tin) walk out of the sewers safely, reforge.tin does the rest;
+                    #var gid[state] reforge;
+                    .gid_go smithy;
+                    .gid_walk $jref[smithy] .jref_smithy;
+                };
                 #elseif {$jdonate[calm] >= 2 && "$jdonate[next]" == "reagent"} {
                     #var jdonate[state] reagent;
                     #var jdonate[reag_back] $jdonate[home];
@@ -799,6 +827,19 @@
                     #var jdonate[next] {};
                     .jdonate_abort {the morgue trip stopped};
                 };
+            };
+            #case {"reforge"} {
+                #NOP -- .gid_walk and reforge.tin drive it, idle here before reforge_done means it stopped;
+                #if {"$gid[state]" == "idle"} {
+                    #var jdonate[next] {};
+                    .jdonate_abort {the reforge trip stopped};
+                };
+            };
+            #case {"reforge_done"} {
+                #var jdonate[next] {};
+                .jref_echo {done.};
+                #var go_back $jref[back];
+                .jdonate_go_back;
             };
             #case {"morgue_done"} {
                 #var jdonate[next] {};
@@ -1090,7 +1131,14 @@
                     #if {@jdonate_room_line{$jdonate[vnum]}} {
                         .jdonate_echo {map found, going.};
                         #var jdonate[state] wait_fight;
-                    } {
+                    };
+                    #elseif {&findroom[$find_count][] == 1} {
+                        #NOP -- findhere placed it in one room whose map name doesn't fit the room line (a wrong map name);
+                        .jdonate_echo {findhere placed the map in room $jdonate[vnum], its map name doesn't match the room line. Going anyway.};
+                        #var jdonate[placed] $jdonate[vnum];
+                        #var jdonate[state] wait_fight;
+                    };
+                    #else {
                         .jdonate_abort {the map doesn't match this room and findhere couldn't place it};
                     };
                 } {
@@ -1156,10 +1204,55 @@
     };
 };
 
-#NOP -- The wielded value saved in vars.tin can be from an old session. Clear it at login;
-#NOP -- and let the eq Wielded line set what is really wielded now;
-#var wielded {};
-eq;
+#NOP -- The login eq: tickers.tin sends it once jtoggle.tin has put the saved switches on, see .eq_login;
+#NOP -- aeqhideon and aeqhideoff: hide that eq or show it. On by default, and the saved switch file keeps your choice;
+#if {!&{eq_login_hide}} {
+    #var eq_login_hide 1;
+};
+
+#alias {aeqhideon} {
+    #var eq_login_hide 1;
+    #echo {<ceb>Hide the login eq:<088> on};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {eqhide};
+    };
+};
+
+#alias {aeqhideoff} {
+    #var eq_login_hide 0;
+    #echo {<ceb>Hide the login eq:<088> off};
+    #NOP -- jtoggle.tin saves the switches;
+    #if {&{jt_list}} {
+        .jt_save {eqhide};
+    };
+};
+
+#NOP -- .eq_login: the wielded value saved in vars.tin can be from an old session, so clear it and let the eq;
+#NOP -- Wielded line set what is really wielded now;
+#alias {.eq_login} {
+    #var wielded {};
+    #if {"$eq_login_hide" != "0"} {
+        .eq_quiet;
+    };
+    eq;
+};
+
+#NOP -- .eq_quiet: hide the next eq, whatever slots it shows. Each eq line is its slot name padded to 14 columns,;
+#NOP -- like "Around neck:  ", then the item, and a second item on a slot is indented 14 spaces. Resistances: is;
+#NOP -- the last line. These are #gag, so the Wielded and Resistances actions still read them. They only match;
+#NOP -- that layout, and they go after 3 seconds, before the login score comes;
+#alias {.eq_quiet} {
+    #class {eq_quiet} {kill};
+    #class {eq_quiet} {open};
+    #gag {{^(?=[A-Z][A-Za-z ]*:\s+\S)[A-Za-z :]{14}\S}};
+    #gag {{^\s{14}\S}};
+    #NOP -- Resistances: has its numbers in columns, so its first one can start past column 15;
+    #gag {{^Resistances:\s}};
+    #gag {{^\s*$}};
+    #class {eq_quiet} {close};
+    #delay {eq_quiet} {#class {eq_quiet} {kill}} {3};
+};
 
 #NOP -- Kill report trim: at report_reset_kills kills, clear the 3kReport so it doesn't grow all session.;
 #NOP -- 3kReport-clear misses a few lists, so those are cleared here too. At dstats_reset_rounds rounds;
@@ -1185,7 +1278,7 @@ eq;
 };
 
 #NOP -- Party mode: mycorpsetrig-party turns off the bot trips (jt_party_keys in jtoggle.tin: corpses, morgue,;
-#NOP -- shop, gypsy, coins, reagents). They come back as jtoggle has them once the party list (party[member],;
+#NOP -- shop, gypsy, coins, reagents, reforge). They come back as jtoggle has them once the party list (party[member],;
 #NOP -- common/party.tin) empties, or when another corpsetrig set is picked (a solo bot start does that). Two;
 #NOP -- empty heartbeats in a row, so a members refresh mid-read doesn't count;
 #var jparty[seen] 0;
@@ -1200,7 +1293,7 @@ eq;
             #var {$jt_list[$jt_n][var]} {0};
         };
     };
-    #echo {<faa>Party: the corpse, morgue, shop, gypsy, coins and reagent trips are OFF until you leave the party.<088>};
+    #echo {<faa>Party: the corpse, morgue, shop, gypsy, coins, reagent and reforge trips are OFF until you leave the party.<088>};
     members;
 };
 

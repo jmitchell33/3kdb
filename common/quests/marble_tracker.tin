@@ -1,0 +1,139 @@
+#class {quest_marble_tracker} {kill};
+#class {quest_marble_tracker} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Remembers which marbles you have returned, so qdata can show the ones still to get.;
+#NOP -- The game's marbles command lists only the marbles you have returned.;
+#NOP -- Its list is caught here and saved to logs/<character>/marbles.tin, one file per character.;
+#NOP -- qdMarblesDone holds the returned names in lower case with only letters and digits.;
+#NOP -- There are only a few hundred marbles in the game, so the list stays small.;
+#NOP ---------------------------------------------------------------------------;
+
+#var {qdMarbleLoaded} {0};
+#var {qdMarbleGrab} {0};
+#var {qdMarblesDone} {};
+#var {qdMarbleCount} {};
+
+#NOP -- .qd_marble_load: reads this character's saved list once, the first time it is needed.;
+#alias .qd_marble_load
+{
+    #if {$qdMarbleLoaded}
+    {
+        #return;
+    };
+    #var {qdMarbleLoaded} {1};
+    #var {qdFileOk} {};
+    #script {qdFileOk} {test -f 'logs/$user/marbles.tin' && echo yes || echo no};
+    #if {"$qdFileOk[1]" == "yes"}
+    {
+        #read {logs/$user/marbles.tin};
+    };
+}
+
+#NOP -- .qd_marble_save: writes the list to this character's own file in logs.;
+#NOP -- A variable made outside the class is not written with it, so both are made again inside.;
+#alias .qd_marble_save
+{
+    #class {quest_marbles_saved} {kill};
+    #unvar {qdMarblesDone};
+    #unvar {qdMarbleCount};
+    #class {quest_marbles_saved} {open};
+    #var {qdMarblesDone} {$qdMarbleNew};
+    #var {qdMarbleCount} {$qdMarbleNewCount};
+    #class {quest_marbles_saved} {close};
+    #var {qdMarbleLoaded} {1};
+    #system {mkdir -p 'logs/$user'};
+    #class {quest_marbles_saved} {write} {logs/$user/marbles.tin};
+}
+
+#NOP -- .qd_marble_key {<name>}: leaves the name in lower case with only letters and digits in qdMarbleKey.;
+#alias .qd_marble_key
+{
+    #format {qdMarbleKey} {%l} {%1};
+    #replace {qdMarbleKey} {{[^a-z0-9]}} {};
+}
+
+#NOP -- .qd_marble_is <key>: sets qdIsDone to 1 when that marble is on the saved list.;
+#alias .qd_marble_is
+{
+    #var {qdIsDone} {0};
+    #if {";$qdMarblesDone;" == "%*;%1;%*"}
+    {
+        #var {qdIsDone} {1};
+    };
+}
+
+#NOP -- .qd_marble_words {<line>}: adds every name on one line of the game's list.;
+#NOP -- Names sit in columns with two or more spaces between them.;
+#alias .qd_marble_words
+{
+    #var {qdMarbleLine} {%1};
+    #replace {qdMarbleLine} {{ {2,}}} {;};
+    #foreach {$qdMarbleLine} {qdMarbleName}
+    {
+        .qd_marble_key {$qdMarbleName};
+        #if {"$qdMarbleKey" == ""}
+        {
+            #continue;
+        };
+        #if {"$qdMarbleNew" == ""}
+        {
+            #var {qdMarbleNew} {$qdMarbleKey};
+        };
+        #else
+        {
+            #var {qdMarbleNew} {$qdMarbleNew;$qdMarbleKey};
+        };
+    };
+}
+
+#NOP -- .qd_marble_end: the list has finished, so save it and say what is left.;
+#alias .qd_marble_end
+{
+    #if {!$qdMarbleGrab}
+    {
+        #return;
+    };
+    #var {qdMarbleGrab} {0};
+    .qd_marble_save;
+    .qd_marble_left;
+    #echo {  <cfc>qdata knows <fff>$qdMarbleLeft<cfc> more marbles with walkthroughs that you still need. <fff>qdata marbles todo<cfc> lists them<088>};
+}
+
+#NOP -- .qd_marble_left: counts the marbles with walkthroughs that are not returned, into qdMarbleLeft.;
+#alias .qd_marble_left
+{
+    #var {qdMarbleLeft} {0};
+    #foreach {$qParts_marbles} {qdP}
+    {
+        .qd_marble_is {$qdP};
+        #if {!$qdIsDone}
+        {
+            #math {qdMarbleLeft} {$qdMarbleLeft + 1};
+        };
+    };
+}
+
+#NOP -- The game's marbles command. The list comes in one go, so a second later it is done.;
+#action {^You've returned %d marble%*:$}
+{
+    .qd_marble_load;
+    #var {qdMarbleGrab} {1};
+    #var {qdMarbleNew} {};
+    #var {qdMarbleNewCount} {%1};
+    #delay {1}
+    {
+        .qd_marble_end;
+    };
+}
+
+#NOP -- One line of names. Its low priority lets any other action on such a line go first.;
+#action {^{[a-z][a-z' -]*}$}
+{
+    #if {$qdMarbleGrab}
+    {
+        .qd_marble_words {%1};
+    };
+} {9}
+
+#class {quest_marble_tracker} {close};

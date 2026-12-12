@@ -15,6 +15,7 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 };
 #UNVAR {temp[digit]};
 #FORMAT {mip[backslash]} {%a} {92};
+#FORMAT {mip[esc]} {%a} {27};
 #VAR {mip[refeed]} {0};
 
 #NOP ***** Tell MUD to send MIP *************;
@@ -59,7 +60,9 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 	#VAR {mip[joined]} {$mip[held]%1};
 	#VAR {mip[joinok]} {0};
 	#REGEX {$mip[joined]} {^\#K\%$mip[id]{[0-9]{3}}{[A-Z]{3}}{.*}$} {
-		#FORMAT {mip[joinlen]} {%L} {&3};
+		#VAR {mip[lentext]} {&3};
+		#REPLACE {mip[lentext]} {<} {_};
+		#FORMAT {mip[joinlen]} {%L} {$mip[lentext]};
 		#IF {$mip[joinlen] == &1 - 3} {#VAR {mip[joinok]} {1}};
 	};
 	#VAR {mip[nohold]} {1};
@@ -77,7 +80,10 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
     #if {"%0" == "%*\e[0m\e[0m%*" && !$mip[refeed]} {.mipRefeed {%0};#return};
     #NOP -- Shorter than the length the game gave: the rest is coming on the next line;
     #if {!$mip[nohold] && !$mip[refeed]} {
-        #FORMAT {mip[gotlen]} {%L} {%4};
+        #NOP -- Game text like <g10> looks like a tt++ colour code to %L, so every < is swapped out before counting;
+        #VAR {mip[lentext]} {%4};
+        #REPLACE {mip[lentext]} {<} {_};
+        #FORMAT {mip[gotlen]} {%L} {$mip[lentext]};
         #VAR {mip[wantlen]} {0};
         #REGEX {%2} {^{[0-9]{3}}$} {#MATH {mip[wantlen]} {&1 - 3}};
         #if {$mip[gotlen] < $mip[wantlen]} {.mipHold {%0};#return};
@@ -87,6 +93,7 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
     };
     
 	#VAR {mip[charcount]} {0};
+	#VAR {mip[inesc]} {0};
 	#VAR {mip[out]} {};
 	#VAR {mip[overflow]} {};
 	#VAR {mip[source]} {%0};
@@ -110,17 +117,31 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 			#NOP -- and braces as backslash-x7B/x7D, none of which the game's length counts. Each stored;
 			#NOP -- backslash counts as half an extra character, so a game backslash or a semicolon adds 1;
 			#NOP -- and a brace adds 3 in all;
-			#IF {"$i" === "$mip[backslash]"} {#MATH {mip[delta]} {$mip[delta] + 0.5}};
+			#IF {!$mip[inesc] && "$i" === "$mip[backslash]"} {#MATH {mip[delta]} {$mip[delta] + 0.5}};
 			#IF {"${mip[char2]}${mip[char1]}${i}" == "x7B"} {#MATH {mip[delta]} {$mip[delta] + 2.5}};
 			#IF {"${mip[char2]}${mip[char1]}${i}" == "x7D"} {#MATH {mip[delta]} {$mip[delta] + 2.5}};
-			#IF {"$i" == ";" && "$mip[char1]" === "$mip[backslash]"} {#MATH {mip[delta]} {$mip[delta] + 0.5}};
+			#IF {!$mip[inesc] && "$i" == ";" && "$mip[char1]" === "$mip[backslash]"} {#MATH {mip[delta]} {$mip[delta] + 0.5}};
+			#NOP -- The game can put a colour code inside the MIP data without counting it in the length.;
+			#NOP -- Every character from the escape to the m that ends the code is skipped in the count.;
+			#IF {"$i" == "$mip[esc]"}
+			{
+				#VAR {mip[inesc]} {1};
+			};
+			#IF {$mip[inesc]}
+			{
+				#MATH {mip[delta]} {$mip[delta] + 1};
+				#IF {"$i" == "m"}
+				{
+					#VAR {mip[inesc]} {0};
+				};
+			};
 			#IF {$mip[charcount] <= $mip[delta]} {
 				#VAR {mip[%3][length]} {$mip[delta]};
 				#VAR {mip[out]} {${mip[out]}${i}};
 			} {
 				#NOP -- delta can be a decimal from the half steps, and the regex needs a whole number;
 				#FORMAT {mip[deltaint]} {%d} {$mip[delta]};
-				#REGEXP {$mip[%3][data]} {^{.{$mip[deltaint]}}{.*}} {#VAR {mip[overflow]} &&2} {};
+				#REGEXP {$mip[%3][data]} {^{.{$mip[deltaint]}}{.*}} {#VAR {mip[overflow]} {&&2}} {};
 				#BREAK;
 			};
 			#VAR {mip[char2]} {$mip[char1]};

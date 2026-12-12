@@ -34,6 +34,8 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Walk to a place](#walk-to-a-place)
   - [Add a speedrun](#add-a-speedrun)
   - [Search the map](#search-the-map)
+  - [Look up an area](#look-up-an-area)
+  - [Look up a quest](#look-up-a-quest)
   - [Update the map](#update-the-map)
 - [Bots](#bots)
   - [Start a bot](#start-a-bot)
@@ -262,6 +264,7 @@ Once you're logged in, the screen has these areas. Their exact size depends on y
 - `mapFull` switches the map to full screen. Run it again to switch back.
 - `hidemap` hides the map and gives its space to the data panel. `showmap` brings it back. See [Hide the map](#hide-the-map).
 - `hidecaption` hides the data panel and stretches the map down into its space. `showcaption` brings it back. With both hidden, chat and game text use the full width.
+- `hidechat` hides the chat window and `hideticker` hides the Idle/Deadman box, for more game text room. `showchat` and `showticker` bring them back. See [Hide the chat window](#hide-the-chat-window).
 - `toggle halfchat` makes the chat window take the top half of the screen. `toggle bigchat` stretches it down to the HP bars and hides game text. See [Bigger chat window](#bigger-chat-window).
 - `caption_view general` or `caption_view bot` switches data panel tabs.
 - `caption-help` explains the data panel.
@@ -446,10 +449,18 @@ See where you can go:
 speedruns
 ```
 
-The list is long, so you can filter it by `shop`, `mob`, `area`, `eq`, `misc`, `clan` or `crafting`:
+The list is long, so you can filter it. The filters and the total are at the bottom of the list too.
+
+- By type: `shop`, `mob`, `area`, `eq`, `item`, `misc`, `clan` or `crafting`.
+- By realm: `chaos`, `fantasy`, `science`, `pinnacle` or `newbieland`. The realm comes from the area the map has for the speedrun's room, so guild and clan halls are left out.
+- By any word from a speedrun's name or description (`speedruns vampires` finds `parisvampires`).
+
+The first few letters of a filter are enough (`ch`, `fan`, `sci`, `sh`, `cl`), as long as no other filter starts the same way. You can mix them, and any word that isn't a filter is searched for:
 
 ```text
 speedruns shop
+speedruns fan mob
+speedruns ch smurf
 ```
 
 Walk there:
@@ -470,6 +481,18 @@ Inside the Section Z game, `go` leaves by pausing the game, which doesn't work i
 
 In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.
 
+In Carnegie Hall an usher stands in the way north of the lobby. `go` and `go_back` walk the hall one step at a time and kill the usher when it blocks the way, then keep going.
+
+Three more areas are walked the same way, one step at a time, killing whatever blocks the way. In the Temple of Drackonus blood pool sharks stop you leaving a room, and the pool rooms with no exits shown need `swim <direction>`, which the walk sends for you (you get in with `dive pool`). In Underwood Disease Testing Center a patient pushes you out of the way in the halls. In Kilton Research a security guard at the security station won't let you by. If a step walk finds no path at all from where you are, it stops and says so.
+
+Rides (a truck, a shuttle, a boat) carry you somewhere and let you out a while later. A speedwalk would send the moves after boarding while you're still riding, so a walk that boards a ride stops there, waits for the ride to arrive, then walks the rest by itself. A bot start (`+bot`) waits for it too. `ridestop` gives up waiting. The rides are listed in `common/map/rides.tin`. The same wait covers a few other slow or tricky moves: the Ravenloft mists (it kills the Nightmare that shows up when you don't wear the phylactery, then goes in), the Seahaven glacier climb and slide, the Wayhaven Dock ferries, and the Necropolis opening in Erah, which moves between the pathway rooms (it searches each one until the orb lights it up, so you need the Step 3 orb). It also covers the Midway and Houston shuttles in Science (it waits for the shuttle to dock before boarding), the Starcraft pod, the Ravenloft coach and the trapworks cart, the ship between Florin and the Cliffs of Insanity, the temple portal in the Overlands, the two Fallout Shelter doors, the Mystic Seal matrix, and in The Secret of Nimh the haze at the gate (it turns you into a mouse and drops you in the field) and touching your reflection to get back to the lane. The fall down the shaft in the cave above Pyron's tomb and the Gargoyle Den is one too. You lose your followers on the fall, and they wait for you at the top. A ride that never arrives stops the walk, and in a bot cycle the next bot starts instead. A bot whose start room the map can't reach isn't started either, and a cycle moves on the same way.
+
+The Fallout Shelter doors want a color code that changes every few hours. The walk tries the saved code (`fdkey`) and, if it has changed, solves it again with `dsolve`, then goes on through. `go cooler` walks through both doors and down the west side of the core to Mike Mckelly. Core Guards stand in the core passages. The walk stops at each one so you can check for players and kill it yourself, then `go cooler` again.
+
+The Mystic Seal matrix is behind a shield. Once it is down it stays down for a while, and the walk just touches the matrix. While it is up, say `zinfandel` to Marcus in Lally's Pub (`go seal1`) so he walks to the seal, and the walk waits for him and Arlane to open it (`incantation`). The earth elementals in the crevice and inside the Seal block some moves, and in the Titan ruins (`go seal_titans`) the titans bar the way up the path, so walks into and around the Seal and the Titan ruins go one step at a time and kill them. `go seal_exit` walks back out through the exit matrix, no port needed.
+
+Aegis Global's mobs are aggressive, so `go` and `go_back` walk carefully there, both into the building and out of it. They walk one room at a time. If a mob attacks, they stop and fight until the room is quiet, then take the next step. Outside the building it's a normal speedwalk again. A `go` to one of the Aegis speedruns (`aegis1` to `aegis7`, `troopers`, `aegis_passcard`, `aegis_bodyarmor`, `aegis_faceplate`) is still a plain speedwalk, even from inside the building, so you can rush through and leave the mobs be. The careful walk is for `go_back` (like the walk back after a donate trip) and for a `go` from inside Aegis to somewhere outside it.
+
 ### Add a speedrun
 
 The room must already be on the map. Stand in it and type `infoPane` to see its vnum (room number).
@@ -487,13 +510,61 @@ The room must already be on the map. Stand in it and type `infoPane` to see its 
 
 Log out and back in, then `go mytarget`. A name that's already in the list is replaced by yours.
 
-**For everyone:** add the same line to `common/map/speedruns.tin`, in the group it fits. Use a name that isn't taken (check with `speedruns`). If you mapped new rooms to get there, run `mapsave` so they're in the shared map too. Then send both files in a [pull request](github.md).
+**For everyone:** add the same line to `common/map/speedruns.tin`, in the group it fits. That file holds only `.add_speedrun` lines, because other clients read it too. The commands that use the list are in `common/map/speedrun_logic.tin`. Use a name that isn't taken (check with `speedruns`). If you mapped new rooms to get there, run `mapsave` so they're in the shared map too. Then send both files in a [pull request](github.md).
 
 ### Search the map
 
 - `mapfind <text>` lists rooms matching your text.
 - `mapsearch <text>` searches room names and notes.
 - `mappath <text>` finds a path to a matching room and shows it.
+
+### Look up an area
+
+`adata` shows what 3kdb knows about an area: mob class range, alignment, reset and timer, rewards, how to walk there and back, notes, and which mobs the 3kdb bots kill there. On its own it shows the area you're standing in. `adata help` lists everything.
+
+- `adata <name>` finds areas by name. One match shows its card, more show a list. `adata section z` shows Section Z.
+- `adata <size>` or `adata class <size>` lists areas whose mobs span that class. Sizes can be `1m`, `1.5m`, `620k`, `2b` or a plain `1000000`. `class 1m-5m` takes a range.
+- `adata realm <realm>` lists one realm: chaos, fantasy, science, pinnacle or newbieland. A few letters will do, like `realm sci`.
+- `adata align <word>` matches the alignment, like `good`, `evil` or `neutral`.
+- `adata creator <name>` (or `by <name>`) lists the areas one wizard made.
+- `adata mob <name>` lists areas where the 3kdb bots kill that mob. Only bot mobs are known, not every mob in the game.
+- `adata reward <text>` matches rewards, like `quest`, `stat boost` or `coins`.
+- `adata find <text>` searches every field: notes, rewards, directions and mobs.
+- `adata dungeons` lists areas that scale, and `adata bots` lists areas that have a 3kdb bot.
+- `adata realms` shows the realms and how many areas each has, plus the bots that search a whole realm (like `findtv` in Chaos and `findevent` in Fantasy). `adata realm <realm>` lists those bots under its areas too.
+
+Filters can be mixed, and an area has to match them all. A filter's text runs until the next filter word:
+
+```text
+adata realm chaos class 2m align evil
+adata dungeons realm fantasy class 10m
+adata mob clone soldier realm science
+```
+
+A name with no match tries mob names next, then any text, so `adata groma` finds Section Z. In a list, `bot` at the end of a line means a 3kdb bot runs there.
+
+Every area is also in [areas.md](areas.md), to read outside the game.
+
+### Look up a quest
+
+`qdata` shows how to solve a quest, step by step: the commands to type, what the game says back and which mobs you'll fight. The numbers are the same as the game's `questlist`, and a line under `questlist` reminds you of `qdata`. On its own it shows the quests, marbles and scavenger hunt items in the area you're standing in. `qdata help` lists everything.
+
+- `qdata <number>` shows one quest, like `qdata 2` for BBN Planet.
+- `qdata <name>` finds quests by name. One match shows it, more show a list.
+- `qdata list` lists every quest with its level, quest points and realm, like `questlist` does. A `*` after the name means newbies can do it too. Quests the site has no walkthrough for yet, and ones taken out of the game, say so.
+- `qdata realm <realm>` lists one realm's quests, plus the ones that run across every realm. A few letters will do, like `realm sci`.
+- `qdata level <level>` lists the quests made for that level or lower.
+- `qdata newbie` lists the quests newbies can do.
+- `qdata marbles` shows the marble quest and every marble it knows. `qdata marbles <name>` shows one marble, by its color or by its area, like `qdata marbles agate` or `qdata marbles jaffa`.
+- `qdata marbles todo` lists the marbles you still need: the ones with walkthroughs and where they are, the ones the site only knows by name, and areas the site says hold a marble it has no walkthrough for. `qdata marbles done` lists the ones you've returned.
+- `qdata hunt <item>` shows one scavenger hunt item.
+- `qdata find <text>` searches every walkthrough, like `qdata find jabberwocky`.
+
+A name that isn't a quest tries marbles and hunt items next, then every walkthrough, so `qdata agate` shows the agate marble. Commands to type are white, game text is grey and mobs are red. The `adata` card for an area also lists its quests.
+
+The game's `marbles` command lists only the marbles you've returned. When you type it, 3kdb remembers that list for your character (in `logs/<character>/marbles.tin`) and says how many marbles with walkthroughs you still need. After that, `qdata marbles` shows the ones you've returned in green, and a single marble says whether you've returned it. Type `marbles` again after handing more in.
+
+Every quest is also in [quests.md](quests.md), to read or search outside the game.
 
 ### Update the map
 
@@ -548,7 +619,7 @@ If you're not in the right room, you get three choices for 5 seconds:
 
 The map can't walk into the Chaos Sewers. If you start `+sewers` from outside, or the cycler gets to it, it takes you in through the bowl to its start room first, then starts by itself.
 
-Hotel Transylvania needs a ticket to get past the usher in the Chaos Cinemaplex lobby. Any walk in (`go hotel`, `+hoteltrans`, the cycler, or a walk back after a trip) stops at the usher, steps back to the booth and buys one with `buy 5` for 75 coins, then goes in and carries on. With no coins on you it gets 75 from the bank first. The game never sells you a second ticket, so this costs nothing when you already have one.
+Every movie in the Chaos Cinemaplex (Hotel Transylvania, Anchorman, Pulp Fiction and the two upstairs) has an usher who wants a ticket for it. Any walk in (`go hotel`, `go anchorman`, `+hoteltrans`, `+anchorman`, the cycler, or a walk back after a trip) stops at the usher, steps back to the booth and buys that movie's ticket for 75 coins (`buy 5` for Hotel Transylvania, `buy 4` for Anchorman), then goes in and carries on. With no coins on you it gets 75 from the bank first. The game never sells you a second ticket for the same movie, so this costs nothing when you already have one.
 
 Bots that loop start their path again by themselves when they reach the end. They take one step per room, the same as the first time round, so they stop for the first mob after the loop, and a slip in the sewers can't send them the wrong way.
 
@@ -620,10 +691,15 @@ Keep it at 15 minutes while you run bots, so that a bot can't carry on for long 
   ```text
   deadman 15
   ```
+- `deadman off` turns it off, and `deadman on` turns it back on with your saved minutes. The status bar shows `OFF` while it's off.
 - `deadman-list` shows the extra actions you can add.
 - `deadman+ <name>` adds an action, such as `deadman+ ping`.
 - `deadman- <name>` removes an action.
 - `deadman-clear` removes them all.
+
+> **Warning:** with the deadman off, nothing pauses your bot or scripts if you walk away. You're still responsible for everything your character does, so only turn it off when you're sitting at the computer, and turn it back on before you leave.
+
+The timer and your actions are saved as soon as you change them, so they're still there the next time you log in.
 
 To run your own commands when it fires, see [The deadman alias](#the-deadman-alias).
 
@@ -903,15 +979,16 @@ If 3kdb has no scripts for the guild you name, only the game swaps and 3kdb says
 - 3kdb checks for the numbers perk at each login, including coming back from linkdeath, by sending `numbers` and hiding the answer. If the game doesn't answer, it finds the perk from your first `You hit ... for N damage.` line instead. `toggle numbers` turns it off: 3kdb sends `numbers off` to the game and acts like you don't have the perk, so no `dstats`, and it aims at mobs by their short name. Turning it back on sends `numbers on`. Typing `numbers on` or `numbers off` yourself flips the toggle to match, and nothing you type is hidden. `numbers-info` shows where it's at.
 - `defStats` is the defense report, and `defStats_reset` resets it.
 - `istats` is the item tracker, and `istats_reset` resets it.
-- `rounds` is the combat round tracker. Turn it on with `toggle rounds`. It shows your rounds all time, this session, and how many each guild level took. It reads your guild level from `score`, and `recover` checks `score` by itself, for any guild. `rounds note <text>` adds your own line to the log, `rounds check` reads `score` again, and `rounds-help` explains it all. 3kdb also reads `score` (hidden) at every login and return from linkdeath; typing `score` yourself always shows it. It keeps its own count, so nothing that clears `total_rounds` touches it. The count is saved every round to `logs/<your system username>/rounds/`, so a crash or linkdeath loses at most one round.
+- `rounds` is the combat round tracker. Turn it on with `toggle rounds`. It shows your rounds all time, this session, and how many each guild level took. It reads your guild level from `score`, and `recover` checks `score` by itself, for any guild. `rounds note <text>` adds your own line to the log, `rounds check` reads `score` again, and `rounds-help` explains it all. 3kdb also reads `score` (hidden) at every login and return from linkdeath, and typing `score` yourself always shows it. It keeps its own count, so nothing that clears `total_rounds` touches it. The count is saved every round to `logs/<your system username>/rounds/`, so a crash or linkdeath loses at most one round.
 - `reset_xp` resets the XP tracker on the data panel.
+- At each login, and coming back from linkdeath, 3kdb sends `i` (corpse, cooler and freezer counts), `score` (coins, guild level, the necro tier) and, 10 seconds later, `who2` (the players online list). The `i` and `score` are hidden, however much you carry, and the `who2` list shows. `toggle hide_login_inventory`, `toggle hide_login_score` and `toggle hide_login_who` pick which are hidden. `toggle login_inventory`, `toggle login_score` and `toggle login_who` stop one from being sent at all. With `login_inventory` off the cooler is still examined, and a freezer and its corpse count are remembered from last time. With `login_score` off coins show 0 until the next coins check, and the necro hpbar's `Cr[]` shows the next circle % until a `score`. With `login_who` off, players in a room are still spotted. The `profs` 3kdb sends at login to load your profession's scripts is hidden too (`toggle hide_login_profs`), and once everything at login has been sent, 3kdb sends one `look` (`toggle login_look` turns that off) and then shows `==========  3kdb has finished loading  ==========` under the room. Necros: the `repower` 3kdb sends by itself (at login, after each repower and when a soulbind breaks) is hidden with `toggle hide_repower`, even when your familiar passes it on, and a `repower` you type always shows. `toggle repower_check` stops 3kdb sending it, for players with their own hpbar. Its description in `toggle-list` says what stops working then.
 - After each kill, 3kdb checks `xp` and `coins` (and `(cstats` for Eternals with `toggle 3kreport` on) to track what the kill gave. `toggle kill_stats` turns those checks off. Kills still count, but the XP tracker, bot stats and `3kReport` show 0 xp and coins earned while it's off. Mages still check `coins`, since their familiar fetches need it. Turning it back on starts counting from your xp at that moment.
 - To keep those checks but not see them, `toggle hide_kill_xp` hides the xp lines, `toggle hide_kill_coins` the coins lines, and `toggle hide_kill_eternal` the Eternal `HP: ... Energy: ... G2L:` line. They're all off to start. Only the checks after a kill are hidden, so an `xp`, `coins` or `(hp` you type still shows.
 - To turn off one kind of tracking but keep the rest, `toggle xp_tracking` stops the `xp` check, `toggle coins_tracking` the `coins` check, and `toggle eternal_tracking` the Eternal `(hp` check. They're all on to start. With one off, the kill still counts and what that check measured shows 0 for the fight. Mages still check `coins`, since their familiar fetches need it. Turning one back on reads the value again first, so nothing from while it was off gets counted as one kill. `toggle 3kreport` is separate: it only stops the Eternal `(cstats` check.
 - `reset_gxp` resets guild experience tracking.
 - `.reps` is the reputation tracker. After a rep message it checks `reps -short` once to see how much changed. `toggle reps` turns that off: nothing is sent or tracked, and the rep messages just show.
 
-Some guilds have more. Check `dblib trackers` and `dblib <your guild>`. For example, necromancers can turn on `toggle circle_tracker` to add their Next Circle progress to the health bar, and `circle_tracker` shows a table of guild experience by Comtrance mode and power. `gs` has no Next Circle % once you're a tier, so the tracker turns itself off when you drink the chalice or `score` shows a tier. For a tiered necro the health bar's `Cr[]` shows the tier, and `rounds` reads it from score's `Circle:` line and logs the chalice like a recover.
+Some guilds have more. Check `dblib trackers` and `dblib <your guild>`. For example, necromancers can turn on `toggle circle_tracker` to add their Next Circle progress to the health bar, and `circle_tracker` shows a table of guild experience by Comtrance mode and power. `gs` has no Next Circle % once you're a tier, so the tracker turns itself off when you drink the chalice or `score` shows a tier. For a tiered necro the health bar's `Cr[]` shows the tier, and `rounds` reads it from score's `Circle:` line and logs the chalice like a recover. When a necro does `read runes` at the well, `rounds` also tracks the tier message (msg 1 to 11): each new message is logged with how many rounds the last one took, counted from the read it was first seen to the read that showed the next. A message isn't a tier, so the tier's own count goes on too, and messages that came and went between two reads are just skipped.
 
 [Back to top](#3kdb-manual)
 
@@ -1016,13 +1093,13 @@ Toggles turn small features on or off. They're saved for each character.
 toggle-list
 ```
 
-That shows them all, whether each is on, and what it does. To flip one:
+That shows them all, whether each is on, and what it does. The bottom line counts them and how many are on or off. To flip one:
 
 ```text
 toggle mission
 ```
 
-To find one, add a word. It matches part of a name or description, and `on` or `off` lists by status:
+To find one, add a word. It matches part of a name or description, and `on` or `off` lists by status. The bottom line then says how many of all the toggles matched:
 
 ```text
 toggle-list notify
@@ -1034,18 +1111,21 @@ To put every toggle back to how it started, use `toggle-reset`. It lists what wo
 toggle-reset confirm
 ```
 
-Some toggles let other 3kdb players ask you for things with a soul, like `jc <name>` for an hmheal or `tap <name>` to have you follow and assist. They're the `emote_` toggles: `toggle-list emote` shows yours. `emotes` lists every soul, who answers it and the toggle that goes with it. A few have no toggle, and nobody answers while their deadman has timed out.
+Some toggles let other 3kdb players ask you for things with a soul, like `jc <name>` for an hmheal or `tap <name>` to have you follow and assist. They're the `emote_` toggles: `toggle-list emote` shows yours. `emotes` lists every soul, who answers it and the toggle that goes with it. Every one has a toggle and they're all on to start with. Nobody answers while their deadman has timed out.
 
 #### Every toggle
 
-**Starts** is how a new character has it. `circle_tracker`, `emote_aid` and `recover_parser_off` are for necros only. Fremen also have guild toggles of their own (`fblock`, `audible`, `litany`, `quasibrief`, `showdodge`), which `toggle` passes to the game.
+**Starts** is how a new character has it. Some toggles are only for one guild. Every character sees them all in `toggle-list` and can set them, but they only do something for that guild: `circle_tracker`, `emote_aid`, `emote_graft`, `emote_preserve`, `emote_rapture`, `hide_repower`, `recover_parser_off` and `repower_check` for necros, `emote_defend`, `emote_identify`, `emote_laugh`, `emote_lore`, `emote_songs`, `emote_soothe` and `emote_tune` for bards, `emote_invigorate`, `emote_radiance` and `emote_wine` for priests, `emote_water` for fremen, `emote_cbs` for gentechs and `emote_strength` for mages. Fremen also have guild toggles of their own (`fblock`, `audible`, `litany`, `quasibrief`, `showdodge`), which `toggle` passes to the game.
 
 | Toggle | Starts | What it does |
 |---|---|---|
 | `3kreport` | on | Eternals: checks (cstats after a kill for the kill report (mob class and damage taken). Only that check, xp_tracking, coins_tracking and eternal_tracking turn off the others |
+| `area_ptells` | on | Party tells when you find quest items: the Erah necropolis key, orbs, journal, dynamite and necklace, and Section Z white capsules (they're still kept). Off: nothing is sent |
 | `artifacts` | off | Grabs guild artifacts off the floor (not in Pinnacle) and puts them in your chat window and Discord |
 | `bell_tell` | on | Rings the terminal bell for tells. Off: tells make no sound, unless sound_tell is on |
-| `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat |
+| `beloch_echo` | on | Shows a BELOCH LIFE DOWN banner each time Beloch shakes off a killing blow |
+| `beloch_fight` | off | Deep Mountain Arena: when Beloch storms out (your challenge or anyone's), attacks him. Only Beloch, challenge_all brings out the other fighters. It never challenges Beloch by itself, and does nothing outside the arena |
+| `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat. Does nothing while hidechat is on |
 | `capsules` | off | Section Z: swallows another blue or orange capsule when one wears off |
 | `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
 | `chatlog_says` | on | Puts people's says in your chat log |
@@ -1054,18 +1134,40 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
+| `delivery_echo` | on | Shows SPECIAL DELIVERY!!!! with the item when a psicorps delivery lands on the ground in front of you |
+| `delivery_get` | off | Sends get all when a psicorps delivery lands in front of you, so it grabs everything else on the floor too |
 | `discord_post` | off | Sends your chat over to Discord |
 | `dmg_total` | on | Adds a [TOTAL] line after each round where you hit 2 or more monsters |
 | `dog_care` | off | Looks after your dog: feeds and pets it, digs in each new room. Vets also heal it when it's low and incite it at full vet commands |
 | `dungeons_clear` | off | At a dungeon entrance, checks dungeons and runs dungeons clear all when one can reset now, before your preferred scaler is set |
+| `eat_pride` | on | Eats another Pride of the Kwik-E-Mart (from Apu's store in Simpsons 2.0) when the last one wears off. If your last i showed a Celestial Satchel of Balance, it gets the pride from the satchel first |
 | `emote_aid` | on | Necros: someone clubs you like a baby seal, you aid them |
+| `emote_capsules` | on | Someone begs you, you give them your blue and orange capsules (Section Z) |
+| `emote_cbs` | on | Gentechs: someone eeps at you, you cbs |
 | `emote_corpse` | on | Someone says 'Greetings, Comrade!' to you, you hand them corpses |
+| `emote_decline` | on | When one of your emote_ toggles is off, tells or says no to whoever asked (hmheal, (heal, corpses, rally, dungeon clear). Off: their soul is ignored quietly. The on cooldown tells still go |
+| `emote_defend` | on | Bards: someone eeps at you, you defend them |
 | `emote_dungeon_clear` | on | Someone does the alien emote at you, you run dungeons clear all |
 | `emote_eheal` | on | Someone gives you the Anti-Christ pose, you (heal them |
 | `emote_follow` | on | Someone taps your shoulder, you follow and assist them |
+| `emote_graft` | on | Necros: someone gives you a low-five, you daemon graft them, and graft them again when it wears off |
 | `emote_heal` | on | Someone gives you the Jesus Christ pose, you hmheal them |
+| `emote_identify` | on | Bards: someone brandishes their weapon at you, you identify everything in the room |
+| `emote_invigorate` | on | Priests: someone pulls your leg, you cast invigorate on them |
+| `emote_laugh` | on | Bards: someone acks at you, you do a heartening laugh |
+| `emote_lore` | on | Bards: someone whispers you lore `<item>`, you lore that item for them |
+| `emote_preserve` | on | Necros: someone does blaw (Breakin the law) at you, you preserve the corpses in the room |
+| `emote_radiance` | on | Priests: someone tugs your sleeve, you cast radiance on them |
 | `emote_rally` | on | Someone offers you a toke, you rally them |
+| `emote_rapture` | on | Necros: someone brandishes their weapon at you, you rapture them |
+| `emote_songs` | on | Bards: someone does rock at you, you say your songs, then perform the one they pick with `say select <song>` |
+| `emote_soothe` | on | Bards: someone grovels before you, you soothe them |
+| `emote_strength` | on | Mages: someone gives you a low-five, you cast giant strength and strength on them |
+| `emote_tune` | on | Bards: someone gives you a low-five, you perform invigorating tune for them |
+| `emote_water` | on | Fremen: someone tugs your sleeve, you offer them 200 water |
+| `emote_wine` | on | Priests: someone moans Braaaainnnnnsssss! to you, you make wine (createbw wine) and give it to them |
 | `eternal_tracking` | on | Eternals: checks (hp after each kill for the G2L each fight gave in the kill report. Off: no check, the fight shows 0 G2L. Turning it back on reads G2L again first, so the next kill counts from there |
+| `ewell_echo` | on | Shows EWELL IS ACTIVE when the brilliant sphere flashes. Does nothing while the combat_generic gag hides the sphere's line |
 | `farmlog` | off | Auto-farming logs every round, harvest and death to logs/farming.csv (farm_learn.py and farmreport read it) |
 | `farmtools` | off | Auto-farming reads the soil every growth round (looks, then the tools for your farming level, goblins from 25) before it pours, and logs the readings when farmlog is on |
 | `farsight_ctell` | off | Eternals: farsight_notify, and ctells your clan too |
@@ -1073,24 +1175,51 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `fracture_ctell` | off | Zodiacs: fracture_notify, and ctells your clan too |
 | `fracture_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a fracture (grimoire) hour |
 | `go_echo` | on | Says 'here we go!' when go finds the room |
-| `halfchat` | off | Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off |
+| `graft_yes` | on | Says yes when the daemon asks if you choose to graft with it |
+| `halfchat` | off | Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off. Does nothing while hidechat is on |
 | `hide_kill_coins` | off | Only hides the coins lines from the coins check 3kdb sends after each kill. The check still runs, so coins earned are still counted. coins_tracking off stops the check. A coins you type still shows |
 | `hide_kill_eternal` | off | Eternals: only hides the HP/Energy/G2L line from the (hp check 3kdb sends after each kill. The check still runs, so G2L per kill is still counted. eternal_tracking off stops the check. One you type still shows |
 | `hide_kill_xp` | off | Only hides the xp lines from the xp check 3kdb sends after each kill. The check still runs, so xp earned is still counted. xp_tracking off stops the check. An xp you type still shows |
+| `hide_login_inventory` | on | Hides the inventory listing from the i 3kdb sends at login, however much you carry. The i still runs, so corpse, cooler and freezer counts still fill in. login_inventory off stops the i. An i you type still shows |
+| `hide_login_profs` | on | Hides the profs list 3kdb sends at login, whatever professions you have. It still runs, so your profession's scripts still load. A profs you type still shows |
+| `hide_login_score` | on | Hides the score 3kdb sends at login. The score still runs, so coins, guild level and the necro tier still fill in. login_score off stops the score. A score you type still shows |
+| `hide_login_who` | off | Hides the who2 list 3kdb sends at login. It still runs, so the players list still fills in. login_who off stops it. A who2 you type still shows |
+| `hide_repower` | on | Necros: hides the repower list 3kdb sends by itself (at login, after each repower and when a soulbind breaks). It still runs, so the hpbar and strategies still know which powers are ready. A repower you type always shows |
 | `hidecaption` | off | Hides the caption panel under the map, and the map stretches down into its space. With hidemap on too, chat and game text get the full width |
+| `hidechat` | off | Hides the chat window so game text gets more room. Chat is still logged and tracked, and the one row TELLS/PARTY/CLAN/GUILD/HM header still shows and lights up (hidechat_header hides that too). Same as hidechat/showchat |
+| `hidechat_header` | off | With hidechat on, hides the TELLS/PARTY/CLAN/GUILD/HM header row too. Turning hidechat off turns this off too |
 | `hidemap` | off | Hides the map to give its space to the side panel. go and bots still work |
+| `hideticker` | off | Hides the Idle/Deadman/uptime/reboot/round box so game text gets more room. Deadman, idle and the timers still run. Same as hideticker/showticker |
+| `input_echo` | on | Keeps your last command on the input line, highlighted, after you send it. Any key but enter clears it |
 | `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
+| `knight_shield` | on | When bash fails (There is no reason to 'bash' here) outside a song, removes your shield and wears the knight shield again |
+| `login_dblog` | on | At login, says how many new 3kdb changes came in since dblog last showed the list. Off: dblog doesn't check at login, typing dblog still works |
+| `login_inventory` | on | Sends i at login to count the corpses in your inventory and spot a cooler or freezer. Off: no i at login, the cooler is still examined, a freezer and its corpse count are remembered from last time, and corpses already in your inventory count from your next i. hide_login_inventory hides it instead |
+| `login_look` | on | Sends one look at login, just before 3kdb says it has finished loading. Off: no look |
+| `login_pinnacle_map` | on | Puts your map in Pinnacle at login, and coming back from linkdeath at the Pinnacle entrance. Off: the map stays where it was, type findhere if it's lost |
+| `login_score` | on | Sends score at login for coins, guild level and the necro tier. Off: no score at login, coins show 0 until the next coins check and the necro Cr[] shows the next circle % until a score. toggle rounds can still send one score if it has no guild level. hide_login_score hides it instead |
+| `login_who` | on | Sends who2 at login to fill the list of players online. Off: no who2 at login, players in a room are still spotted by name and the dblog notice still shows. hide_login_who hides it instead |
+| `map_click_walk` | on | Clicking a room on the map walks you there. Off: clicks on the map do nothing |
 | `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
 | `map_vnum` | off | Shows the room number in the bottom right corner of the map |
 | `mission` | off | Asks for a mission when you find a mission giver |
+| `mission_accept` | on | Accepts every mission you're offered. Bots that need a mission still accept their own |
 | `numbers` | on | Numbers vaf perk: 3kdb checks for it at login (or from your first damage line), then loads dstats and aims at mobs by the name in that line. Off: sends numbers off to the game and 3kdb acts like you don't have the perk. Typing numbers on/off in the game flips it too. See numbers-info |
+| `party_bot_replies` | on | While your bot runs, answers party members who ptell 3kdb bot status, path-find, tao or help. Off: no answer. Corpse requests still work |
+| `party_nofollow` | on | The party member you follow can make you send a command with a nofollow: ptell. Bots like sopem use it, so leave it on for them |
+| `party_whitelist` | on | Keeps your whitelist matched to your party as people join and leave, and answers whitelist room and whitelist me ptells. Off: the whitelist is left alone |
 | `phone` | off | On a phone, held upright or sideways, hides the map and caption panel so chat and game text get the full width. Off: a phone shows them like a PC does, just narrower (phone_layout still covers upright). Does nothing on a PC |
 | `phone_layout` | on | On a phone held upright, shrinks the chat window to 5 rows and hides the map and caption panel. Off: an upright phone gets the PC layout, just smaller. Does nothing on a PC |
+| `pol_torch` | on | Lights and keeps the torch the Wisewoman gives you in PoL |
 | `portal_ctell` | off | Zodiacs: portal_notify, and ctells your clan too |
 | `portal_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a portal (tome) hour |
 | `recover_parser_off` | off | Necros: recover also sends parser off |
+| `repower_check` | on | Necros: 3kdb sends repower at login, after each repower and when a soulbind breaks, to read which repower powers are ready. Off, for players with their own hpbar: never sent, so the hpbar's Prime, Bfuse, Maim, Di/Nocturnum, GH, BA, Soulbind, Skullfire, CU, UG and Souls stop updating, and after your next repower the strategies stop using invoke prime, diurnum/nocturnum, bloodfuse, unholy ground, soulbind, bloodarc and grim harvest, since they only use powers repower showed as ready |
 | `reforge_notify` | off | Reforgers: NOTE in your chat window (and Discord) when you gain a reforge charge |
 | `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
+| `rewield` | on | Wields your weapon again when you're disarmed. Bots that need it, like the zodiac ones, still rewield |
+| `rolm_runes` | on | Rod of Lordly Might: when a bot starts with the rod wielded, touches the angel rune for evil mobs or the demon rune for good ones. Does nothing without the rod or an attuned rune |
+| `rolm_runes_echo` | on | Rod of Lordly Might: says what rolm_runes did when a bot starts, like which rune it touched, that it was already set, or that no rod is wielded |
 | `rounds` | off | Counts your combat rounds and how many each guild level took, saved to logs/ every round. See rounds |
 | `sound_bot` | off | Plays a sound (common/sounds/bot.wav) when a bot finishes and doesn't loop |
 | `sound_chat` | off | Plays a sound (common/sounds/chat.wav) for each channel line, like party, clan and guild |
@@ -1099,6 +1228,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `sz_dev` | on | Section Z: after Brain the bots visit the Developer and finish in the arcade. Off: they pause game out to the arcade and finish there |
 | `sz_shield` | on | Section Z: the bots pick up and keep the barrier shield Brain drops (it binds on pickup) before leaving Brain's room |
 | `teleport` | on | Pulls the rope when someone offers you a teleport |
+| `tskill` | on | Sends tskill when the game tells you a skill is ready to train |
 | `worlddrops` | off | Pauses the bot when a world drop shows up |
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
 | `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |
@@ -1122,6 +1252,8 @@ That lists the groups you can hide, such as combat spam and blank lines.
 - `themes` lists the colour themes.
 - `themes <name>` previews one.
 - `theme <name>` switches to it, such as `theme bright`. You may need to run `ld` and log back in to see all of it.
+- The themes are `default`, `bright`, `halloween`, `ocean`, `forest`, `ember` and `mono`.
+- Your theme is saved in `vars.tin` for each character, so it stays after `ld`. Don't set `theme[name]` in your character file, or it replaces the saved one at every login.
 - `colors` shows the available colours.
 
 ### Data panel
@@ -1153,6 +1285,24 @@ showmap
 `toggle hidemap` does the same thing, and `toggle-reset` shows the map again. `mapFull` still opens the full screen map while it's hidden.
 
 The data panel can be hidden the same way with `hidecaption` (or `toggle hidecaption`), and `showcaption` brings it back. With the map showing, the map stretches down the whole right side for a bigger view. Hide both, and the right side goes away: the chat window, the status bar and the game text use the full width of the screen.
+
+### Hide the chat window
+
+For more room for game text, the chat window can be hidden:
+
+```text
+hidechat
+```
+
+Only the window goes. Chat is still logged, tracked and posted to Discord like before, and the one row TELLS / PARTY / CLAN / GUILD / HM header stays at the top and still lights up when something comes in. To hide that header too, also type `toggle hidechat_header`. `showchat` brings the window back and turns `hidechat_header` off again. `halfchat` and `bigchat` do nothing while it's hidden.
+
+The Idle/Deadman box under the chat (idle, deadman, uptime, reboot, round and mob) can be hidden the same way:
+
+```text
+hideticker
+```
+
+Deadman, the idle timer and everything in the box keep running, it's just not drawn. `showticker` brings it back. Both are saved for each character, and `toggle hidechat` or `toggle hideticker` do the same thing.
 
 ### Bigger chat window
 
@@ -1564,6 +1714,8 @@ To run your own commands when the [deadman timer](#deadman-timer) fires, add thi
 };
 ```
 
+It's optional. If you don't have this alias, the deadman just skips it.
+
 ### Load your changes
 
 After saving a file, load it in the game with:
@@ -1632,8 +1784,8 @@ Run `ld` and log back in, or run `.reload`, to load the new code. If only one fi
 - **`modules/`:** bigger features, like the map, crafting and trackers
 - **`logs/`:** your chat and session logs
 - **`vars/`:** the saved reboot times, door combos, Rastafan Hell's exit words and dblog's list of changes, shared by all your characters
-- **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub
-- **`docs/`:** these guides
+- **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub.
+- **`docs/`:** these guides, `areas.md`, every area `adata` knows about, and `quests.md`, every quest `qdata` knows about
 
 [Back to top](#3kdb-manual)
 
@@ -1650,16 +1802,16 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `setup_3kdb`: Recommended mud prefs and first-run 3kdb client setup.
 - `dblog`: recent 3kdb changes from GitHub, 10 at a time. dblog more, dblog all, dblog <words>, file, by, since, show <hash>, new. dblog help explains. Usage: `dblog [more|all|<count>|<words>|file <part>|by <name>|since <when>|show <hash>|new|help]`
 - `dung_reset`: announce dungeon resets. Usage: `dung_reset <mj/sz/aegis/dungeonname>`
-- `speedruns`: displays all available speedruns.
+- `speedruns`: displays all available speedruns, filtered by type, realm or any word.
 - `emotes`: lists the souls (tap, jc, acp, club and the guild ones) that make other 3kdb players do something for you, which guild answers, and the toggle they need on.
 - `ld`: go linkdead saving certain variable values.
-- `swt`: go linkdead on this character and log in to another one from the startup menu. Usage: `swt <character>`
+- `swt`: save variables and go linkdead on this character like ld, then log in to another one from the startup menu. Usage: `swt <character>`
 - `th`: check tellhist.
 - `exa`: examine & search stuff. Usage: `exa <thing>`
 - `cwho1`: list currently online clan members.
 - `calc`: perform mathematical calculations. Usage: `calc <mathproblem> - Ex: calc 100/5*25`
 - `dwitch`: duplicate witch then dove them & attack first witch.
-- `sra`: examine & search room nouns using MIP.
+- `sra`: search the room for hidden things. It examines and searches the room's own items (sent by the game over MIP) and every word of the description, one at a time, then searches the words each answer mentions. At the end it lists what answered, the lines that hint at something to try (pull, push, enter...) and the words that gave nothing. `sra <words>` searches only those words, `sra items` only the room's items, `sra last` shows the report again, `sra stop` stops, and `sra wait <secs>` sets how long it waits for each answer on a slow link.
 - `roomnouns`: strip filler words from the room description and list the nouns left. Usage: `roomnouns' or roomnouns <text>`
 - `gags`: setup gags for a variety of things around the mud.
 - `gag+`: turn on one gag group by list name. Usage: `gag-plus then group name from gags output`
@@ -1699,6 +1851,10 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `setsplit`: reapply split layout after resize.
 - `init_screen`: full screen redraw and layout.
 - `draw_all`: redraw hpbar chat caption and room strips that are toggled on.
+- `hidechat`: hide the chat window for more game text room, chat is still logged and the TELLS/PARTY header row stays, saved per character.
+- `showchat`: show the chat window again after hidechat.
+- `hideticker`: hide the Idle/Deadman/round box for more game text room, deadman and the timers still run, saved per character.
+- `showticker`: show the Idle/Deadman box again after hideticker.
 - `caption-help`: caption panel commands help.
 - `caption`: show data caption panel.
 - `caption+`: add an item to the General tab of the caption panel, saved per character. Usage: `caption+ <item>`
@@ -1736,12 +1892,16 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `toggle dungeons_clear`: at a dungeon entrance, check `dungeons` and run `dungeons clear all` when one says it can reset `now`, before your preferred scaler is set. Off by default.
 - `3kdb_dungeon_data`: dungeon mob class sizes by scaler with filters. Usage: `3kdb_dungeon_data <dungeon|scaler n|class size|town name|jumps|fixed|help>`
 - `ddata`: short form of 3kdb_dungeon_data. Usage: `ddata help`
+- `3kdb_area_data`: area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix. Usage: `3kdb_area_data <name|size|class|realm|align|creator|mob|reward|find|dungeons|bots|realms|help>`, nothing for the area you are in
+- `adata`: short form of 3kdb_area_data. Usage: `adata help`
+- `3kdb_quest_data`: how to solve each quest in questlist, step by step, plus every known marble and scavenger hunt item, with searches. Type marbles in game and qdata marbles todo lists the ones you still need. Usage: `3kdb_quest_data <number|name|list|realm|level|newbie|marbles|hunt|find|help>`, nothing for the area you are in
+- `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
 
 ### Mapping
 
 - `maphelp`: echo map helper quick reference.
-- `mapon`: start live mapping: brief off, static off.
-- `mapoff`: stop live mapping: brief on, static on.
+- `mapon`: start live mapping: saves your brief setting, then brief off and static off. Each new room gets its name, description and area when you step in, and a mapped room with a wrong name is renamed when its description matches.
+- `mapoff`: stop live mapping: your brief setting back, static on.
 - `mapsearch`: search map rooms by name and note text. Usage: `mapsearch <text>`
 - `findhere2`: narrow findhere by walking one exit direction. Usage: `findhere2 <direction>`
 - `findhere-auto`: findhere, then walk the exits that narrow it down until the room is found. Usage: `findhere-auto [steps] / findhere-auto stop`
@@ -1780,7 +1940,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `mapfind`: list rooms matching pattern in desc name and note. Usage: `mapfind pattern text`
 - `mappath`: map find path to pattern then path show. Usage: `mappath pattern text`
 - `mapicons`: echo unicode icon palette for map symbols.
-- `go_back`: map run back to vnum saved by go alias (with a bot loaded, the room the bot was paused in). In the Catacombs it walks one step at a time and kills statues that block the way.
+- `go_back`: map run back to vnum saved by go alias (with a bot loaded, the room the bot was paused in). In the Catacombs it walks one step at a time and kills statues that block the way. In Aegis Global it walks one step at a time and waits out every fight. In the Mystic Seal it walks one step at a time and kills the elementals that block the way. In the Fallout Shelter core it stops at each Core Guard for you to kill.
 
 ### Bot commands
 
@@ -1870,7 +2030,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `defStats`: defense tracking report.
 - `istats`: item tracker extraordinaire.
 - `istats_reset`: reset item tracker.
-- `rounds`: combat rounds all time, this session and per guild level. Turn on with toggle rounds. Usage: `rounds`, `rounds note <text>` or `rounds check`
+- `rounds`: combat rounds all time, this session and per guild level, plus each necro tier message from read runes. Turn on with toggle rounds. Usage: `rounds`, `rounds note <text>` or `rounds check`
 - `rounds-help`: what the round tracker does and its commands.
 - `defStats_reset`: reset defense stats tracker.
 - `spellDmg-clear`: clear spell damage tracker.
@@ -1970,6 +2130,10 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `setport`: sets an anchor to your current room.
 - `port`: teleport to saved anchor point.
 - `dove`: stops all combat in room.
+
+When a bot starts with the rod wielded (in any of its forms, like PsiMace), it sets the angel or demon rune for you: angel for evil mobs, demon for good ones. The side each bot wants is listed in `common/eq/rolm_runes.tin`. A bot that isn't listed uses its area's alignment from `adata`, but only when that says just Good or Evil. The first time, it checks `examine runes` to see if the rune is attuned, with that output hidden (typing `examine runes` yourself still shows it). It never touches a rune you haven't attuned, or one that is already on the right side.
+
+A `ROLM rune:` line says what it did: which rune it touched, that the rune was already on the right side, that no rod is wielded, that the bot has no side, or that the rune isn't attuned. `toggle rolm_runes` turns the rune switching on or off, and `toggle rolm_runes_echo` turns that line on or off. Both are on to start.
 
 ### Chaos areas
 

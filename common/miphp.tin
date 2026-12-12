@@ -8,7 +8,8 @@
 #alias {tickhp} {
     #TICKER {update_status} {
         #math {idle} {$idle + 1};
-		#math {deadManTimeLeft} {$deadManTimeLeft - 1};
+		#NOP -- The deadman countdown stops at 0, and doesn't run at all while the deadman is off.;
+		#if {"$deadman_armed" != "0" && $deadManTimeLeft > 0} {#math {deadManTimeLeft} {$deadManTimeLeft - 1}};
         _update_idle;
 		_update_server;
     } {1};
@@ -71,13 +72,18 @@
 	#if     {$idle_sec < 10}{#var idle_sec 0$idle_sec};
 	#format {idle_cap}      {%+4s}  {<268>[<128>$idle_hr<268>:<128>$idle_min<268>:<128>$idle_sec<268>]<088>};
 
-	#math   {deadManTimeLeft_hr}       {$deadManTimeLeft / 3600};
-	#math   {deadManTimeLeft_min}      {$deadManTimeLeft % 3600 / 60};
-	#math   {deadManTimeLeft_sec}      {$deadManTimeLeft % 60};
-	#if     {$deadManTimeLeft_hr < 10} {#var deadManTimeLeft_hr  0$deadManTimeLeft_hr};
-	#if     {$deadManTimeLeft_min < 10}{#var deadManTimeLeft_min 0$deadManTimeLeft_min};
-	#if     {$deadManTimeLeft_sec < 10}{#var deadManTimeLeft_sec 0$deadManTimeLeft_sec};
-	#format {deadManTimeLeft_cap}      {%+4s}  {<268>[<128>$deadManTimeLeft_hr<268>:<128>$deadManTimeLeft_min<268>:<128>$deadManTimeLeft_sec<268>]<088>};
+	#NOP -- With the deadman off, the status bar shows OFF in place of the time left.;
+	#if {"$deadman_armed" == "0"} {
+		#var {deadManTimeLeft_cap} {<268>[<118>OFF<268>]<088>};
+	} {
+		#math   {deadManTimeLeft_hr}       {$deadManTimeLeft / 3600};
+		#math   {deadManTimeLeft_min}      {$deadManTimeLeft % 3600 / 60};
+		#math   {deadManTimeLeft_sec}      {$deadManTimeLeft % 60};
+		#if     {$deadManTimeLeft_hr < 10} {#var deadManTimeLeft_hr  0$deadManTimeLeft_hr};
+		#if     {$deadManTimeLeft_min < 10}{#var deadManTimeLeft_min 0$deadManTimeLeft_min};
+		#if     {$deadManTimeLeft_sec < 10}{#var deadManTimeLeft_sec 0$deadManTimeLeft_sec};
+		#format {deadManTimeLeft_cap}      {%+4s}  {<268>[<128>$deadManTimeLeft_hr<268>:<128>$deadManTimeLeft_min<268>:<128>$deadManTimeLeft_sec<268>]<088>};
+	};
 };
 
 #alias {_update_health} {

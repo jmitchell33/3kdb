@@ -10,7 +10,9 @@
         #if {$toggles[emote_rally]} {
             rally $tmp;
         } {
-            #delay tmpResponse {say Sorry, auto-rally is not currently enabled.} {3};
+            #if {"$toggles[emote_decline]" != "0"} {
+                #delay {emoteDeclineRally%1} {say Sorry, auto-rally is not currently enabled.} {3};
+            };
         };
     };
 } {2};
@@ -21,7 +23,9 @@
         #if {$toggles[emote_dungeon_clear]} {
             dungeons clear all;
         } {
-            #delay tmpResponse {say Sorry, dungeon clear is not currently enabled.} {3};
+            #if {"$toggles[emote_decline]" != "0"} {
+                #delay {emoteDeclineDungeon%1} {say Sorry, dungeon clear is not currently enabled.} {3};
+            };
         };
     };
 } {2};
@@ -199,8 +203,9 @@
     };
 } {1};
 
+#NOP -- The 3kdb bot status, path-find, tao and help answers below only go out with toggle party_bot_replies on;
 #act {~\e[%*;%+m[PARTY]%* %w: 3kdb bot status} {
-    #if {$bot[active] && !$idle_flag} {
+    #if {$bot[active] && !$idle_flag && "$toggles[party_bot_replies]" != "0"} {
         .xp_rate {$bot[stats][xp]} {$bot[start-time]};
         #var xp_rate_str $xp_rate_str ($xp_time_str);
         #if {!$idle_flag && $bot[active]} {
@@ -210,15 +215,18 @@
     };
 } {1};
 
-#action {[PARTY] {%w}: nofollow: %*} {
+#NOP -- toggle party_nofollow: the one you follow can have you send a command. Bots like sopem need it;
+#NOP -- following is saved with a capital first letter, so both names are made lower case before they are compared;
+#action {^[PARTY] %w: nofollow: %*$} {
     #format followInviter {%l} {%1};
-    #if {"$following" == "$followInviter"} {%2};
+    #format followLeader {%l} {$following};
+    #if {"$followLeader" == "$followInviter" && "$toggles[party_nofollow]" != "0"} {%2};
 } {1};
 
 
 
 #act {~\e[%*;%+m[PARTY]%* %w: 3kdb bot path-find} {
-    #if {!$idle_flag && $bot[active]} {
+    #if {!$idle_flag && $bot[active] && "$toggles[party_bot_replies]" != "0"} {
         #if {"$bot[alias]" == "tao"} {
             #NOP -- Tao has no path, its steps are .tao_step so give the chapter instead;
             #delay .2 {ptell Tao has no path to follow, I am on Book $tao_book, Chapter $tao_chapter};
@@ -242,13 +250,13 @@
 
 #NOP -- Tao Te Cheng book and chapter, tao_book and tao_chapter come from common/bot/bots/tao.tin;
 #act {~\e[%*;%+m[PARTY]%* %w: 3kdb bot tao} {
-    #if {!$idle_flag && $bot[active] && "$bot[alias]" == "tao"} {
+    #if {!$idle_flag && $bot[active] && "$bot[alias]" == "tao" && "$toggles[party_bot_replies]" != "0"} {
         #delay .2 {ptell Tao: Book $tao_book, Chapter $tao_chapter};
     };
 } {1};
 
 #act {~\e[%*;%+m[PARTY]%* %w: 3kdb bot help} {
-    #if {!$idle_flag && $bot[active]} {
+    #if {!$idle_flag && $bot[active] && "$toggles[party_bot_replies]" != "0"} {
         #delay .2 {
             ptell ---------------------------------------------------;
             ptell -----             3kdb Bot Helpers            -----;

@@ -59,6 +59,24 @@
         #delay {bot_start_hold} {#undelay {bot_start}} {0.1};
         #return;
     };
+    #NOP -- With no path to the start room the bot would start wherever you are, so the start is cancelled.;
+    #NOP -- In a bot cycle the next bot starts instead, so the cycle never stalls on it.;
+    #if {"$bot_here_vnum" != "$bot[start_vnum]"} {
+        #map find {$bot[start_vnum]};
+        #path get length bot_path_len;
+        #path destroy;
+        #if {"$bot_path_len" == "0"} {
+            #echo {<faa>Bot: no map path to $bot[alias]'s start room $bot[start_vnum], so it isn't started.<088>};
+            #delay {bot_start_hold} {
+                #undelay {bot_start};
+                #if {&{botcycle[]} > 0} {
+                    #echo {<faa>Bot: skipping to the next bot in the cycle.<088>};
+                    nextarea;
+                };
+            } {0.1};
+            #return;
+        };
+    };
     #map run $bot[start_vnum];
 };
 
@@ -323,6 +341,7 @@
 .add_bot {colors_all} {colors-all} {NOC 2.0 - All Mobs} {16530} {1} {1} {chaos};
 .add_bot {colors_high} {colors-high} {NOC 2.0 - High Value Targets} {16530} {1} {1} {chaos};
 .add_bot {colors_safe} {colors-safe} {NOC 2.0 - Safe Mode / No hitarounds} {16530} {1} {1} {chaos};
+.add_bot {seal} {seal} {Mystic Seal: Full sweep from the Strange Tunnel} {31754} {0} {1};
 .add_bot {sewers} {sewers} {Chaos Sewers} {18906} {1} {1} {chaos};
 .add_bot {simpsons-plant} {simpsons-plant} {Simpsons Power Plant} {8227} {0} {1} {chaos};
 .add_bot {simpsons-plant-short} {simpsons-plant-short} {Simpsons Power Plant: Monkey Start} {17464} {0} {1} {chaos};
@@ -449,6 +468,7 @@
 .add_bot {aegis_all} {aegis-all} {Aegis Global: All Levels 1-7} {2476} {0} {0};
 .add_bot {bombfreaks} {bombfreaks} {Bombfreaks' Abbey} {32427} {1} {0};
 .add_bot {chicken} {chicken} {Murdock Chicken Plant} {14125} {1} {1};
+.add_bot {camazots} {camazots} {Camazots: Demon Guards and Icodileies} {14304} {0} {1} {science};
 .add_bot {carnegie} {carnegie2} {Carnegie Hall: No Celebrities} {2254} {0} {0};
 .add_bot {carnegie-celeb} {carnegie-celeb} {Carnegie Hall: All mobs except Mel and force-leaves} {2254} {0} {0};
 .add_bot {carnegie} {carnegie1} {Carnegie Hall: No Celebrities} {2160} {0} {1};
