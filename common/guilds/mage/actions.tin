@@ -122,12 +122,87 @@
 #NOP -- Golem materials cost 1500 coins;
 #NOP -- Gem costs 2100 coins;
 
-#ACTION {^There is no reason to 'ffetch' here.$} {
+#NOP -- Casting find familiar while the familiar is left somewhere else brings it back to you.;
+#NOP -- What the game says about it in the next 10 seconds is hidden (_mfam_calling).;
+#NOP -- %1 is how many seconds to wait first, 4 when it is left out;
+#alias {_mage_familiar_call} {
+    #var _mfam_delay 4;
+    #if {"%1" != ""} {
+        #var _mfam_delay %1;
+    };
     #if {!$idle_flag && $toggle_find_familiar} {
         #var toggle_find_familiar 0;
-        #delay 4 {cast find familiar;#var toggle_find_familiar 1}
+        #delay {mage_fam_call} {
+            #var toggle_find_familiar 1;
+            #NOP -- No cast if the deadman went off during the wait;
+            #if {$idle_flag} {
+                #return;
+            };
+            #var _mfam_calling 1;
+            cast find familiar;
+            #delay {mage_fam_calling} {
+                #var _mfam_calling 0;
+            } {10};
+        } {$_mfam_delay};
+    };
+};
+
+#ACTION {^%* says: Woa, wtf?!  Where'd you go?$} {
+    #if {$_mfam_calling} {
+        #line gag;
     };
 } {1};
+
+#ACTION {^You already have a familiar!$} {
+    #if {$_mfam_calling} {
+        #line gag;
+    };
+} {1};
+
+#NOP -- The familiar is not here for the fetch. go_fetch goes back to 0 so the heartbeat fetches the gem;
+#NOP -- again once the familiar is back, before this it stayed at 1 and no gem was ever fetched again;
+#ACTION {^There is no reason to 'ffetch' here.$} {
+    #var go_fetch 0;
+    _mage_familiar_call;
+} {1};
+
+#NOP -- Replies to the familiar check (_mage_familiar_check in heartbeat.tin). They are hidden only for the check;
+#ACTION {^There is no reason to 'fcome' here.$} {
+    #if {$_mfam_wait} {
+        #var _mfam_wait 0;
+        #line gag;
+    };
+    _mage_familiar_call 1;
+} {1};
+
+#NOP -- The crystal matrix teleport can leave the familiar behind, so find familiar is cast right after.;
+#NOP -- The rolm port line does the same from common/eq/rolm.tin;
+#ACTION {^Instantly, you vanish and find yourself elsewhere!$} {
+    _mage_familiar_soon;
+} {5};
+
+#NOP -- Every famlink line starts with your familiar's full name, the way rooms show it. It is saved in;
+#NOP -- my[familiar] (rooms, themes and the summoner use it), so nobody has to set it in their character file.;
+#NOP -- A name still set there is fine, the one the game shows replaces it. The check's fcome reply is hidden;
+#ACTION {^%1 <famlink>: %2$} {
+    #if {"$my[familiar]" != "%1"} {
+        #var my[familiar] {%1};
+        .theme_familiar_sub;
+    };
+    #if {$_mfam_wait && "%2" == "Alright."} {
+        #var _mfam_wait 0;
+        #line gag;
+    };
+} {1};
+
+#NOP -- Your golem's full name is learned when it joins your fight, and saved in my[golem][name] (rooms use it).;
+#NOP -- Nobody has to set it in their character file. A name still set there is fine, this one replaces it;
+#ACTION {^%1 \(%2 Golem\) assists %3 in the fight!$} {
+    #format _mgolem_owner {%l} {%3};
+    #if {"$_mgolem_owner" == "$user" && "$my[golem][name]" != "%1"} {
+        #var my[golem][name] {%1};
+    };
+} {5};
 
 #action {^You don't have any basic construction materials!$} {
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {

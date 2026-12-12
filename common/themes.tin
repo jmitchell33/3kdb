@@ -363,7 +363,21 @@
 
 #NOP Mage Summons;
 #SUBSTITUTE {^-M-_%1 [summons]%2.$} {$theme[room][summons]%1 [summons]%2.<088>} {3};
-#SUBSTITUTE {^-M-_$my[familiar].$} {$theme[room][familiar]$my[familiar] [familiar].<088>} {3};
+#NOP -- Your familiar's room line is matched by its name, which tt++ puts into a substitute when it is made.;
+#NOP -- .theme_familiar_sub makes it again whenever the name is learned (mage actions.tin calls it).;
+#NOP -- The colour stays the theme variable, read each time the line shows;
+#alias {.theme_familiar_sub} {
+    #if {"$theme_fam_pat" != ""} {
+        #class {3kdb_themes} {assign} {#unsubstitute {$theme_fam_pat}};
+    };
+    #var theme_fam_pat {};
+    #if {"$my[familiar]" == ""} {
+        #return;
+    };
+    #var theme_fam_pat {^-M-_$my[familiar].$};
+    #class {3kdb_themes} {assign} {#substitute {$theme_fam_pat} {$$theme[room][familiar]$$my[familiar] [familiar].<088>} {3}};
+};
+.theme_familiar_sub;
 
 #NOP Players;
 #SUBSTITUTE {^-P-_%1} {$theme[room][player]%1<088>};
