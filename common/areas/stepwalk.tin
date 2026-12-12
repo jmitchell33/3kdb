@@ -9,8 +9,11 @@
 #NOP --   The Land, Doriendor Corishev and Doom's Retreat: the four winds and the vortexes block exits;
 #NOP --   (The Westron Wind takes you and throws you violently to the ground).;
 #NOP --   Chaos Sewers: a slip on the wet floor (You lose your footing) loses the move, so it is sent again.;
+#NOP --   Carnegie Hall: an usher steps in your path north of the lobby until it is killed.;
 #NOP --   Aegis Global: the mobs are aggressive. A mob that attacks is fought until the room is quiet again;
 #NOP --   before the next step, never walked past.;
+#NOP --   Mystic Seal: earth elementals step in the way of some moves until they are killed.;
+#NOP --   Fallout Shelter core: Core Guards block the passages. The walk stops at each one for you to kill.;
 #NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
 #NOP -- speedwalks the rest.;
 #NOP -- A zone with fast_go 1 lets go to a speedrun inside it speedwalk, from inside or outside the zone, so;
@@ -21,13 +24,18 @@
 #NOP -- swalk_zone: the map area, the start room (empty when it can't be walked into), the room names (a regex,;
 #NOP -- empty for every room), out (1 to step on the way out too) and wait (1 to wait out every fight) of each zone;
 #NOP -- fast_go 1 in a zone makes go to a speedrun inside it a plain speedwalk;
+#NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first;
+#NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted;
 #var swalk_zone {
     {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
     {Catacombs 2}{{area}{Catacombs 2}{start}{20967}{names}{}{out}{0}}
     {Doriendor}{{area}{The Land}{start}{3644}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
     {Doriendor 2}{{area}{The Land v2.0}{start}{3798}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
     {Chaos Sewers}{{area}{Chaotic Sewers}{start}{}{names}{}{out}{1}}
+    {Carnegie Hall}{{area}{Carnegie Hall}{start}{2160}{names}{}{out}{0}}
     {Aegis}{{area}{Aegis Global}{start}{2476}{names}{}{out}{1}{wait}{1}{fast_go}{1}}
+    {Mystic Seal}{{area}{Mystic Seal}{start}{31754}{names}{}{out}{1}}
+    {Fallout Core}{{area}{Fallout Shelter}{start}{3094}{names}{Core Passage|Core Alcove}{out}{0}{nokill}{1}}
 };
 #var swalk[zone] {};
 #var swalk[area] {};
@@ -201,7 +209,9 @@
     };
     #switch {"$swalk[state]"} {
         #case {"to_start"} {
-            #math swalk[ticks] {$swalk[ticks] + 1};
+            #if {!@ride_waiting{}} {
+                #math swalk[ticks] {$swalk[ticks] + 1};
+            };
             #NOP -- the map is there as soon as the speedwalk is sent, so the room line has to be too;
             #map get roomvnum swalk[vnum];
             #if {"$swalk[vnum]" == "$swalk[start]" && @swalk_map_ok{}} {
@@ -231,6 +241,10 @@
 #NOP -- settle_max ticks in each room and stops for any fight until it is over;
 #alias {.swalk_walk} {
     #if {$swalk[blocked]} {
+        #if {"$swalk_zone[$swalk[zone]][nokill]" == "1"} {
+            .swalk_abort {$swalk[blocker] blocks the way. Kill it and go again};
+            #return;
+        };
         .swalk_kill_blocker;
         #return;
     };
@@ -284,7 +298,9 @@
 
 #NOP -- .swalk_blocked <mob>: runs from the block lines in modules/map/maphelper.tin, after mapUndo has put the;
 #NOP -- map back;
+#NOP -- map_blocker keeps the last mob that blocked a move, so other walkers can kill it too;
 #alias {.swalk_blocked} {
+    #format map_blocker {%l} {%1};
     #if {"$swalk[state]" == "walk"} {
         #var swalk[blocked] 1;
         #format swalk[blocker] {%l} {%1};

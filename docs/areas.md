@@ -5,8 +5,6 @@ rewards and notes. The same data is in the game with `adata` (see `adata help`).
 Area details come from the realm pages of wemudtogether.com/areas. Bot mobs and
 bots come from 3kdb's own bots.
 
-This page is made by `scripts/build_area_docs.py`. Don't edit it by hand.
-
 ## Realms
 
 - [Chaos](#chaos) (222 areas)
@@ -2998,7 +2996,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Sea of Suffering](#seaofsuffering) | 16k to 144k | Good |  |  |
 | [Seacave](#seacave) | 9k to 104k |  |  |  |
 | [Seahaven](#seahaven) | 9k to 104k |  |  |  |
-| [Seal](#seal) | 14k to 2.6M\* |  |  | banshees3 |
+| [Seal](#seal) | 14k to 2.6M\* |  |  | banshees3, seal |
 | [Serinth](#serinth) | 71 to 40k |  |  |  |
 | [Serinth: The 2nd Dimension](#serinththe2nddimension) | 2k to 568M |  |  | serinth-castle, serinth-castle-easy, serinth-wex, lucanus |
 | [Shadow Dragon Lair](#shadowdragonlair) | 311k to 327k |  |  |  |
@@ -5503,7 +5501,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting back:** leave, 2s, 4e, portal
 - **Note:** Note titled 'Mystic Seal Expansion (Thyros, Tue Oct 10 20:07:42 2006): Arlane the Sorceress has been devoting her considerable intellectual faculties toward the study of a crystal matrix hidden in the hills of the Realm of Fantasy. It would seem she's finally close to cracking the enchantments protecting it.
 - **Bot mobs:** A huge elven skeleton, A nimble elven archer (undead)
-- **Bots:** `banshees3`
+- **Bots:** `banshees3`, `seal`
 
 <a id="serinth"></a>
 ### Serinth

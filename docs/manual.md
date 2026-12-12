@@ -35,9 +35,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Add a speedrun](#add-a-speedrun)
   - [Search the map](#search-the-map)
   - [Look up an area](#look-up-an-area)
-  - [Update the area data](#update-the-area-data)
   - [Look up a quest](#look-up-a-quest)
-  - [Update the quest data](#update-the-quest-data)
   - [Update the map](#update-the-map)
 - [Bots](#bots)
   - [Start a bot](#start-a-bot)
@@ -475,6 +473,14 @@ Inside the Section Z game, `go` leaves by pausing the game, which doesn't work i
 
 In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.
 
+In Carnegie Hall an usher stands in the way north of the lobby. `go` and `go_back` walk the hall one step at a time and kill the usher when it blocks the way, then keep going.
+
+Rides (a truck, a shuttle, a boat) carry you somewhere and let you out a while later. A speedwalk would send the moves after boarding while you're still riding, so a walk that boards a ride stops there, waits for the ride to arrive, then walks the rest by itself. A bot start (`+bot`) waits for it too. `ridestop` gives up waiting. The rides are listed in `common/map/rides.tin`. The same wait covers a few other slow or tricky moves: the Ravenloft mists (it kills the Nightmare that shows up when you don't wear the phylactery, then goes in), the Seahaven glacier climb and slide, the Wayhaven Dock ferries, and the Necropolis opening in Erah, which moves between the pathway rooms (it searches each one until the orb lights it up, so you need the Step 3 orb). It also covers the Midway and Houston shuttles in Science (it waits for the shuttle to dock before boarding), the Starcraft pod, the Ravenloft coach and the trapworks cart, the ship between Florin and the Cliffs of Insanity, the temple portal in the Overlands, the two Fallout Shelter doors and the Mystic Seal matrix. A ride that never arrives stops the walk, and in a bot cycle the next bot starts instead. A bot whose start room the map can't reach isn't started either, and a cycle moves on the same way.
+
+The Fallout Shelter doors want a color code that changes every few hours. The walk tries the saved code (`fdkey`) and, if it has changed, solves it again with `dsolve`, then goes on through. `go cooler` walks through both doors and down the west side of the core to Mike Mckelly. Core Guards stand in the core passages. The walk stops at each one so you can check for players and kill it yourself, then `go cooler` again.
+
+The Mystic Seal matrix is behind a shield. Once it is down it stays down for a while, and the walk just touches the matrix. While it is up, say `zinfandel` to Marcus in Lally's Pub (`go seal1`) so he walks to the seal, and the walk waits for him and Arlane to open it (`incantation`). The earth elementals in the crevice and inside the Seal block some moves, so walks into and around the Seal go one step at a time and kill them. `go seal_exit` walks back out through the exit matrix, no port needed.
+
 Aegis Global's mobs are aggressive, so `go` and `go_back` walk carefully there, both into the building and out of it. They walk one room at a time. If a mob attacks, they stop and fight until the room is quiet, then take the next step. Outside the building it's a normal speedwalk again. A `go` to one of the Aegis speedruns (`aegis1` to `aegis7`, `troopers`, `aegis_passcard`, `aegis_bodyarmor`, `aegis_faceplate`) is still a plain speedwalk, even from inside the building, so you can rush through and leave the mobs be. The careful walk is for `go_back` (like the walk back after a donate trip) and for a `go` from inside Aegis to somewhere outside it.
 
 ### Add a speedrun
@@ -494,7 +500,7 @@ The room must already be on the map. Stand in it and type `infoPane` to see its 
 
 Log out and back in, then `go mytarget`. A name that's already in the list is replaced by yours.
 
-**For everyone:** add the same line to `common/map/speedruns.tin`, in the group it fits. Use a name that isn't taken (check with `speedruns`). If you mapped new rooms to get there, run `mapsave` so they're in the shared map too. Then send both files in a [pull request](github.md).
+**For everyone:** add the same line to `common/map/speedruns.tin`, in the group it fits. That file holds only `.add_speedrun` lines, because other clients read it too. The commands that use the list are in `common/map/speedrun_logic.tin`. Use a name that isn't taken (check with `speedruns`). If you mapped new rooms to get there, run `mapsave` so they're in the shared map too. Then send both files in a [pull request](github.md).
 
 ### Search the map
 
@@ -529,26 +535,6 @@ A name with no match tries mob names next, then any text, so `adata groma` finds
 
 Every area is also in [areas.md](areas.md), to read outside the game.
 
-### Update the area data
-
-You only need this if you're changing what `adata` knows: an area in `common/areas/area_data.tin`, a bot in `common/bot/bots/`, the bot list in `common/bot/bots.tin`, or the map. Players never need it.
-
-1. Make your change.
-2. From the 3kdb folder, run:
-
-   ```text
-   python3 scripts/build_area_docs.py
-   ```
-
-3. It remakes `common/areas/area_mobs.tin` (the mobs and bots for each area) and `docs/areas.md`, then says how many areas and bots it found, like `788 areas, 86 with bots`.
-4. If it lists "Bots with no area data", the map's area for that bot's start room doesn't match any area. Fix it in `area_data.tin`:
-   - If the map calls the area something else, add an `adMapKey` line with the map's name and the area's key, like `#var {adMapKey[Simpsons Expansion]} {simpsons20};`. The key is the area's name in lower case with only letters and digits.
-   - If the bot searches a whole realm, add it to that realm's `adRealmBots_<realm>` list.
-
-   Then run the script again.
-5. To see the change in game, `#read common/areas/area_data.tin` and then `#read common/areas/area_mobs.tin`, or log in again.
-6. Send the changed files, including the two the script made, in a [pull request](github.md).
-
 ### Look up a quest
 
 `qdata` shows how to solve a quest, step by step: the commands to type, what the game says back and which mobs you'll fight. The numbers are the same as the game's `questlist`, and a line under `questlist` reminds you of `qdata`. On its own it shows the quests, marbles and scavenger hunt items in the area you're standing in. `qdata help` lists everything.
@@ -569,23 +555,6 @@ A name that isn't a quest tries marbles and hunt items next, then every walkthro
 The game's `marbles` command lists only the marbles you've returned. When you type it, 3kdb remembers that list for your character (in `logs/<character>/marbles.tin`) and says how many marbles with walkthroughs you still need. After that, `qdata marbles` shows the ones you've returned in green, and a single marble says whether you've returned it. Type `marbles` again after handing more in.
 
 Every quest is also in [quests.md](quests.md), to read or search outside the game.
-
-### Update the quest data
-
-You only need this when the quest pages on [We Mud Together](https://wemudtogether.com/quests/) change, or the game adds a quest. Players never need it.
-
-1. From the 3kdb folder, run:
-
-   ```text
-   python3 scripts/build_quest_docs.py
-   ```
-
-   It downloads every quest page again. To keep the pages for another run, add a folder for them: `--cache ~/quest-pages`.
-
-   The site numbers quests its own way, so the numbers come from the game's `questlist`, kept in `common/quests/quest_numbers.txt`. When the game adds a quest, save the output of `questlist` to a file and add `--questlist <file>`. Only the numbers, points and names are kept, not what you've solved. Quests the site doesn't have are listed as having no walkthrough yet.
-2. It remakes `common/quests/quest_index.tin` (one line per quest), the walkthroughs in `common/quests/info/` (one file per quest, and a folder of one file per marble or hunt item) and `docs/quests.md`. It prints one line per quest with how many lines and parts it found.
-3. To see the change in game, `#read common/quests/quest_index.tin`, or log in again. The walkthrough files are read each time a quest is shown.
-4. Send the changed files in a [pull request](github.md).
 
 ### Update the map
 
@@ -1805,7 +1774,7 @@ Run `ld` and log back in, or run `.reload`, to load the new code. If only one fi
 - **`modules/`:** bigger features, like the map, crafting and trackers
 - **`logs/`:** your chat and session logs
 - **`vars/`:** the saved reboot times, door combos, Rastafan Hell's exit words and dblog's list of changes, shared by all your characters
-- **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub. `build_area_docs.py` remakes `adata`'s bot mob list and `docs/areas.md` after the area data or a bot changes, and `build_quest_docs.py` remakes `qdata`'s walkthroughs and `docs/quests.md` from the quest site. Players never need to run them
+- **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub.
 - **`docs/`:** these guides, `areas.md`, every area `adata` knows about, and `quests.md`, every quest `qdata` knows about
 
 [Back to top](#3kdb-manual)
@@ -1832,7 +1801,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `cwho1`: list currently online clan members.
 - `calc`: perform mathematical calculations. Usage: `calc <mathproblem> - Ex: calc 100/5*25`
 - `dwitch`: duplicate witch then dove them & attack first witch.
-- `sra`: examine & search room nouns using MIP.
+- `sra`: search the room for hidden things. It examines and searches the room's own items (sent by the game over MIP) and every word of the description, one at a time, then searches the words each answer mentions. At the end it lists what answered, the lines that hint at something to try (pull, push, enter...) and the words that gave nothing. `sra <words>` searches only those words, `sra items` only the room's items, `sra last` shows the report again, `sra stop` stops, and `sra wait <secs>` sets how long it waits for each answer on a slow link.
 - `roomnouns`: strip filler words from the room description and list the nouns left. Usage: `roomnouns' or roomnouns <text>`
 - `gags`: setup gags for a variety of things around the mud.
 - `gag+`: turn on one gag group by list name. Usage: `gag-plus then group name from gags output`
@@ -1961,7 +1930,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `mapfind`: list rooms matching pattern in desc name and note. Usage: `mapfind pattern text`
 - `mappath`: map find path to pattern then path show. Usage: `mappath pattern text`
 - `mapicons`: echo unicode icon palette for map symbols.
-- `go_back`: map run back to vnum saved by go alias (with a bot loaded, the room the bot was paused in). In the Catacombs it walks one step at a time and kills statues that block the way. In Aegis Global it walks one step at a time and waits out every fight.
+- `go_back`: map run back to vnum saved by go alias (with a bot loaded, the room the bot was paused in). In the Catacombs it walks one step at a time and kills statues that block the way. In Aegis Global it walks one step at a time and waits out every fight. In the Mystic Seal it walks one step at a time and kills the elementals that block the way. In the Fallout Shelter core it stops at each Core Guard for you to kill.
 
 ### Bot commands
 

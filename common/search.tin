@@ -129,7 +129,10 @@
 #NOP -- Result lands in room[nouns] as a deduped lowercase list in first seen order;
 #alias .roomNouns {
     #var nounWork[src] {%0};
-    #if {"$nounWork[src]" == ""} {#var nounWork[src] {$room[long]}};
+    #if {"$nounWork[src]" == ""}
+    {
+        #var nounWork[src] {$room[long]};
+    };
     .extractNouns;
 
     #list room[nouns] clear;
@@ -154,24 +157,6 @@
     #unvar rnOut;
 };
 
-#NOP -- room[long] only refreshes when the mud sends a description block;
-#NOP -- With brief on that never happens on a move, so the long we hold still;
-#NOP -- belongs to the last room we looked at.  Ask for a new one first;
-#NOP -- Raise search[lookdelay] if a slow link lets the parse beat the reply;
-#var search[lookdelay] 1.5;
-
-#NOP -- How long a pass listens after its commands go out, raise it on a slow link;
-#var search[capdelay] 2.5;
-
-
-#NOP -- Ask for a description then run the alias named in search[afterlook];
-#alias .sraLook {
-    .sraFixCounters;
-    #send {look};
-    .sraTrace {look sent, running $search[afterlook] in $search[lookdelay]s};
-    #delay {sraLookWait} {$search[afterlook]} {$search[lookdelay]};
-};
-
 #NOP -- Reparse the freshly arrived room long and print what came out;
 #alias .roomNounsShow {
     .roomNouns;
@@ -182,8 +167,8 @@
 #NOP -- With no argument it looks first so the words match the room you are in;
 #alias roomnouns {
     #if {"%0" == ""} {
-        #var search[afterlook] {.roomNounsShow};
-        .sraLook;
+        #send {look};
+        #delay {sraLookWait} {.roomNounsShow} {$sra[lookdelay]};
     } {
         .roomNouns %0;
         .showRoomNouns;
@@ -191,294 +176,481 @@
 };
 
 
-#NOP -- Search sweep, examine and search every noun then mine the replies for more nouns;
-#NOP -- search[done]    words already sent this sweep so none of them repeat;
-#NOP -- search[queue]   words the current pass is working through;
-#NOP -- search[capture] raw text the mud sent back during the pass;
-#NOP -- search[new]     words the pass revealed that have not been searched yet;
+#NOP ======================================================================;
+#NOP -- sra: search a room for hidden things, one word at a time, and show what each word turned up.;
+#NOP --;
+#NOP -- The words come from two places. The game sends the room's own items over MIP as you walk in;
+#NOP -- (room[mipnouns], kept by modules/mip/room.tin). Those are the things the room really lets you;
+#NOP -- examine, so they go first. Then the other words of the room description follow.;
+#NOP -- Each word gets examine <word> in room and search <word> in room. Whatever the game says back is;
+#NOP -- kept with that word. A word that answers with more than a miss is a hit, and the words in its;
+#NOP -- answer are searched next (up to sra[maxdepth] deep), since hidden things often hide inside;
+#NOP -- other things (a desk, then its drawer, then a note).;
+#NOP -- At the end it lists every hit and the lines that hint at something to do (pull, push, enter, ...).;
+#NOP --;
+#NOP --   sra              search the room you are in;
+#NOP --   sra <words>      search only those words (and what they turn up);
+#NOP --   sra items        search only the room's own items (MIP), no description words;
+#NOP --   sra last         show the last report again;
+#NOP --   sra stop         stop a search that is running;
+#NOP --   sra wait <secs>  how long to wait for a word's answer (default 0.6, raise it on a slow link);
+#NOP ======================================================================;
 
-#NOP -- Lines that carry no new nouns and would only pollute the word list;
-#function sraCaptureIgnore {
+#NOP -- Settings. Keep any value you change here, sra never resets them;
+#if {!&{sra[lookdelay]}}
+{
+    #var sra[lookdelay] 1.2;
+};
+#if {!&{sra[wait]}}
+{
+    #var sra[wait] 0.6;
+};
+#if {!&{sra[firstwait]}}
+{
+    #var sra[firstwait] 2.5;
+};
+#if {!&{sra[maxdepth]}}
+{
+    #var sra[maxdepth] 3;
+};
+#if {!&{sra[max]}}
+{
+    #var sra[max] 80;
+};
+#var sra[state] idle;
+
+#NOP -- The answers that mean nothing is there. A word with only these back is a miss;
+#function sraMiss {
     #var result 0;
-    #local sraIgLine {%0};
-    #regex {$sraIgLine} {^$} {#var result 1};
-    #regex {$sraIgLine} {That is not here or it is uninteresting} {#var result 1};
-    #regex {$sraIgLine} {You find nothing of interest} {#var result 1};
-    #NOP -- The mud answers this when in room finds nothing to target;
-    #regex {$sraIgLine} {Can't find room} {#var result 1};
-    #regex {$sraIgLine} {^You search } {#var result 1};
-    #regex {$sraIgLine} {^You examine } {#var result 1};
-    #NOP -- Skip the tagged lines the mapper and item code feed on;
-    #regex {$sraIgLine} {-D-_} {#var result 1};
-    #regex {$sraIgLine} {-R-_} {#var result 1};
-    #regex {$sraIgLine} {^{-i-|-w-|-a-|-o-}} {#var result 1};
-    #NOP -- Skip chat and tell traffic so other players never seed the word list;
-    #regex {$sraIgLine} {<c%*>%*:} {#var result 1};
-    #regex {$sraIgLine} { tells you:} {#var result 1};
-    #regex {$sraIgLine} { says:} {#var result 1};
-};
-
-#NOP -- Older builds left their gags behind in tmpGag, clear them on load;
-#class {tmpGag} {kill};
-
-#NOP -- sra2 is the first pass and sra10 the last, so the counter is the alias number;
-#var search[maxpass] 10;
-
-#NOP -- Turn on with sradebug to trace what each pass sends and captures;
-#if {"$search[debug]" == ""} {#var search[debug] 0};
-#alias sradebug {
-    #if {$search[debug]} {
-        #var search[debug] 0;
-        #echo {<ffa>Search debug <cfc>off<ffa>.<088>};
-    } {
-        #var search[debug] 1;
-        #echo {<ffa>Search debug <cfc>on<ffa>.<088>};
+    #local sraM {%0};
+    #regex {$sraM} {That is not here or it is uninteresting}
+    {
+        #var result 1;
     };
-};
-#NOP -- Same toggle under the other name in case that is the one you reach for;
-#alias searchdebug {sradebug};
-
-
-#NOP -- One place to print a trace line so every step looks the same;
-#alias .sraTrace {
-    #if {$search[debug]} {
-        #echo {<088>[<cfc>sra<088>] %1};
+    #regex {$sraM} {^You find nothing}
+    {
+        #var result 1;
+    };
+    #regex {$sraM} {^Can't find room}
+    {
+        #var result 1;
+    };
+    #regex {$sraM} {^You see nothing special}
+    {
+        #var result 1;
+    };
+    #regex {$sraM} {^There is no reason to}
+    {
+        #var result 1;
+    };
+    #regex {$sraM} {^You search the area}
+    {
+        #var result 1;
+    };
+    #regex {$sraM} {^You don't see that here}
+    {
+        #var result 1;
     };
 };
 
-#NOP -- A counter left empty makes every comparison against it fail silently;
-#alias .sraFixCounters {
-    #if {"$search[maxpass]" == ""} {#var search[maxpass] 10};
-    #if {"$search[pass]" == ""} {#var search[pass] 2};
-    #if {"$search[debug]" == ""} {#var search[debug] 0};
-    #if {"$search[lines]" == ""} {#var search[lines] 0};
-    #NOP -- An empty delay length means the timer is never created and nothing runs;
-    #if {"$search[lookdelay]" == ""} {#var search[lookdelay] 1.5};
-    #if {"$search[capdelay]" == ""} {#var search[capdelay] 2.5};
+#NOP -- Lines that never belong to the answer: other players, channels, status and combat noise;
+#function sraNoise {
+    #var result 0;
+    #local sraN {%0};
+    #regex {$sraN} {^$}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^{\s}+$}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^examine }
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^search }
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^\[%*\] }
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^%w tells you}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^You tell }
+    {
+        #var result 1;
+    };
+    #regex {$sraN} { says:}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^HP:%d}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {-D-_}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {-R-_}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^{-i-|-w-|-a-|-o-}}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^The celestial tome radiates}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^You fight to maintain concentration}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {follows %w into the room}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^{\[|\(}%*{reconnects|disconnects|has entered|has left}}
+    {
+        #var result 1;
+    };
 };
 
-#NOP -- Wipe the sweep memory so the next sra2 starts the room fresh;
-#alias .sraReset {
-    #var search[done] {};
-    #list search[queue] clear;
-    #list search[new] clear;
-    #var search[capture] {};
-    #var search[capturing] 0;
-    #NOP -- The counter is the alias number, so sra2 is where every sweep starts;
-    #var search[pass] 2;
-};
-.sraReset;
+#NOP -- Words in an answer that hint at something to try;
+#var sra[leadwords] {pull|push|press|turn|twist|climb|enter|open|lift|move|read|dig|touch|squeeze|crawl|jump|swim|knock|unlock|insert|pray|kneel|ring|light|break|smash|slide|rotate|pry|wind|blow|drink|search|key|lever|button|switch|handle|hidden|secret|loose|crack|hole|opening|passage|trapdoor|hatch};
 
-#NOP -- Scrub a captured line in place, kept shallow so the escapes survive;
+#alias .sraEcho {
+    #echo {<ceb>sra<088> %1};
+};
+
+#NOP -- Scrub a captured line so braces, bars, dollars and semicolons can't be read as script;
 #alias .sraCleanLine {
-    #replace {sraLine} {\\x7B} { };
-    #replace {sraLine} {\\x7D} { };
-    #replace {sraLine} {\\x7C} { };
-    #replace {sraLine} {\\x5C} { };
-    #replace sraLine {;} { };
-    #replace sraLine {$} { };
-    #replace sraLine {@} { };
+    #replace {sraLine} {\\x7B} {(};
+    #replace {sraLine} {\\x7D} {)};
+    #replace {sraLine} {\\x7C} {/};
+    #replace {sraLine} {\\x5C} {/};
+    #replace sraLine {;} {,};
+    #replace sraLine {$} {S};
+    #replace sraLine {@} {a};
 };
 
-#NOP -- Start listening to everything the mud sends back while a pass runs;
-#alias .sraCaptureStart {
-    .sraTrace {capture starting};
-    #class {tmpSearchCap} {kill};
-    #class {tmpSearchCap} {open};
+#NOP -- Add a word to the queue unless it was searched or queued already. %1 word, %2 found in, %3 depth;
+#alias .sraQueue {
+    #if {"$sra[seen][%1]" != ""}
+    {
+        #return;
+    };
+    #if {&sra[queue][] + $sra[count] >= $sra[max]} {
+        #var sra[capped] 1;
+        #return;
+    };
+    #var sra[seen][%1] 1;
+    #var sra[from][%1] {%2};
+    #var sra[depth][%1] %3;
+    #list sra[queue] add {%1};
+};
 
-    #var search[capture] {};
-    #var search[capturing] 1;
-    #var search[lines] 0;
+#alias .sraReset {
+    #var sra[queue] {};
+    #var sra[seen] {};
+    #var sra[from] {};
+    #var sra[depth] {};
+    #var sra[hits] {};
+    #var sra[answer] {};
+    #var sra[leads] {};
+    #var sra[misses] {};
+    #var sra[count] 0;
+    #var sra[capped] 0;
+    #var sra[mode] all;
+};
 
-    #NOP -- These three dead end replies are the only lines the sweep ever hides;
-    #NOP -- They live in this class so they die with it and never touch normal play;
-    #gag {That is not here or it is uninteresting. (%*)};
-    #gag {You find nothing of interest.};
-    #gag {Can't find room.};
-
-    #event {PROCESSED LINE} {
-        #format sraLine {%p} {%%1};
-
-        #NOP -- Clean the line before anything can read it as script syntax;
-        #NOP -- The escapes live in their own alias because a body nested two;
-        #NOP -- deep unescapes them early and breaks the braces around it;
-        .sraCleanLine;
-
-        #var sraSkip @sraCaptureIgnore{$sraLine};
-        #if {!$sraSkip} {
-            #cat {search[capture]} { $sraLine};
-            #math search[lines] {$search[lines] + 1};
+#NOP -- Build the queue for the room: the MIP items first, then the description words;
+#alias .sraFromRoom {
+    #local sraW {};
+    #if {&room[mipnouns][] > 0} {
+        #foreach {$room[mipnouns][%*]} {sraW} {
+            #format sraW {%l} {$sraW};
+            #regex {$sraW} {^{[a-z][a-z -]*}$} {.sraQueue {$sraW} {item} {1}};
         };
     };
-
-    #class {tmpSearchCap} {close};
-};
-
-#NOP -- Stop listening, turn what came back into the word list for the next pass;
-#alias .sraCaptureEnd {
-    .sraFixCounters;
-    .sraTrace {capture end reached};
-
-    #undelay {sraCapEnd};
-    #class {tmpSearchCap} {kill};
-    #var search[capturing] 0;
-
-    #var nounWork[src] {$search[capture]};
-    .extractNouns;
-
-    #list search[new] clear;
-    #if {&nounWork[out][] > 0} {
-        #var sraIx 1;
-        #loop 1 &nounWork[out][] sraIx {
-            #var sraWord {$nounWork[out][$sraIx]};
-            #NOP -- Anything already sent this sweep is not worth a second look;
-            #if {"$search[done][$sraWord]" == ""} {
-                #list search[new] add {$sraWord};
+    #var sra[items] &sra[queue][];
+    #if {"$sra[mode]" != "items"} {
+        .roomNouns;
+        #if {&room[nouns][] > 0} {
+            #foreach {$room[nouns][%*]} {sraW} {
+                .sraQueue {$sraW} {room} {1};
             };
         };
     };
-
-    #format sraCapLen {%L} {$search[capture]};
-    .sraTrace {pass $search[pass] of $search[maxpass] kept $search[lines] lines and $sraCapLen chars, &{nounWork[out][]} words, &{search[new][]} new};
-
-    #NOP -- Every miss is gagged, so without this a working pass can look silent;
-    #echo {<ffa>Pass done, <cfc>&{search[queue][]}<ffa> targets sent, <cfc>$search[lines]<ffa> lines of description came back.<088>};
-
-    #NOP -- Flat tests, a nested if that errors would swallow the whole message;
-    #if {&search[new][] < 1} {
-        #echo {<ffa>Search sweep done, nothing new turned up.<088>};
+    #if {&sra[queue][] == 0} {
+        .sraEcho {<faa>Nothing to search here. No room items came over MIP and the description had no words left.<088>};
+        #var sra[state] idle;
+        #return;
     };
-    #if {&search[new][] > 0} {
-        searchnew;
-        #math sraNextPassNo {$search[pass] + 1};
-        #if {$sraNextPassNo <= $search[maxpass]} {
-            #echo {<ffa>Type <cfc>sra${sraNextPassNo}<ffa> to search them.<088>};
-        };
-        #if {$sraNextPassNo > $search[maxpass]} {
-            #echo {<ffa><cfc>sra${search[maxpass]}<ffa> was the last pass, run <cfc>sra2<ffa> to sweep again.<088>};
-        };
-    };
+    #math sra[desc] {&sra[queue][] - $sra[items]};
+    .sraEcho {<fff>Searching <cfc>&sra[queue][]<fff> words: <cfc>$sra[items]<fff> room items and <cfc>$sra[desc]<fff> from the description. <088>(sra stop to stop)};
+    .sraNext;
 };
 
-#NOP -- Show the words waiting for the next pass, under either name;
-#alias sranew {searchnew};
-#alias searchnew {
-    #var sraOut {};
-    #if {&search[new][] > 0} {
-        #var sraIx 1;
-        #loop 1 &search[new][] sraIx {
-            #cat sraOut { $search[new][$sraIx]};
-        };
+#NOP -- Start listening for the game's answer to the current word;
+#alias .sraListen {
+    #class {sraCapture} {kill};
+    #class {sraCapture} {open};
+    #NOP -- the misses would only fill the screen, the report shows them all at the end;
+    #gag {^That is not here or it is uninteresting};
+    #gag {^You find nothing of interest.$};
+    #gag {^Can't find room.$};
+    #event {PROCESSED LINE} {
+        #format sraLine {%p} {%%1};
+        .sraGot;
     };
-    #echo {<ffa>New nouns <088>(<cfc>&search[new][]<088>)<ffa>:<088>$sraOut};
-    #unvar sraOut;
+    #class {sraCapture} {close};
 };
 
-#NOP -- Work through search[queue], capturing everything the mud replies with;
-#alias .sraRun {
-    .sraTrace {run called with &{search[queue][]} words queued};
-    #if {&search[queue][] > 0} {
-        .sraCaptureStart;
-        #var sraIx 1;
-        #loop 1 &search[queue][] sraIx {
-            #var sraWord {$search[queue][$sraIx]};
-            #var search[done][$sraWord] 1;
-            #NOP -- in room keeps the target off our own kit and off anything carried;
-            examine $sraWord in room;
-            search $sraWord in room;
-        };
-        .sraTrace {pass $search[pass] sent &{search[queue][]} pairs, closing in $search[capdelay]s};
-        #NOP -- One fixed window, long enough for the replies and short enough that;
-        #NOP -- whatever else the room is doing has little chance to land inside it;
-        #delay {sraCapEnd} {.sraCaptureEnd} {$search[capdelay]};
+#NOP -- One line came in while a word was out. Keep it and wait a little longer for more;
+#alias .sraGot {
+    .sraCleanLine;
+    #if {@sraNoise{$sraLine}}
+    {
+        #return;
+    };
+    #if {"$sra[answer]" == ""} {
+        #var sra[answer] {$sraLine};
     } {
-        #echo {<ffa>Nothing queued to search.<088>};
+        #var sra[answer] {$sra[answer] $sraLine};
     };
+    #if {!@sraMiss{$sraLine}} {
+        #var sra[hit] 1;
+    };
+    #delay {sraWord} {.sraWordDone} {$sra[wait]};
 };
 
-#NOP -- Queue every noun in the room long and start the first pass;
-#alias .sraFromRoom {
-    .roomNouns;
-    .sraTrace {room long parsed into &{room[nouns][]} nouns};
-    #list search[queue] clear;
-    #if {&room[nouns][] > 0} {
-        #var sraIx 1;
-        #loop 1 &room[nouns][] sraIx {
-            #list search[queue] add {$room[nouns][$sraIx]};
+#alias .sraNext {
+    #if {"$sra[state]" != "run"}
+    {
+        #return;
+    };
+    #if {&sra[queue][] == 0} {
+        .sraDone;
+        #return;
+    };
+    #var sra[word] {$sra[queue][1]};
+    #list sra[queue] delete 1;
+    #math sra[count] {$sra[count] + 1};
+    #var sra[answer] {};
+    #var sra[hit] 0;
+    .sraListen;
+    #send {examine $sra[word] in room};
+    #send {search $sra[word] in room};
+    #NOP -- no answer at all in this time moves on anyway;
+    #delay {sraWord} {.sraWordDone} {$sra[firstwait]};
+};
+
+#NOP -- The answer for this word is in. Show it, keep it and queue the words it mentions;
+#alias .sraWordDone {
+    #class {sraCapture} {kill};
+    #if {"$sra[state]" != "run"}
+    {
+        #return;
+    };
+    #local sraW {$sra[word]};
+    #local sraLeft &sra[queue][];
+    #format sraTag {%-16s} {$sraW};
+    #if {$sra[hit]} {
+        #list sra[hits] add {$sraW};
+        #var sra[said][$sraW] {$sra[answer]};
+        #local sraShort {$sra[answer]};
+        #format sraShort {%.90s} {$sraShort};
+        #echo {<ceb>sra<088> <128>HIT<088>  <fff>$sraTag<088> $sraShort};
+        #NOP -- the words of an answer are searched too, one level deeper;
+        #if {$sra[depth][$sraW] < $sra[maxdepth]} {
+            #math sraD {$sra[depth][$sraW] + 1};
+            #var nounWork[src] {$sra[answer]};
+            .extractNouns;
+            #local sraNew 0;
+            #foreach {$nounWork[out][%*]} {sraN} {
+                #if {"$sra[seen][$sraN]" == ""} {
+                    .sraQueue {$sraN} {$sraW} {$sraD};
+                    #math sraNew {$sraNew + 1};
+                };
+            };
+            #if {$sraNew > 0} {
+                #echo {<ceb>sra<088>       <088>$sraNew new words from $sraW added.};
+            };
         };
-        #echo {<cfc>sra${search[pass]}<ffa>: searching <cfc>&{room[nouns][]}<ffa> room nouns.<088>};
-        .sraRun;
+        #NOP -- sentences that name something to do are leads;
+        #local sraS {};
+        #var sraSent {$sra[answer]};
+        #replace sraSent {. } {.|};
+        #replace sraSent {! } {!|};
+        #list sraSent explode {|};
+        #foreach {$sraSent[%*]} {sraS} {
+            #format sraLow {%l} {$sraS};
+            #regex {$sraLow} {{\b}{$sra[leadwords]}{\b}} {
+                #list sra[leads] add {<ffa>$sraW:<088> $sraS};
+            };
+        };
+        #unvar sraSent;
     } {
-        #echo {<ffa>No room nouns found.<088>};
+        #list sra[misses] add {$sraW};
+        #if {"$sra[from][$sraW]" == "item"} {
+            #echo {<ceb>sra<088> <aaa>  -   $sraTag nothing<088>};
+        };
     };
+    #if {$sra[count] % 10 == 0 && $sraLeft > 0} {
+        .sraEcho {<088>$sra[count] done, $sraLeft to go.};
+    };
+    .sraNext;
 };
 
-#NOP -- First pass, look for a current description then work through its nouns;
-#alias sra2 {
+#NOP -- The report: every hit with its answer, the leads, and the words that gave nothing;
+#alias .sraDone {
+    #class {sraCapture} {kill};
+    #var sra[state] idle;
+    .sraReport;
+};
+
+#alias .sraReport {
+    #var sraColor {};
+    #echo {};
+    #echo {<ceb>=========================  sra report  =========================<088>};
+    #echo {<fff>Room:<088> $sra[room]   <fff>Searched:<088> $sra[count] words   <fff>Hits:<088> &sra[hits][]};
+    #if {$sra[capped]} {
+        #echo {<faa>Stopped adding words at $sra[max] (sra[max]), so some were left out.<088>};
+    };
+    #if {&sra[hits][] > 0} {
+        #echo {<ceb>-- What answered ---------------------------------------------------<088>};
+        #foreach {$sra[hits][%*]} {sraW} {
+            #format sraTag {%-16s} {$sraW};
+            #if {"$sra[from][$sraW]" == "item" || "$sra[from][$sraW]" == "room" || "$sra[from][$sraW]" == "asked"} {
+                #var sraWhere {$sra[from][$sraW]};
+            } {
+                #var sraWhere {in $sra[from][$sraW]};
+            };
+            #echo {<128>$sraTag<088> <aaa>($sraWhere)<088>};
+            #var sraText {$sra[said][$sraW]};
+            .sraWrap;
+        };
+    } {
+        #echo {<faa>Nothing answered. Try sra wait 1.5 on a slow link, or look for exits the room names.<088>};
+    };
+    #if {&sra[leads][] > 0} {
+        #echo {<ceb>-- Leads (something to try) ----------------------------------------<088>};
+        #foreach {$sra[leads][%*]} {sraI} {
+            #echo {    $sraI};
+        };
+    };
+    #if {&sra[misses][] > 0} {
+        #var sraOut {};
+        #foreach {$sra[misses][%*]} {sraW} {
+            #cat sraOut { $sraW};
+        };
+        #echo {<ceb>-- Nothing there ---------------------------------------------------<088>};
+        #var sraText {$sraOut};
+        #var sraColor {<aaa>};
+        .sraWrap;
+        #var sraColor {};
+        #unvar sraOut;
+    };
+    #echo {<ceb>====================================================================<088>};
+};
+
+#NOP -- Print sraText word-wrapped at 76 columns, indented 4;
+#alias .sraWrap {
+    #var sraWords {$sraText};
+    #list sraWords explode { };
+    #var sraLine2 {};
+    #foreach {$sraWords[%*]} {sraWd} {
+        #format sraLen {%L} {$sraLine2 $sraWd};
+        #if {$sraLen > 76 && "$sraLine2" != ""} {
+            #echo {    $sraColor$sraLine2<088>};
+            #var sraLine2 {$sraWd};
+        } {
+            #if {"$sraLine2" == ""} {
+                #var sraLine2 {$sraWd};
+            } {
+                #var sraLine2 {$sraLine2 $sraWd};
+            };
+        };
+    };
+    #if {"$sraLine2" != ""} {
+        #echo {    $sraColor$sraLine2<088>};
+    };
+    #unvar sraWords;
+    #unvar sraLine2;
+};
+
+#alias .sraStart {
+    #var sra[state] run;
+    #map get roomname sra[room];
+    #if {"$sra[room]" == ""}
+    {
+        #var sra[room] {$room[name]};
+    };
+    #send {look};
+    #delay {sraLookWait} {.sraFromRoom} {$sra[lookdelay]};
+};
+
+#alias {sra} {
+    #if {"%1" == "stop"} {
+        #if {"$sra[state]" == "idle"} {
+            .sraEcho {Nothing is running.};
+            #return;
+        };
+        #undelay {sraWord};
+        #undelay {sraLookWait};
+        #class {sraCapture} {kill};
+        #var sra[state] idle;
+        .sraEcho {<faa>Stopped.<088>};
+        .sraReport;
+        #return;
+    };
+    #if {"%1" == "last"} {
+        .sraReport;
+        #return;
+    };
+    #if {"%1" == "wait"} {
+        #if {"%2" == "{[0-9.]+}"} {
+            #var sra[wait] %2;
+        };
+        .sraEcho {Waits <cfc>$sra[wait]<088>s after the last line of each answer.};
+        #return;
+    };
+    #if {"$sra[state]" != "idle"} {
+        .sraEcho {<faa>Already searching. sra stop first.<088>};
+        #return;
+    };
     .sraReset;
-    #var search[afterlook] {.sraFromRoom};
-    .sraLook;
-};
-
-#NOP -- Every pass after the first works the same way, so they share one body;
-#NOP -- sra3 through sra10 all just ask for the next pass in the sweep;
-#NOP -- Flat tests with an early return, a nested if that errors takes the;
-#NOP -- whole branch with it and the pass then looks like it did nothing;
-#alias .sraNextPass {
-    .sraFixCounters;
-    #list search[queue] clear;
-    .sraTrace {next pass asked for at pass $search[pass] of $search[maxpass] with &{search[new][]} words waiting};
-
-    #if {&search[new][] < 1} {
-        #echo {<ffa>No new nouns to search, run <cfc>sra2<ffa> to start a sweep.<088>};
+    #if {"%1" == "items"} {
+        #var sra[mode] items;
+        .sraStart;
         #return;
     };
-    #if {$search[pass] >= $search[maxpass]} {
-        #echo {<ffa>Already at <cfc>sra${search[maxpass]}<ffa>, run <cfc>sra2<ffa> to sweep again.<088>};
+    #if {"%0" != ""} {
+        #var sra[state] run;
+        #map get roomname sra[room];
+        #var sraAsk {%0};
+        #format sraAsk {%l} {$sraAsk};
+        #list sraAsk explode { };
+        #foreach {$sraAsk[%*]} {sraW} {
+            .sraQueue {$sraW} {asked} {1};
+        };
+        #unvar sraAsk;
+        .sraEcho {<fff>Searching <cfc>&sra[queue][]<fff> words.<088>};
+        .sraNext;
         #return;
     };
-
-    #math search[pass] {$search[pass] + 1};
-    #var sraIx 1;
-    #loop 1 &search[new][] sraIx {
-        #list search[queue] add {$search[new][$sraIx]};
-    };
-    #list search[new] clear;
-    #echo {<cfc>sra${search[pass]}<ffa>: searching <cfc>&{search[queue][]}<ffa> newly revealed nouns.<088>};
-    .sraRun;
+    .sraStart;
 };
 
-#NOP -- The sweep always runs the next pass, whichever of these you happen to type;
-#alias sra3 {.sraNextPass};
-#alias sra4 {.sraNextPass};
-#alias sra5 {.sraNextPass};
-#alias sra6 {.sraNextPass};
-#alias sra7 {.sraNextPass};
-#alias sra8 {.sraNextPass};
-#alias sra9 {.sraNextPass};
-#alias sra10 {.sraNextPass};
-
-#NOP -- Force the pass to finish now instead of waiting on the idle timer;
-#NOP -- If this prints the word list but the timer never does, the delay is the fault;
-#alias sraend {.sraCaptureEnd};
-
-#NOP -- Report the sweep state, this answers where a stuck pass got to;
-#alias srastate {
-    .sraFixCounters;
-    #format sraCapLen {%L} {$search[capture]};
-    #echo {<ffa>capturing <cfc>$search[capturing]<ffa>  pass <cfc>$search[pass]<ffa> of <cfc>$search[maxpass]<ffa>  debug <cfc>$search[debug]<088>};
-    #echo {<ffa>lines <cfc>$search[lines]<ffa>  chars <cfc>$sraCapLen<ffa>  queue <cfc>&{search[queue][]}<ffa>  new <cfc>&{search[new][]}<088>};
-    #echo {<ffa>pending delays and the capture class follow<088>};
-    #delay;
-    #class {tmpSearchCap} {list};
-};
-
-#NOP -- Bail out of a pass early if the room gets busy;
-#alias sraabort {
-    #undelay {sraCapEnd};
-    #class {tmpSearchCap} {kill};
-    #var search[capturing] 0;
-    #echo {<ffa>Search capture aborted.<088>};
-};
+#NOP -- The old pass by pass commands, kept so the names still work;
+#alias {sra2} {sra};
 
 #class {common_search} {close};

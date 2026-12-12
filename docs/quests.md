@@ -5,7 +5,6 @@ game with `qdata` (see `qdata help`): `qdata 2` or `qdata bbn` shows a quest,
 `qdata` on its own shows the quests of the area you're standing in.
 
 From the quest pages of [We Mud Together](https://wemudtogether.com/quests/).
-This page is made by `scripts/build_quest_docs.py`. Don't edit it by hand.
 A `*` after a name means newbies can do it too.
 
 | # | Quest | Level | Points | Realm |

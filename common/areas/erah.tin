@@ -65,6 +65,53 @@
 
 #alias {banu5} {examine pathway;search pathway;enter};
 
+#NOP -- The Step 5 opening moves between the five pathway rooms north of the Center of the Necropolis.;
+#NOP -- The map reaches the alcove from the Center with .ride erah_opening.;
+#NOP -- It walks the pathway and searches each room until the orb lights the opening, then enters.;
+#NOP -- Leaving the alcove walks back the same steps, so it always ends in the Center.;
+#var erah_open[dirs] {n;n;n;e;e};
+#var erah_open[back] {s;s;s;w;w};
+#var erah_open[i] {0};
+
+#alias {.erah_search} {
+    #var erah_open[i] {0};
+    #class {erah_open_wait} {kill};
+    #class {erah_open_wait} {open};
+    #action {^You search the pathway closely but find nothing of interest.} {
+        .erah_search_next;
+    } {3};
+    #NOP -- Only one action fires for a line, so this one enters and then tells the ride it arrived.;
+    #action {^You begin searching the pathway and your magical orb glows} {
+        #class {erah_open_wait} {kill};
+        #send {enter};
+        .ride_arrived;
+    } {2};
+    #class {erah_open_wait} {close};
+    .erah_search_next;
+};
+
+#alias {.erah_search_next} {
+    #math erah_open[i] {$erah_open[i] + 1};
+    #list erah_open_steps create {$erah_open[dirs]};
+    #if {$erah_open[i] > &erah_open_steps[]} {
+        #class {erah_open_wait} {kill};
+        #echo {<faa>Erah: no opening on the pathway, the orb from Step 3 is needed to find it.<088>};
+        ridestop;
+        #return;
+    };
+    $erah_open_steps[$erah_open[i]];
+    search pathway;
+};
+
+#NOP -- The moves out are sent past the mapper, the map exit already puts the map in the Center.;
+#alias {.erah_out} {
+    #send {out};
+    #list erah_open_steps create {$erah_open[back]};
+    #loop {$erah_open[i]} {1} {erah_open_n} {
+        #send {$erah_open_steps[$erah_open_n]};
+    };
+};
+
 #alias {banu6} {
     say hi;
     #delay {5} {say friend};

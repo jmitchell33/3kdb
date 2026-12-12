@@ -1,0 +1,111 @@
+#class {area_seal} {kill};
+#class {area_seal} {open};
+
+#NOP -- Mystic Seal entry, used by the seal_enter and seal_matrix rides (common/map/rides.tin).;
+#NOP -- A shield guards the matrix in the seal room. Once it is down it stays down for a while, and touch matrix;
+#NOP -- takes you in. To take it down, say zinfandel in Lally's Pub so Marcus walks to Arlane at the seal,;
+#NOP -- then say incantation at the seal. They open the matrix, touch it and vanish.;
+#NOP -- The rides arrive at You reach out and touch the matrix, so either way the walk goes on from there.;
+#var seal_marcus_wait 0;
+
+#NOP -- The seal_matrix ride boards with this when the walk starts in the seal room itself.;
+#alias {.seal_matrix} {
+    #var seal_marcus_wait 0;
+    .seal_open;
+};
+
+#NOP -- Tries the matrix first. While the shield is up it waits for Marcus, retrying the matrix now and then.;
+#alias {.seal_open} {
+    #NOP -- A walk sends its moves before they arrive, so this waits until the seal room is really here.;
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #var seal_here 0;
+    #regexp {$room_short} {Mystic seal} {
+        #var seal_here 1;
+    };
+    #if {$seal_here == 0} {
+        #delay {seal_enter} {.seal_open} {0.5};
+        #return;
+    };
+    #var seal_marcus 0;
+    #foreach {$room[items][%*]} {seal_it} {
+        #regexp {$seal_it} {Marcus} {
+            #var seal_marcus 1;
+        };
+    };
+    #if {$seal_marcus == 1} {
+        #class {seal_open_wait} {kill};
+        #class {seal_open_wait} {open};
+        #action {^Marcus and Arlane touch the matrix and vanish.} {
+            #class {seal_open_wait} {kill};
+            #if {@ride_waiting{}} {
+                #send {touch matrix};
+            };
+        } {4};
+        #class {seal_open_wait} {close};
+        #send {say incantation};
+        #return;
+    };
+    #math seal_marcus_wait {$seal_marcus_wait + 1};
+    #if {$seal_marcus_wait > 100} {
+        #echo {<138>Seal: the matrix shield is up and Marcus never came. Go seal1 and say zinfandel in Lally's Pub when he is there, then go again.<088>};
+        ridestop;
+        #return;
+    };
+    #if {$seal_marcus_wait == 1 || $seal_marcus_wait % 10 == 0} {
+        #send {touch matrix};
+    };
+    #if {$seal_marcus_wait == 2} {
+        #echo {<138>Seal: the matrix shield seems to be up, waiting for Marcus (say zinfandel in Lally's Pub).<088>};
+    };
+    #delay {seal_enter} {
+        #send {glance};
+        #delay {seal_enter} {.seal_open} {0.5};
+    } {2};
+};
+
+#NOP -- The seal_enter ride boards with this in the crevice fissure. Earth elementals there block the way;
+#NOP -- north, so they are killed first, then it goes north and opens the matrix.;
+#alias {.seal_enter} {
+    #class {seal_enter_wait} {kill};
+    #var seal_marcus_wait 0;
+    #NOP -- The ride boards as soon as the walk is sent, so this waits until the fissure is really here.;
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #var seal_here 0;
+    #regexp {$room_short} {Crevice fissure} {
+        #var seal_here 1;
+    };
+    #if {$seal_here == 0} {
+        #delay {seal_enter} {.seal_enter} {0.5};
+        #return;
+    };
+    #var seal_elemental 0;
+    #foreach {$room[items][%*]} {seal_it} {
+        #regexp {$seal_it} {Earth elemental} {
+            #var seal_elemental 1;
+        };
+    };
+    #if {$seal_elemental == 1} {
+        #class {seal_enter_wait} {open};
+        #action {^%* dealt the killing blow to Earth Elemental.} {
+            #class {seal_enter_wait} {kill};
+            #if {!@ride_waiting{}} {
+                #return;
+            };
+            #delay {seal_enter} {
+                #send {glance};
+                #delay {seal_enter} {.seal_enter} {1};
+            } {1};
+        } {4};
+        #class {seal_enter_wait} {close};
+        #send {kill elemental};
+        #return;
+    };
+    #send {n};
+    .seal_open;
+};
+
+#class {area_seal} {close};

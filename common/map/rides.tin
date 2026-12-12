@@ -1,0 +1,240 @@
+#class {map_rides} {kill};
+#class {map_rides} {open};
+
+#NOP -- Rides: trucks, shuttles, boats and the like that carry you somewhere and let you out a while later.;
+#NOP -- A speedwalk sends every move at once, so the moves after boarding would go out while you are;
+#NOP -- still riding and fail. So the map exit that boards a ride runs .ride <name> instead of the plain;
+#NOP -- command. .ride keeps the rest of the walk, stops it, boards, and waits for the line the game sends;
+#NOP -- when the ride arrives. Then it puts the map in the ride's room and walks the rest.;
+#NOP -- A bot start waiting on the walk (+bot) waits for the ride too.;
+#NOP --;
+#NOP -- ride_info: for each ride, board (the command that gets on), arrive (the start of the line the;
+#NOP -- game sends when it gets there, never a room name since those come in tagged), room (the map;
+#NOP -- room you are in when it arrives) and wait (seconds to give up after).;
+#NOP -- A ride room with an exit to each end (exit and exit2 both sent as exit) also has leave (the;
+#NOP -- command that gets off) and land (the room it lets you out in), so the map ends up at the right end.;
+#NOP -- A ride can also have a guard: appear (the start of the line when it shows up) and kill (what to;
+#NOP -- kill), dead (the end of the line when it dies) and after (the command that then takes you on).;
+#NOP -- The Ravenloft mists send a Nightmare of yourself. Once it is dead in leads on into Ravenloft.;
+#NOP -- To add one, add it here and set the boarding exit's command on the map to .ride <name>, for;
+#NOP -- example #map at 605 {#map exit {enter truck} command {.ride alpha_jeep}}, then mapsave.;
+#NOP -- The ferry_ rides are the Wayhaven Dock ferries, out with charter <place> and back with board ferry.;
+#NOP -- A ride that only comes now and then has dock, a word in the name of the craft when it is in the room.;
+#NOP -- The walk then glances every few seconds and boards once it is docked.;
+#NOP -- A ride with out sends that command when it arrives, before the rest of the walk.;
+#var ride_info {
+    {rloft_mist}{{board}{enter mist}{arrive}{You find yourself }{room}{4315}{wait}{120}{appear}{Something shimmers into view.}{kill}{nightmare}{dead}{dealt the killing blow to Nightmare.}{after}{in}}
+    {glacier_climb}{{board}{climb glacier}{arrive}{You finally reach the top}{room}{37224}{wait}{60}}
+    {glacier_slope}{{board}{slope}{arrive}{Exhilarated! You look back up the slope}{room}{23971}{wait}{60}}
+    {ferry_types}{{board}{charter forest of types}{arrive}{The ferryman says: Well, }{room}{36663}{wait}{150}}
+    {ferry_tapan}{{board}{charter tapan}{arrive}{The ferryman says: Well, }{room}{38200}{wait}{150}}
+    {ferry_ryogi}{{board}{charter ryogi}{arrive}{The ferryman says: Well, }{room}{44577}{wait}{150}}
+    {ferry_teek}{{board}{charter teek}{arrive}{The ferryman says: Well, }{room}{44699}{wait}{150}}
+    {ferry_gamal}{{board}{charter gamal}{arrive}{The ferryman says: Well, }{room}{44724}{wait}{150}}
+    {ferry_ao}{{board}{charter ao}{arrive}{The ferryman says: Well, }{room}{15463}{wait}{150}}
+    {ferry_eastern}{{board}{charter eastern}{arrive}{The ferryman says: Well, }{room}{4305}{wait}{150}}
+    {ferry_vilanthia}{{board}{charter vilanthia}{arrive}{The ferryman says: Well, }{room}{36408}{wait}{150}}
+    {ferry_serinth}{{board}{charter serinth}{arrive}{The ferryman says: Well, }{room}{16722}{wait}{150}}
+    {ferry_home}{{board}{board ferry}{arrive}{The ferryman says: Well, }{room}{7354}{wait}{150}}
+    {erah_opening}{{board}{.erah_search}{arrive}{You begin searching the pathway and your magical orb glows}{room}{54471}{wait}{60}}
+    {midway}{{board}{board shuttle}{dock}{Shuttlecraft}{arrive}{The captain announces: Welcome to Midway Space Station.}{room}{8053}{out}{exit}{wait}{360}}
+    {houston}{{board}{board shuttle}{dock}{Shuttlecraft}{arrive}{The captain announces: Welcome to Houston Transport Center.}{room}{381}{out}{exit}{wait}{360}}
+    {starcraft_pod}{{board}{enter}{arrive}{You feel a slight lurch as the shuttle slows down}{room}{8208}{wait}{60}}
+    {rloft_coach}{{board}{say home}{arrive}{You warily step out onto the cold, damp ground.}{room}{20756}{wait}{150}}
+    {rloft_coach_back}{{board}{say return}{arrive}{You then step out of the coach and find yourself back}{room}{4631}{wait}{150}}
+    {rloft_cart_down}{{board}{enter cart}{arrive}{Slowly the mechanism grinds to a halt}{room}{34750}{wait}{60}}
+    {rloft_cart_up}{{board}{enter cart}{arrive}{Slowly the mechanism grinds to a halt}{room}{34749}{wait}{60}}
+    {florin_ship}{{board}{board}{arrive}{At last, the Cliffs of Insanity tower above you!}{room}{23763}{wait}{150}}
+    {florin_back}{{board}{board}{arrive}{At last, the shore of Florin!}{room}{23737}{wait}{150}}
+    {temple_past}{{board}{portal}{arrive}{You open your eyes and... everything has changed!}{room}{24444}{wait}{60}}
+    {temple_now}{{board}{portal}{arrive}{You open your eyes and... everything has changed!}{room}{24442}{wait}{60}}
+    {fallout1}{{board}{.fallout_door 1}{arrive}{The door panel chimes}{room}{3051}{out}{e}{wait}{360}}
+    {fallout2}{{board}{.fallout_door 2}{arrive}{The door panel chimes}{room}{3094}{out}{s}{wait}{360}}
+    {seal_enter}{{board}{.seal_enter}{arrive}{You reach out and touch the matrix.}{room}{31754}{wait}{420}}
+    {seal_matrix}{{board}{.seal_matrix}{arrive}{You reach out and touch the matrix.}{room}{31754}{wait}{300}}
+    {alpha_jeep}{{board}{enter truck}{arrive}{The jeep comes to a *SCREECHING* halt as you arrive at the HQ!}{room}{34606}{wait}{90}}
+    {cytel_mars}{{board}{board shuttle}{arrive}{The captain announces: Welcome to The Martian Colony.}{room}{22759}{wait}{120}{leave}{exit}{land}{22760}}
+    {cytel_earth}{{board}{board shuttle}{arrive}{The captain announces: Welcome to The Cytel Corporation Earth base.}{room}{22759}{wait}{120}{leave}{exit}{land}{22758}}
+    {alpha_shuttle}{{board}{enter shuttle}{arrive}{The Computer displays a message from Alpha HQ: Good Luck!}{room}{34609}{wait}{90}}
+};
+
+#var ride[state] {};
+#var ride[name] {};
+#var ride[rest] {};
+#var ride[bot] {};
+
+#alias {.ride_echo} {
+    #echo {<ceb>Ride:<088> %1};
+};
+
+#NOP -- @ride_waiting{}: 1 while a ride is on its way, so walkers can hold their next move;
+#function {ride_waiting} {
+    #if {"$ride[state]" == "wait"} {
+        #return 1;
+    };
+    #return 0;
+};
+
+#alias {.ride} {
+    #if {!&{ride_info[%1]}} {
+        .ride_echo {<faa>no ride called %1 in common/map/rides.tin.<088>};
+        #return;
+    };
+    #var ride[name] {%1};
+    #var ride[rest] {};
+    #NOP -- keep every move after this one and stop the walk here;
+    #line quiet {#path get position ride_pos};
+    #line quiet {#path get length ride_len};
+    #if {$ride_len > 0 && $ride_pos <= $ride_len} {
+        #line quiet {#path save forward ride_path};
+        #list ride_steps create {$ride_path};
+        #loop {$ride_pos} {$ride_len} {ride_i} {
+            #var ride[rest] {$ride[rest]$ride_steps[$ride_i];};
+        };
+        #line quiet {#path destroy};
+    };
+    #NOP -- A bot start waiting on this walk would start the bot on the ride, so it is held.;
+    #NOP -- +bot sets its start delay just after the walk is sent, so look for it once this command is done.;
+    #NOP -- A start already held by an earlier ride on the same walk stays held.;
+    #delay {0} {.ride_hold_bot};
+    #var ride[state] wait;
+    #class {map_ride_wait} {kill};
+    #class {map_ride_wait} {open};
+    #NOP -- the patterns are filled in now, an action pattern would not see this alias's %1;
+    #var ride_arrive {$ride_info[%1][arrive]};
+    #line substitute {variables} {#action {^$ride_arrive} {.ride_arrived} {3}};
+    #if {"$ride_info[%1][appear]" != ""} {
+        #var ride_appear {$ride_info[%1][appear]};
+        #line substitute {variables} {#action {^$ride_appear} {.ride_guard} {3}};
+    };
+    #if {"$ride_info[%1][dead]" != ""} {
+        #var ride_dead {$ride_info[%1][dead]};
+        #line substitute {variables} {#action {$ride_dead} {.ride_guard_dead} {3}};
+    };
+    #class {map_ride_wait} {close};
+    .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
+    #if {"$ride_info[%1][dock]" != ""} {
+        .ride_echo {waiting for it to dock.};
+        .ride_dock_check;
+    };
+    #else {
+        $ride_info[%1][board];
+    };
+    #delay {ride_timeout} {.ride_giveup} {$ride_info[%1][wait]};
+};
+
+#NOP -- Boards a ride with dock once its craft shows in the room, else looks again in 5 seconds.;
+#alias {.ride_dock_check} {
+    #if {"$ride[state]" != "wait"} {
+        #return;
+    };
+    #var ride_docked 0;
+    #foreach {$room[items][%*]} {ride_it} {
+        #regexp {$ride_it} {$ride_info[$ride[name]][dock]} {
+            #var ride_docked 1;
+        };
+    };
+    #if {$ride_docked} {
+        #send {$ride_info[$ride[name]][board]};
+        #return;
+    };
+    #send {glance};
+    #delay {ride_dock} {.ride_dock_check} {5};
+};
+
+#alias {.ride_hold_bot} {
+    #if {"$ride[state]" != "wait"} {
+        #return;
+    };
+    #line quiet {#info tickers save};
+    #foreach {*info[TICKERS][]} {ride_i} {
+        #if {"$info[TICKERS][$ride_i][arg1]" == "bot_start"} {
+            #var ride[bot] {$info[TICKERS][$ride_i][arg2]};
+        };
+    };
+    #if {"$ride[bot]" != ""} {
+        #undelay {bot_start};
+        .ride_echo {the bot starts once the ride arrives.};
+    };
+};
+
+#alias {.ride_guard} {
+    kill $ride_info[$ride[name]][kill];
+};
+
+#alias {.ride_guard_dead} {
+    $ride_info[$ride[name]][after];
+};
+
+#alias {.ride_arrived} {
+    #undelay {ride_timeout};
+    #class {map_ride_wait} {kill};
+    #var ride[state] {};
+    #undelay {ride_dock};
+    #map goto {$ride_info[$ride[name]][room]};
+    #if {"$ride_info[$ride[name]][out]" != ""} {
+        #send {$ride_info[$ride[name]][out]};
+    };
+    #NOP -- a ride with two ends: get off here and put the map in the room it lets you out in;
+    #if {"$ride_info[$ride[name]][leave]" != "" && "$ride[rest]" != ""} {
+        #list ride_steps create {$ride[rest]};
+        #if {"$ride_steps[1]" == "$ride_info[$ride[name]][leave]"} {
+            #list ride_steps delete 1;
+            #var ride[rest] {};
+            #foreach {$ride_steps[%*]} {ride_step} {
+                #var ride[rest] {$ride[rest]$ride_step;};
+            };
+            $ride_info[$ride[name]][leave];
+            #map goto {$ride_info[$ride[name]][land]};
+        };
+    };
+    #if {"$ride[rest]" != ""} {
+        .ride_echo {arrived, walking on.};
+        #NOP -- Another ride on the way takes over, so the steps after it wait for that ride.;
+        #list ride_walk create {$ride[rest]};
+        #var ride[rest] {};
+        #var ride_walk_n 0;
+        #foreach {$ride_walk[%*]} {ride_step} {
+            #math ride_walk_n {$ride_walk_n + 1};
+            #if {"$ride[state]" == "wait"} {
+                #var ride[rest] {$ride[rest]$ride_step;};
+            };
+            #else {
+                $ride_step;
+            };
+        };
+    };
+    #if {"$ride[state]" == "wait"} {
+        #return;
+    };
+    #var ride[rest] {};
+    #if {"$ride[bot]" != ""} {
+        #NOP -- a delay keeps its command as written, so fill in the held bot start before clearing it;
+        #line substitute {variables} {#delay {bot_start} {$ride[bot]} {4}};
+        #var ride[bot] {};
+    };
+};
+
+#NOP -- A bot start held by the ride is dropped, so the bot never starts away from its start room.;
+#NOP -- In a bot cycle the next bot starts instead, so a ride that can't be taken never stalls the cycle.;
+#alias {.ride_giveup} {
+    #undelay {ride_dock};
+    #class {map_ride_wait} {kill};
+    #var ride_had_bot {$ride[bot]};
+    #var ride[state] {};
+    #var ride[rest] {};
+    #var ride[bot] {};
+    .ride_echo {<faa>the $ride[name] ride never arrived, walk stopped. Use findhere and go again.<088>};
+    #if {"$ride_had_bot" != "" && &{botcycle[]} > 0} {
+        .ride_echo {<faa>skipping to the next bot in the cycle.<088>};
+        nextarea;
+    };
+};
+
+#NOP -- ridestop: give up waiting for a ride;
+#alias {ridestop} {
+    #undelay {ride_timeout};
+    .ride_giveup;
+};
+
+#class {map_rides} {close};

@@ -1,0 +1,99 @@
+#class map_speedruns {open}
+
+#NOP -- The speedrun commands. The list itself is in common/map/speedruns.tin, which other clients read too, so it only holds .add_speedrun lines.;
+
+#alias format_speedrun {
+    #format {speed_name} {%-25s} {%1};
+    #format {speed_desc} {%-30s} {%2};
+    #echo {$speed_name $speed_desc};
+};
+
+#alias speedruns {
+    #var tmpFlag 1;
+    #var totalType 0;
+    #if {"%1" == ""} {
+        #var tmpFlag 0;
+        #echo {<ccf>  -------     CURRENT SPEEDRUNS (<fff>&speedruns_name[]<ccf>)   -------    <088>};
+        #echo {<fff>    Filters:  <ccf>shop  mob  area  eq  item  misc      <088>};
+        #echo {<ccf>                 clan crafting, or any word      <088>};
+        #echo {<ccf>  ---------------------------------------    <088>};
+        #echo {<ccf>     Name                 Description        <088>};
+
+        #loop 1 &speedruns_name[] i {
+            format_speedrun {     $speedruns_name[$i]} {$speedruns_desc[$i]};
+        };
+    } {
+        #format tmpType {%u} {%1};
+        #echo {<ccf>  -------        $tmpType SPEEDRUNS       -------    <088>};
+        #echo {<ccf>     Name                 Description        <088>};
+        #loop 1 &speedruns_type[] i {
+            #if {"%1" == "$speedruns_type[$i]"} {
+                #var tmpFlag 0;
+                format_speedrun {     $speedruns_name[$i]} {$speedruns_desc[$i]};
+                #math totalType {$totalType + 1};
+            };
+        };
+        #if {$totalType == 0} {
+            #format tmpSearch {%l} {%0};
+            #loop 1 &speedruns_name[] i {
+                #format tmpLow {%l} {$speedruns_name[$i] $speedruns_desc[$i]};
+                #if {"$tmpLow" == "%*$tmpSearch%*"} {
+                    #var tmpFlag 0;
+                    format_speedrun {     $speedruns_name[$i]} {$speedruns_desc[$i]};
+                    #math totalType {$totalType + 1};
+                };
+            };
+        };
+        #echo {\n<ccf>  Total of $totalType $tmpType speedruns returned.        <088>};
+        #echo {<ccf>  Use <dfc>go name<ccf> to run to that location.        <088>};
+    };
+    #if {$tmpFlag} {
+        #echo {<ccf>  ---------------------------------------    <088>};
+        #echo {<ccf>  No matches found for <eed>%1<def>.    <088>};
+        #echo {<ccf>  Valid choices are <eed>shop, mob, area, eq, item, misc, clan, crafting<def>, or a word from the name or description.    <088>};
+        #echo {<ccf>  ---------------------------------------    <088>};
+    }
+};
+
+#NOP -- This alias updates the record with the area name;
+#alias _area_speedruns {
+	#local tmpItem {};
+    #local tmpArea {};
+	#loop 1 &speedruns_vnum[] tmpItem {
+		#var tmpArea {};
+		#map at $speedruns_vnum[$tmpItem] {#map get roomarea tmpArea};
+        #list speedruns_area add $tmpArea
+	};
+};
+
+#NOP -- This alias shows the available speed runs based on the area you're in;
+#alias .area_speedruns {
+    #if {"$area" == ""} {#NOP} {
+        #echo {   <cfc>Speedruns in $area include:<088>};
+        #loop 1 &speedruns_area[] tmpItem {
+            #if {"$area" == "$speedruns_area[$tmpItem]"} {
+                format_speedrun {     $speedruns_name[$tmpItem]} {$speedruns_desc[$tmpItem]};
+            };
+        };
+    };
+};
+
+#NOP -- A name that's already there is updated, so re-reading a file doesn't add it twice (go runs every match);
+#alias .add_speedrun {
+    #local idx 0;
+    #list speedruns_name find {%1} idx;
+    #if {$idx} {
+        #var speedruns_type[$idx] {%2};
+        #var speedruns_vnum[$idx] {%3};
+        #var speedruns_desc[$idx] {%4};
+        #return;
+    };
+    #list speedruns_name add {%1};
+    #list speedruns_type add {%2};
+    #list speedruns_vnum add {%3};
+    #list speedruns_desc add {%4};
+};
+
+
+
+#class map_speedruns {close}
