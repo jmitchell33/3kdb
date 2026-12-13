@@ -553,6 +553,8 @@ Every area is also in [areas.md](areas.md), to read outside the game.
 
 `arealist` shows the game's area list in narrow columns: the area, its realm (Several for areas in more than one), its `go` speedrun, whether a bot runs there (`yes` or `no`, `botlist` names them), whether `adata` has it (`yes`, or `no dirs` when it has no walk there and back), and whether `qdata` has a quest there and `ddata` has it as a dungeon (`yes` or `no`). A `-` means none. The list scrolls, so the bottom repeats the column names between two lines of `=`, says what each one means and counts the areas with each. `arealist <word>` shows the game's card for one area with a `3kdb` line that also counts its rooms on the map. Filters pick rows from the whole list: a realm (`chaos`, `fantasy`, `science`, `pinnacle`, `newbieland`) or a column (`go`, `bot`, `adata`, `dirs`, `qdata`, `ddata`, or `nogo`, `nobot` and the rest for the ones without). A few letters are enough when no other filter starts the same way (`ch`, `sci`, `qd`). Mix them, and add words that must be in the area's name: `arealist ch nobot`, `arealist fan qdata`, `arealist sci castle`. With filters the bottom says how many areas were shown and counts the columns for those.
 
+`toggle arealist` turns all of this off, so `arealist` shows only the game's own list. It's on by default.
+
 ### Look up a quest
 
 `qdata` shows how to solve a quest, step by step: the commands to type, what the game says back and which mobs you'll fight. The numbers are the same as the game's `questlist`, and a line under `questlist` reminds you of `qdata`. On its own it shows the quests, marbles and scavenger hunt items in the area you're standing in. `qdata help` lists everything.
@@ -1136,6 +1138,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 |---|---|---|
 | `3kreport` | on | Eternals: checks (cstats after a kill for the kill report (mob class and damage taken). Only that check, xp_tracking, coins_tracking and eternal_tracking turn off the others |
 | `area_ptells` | on | Party tells when you find quest items: the Erah necropolis key, orbs, journal, dynamite and necklace, and Section Z white capsules (they're still kept). Off: nothing is sent |
+| `arealist` | on | Adds 3kdb's columns to the game's `arealist` (speedrun, bot, adata, qdata, ddata), the filters like `arealist ch nobot`, and a 3kdb line on `arealist <word>`. Off: `arealist` is only the game's own list |
 | `artifacts` | off | Grabs guild artifacts off the floor (not in Pinnacle) and puts them in your chat window and Discord |
 | `bell_tell` | on | Rings the terminal bell for tells. Off: tells make no sound, unless sound_tell is on |
 | `beloch_echo` | on | Shows a BELOCH LIFE DOWN banner each time Beloch shakes off a killing blow |

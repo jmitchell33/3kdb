@@ -7,16 +7,21 @@
 #NOP -- arealist <word> shows one area, with its rooms on the map too.;
 #NOP -- A total at the bottom counts the areas listed and how many have each of those.;
 #NOP -- The speedrun and bot of each area are looked up once, the first time, and kept one variable per area.;
+#NOP -- toggle arealist off takes all of it away, so arealist goes to the game as it is. It is on by default.;
 
 #var al[on] 0;
 #var al[built] 0;
+#NOP -- al_loaded is how .arealist_watch below tells whether this class is in.;
+#var al_loaded 1;
 
 #NOP -- Areas the game lists under another name than the map, adata and ddata use. Their names here are looked up too.;
 #var al_alt {
     {A High Tor} {Tor}
     {Care Bears 2.0} {Care Bears}
+    {Desert Nomad Village} {Desert Nomads}
     {Dragonball Z} {Dragonball Z Classic}
     {Forest of Menhirs} {Menhirs}
+    {Freezer} {Da Freezer!}
     {Longshadow Orc Encampment} {Longshadow Camp;Longshadow Battleground}
     {Rimalkin Cave 2.0} {Rimalkins Cave 2.0}
     {Ryogi-Pei} {Ryogi-Pei Docks}
@@ -443,3 +448,27 @@
 } {2};
 
 #class {arealist} {close};
+
+#NOP -- .arealist_watch: with toggle arealist off it kills the class above, with its alias and actions.;
+#NOP -- It clears the per-area lookups too. Turned back on, it reads this file again.;
+#NOP -- It sits outside the class so it is still there to turn the class back on.;
+#alias {.arealist_watch}
+{
+    #if {"$toggles[arealist]" == "0"}
+    {
+        #undelay {al_end};
+        #class {arealist} {kill};
+        #unvar {alSp_%*};
+        #unvar {alBot_%*};
+        #unvar {alQd_%*};
+        #unvar {alDd_%*};
+        #unvar {al};
+        #return;
+    };
+    #if {!&{al_loaded}}
+    {
+        #read common/areas/arealist.tin;
+    };
+};
+#NOP -- Saved toggles are in by the time this runs at login;
+#delay {arealist_watch} {.arealist_watch} {7};
