@@ -21,6 +21,12 @@
 #NOP --   Rastafan Hell way out: Devil Guards block the climb and the Blood Beast blocks the cavern until killed.;
 #NOP --   Rastafan Hell way out: a disbelieve on the Mountain Face that doesn't work is sent again.;
 #NOP --   Drow Temple: temple guards at the junction block the way to the Portal of Evil until they are killed.;
+#NOP --   O'Hare International Airport: the weary old man in the line and the ticket agent at the counter.;
+#NOP --   Alfonzo's Nightmare: the laughing students in the School Dream and Mr. Kargo in the classroom.;
+#NOP --   Dundee Poachers: thick foliage loses a move now and then (more effort to cut through), so it is sent again.;
+#NOP --   Dragonball Z Korin's Tower: Piccolo stands in the way in until he is killed.;
+#NOP --   Dragonball Z Snake Way: a street sweeper pushes you off if you walk on past it, so it is killed first.;
+#NOP --   If you fall anyway, into the fountain in HFIL, the walk holds until you land, then goes on from there.;
 #NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
 #NOP -- speedwalks the rest.;
 #NOP -- A zone with fast_go 1 lets go to a speedrun inside it speedwalk, from inside or outside the zone, so;
@@ -33,6 +39,7 @@
 #NOP -- fast_go 1 in a zone makes go to a speedrun inside it a plain speedwalk;
 #NOP -- The area is a regex for the whole map area name, so one zone can take in a few areas (a | between them).;
 #NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first;
+#NOP -- kill <word> in a zone kills a mob with that word in its name in each room you step into, before the next step;
 #NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted;
 #var swalk_zone {
     {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
@@ -48,12 +55,19 @@
     {Underwood}{{area}{Underwood Disease Testing Center}{start}{712}{names}{}{out}{1}}
     {Kilton}{{area}{Kilton Research, Inc.}{start}{14663}{names}{}{out}{1}}
     {Hell Way Out}{{area}{Hell}{start}{}{names}{Mountain Base|Mountain Face|Cavern|The 6th Plane of Hell}{out}{1}}
+    {Dundee}{{area}{Dundee Poachers}{start}{3115}{names}{}{out}{1}}
+    {Korin's Tower}{{area}{Dragonball Z Classic}{start}{28980}{names}{Outside Korin's Tower|Korin's Tower|Kami's Lookout}{out}{1}}
+    {Snake Way}{{area}{Dragonball Z Classic}{start}{29027}{names}{Snake Way|A Small Planet|A Small House}{out}{1}{kill}{sweeper}}
+    {Alfonzo}{{area}{Alfonzo's Nightmare}{start}{40067}{names}{}{out}{1}}
+    {O'Hare}{{area}{O'Hare International Airport}{start}{14877}{names}{}{out}{1}}
     {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{out}{1}}
 };
 #var swalk[zone] {};
 #var swalk[area] {};
 #var swalk[start] 0;
 #var swalk[state] idle;
+#var swalk[hold] 0;
+#var swalk[arrived] 0;
 #NOP -- ticks (0.2 seconds each) for the speedwalk to the start room, then for the walk. Fights don't count;
 #var swalk[start_max] 450;
 #var swalk[walk_max] 3000;
@@ -69,6 +83,19 @@
 #alias {.swalk_stop} {
     #undelay {swalk};
     #var swalk[state] idle;
+    #var swalk[hold] 0;
+};
+
+#NOP -- .swalk_hold stops the steps while you fall (maphelper.tin), and .swalk_unhold goes on from where you land;
+#alias {.swalk_hold} {
+    #if {"$swalk[state]" == "walk"} {
+        #var swalk[hold] 1;
+    };
+};
+
+#alias {.swalk_unhold} {
+    #var swalk[hold] 0;
+    #var swalk[stepping] 0;
 };
 
 #alias {.swalk_abort} {
@@ -273,6 +300,9 @@
 #NOP -- that attack on the way are walked past like a speedwalk does, except in a wait zone, where the walk stands;
 #NOP -- settle_max ticks in each room and stops for any fight until it is over;
 #alias {.swalk_walk} {
+    #if {$swalk[hold]} {
+        #return;
+    };
     #if {$swalk[blocked]} {
         #if {"$swalk_zone[$swalk[zone]][nokill]" == "1"} {
             .swalk_abort {$swalk[blocker] blocks the way. Kill it and go again};
@@ -288,6 +318,22 @@
         };
         #var swalk[stepping] 0;
         #var swalk[settle] 0;
+        #var swalk[arrived] 1;
+    };
+    #if {$swalk[arrived]} {
+        #var swalk[arrived] 0;
+        #if {"$swalk_zone[$swalk[zone]][kill]" != ""} {
+            #foreach {*room[mobs][]} {swk_i} {
+                #regex {$room[mobs][$swk_i][name]} {$swalk_zone[$swalk[zone]][kill]} {
+                    #var swalk[blocked] 1;
+                    #var swalk[blocker] {$swalk_zone[$swalk[zone]][kill]};
+                };
+            };
+            #if {$swalk[blocked]} {
+                .swalk_kill_blocker;
+                #return;
+            };
+        };
     };
     #if {$swalk[wait]} {
         #if {"$incombat" == "1" || @swalk_new_round{}} {

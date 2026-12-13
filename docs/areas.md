@@ -82,7 +82,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Disney World](#disneyworld) | 92 to 27k |  |  |  |
 | [Dog Pound](#dogpound) | 373 to 7k |  |  |  |
 | [Dr. Seuss' Hunches](#drseusshunches) | 3k to 9k |  |  |  |
-| [Dragonball Z](#dragonballz) | 92 to 339 |  |  |  |
+| [Dragonball Z](#dragonballz) | 92 to 339 |  |  | dbz |
 | [Dragonlance Solace](#dragonlancesolace) | 92 to 6k |  |  |  |
 | [Dundee Poachers](#dundeepoachers) | 751k to 16.8M | Neutral |  | dundee8, dundee63, dundee64, dundee65, dundee73, dundee83, dundee87, dundee1, dundee2, dundee12, dundee3, dundee13, dundee4, dundee14, dundee5, dundee6, dundee7, dundee15, dundee16, dundee17, dundee18 |
 | [Easter Bunny Academy](#easterbunnyacademy) | 373 to 41k |  |  |  |
@@ -904,7 +904,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Adalius
 - **Rooms:** 42
 - **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 3 enter screen
-- **Getting back:** enter door and you'll be dropped off somewhere random inside Chaos
+- **Getting back:** enter door, it lets you out in Chaos wherever the TV is by then
 - **Bot mobs:** Dexter's Mother, Dexter's Dad, Dee Dee, Dexter, Dexter's dog, Rover, Charlie the Chupacabra, Ultrabot 6000, The Dex Transformer, Grandpa Dexter
 - **Bots:** `dexter_lab`
 
@@ -970,8 +970,10 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rewards:** Quest - #66 Dragonball Z
 - **Rooms:** 134
 - **Getting there:** enter. Locate the roaming 'A Small ChaosBrand(tm) Television Set.' - turn knob to channel 1. Once it indicates you turn the knob to channel 1, enter screen
-- **Getting back:** enter vortex (gets you back to where the Television Set is in Chaos)
+- **Getting back:** enter vortex, it lets you out in Chaos wherever the TV is by then
 - **Note:** Dragon Ball Z is based off the popular manga/television show. This is a quest area that focuses on many of the characters and locations from the series.
+- **Bot mobs:** Piccolo's Clone, Piccolo, Goku, Krillin, Yamcha, Tien, Yajirobe, Bubbles, street sweeper, Tyrannosaur, Brontosaurus, Pterodactyl, giant scorpion, filthy vulture, scientist, tiger
+- **Bots:** `dbz`
 
 <a id="dragonlancesolace"></a>
 ### Dragonlance Solace

@@ -14,7 +14,10 @@
 #NOP -- Areas the game lists under another name than the map, adata and ddata use. Their names here are looked up too.;
 #var al_alt {
     {Care Bears 2.0} {Care Bears}
+    {Dragonball Z} {Dragonball Z Classic}
+    {Longshadow Orc Encampment} {Longshadow Camp;Longshadow Battleground}
     {Rimalkin Cave 2.0} {Rimalkins Cave 2.0}
+    {Ryogi-Pei} {Ryogi-Pei Docks}
     {The Tree of Life} {Tree of Life;Tree of Life 2.0}
 };
 
@@ -301,9 +304,17 @@
     };
     .al_norm {$al_name};
     #if {"%3" == "1"} {
+        #NOP -- The rooms under the other names in al_alt count too;
         #var al_rooms {};
         #map list {} {} {} {$al_name} {variable} {al_rooms};
-        #var al_tags {$al_tags <ccc>&al_rooms[] rooms on the map<088>};
+        #var al_nrooms &al_rooms[];
+        #foreach {$al_alts} {al_an} {
+            #var al_rooms {};
+            #map list {} {} {} {$al_an} {variable} {al_rooms};
+            #math al_nrooms {$al_nrooms + &al_rooms[]};
+        };
+        #var al_rooms {};
+        #var al_tags {$al_tags <ccc>$al_nrooms rooms on the map<088>};
     };
     #if {"$al_tags" == ""} {
         #var al_tags {<faa>nothing in 3kdb<088>};
@@ -388,7 +399,7 @@
         #else {
             #var al_data {none};
         };
-        #echo {3kdb             : <aca>Speedrun<088> $al_go   <acf>Bot<088> $al_bot   <fca>adata<088> $al_data   <cfa>qdata<088> $al_qd   <fac>ddata<088> $al_dd   Rooms on the map &al_rooms[]};
+        #echo {3kdb             : <aca>Speedrun<088> $al_go   <acf>Bot<088> $al_bot   <fca>adata<088> $al_data   <cfa>qdata<088> $al_qd   <fac>ddata<088> $al_dd   Rooms on the map $al_nrooms};
     };
 } {4};
 
