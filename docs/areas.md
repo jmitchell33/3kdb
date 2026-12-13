@@ -31,7 +31,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Anchorman](#anchorman) | 1.2m to 3.5M | Good |  | anchorman |
 | [Android Showroom](#androidshowroom) | 34 to 62.8M | Neutral | yes | android |
 | [Antietam Battlefield](#antietambattlefield) | 8k to 30k |  |  |  |
-| [Aquarium](#aquarium) | 7k to 20k |  |  |  |
+| [Aquarium](#aquarium) | 7k to 20k |  |  | aquarium |
 | [Archon](#archon) | 209 to 4k |  |  | archon |
 | [Ashridge Acres](#ashridgeacres) | 8k to 61k |  |  |  |
 | [Atlantis](#atlantis) | 80 to 8k |  |  |  |
@@ -94,7 +94,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Evil Squirrel Tree](#evilsquirreltree) | 1k to 4k |  |  |  |
 | [Fidohell](#fidohell) | 11k to 33k |  |  |  |
 | [Forest of Charms](#forestofcharms) |  | All squirrels are evil |  | lucky-charms |
-| [Forest of Wolves](#forestofwolves) | 71 to 2k |  |  |  |
+| [Forest of Wolves](#forestofwolves) | 71 to 2k |  |  | forestofwolves |
 | [Fraggle Rock](#fragglerock) | 342 to 50k | Good Evil - 1 |  |  |
 | [Freaky Fruit Orchard](#freakyfruitorchard) | 5k to 29k |  |  |  |
 | [Frosty Igloo](#frostyigloo) | 42k to 46k |  |  |  |
@@ -171,7 +171,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Petting Zoo](#pettingzoo) | 1k to 6k |  |  |  |
 | [Pg's](#pgs) | 950 to 3k | Neutral Evil |  |  |
 | [Phantom of the Opera](#phantomoftheopera) | 73 to 26k |  |  |  |
-| [Physics Lab](#physicslab) | 35 to 18k |  |  |  |
+| [Physics Lab](#physicslab) | 35 to 18k |  |  | physicslab |
 | [Prehistoric Earth](#prehistoricearth) | 17k to 39k |  |  |  |
 | [Pulp Fiction](#pulpfiction) | 3k to 94k |  |  |  |
 | [Puppy Mill](#puppymill) | 96 to 4.5M | Evil | yes | puppies |
@@ -396,6 +396,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 19
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, 2w, 3n, e
 - **Getting back:** out, 3s, 2e, s, 3w, s, 2w, 2n, 3w
+- **Note:** you can't breathe below the top level without the SCUBA gear stuck behind the thermometer in the first room (`get scuba`, then `breathe through scuba`). There is one per reset. The hole on the bottom level leads into the filtration pump, which knocks the gear off and spits you out on the top level barely alive (`go with the flow`).
+- **Bot mobs:** French Angelfish, Queen Triggerfish, Green Moray Eel, Bottlenose Dolphin, Sea Snake, Bull Shark, Tiger Shark, Great white shark
+- **Bots:** `aquarium`
 
 <a id="archon"></a>
 ### Archon
@@ -1121,6 +1124,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Blazen
 - **Getting there:** enter, 3s
 - **Getting back:** 3n, vortex
+- **Bot mobs:** Small wolf, Squirrel, Chipmunk, Lumberjack
+- **Bots:** `forestofwolves`
 
 <a id="fragglerock"></a>
 ### Fraggle Rock
@@ -2018,6 +2023,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 2
 - **Getting there:** enter, 4w, e, s, e, turn knob, flip switch, push button
 - **Getting back:** out, n, 2e, 2w, 3e, vortex
+- **Note:** `turn knob`, `flip switch` and `push button` start the accelerator, which sucks you into Sub Space. The molecule there breaks into atoms and they break into smaller particles. Once they are all dead, `free cho` and `search ion beam` to get back to the lab.
+- **Bot mobs:** Molecule, Atom, Proton, Neutron, Electron, Gluon, Down Quark, Up Quark
+- **Bots:** `physicslab`
 
 <a id="prehistoricearth"></a>
 ### Prehistoric Earth
@@ -2877,7 +2885,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Crevice in the Hills](#creviceinthehills) | 13k to 47k |  |  |  |
 | [Crystal Tunnel](#crystaltunnel) | 13k to 137k |  |  |  |
 | [Dark Cavern](#darkcavern) | 13k to 84k |  |  |  |
-| [Darklynd Park](#darklyndpark) | 3k to 9k |  |  |  |
+| [Darklynd Park](#darklyndpark) | 3k to 9k |  |  | darklyndpark |
 | [Deep Mountain](#deepmountain) | 326 to 257M |  |  |  |
 | [Demon Summoners](#demonsummoners) | 9k to 74k |  |  |  |
 | [Der'Thalas](#derthalas) | 9k to 3.7M |  |  | derthalas, derthalas-easy |
@@ -2984,7 +2992,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Masque](#masque) | 92k to 272k |  |  |  |
 | [Maze](#maze) | 6k to 29k |  |  |  |
 | [Medlar Castle](#medlarcastle) | 175 to 877k |  |  |  |
-| [Menhirs](#menhirs) | 34 to 175 |  |  |  |
+| [Menhirs](#menhirs) | 34 to 175 |  |  | menhirs |
 | [Mine](#mine) | 34k to 119k |  |  |  |
 | [Momentory Keep](#momentorykeep) | 73 to 7k | Good Evil |  |  |
 | [Monte's Well](#monteswell) | 24k to 27k |  |  |  |
@@ -3796,6 +3804,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Bran
 - **Getting there:** portal, 11n, 9w, sw
 - **Getting back:** ne, 9e, 11s, portal
+- **Note:** the dogs hunt you from room to room.
+- **Bot mobs:** Dog, Dog Pack, A pack of feral cats
+- **Bots:** `darklyndpark`
 
 <a id="deepmountain"></a>
 ### Deep Mountain
@@ -4967,6 +4978,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 67
 - **Getting there:** portal, 15e, leave, 10e, 2s (worship cernunnos)
 - **Getting back:** 2n, 10w, enter, 15w, portal
+- **Note:** the game lists it as Forest of Menhirs. The dark cleric at the edge of the wood keeps you out until you `worship cernunnos`, and the dark clerics on the tor stop you going on until they are dead. The stone circle and the Still Pool show no exits.
+- **Bot mobs:** Dark cleric, A Grisly Tree, Horned owl, Small Deer, Small furry vole, Small gray mouse
+- **Bots:** `menhirs`
 
 <a id="mine"></a>
 ### Mine

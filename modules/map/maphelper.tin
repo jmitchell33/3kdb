@@ -88,6 +88,11 @@
 #NOP -- rest of the walk would go from the wrong room. So in a fight there, go waits until it is over (the;
 #NOP -- arcade 24785 and title screen 24786 are outside the game);
 #alias {go} {
+    #NOP -- go with the flow is the game's own way out of the Aquarium's filtration pump, not a speedrun;
+    #if {"%0" == "with the flow"} {
+        #send {go with the flow};
+        #return;
+    };
     #if {$bloodarc_active} {
         #echo {<cfb>   BLOODARC IS ACTIVE!    <088>};
         #var bloodarc_active 0;
@@ -725,6 +730,30 @@
 		#var kyoto no
 	}
 };
+
+#NOP Aquarium;
+#NOP -- Swimming down without the SCUBA gear from behind the thermometer bounces you back to the top.;
+#NOP -- The aquarium bot then skips to its top level steps (common/bot/bots/aquarium.tin);
+#action {^SILLY! You can't breathe without your SCUBA gear!$} {
+    mapUndo;
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "aquarium"} {
+        #var {bot[step]} {26};
+    };
+} {5};
+#NOP -- The filtration pump has no exits until you go with the flow, which spits you out on the top level;
+#action {^Finally, you get spit out of the filtration system, barely alive.$} {
+    #send {glance};
+} {5};
+
+#NOP Menhirs;
+#NOP -- A dark cleric bars the way into the stone circle on the tor until it is dead;
+#action {^The dark cleric prevents you from going that way!$} {
+    mapUndo;
+} {5};
+#NOP -- The dark cleric at the edge of the wood keeps you out until you worship Cernunnos;
+#action {^As you proceed towards the opening, the dark cleric stops you.$} {
+    mapUndo;
+} {5};
 
 #NOP Hobgoblin Cave;
 #NOP -- Two hobgoblins jump out at the cave entrance and keep you out until they are dead;
