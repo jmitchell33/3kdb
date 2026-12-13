@@ -27,6 +27,7 @@
 #NOP --   Dragonball Z Korin's Tower: Piccolo stands in the way in until he is killed.;
 #NOP --   Dragonball Z Snake Way: a street sweeper pushes you off if you walk on past it, so it is killed first.;
 #NOP --   If you fall anyway, into the fountain in HFIL, the walk holds until you land, then goes on from there.;
+#NOP -- A bot start (+bot, a bot cycle) whose start room is in a zone walks there the same way, see .swalk_hold_bot.;
 #NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
 #NOP -- speedwalks the rest.;
 #NOP -- A zone with fast_go 1 lets go to a speedrun inside it speedwalk, from inside or outside the zone, so;
@@ -68,6 +69,7 @@
 #var swalk[state] idle;
 #var swalk[hold] 0;
 #var swalk[arrived] 0;
+#var swalk[botstart] {};
 #NOP -- ticks (0.2 seconds each) for the speedwalk to the start room, then for the walk. Fights don't count;
 #var swalk[start_max] 450;
 #var swalk[walk_max] 3000;
@@ -75,6 +77,16 @@
 #var swalk[block_max] 10;
 #NOP -- ticks to stand in each new room of a wait zone before the next step (0 steps on at once);
 #var swalk[settle_max] 0;
+
+#NOP -- The walk ends in a plain speedwalk, so a held bot start goes back to the delay +bot gives a speedwalk.;
+#NOP -- A ride on that speedwalk holds it again (common/map/rides.tin);
+#alias {.swalk_release_run} {
+    #if {"$swalk[botstart]" != ""} {
+        #line substitute {variables} {#delay {bot_start} {$swalk[botstart]} {4}};
+        #var swalk[botstart] {};
+        #delay {0} {.ride_hold_bot};
+    };
+};
 
 #alias {.swalk_echo} {
     #echo {<ceb>Walk back:<088> %1};
@@ -84,6 +96,43 @@
     #undelay {swalk};
     #var swalk[state] idle;
     #var swalk[hold] 0;
+    #var swalk[botstart] {};
+};
+
+#NOP -- A bot whose start room is in a zone walks there with .swalk_back too (.bot_run_start in;
+#NOP -- common/bot/bot_logic.tin). Its start, a delay set just after the walk, would start the bot on the way,;
+#NOP -- so it is held in swalk[botstart] and started once the walk gets to the room.;
+#alias {.swalk_hold_bot} {
+    #if {"$swalk[state]" == "idle"} {
+        #return;
+    };
+    #line quiet {#info tickers save};
+    #foreach {*info[TICKERS][]} {swh_i} {
+        #if {"$info[TICKERS][$swh_i][arg1]" == "bot_start"} {
+            #var swalk[botstart] {$info[TICKERS][$swh_i][arg2]};
+        };
+    };
+    #if {"$swalk[botstart]" != ""} {
+        #undelay {bot_start};
+        .swalk_echo {the bot starts once the walk gets there.};
+    };
+};
+
+#NOP -- The held bot start goes on (when the walk got there) or is dropped. Dropped in a bot cycle, the next;
+#NOP -- bot starts instead, so the cycle never stalls;
+#alias {.swalk_release_bot} {
+    #var swr_cmd {$swalk[botstart]};
+    #var swalk[botstart] {};
+    #if {"$swr_cmd" == ""} {
+        #return;
+    };
+    #if {"%1" == "start"} {
+        #line substitute {variables} {#delay {bot_start} {$swr_cmd} {1}};
+    };
+    #elseif {&{botcycle[]} > 0} {
+        .swalk_echo {<faa>skipping to the next bot in the cycle.<088>};
+        nextarea;
+    };
 };
 
 #NOP -- .swalk_hold stops the steps while you fall (maphelper.tin), and .swalk_unhold goes on from where you land;
@@ -99,8 +148,13 @@
 };
 
 #alias {.swalk_abort} {
+    #var swa_bot {$swalk[botstart]};
     .swalk_stop;
     .swalk_echo {<faa>%1 - stopped.<088>};
+    #if {"$swa_bot" != ""} {
+        #var swalk[botstart] {$swa_bot};
+        .swalk_release_bot drop;
+    };
 };
 
 #NOP -- @swalk_zone{<vnum>}: the zone that room is in, or nothing;
@@ -205,7 +259,10 @@
 };
 
 #alias {.swalk_back} {
+    #NOP -- a held bot start carries on to the next part of the walk;
+    #var swb_bot {$swalk[botstart]};
     .swalk_stop;
+    #var swalk[botstart] {$swb_bot};
     #var swalk[target] {%1};
     #var swalk[zone] {@swalk_zone{%1}};
     #map get roomvnum swalk[here];
@@ -218,6 +275,7 @@
     };
     #elseif {"$swalk[zone]" == "" || ("$swalk_zone[$swalk[zone]][start]" == "" && "$swalk[here_zone]" != "$swalk[zone]")} {
         .run_to {%1};
+        .swalk_release_run;
         #return;
     };
     #elseif {"$swalk[here_zone]" != "$swalk[zone]" && "$swalk[here]" != "$swalk_zone[$swalk[zone]][start]"} {
@@ -231,6 +289,7 @@
         #path destroy;
         #if {$swb_to_len > 0 && $swb_to_len <= $swb_start_len} {
             .run_to {%1};
+            .swalk_release_run;
             #return;
         };
     };
@@ -263,7 +322,8 @@
     #if {"$swalk[state]" == "idle"} {
         #return;
     };
-    #if {"@swalk_bot{}" != "$swalk[bot]" || ("@swalk_bot{}" == "1" && "$bot[paused]" != "1")} {
+    #NOP -- a walk to a bot's start room isn't ended by the bot before it, .stop ends it instead;
+    #if {"$swalk[botstart]" == "" && ("@swalk_bot{}" != "$swalk[bot]" || ("@swalk_bot{}" == "1" && "$bot[paused]" != "1"))} {
         .swalk_stop;
         #return;
     };
@@ -361,6 +421,7 @@
     };
     #if {"$swalk[vnum]" == "$swalk[target]"} {
         #var swalk[state] idle;
+        .swalk_release_bot start;
         #return;
     };
     #if {$swalk[ticks] > $swalk[walk_max]} {

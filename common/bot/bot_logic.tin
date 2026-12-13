@@ -80,6 +80,14 @@
             #return;
         };
     };
+    #NOP -- A start room behind a mob that blocks the way (the Drow Temple guards before the Portal of Evil);
+    #NOP -- is walked to one step at a time, killing the blocker, like go does (common/areas/stepwalk.tin).;
+    #NOP -- The bot start is held until the walk gets there;
+    #if {@swalk_go_needed{$bot[start_vnum]}} {
+        .swalk_back $bot[start_vnum];
+        #delay {0} {.swalk_hold_bot};
+        #return;
+    };
     #map run $bot[start_vnum];
 };
 
@@ -105,6 +113,8 @@
             #NOP -- and a wait for the Midway shuttle on the way (go-midway, the Borg Cubes);
             #if {"$midway[state]" != ""} {.midwayStop {bot start cancelled}};
             #unaction {^You gaze about as the room solidifies};
+            #NOP -- and a step walk to the start room;
+            #if {"$swalk[botstart]" != ""} {.swalk_stop};
             #unalias {.stop};
             #echo {Bot start cancelled.};
         };

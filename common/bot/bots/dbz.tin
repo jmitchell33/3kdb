@@ -33,11 +33,17 @@
 #NOP -- The move still starts the map's own ride (common/map/rides.tin), which waits for the same landing line.;
 #NOP -- Only one action runs on a line, so the landing here finishes that ride too, then unpauses.;
 #NOP -- The room you get out in then starts the next step.;
+#NOP -- dbz_riding is 1 while the bot is on its own ride. A taxi or boat taken by a morgue or donate trip, or a;
+#NOP -- go, lands with the same line, and then only the map's ride is finished, the bot stays paused.;
+#var dbz_riding 0;
+
 #alias {.dbzRide} {
     .pause;
+    #var dbz_riding 1;
     #send {%1};
     #delay {dbz_ride} {
         #echo {<fab>DBZ: the %1 never arrived, carrying on.<088>};
+        #var dbz_riding 0;
         .unpause;
         ..;
     } {40};
@@ -46,12 +52,16 @@
 #NOP -- After landing the room is sometimes never read (no prompt follows it), so the bot would wait there.;
 #NOP -- If it still hasn't been read 1.5 seconds later, one glance reads it again.;
 #alias {.dbzLanded} {
-    #undelay {dbz_ride};
     #if {@ride_waiting{}} {
         .ride_arrived;
     } {
         #map goto %1;
     };
+    #if {"$dbz_riding" != "1"} {
+        #return;
+    };
+    #var dbz_riding 0;
+    #undelay {dbz_ride};
     #var room[updated] 0;
     .unpause;
     #delay {dbz_kick} {

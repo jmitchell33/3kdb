@@ -6631,7 +6631,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Alien Ship](#alienship) | 92 to 69k | 16 : Neutral 1 : Good |  |  |
 | [Alien/Alpha](#alienalpha) | 92 to 69k |  |  |  |
 | [Alpha Team and Alien Ship 2.0](#alphateamandalienship20) | 48k to 92M |  |  |  |
-| [Antimammonist Vault](#antimammonistvault) | 43k to 328k | Neutral |  |  |
+| [Antimammonist Vault](#antimammonistvault) | 43k to 328k | Neutral |  | antimammonist |
 | [Atlanta](#atlanta) | 71 to 86k |  |  |  |
 | [Aurora Missile Base](#auroramissilebase) | 347 to 14k | Good |  |  |
 | [Bandit Camp](#banditcamp) | 5k to 8k | 3 - Neutral |  |  |
@@ -6872,6 +6872,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 38
 - **Getting there:** enter, u, 4n, d, 6n, path
 - **Getting back:** path, 6s, u, 4s, d, out
+- **Bots:** `antimammonist`
 
 <a id="atlanta"></a>
 ### Atlanta

@@ -185,6 +185,8 @@
 #alias {.kg_fetch} {
     #foreach {*kg[queue][]} {kg_k} {
         #var kg_id {$kg_items[$kg_k]};
+        #NOP -- Remembered for the "You have no" and "There is no" replies below;
+        #var {kg[asked][$kg_id]} {{key}{$kg_k}{where}{$kg[queue][$kg_k]}};
         #if {"$kg[queue][$kg_k]" == "pocket"} {
             .kg_send {get $kg_id from deep pocket};
         };
@@ -200,7 +202,44 @@
         .kg_send {keep $kg_id};
     };
     #var kg[queue] {};
+    #delay {kg_asked} {#var kg[asked] {}} {15};
 };
+
+#NOP -- @kgShort{name}: the last word of a name, which is what most items answer to;
+#function {kgShort} {
+    #var result {};
+    #regex {%0} {{(\S+)\s*$}} {
+        #var result {&2};
+    };
+};
+
+#NOP -- The game doesn't know every item by its whole name. A metallic plasma pistol only answers to pistol,;
+#NOP -- so its keep gets "You have no metallic plasma pistol." back. Then the last word is tried and saved;
+#NOP -- as the item's name, so the next fetch uses it straight away;
+#action {^You have no %*.$} {
+    #if {!&kg[asked][%1]} {
+        #return;
+    };
+    #var kg_k {$kg[asked][%1][key]};
+    #var kg_w {$kg[asked][%1][where]};
+    #unvar {kg[asked][%1]};
+    #var kg_short {@kgShort{%1}};
+    #if {"$kg_short" == "" || "$kg_short" == "%1" || !&kg_items[$kg_k]} {
+        #return;
+    };
+    #var {kg_items[$kg_k]} {$kg_short};
+    #delay {kg_save} {.kg_save} {5};
+    #var {kg[queue][$kg_k]} {$kg_w};
+    #echo {<ceb>Keep guard:<088> the game doesn't know %1, trying $kg_short.};
+    .kg_fetch;
+} {8};
+
+#NOP -- A fetch tries every bag, so the bags without the item are hidden;
+#action {^There is no %* in the bag %d.$} {
+    #if {&kg[asked][%1]} {
+        #line gag;
+    };
+} {8};
 
 #class {char_keepguard} {close};
 
