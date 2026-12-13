@@ -239,6 +239,11 @@
     {
         #var result 1;
     };
+    #NOP -- Some areas answer a search with their own line, like You cast a casual glance around the cave but find nothing;
+    #regex {$sraM} {{but|and} find nothing{\.| of}}
+    {
+        #var result 1;
+    };
     #regex {$sraM} {^There is no reason to}
     {
         #var result 1;
@@ -313,11 +318,31 @@
     {
         #var result 1;
     };
+    #NOP -- The mage concentration message, whole or wrapped;
+    #regex {$sraN} {{intonation of powerful magics|your eyes momentarily and the sounds|snuffed and even the smells|inner focus and your concentration}}
+    {
+        #var result 1;
+    };
+    #NOP -- A mob talking, its name can be more than one word;
+    #regex {$sraN} {{^|\s}{The |A |An }%* {tells you|mumbles|whispers|shouts|exclaims|asks}{:|,} }
+    {
+        #var result 1;
+    };
+    #NOP -- Summon and status lines from other scripts;
+    #regex {$sraN} {^-->}
+    {
+        #var result 1;
+    };
+    #NOP -- One of your spells running out;
+    #regex {$sraN} {^Your %* has ended.}
+    {
+        #var result 1;
+    };
     #regex {$sraN} {follows %w into the room}
     {
         #var result 1;
     };
-    #regex {$sraN} {^{\[|\(}%*{reconnects|disconnects|has entered|has left}}
+    #regex {$sraN} {{\[|\(}%*{reconnects|disconnects|has entered|has left}}
     {
         #var result 1;
     };
@@ -369,6 +394,7 @@
     #var sra[count] 0;
     #var sra[capped] 0;
     #var sra[mode] all;
+    #map get roomvnum sra[vnum];
 };
 
 #NOP -- Build the queue for the room: the MIP items first, then the description words;
@@ -437,6 +463,14 @@
     {
         #return;
     };
+    #NOP -- Walking away mid search would search the next room with the old room's words, so stop;
+    #map get roomvnum sraV;
+    #if {"$sra[vnum]" != "" && "$sraV" != "$sra[vnum]"}
+    {
+        .sraEcho {<faa>You left the room, search stopped.<088>};
+        .sraDone;
+        #return;
+    };
     #if {&sra[queue][] == 0} {
         .sraDone;
         #return;
@@ -468,7 +502,8 @@
         #var sra[said][$sraW] {$sra[answer]};
         #local sraShort {$sra[answer]};
         #format sraShort {%.90s} {$sraShort};
-        #echo {<ceb>sra<088> <128>HIT<088>  <fff>$sraTag<088> $sraShort};
+        #NOP -- showme, not echo, since game text can hold a % that echo reads as a format code;
+        #showme {<ceb>sra<088> <128>HIT<088>  <fff>$sraTag<088> $sraShort};
         #NOP -- the words of an answer are searched too, one level deeper;
         #if {$sra[depth][$sraW] < $sra[maxdepth]} {
             #math sraD {$sra[depth][$sraW] + 1};
@@ -501,7 +536,7 @@
     } {
         #list sra[misses] add {$sraW};
         #if {"$sra[from][$sraW]" == "item"} {
-            #echo {<ceb>sra<088> <aaa>  -   $sraTag nothing<088>};
+            #echo {<ceb>sra<088> <ddd>  -   $sraTag nothing<088>};
         };
     };
     #if {$sra[count] % 10 == 0 && $sraLeft > 0} {
@@ -534,7 +569,7 @@
             } {
                 #var sraWhere {in $sra[from][$sraW]};
             };
-            #echo {<128>$sraTag<088> <aaa>($sraWhere)<088>};
+            #echo {<128>$sraTag<088> <ddd>($sraWhere)<088>};
             #var sraText {$sra[said][$sraW]};
             .sraWrap;
         };
@@ -544,7 +579,7 @@
     #if {&sra[leads][] > 0} {
         #echo {<ceb>-- Leads (something to try) ----------------------------------------<088>};
         #foreach {$sra[leads][%*]} {sraI} {
-            #echo {    $sraI};
+            #showme {    $sraI};
         };
     };
     #if {&sra[misses][] > 0} {
@@ -554,7 +589,7 @@
         };
         #echo {<ceb>-- Nothing there ---------------------------------------------------<088>};
         #var sraText {$sraOut};
-        #var sraColor {<aaa>};
+        #var sraColor {<ddd>};
         .sraWrap;
         #var sraColor {};
         #unvar sraOut;
@@ -570,7 +605,7 @@
     #foreach {$sraWords[%*]} {sraWd} {
         #format sraLen {%L} {$sraLine2 $sraWd};
         #if {$sraLen > 76 && "$sraLine2" != ""} {
-            #echo {    $sraColor$sraLine2<088>};
+            #showme {    $sraColor$sraLine2<088>};
             #var sraLine2 {$sraWd};
         } {
             #if {"$sraLine2" == ""} {
@@ -581,7 +616,7 @@
         };
     };
     #if {"$sraLine2" != ""} {
-        #echo {    $sraColor$sraLine2<088>};
+        #showme {    $sraColor$sraLine2<088>};
     };
     #unvar sraWords;
     #unvar sraLine2;

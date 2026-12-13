@@ -123,7 +123,7 @@
                 #if {@swalk_go_needed{$speedruns_vnum[$tmpItem]}} {
                     .swalk_back $speedruns_vnum[$tmpItem];
                 } {
-                    #map run $speedruns_vnum[$tmpItem];
+                    .map_run $speedruns_vnum[$tmpItem];
                 };
 			};
 		};
@@ -164,11 +164,68 @@
     };
     #if {"$run_to_avoid" == "1"} {
         #map at {%1} {#map roomflag avoid off};
-        #map run {%1};
+        .map_run {%1};
         #map at {%1} {#map roomflag avoid on};
     } {
-        #map run {%1};
+        .map_run {%1};
     };
+};
+
+#NOP -- Avoid rooms a walk may still cross when there is no other way to where it is going. Each one stays;
+#NOP -- flagged avoid, so a walk with another route never uses it. 4305 is the sandy beach to the Taslen ship dock.;
+#var map_pass_avoid {4305};
+
+#NOP -- .map_pass_lift and .map_pass_back: lift the avoid flag on the map_pass_avoid rooms and put it back;
+#alias {.map_pass_lift} {
+    #list map_pass_lifted clear;
+    #foreach {$map_pass_avoid} {map_pass_v} {
+        #var map_pass_flag 0;
+        #map at {$map_pass_v} {#map roomflag avoid get map_pass_flag};
+        #if {"$map_pass_flag" == "1"} {
+            #map at {$map_pass_v} {#map roomflag avoid off};
+            #list map_pass_lifted add {$map_pass_v};
+        };
+    };
+};
+
+#alias {.map_pass_back} {
+    #foreach {$map_pass_lifted[%*]} {map_pass_v} {
+        #map at {$map_pass_v} {#map roomflag avoid on};
+    };
+    #list map_pass_lifted clear;
+};
+
+#NOP -- .map_path_len <vnum>: sets map_path_len to the steps of the map path there, 0 for none. Like .map_run it;
+#NOP -- tries once more with the map_pass_avoid rooms let through. The bot start uses it to check for a way;
+#alias {.map_path_len} {
+    #line quiet {#path destroy};
+    #line quiet {#map find {%1}};
+    #path get length map_path_len;
+    #line quiet {#path destroy};
+    #if {$map_path_len == 0} {
+        .map_pass_lift;
+        #line quiet {#map find {%1}};
+        #path get length map_path_len;
+        #line quiet {#path destroy};
+        .map_pass_back;
+    };
+};
+
+#NOP -- .map_run <vnum>: a map run, and when the map finds no path, one more try with the map_pass_avoid rooms;
+#NOP -- let through. The path is worked out at once, so their avoid flags go back on straight after;
+#alias {.map_run} {
+    #line quiet {#path destroy};
+    #line quiet {#map find {%1}};
+    #path get length map_run_len;
+    #line quiet {#path destroy};
+    #map get roomvnum map_run_here;
+    #if {$map_run_len > 0 || "$map_run_here" == "%1"} {
+        #map run {%1};
+        #return;
+    };
+    .map_pass_lift;
+    #map run {%1};
+    .map_pass_back;
 };
 
 #NOP -- A mob can block a speedwalk into the Catacombs or Doriendor Corishev, so those walks are in;
@@ -272,6 +329,16 @@
 }
 
 /* Transports */
+#NOP Aruwin's Windmill;
+#NOP -- The tower door's latch is broken, so the way in is down through the barn's trapdoor on the rope.;
+#NOP -- The rope has to be hooked to yourself by name, so the map's d exit from the Far-End of Barn runs this;
+#alias {.windmill_down} {
+    untie rope;
+    open trapdoor;
+    hook $user;
+    lower $user;
+};
+
 #NOP Abyss;
 #action {-R-_Abyssmal Portal (s,portal)} {#map goto 5159} {1};
 
@@ -348,6 +415,17 @@
 #action {^on the snow calls to you, and you dread another day at school.} {#map goto 23824}
 #action {^and eagerly await the freedom of the afternoon.} {#map goto 23814}
 
+#NOP Chaos Museum;
+#NOP -- The wheel of death throws you into one of four rooms at random, so findhere puts the map in the right one;
+#NOP -- The museum bot spins again when the wheel does not move you, so a move clears its retry;
+#action {^Your very essence is ripped out of space and time!$} {
+	#delay {museum_wheel} {findhere} {1};
+	#if {&{museum_spins}} {
+		#var {museum_spins} {0};
+		#undelay {museum_respin}
+	}
+} {2}
+
 #NOP Chaos TV;
 #action {AREA NAME: Simpsons [Doh]} {
 	#if {"$area" != "Simpsons"} {
@@ -386,6 +464,14 @@
 	.tv_out_back
 }
 #action {^As you enter the vortex you fall out of the TV back into CHAOS!} {
+	.tv_out_back
+}
+#NOP -- The HUGE refrigerator roams like the TV. The fridge ride catches the way in (priority 3), this is for opening it by hand;
+#action {^You open the huge refrigerator and step inside.} {
+	#map goto 34388
+} {5}
+#NOP -- Leave from inside the refrigerator lands wherever it has roamed to, so .tv_out_back finds the room;
+#action {^You leave the cold confines of the refrigerator} {
 	.tv_out_back
 }
 
@@ -566,6 +652,15 @@
     .swalk_blocked {agent};
 } {2};
 
+#NOP Isle of Bones: climbing down the crack in the cliff top shows no room, so glance to get it, walks and bots wait for one;
+#action {^You carefully work your way down the crack.$} {#send {glance}} {2};
+#NOP Isle of Bones: the skeletal guards in the cave stop the way east to the treasure room until they are dead;
+#action {^The guard will not let you pass.$}
+{
+    mapUndo;
+    .swalk_blocked {guard};
+} {2};
+
 #NOP Alfonzo's Nightmare: the laughing students in the School Dream stop the way west until they are dead;
 #action {^The students aren't going to let you go that way!$}
 {
@@ -631,12 +726,53 @@
 	}
 };
 
+#NOP Hobgoblin Cave;
+#NOP -- Two hobgoblins jump out at the cave entrance and keep you out until they are dead;
+#action {^Two grotesque creatures leap out from the cave opening!$} {
+	mapUndo;
+	.swalk_blocked {hobgoblin}
+} {2}
+#NOP -- The hobgoblins in the last cave room grab you on the way down under the rock slab until they are dead;
+#action {^One of the hobgoblins sees you and grabs you by the scruff of the neck.} {
+	mapUndo;
+	.swalk_blocked {hobgoblin}
+} {2}
+#NOP -- The hobgoblin guards in the guards chamber keep you out of the arcane chamber until they are dead;
+#action {^A hobgoblin guard grins at you and shoves you back.$} {
+	mapUndo;
+	.swalk_blocked {hobgoblin}
+} {2}
+#NOP -- Leaping onto the shallow patch of water in the reservoir and back to shore shows no room, so glance to get it, walks and bots wait for one;
+#action {^You leap across to the shallow patch of water.$} {#send {glance}} {2};
+#action {^You leap over the water back to shore.$} {#send {glance}} {2};
+#NOP -- Climbing back up from under the rock slab shows no room either;
+#action {^You climb up through the hole.$} {#send {glance}} {2};
+#NOP -- Up from the last cave room only climbs the walls and leaves you where you are;
+#action {^You climb the walls.$} {mapUndo} {2};
+
 #NOP Erratio Forest;
-#action {^You squeeze your way into the Erratio forest.$} {#map goto 34133} {2};
+#NOP -- The forest roams like the TV. The erratio ride catches the way in (priority 3), this is for going in by hand;
+#action {^You squeeze your way into the Erratio forest.$} {#map goto 34133} {5};
+#NOP -- Enter gap comes out wherever the forest has roamed to, so .tv_out_back finds the room;
+#action {^You push through the small gap, emerging somewhere totally different.$} {.tv_out_back} {2};
 
 #NOP Lost City;
 #action {^With a final THUD, you fly out into a pile of metal!} {#map goto 24299}
 #action {^With a bit of difficulty you make your way back up the shaft} {#map goto 24297}
+#NOP -- Lee stops the way northeast to Sung's alcove until he is dead;
+#action {^Lee laughs at you and blocks your path.$}
+{
+    mapUndo;
+    .swalk_blocked {lee};
+} {2};
+
+#NOP Mortimer's Church;
+#NOP -- The mutated lizard man in the church entrance pushes you back from the aisles until he is dead;
+#action {^The lizard man roughly pushes you back.$}
+{
+    mapUndo;
+    .swalk_blocked {lizard};
+} {2};
 
 #NOP The Lost Village of Willothorn;
 #action {^You swim for your life for the surface and end up back where} {#map goto 14087}
@@ -1018,6 +1154,9 @@
 		mapUndo
 	}
 };
+#NOP -- A closed or locked door in the way, the move never happened, so the map goes back too;
+#action {^Ouch!  You just walked into a closed door.} {mapUndo} {2};
+#action {^A closed door blocks your way.$} {mapUndo} {2};
 #NOP -- The blood pool in the Temple of Drackonus says this for a way it has no exit;
 #action {^Maybe you should swim in that direction.} {
 	#if {$mapstatic} {
@@ -1052,6 +1191,15 @@
 #NOP Abbey;
 #action {^A feeling of fear and dread washes over you, preventing you from going} {mapUndo}
 #action {^A feeling of dread washes over you, preventing you from going any further east.} {mapUndo}
+
+#NOP Black Case;
+#NOP -- The manuscript in the lounge only lets you in once you are ready for it, so a refused try puts the map back;
+#action {^You're not ready to face the manuscript.$} {mapUndo} {2};
+
+#NOP The Green Lion;
+#NOP -- The crawls in the cave only let small players through, so a refused squeeze puts the map back;
+#action {^You try to squeeze through the hole, but your shoulders are just too$} {mapUndo} {2};
+#action {^You climb your way upwards within the crack, but it begins to widen out$} {mapUndo} {2};
 
 #NOP Body Mansion;
 #action {^You bump into a locked door.} {mapUndo}

@@ -19,10 +19,11 @@
 #NOP -- To add one, add it here and set the boarding exit's command on the map to .ride <name>, for;
 #NOP -- example #map at 605 {#map exit {enter truck} command {.ride alpha_jeep}}, then mapsave.;
 #NOP -- The ferry_ rides are the Wayhaven Dock ferries, out with charter <place> and back with board ferry.;
+#NOP -- The taslen_ship rides are the old sailing ship between the forest dock and the Taslen desert dock.;
 #NOP -- A ride that only comes now and then has dock, a word in the name of the craft when it is in the room.;
 #NOP -- The walk then glances every few seconds and boards once it is docked.;
 #NOP -- A ride with out sends that command when it arrives, before the rest of the walk.;
-#NOP -- The tv rides find the roaming Chaos TV, see common/areas/chaos_tv.tin.;
+#NOP -- The tv rides find the roaming Chaos TV, the fridge rides the HUGE refrigerator and the erratio rides the Erratio Forest, see common/areas/chaos_tv.tin.;
 #var ride_info {
     {rloft_mist}{{board}{enter mist}{arrive}{You find yourself }{room}{4315}{wait}{120}{appear}{Something shimmers into view.}{kill}{nightmare}{dead}{dealt the killing blow to Nightmare.}{after}{in}}
     {glacier_climb}{{board}{climb glacier}{arrive}{You finally reach the top}{room}{37224}{wait}{60}}
@@ -55,6 +56,8 @@
     {rloft_coach_back}{{board}{say return}{arrive}{You then step out of the coach and find yourself back}{room}{4631}{wait}{150}}
     {rloft_cart_down}{{board}{enter cart}{arrive}{Slowly the mechanism grinds to a halt}{room}{34750}{wait}{60}}
     {rloft_cart_up}{{board}{enter cart}{arrive}{Slowly the mechanism grinds to a halt}{room}{34749}{wait}{60}}
+    {taslen_ship}{{board}{.ship_board}{arrive}{Ship: docked at the far side.}{room}{24674}{leave}{gangplank}{land}{26740}{wait}{600}}
+    {taslen_ship_back}{{board}{.ship_board}{arrive}{Ship: docked at the far side.}{room}{24674}{leave}{gangplank}{land}{4306}{wait}{600}}
     {florin_ship}{{board}{board}{arrive}{At last, the Cliffs of Insanity tower above you!}{room}{23763}{wait}{150}}
     {florin_back}{{board}{board}{arrive}{At last, the shore of Florin!}{room}{23737}{wait}{150}}
     {temple_past}{{board}{portal}{arrive}{You open your eyes and... everything has changed!}{room}{24444}{wait}{60}}
@@ -70,9 +73,17 @@
     {cytel_earth}{{board}{board shuttle}{arrive}{The captain announces: Welcome to The Cytel Corporation Earth base.}{room}{22759}{wait}{120}{leave}{exit}{land}{22758}}
     {tv1}{{board}{.tv_enter 1}{arrive}{You feel your matter being erased and redrawn less realistically}{room}{28835}{wait}{600}}
     {tv3}{{board}{.tv_enter 3}{arrive}{You feel your matter being erased and redrawn less realistically}{room}{29055}{wait}{600}}
+    {fridge}{{board}{.fridge_enter}{arrive}{You open the huge refrigerator and step inside.}{room}{34388}{wait}{600}}
+    {fridge_out}{{board}{.tv_out leave}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
+    {erratio}{{board}{.erratio_enter}{arrive}{You squeeze your way into the Erratio forest.}{room}{34133}{wait}{600}}
+    {erratio_out}{{board}{.tv_out enter gap}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
     {dbz_taxi_out}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down into a clearing.}{room}{28943}{wait}{60}}
     {dbz_taxi_in}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down onto the landing pad.}{room}{28941}{wait}{60}}
     {dbz_boat_island}{{board}{boat}{arrive}{Finally, you pull up to the dock.}{room}{28999}{wait}{60}}
+    {bones_boat}{{board}{row boat}{arrive}{You land the boat on a small island beach}{room}{36629}{wait}{90}}
+    {lc_shaft_down}{{board}{enter shaft}{arrive}{With a final THUD, you fly out into a pile of metal!}{room}{24299}{wait}{60}}
+    {lc_shaft_up}{{board}{climb shaft}{arrive}{With a bit of difficulty you make your way back up the shaft}{room}{24297}{wait}{60}}
+    {bones_boat_back}{{board}{row boat}{arrive}{You land the boat on a small protected mainland beach}{room}{25843}{wait}{90}}
     {dbz_boat_back}{{board}{boat}{arrive}{Finally, you arrive at the shore.}{room}{28997}{wait}{60}}
     {tv_out}{{board}{.tv_out enter door}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
     {tv_out_vortex}{{board}{.tv_out enter vortex}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
@@ -257,5 +268,35 @@
     #undelay {ride_timeout};
     .ride_giveup;
 };
+
+#NOP -- .ship_board: boards the old ship to Taslen. When it is out at sea the board is sent again once it docks here.;
+#NOP -- The ship stops at both docks with the same line, so the ride only counts the first stop after you are on board.;
+#alias {.ship_board} {
+    #var ship_on 0;
+    #send {board ship};
+};
+
+#action {^You board the old ship.$} {
+    #var ship_on 1;
+} {2};
+
+#action {^{You would end up in the sea as there is no ship to board|There is no ship here to board}.$} {
+    #var ship_on 0;
+} {2};
+
+#action {^The ship pulls to a stop and the gangplank} {
+    #if {"$ride[state]" != "wait"} {
+        #return;
+    };
+    #regex {$ride[name]} {^taslen_ship} {
+        #if {"$ship_on" == "1"} {
+            #var ship_on 0;
+            #showme {Ship: docked at the far side.};
+        };
+        #else {
+            #send {board ship};
+        };
+    };
+} {2};
 
 #class {map_rides} {close};

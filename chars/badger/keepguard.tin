@@ -248,6 +248,25 @@
     };
 } {8};
 
+#NOP -- A put all that tries to put one bag in another only happens when the bags lost their keep, like a thief;
+#NOP -- in the Lost City unkeeping everything. Keep the bags at once, then an i keeps every other listed item again.;
+#NOP -- The delay stops a whole bagging burst from sending it more than once.;
+#action {^You can't when there are things in the bag.$} {
+    #if {"$kg[on]" != "1"} {
+        #return;
+    };
+    #if {&{kg_rekeep_wait}} {
+        #return;
+    };
+    #var kg_rekeep_wait 1;
+    #echo {<faa>Keep guard:<088> the bags lost their keep, keeping them and everything on the list again.};
+    #send {keep all bag};
+    #delay {kg_rekeep} {
+        #unvar kg_rekeep_wait;
+        i;
+    } {3};
+} {8};
+
 #class {char_keepguard} {close};
 
 #NOP -- The saved list, read once at load;

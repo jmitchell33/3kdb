@@ -65,9 +65,9 @@
     #NOP -- With no path to the start room the bot would start wherever you are, so the start is cancelled.;
     #NOP -- In a bot cycle the next bot starts instead, so the cycle never stalls on it.;
     #if {"$bot_here_vnum" != "$bot[start_vnum]"} {
-        #map find {$bot[start_vnum]};
-        #path get length bot_path_len;
-        #path destroy;
+        #NOP -- .map_path_len (modules/map/maphelper.tin) also finds a way across the map_pass_avoid rooms;
+        .map_path_len {$bot[start_vnum]};
+        #var bot_path_len $map_path_len;
         #if {"$bot_path_len" == "0"} {
             #echo {<faa>Bot: no map path to $bot[alias]'s start room $bot[start_vnum], so it isn't started.<088>};
             #delay {bot_start_hold} {
@@ -88,7 +88,7 @@
         #delay {0} {.swalk_hold_bot};
         #return;
     };
-    #map run $bot[start_vnum];
+    .map_run $bot[start_vnum];
 };
 
 #alias {+%1} {

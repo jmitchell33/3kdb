@@ -23,7 +23,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [11 Melville Terrace](#11melvilleterrace) | 385 to 7k |  |  |  |
 | [3Kraft](#3kraft) | 35 to 269k |  |  |  |
 | [3Kraft Castle](#3kraftcastle) | 30k to 4.5M |  |  |  |
-| [A Gigantic Bedroom](#giganticbedroom) | 392 to 27k |  |  |  |
+| [A Gigantic Bedroom](#giganticbedroom) | 392 to 27k |  |  | bedroom |
 | [A Spectral Warehouse](#spectralwarehouse) | 8k to 9k |  |  |  |
 | [Alfonzo's Nightmare](#alfonzosnightmare) | 22 to 2k |  |  |  |
 | [Alphabet Land](#alphabetland) | 92 to 5M | Neutral | yes | alphabet |
@@ -58,7 +58,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Chaos Cinemaplex](#chaoscinemaplex) | 951 to 44k |  |  |  |
 | [Chaos Laundry](#chaoslaundry) | 8k to 27k | Neutral (1) Evil (2) Repulsive and loathsome (1) |  |  |
 | [Chaos Mall](#chaosmall) | 149 to 1.9M\* |  |  |  |
-| [Chaos Museum](#chaosmuseum) | 3k to 31k |  |  |  |
+| [Chaos Museum](#chaosmuseum) | 3k to 31k |  |  | museum |
 | [Chaos Shop](#chaosshop) |  |  |  |  |
 | [Chaotic Forest](#chaoticforest) | 92 to 758 | Evil |  |  |
 | [Chaotic Sewers](#chaoticsewers) | 6k to 77k |  |  | sewers |
@@ -70,7 +70,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [CowVille](#cowville) | 7k to 375k | Neutral Good Evil |  | cowville, cowville-arena |
 | [CowVille Moofia](#cowvillemoofia) | 17k to 74k | Evil |  |  |
 | [Crydee](#crydee) | 78 to 14k |  |  |  |
-| [Da Freezer!](#dafreezer) | 23k to 39k |  |  |  |
+| [Da Freezer!](#dafreezer) | 23k to 39k |  |  | freezer |
 | [Darkmoore](#darkmoore) | 34 to 188k |  |  |  |
 | [Darkmoore Mansion](#darkmooremansion) | 502 to 49k |  |  |  |
 | [Dayln's Mind](#daylnsmind) | 9k to 96k | 1 - Repulsive and loathsome 1 - Honorable 12 - Evil |  |  |
@@ -87,7 +87,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Dundee Poachers](#dundeepoachers) | 751k to 16.8M | Neutral |  | dundee8, dundee63, dundee64, dundee65, dundee73, dundee83, dundee87, dundee1, dundee2, dundee12, dundee3, dundee13, dundee4, dundee14, dundee5, dundee6, dundee7, dundee15, dundee16, dundee17, dundee18 |
 | [Easter Bunny Academy](#easterbunnyacademy) | 373 to 41k |  |  |  |
 | [Einstein's Cottage](#einsteinscottage) | 13k to 241k |  |  |  |
-| [Electric Cave](#electriccave) | 31k to 34k | Evil |  |  |
+| [Electric Cave](#electriccave) | 31k to 34k | Evil |  | electriccave |
 | [Enchanted Jungle](#enchantedjungle) | 16k to 51k | Good - 1 Neutral - 16 Evil - 2 |  |  |
 | [Epcot](#epcot) | 92 to 2k |  |  |  |
 | [Erratio Forest](#erratioforest) |  |  |  |  |
@@ -118,7 +118,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Hotel Transylvania](#hoteltransylvania) | 34 to 616M | Neutral | yes | hoteltrans, hoteltrans2, hoteltrans3 |
 | [House of Trix](#houseoftrix) | 10k to 19k |  |  |  |
 | [Humpty Dumpty](#humptydumpty) | 34 to 51k |  |  | humpty |
-| [Hyperfunkzone](#hyperfunkzone) | 373 to 10k |  |  |  |
+| [Hyperfunkzone](#hyperfunkzone) | 373 to 10k |  |  | hyperfunk |
 | [Hyperfunkzone 2.0](#hyperfunkzone20) | 58k to 182k |  |  | hyperfunk2 |
 | [Ice Fishing](#icefishing) | 4k to 12k |  |  |  |
 | [Illuminati Pyramid](#illuminatipyramid) | 15k to 97k |  |  |  |
@@ -287,6 +287,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Getting there:** enter, 3e, n, e
 - **Getting back:** w, s, 3w, vortex
 - **Note:** A very exciting area for a low-level character to explore. Many hidden enemies that jump out when you search things, and several fun pieces of equipment. Find all the pieces of Mr. Potato Head and attach them to his body to receive the Potato Sword. Be careful of the no-port trap room though.
+- **Trap:** enter hole beside the dresser drops you under a lego piece with no way out (no-port), the map avoids it.
+- **Bot mobs:** Centipede
+- **Bots:** `bedroom`
 
 <a id="spectralwarehouse"></a>
 ### A Spectral Warehouse
@@ -680,6 +683,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 8
 - **Getting there:** enter, 3e, 2n, w
 - **Getting back:** e, 2s, 3w, vortex
+- **Wheel of death:** spin wheel in the back room throws you into Fear, Death, The Black Lodge or the Grey Walled Prison Cell at random, reality comes back. Some spins give money or take a bite of your soul instead, and after a few spins the wheel is spent until the area resets.
+- **Bot mobs:** Lesser Fear, Minor Death, A lost, scared, insane, and hungry adventurer
+- **Bots:** `museum`
 
 <a id="chaosshop"></a>
 ### Chaos Shop
@@ -832,6 +838,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 11
 - **Getting there:** enter - Locate the roaming 'A HUGE Refrigerator' - open refrigerator, w, jump, 2s, jump, e, kill lightbulb 27k : Lightbulb enter socket
 - **Getting back:** d, w, jump, 2n, jump, e, leave - you'll be dropped off in a random spot in Chaos.
+- **Bot mobs:** Ice Cube Leader, Ice cube commando, An ice cube, Popsicle
+- **Bots:** `freezer`
 
 <a id="darkmoore"></a>
 ### Darkmoore
@@ -1032,6 +1040,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Getting there:** enter, 3w, 3n
 - **Getting back:** d, cave, 3s, 3e, vortex
 - **Note:** A relatively small area that mudders frequently travel into, simply by accident. You'll encounter one mob in the area, Shindrak the Barbarian. Upon his defeat, you can acquire a helmet, shield, or sword. This area is also an entry point for Otyugh Cave and Linux Fair if you 'squeeze through stalagmites'.
+- **Bot mobs:** Shindrak the Barbarian
+- **Bots:** `electriccave`
 
 <a id="enchantedjungle"></a>
 ### Enchanted Jungle
@@ -1401,6 +1411,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 49
 - **Getting there:** enter, n, enter fog
 - **Getting back:** 4s, 10e, defunkt (spits you out somewhere in chaos)
+- **Bot mobs:** Funk on the Move, funkmonk, A purple splotted four legged bush, A wadded up lump of pure funk, A dark blotch of nofunk
+- **Bots:** `hyperfunk`
 
 <a id="hyperfunkzone20"></a>
 ### Hyperfunkzone 2.0
@@ -2538,6 +2550,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 32
 - **Getting there:** enter. Locate the roaming 'Erratio Forest'. enter forest, 2sw, s, enter inn
 - **Getting back:** leave, 2se, enter gap (gets you back to where the forest randomly is inside Chaos)
+- **Speedrun:** `go tabardinn` finds the roaming Erratio Forest around Chaos and walks to the inn. Enter gap inside the forest comes out wherever it has roamed, and `go` walks back from there.
+- **Tales:** buy ale for a pilgrim (50 coins), buy and drink one yourself, then listen to them. Each tale puts you in its story, act it out from the room descriptions.
 
 <a id="tencommandments"></a>
 ### The Ten Commandments
@@ -2823,7 +2837,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ant Hole](#anthole) | 20k to 177k |  |  | crystals1, crystals4, crystals-all, ants, big_pedes |
 | [Arcanarton](#arcanarton) | 204 to 49k |  |  |  |
 | [Around the Town of Angelo](#aroundthetownofangelo) |  |  |  |  |
-| [Aruwin's Windmill](#aruwinswindmill) | 81 to 389 |  |  |  |
+| [Aruwin's Windmill](#aruwinswindmill) | 81 to 389 |  |  | windmill |
 | [Askar's Aviary](#askarsaviary) | 3k to 59k |  |  |  |
 | [Askar's Manor](#askarsmanor) | 43 to 150k |  |  |  |
 | [Attrition](#attrition) | 34 to 373 |  |  |  |
@@ -2832,7 +2846,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Azral's Tower](#azralstower) | 30k to 32k |  |  |  |
 | [Azziruth's Lair](#azziruthslair) | 574k to 599k |  |  |  |
 | [Balooga Falls](#baloogafalls) | 43 to 3.5M |  |  |  |
-| [Balur's Cave](#balurscave) | 8k to 33k |  |  |  |
+| [Balur's Cave](#balurscave) | 8k to 33k |  |  | balur |
 | [Bandit Hut](#bandithut) | 280 to 26k |  |  |  |
 | [Banshee's Lair](#bansheeslair) | 35 to 152M |  | yes | banshees, banshees12, banshees2, banshees13 |
 | [Banyan Tree](#banyantree) | 17k to 59k |  |  |  |
@@ -2868,7 +2882,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Demon Summoners](#demonsummoners) | 9k to 74k |  |  |  |
 | [Der'Thalas](#derthalas) | 9k to 3.7M |  |  | derthalas, derthalas-easy |
 | [Desert Keep](#desertkeep) | 11k to 42k |  |  |  |
-| [Desert Nomad Village](#desertnomadvillage) | 18k to 48k |  |  |  |
+| [Desert Nomad Village](#desertnomadvillage) | 18k to 48k |  |  | nomads |
 | [Desert Palace](#desertpalace) | 8k to 73k | 2 - Evil 4 - Neutral 3 - Good |  |  |
 | [Desert Psionicist Tents](#desertpsionicisttents) | 19k to ? |  |  |  |
 | [Desert Tomb](#deserttomb) | 72k to 154k |  |  |  |
@@ -2918,7 +2932,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Great Well of Crenda](#greatwellofcrenda) | 18k to 24M |  |  |  |
 | [Grindur](#grindur) | 3k to 4k |  |  |  |
 | [Grue Cave](#gruecave) | 5k to 19k |  |  |  |
-| [Guiles Forest](#guilesforest) | 33k to 44k |  |  |  |
+| [Guiles Forest](#guilesforest) | 33k to 44k |  |  | guilesforest |
 | [Guiles Mansion](#guilesmansion) | 32k to 376k |  |  |  |
 | [Hacketoff's Bridge](#hacketoffsbridge) | 184 to 192 |  |  |  |
 | [Hall of Kings](#hallofkings) | 51k to 230k |  |  |  |
@@ -2928,7 +2942,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Heaven](#heaven) | 4k to 175k |  |  | heaven |
 | [Hell](#hell) | 47 to 32M |  |  | hell, hell2 |
 | [Hell](#hell2) | 538k to 10.5M |  |  |  |
-| [Hobgoblin Cave](#hobgoblincave) | 34 to 6k |  |  |  |
+| [Hobgoblin Cave](#hobgoblincave) | 34 to 6k |  |  | hobgoblin |
 | [Hole](#hole) | 80k to 83k |  |  |  |
 | [Houses of the Rich](#housesoftherich) | 3k to 22k |  |  |  |
 | [Hovel](#hovel) | 64k to 68k |  |  |  |
@@ -2939,7 +2953,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Icy Grave](#icygrave) |  |  |  |  |
 | [Island of Tapan](#islandoftapan) | 6k to 462k |  |  |  |
 | [Isle of Ao](#isleofao) | 29k to 181k |  |  |  |
-| [Isle of Bones](#isleofbones) | 3k to 16k |  |  |  |
+| [Isle of Bones](#isleofbones) | 3k to 16k |  |  | isleofbones |
 | [Isle of Equinity](#isleofequinity) | 846 to 64k |  |  |  |
 | [Isle of Kimlark](#isleofkimlark) | 156 to 427k\* |  |  |  |
 | [Isle of Vilanthia](#isleofvilanthia) | 92 to 44k |  |  |  |
@@ -2950,7 +2964,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Karak's Hut](#karakshut) | 86k to 102k |  |  |  |
 | [Katin](#katin) | 180 to 81k |  |  |  |
 | [Kazhir's Hut](#kazhirshut) | 3k to 9k |  |  |  |
-| [Kellen Mausoleum](#kellenmausoleum) | 784 to 7k | 3 : Evil |  |  |
+| [Kellen Mausoleum](#kellenmausoleum) | 784 to 7k | 3 : Evil |  | kellen |
 | [Kelon](#kelon) | 326 to 909 |  |  |  |
 | [Kingdom of Zanros](#kingdomofzanros) | 15k to 42k |  |  |  |
 | [Kourlyn Temple](#kourlyntemple) | 8k to 27k |  |  |  |
@@ -3030,7 +3044,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Serinth](#serinth) | 71 to 40k |  |  |  |
 | [Serinth: The 2nd Dimension](#serinththe2nddimension) | 2k to 568M |  |  | serinth-castle, serinth-castle-easy, serinth-wex, lucanus |
 | [Shadow Dragon Lair](#shadowdragonlair) | 311k to 327k |  |  |  |
-| [Shadow Tree](#shadowtree) | 28k to 35k |  |  |  |
+| [Shadow Tree](#shadowtree) | 28k to 35k |  |  | shadowtree |
 | [Shansabyk's Castle](#shansabykscastle) | 43k to 1.4M |  |  |  |
 | [Shaolin Temple](#shaolintemple) | 3k to 43k | Good Honorable |  |  |
 | [Shop of the Forger](#shopoftheforger) | 418 to 445 |  |  |  |
@@ -3353,6 +3367,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Asheratyluk
 - **Getting there:** portal, 12n, leave, 9n, path
 - **Getting back:** path, n, 10w, portal
+- **Way in to the tower:** the oak door's latch is broken on the barn side. From the Far-End of Barn: untie rope, open trapdoor, hook <your name>, lower <your name> (the map's d does this). Push wall in Grain Storage opens the Wine Cellar. The Master's Chamber door is locked.
+- **Bot mobs:** A journeyman apprentice miller, An apprentice miller
+- **Bots:** `windmill`
 
 <a id="askarsaviary"></a>
 ### Askar's Aviary
@@ -3444,6 +3461,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Askye
 - **Getting there:** portal, 12n, leave, 11n, 5e, n, push pillar, d
 - **Getting back:** u, 2n, 10w, portal
+- **Lower cave:** search table, move lever, d.
+- **Bot mobs:** The ghost of Balur, Master of Stone
+- **Bots:** `balur`
 
 <a id="bandithut"></a>
 ### Bandit Hut
@@ -3827,6 +3847,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Blazen
 - **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 23e, se, 2e
 - **Getting back:** 2w, nw, 23w, board ship ...wait gangplank, 5w, nw, 3w, portal
+- **Speedrun:** `go desertnomads` takes the old ship from the forest dock to Taslen and walks to the village.
+- **Bot mobs:** Nomadic Man, Nomadic Woman, Shepherd, Goat, Artin, Said
+- **Bots:** `nomads`
 
 <a id="desertpalace"></a>
 ### Desert Palace
@@ -4368,6 +4391,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 25
 - **Getting there:** portal, 12n, leave, 11n, 3e, 5n, 9w, nw
 - **Getting back:** se, e, 2s, portal
+- **Bot mobs:** Orcish guard
+- **Bots:** `guilesforest`
 
 <a id="guilesmansion"></a>
 ### Guiles Mansion
@@ -4480,6 +4505,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Quest - #34 Hobgoblin
 - **Getting there:** portal, 12n, leave, 11n, path
 - **Getting back:** out, 2n, 4e, 6n, 7e, portal
+- **Speedrun:** `go hobgoblincave` (the cave entrance). Hobgoblins jump out there, grab you on the way down under the rock slab and guard the arcane chamber until they are dead.
+- **Bot mobs:** Hobgoblin, Hobgoblin mage
+- **Bots:** `hobgoblin`
 
 <a id="hole"></a>
 ### Hole
@@ -4591,6 +4619,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 21
 - **Getting there:** portal, 12n, leave, 7n, 8e, shore, n, row boat
 - **Getting back:** row boat, s, plains, 3n, 18w, portal
+- **Bot mobs:** A Skeletal Guard, An Insane Skeleton
+- **Bots:** `isleofbones`
 
 <a id="isleofequinity"></a>
 ### Isle of Equinity
@@ -4706,6 +4736,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 10
 - **Getting there:** portal, 15e, leave, e, ne, enter
 - **Getting back:** leave, sw, w, enter, 15w, portal
+- **Bot mobs:** A Crimson Edge Scout, A Crimson Edge Thief
+- **Bots:** `kellen`
 
 <a id="kelon"></a>
 ### Kelon
@@ -5633,6 +5665,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, 4ne, 6e, 2se, enter tree
 - **Getting back:** 3n, 5w, portal
 - **Note:** You will need at least 3 light sources to see all rooms within this area. You have taken a right turn from normal reality and have left the prime material plane behind. You can still see the forest where you stumbled into here, but it seems very distant and hazy.
+- **Bot mobs:** Black Mass
+- **Bots:** `shadowtree`
 
 <a id="shansabykscastle"></a>
 ### Shansabyk's Castle
@@ -6672,7 +6706,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Florida Sinkhole](#floridasinkhole) | 435 to 2k | 1 - Good 1 - Neutral |  |  |
 | [Forgotten Sewers](#forgottensewers) | 24k to 2.5M |  |  |  |
 | [Fuzzy Aliens of Mars](#fuzzyaliensofmars) | 384 to 37k | 7- Evil 1 - Good |  |  |
-| [Gas Station](#gasstation) | 92 to 18k | 2 : Evil 1 : Good |  |  |
+| [Gas Station](#gasstation) | 92 to 18k | 2 : Evil 1 : Good |  | gasstation |
 | [GenCorps](#gencorps) | 14k to 166k | Good |  |  |
 | [Genlab](#genlab) | 290 to 60k | Good - 5 Neutral - 33 Evil - 2 |  |  |
 | [Global Merc Training Theatre](#globalmerctrainingtheatre) | 276 to 3428 |  |  |  |
@@ -6691,7 +6725,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Kilton Reserach Inc.](#kiltonreserachinc) | 18k to 724k |  |  |  |
 | [Kord Mutual](#kordmutual) | 104 to 22k |  |  |  |
 | [Last Chance Truck Stop](#lastchancetruckstop) | 15k to 60k | 3 : Evil 1 : Neutral 1 : Good |  |  |
-| [Lost City](#lostcity) | 8k to 156k | 4 - Good 10 - Neutral 13 - Evil |  |  |
+| [Lost City](#lostcity) | 8k to 156k | 4 - Good 10 - Neutral 13 - Evil |  | lostcity |
 | [Luddite Commune](#ludditecommune) | 19k to 26k |  |  |  |
 | [Mantis Swamp](#mantisswamp) | 47k to 62k |  |  |  |
 | [Mantis Swamp 2.0](#mantisswamp20) | 47k to 62k |  |  | mantis2 |
@@ -6705,7 +6739,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Military Bunker](#militarybunker) | 827 to 89k | Neutral Evil |  |  |
 | [Military Camp](#militarycamp) | 3k to 31k |  |  |  |
 | [MK \]\[ Machine](#mkmachine) | 15k to 807k |  |  |  |
-| [Mortimer's Church](#mortimerschurch) | 12k to 17k |  |  |  |
+| [Mortimer's Church](#mortimerschurch) | 12k to 17k |  |  | mortimer |
 | [Mos Eisley Cantina](#moseisleycantina) | 73 to 4k |  |  |  |
 | [Murdock Chicken Plant](#murdockchickenplant) | 373 to 50k |  |  | chicken |
 | [NASTAR](#nastar) | 266 to 61k | 18 : Evil 11 : Neutral 30 : Good |  |  |
@@ -7322,6 +7356,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 4
 - **Getting there:** enter, u, 4n, d, 4n, 5w, se
 - **Getting back:** nw, 5e, 4s, u, 4s, d, out
+- **Bot mobs:** A wandering shroomhead, A gas-station attendant, A mechanic-shaped mound of grease
+- **Bots:** `gasstation`
 
 <a id="gencorps"></a>
 ### GenCorps
@@ -7531,6 +7567,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, n, 3w, 5n, w, 12n, ne
 - **Getting back:** sw, 9e, 17s, u, 4s, d, out
 - **Note:** The enemies in this area roam, even while you're fighting them (which can make combat a bit tricky), and they also may steal your items. In Zed's room, you can find: Cleaning List: J. Binter. Fred Melamud. Eddie Vogle. The rest looks unintelligible. Information missing or incorrect for this area?
+- **Way in:** search rubble in the ruins (north end) to find the hidden door, n, then enter shaft and slide down.
+- **Way out:** climb shaft, then the door locks behind you and needs a key, so it is port (or similar) out.
+- **Warning:** while walking through, something here left every kept item unkept (bags, cooler, freezer, potions) with a forced drop all in the center of the city. The next bagging then put them all in the bags. Check `i` after a visit.
+- **Bot mobs:** Sung, Lee, Gangmember, Dog
+- **Bots:** `lostcity`
 
 <a id="ludditecommune"></a>
 ### Luddite Commune
@@ -7673,6 +7714,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Assassin
 - **Getting there:** enter, u, 3e, d, e, path, 9n, 5e, se
 - **Getting back:** nw, 5w, 9s, path, w, u, 3w, d, out
+- **Secret room:** pull cross at the altar, then enter gap.
+- **Bot mobs:** Lizard Man (mutated)
+- **Bots:** `mortimer`
 
 <a id="moseisleycantina"></a>
 ### Mos Eisley Cantina
