@@ -1,0 +1,126 @@
+#class {damage} {open}
+#showme READING DAMAGE.TIN
+
+#NOP This file assumes you have the numbers VAF and are using mip.tin
+#NOP It will highlight the damage portion of the numbers output and track numbers data
+#show DAMAGE READ
+
+/* Set numbers ansi for tracking */
+
+
+/* Initialize variables */
+#var dmg[rnd][cur] 0
+#var dmg[rnd][tot] 0
+#var dmg[rnd][acc] 0
+#var dmg[max][hit] 0
+#var dmg[max][rnd] 0
+#var dmg[cur][hit] 0
+#var dmg[cur][rnd] 0
+#var dmg[avg][acc] 0
+#var dmg[avg] 0
+#var dmg[tot] 0
+#var dmg[acc] 0
+#var dmg1 0;
+#var dmg2 0;
+#var dmg3 0;
+#var dmg4 0;
+
+
+/* Action to capture dmg msg */
+#act {{^You hit (.*) (\d+) (time|times) for (\d+) damage\.$}} {
+	#NOP Set current hit dmg;
+	#var dmg[cur][hit] %4;
+	
+
+	#NOP Determine if this is an additional dmg msg for the same or different rnd;
+	#if {$dmg[rnd][cur] == $mip[round]} {
+		#NOP Additional dmg msg in same rnd, add to rnd total;
+		#math {dmg[cur][rnd]} {$dmg[cur][rnd] + $dmg[cur][hit]}
+	} {
+		#NOP Current rnd differs from previous round;
+		#NOP Set current rnd to rnd counter from MIP and increment total rnds;
+		#math {dmg[rnd][tot]} {$dmg[rnd][tot] + 1};
+		#math {dmg[rnd][acc]} {$dmg[rnd][acc] + 1};
+		#var dmg[rnd][cur] $mip[round];
+		#var dmg[cur][rnd] $dmg[cur][hit];
+		#math {transpose[count]} ($dmg[rnd][tot] - 1) % 5;
+		#NOP #if {$transpose[count] == 0 && "$char[ourGuild]" == "Juggernaut"} {transpose max};
+	};
+
+	#NOP Determine if max hit;
+	#if {$dmg[cur][hit] > $dmg[max][hit]} {
+		#var dmg[max][hit] $dmg[cur][hit]
+	};
+
+	#NOP Determine max rnd dmg based on previous rnd;
+	#if {$dmg[cur][rnd] > $dmg[max][rnd]} {
+		#var dmg[max][rnd] $dmg[cur][rnd]
+	};
+
+	#NOP Add dmg for current msg to the total;
+	#math {dmg[tot]} {$dmg[tot] + %4};
+	#math {dmg[acc]} {$dmg[acc] + %4};
+
+	#NOP Calculate new average;
+	#math {dmg[avg]} {$dmg[tot]/$dmg[rnd][tot]};
+}
+
+/* Alias to display dmg data */
+#alias {dmg} {
+    #format dmg_Avg {%g} {$cmbt[category][fight][avg]};
+    #format dmg_Total {%M} {$cmbt[category][total][dmg]};
+    #replace dmg_Total {G} {B};
+	#format xp_won {%M} {$fight_xp};
+    #replace xp_won {G} {B};
+	
+	#echo {<128>%-6s %+9s %+9s %+9s} {Rounds} {Average Dmg} {Total Dmg} {Total XP};
+
+	#draw Yellow scroll line 1 1 1 45;
+
+	#nop echo {%+6s %+9s %+9s %+9s %+9s %+9s} {$dmg[rnd][tot]} {$dmg[avg]} {$dmg[max][hit]} {$dmg[max][rnd]} {$dmg[cur][hit]} {$dmg[tot]};
+	#echo {%+6s %+9s %+9s %+9s} {$cmbt[category][total][rnd]} {$dmg_Avg} {$dmg_Total} {$xp_won};
+	
+	#draw Yellow scroll line 1 1 1 45
+}
+
+/* Alias to display dmg data */
+#alias {dmgacc} {
+	#math {dmg[avg][acc]} {$dmg[acc]/$dmg[rnd][acc]};
+	#echo {<128>%-6s %+9s %+9s} {Rounds} {Average} {Total};
+
+	#draw Yellow scroll line 1 1 1 26;
+
+	#echo {%+6s %+9s %+9s} {$dmg[rnd][acc]} {$dmg[avg][acc]} {$dmg[acc]};
+	
+	#draw Yellow scroll line 1 1 1 26
+}
+
+/* Alias to reset damage variables */
+#alias {dmgreset} {
+#var dmg_Avg 0;
+#var dmg_Total 0;
+#var xp_won 0;
+#var dmg[rnd][cur] 0;
+#var dmg[rnd][tot] 0;
+#var dmg[max][hit] 0;
+#var dmg[max][rnd] 0;
+#var dmg[cur][hit] 0;
+#var dmg[cur][rnd] 0;
+#var dmg[avg] 0;
+#var dmg[tot] 0
+}
+
+#NOP -- alias to display dmg data
+#alias {ptdmg} {ptell Rnds: $dmg[rnd][tot] AvgHit: $dmg[avg] MaxHit: $dmg[max][hit] MaxRnd: $dmg[max][rnd] LastHit: $dmg[cur][hit]}
+#alias {ctdmg} {ctell Rnds: $dmg[rnd][tot] AvgHit: $dmg[avg] MaxHit: $dmg[max][hit] MaxRnd: $dmg[max][rnd] LastHit: $dmg[cur][hit]}
+
+#NOP -- reset dmg counter after energy well explodes
+/*#action {The brilliant sphere of energy explodes!} {#delay {2} dmgreset};*/
+
+
+#NOP Check if $currentRoundID is a multiple of 5 plus 1 (offset condition)
+
+
+
+
+#class {damage} {close}
