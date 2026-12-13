@@ -82,7 +82,7 @@
         #return;
     };
     #var kg_k {@kgKey{%1}};
-    #if {&kg_items[$kg_k]} {
+    #if {"$kg_k" != "" && &kg_items[$kg_k]} {
         #unvar {kg_items[$kg_k]};
         #delay {kg_save} {.kg_save} {5};
     };
@@ -142,6 +142,10 @@
             #return;
         };
         #var kg_k {@kgKey{$kg_line}};
+        #NOP -- An empty name would match every item on the list, so it is skipped;
+        #if {"$kg_k" == ""} {
+            #return;
+        };
         #if {&kg_items[$kg_k]} {
             #regex {$kg_k} {{\bbag\b}} {
                 .kg_send {keep all bags};
@@ -162,7 +166,7 @@
         #return;
     };
     #var kg_k {@kgKey{%1}};
-    #if {!&kg_items[$kg_k]} {
+    #if {"$kg_k" == "" || !&kg_items[$kg_k]} {
         #return;
     };
     #var kg_where bag;
@@ -184,6 +188,9 @@
 
 #alias {.kg_fetch} {
     #foreach {*kg[queue][]} {kg_k} {
+        #if {"$kg_k" == ""} {
+            #continue;
+        };
         #var kg_id {$kg_items[$kg_k]};
         #NOP -- Remembered for the "You have no" and "There is no" replies below;
         #var {kg[asked][$kg_id]} {{key}{$kg_k}{where}{$kg[queue][$kg_k]}};
@@ -217,7 +224,7 @@
 #NOP -- so its keep gets "You have no metallic plasma pistol." back. Then the last word is tried and saved;
 #NOP -- as the item's name, so the next fetch uses it straight away;
 #action {^You have no %*.$} {
-    #if {!&kg[asked][%1]} {
+    #if {"%1" == "" || !&kg[asked][%1]} {
         #return;
     };
     #var kg_k {$kg[asked][%1][key]};
