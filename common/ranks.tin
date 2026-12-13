@@ -20,9 +20,10 @@
     };
 };
 
-#NOP -- The game only shows the explorer rank when asked, so the heartbeat sends explorer every 10 minutes;
-#NOP -- out of combat. One typed by hand, or a line from explorers <name>, is read the same way.;
+#NOP -- The game only shows the explorer rank when asked, so the heartbeat sends a hidden explorer every 10;
+#NOP -- minutes out of combat. One typed by hand still shows, and it and explorers <name> are read the same way.;
 #var explorerLastCheck 0;
+#var explorerHide 0;
 
 #alias {_explorer_heartbeat} {
     #if {"$toggles[explorer_rank]" != "1" || $incombat || $idle_flag} {
@@ -33,7 +34,10 @@
         #return;
     };
     #var explorerLastCheck $explorerNow;
+    #var explorerHide 1;
     #send {explorer};
+    #NOP -- In case the reply never comes, stop hiding lines after a few seconds;
+    #delay {explorerHideOff} {#var explorerHide 0} {6};
 };
 
 #NOP -- Saves the rank and posts when it is a better place than the last one seen.;
@@ -47,9 +51,36 @@
     #var my[explorer_rank] $explorerRankNew;
 };
 
+#NOP -- The lines of the explorer reply, hidden for the heartbeat's own check. The blank lines between them are;
+#NOP -- hidden by the blank line action in common/gags/gags.tin.;
+#action {^You have visited %d rooms this login.$} {
+    #if {$explorerHide} {#line gag};
+};
+
+#action {^You have explored:$} {
+    #if {$explorerHide} {#line gag};
+};
+
+#action {^ This login : %d rooms.$} {
+    #if {$explorerHide} {#line gag};
+};
+
 #NOP -- The rank comes with a suffix like 24th, the regex above keeps only the number.;
 #action {^ Lifetime   : %d of %d rooms %*Rank: %S$} {
+    #if {$explorerHide} {#line gag};
     _explorer_rank {%4} {%1};
+};
+
+#action {^ Last time you found a new room: %*$} {
+    #if {$explorerHide} {#line gag};
+};
+
+#NOP -- The last line. One more second of hiding, so the blank line after it goes too.;
+#action {^Top explorer : %*$} {
+    #if {$explorerHide} {
+        #line gag;
+        #delay {explorerHideOff} {#var explorerHide 0} {1};
+    };
 };
 
 #NOP -- A line from explorers <name>, your own row gives the rank too.;

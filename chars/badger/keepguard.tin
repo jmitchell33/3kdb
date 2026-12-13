@@ -1,0 +1,216 @@
+#NOP -- keepguard: kept items stay kept. A thief or bandit that takes an item, a disarm, a death or anything;
+#NOP -- else can leave an item unkept without saying so. Then bag1, bpocket or a mage box trip puts it away.;
+#NOP -- The kept items are learned from every inventory listing (the * in front) and every "You keep" line,;
+#NOP -- and saved to keepguard_data.tin, so an item that loses its keep while you're away is still known.;
+#NOP -- A kept item that goes into a bag, the deep pocket or the box is taken back out and kept again.;
+#NOP -- A kept item an inventory listing shows without its * is kept again.;
+#NOP -- "You unkeep" lines (typed or from a script) take the item off the list, so letting one go still works.;
+#NOP -- Corpses and remains are left out, the corpse scripts keep and unkeep those themselves.;
+#NOP -- akeepguardon and akeepguardoff turn it on and off (btoggle keepguard), keepguard lists the items.;
+
+#class {char_keepguard} {kill};
+#class {char_keepguard} {open};
+
+#if {"$kg[on]" != "0"} {
+    #var kg[on] 1;
+};
+#var kg[file] {chars/$user/keepguard_data.tin};
+#var kg[queue] {};
+#NOP -- At most this many items are remembered, so the list stays small;
+#var kg[max] 150;
+
+#alias {akeepguardon} {
+    #var kg[on] 1;
+    #echo {<ceb>Keep guard:<088> on, kept items that end up in a bag or unkept are kept again.};
+    #if {&{bt_list}} {
+        .bt_save {keepguard};
+    };
+};
+
+#alias {akeepguardoff} {
+    #var kg[on] 0;
+    #echo {<ceb>Keep guard:<088> off.};
+    #if {&{bt_list}} {
+        .bt_save {keepguard};
+    };
+};
+
+#NOP -- @kgKey{item text}: the name without the *, the trailing dot and any (..) or [..] parts, lowercase.;
+#NOP -- The part after a comma stays, so a looted ring of a different kind is not mistaken for yours.;
+#function {kgKey} {
+    #var result {%0};
+    #replace result {^%s} {};
+    #replace result {^*} {};
+    #replace result {{\s*\([^)]*\)}} {};
+    #replace result {{\s*\[[^\]]*\]}} {};
+    #replace result {{[.]\s*$}} {};
+    #replace result {{\s+$}} {};
+    #format result {%l} {$result};
+};
+
+#NOP -- @kgId{key}: what to get or keep it by, the name before any comma without a leading a, an or the;
+#function {kgId} {
+    #var result {%0};
+    #replace result {{,.*$}} {};
+    #replace result {{^(a|an|the) }} {};
+};
+
+#NOP -- Corpses, remains and anything preserved belong to the corpse scripts;
+#function {kgSkip} {
+    #var result 0;
+    #regex {%0} {{corpse|remains|preserved|^~}} {
+        #var result 1;
+    };
+};
+
+#alias {.kg_add} {
+    #var kg_k {@kgKey{%1}};
+    #if {"$kg_k" == "" || @kgSkip{$kg_k}} {
+        #return;
+    };
+    #if {&{kg_items}} {
+        #if {&kg_items[$kg_k] || &kg_items[] >= $kg[max]} {
+            #return;
+        };
+    };
+    #var {kg_items[$kg_k]} {@kgId{$kg_k}};
+    #delay {kg_save} {.kg_save} {5};
+};
+
+#alias {.kg_remove} {
+    #if {!&{kg_items}} {
+        #return;
+    };
+    #var kg_k {@kgKey{%1}};
+    #if {&kg_items[$kg_k]} {
+        #unvar {kg_items[$kg_k]};
+        #delay {kg_save} {.kg_save} {5};
+    };
+};
+
+#alias {.kg_save} {
+    #class {kg_data} {kill};
+    #class {kg_data} {open};
+    #var kg_items_saved {$kg_items};
+    #class {kg_data} {close};
+    #class {kg_data} {write} {$kg[file]};
+    #class {kg_data} {kill};
+};
+
+#alias {keepguard} {
+    #if {!&{kg_items}} {
+        #echo {<ceb>Keep guard:<088> @kgOnOff{$kg[on]}, no kept items known yet, an i fills the list.};
+        #return;
+    };
+    #echo {<ceb>Keep guard:<088> @kgOnOff{$kg[on]}, &kg_items[] kept items known.};
+    #foreach {*kg_items[]} {kg_k} {
+        #echo {  $kg_k};
+    };
+};
+
+#function {kgOnOff} {
+    #if {"%0" == "1"} {#return on} {#return off};
+};
+
+#NOP -- Every "You keep" line: one item goes on the list. "You keep all your ..." says nothing about which;
+#NOP -- items, the next inventory listing fills those in;
+#action {^You keep %*$} {
+    #if {"$kg[on]" == "1"} {
+        #regex {%1} {{^all }} {
+            #NOP;
+        } {
+            .kg_add {%1};
+        };
+    };
+} {8};
+
+#action {^You unkeep %*$} {
+    .kg_remove {%1};
+} {8};
+
+#NOP -- Inventory lines while the i alias is reading them (inventory_check). With a * the item is kept and;
+#NOP -- goes on the list, without one an item on the list gets kept again. A bag only needs keep all bags.;
+#action {{^\s*\d+ (.+)$}} {
+    #if {"$inventory_check" != "1" || "$kg[on]" != "1"} {
+        #return;
+    };
+    #var kg_line {%2};
+    #regex {$kg_line} {{^\*(.+)$}} {
+        .kg_add {&1};
+    } {
+        #if {!&{kg_items}} {
+            #return;
+        };
+        #var kg_k {@kgKey{$kg_line}};
+        #if {&kg_items[$kg_k]} {
+            #regex {$kg_k} {{\bbag\b}} {
+                .kg_send {keep all bags};
+            } {
+                .kg_send {keep $kg_items[$kg_k]};
+            };
+        };
+    };
+} {9};
+
+#NOP -- .kg_put <item> <container>: called by the "You put" action in gypsyid.tin (one action per line).;
+#NOP -- A kept item that went in is queued, and fetched back once the corpse burst has finished;
+#alias {.kg_put} {
+    #if {"$kg[on]" != "1"} {
+        #return;
+    };
+    #if {!&{kg_items}} {
+        #return;
+    };
+    #var kg_k {@kgKey{%1}};
+    #if {!&kg_items[$kg_k]} {
+        #return;
+    };
+    #var kg_where bag;
+    #regex {%2} {{pocket}} {
+        #var kg_where pocket;
+    };
+    #regex {%2} {{box}} {
+        #var kg_where box;
+    };
+    #var {kg[queue][$kg_k]} {$kg_where};
+    #echo {<ceb>Keep guard:<088> $kg_k was put away, getting it back out.};
+    #delay {kg_fetch} {.kg_fetch} {2};
+};
+
+#NOP -- Everything keepguard sends goes through here;
+#alias {.kg_send} {
+    #send {%0};
+};
+
+#alias {.kg_fetch} {
+    #foreach {*kg[queue][]} {kg_k} {
+        #var kg_id {$kg_items[$kg_k]};
+        #if {"$kg[queue][$kg_k]" == "pocket"} {
+            .kg_send {get $kg_id from deep pocket};
+        };
+        #elseif {"$kg[queue][$kg_k]" == "box"} {
+            .kg_send {get $kg_id from box};
+        };
+        #else {
+            #format kg_bags {%d} {$bagcount};
+            #loop @bag_first{} $kg_bags kg_bag {
+                .kg_send {get $kg_id from bag $kg_bag};
+            };
+        };
+        .kg_send {keep $kg_id};
+    };
+    #var kg[queue] {};
+};
+
+#class {char_keepguard} {close};
+
+#NOP -- The saved list, read once at load;
+#if {!&{kg_items}} {
+    #script {kg_have} {test -f $kg[file] && echo yes};
+    #if {"$kg_have[1]" == "yes"} {
+        #read $kg[file];
+        #var kg_items {$kg_items_saved};
+        #unvar kg_items_saved;
+    };
+    #unvar kg_have;
+};
