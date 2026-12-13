@@ -3,7 +3,8 @@
 
 #NOP -- arealist: the game's own area list, with what 3kdb has for each area added to the end of its row.;
 #NOP -- go <name> is the speedrun into the area, Bot says yes when a bot runs there, data means adata knows it,;
-#NOP -- and dirs means adata has the walk there and back. arealist <word> shows one area, with its rooms on the map too.;
+#NOP -- and dirs means adata has the walk there and back. qdata and ddata say yes when a quest or dungeon is there.;
+#NOP -- arealist <word> shows one area, with its rooms on the map too.;
 #NOP -- A total at the bottom counts the areas listed and how many have each of those.;
 #NOP -- The speedrun and bot of each area are looked up once, the first time, and kept one variable per area.;
 
@@ -45,6 +46,27 @@
             };
         };
     };
+    #NOP -- Quests by their area key or area name, dungeons by their name;
+    #unvar {alQd_*};
+    #unvar {alDd_*};
+    #foreach {$qKeys} {al_q} {
+            #var al_qi {${qInfo_$al_q}};
+        #if {"$al_qi[area]" != ""} {
+            .al_norm {$al_qi[area]};
+            #var {alQd_$alNorm} {1};
+        };
+        #if {"$al_qi[areaname]" != ""} {
+            #var al_qn {$al_qi[areaname]};
+            #replace {al_qn} {{\s*\[.*$}} {};
+            .al_norm {$al_qn};
+            #var {alQd_$alNorm} {1};
+        };
+    };
+    #loop 1 &dungeonInfo[] al_k {
+        .al_norm {$dungeonInfo[$al_k][name]};
+        #var {alDd_$alNorm} {1};
+    };
+    #unvar al_qi;
     #var al[built] 1;
 } {2};
 
@@ -59,8 +81,10 @@
     #var al[bot] 0;
     #var al[data] 0;
     #var al[dirs] 0;
+    #var al[qd] 0;
+    #var al[dd] 0;
     #var al[card] {};
-    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-4s<088> <fca>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata};
+    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-4s<088> <fca>%-8s<088> <cfa>%-5s<088> <fac>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata} {qdata} {ddata};
     #if {"%0" == ""} {
         #echo {$al_head};
     };
@@ -129,6 +153,28 @@
             #var al_tags {$al_tags <fca>data<088>};
         };
     };
+    #NOP -- A quest or dungeon there, by the area data key or the area name;
+    #var al_qd {no};
+    #var al_dd {no};
+    #if {&{alQd_$alNorm}} {
+        #var al_qd {yes};
+    };
+    #if {"$adKey" != ""} {
+        .al_norm {$adKey};
+        #if {&{alQd_$alNorm}} {
+            #var al_qd {yes};
+        };
+        .al_norm {$al_name};
+    };
+    #if {&{alDd_$alNorm}} {
+        #var al_dd {yes};
+    };
+    #if {"$al_qd" == "yes"} {
+        #math al[qd] {$al[qd] + 1};
+    };
+    #if {"$al_dd" == "yes"} {
+        #math al[dd] {$al[dd] + 1};
+    };
     #if {"%3" == "1"} {
         #var al_rooms {};
         #map list {} {} {} {$al_name} {variable} {al_rooms};
@@ -147,7 +193,7 @@
     #math al[count] {$al[count] + 1};
     .al_tags {%4} {%5} {0};
     #delay {al_end} {.al_end} {1};
-    #NOP -- The row is printed again in narrow fixed columns: number, area, realm, go, bot and adata;
+    #NOP -- The row is printed again in narrow fixed columns: number, area, realm, go, bot, adata, qdata and ddata;
     #NOP -- The creator is left out to make room, arealist <word> still shows it.;
     #if {"$al_go" == ""} {
         #var al_go {-};
@@ -172,7 +218,7 @@
     #if {"$al_rcol" == "%*,%*"} {
         #var al_rcol {Several};
     };
-    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-4.4s<088> <fca>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data};
+    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-4.4s<088> <fca>%-8.8s<088> <cfa>%-5.5s<088> <fac>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data} {$al_qd} {$al_dd};
     #line gag;
     #echo {$al_row};
 } {4};
@@ -205,7 +251,7 @@
         #else {
             #var al_data {none};
         };
-        #echo {3kdb             : <aca>Speedrun<088> $al_go   <acf>Bot<088> $al_bot   <fca>adata<088> $al_data   Rooms on the map &al_rooms[]};
+        #echo {3kdb             : <aca>Speedrun<088> $al_go   <acf>Bot<088> $al_bot   <fca>adata<088> $al_data   <cfa>qdata<088> $al_qd   <fac>ddata<088> $al_dd   Rooms on the map &al_rooms[]};
     };
 } {4};
 
@@ -226,7 +272,9 @@
     #echo {<acf>Bot     <ccc>  yes when a bot runs there, botlist shows their names<088>};
     #echo {<fca>adata   <ccc>  yes = area info with the walk there and back, no dirs = info without it<088>};
     #echo {<ccc>          adata <area> shows the info, arealist <word> shows one area with its rooms on the map<088>};
-    #echo {<fff>Areas: <ffa>$al[count]<fff>   with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<088>};
+    #echo {<cfa>qdata   <ccc>  yes when qdata has a quest there, qdata <word> shows it<088>};
+    #echo {<fac>ddata   <ccc>  yes when ddata has the area as a dungeon, ddata <word> shows it<088>};
+    #echo {<fff>Areas: <ffa>$al[count]<fff>   with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<fff>   qdata: <cfa>$al[qd]<fff>   ddata: <fac>$al[dd]<088>};
 } {2};
 
 #class {arealist} {close};

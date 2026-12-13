@@ -527,7 +527,7 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 - `adata realm <realm>` lists one realm: chaos, fantasy, science, pinnacle or newbieland. A few letters will do, like `realm sci`.
 - `adata align <word>` matches the alignment, like `good`, `evil` or `neutral`.
 - `adata creator <name>` (or `by <name>`) lists the areas one wizard made.
-- `adata mob <name>` lists areas where the 3kdb bots kill that mob. Only bot mobs are known, not every mob in the game.
+- `adata mob <name>` lists areas where the 3kdb bots kill that mob, and areas with no bot where that mob was found while walking them. adata shows them as `bot mobs` or `mobs`. Not every mob in the game is known.
 - `adata reward <text>` matches rewards, like `quest`, `stat boost` or `coins`.
 - `adata find <text>` searches every field: notes, rewards, directions and mobs.
 - `adata dungeons` lists areas that scale, and `adata bots` lists areas that have a 3kdb bot.
@@ -545,7 +545,7 @@ A name with no match tries mob names next, then any text, so `adata groma` finds
 
 Every area is also in [areas.md](areas.md), to read outside the game.
 
-`arealist` shows the game's area list in narrow columns: the area, its realm (Several for areas in more than one), its `go` speedrun, whether a bot runs there (`yes` or `no`, `botlist` names them), and whether `adata` has it (`yes`, or `no dirs` when it has no walk there and back). A `-` means none. The list scrolls, so the bottom repeats the column names between two lines of `=`, says what each one means and counts the areas with each. `arealist <word>` shows the game's card for one area with a `3kdb` line that also counts its rooms on the map.
+`arealist` shows the game's area list in narrow columns: the area, its realm (Several for areas in more than one), its `go` speedrun, whether a bot runs there (`yes` or `no`, `botlist` names them), whether `adata` has it (`yes`, or `no dirs` when it has no walk there and back), and whether `qdata` has a quest there and `ddata` has it as a dungeon (`yes` or `no`). A `-` means none. The list scrolls, so the bottom repeats the column names between two lines of `=`, says what each one means and counts the areas with each. `arealist <word>` shows the game's card for one area with a `3kdb` line that also counts its rooms on the map.
 
 ### Look up a quest
 
@@ -1906,7 +1906,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `ddata`: short form of 3kdb_dungeon_data. Usage: `ddata help`
 - `3kdb_area_data`: area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix. Usage: `3kdb_area_data <name|size|class|realm|align|creator|mob|reward|find|dungeons|bots|realms|help>`, nothing for the area you are in
 - `adata`: short form of 3kdb_area_data. Usage: `adata help`
-- `arealist`: the game's area list in columns: area, realm, its go speedrun, whether a bot runs there (yes or no, botlist names them) and whether adata has it (yes, or no dirs when it has no walk there), with a key and totals at the bottom. arealist <word> shows one area with its rooms on the map. Usage: `arealist [word]`
+- `arealist`: the game's area list in columns: area, realm, its go speedrun, whether a bot runs there (yes or no, botlist names them) whether adata has it (yes, or no dirs when it has no walk there), and whether qdata has a quest there and ddata has it as a dungeon (yes or no), with a key and totals at the bottom. arealist <word> shows one area with its rooms on the map. Usage: `arealist [word]`
 - `3kdb_quest_data`: how to solve each quest in questlist, step by step, plus every known marble and scavenger hunt item, with searches. Type marbles in game and qdata marbles todo lists the ones you still need. Usage: `3kdb_quest_data <number|name|list|realm|level|newbie|marbles|hunt|find|help>`, nothing for the area you are in
 - `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
 
