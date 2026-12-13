@@ -545,7 +545,7 @@ A name with no match tries mob names next, then any text, so `adata groma` finds
 
 Every area is also in [areas.md](areas.md), to read outside the game.
 
-`arealist` shows the game's area list in narrow columns: the area, its realm (Several for areas in more than one), its `go` speedrun, whether a bot runs there (`yes` or `no`, `botlist` names them), whether `adata` has it (`yes`, or `no dirs` when it has no walk there and back), and whether `qdata` has a quest there and `ddata` has it as a dungeon (`yes` or `no`). A `-` means none. The list scrolls, so the bottom repeats the column names between two lines of `=`, says what each one means and counts the areas with each. `arealist <word>` shows the game's card for one area with a `3kdb` line that also counts its rooms on the map.
+`arealist` shows the game's area list in narrow columns: the area, its realm (Several for areas in more than one), its `go` speedrun, whether a bot runs there (`yes` or `no`, `botlist` names them), whether `adata` has it (`yes`, or `no dirs` when it has no walk there and back), and whether `qdata` has a quest there and `ddata` has it as a dungeon (`yes` or `no`). A `-` means none. The list scrolls, so the bottom repeats the column names between two lines of `=`, says what each one means and counts the areas with each. `arealist <word>` shows the game's card for one area with a `3kdb` line that also counts its rooms on the map. Filters pick rows from the whole list: a realm (`chaos`, `fantasy`, `science`, `pinnacle`, `newbieland`) or a column (`go`, `bot`, `adata`, `dirs`, `qdata`, `ddata`, or `nogo`, `nobot` and the rest for the ones without). A few letters are enough when no other filter starts the same way (`ch`, `sci`, `qd`). Mix them, and add words that must be in the area's name: `arealist ch nobot`, `arealist fan qdata`, `arealist sci castle`. With filters the bottom says how many areas were shown and counts the columns for those.
 
 ### Look up a quest
 
@@ -1791,6 +1791,7 @@ Run `ld` and log back in, or run `.reload`, to load the new code. If only one fi
 - **`chars/`:** one folder per character
 - **`common/`:** code shared by every character
 - **`common/guilds/`:** code for each guild
+- **`common/bot/bots.tin`:** the bot list, only `.add_bot` lines, because other clients read it too. The commands that use it are in `common/bot/bot_logic.tin`
 - **`common/bot/bots/`:** one file per bot
 - **`common/map/`:** the map, and the speedrun list
 - **`modules/`:** bigger features, like the map, crafting and trackers
@@ -1906,7 +1907,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `ddata`: short form of 3kdb_dungeon_data. Usage: `ddata help`
 - `3kdb_area_data`: area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix. Usage: `3kdb_area_data <name|size|class|realm|align|creator|mob|reward|find|dungeons|bots|realms|help>`, nothing for the area you are in
 - `adata`: short form of 3kdb_area_data. Usage: `adata help`
-- `arealist`: the game's area list in columns: area, realm, its go speedrun, whether a bot runs there (yes or no, botlist names them) whether adata has it (yes, or no dirs when it has no walk there), and whether qdata has a quest there and ddata has it as a dungeon (yes or no), with a key and totals at the bottom. arealist <word> shows one area with its rooms on the map. Usage: `arealist [word]`
+- `arealist`: the game's area list in columns: area, realm, its go speedrun, whether a bot runs there (yes or no, botlist names them) whether adata has it (yes, or no dirs when it has no walk there), and whether qdata has a quest there and ddata has it as a dungeon (yes or no), with a key, totals and the filters at the bottom. Filters by realm or column mix with words: arealist ch nobot, arealist fan qdata. arealist <word> shows one area with its rooms on the map. Usage: `arealist [word]`
 - `3kdb_quest_data`: how to solve each quest in questlist, step by step, plus every known marble and scavenger hunt item, with searches. Type marbles in game and qdata marbles todo lists the ones you still need. Usage: `3kdb_quest_data <number|name|list|realm|level|newbie|marbles|hunt|find|help>`, nothing for the area you are in
 - `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
 

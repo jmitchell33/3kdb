@@ -11,6 +11,13 @@
 #var al[on] 0;
 #var al[built] 0;
 
+#NOP -- Areas the game lists under another name than the map, adata and ddata use. Their names here are looked up too.;
+#var al_alt {
+    {Care Bears 2.0} {Care Bears}
+    {Rimalkin Cave 2.0} {Rimalkins Cave 2.0}
+    {The Tree of Life} {Tree of Life;Tree of Life 2.0}
+};
+
 #NOP -- .al_norm <text>: leaves it in alNorm, lower case with only letters and numbers;
 #alias {.al_norm} {
     #format {alNorm} {%l} {%1};
@@ -70,6 +77,36 @@
     #var al[built] 1;
 } {2};
 
+#NOP -- The filters arealist takes: a realm, or a column with yes (bot) or without (nobot).;
+#NOP -- The start of a filter's name is enough (ch for chaos, qd for qdata), as long as no other filter starts the same way.;
+#var al_filters {chaos;fantasy;science;pinnacle;newbieland;go;nogo;bot;nobot;adata;noadata;dirs;nodirs;qdata;noqdata;ddata;noddata};
+
+#NOP -- .al_filter <word>: leaves the filter it stands for in alPick, empty when it is no filter;
+#alias {.al_filter} {
+    #var alPick {};
+    #var al_hits 0;
+    #foreach {$al_filters} {al_f} {
+        #if {"$al_f" == "%1"} {
+            #var alPick {$al_f};
+            #var al_hits 99;
+        };
+    };
+    #if {$al_hits == 99} {
+        #return;
+    };
+    #foreach {$al_filters} {al_f} {
+        #if {"$al_f" == "%1%*"} {
+            #var alPick {$al_f};
+            #math al_hits {$al_hits + 1};
+        };
+    };
+    #if {$al_hits != 1} {
+        #var alPick {};
+    };
+} {2};
+
+#NOP -- arealist [filters] [words]: with no filters the words go to the game as before (one word shows that area);
+#NOP -- With filters the whole list is read and only rows that match every filter and word are shown.;
 #alias {arealist} {
     #if {!$al[built]} {
         .al_build;
@@ -77,6 +114,7 @@
     #var al[on] 1;
     #var al[word] {%0};
     #var al[count] 0;
+    #var al[shown] 0;
     #var al[go] 0;
     #var al[bot] 0;
     #var al[data] 0;
@@ -84,13 +122,70 @@
     #var al[qd] 0;
     #var al[dd] 0;
     #var al[card] {};
-    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-4s<088> <fca>%-8s<088> <cfa>%-5s<088> <fac>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata} {qdata} {ddata};
-    #if {"%0" == ""} {
-        #echo {$al_head};
+    #var al[filters] {};
+    #var al[search] {};
+    #format {al_text} {%l} {%0};
+    #replace {al_text} { } {;};
+    #foreach {$al_text} {al_w} {
+        .al_filter {$al_w};
+        #if {"$alPick" != ""} {
+            #if {"$al[filters]" == ""} {
+                #var al[filters] {$alPick};
+            } {
+                #var al[filters] {$al[filters];$alPick};
+            };
+        };
+        #elseif {"$al_w" != ""} {
+            #if {"$al[search]" == ""} {
+                #var al[search] {$al_w};
+            } {
+                #var al[search] {$al[search] $al_w};
+            };
+        };
     };
-    #send {arealist %0};
+    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-4s<088> <fca>%-8s<088> <cfa>%-5s<088> <fac>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata} {qdata} {ddata};
+    #if {"$al[filters]" == "" && "%0" != ""} {
+        #send {arealist %0};
+    } {
+        #echo {$al_head};
+        #send {arealist};
+    };
     #delay {al_end} {.al_end} {5};
 };
+
+#NOP -- .al_match: al_ok is 1 when the row being read (al_rcol, al_go, al_bot, al_data, al_qd, al_dd, al_rowname);
+#NOP -- passes every filter and has every search word in its name;
+#alias {.al_match} {
+    #var al_ok 1;
+    #format {al_rl} {%l} {%1};
+    #foreach {$al[filters]} {al_f} {
+        #switch {"$al_f"} {
+            #case {"go"} {#if {"$al_go" == "-"} {#var al_ok 0}};
+            #case {"nogo"} {#if {"$al_go" != "-"} {#var al_ok 0}};
+            #case {"bot"} {#if {"$al_bot" != "yes"} {#var al_ok 0}};
+            #case {"nobot"} {#if {"$al_bot" == "yes"} {#var al_ok 0}};
+            #case {"adata"} {#if {"$al_data" == "-"} {#var al_ok 0}};
+            #case {"noadata"} {#if {"$al_data" != "-"} {#var al_ok 0}};
+            #case {"dirs"} {#if {"$al_data" != "yes"} {#var al_ok 0}};
+            #case {"nodirs"} {#if {"$al_data" == "yes"} {#var al_ok 0}};
+            #case {"qdata"} {#if {"$al_qd" != "yes"} {#var al_ok 0}};
+            #case {"noqdata"} {#if {"$al_qd" == "yes"} {#var al_ok 0}};
+            #case {"ddata"} {#if {"$al_dd" != "yes"} {#var al_ok 0}};
+            #case {"noddata"} {#if {"$al_dd" == "yes"} {#var al_ok 0}};
+            #default {#if {"$al_rl" != "%*$al_f%*"} {#var al_ok 0}};
+        };
+    };
+    #if {"$al[search]" != ""} {
+        #format {al_nl} {%l} {$al_rowname};
+        #var al_sw {$al[search]};
+        #replace {al_sw} { } {;};
+        #foreach {$al_sw} {al_w} {
+            #if {"$al_nl" != "%*$al_w%*"} {
+                #var al_ok 0;
+            };
+        };
+    };
+} {2};
 
 #NOP -- .al_tags {<area>} {<realm>} {<1 to count rooms>}: leaves what 3kdb has for the area in al_tags;
 #alias {.al_tags} {
@@ -101,6 +196,15 @@
         #var al_realm {};
     };
     .al_norm {$al_name};
+    #NOP -- A name with something on the end, like Aegis Global (reworked) or Dexter's Laboratory -, is looked up;
+    #NOP -- without it when the full name finds nothing;
+    #var al_base {$al_name};
+    #replace {al_base} {{\s*\([^)]*\)\s*$}} {};
+    #replace {al_base} {{\s+-\s*$}} {};
+    #if {"$al_base" != "$al_name" && !&{alSp_$alNorm} && !&{alBot_$alNorm} && !&{adInfo_$alNorm}} {
+        #var al_name {$al_base};
+        .al_norm {$al_name};
+    };
     #var al_tags {};
     #var al_go {};
     #var al_bot {};
@@ -108,15 +212,35 @@
     #if {&{alSp_$alNorm}} {
         #var al_go {${alSp_$alNorm}};
         #var al_tags {<aca>go ${alSp_$alNorm}<088>};
-        #math al[go] {$al[go] + 1};
     };
     #if {&{alBot_$alNorm}} {
         #var al_bot {${alBot_$alNorm}};
         #var al_tags {$al_tags <acf>bot ${alBot_$alNorm}<088>};
-        #math al[bot] {$al[bot] + 1};
     };
+    #NOP -- The other names in al_alt fill in a speedrun or bot the game's name didn't find;
+    #var al_alts {};
+    #if {&al_alt[$al_name]} {
+        #var al_alts {$al_alt[$al_name]};
+    };
+    #foreach {$al_alts} {al_an} {
+        .al_norm {$al_an};
+        #if {"$al_go" == "" && &{alSp_$alNorm}} {
+            #var al_go {${alSp_$alNorm}};
+            #var al_tags {<aca>go ${alSp_$alNorm}<088> $al_tags};
+        };
+        #if {"$al_bot" == "" && &{alBot_$alNorm}} {
+            #var al_bot {${alBot_$alNorm}};
+            #var al_tags {$al_tags <acf>bot ${alBot_$alNorm}<088>};
+        };
+    };
+    .al_norm {$al_name};
     #NOP -- The area data key, the next numbered key when the first one is the same name in another realm;
     .ad_map_key {$al_name};
+    #foreach {$al_alts} {al_an} {
+        #if {"$adKey" == ""} {
+            .ad_map_key {$al_an};
+        };
+    };
     #if {"$adKey" != "" && "$al_realm" != ""} {
         .ad_get {$adKey};
         #format {al_kr} {%l} {$adCur[realm]};
@@ -139,15 +263,12 @@
         #var al_bot {${adBots_$adKey}};
         #replace {al_bot} {;} {,};
         #var al_tags {$al_tags <acf>bot $al_bot<088>};
-        #math al[bot] {$al[bot] + 1};
     };
     #if {"$adKey" != ""} {
-        #math al[data] {$al[data] + 1};
         .ad_get {$adKey};
         #if {"$adCur[from]" != ""} {
             #var al_data {data+dirs};
             #var al_tags {$al_tags <fca>data+dirs<088>};
-            #math al[dirs] {$al[dirs] + 1};
         } {
             #var al_data {data};
             #var al_tags {$al_tags <fca>data<088>};
@@ -169,12 +290,16 @@
     #if {&{alDd_$alNorm}} {
         #var al_dd {yes};
     };
-    #if {"$al_qd" == "yes"} {
-        #math al[qd] {$al[qd] + 1};
+    #foreach {$al_alts} {al_an} {
+        .al_norm {$al_an};
+        #if {&{alDd_$alNorm}} {
+            #var al_dd {yes};
+        };
+        #if {&{alQd_$alNorm}} {
+            #var al_qd {yes};
+        };
     };
-    #if {"$al_dd" == "yes"} {
-        #math al[dd] {$al[dd] + 1};
-    };
+    .al_norm {$al_name};
     #if {"%3" == "1"} {
         #var al_rooms {};
         #map list {} {} {} {$al_name} {variable} {al_rooms};
@@ -218,8 +343,20 @@
     #if {"$al_rcol" == "%*,%*"} {
         #var al_rcol {Several};
     };
-    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-4.4s<088> <fca>%-8.8s<088> <cfa>%-5.5s<088> <fac>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data} {$al_qd} {$al_dd};
     #line gag;
+    #var al_rowname {%4};
+    .al_match {%5};
+    #if {!$al_ok} {
+        #return;
+    };
+    #math al[shown] {$al[shown] + 1};
+    #if {"$al_go" != "-"} {#math al[go] {$al[go] + 1}};
+    #if {"$al_bot" == "yes"} {#math al[bot] {$al[bot] + 1}};
+    #if {"$al_data" != "-"} {#math al[data] {$al[data] + 1}};
+    #if {"$al_data" == "yes"} {#math al[dirs] {$al[dirs] + 1}};
+    #if {"$al_qd" == "yes"} {#math al[qd] {$al[qd] + 1}};
+    #if {"$al_dd" == "yes"} {#math al[dd] {$al[dd] + 1}};
+    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-4.4s<088> <fca>%-8.8s<088> <cfa>%-5.5s<088> <fac>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data} {$al_qd} {$al_dd};
     #echo {$al_row};
 } {4};
 
@@ -264,17 +401,32 @@
     #if {$al[count] == 0} {
         #return;
     };
-    #NOP -- The list scrolls, so the bottom is what you see first: the column names again, what they mean, then the totals;
-    #echo {<ccc>============================================================================<088>};
+    #NOP -- The list scrolls, so the bottom is what you see first: the column names again, what they mean, the totals,;
+    #NOP -- then the filters. The = lines are as wide as the columns.;
+    #echo {<ccc>=========================================================================================<088>};
     #echo {$al_head};
-    #echo {<ccc>============================================================================<088>};
+    #echo {<ccc>=========================================================================================<088>};
     #echo {<aca>Speedrun<ccc>  type go <name> to walk into the area, - when there is none<088>};
     #echo {<acf>Bot     <ccc>  yes when a bot runs there, botlist shows their names<088>};
     #echo {<fca>adata   <ccc>  yes = area info with the walk there and back, no dirs = info without it<088>};
     #echo {<ccc>          adata <area> shows the info, arealist <word> shows one area with its rooms on the map<088>};
     #echo {<cfa>qdata   <ccc>  yes when qdata has a quest there, qdata <word> shows it<088>};
     #echo {<fac>ddata   <ccc>  yes when ddata has the area as a dungeon, ddata <word> shows it<088>};
-    #echo {<fff>Areas: <ffa>$al[count]<fff>   with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<fff>   qdata: <cfa>$al[qd]<fff>   ddata: <fac>$al[dd]<088>};
+    #if {"$al[filters]$al[search]" == ""} {
+        #echo {<fff>Areas: <ffa>$al[count]<fff>   with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<fff>   qdata: <cfa>$al[qd]<fff>   ddata: <fac>$al[dd]<088>};
+    } {
+        #var al_used {$al[filters]};
+        #replace {al_used} {;} { };
+        #if {"$al[search]" != ""} {
+            #var al_used {$al_used <ccc>matching<fff> $al[search]};
+        };
+        #echo {<fff>Shown: <ffa>$al[shown]<fff> of $al[count] areas for <dfc>$al_used<088>};
+        #echo {<fff>Of those, with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<fff>   qdata: <cfa>$al[qd]<fff>   ddata: <fac>$al[dd]<088>};
+    };
+    #echo {<fff>Realms:  <ccf>chaos  fantasy  science  pinnacle  newbieland<088>};
+    #echo {<fff>Columns: <ccf>go  bot  adata  dirs  qdata  ddata<fff>, or <ccf>no<fff> in front for the ones without (<ccf>nobot<fff>, <ccf>noadata<fff>)<088>};
+    #echo {<ccc>A few letters are enough (<dfc>ch<ccc>, <dfc>sci<ccc>, <dfc>qd<ccc>). Mix them and add words from an area's name:<088>};
+    #echo {<ccc><dfc>arealist ch nobot<ccc>, <dfc>arealist fan qdata<ccc>, <dfc>arealist sci castle<ccc>. One word alone, <dfc>arealist jazz<ccc>, shows that area<088>};
 } {2};
 
 #class {arealist} {close};

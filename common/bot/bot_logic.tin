@@ -1,0 +1,303 @@
+#class {botlist} {kill}
+#class {botlist} {open}
+
+#NOP -- The commands for the bot list. The list itself, one .add_bot line per bot, is in common/bot/bots.tin,;
+#NOP -- which reads this file first.;
+
+#read common/bot/bot_cycle.tin;
+#read common/bot/bot_findstep.tin;
+
+#NOP -- The Section Z bots (but sectionz-arcade) resume through .sz_resume (common/areas/sectionz.tin), which;
+#NOP -- unpauses and checks the room and step the same way starting the bot does;
+#alias {.resume} {
+    #if {"$lastBot[alias]" == "{sectionz|sectionz-fast|sectionz-20|sectionz-40}"} {
+        .sz_resume;
+    };
+    #elseif {"$lastBot[area]" == "Section Z"} {
+        #map run 24786;
+        unpause game;
+        #echo {10 seconds until $lastBot[rating] resumes...};
+        #delay 10 {..};
+    };
+    #else {
+        #if {$lastBot[pause_room]} {
+            .run_to $lastBot[pause_room];
+        };
+        #echo {10 seconds until $lastBot[rating] resumes...};
+        #delay 10 {..};
+    };
+};
+
+
+
+#NOP -- Walk to the bot's start room. The sewers bot gets there itself (common/areas/chaos_sewers.tin): the;
+#NOP -- map can't walk into the Chaos Sewers, and inside them a slip breaks a speedwalk.;
+#NOP -- The Section Z bots (but sectionz-arcade) get in themselves (common/areas/sectionz.tin): a map walk;
+#NOP -- from inside the game goes through pause game, which fails in a fight, and 20 and 40 need the code;
+#alias {.bot_run_start} {
+    #map get roomarea bot_start_area {$bot[start_vnum]};
+    #if {"$bot_start_area" == "Chaotic Sewers"} {
+        #return;
+    };
+    #if {"$bot[alias]" == "sectionz" || "$bot[alias]" == "sectionz-fast" || "$bot[alias]" == "sectionz-20" || "$bot[alias]" == "sectionz-40"} {
+        #return;
+    };
+    #NOP -- The Borg Cubes are behind the Midway shuttle, which a map walk can't wait for, so go-midway (in;
+    #NOP -- modules/map/maphelper.tin) waits for it and walks on. Already on Midway (the arcade, the station);
+    #NOP -- the map walks there as for any bot. Either way the arcade's enter puts you in a holo pod first;
+    #NOP -- (not on the map) and only some seconds later in the cube, at You gaze about as the room;
+    #NOP -- solidifies. The bot_start every caller sets right after this would start the bot in the pod, so;
+    #NOP -- it goes a moment later and is set again at that line;
+    #map get roomarea bot_here_area;
+    #map get roomvnum bot_here_vnum;
+    #if {"$bot[alias]" == "borg" && "$bot_here_area" != "Borg Cubes"} {
+        #line oneshot #action {^You gaze about as the room solidifies} {
+            #delay {bot_start} {#read common/bot/bots/$bot[file].tin;update_xp start;.pre_bot_check;..} {2};
+        };
+        #if {$bot_here_vnum < 8053 || $bot_here_vnum > 8200} {
+            go-midway {#map run $bot[start_vnum]};
+        } {
+            #map run $bot[start_vnum];
+        };
+        #delay {bot_start_hold} {#undelay {bot_start}} {0.1};
+        #return;
+    };
+    #NOP -- With no path to the start room the bot would start wherever you are, so the start is cancelled.;
+    #NOP -- In a bot cycle the next bot starts instead, so the cycle never stalls on it.;
+    #if {"$bot_here_vnum" != "$bot[start_vnum]"} {
+        #map find {$bot[start_vnum]};
+        #path get length bot_path_len;
+        #path destroy;
+        #if {"$bot_path_len" == "0"} {
+            #echo {<faa>Bot: no map path to $bot[alias]'s start room $bot[start_vnum], so it isn't started.<088>};
+            #delay {bot_start_hold} {
+                #undelay {bot_start};
+                #if {&{botcycle[]} > 0} {
+                    #echo {<faa>Bot: skipping to the next bot in the cycle.<088>};
+                    nextarea;
+                };
+            } {0.1};
+            #return;
+        };
+    };
+    #map run $bot[start_vnum];
+};
+
+#alias {+%1} {
+    #NOP -- This assumes your 3k location and the map location are in sync;
+    
+    #var bot[alias] %1;
+
+    #loop 1 &botlist_alias[] index {
+        #if {"${bot[alias]}" == "$botlist_alias[$index]"} {
+            #var bot[loop] $botlist_loop[$index];
+            #var bot[playercheck] $botlist_playercheck[$index];
+            #var bot[start_vnum] $botlist_start_vnum[$index];
+            #var bot[file] $botlist_file[$index];
+            .bot_run_start;
+        };
+    };
+    
+    #NOP -- .stop only exists once a bot is loaded, so until then it cancels this start instead;
+    #if {"$bot[active]" != "1"} {
+        #alias {.stop} {
+            #undelay {bot_start};
+            #NOP -- and a wait for the Midway shuttle on the way (go-midway, the Borg Cubes);
+            #if {"$midway[state]" != ""} {.midwayStop {bot start cancelled}};
+            #unaction {^You gaze about as the room solidifies};
+            #unalias {.stop};
+            #echo {Bot start cancelled.};
+        };
+    };
+    #delay {bot_start} {
+        #read common/bot/bots/$bot[file].tin;
+        update_xp start;
+        .pre_bot_check;
+        ..;
+    } {4};
+};
+
+
+#ALIAS {-%1} {
+    #var bot[alias] %1;
+
+    #macro {1} {
+        .bot_run_start;
+        #delay {bot_start} {
+            #read common/bot/bots/$bot[file].tin;
+            update_xp start;
+            .pre_bot_check;
+            ..;
+        } {2};
+        #unmacro {1};
+        #unmacro {2};
+        #unmacro {3};
+    };
+
+    #macro {2} {
+        #map goto $bot[start_vnum];
+        #delay {bot_start} {
+            #read common/bot/bots/$bot[file].tin;
+            update_xp start;
+            .pre_bot_check;
+            ..;
+        } {.5};
+        #unmacro {1};
+        #unmacro {2};
+        #unmacro {3};
+    };
+
+    #macro {3} {
+        #read common/bot/bots/%1.tin;
+        update_xp start;
+        .pre_bot_check;
+        ..;
+        #unmacro {1};
+        #unmacro {2};
+        #unmacro {3};
+    };
+
+    #NOP -- Get the bot info from the list and verify if you're in the correct room to start the bot;
+    #map get roomvnum curvnum;
+
+    #loop 1 &botlist_alias[] index {
+        #if {"${bot[alias]}" == "$botlist_alias[$index]"} {
+            #var bot[loop] $botlist_loop[$index];
+            #var bot[playercheck] $botlist_playercheck[$index];
+            #var bot[start_vnum] $botlist_start_vnum[$index];
+            #var bot[file] $botlist_file[$index];
+        };
+    };
+
+    #delay .2 {#if {$curvnum == $bot[start_vnum]} {
+        #read common/bot/bots/$bot[file].tin;
+        update_xp start;
+        .pre_bot_check;
+        ..;
+        #unmacro {1};
+        #unmacro {2};
+        #unmacro {3};
+    } {
+        #if $cycle {
+            .bot_run_start;
+            #delay {bot_start} {
+                #read common/bot/bots/$bot[file].tin;
+                update_xp start;
+                .pre_bot_check;
+                ..;
+            } {2};
+        } {
+            #echo {<dfa>--- YOU ARE NOT IN THE CORRECT START ROOM ---<088>};
+            #echo {<dfa>   Press (1) If you are not in the correct room, and would like to run there.<088>};
+            #echo {<dfa>   Press (2) If you are in the correct room, but the map needs to be relocated.<088>};
+            #echo {<dfa>   Press (3) To STFU and run the bot.<088>};
+            #echo {<dfa>--- These options expire in 5 seconds ---<088>};
+        };
+    };
+
+    #delay 5 {
+        #unmacro {1};
+        #unmacro {2};
+        #unmacro {3};
+    };};
+};
+
+#NOP -- One bot row. Long names and descriptions wrap under their columns, the same way as the speedruns list;
+#NOP -- (format_speedrun in common/map/speedrun_logic.tin). The leading spaces callers pass are dropped.;
+#alias format_botlist {
+    #var bot_name {%1};
+    #replace {bot_name} {{^\s+}} {};
+    format_speedrun {$bot_name} {%2};
+};
+
+#NOP -- botlist: every bot, sorted by alias, with how to start one at the bottom where the list ends;
+#alias botlist {
+    #var number &botlist_alias[];
+    #echo {<ccf>  -------     CURRENT BOTS ($number)    -------    <088>};
+    #echo {<ccf>     Alias                     Description        <088>};
+
+    #list tmpList copy botlist_alias;
+    #list tmpList sort;
+
+    #loop 1 &tmpList[] tmpItem {
+        #var tmpIndex 0;
+        #list botlist_alias find {$tmpList[$tmpItem]} tmpIndex;
+        format_botlist {$tmpList[$tmpItem]} {$botlist_desc[$tmpIndex]};
+    };
+
+    #unvar tmpList;
+    #unvar tmpItem;
+    #unvar tmpIndex;
+    #echo {<ccf>  ---------------------------------------    <088>};
+    #echo {<ccf>  <fff>$number<ccf> bots.    <088>};
+    #echo {<ccf>  <faa>-alias <fff>to load a bot with options<088>};
+    #echo {<ccf>  <faa>+alias <fff>to auto run to start & begin bot<088>};
+};
+
+#alias _area_bots {
+	#local tmpItem {};
+    #local tmpArea {};
+	#loop 1 &botlist_start_vnum[] tmpItem {
+		#var tmpArea {};
+		#map at $botlist_start_vnum[$tmpItem] {#map get roomarea tmpArea};
+		#list botlist_area add {$tmpArea};
+	};
+};
+
+#NOP -- This alias shows the available bots based on the area you're in;
+#alias .area_bots {
+    #if {"$area" == ""} {#NOP} {
+        #if {"${botlist_area}" === ""} {
+            #echo {Bot Areas not populated...repopulating list};
+            _area_bots
+        } {
+            #list tmpKeys clear;
+            #loop 1 &botlist_area[] tmpItem {
+                #if {"$botlist_area[$tmpItem]" == "$area"} {
+                    #list tmpKeys add $tmpItem;
+                };
+            };
+            #if {"${tmpKeys}" === ""} {#NOP} {
+                #if {&tmpKeys[] > 0} {
+                    #echo {   <cfc>Bots in $area include:<088>};
+                    #loop 1 &tmpKeys[] tmpItem {
+                        format_botlist {     $botlist_alias[$tmpKeys[$tmpItem]]} {$botlist_desc[$tmpKeys[$tmpItem]]};
+                    };
+                    #echo {};
+                };
+            };
+            #unvar botlist_tmp;
+            #unvar tmpItem;
+        };
+    };
+};
+
+#list botlist_file clear;
+#list botlist_alias clear;
+#list botlist_desc clear;
+#list botlist_start_vnum clear;
+#list botlist_loop clear;
+#list botlist_playercheck clear;
+#list botlist_tags clear;
+#list botlist_area clear;
+
+
+#alias .add_bot {
+    #format tmpFile {%p} {%1};
+    #format tmpAlias {%p} {%2};
+    #format tmpDesc {%p} {%3};
+    #format tmpStartVnum {%p} {%4};
+    #format tmpLoop {%p} {%5};
+    #format tmpPlayerCheck {%p} {%6};
+    #format tmpTags {%p} {%7};
+
+    #list botlist_file add {$tmpFile};
+    #list botlist_alias add {$tmpAlias};
+    #list botlist_desc add {$tmpDesc};
+    #list botlist_start_vnum add {$tmpStartVnum};
+    #list botlist_loop add {$tmpLoop};
+    #list botlist_playercheck add {$tmpPlayerCheck};
+    #list botlist_tags add {$tmpTags};
+};
+
+#class {botlist} {close}
