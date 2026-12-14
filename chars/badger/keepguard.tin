@@ -1,5 +1,6 @@
 #NOP -- keepguard: kept items stay kept. A thief or bandit that takes an item, a disarm, a death or anything;
 #NOP -- else can leave an item unkept without saying so. Then bag1, bpocket or a mage box trip puts it away.;
+#NOP -- A thief's inventory scan holds bag1 and bpocket (thief_hold, common/actions.tin) until it is dead.;
 #NOP -- The kept items are learned from every inventory listing (the * in front) and every "You keep" line,;
 #NOP -- and saved to keepguard_data.tin, so an item that loses its keep while you're away is still known.;
 #NOP -- A kept item that goes into a bag, the deep pocket or the box is taken back out and kept again.;
@@ -129,7 +130,7 @@
 } {8};
 
 #NOP -- Inventory lines while the i alias is reading them (inventory_check). With a * the item is kept and;
-#NOP -- goes on the list, without one an item on the list gets kept again. A bag only needs keep all bags.;
+#NOP -- goes on the list, without one an item on the list gets kept again. A bag only needs keep all bag.;
 #action {{^\s*\d+ (.+)$}} {
     #if {"$inventory_check" != "1" || "$kg[on]" != "1"} {
         #return;
@@ -148,7 +149,13 @@
         };
         #if {&kg_items[$kg_k]} {
             #regex {$kg_k} {{\bbag\b}} {
-                .kg_send {keep all bags};
+                .kg_send {keep all bag};
+                #NOP -- The satchel's own line goes to the shared satchel action first, so it is kept with the bags;
+                #if {&kg_items[celestial satchel of balance]} {
+                    .kg_send {keep satchel};
+                    #NOP -- Bags that came back from somewhere can sit above the satchel, so count again to put it first;
+                    #delay {kg_bagcount} {bagcount quiet} {4};
+                };
             } {
                 .kg_send {keep $kg_items[$kg_k]};
             };
@@ -169,6 +176,15 @@
     #if {"$kg_k" == "" || !&kg_items[$kg_k]} {
         #return;
     };
+    #NOP -- A second put away of the same item within 10 minutes is a loot copy that was never kept.;
+    #NOP -- Fetching that copy would only start a loop with bag1, so it stays in the bag.;
+    #format kg_now {%T};
+    #if {&kg[fetched][$kg_k]} {
+        #math kg_age {$kg_now - $kg[fetched][$kg_k]};
+        #if {$kg_age < 600} {
+            #return;
+        };
+    };
     #var kg_where bag;
     #regex {%2} {{pocket}} {
         #var kg_where pocket;
@@ -176,8 +192,11 @@
     #regex {%2} {{box}} {
         #var kg_where box;
     };
+    #NOP -- Once per item, a put all runs for every bag;
+    #if {!&kg[queue][$kg_k]} {
+        #echo {<ceb>Keep guard:<088> $kg_k was put away, getting it back out.};
+    };
     #var {kg[queue][$kg_k]} {$kg_where};
-    #echo {<ceb>Keep guard:<088> $kg_k was put away, getting it back out.};
     #delay {kg_fetch} {.kg_fetch} {2};
 };
 
@@ -192,6 +211,11 @@
             #continue;
         };
         #var kg_id {$kg_items[$kg_k]};
+        #format {kg[fetched][$kg_k]} {%T};
+        #NOP -- A bag taken back out lands on top of the inventory and the satchel stops being bag 1, so count again;
+        #regex {$kg_k} {{\bbag\b}} {
+            #delay {kg_bagcount} {bagcount quiet} {4};
+        };
         #NOP -- Remembered for the "You have no" and "There is no" replies below;
         #var {kg[asked][$kg_id]} {{key}{$kg_k}{where}{$kg[queue][$kg_k]}};
         #if {"$kg[queue][$kg_k]" == "pocket"} {
@@ -247,6 +271,17 @@
         #line gag;
     };
 } {8};
+
+#NOP -- A bag number past the bags you have (one was in another bag) is hidden too while a fetch runs;
+#action {^There is no bag %d here.$} {
+    #if {&kg[asked][]} {
+        #line gag;
+    };
+} {8};
+
+#NOP -- A thief that scans your inventory takes the keeps off what you carry. The shared thief_attack toggle;
+#NOP -- (common/actions.tin) holds bag1 and bpocket with thief_hold and sends an i after its corpse.;
+#NOP -- That i lets keep guard keep everything on the list again.;
 
 #NOP -- A put all that tries to put one bag in another only happens when the bags lost their keep, like a thief;
 #NOP -- in the Lost City unkeeping everything. Keep the bags at once, then an i keeps every other listed item again.;

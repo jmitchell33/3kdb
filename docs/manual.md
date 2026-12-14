@@ -1250,6 +1250,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `sz_dev` | on | Section Z: after Brain the bots visit the Developer and finish in the arcade. Off: they pause game out to the arcade and finish there |
 | `sz_shield` | on | Section Z: the bots pick up and keep the barrier shield Brain drops (it binds on pickup) before leaving Brain's room |
 | `teleport` | on | Pulls the rope when someone offers you a teleport |
+| `thief_attack` | on | Attacks a mob the moment it scans your inventory to rob you (Durantalist in Serinth). It takes your coins and anything you don't wear or wield, and it all comes back on its corpse. Off: nothing is done |
 | `tskill` | on | Sends tskill when the game tells you a skill is ready to train |
 | `worlddrops` | off | Pauses the bot when a world drop shows up |
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |

@@ -3049,7 +3049,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Seacave](#seacave) | 9k to 104k |  |  |  |
 | [Seahaven](#seahaven) | 9k to 104k |  |  |  |
 | [Seal](#seal) | 14k to 2.6M\* |  |  | banshees3, seal |
-| [Serinth](#serinth) | 71 to 40k |  |  |  |
+| [Serinth](#serinth) | 71 to 40k |  |  | serinth |
 | [Serinth: The 2nd Dimension](#serinththe2nddimension) | 2k to 568M |  |  | serinth-castle, serinth-castle-easy, serinth-wex, lucanus |
 | [Shadow Dragon Lair](#shadowdragonlair) | 311k to 327k |  |  |  |
 | [Shadow Tree](#shadowtree) | 28k to 35k |  |  | shadowtree |
@@ -5645,6 +5645,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 32
 - **Getting there:** portal, 7w, 8s, e, charter serinth
 - **Getting back:** board ferry, w, 8n, 7e, portal
+- **Bots:** `serinth`
+- **Bot mobs:** Durantalist, Hurinteon, Tanary Treeheart, Syrena, Salinsha Maduric, Poritha Zican, Sholitia Nothorin, Satarus, Brytex, Gruntt, Sopem, An ogre guard, A very large Ogre, Royal Minotaur Guard, Minotaur Guard, Minotaur Citizen, Lizardman guard, Lizardman Warrior, Lizardman shaman, Common lizardman, Citizen of Keyloncia, Castle guard, Gate guard, A hill giant guard, A hill giant, Giant, Villager ghost, Villager, Young mage of the, Umber Hulk, Mind Flayer, Black dragon, A huge bugbear, Ebony werewolf, A wolf, A kobold, Forest goblin, An orc, Swamp troll, Swamp thing, Forest walker, Electrapede, Gonlom worm, Collioke Mosquito Trap, A whip vine, Torician beetle, Brownleaf gnome, Bogon lizard, Sedge viper, Red tetrihopper, Green tetrihopper, Yellow tetrihopper, Red-bellied sapsucker, Mouse deer, Mist snail, Eldainian meadow butterfly, Howler monkey, Griffon vulture, Toucan, Puma, Cow, Herder, Farmer, Hermit, Light keeper, Gray Ranger, A wealthy merchant
+- **Note:** Durantalist the master thief robs you (the `thief_attack` toggle attacks him). The bot skips Devil's Isle, his room there is `go durantalist1`
 
 <a id="serinththe2nddimension"></a>
 ### Serinth: The 2nd Dimension
@@ -6302,7 +6305,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**
 
 - **Creator:** Bran
-- **Getting there:** location unknown at this time
+- **Rooms:** 4
+- **Getting there:** Murus Faralain: House Miritar (`go towerofmiritar`), climb ladder. Each corner of the house has a tower
+- **Getting back:** climb down (you fall back to the house)
+- **Note:** Needs a Long Ladder, 100 coins at the Ladder & Things Shoppe (Wayhaven Bazaar, NW corner, enter stall). Every climb uses up the ladder. The tower tops are a trap with no way further up
 
 <a id="towerofpaktor"></a>
 ### Tower of Pak-Tor

@@ -444,8 +444,11 @@
                 #var tickler_mobhp 100;
                 #regex {%1} {[%d%]} {#var tickler_mobhp &1};
                 #var tickler_low 0;
+                #NOP -- A slain mob's ghost (Ghost of <name>) can't be fought, so it never matches a bot mob;
+                #var bot_ghost 0;
+                #regex {%1} {^Ghost of } {#var bot_ghost 1};
                 #foreach $bot[mobs][%*] botmob {
-                    #if {!$bot[foundmob] && !$tickler_low} {
+                    #if {!$bot[foundmob] && !$tickler_low && !$bot_ghost} {
                         #regexp {$mob[long]} {%i$botmob[long]} {
                             checkStrategy {tickler} {.ticklerRoomCheck};
                             #if {$tickler_low} {
