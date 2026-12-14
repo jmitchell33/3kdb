@@ -1,0 +1,102 @@
+#class {common_ranks} {kill};
+#class {common_ranks} {open};
+
+#NOP -- Puts other players' eternal levels and your own explorer rank in the chat window and Discord general.;
+#NOP -- Toggle eternal_levels: the game's [BOOM!] line when anyone reaches a new eternal level.;
+#NOP -- Toggle explorer_rank: a NOTE when your place on the explorer list goes up.;
+#NOP -- Toggle level_notify: a NOTE when anyone in the mage guild gains a guild level.;
+
+#NOP -- Posts a NOTE to the chat window and the same text to Discord general when a webhook is set.;
+#alias {_rank_post} {
+    .notify {%1};
+    #if {&webhook[url][general]} {
+        #var discordChannel $webhook[url][general];
+        postDiscord %2;
+    };
+};
+
+#action {^[BOOM!] %w has eternally reached level %d!$} {
+    #if {"$toggles[eternal_levels]" == "1"} {
+        _rank_post {<fcb>ETERNAL<ddd> %1 has eternally reached level %2!} {ETERNAL: %1 has eternally reached level %2!};
+    };
+};
+
+#NOP -- Toggle level_notify: a NOTE when anyone in the mage guild gains a guild level, from the mage channel line;
+#NOP -- like "[[MAGE]] <name> has become an Arch-Mage level 165!". The title before level goes up with the guild level;
+#action {{^\[\[MAGE\]\] (\w+) has become an? (.+?) level (\d+)!$}} {
+    #if {"$toggles[level_notify]" != "0"} {
+        _rank_post {<fcb>MAGE LEVEL<ddd> %2 has become %3 level %4!} {MAGE LEVEL: %2 has become %3 level %4!};
+    };
+};
+
+#NOP -- The game only shows the explorer rank when asked, so the heartbeat sends a hidden explorer every 10;
+#NOP -- minutes out of combat. One typed by hand still shows, and it and explorers <name> are read the same way.;
+#var explorerLastCheck 0;
+#var explorerHide 0;
+
+#alias {_explorer_heartbeat} {
+    #if {"$toggles[explorer_rank]" != "1" || $incombat || $idle_flag} {
+        #return;
+    };
+    #format explorerNow {%T};
+    #if {$explorerNow - $explorerLastCheck < 600} {
+        #return;
+    };
+    #var explorerLastCheck $explorerNow;
+    #var explorerHide 1;
+    #send {explorer};
+    #NOP -- In case the reply never comes, stop hiding lines after a few seconds;
+    #delay {explorerHideOff} {#var explorerHide 0} {6};
+};
+
+#NOP -- Saves the rank and posts when it is a better place than the last one seen.;
+#alias {_explorer_rank} {
+    #var explorerRankNew {%1};
+    #regex {%1} {^%d} {#var explorerRankNew &1};
+    #var explorerRooms %2;
+    #if {"$my[explorer_rank]" != "" && $explorerRankNew < $my[explorer_rank] && "$toggles[explorer_rank]" == "1"} {
+        _rank_post {<fcb>EXPLORER<ddd> $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms} {EXPLORER: $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms};
+    };
+    #var my[explorer_rank] $explorerRankNew;
+};
+
+#NOP -- The lines of the explorer reply, hidden for the heartbeat's own check. The blank lines between them are;
+#NOP -- hidden by the blank line action in common/gags/gags.tin.;
+#action {^You have visited %d rooms this login.$} {
+    #if {$explorerHide} {#line gag};
+};
+
+#action {^You have explored:$} {
+    #if {$explorerHide} {#line gag};
+};
+
+#action {^ This login : %d rooms.$} {
+    #if {$explorerHide} {#line gag};
+};
+
+#NOP -- The rank comes with a suffix like 24th, the regex above keeps only the number.;
+#action {^ Lifetime   : %d of %d rooms %*Rank: %S$} {
+    #if {$explorerHide} {#line gag};
+    _explorer_rank {%4} {%1};
+};
+
+#action {^ Last time you found a new room: %*$} {
+    #if {$explorerHide} {#line gag};
+};
+
+#NOP -- The last line. One more second of hiding, so the blank line after it goes too.;
+#action {^Top explorer : %*$} {
+    #if {$explorerHide} {
+        #line gag;
+        #delay {explorerHideOff} {#var explorerHide 0} {1};
+    };
+};
+
+#NOP -- A line from explorers <name>, your own row gives the rank too.;
+#action {^%s%d %w%s: %d rooms%*} {
+    #if {"%3" == "$user_cap"} {
+        _explorer_rank {%2} {%5};
+    };
+} {6};
+
+#class {common_ranks} {close};

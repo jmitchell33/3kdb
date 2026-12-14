@@ -31,8 +31,8 @@
 #delay {worlddrops2_watch} {.worlddrops2_watch} {7};
 
 #NOP -- The get keyword: the first word below that is in the name (longer words first), else its last word (some drops, like Robe of;
-#NOP -- Therlasia, show another name until they are picked up);
-#var worldDropKeys {shieldbreaker;buckler;breastplate;gauntlets;boots;helmet;shield;armour;cloak;robes;robe;amulet;skull;staff;blade;flask;kitten;timerender;thundering;device;wand};
+#NOP -- Therlasia, show another name until they are picked up). The game doesn't know the Book of Reset as reset, only by its whole name;
+#var worldDropKeys {book of reset;shieldbreaker;buckler;breastplate;gauntlets;boots;helmet;shield;armour;cloak;robes;robe;amulet;skull;staff;blade;flask;kitten;timerender;thundering;device;wand};
 
 #NOP -- Areas where a world drop on the floor is someone's (put down in town, in a pub), so worlddrops2 leaves it;
 #NOP -- and says nothing.  Drops you find on your own kills are still picked up there;
@@ -45,6 +45,54 @@
     #replace result {%s(%*)} {};
     #regex {$result} {{^(?:a|an|the) (.*)$}} {#var result {&2}};
 };
+
+#NOP -- @worldDropKeyOf{name}: the get keyword for a world drop, see worldDropKeys;
+#function {worldDropKeyOf} {
+    #var result {};
+    #format worldDropLname {%l} {%0};
+    #foreach {$worldDropKeys} {worldDropK} {
+        #if {"$result" == ""} {
+            #regex {$worldDropLname} {%*$worldDropK%*} {
+                #var result {$worldDropK};
+            };
+        };
+    };
+    #if {"$result" == ""} {
+        #var worldDropWords {$worldDropLname};
+        #replace worldDropWords {%s(%*)} {};
+        #replace worldDropWords {%s<%*>} {};
+        #list worldDropWords explode { };
+        #var result {$worldDropWords[-1]};
+    };
+};
+
+#NOP -- A get all from a corpse leaves out anything that binds on pickup and says "Skipping: <item> will bind on pickup.";
+#NOP -- Only world drops and artifacts are got on their own after that. Any other gear that binds on pickup stays in the corpse;
+#action {^Skipping: %* will bind on pickup.$} {
+    #if {$idle_flag} {
+        #return;
+    };
+    #var worldDropSkipped 0;
+    #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$worldDropNames)}} {
+        #var worldDropSkipped 1;
+    };
+    #if {$worldDropSkipped} {
+        #NOP -- Without worlddrops2 a second copy is left alone, it can explode (see .notifyWorldDrop);
+        #if {"$toggles[worlddrops2]" != "1" && "$worldDropHave" == "1"} {
+            #return;
+        };
+        #var worldDropKey {@worldDropKeyOf{%1}};
+        #format {worldDropSeenAt} {%T};
+        #var worldDropNoteKey {@worldDropBaseName{%1}@$roomvnum};
+        get $worldDropKey from corpse;
+        #return;
+    };
+    #if {"$toggles[artifacts]" == "1" && &{artifactNames} && "$artifactNames" != ""} {
+        #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$artifactNames)}} {
+            .artifactSeen {%1} {1};
+        };
+    };
+} {2};
 
 #NOP -- A world drop you put down yourself isn't grabbed again off the floor this session;
 #var worldDropDropped {};
@@ -70,17 +118,7 @@
         #if {&worldDropNotified[$worldDropFloorName@$roomvnum]} {#return};
     };
     #NOP -- worldDropKey is a #var: a #local set inside a #regex branch is gone when the branch ends;
-    #var worldDropKey {};
-    #local lname {};
-    #format lname {%l} {$name};
-    #foreach {$worldDropKeys} {k} {#if {"$worldDropKey" == ""} {#regex {$lname} {%*$k%*} {#var worldDropKey $k}}};
-    #if {"$worldDropKey" == ""} {
-        #local words {$lname};
-        #replace words {%s(%*)} {};
-        #replace words {%s<%*>} {};
-        #list words explode { };
-        #var worldDropKey {$words[-1]};
-    };
+    #var worldDropKey {@worldDropKeyOf{$name}};
     #NOP -- A second copy of some drops explodes as soon as you hold it ("... shudders and trembles in the presence of;
     #NOP -- another of its kind and explodes!", karvec's second Buckler of Eternia on 2026-10-22), so check the inventory;
     #NOP -- first and leave the drop for another character if you already have one;

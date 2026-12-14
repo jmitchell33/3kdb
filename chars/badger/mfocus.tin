@@ -2,12 +2,18 @@
 #class {badger_mfocus} {open};
 
 #NOP -- Mantle focus learner. Each mantle leak (a hit that gets through and makes it fade, or a round with;
-#NOP -- the mantle down) is counted for the;
-#NOP -- mob being fought and the focus in use, and every heartbeat in combat counts a round. mfstat keeps;
-#NOP -- leaks and rounds per mob and focus (blunt, edged, none) between sessions. At bot start the focus with;
-#NOP -- the fewest expected leaks for that bot's mobs is picked, and a long fight against one mob can switch;
-#NOP -- it mid fight. A switch is one GC cast (mfocus in aliases.tin), so it only happens for a clear gain.;
-#NOP -- mfstats shows the table, mflearn on or off turns the picking on or off (the counting always runs);
+#NOP -- the mantle down) is counted for the mob being fought and the focus in use, and every heartbeat in;
+#NOP -- combat counts a round. mfstat keeps leaks and rounds per mob and focus (blunt, edged, none) between;
+#NOP -- sessions. At bot start the focus with the fewest expected leaks for that bot's mobs is picked, and a;
+#NOP -- long fight against one mob can switch it mid fight. A switch is one GC cast (mfocus in aliases.tin),;
+#NOP -- so it only happens for a clear gain. mfstats shows the table, mflearn on or off turns the picking on;
+#NOP -- or off (the counting always runs).;
+
+#NOP -- mfstat and mfset (focus and the mflearn switch) are their own variables in class badger_mfocus_data,;
+#NOP -- saved to mfocus_data.tin in this folder, never inside my. A very large variable crashes tt++ when;
+#NOP -- it is copied, and vars.tin copies all of my. mfstat[<mob>][last] is the day that mob was last;
+#NOP -- fought. Past mfl[max_mobs] mobs, the ones not fought for the longest are dropped (fewest rounds;
+#NOP -- first within a day) until mfl[keep_mobs] are left, so new mobs always have room to build up rounds.;
 
 #NOP -- rounds needed under a focus before its rate for a mob is trusted;
 #var mfl[min_rounds] 20;
@@ -24,16 +30,20 @@
 #var mfl[boss_done] 0;
 #var mfl[down] 0;
 #var mfl[bailed] 0;
+#NOP -- most mobs kept in mfstat, and seconds between saves of mfocus_data.tin;
+#var mfl[max_mobs] 400;
+#var mfl[keep_mobs] 350;
+#var mfl[save_secs] 120;
 
 #alias {_mfl_add}
 {
-    #if {&{my[mfstat][%1][%2][%3]}}
+    #if {&{mfstat[%1][%2][%3]}}
     {
-        #math {my[mfstat][%1][%2][%3]} {$my[mfstat][%1][%2][%3] + %4};
+        #math {mfstat[%1][%2][%3]} {$mfstat[%1][%2][%3] + %4};
     };
     #else
     {
-        #var {my[mfstat][%1][%2][%3]} {%4};
+        #var {mfstat[%1][%2][%3]} {%4};
     };
 };
 
@@ -42,20 +52,20 @@
 #alias {_mfl_rate}
 {
     #var mfl_rate -1;
-    #if {"$my[mfstat][%1][%2][fail]" == "1"}
+    #if {"$mfstat[%1][%2][fail]" == "1"}
     {
         #var mfl_rate 100;
         #return;
     };
     #var mfl_r 0;
     #var mfl_l 0;
-    #if {&{my[mfstat][%1][%2][rounds]}}
+    #if {&{mfstat[%1][%2][rounds]}}
     {
-        #var mfl_r $my[mfstat][%1][%2][rounds];
+        #var mfl_r $mfstat[%1][%2][rounds];
     };
-    #if {&{my[mfstat][%1][%2][leaks]}}
+    #if {&{mfstat[%1][%2][leaks]}}
     {
-        #var mfl_l $my[mfstat][%1][%2][leaks];
+        #var mfl_l $mfstat[%1][%2][leaks];
     };
     #if {$mfl_r >= $mfl[min_rounds]}
     {
@@ -68,7 +78,7 @@
     #if {"$enemy[name]" != ""}
     {
         #format {mfl_mob} {%l} {$enemy[name]};
-        _mfl_add {$mfl_mob} {$my[mfocus]} {leaks} {1};
+        _mfl_add {$mfl_mob} {$mfset[focus]} {leaks} {1};
     };
 }
 {5};
@@ -76,22 +86,29 @@
 #NOP -- maint setup (shared) makes a plain mantle GC. With a focus set, swap it for the focused one;
 #action {^You will cast mantle should your mantle}
 {
-    #if {"$my[mfocus]" == "blunt" || "$my[mfocus]" == "edged"}
+    #if {"$mfset[focus]" == "blunt" || "$mfset[focus]" == "edged"}
     {
-        #delay {mfocus_fix} {mfocus $my[mfocus]} {5};
+        #delay {mfocus_fix} {mfocus $mfset[focus]} {5};
     };
 };
 
 #NOP -- Heartbeat: count a round against the mob being fought, and check a long fight once;
 #alias {_mfocus_tick}
 {
+    #if {&{my[mfstat]} || &{my[mfocus]} || &{my[mflearn]}}
+    {
+        _mfl_migrate;
+    };
     #if {"$incombat" == "1" && "$enemy[name]" != ""}
     {
         #format {mfl_mob} {%l} {$enemy[name]};
-        _mfl_add {$mfl_mob} {$my[mfocus]} {rounds} {1};
+        _mfl_add {$mfl_mob} {$mfset[focus]} {rounds} {1};
         #if {"$mfl_mob" != "$mfl[fight_mob]"}
         {
             #var mfl[fight_mob] {$mfl_mob};
+            #format {mfl_day} {%T};
+            #math {mfl_day} {$mfl_day / 86400};
+            #var {mfstat[$mfl_mob][last]} {$mfl_day};
             #var mfl[fight_rounds] 0;
             #var mfl[boss_done] 0;
         };
@@ -100,7 +117,7 @@
         #NOP -- The down count runs across fights, since short fights end before it would show;
         #if {"$defs[M]" == "1" && "$my[prots][M]" != "1"}
         {
-            _mfl_add {$mfl_mob} {$my[mfocus]} {leaks} {1};
+            _mfl_add {$mfl_mob} {$mfset[focus]} {leaks} {1};
             #math {mfl[down]} {$mfl[down] + 1};
         };
         #else
@@ -111,11 +128,11 @@
         #NOP -- so neither picker chooses it for this mob again, and go back to a plain mantle now.;
         #NOP -- mfl[bailed] keeps it to one swap while that one is still going through;
         #format {mfl_now} {%T};
-        #if {$mfl[down] >= $mfl[down_max] && $mfl_now - $mfl[bailed] > 20 && ("$my[mfocus]" == "blunt" || "$my[mfocus]" == "edged")}
+        #if {$mfl[down] >= $mfl[down_max] && $mfl_now - $mfl[bailed] > 20 && ("$mfset[focus]" == "blunt" || "$mfset[focus]" == "edged")}
         {
             #var mfl[bailed] $mfl_now;
-            #var {my[mfstat][$mfl_mob][$my[mfocus]][fail]} 1;
-            #echo {<faa>Mantle focus: $my[mfocus] mantle won't stay up against $mfl_mob, back to plain.<088>};
+            #var {mfstat[$mfl_mob][$mfset[focus]][fail]} 1;
+            #echo {<faa>Mantle focus: $mfset[focus] mantle won't stay up against $mfl_mob, back to plain.<088>};
             mfocus none;
         };
         #math {mfl[fight_rounds]} {$mfl[fight_rounds] + 1};
@@ -123,7 +140,7 @@
         {
             #var mfl[boss_done] 1;
             _mfl_best_for {$mfl_mob};
-            #if {"$my[mflearn]" == "1" && "$mfl_best" != "" && "$mfl_best" != "$my[mfocus]"}
+            #if {"$mfset[learn]" == "1" && "$mfl_best" != "" && "$mfl_best" != "$mfset[focus]"}
             {
                 #echo {<afa>Mantle focus: long fight with $mfl_mob, $mfl_best leaks less ($mfl_why).<088>};
                 mfocus $mfl_best;
@@ -137,13 +154,13 @@
 {
     #var mfl_best {};
     #var mfl_why {};
-    _mfl_rate {%1} {$my[mfocus]};
+    _mfl_rate {%1} {$mfset[focus]};
     #var mfl_cur $mfl_rate;
     #if {$mfl_cur >= 0}
     {
         #foreach {blunt;edged;none} {mfl_f}
         {
-            #if {"$mfl_f" != "$my[mfocus]"}
+            #if {"$mfl_f" != "$mfset[focus]"}
             {
                 _mfl_rate {%1} {$mfl_f};
                 #NOP -- strictly fewer: a tie (0.0 vs 0.0) once swapped the GC for nothing;
@@ -190,14 +207,14 @@
         #var mfl_weight 0;
         #foreach {blunt;edged;none} {mfl_f}
         {
-            #if {"$my[mfstat][$mfl_mob][$mfl_f][fail]" == "1"}
+            #if {"$mfstat[$mfl_mob][$mfl_f][fail]" == "1"}
             {
                 #var mfl_bad[$mfl_f] 1;
             };
-            #if {&{my[mfstat][$mfl_mob][$mfl_f][rounds]}}
+            #if {&{mfstat[$mfl_mob][$mfl_f][rounds]}}
             {
-                #math {mfl_weight} {$mfl_weight + $my[mfstat][$mfl_mob][$mfl_f][rounds]};
-                #math {mfl_data[$mfl_f]} {$mfl_data[$mfl_f] + $my[mfstat][$mfl_mob][$mfl_f][rounds]};
+                #math {mfl_weight} {$mfl_weight + $mfstat[$mfl_mob][$mfl_f][rounds]};
+                #math {mfl_data[$mfl_f]} {$mfl_data[$mfl_f] + $mfstat[$mfl_mob][$mfl_f][rounds]};
             };
         };
         #if {$mfl_weight > 0}
@@ -246,12 +263,12 @@
             };
         };
         #NOP -- keep the current focus unless the best one is clearly better;
-        #if {"$mfl_pick" != "$my[mfocus]" && $mfl_w[$my[mfocus]] > 0 && !$mfl_bad[$my[mfocus]]}
+        #if {"$mfl_pick" != "$mfset[focus]" && $mfl_w[$mfset[focus]] > 0 && !$mfl_bad[$mfset[focus]]}
         {
             #NOP -- a tie keeps the current focus, a swap is one GC cast;
-            #if {$mfl_bestavg * 100 >= $mfl_avg[$my[mfocus]] * (100 - $mfl[gain])}
+            #if {$mfl_bestavg * 100 >= $mfl_avg[$mfset[focus]] * (100 - $mfl[gain])}
             {
-                #var mfl_pick $my[mfocus];
+                #var mfl_pick $mfset[focus];
             };
         };
         #var mfl_why {};
@@ -273,46 +290,165 @@
         #var mfl_why {${mfl_why} leaks per 100 rounds};
     };
     #NOP -- never keep a focus that failed on one of these mobs;
-    #if {"$mfl_pick" == "" && $mfl_bad[$my[mfocus]]}
+    #if {"$mfl_pick" == "" && $mfl_bad[$mfset[focus]]}
     {
         #var mfl_pick none;
     };
     #echo {<afa>Mantle focus for $bot[alias]: $mfl_why.<088>};
-    #if {"$my[mflearn]" == "1" && "$mfl_pick" != "" && "$mfl_pick" != "$my[mfocus]"}
+    #if {"$mfset[learn]" == "1" && "$mfl_pick" != "" && "$mfl_pick" != "$mfset[focus]"}
     {
         mfocus $mfl_pick;
     };
 };
 
+#NOP -- Older copies kept all of this in my, which vars.tin brings back at login. Move it into mfstat and;
+#NOP -- mfset, then save both files so my stays small. The focus in my is the one the GC was made with, so it wins;
+#alias {_mfl_migrate}
+{
+    #format {mfl_day} {%T};
+    #math {mfl_day} {$mfl_day / 86400};
+    #if {&{my[mfstat]}}
+    {
+        #foreach {*my[mfstat][]} {mfl_mob}
+        {
+            #foreach {blunt;edged;none} {mfl_f}
+            {
+                #if {&{my[mfstat][$mfl_mob][$mfl_f][rounds]}}
+                {
+                    _mfl_add {$mfl_mob} {$mfl_f} {rounds} {$my[mfstat][$mfl_mob][$mfl_f][rounds]};
+                };
+                #if {&{my[mfstat][$mfl_mob][$mfl_f][leaks]}}
+                {
+                    _mfl_add {$mfl_mob} {$mfl_f} {leaks} {$my[mfstat][$mfl_mob][$mfl_f][leaks]};
+                };
+                #if {"$my[mfstat][$mfl_mob][$mfl_f][fail]" == "1"}
+                {
+                    #var {mfstat[$mfl_mob][$mfl_f][fail]} 1;
+                };
+            };
+            #var {mfstat[$mfl_mob][last]} {$mfl_day};
+        };
+        #unvar {my[mfstat]};
+    };
+    #if {&{my[mfocus]}}
+    {
+        #var mfset[focus] {$my[mfocus]};
+        #unvar {my[mfocus]};
+    };
+    #if {&{my[mflearn]}}
+    {
+        #var mfset[learn] {$my[mflearn]};
+        #unvar {my[mflearn]};
+    };
+    _mfl_save;
+    _variable_export;
+};
+
+#NOP -- mfl_total = all rounds counted against mob %1, every focus together;
+#alias {_mfl_total}
+{
+    #var mfl_total 0;
+    #foreach {blunt;edged;none} {mfl_tf}
+    {
+        #if {&{mfstat[%1][$mfl_tf][rounds]}}
+        {
+            #math {mfl_total} {$mfl_total + $mfstat[%1][$mfl_tf][rounds]};
+        };
+    };
+};
+
+#NOP -- Over mfl[max_mobs] mobs, drop mobs until mfl[keep_mobs] are left. The oldest last day goes first,;
+#NOP -- a mob with no last day counts as the oldest. Within that day the cut on rounds doubles each pass,;
+#NOP -- so the mobs with the fewest rounds go first;
+#alias {_mfl_prune}
+{
+    #if {&mfstat[] <= $mfl[max_mobs]}
+    {
+        #return;
+    };
+    #while {&mfstat[] > $mfl[keep_mobs]}
+    {
+        #var mfl_oldest -1;
+        #foreach {*mfstat[]} {mfl_pmob}
+        {
+            #var mfl_plast 0;
+            #if {&{mfstat[$mfl_pmob][last]}}
+            {
+                #var mfl_plast $mfstat[$mfl_pmob][last];
+            };
+            #if {$mfl_oldest < 0 || $mfl_plast < $mfl_oldest}
+            {
+                #var mfl_oldest $mfl_plast;
+            };
+        };
+        #var mfl_cut 1;
+        #var mfl_left 1;
+        #while {$mfl_left && &mfstat[] > $mfl[keep_mobs]}
+        {
+            #var mfl_left 0;
+            #foreach {*mfstat[]} {mfl_pmob}
+            {
+                #var mfl_plast 0;
+                #if {&{mfstat[$mfl_pmob][last]}}
+                {
+                    #var mfl_plast $mfstat[$mfl_pmob][last];
+                };
+                #if {$mfl_plast == $mfl_oldest && &mfstat[] > $mfl[keep_mobs]}
+                {
+                    _mfl_total {$mfl_pmob};
+                    #if {$mfl_total <= $mfl_cut}
+                    {
+                        #unvar {mfstat[$mfl_pmob]};
+                    };
+                    #else
+                    {
+                        #var mfl_left 1;
+                    };
+                };
+            };
+            #math {mfl_cut} {$mfl_cut * 2};
+        };
+    };
+};
+
+#alias {_mfl_save}
+{
+    _mfl_prune;
+    #class {badger_mfocus_data} {write} {chars/$user/mfocus_data.tin};
+};
+
+#ticker {mfocus_save} {_mfl_save} {$mfl[save_secs]};
+
 #alias {mflearn}
 {
     #switch {"%1"}
     {
-        #case {"on"} {#var my[mflearn] 1};
-        #case {"off"} {#var my[mflearn] 0};
+        #case {"on"} {#var mfset[learn] 1};
+        #case {"off"} {#var mfset[learn] 0};
     };
-    #echo {<ffa>Mantle focus picking is $my[mflearn] (mflearn on or off). Focus now $my[mfocus].<088>};
+    _mfl_save;
+    #echo {<ffa>Mantle focus picking is $mfset[learn] (mflearn on or off). Focus now $mfset[focus].<088>};
 };
 
 #alias {mfstats}
 {
     #echo {<ffa>Mantle leaks per 100 rounds (rounds) by mob and focus:<088>};
-    #foreach {*my[mfstat][]} {mfl_mob}
+    #foreach {*mfstat[]} {mfl_mob}
     {
         #var mfl_line {};
         #foreach {blunt;edged;none} {mfl_f}
         {
             #var mfl_r 0;
             #var mfl_l 0;
-            #if {&{my[mfstat][$mfl_mob][$mfl_f][rounds]}}
+            #if {&{mfstat[$mfl_mob][$mfl_f][rounds]}}
             {
-                #var mfl_r $my[mfstat][$mfl_mob][$mfl_f][rounds];
+                #var mfl_r $mfstat[$mfl_mob][$mfl_f][rounds];
             };
-            #if {&{my[mfstat][$mfl_mob][$mfl_f][leaks]}}
+            #if {&{mfstat[$mfl_mob][$mfl_f][leaks]}}
             {
-                #var mfl_l $my[mfstat][$mfl_mob][$mfl_f][leaks];
+                #var mfl_l $mfstat[$mfl_mob][$mfl_f][leaks];
             };
-            #if {"$my[mfstat][$mfl_mob][$mfl_f][fail]" == "1"}
+            #if {"$mfstat[$mfl_mob][$mfl_f][fail]" == "1"}
             {
                 #format {mfl_cell} {%s failed} {$mfl_f};
             };
@@ -334,8 +470,26 @@
 
 #class {badger_mfocus} {close};
 
-#NOP -- the table, focus and on switch live in my[], which vars.tin saves (xmy), so they last between sessions;
-#if {!&{my[mflearn]}}
+#NOP -- Load mfstat and mfset from mfocus_data.tin once. A reread of this file keeps what is in memory;
+#if {!&{mfstat}}
 {
-    #var my[mflearn] 1;
+    #script {mfl_file} {test -f chars/$user/mfocus_data.tin && echo 1 || echo 0};
+    #if {"$mfl_file[1]" == "1"}
+    {
+        #read chars/$user/mfocus_data.tin;
+    };
 };
+#class {badger_mfocus_data} {open};
+#if {!&{mfstat}}
+{
+    #var mfstat {};
+};
+#if {!&{mfset[focus]}}
+{
+    #var mfset[focus] blunt;
+};
+#if {!&{mfset[learn]}}
+{
+    #var mfset[learn] 1;
+};
+#class {badger_mfocus_data} {close};

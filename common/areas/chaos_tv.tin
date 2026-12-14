@@ -1,0 +1,235 @@
+#class {chaos_tv} {kill};
+#class {chaos_tv} {open};
+
+#NOP -- The Chaos TV. A Small ChaosBrand(tm) Television Set wanders the streets of Chaos and leads to four areas.;
+#NOP -- Turn knob changes the channel, then enter screen goes in: channel one is Dragonball Z, two is the Simpsons,;
+#NOP -- three is Dexter's Laboratory and four is Simpsons 2.0.;
+#NOP -- The TV moves, so it can't be a map exit. The map has a tv<channel> exit from the Center of Chaos (196) that;
+#NOP -- runs .ride tv<channel> (common/map/rides.tin), and the ride boards with .tv_enter <channel>.;
+#NOP -- .tv_enter walks the Chaos TV finder loop (it starts and ends at 196) one room at a time until the TV is in;
+#NOP -- the room, turns the knob to the channel and enters. If the TV wanders off first, the search goes on.;
+#NOP -- Going out (enter door, enter vortex or enter screen inside) puts you in the TV's room, wherever it is by then. The map;
+#NOP -- has an exit from each area's way out to 196 that runs .ride tv_out, which goes out and walks back to 196.;
+#NOP -- The TV wanders while you are inside, so on the way out findhere puts the map in the room you come out in.;
+#NOP -- tvsearch stops a search.;
+#NOP -- The HUGE refrigerator (the Wandering Refrigerator, with Da Freezer! inside) roams the same streets.;
+#NOP -- .fridge_enter walks the same loop and opens the refrigerator once it is in the room.;
+#NOP -- Leave inside the refrigerator drops you wherever it is by then, the same as the TV.;
+#NOP -- The Erratio Forest (with the Tabard Inn inside) roams there too. .erratio_enter finds it, and enter gap inside comes out wherever it is.;
+
+#var tv_loop {n;n;n;s;s;s;s;s;n;n;w;n;n;s;s;s;s;n;n;w;n;n;s;s;s;s;s;n;n;n;w;n;n;s;s;s;s;n;u;d;n;w;e;n;w;n;n;s;s;e;s;s;w;s;e;e;n;n;e;s;e;w;n;n;w;s;w;w;n;e;n;w;w;e;e;e;e;e;n;n;w;w;e;e;s;s;s;s;n;n;e;n;n;s;s;s;s;s;s;w;e;s;out1;n;n;e;n;s;s;n;e;n;n;n;n;w;e;s;s;s;e;e;e;n;s;s;w;w;w;e;n;w;w;w;s;w;w;e;e;n;e;e;e;n;n;s;w;w;n;n;n;w;e;s;e;e;w;w;s;s;e;e;s;w;w;w;s;w;w;n;n;w;w;w};
+#list tv_steps create {$tv_loop};
+
+#NOP -- The words the game uses for the channel numbers;
+#var tv_channel_word {{1}{one}{2}{two}{3}{three}{4}{four}};
+
+#var tv[state] {idle};
+
+#alias {.tv_echo} {
+    #echo {<ceb>TV:<088> %1};
+};
+
+#NOP -- .tv_enter <channel>: find the TV, turn it to that channel and go in. Start it at the Center of Chaos (196).;
+#alias {.tv_enter} {
+    #if {!&{tv_channel_word[%1]}} {
+        .tv_echo {<faa>no channel %1, it goes 1 to 4.<088>};
+        #return;
+    };
+    #var tv[want] {$tv_channel_word[%1]};
+    #var tv[look] {Television Set};
+    #var tv[go] {};
+    .tv_search_start {looking for the TV around Chaos, for channel %1.};
+};
+
+#NOP -- .fridge_enter: find the roaming HUGE refrigerator and open it to go in. Start it at the Center of Chaos (196).;
+#alias {.fridge_enter} {
+    #var tv[want] {};
+    #var tv[look] {HUGE refrigerator};
+    #var tv[go] {open refrigerator};
+    .tv_search_start {looking for the HUGE refrigerator around Chaos.};
+};
+
+#NOP -- .erratio_enter: find the roaming Erratio Forest and squeeze in. Start it at the Center of Chaos (196).;
+#alias {.erratio_enter} {
+    #var tv[want] {};
+    #var tv[look] {Erratio Forest};
+    #var tv[go] {enter forest};
+    .tv_search_start {looking for the Erratio Forest around Chaos.};
+};
+
+#NOP -- .truck_enter: find the roaming Ice Cream Truck, it drives the same streets as the TV, and go in. Start it at;
+#NOP -- the Center of Chaos (196);
+#alias {.truck_enter} {
+    #var tv[want] {};
+    #var tv[look] {Ice Cream Truck};
+    #var tv[go] {enter truck};
+    .tv_search_start {looking for the Ice Cream Truck around Chaos.};
+};
+
+#alias {.tv_search_start} {
+    #var tv[step] 0;
+    #var tv[turns] 0;
+    #var tv[ticks] 0;
+    #var tv[stepping] 0;
+    #NOP -- The walk to the Center of Chaos may still be on its way, so the search starts once its room is in;
+    #var tv[state] {start};
+    .tv_echo {%1};
+    #var room[updated] 0;
+    #send {glance};
+    #delay {tv_tick} {.tv_tick} {0.3};
+};
+
+#alias {tvsearch} {
+    #var tv[state] {idle};
+    #undelay {tv_tick};
+    #undelay {tv_knob};
+    .tv_echo {search stopped.};
+};
+
+#NOP -- @tv_here{}: 1 when the TV (or what tv[look] names) is in the room's things (common/room.tin fills room[items]);
+#function {tv_here} {
+    #var result 0;
+    #foreach {$room[items][%*]} {tv_it} {
+        #regexp {$tv_it} {$tv[look]} {
+            #var result 1;
+        };
+    };
+};
+
+#NOP -- One step at a time. Each step waits for its room (room[updated] is set at the prompt) or 3 seconds.;
+#NOP -- The things in the room come in before that prompt, so the TV can be looked for as soon as it is set.;
+#alias {.tv_tick} {
+    #if {"$tv[state]" == "start"} {
+        #math tv[ticks] {$tv[ticks] + 1};
+        #if {$tv[ticks] > 100} {
+            .tv_echo {<faa>never got to the Center of Chaos, search stopped.<088>};
+            #var tv[state] {idle};
+            #return;
+        };
+        #if {$room[updated]} {
+            #regexp {$room_short} {The center of Chaos} {
+                #map goto 196;
+                #var tv[state] {search};
+                #var tv[ticks] 0;
+            } {
+                #var room[updated] 0;
+            };
+        };
+        #delay {tv_tick} {.tv_tick} {0.3};
+        #return;
+    };
+    #if {"$tv[state]" != "search"} {
+        #return;
+    };
+    #if {$tv[stepping]} {
+        #math tv[ticks] {$tv[ticks] + 1};
+        #if {!$room[updated] && $tv[ticks] < 30} {
+            #delay {tv_tick} {.tv_tick} {0.1};
+            #return;
+        };
+        #var tv[stepping] 0;
+    };
+    #if {@tv_here{}} {
+        #map get roomvnum tvroom;
+        #NOP -- Something with no knob, like the refrigerator, is simply opened;
+        #if {"$tv[go]" != ""} {
+            #var tv[state] {enter};
+            #send {$tv[go]};
+            #delay {tv_knob} {.tv_lost} {4};
+            #return;
+        };
+        #var tv[state] {knob};
+        #var tv[turns] 0;
+        .tv_turn;
+        #return;
+    };
+    #math tv[step] {$tv[step] + 1};
+    #if {$tv[step] > &tv_steps[]} {
+        #var tv[step] 1;
+    };
+    #var tv[ticks] 0;
+    #var room[updated] 0;
+    #var tv[stepping] 1;
+    #NOP -- Sent as typed, not with #send, so the mapper follows the move.;
+    $tv_steps[$tv[step]];
+    #delay {tv_tick} {.tv_tick} {0.1};
+};
+
+#NOP -- Turn the knob until the channel is the one wanted. No answer means the TV left, so the search goes on.;
+#alias {.tv_turn} {
+    #math tv[turns] {$tv[turns] + 1};
+    #if {$tv[turns] > 8} {
+        .tv_echo {<faa>the knob never came to channel $tv[want], search stopped.<088>};
+        #var tv[state] {idle};
+        #return;
+    };
+    #send {turn knob};
+    #delay {tv_knob} {.tv_lost} {3};
+};
+
+#action {to channel %w.} {
+    #if {"$tv[state]" == "knob"} {
+        #undelay {tv_knob};
+        #if {"%1" == "$tv[want]"} {
+            #var tv[state] {enter};
+            #send {enter screen};
+            #delay {tv_knob} {.tv_lost} {4};
+        };
+        #else {
+            .tv_turn;
+        };
+    };
+} {4};
+
+#NOP -- A map no longer in the TV's room means the screen took you in and the ride moved the map, so the search is over.;
+#alias {.tv_lost} {
+    #if {"$tv[state]" != "knob" && "$tv[state]" != "enter"} {
+        #return;
+    };
+    #map get roomvnum tv_now;
+    #if {"$tv_now" != "$tvroom"} {
+        #var tv[state] {idle};
+        #return;
+    };
+    .tv_echo {it moved on, looking again.};
+    #var tv[state] {search};
+    #var tv[stepping] 0;
+    #delay {tv_tick} {.tv_tick} {0.3};
+};
+
+#NOP -- .tv_out <command>: leave an area by the TV and walk back to the Center of Chaos, for the tv_out ride.;
+#alias {.tv_out} {
+    #var tv[state] {out};
+    #send {%0};
+};
+
+#NOP -- .tv_out_back: runs from the way out line in maphelper.tin. The TV has moved since you went in, so findhere;
+#NOP -- puts the map in the right room. For the tv_out ride the map then walks to 196 and the ride carries on;
+#alias {.tv_out_back} {
+    #var tv[out_ride] 0;
+    #if {"$tv[state]" == "out"} {
+        #var tv[out_ride] 1;
+    };
+    #var tv[state] {out_find};
+    #var tv[ticks] 0;
+    findhere;
+    #delay {tv_tick} {.tv_out_wait} {1};
+};
+
+#alias {.tv_out_wait} {
+    #if {"$tv[state]" != "out_find"} {
+        #return;
+    };
+    #math tv[ticks] {$tv[ticks] + 1};
+    #if {"$finding_here" == "on" && $tv[ticks] < 20} {
+        #delay {tv_tick} {.tv_out_wait} {1};
+        #return;
+    };
+    #var tv[state] {idle};
+    #if {$tv[out_ride]} {
+        #map run 196;
+        #showme {TV: back at the Center of Chaos.};
+    };
+};
+
+#class {chaos_tv} {close};

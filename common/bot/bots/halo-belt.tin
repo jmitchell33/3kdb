@@ -19,6 +19,11 @@
 #var haloq[loops] 0;
 #var haloq[shiny] 0;
 #var haloq[retried] 0;
+#var haloq[gunhunts] 0;
+#NOP -- 1 once .halo_gun_hold (common/areas/halo.tin) has kept a gun to throw;
+#var haloq[held] 0;
+#NOP -- The Halo loop from the cryo chamber and back, used by the gun hunt and the elite hunt;
+#var haloq[loop] {w;n;w;n;w;s;w;s;s;s;e;n;s;e;n;s;e;w;s;w;e;e;u;n;w;e;e;n;n;e;e;e;w;n;w;n;w;w;s;s;e;s;s;w;s;d;w;n;w;w;n;n;n;e;n;e;s;e;s;e};
 #var haloq[corpsetrig] $corpsetrigStatus;
 
 #NOP -- A scalpel already carried (from an earlier run) skips the window: the hunt starts at 21509;
@@ -49,6 +54,9 @@ i;
 
 #alias {.haloqThrow} {
     #if {&{haloq_throw}} {throw $haloq_throw through west window};
+    #NOP -- The gun .halo_gun_hold kept (common/areas/halo.tin) is let go first, so it can be thrown;
+    unkeep gun;
+    #var haloq[held] 0;
     throw gun through west window;
     throw rifle through west window;
     w;
@@ -58,11 +66,28 @@ i;
     #if {&{haloq_throw}} {get $haloq_throw};
     search tray;
     #class {bot} {open};
-    #delay {haloqWait} {
-        #echo {<fab>HALO BELT: no scalpel. Nothing to break the window with? Bring something heavy (a tower shield from the smithy), #var haloq_throw shield, and +halo-belt again. Stopping.<088>};
-        .stop;
-    } {15};
+    #delay {haloqWait} {.haloqGunHunt} {15};
     #class {bot} {close};
+};
+
+#NOP -- No scalpel after the throw means there was no gun to throw, since the grunts on the way were dead.;
+#NOP -- So it walks round to the cryo chamber and the whole Halo loop killing grunts, then to the window again.;
+#NOP -- The first gun a grunt drops is kept by .halo_gun_hold (common/areas/halo.tin).;
+#NOP -- After 3 hunts with no scalpel it gives up;
+#alias {.haloqGunHunt} {
+    #math haloq[gunhunts] {$haloq[gunhunts] + 1};
+    #if {$haloq[gunhunts] > 3} {
+        #echo {<fab>HALO BELT: no scalpel after 3 hunts for a gun. Bring something heavy (a tower shield from the smithy), #var haloq_throw shield, and +halo-belt again. Stopping.<088>};
+        .stop;
+        #return;
+    };
+    #echo {<fab>HALO BELT: nothing to throw through the window, hunting grunts for a gun (try $haloq[gunhunts] of 3).<088>};
+    #NOP -- The w into the lab moved the map even though the window held, so it goes back to the chamber;
+    #map goto 21509;
+    #var bot[path] {n;w;e;s;s;w;s;d;w;n;w;n;w;n;n;e;n;e;s;e;s;e;$haloq[loop];w;n;w;n;w;s;w;s;s;s;e;e;s;e;u;n;e;n;.haloqWindow};
+    #list bot[steps] create {$bot[path]};
+    #var bot[step] 1;
+    ..;
 };
 
 #NOP -- Out of the lab, first back round to 21511 (n,w of the observation chamber, a grunt and an elite are;
@@ -79,7 +104,6 @@ i;
     corpsetrig-off;
     #list bot[mobs] clear;
     #list bot[mobs] add {{{long} {A blue-armoured elite} {target} {elite}}};
-    #var haloq[loop] {w;n;w;n;w;s;w;s;s;s;e;n;s;e;n;s;e;w;s;w;e;e;u;n;w;e;e;n;n;e;e;e;w;n;w;n;w;w;s;s;e;s;s;w;s;d;w;n;w;w;n;n;n;e;n;e;s;e;s;e};
     #var bot[path] {n;w;e;s;s;w;s;d;w;n;w;n;w;n;n;e;n;e;s;e;s;e};
     #if {"%1" == "lab"} {#var bot[path] {n;w;n;w;s;w;s;s;s;e;e;s;e;u;n;e;n;$bot[path]}};
     #list bot[steps] create {$bot[path]};

@@ -1,0 +1,40 @@
+#NOP -- Deep Mountain (Underdark): the arena, vnum 4880;
+#class {area_deep_mountain} {kill};
+#class {area_deep_mountain} {open};
+
+#NOP -- The arena fighters other than Beloch, who only comes out when he's challenged by name;
+#var dm_arena_fighters {grundar;sholan;crae;aranow;heorki;noeque;yoeln;ghoti;delundar};
+#var dm_arena_vnum 4880;
+
+#NOP -- challenge_all: challenge every arena fighter except Beloch;
+#alias {challenge_all} {
+    #foreach {$dm_arena_fighters} dm_fighter {
+        challenge $dm_fighter;
+    };
+};
+
+#NOP -- toggle beloch_fight: when Beloch storms out (your challenge or anyone's), attack him;
+#NOP -- It only fights Beloch and never challenges him by itself. challenge_all is there for the other fighters;
+#NOP -- It only acts in the arena, so leaving the toggle on anywhere else does nothing;
+#action {^Beloch storms out to do battle!$} {
+    #if {"$toggles[beloch_fight]" == "1" && !$idle_flag} {
+        .dm_in_arena;
+        #if {$dm_here} {
+            kill beloch;
+        };
+    };
+} {4};
+
+#NOP -- .dm_in_arena: dm_here is 1 in the arena, by the map's room or, if the map is lost, the room's name;
+#alias {.dm_in_arena} {
+    #var dm_here 0;
+    #map get roomvnum dm_vnum;
+    #if {"$dm_vnum" == "$dm_arena_vnum"} {
+        #var dm_here 1;
+    };
+    #regex {$room_short} {{^(-R-_)?Deep Mountain Arena}} {
+        #var dm_here 1;
+    };
+};
+
+#class {area_deep_mountain} {close};

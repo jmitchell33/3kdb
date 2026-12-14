@@ -298,8 +298,10 @@
     corpsetrig+ divvy;
     corpsetrig+ getAll;
     corpsetrig+ crafting;
-    corpsetrig+ szCaps;
-    corpsetrig+ szGreenCap;
+    corpsetrig+ .szcaps;
+    corpsetrig+ .szcaps;
+    corpsetrig+ .szcapg;
+    corpsetrig+ .szcapg;
     corpsetrig-on;
 };
 
@@ -406,20 +408,6 @@
 #NOP -- rolm room;
 #alias {pryout} {prys_exit};
 
-#NOP -- challenge all mobs in arena;
-#alias {challenge_all} {
-    challenge grundar;
-    challenge sholan;
-    challenge crae;
-    challenge beloch;
-    challenge aranow;
-    challenge heorki;
-    challenge noeque;
-    challenge yoeln;
-    challenge ghoti;
-    challenge delundar;
-};
-
 #alias {arena_kill_all} {
     kill grundar;
     kill sholan;
@@ -443,16 +431,6 @@
     kill yoeln;
     kill ghoti;
     kill delundar;
-};
-
-#NOP -- beloch bot: auto_beloch is read by the Beloch action in actions.tin, off until belochboton;
-#if {&{auto_beloch} == 0} {#var auto_beloch 0};
-#alias {belochboton} {
-    #var auto_beloch 1;
-};
-
-#alias {belochbotoff} {
-    #var auto_beloch 0;
 };
 
 #NOP -- amy: steps to get to freeway bear;
@@ -623,11 +601,8 @@
 
 #NOP -- areas;
 #list pete3kdb add {{{name} {pryout} {type} {areas} {desc} {attempt to get out of prysmia room}}};
-#list pete3kdb add {{{name} {challenge_all} {type} {areas} {desc} {challenge all mobs in arena}}};
 #list pete3kdb add {{{name} {arena_kill_all} {type} {areas} {desc} {kill all arena mobs}}};
 #list pete3kdb add {{{name} {arena_kill_all2} {type} {areas} {desc} {kill all arena mobs except beloch}}};
-#list pete3kdb add {{{name} {belochboton} {type} {areas} {desc} {beloch bot ON}}};
-#list pete3kdb add {{{name} {belochbotoff} {type} {areas} {desc} {beloch bot OFF}}};
 #list pete3kdb add {{{name} {pede_run} {type} {areas} {desc} {gather all pedes}}};
 #list pete3kdb add {{{name} {kayos_run} {type} {areas} {desc} {gathers all the hunting kayos mobs}}};
 #list pete3kdb add {{{name} {charm} {type} {areas} {desc} {Forest of charms steps: charm 1-8 or key, charm help}}};
@@ -645,7 +620,78 @@
 
 .add_speedrun {home} {misc} {13717} {Jesse's house (home 986)};
 
+#NOP -- Section Z capsules for the corpsetrig (.szcaps for blue and orange, .szcapg for green). They hide;
+#NOP -- the game's answer when there is no capsule to swallow.;
+#NOP -- sz_quiet counts the swallow answers still to come from them. Answers come back in order, so a swallow;
+#NOP -- typed by hand after them still shows its answer.;
+#var sz_quiet 0;
+
+#alias {.szcaps}
+{
+    #math sz_quiet {$sz_quiet + 2};
+    swallow blue capsule;
+    swallow orange capsule;
+    #delay {sz_quiet_reset} {#var sz_quiet 0} {10};
+};
+
+#alias {.szcapg}
+{
+    #math sz_quiet {$sz_quiet + 1};
+    swallow green capsule;
+    #delay {sz_quiet_reset} {#var sz_quiet 0} {10};
+};
+
+#NOP -- One swallow answer came back. %1 is 1 to hide it when it came from .szcaps or .szcapg;
+#alias {.sz_quiet_answer}
+{
+    #if {$sz_quiet > 0}
+    {
+        #math sz_quiet {$sz_quiet - 1};
+        #if {%1}
+        {
+            #line gag;
+        };
+    };
+};
+
+#action {^There is no reason to 'swallow' here.$}
+{
+    .sz_quiet_answer 1;
+} {4};
+
+#action {^You swallow the pale %w capsule and feel}
+{
+    .sz_quiet_answer 0;
+} {4};
+
+#action {^You eat the pale %w capsule and feel}
+{
+    .sz_quiet_answer 0;
+} {4};
+
+#NOP -- A saved corpsetrig list may still have szCaps or szGreenCap, so they are swapped for the quiet ones.;
+#NOP -- It runs after the class closes, so corpseActions never becomes part of this class.;
+#alias {.sz_quiet_swap}
+{
+    #foreach {*corpseActions[]} {sz_i}
+    {
+        #if {"$corpseActions[$sz_i][name]" == "szCaps"}
+        {
+            #var corpseActions[$sz_i][name] {.szcaps};
+            #var corpseActions[$sz_i][action] {.szcaps};
+        };
+        #elseif {"$corpseActions[$sz_i][name]" == "szGreenCap"}
+        {
+            #var corpseActions[$sz_i][name] {.szcapg};
+            #var corpseActions[$sz_i][action] {.szcapg};
+        };
+    };
+};
+
 #class {player_aliases} {close};
+
+#NOP -- swap a saved szCaps or szGreenCap in the corpsetrig list for the quiet ones;
+.sz_quiet_swap;
 
 #NOP -- gypsyid: identify the bags at the town gypsy, see gypsyid.tin;
 #read chars/$user/gypsyid.tin;

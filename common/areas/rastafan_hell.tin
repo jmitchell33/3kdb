@@ -461,7 +461,7 @@
     #if {$hell[active] && &hell[queue][]} {
         #list hell[queue] delete 1;
         #NOP -- No room follows a failed move, so the hell stepper has to be poked to try again;
-        #if {&{bot[active]} && "$bot[file]" == "rastafan_hell"} {
+        #if {&{bot[active]} && ("$bot[file]" == "rastafan_hell" || "$bot[file]" == "rastafan_hell2")} {
             #math hell[retry] {$hell[retry] + 1};
             #if {$hell[retry] <= 3} {
                 #delay {hell_retry} {.check_room} {1};
@@ -511,7 +511,7 @@
     #NOP -- The stepper asked for a step while the room was waiting;
     #if {$hell[botwait]} {
         #var hell[botwait] 0;
-        #if {&{bot[active]} && "$bot[file]" == "rastafan_hell"} {
+        #if {&{bot[active]} && ("$bot[file]" == "rastafan_hell" || "$bot[file]" == "rastafan_hell2")} {
             .check_room;
         };
     };
@@ -1009,6 +1009,7 @@
 #NOP -- follow the map exit for the move's label, and a map room whose exits don't match is dropped;
 #alias {.hell_map_follow} {
     #var hell_mapnew {};
+    #var hell_fixed 1;
     #if {"$hell_soul" == "enter" || $hell_entrance} {
         #var hell_mapnew 49782;
     };
@@ -1022,6 +1023,7 @@
         #var hell_mapnew 56108;
     };
     #elseif {"$hell_mv" != "" && "$hell[vnum]" != ""} {
+        #var hell_fixed 0;
         .hell_label {$hell_mv};
         #if {"$hell_lab" != ""} {
             #map get roomexits hell_mx $hell[vnum];
@@ -1032,6 +1034,7 @@
     };
     #regex {$room_short} {^{-R-_|}Swirling Mists - With A Big Sign} {
         #var hell_mapnew 49078;
+        #var hell_fixed 1;
     };
     #if {"$hell_mapnew" == ""} {
         #if {"$hell_mv" != ""} {
@@ -1039,7 +1042,13 @@
         };
         #return;
     };
-    #NOP -- Check the map room has this room's exits;
+    #NOP -- Check the map room has this room's exits. The fixed rooms above are known for sure, and the;
+    #NOP -- entrance's map name is too long to hold all its exits, so they skip the check.;
+    #if {$hell_fixed} {
+        #var hell[vnum] {$hell_mapnew};
+        #map goto $hell_mapnew;
+        #return;
+    };
     .hell_labels_here;
     #map get roomname hell_mname $hell_mapnew;
     #var hell_mlabs {@findhere_exits{$hell_mname}};

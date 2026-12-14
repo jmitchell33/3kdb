@@ -194,5 +194,26 @@
 	};
 };
 
+#NOP -- The map opens the two doors with this, as the board command of the fallout1 and fallout2 rides.;
+#NOP -- It tries the saved code first and runs the solver when there is none or the code has rotated.;
+#NOP -- The ride carries on with the walk when the panel chimes.;
+#alias {.fallout_door} {
+    #var fallout_door_num %1;
+    #if {"$doorcombos[%1]" == "" || "$doorcombos[%1]" == "blah%1"} {
+        dsolve %1;
+        #return;
+    };
+    #class {fallout_door_wait} {kill};
+    #class {fallout_door_wait} {open};
+    #action {^The panel buzzes loudly and stops flashing.} {
+        #class {fallout_door_wait} {kill};
+        #echo {<138>Fallout: the saved code for door $fallout_door_num has rotated, solving it again.<088>};
+        #NOP -- The panel needs a moment before it takes the next code, or the solver reads this old result.;
+        #delay {fallout_door_solve} {dsolve $fallout_door_num} {4};
+    } {4};
+    #class {fallout_door_wait} {close};
+    enter $doorcombos[%1];
+};
+
 #class {area_fallout_shelter} {close};
 

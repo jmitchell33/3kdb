@@ -1,0 +1,22 @@
+#class {halo_area} {kill};
+#class {halo_area} {open};
+
+#NOP -- Halo shield belt quest (common/bot/bots/halo-belt.tin): a plasma pistol or rifle from a grunt is thrown;
+#NOP -- through the observation chamber window to get the scalpel. A corpse action that gets everything and bags;
+#NOP -- it would take the gun along with the loot, and then there is nothing to throw.;
+#NOP -- corpse_trig (common/corpsetrig.tin) calls this before any corpse action, so one gun is kept first.;
+#NOP -- That works whatever bags, pockets, followers or commands a player's own corpse actions use.;
+#NOP -- Only the halo-belt bot looking for the scalpel tries it, so other Halo kills aren't touched.;
+#NOP -- Only one gun is kept (haloq[held]), since the throw unkeeps one. More kept guns stayed kept after the;
+#NOP -- quest and were never donated or bagged.;
+#alias {.halo_gun_hold} {
+    #if {"$bot[alias]" != "halo-belt" || "$haloq[stage]" != "scalpel" || "$haloq[held]" == "1"} {
+        #return;
+    };
+    get gun from corpse;
+    get gun;
+    keep gun;
+    #var haloq[held] 1;
+};
+
+#class {halo_area} {close};

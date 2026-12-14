@@ -1,0 +1,538 @@
+#class {arealist} {kill};
+#class {arealist} {open};
+
+#NOP -- arealist: the game's own area list, with what 3kdb has for each area added to the end of its row.;
+#NOP -- go <name> is the speedrun into the area, Bot says yes when a bot runs there, data means adata knows it,;
+#NOP -- and dirs means adata has the walk there and back. qdata and ddata say yes when a quest or dungeon is there.;
+#NOP -- arealist <word> shows one area, with its rooms on the map too.;
+#NOP -- A total at the bottom counts the areas listed and how many have each of those.;
+#NOP -- The speedrun and bot of each area are looked up once, the first time, and kept one variable per area.;
+#NOP -- toggle arealist off takes all of it away, so arealist goes to the game as it is. It is on by default.;
+
+#var al[on] 0;
+#var al[list] 0;
+#var al[built] 0;
+#NOP -- al_loaded is how .arealist_watch below tells whether this class is in.;
+#var al_loaded 1;
+
+#NOP -- Areas the game lists under another name than the map, adata and ddata use. Their names here are looked up too.;
+#var al_alt {
+    {A High Tor} {Tor}
+    {Care Bears 2.0} {Care Bears}
+    {Catacombs} {Catacombs 2}
+    {Crevice of the Mystic Seal} {Mystic Seal;Mystic Seal - Lair of the Kraken}
+    {Desert Nomad Village} {Desert Nomads}
+    {Dragonball Z} {Dragonball Z Classic}
+    {Forest of Menhirs} {Menhirs}
+    {Freezer} {Da Freezer!}
+    {Happy Ed's Chinchilla Farm} {Happy Ed's Chinchilla Farm 2.0}
+    {Longshadow Orc Encampment} {Longshadow Camp;Longshadow Battleground}
+    {Rimalkin Cave 2.0} {Rimalkins Cave 2.0}
+    {Ryogi-Pei} {Ryogi-Pei Docks}
+    {Serinth 2.0} {Serinth: The 2nd Dimension}
+    {The Simpsons 2.0} {Simpsons Expansion}
+    {The Tree of Life} {Tree of Life;Tree of Life 2.0}
+};
+
+#NOP -- .al_norm <text>: leaves it in alNorm, lower case with only letters and numbers;
+#alias {.al_norm} {
+    #format {alNorm} {%l} {%1};
+    #replace {alNorm} {{[^a-z0-9]}} {};
+} {2};
+
+#NOP -- .al_build: alSp_<area> and alBot_<area> from the map area of each speedrun and bot start room;
+#alias {.al_build} {
+    #unvar {alSp_*};
+    #unvar {alBot_*};
+    #loop 1 &speedruns_name[] al_k {
+        #if {"$speedruns_type[$al_k]" == "area"} {
+            #map get roomarea al_area $speedruns_vnum[$al_k];
+            .al_norm {$al_area};
+            #if {"$alNorm" != "" && !&{alSp_$alNorm}} {
+                #var {alSp_$alNorm} {$speedruns_name[$al_k]};
+            };
+        };
+    };
+    #loop 1 &botlist_alias[] al_k {
+        #map get roomarea al_area $botlist_start_vnum[$al_k];
+        .al_norm {$al_area};
+        #if {"$alNorm" != ""} {
+            #if {&{alBot_$alNorm}} {
+                #var al_have {,${alBot_$alNorm},};
+                #regex {$al_have} {,$botlist_alias[$al_k],} {
+                    #NOP;
+                } {
+                    #var {alBot_$alNorm} {${alBot_$alNorm},$botlist_alias[$al_k]};
+                };
+            } {
+                #var {alBot_$alNorm} {$botlist_alias[$al_k]};
+            };
+        };
+    };
+    #NOP -- Quests by their area key or area name, dungeons by their name;
+    #unvar {alQd_*};
+    #unvar {alDd_*};
+    #foreach {$qKeys} {al_q} {
+            #var al_qi {${qInfo_$al_q}};
+        #if {"$al_qi[area]" != ""} {
+            .al_norm {$al_qi[area]};
+            #var {alQd_$alNorm} {1};
+        };
+        #if {"$al_qi[areaname]" != ""} {
+            #var al_qn {$al_qi[areaname]};
+            #replace {al_qn} {{\s*\[.*$}} {};
+            .al_norm {$al_qn};
+            #var {alQd_$alNorm} {1};
+        };
+    };
+    #loop 1 &dungeonInfo[] al_k {
+        .al_norm {$dungeonInfo[$al_k][name]};
+        #var {alDd_$alNorm} {1};
+    };
+    #unvar al_qi;
+    #var al[built] 1;
+} {2};
+
+#NOP -- The filters arealist takes: a realm, or a column with yes (bot) or without (nobot).;
+#NOP -- The start of a filter's name is enough (ch for chaos, qd for qdata), as long as no other filter starts the same way.;
+#var al_filters {chaos;fantasy;science;pinnacle;newbieland;go;nogo;bot;nobot;adata;noadata;dirs;nodirs;qdata;noqdata;ddata;noddata};
+
+#NOP -- .al_filter <word>: leaves the filter it stands for in alPick, empty when it is no filter;
+#alias {.al_filter} {
+    #var alPick {};
+    #var al_hits 0;
+    #foreach {$al_filters} {al_f} {
+        #if {"$al_f" == "%1"} {
+            #var alPick {$al_f};
+            #var al_hits 99;
+        };
+    };
+    #if {$al_hits == 99} {
+        #return;
+    };
+    #foreach {$al_filters} {al_f} {
+        #if {"$al_f" == "%1%*"} {
+            #var alPick {$al_f};
+            #math al_hits {$al_hits + 1};
+        };
+    };
+    #if {$al_hits != 1} {
+        #var alPick {};
+    };
+} {2};
+
+#NOP -- arealist [filters] [words]: with no filters the words go to the game as before (one word shows that area);
+#NOP -- With filters the whole list is read and only rows that match every filter and word are shown.;
+#NOP -- The game's own options (of:<realm>, by:<name>, -fixed, -unfixed, see help arealist) go to the game as they are.;
+#NOP -- Its answer is left just as the game sends it, with nothing from 3kdb added;
+#alias {arealist} {
+    #undelay {al_end};
+    #class {arealist_hide} {kill};
+    #var al_game 0;
+    #var al_args {%0};
+    #replace {al_args} { } {;};
+    #foreach {$al_args} {al_w} {
+        #if {"$al_w" == "-%*" || "$al_w" == "%*:%*"} {
+            #var al_game 1;
+        };
+    };
+    #if {$al_game} {
+        #var al[on] 0;
+        #var al[list] 0;
+        #var al[card] {};
+        #send {arealist %0};
+        #return;
+    };
+    #if {!$al[built]} {
+        .al_build;
+    };
+    #var al[on] 1;
+    #var al[word] {%0};
+    #var al[count] 0;
+    #var al[shown] 0;
+    #var al[go] 0;
+    #var al[bot] 0;
+    #var al[data] 0;
+    #var al[dirs] 0;
+    #var al[qd] 0;
+    #var al[dd] 0;
+    #var al[card] {};
+    #var al[filters] {};
+    #var al[search] {};
+    #format {al_text} {%l} {%0};
+    #replace {al_text} { } {;};
+    #foreach {$al_text} {al_w} {
+        .al_filter {$al_w};
+        #if {"$alPick" != ""} {
+            #if {"$al[filters]" == ""} {
+                #var al[filters] {$alPick};
+            } {
+                #var al[filters] {$al[filters];$alPick};
+            };
+        };
+        #elseif {"$al_w" != ""} {
+            #if {"$al[search]" == ""} {
+                #var al[search] {$al_w};
+            } {
+                #var al[search] {$al[search] $al_w};
+            };
+        };
+    };
+    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-4s<088> <fca>%-8s<088> <cfa>%-5s<088> <fac>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata} {qdata} {ddata};
+    #var al[list] 0;
+    #if {"$al[filters]" == "" && "%0" != ""} {
+        #send {arealist %0};
+    } {
+        #NOP -- The whole list is read and shown again as the table, so the game's own lines around it are hidden;
+        #var al[list] 1;
+        .al_hide_on;
+        #echo {$al_head};
+        #send {arealist};
+    };
+    #delay {al_end} {.al_end} {5};
+};
+
+#NOP -- While the whole list is read, the game's header and the creator and realm names it wraps onto their own;
+#NOP -- indented lines are hidden, so only the table shows. The rows go to the row action, which comes first.;
+#NOP -- The hiding action only lives for the list, it would take indented lines from other actions (like inventory);
+#alias {.al_hide_on} {
+    #class {arealist_hide} {kill};
+    #class {arealist_hide} {open};
+    #action {{^\s+\S}} {#line gag} {6};
+    #class {arealist_hide} {close};
+} {2};
+
+#NOP -- .al_match: al_ok is 1 when the row being read (al_rcol, al_go, al_bot, al_data, al_qd, al_dd, al_rowname);
+#NOP -- passes every filter and has every search word in its name;
+#alias {.al_match} {
+    #var al_ok 1;
+    #format {al_rl} {%l} {%1};
+    #foreach {$al[filters]} {al_f} {
+        #switch {"$al_f"} {
+            #case {"go"} {#if {"$al_go" == "-"} {#var al_ok 0}};
+            #case {"nogo"} {#if {"$al_go" != "-"} {#var al_ok 0}};
+            #case {"bot"} {#if {"$al_bot" != "yes"} {#var al_ok 0}};
+            #case {"nobot"} {#if {"$al_bot" == "yes"} {#var al_ok 0}};
+            #case {"adata"} {#if {"$al_data" == "-"} {#var al_ok 0}};
+            #case {"noadata"} {#if {"$al_data" != "-"} {#var al_ok 0}};
+            #case {"dirs"} {#if {"$al_data" != "yes"} {#var al_ok 0}};
+            #case {"nodirs"} {#if {"$al_data" == "yes"} {#var al_ok 0}};
+            #case {"qdata"} {#if {"$al_qd" != "yes"} {#var al_ok 0}};
+            #case {"noqdata"} {#if {"$al_qd" == "yes"} {#var al_ok 0}};
+            #case {"ddata"} {#if {"$al_dd" != "yes"} {#var al_ok 0}};
+            #case {"noddata"} {#if {"$al_dd" == "yes"} {#var al_ok 0}};
+            #default {#if {"$al_rl" != "%*$al_f%*"} {#var al_ok 0}};
+        };
+    };
+    #if {"$al[search]" != ""} {
+        #format {al_nl} {%l} {$al_rowname};
+        #var al_sw {$al[search]};
+        #replace {al_sw} { } {;};
+        #foreach {$al_sw} {al_w} {
+            #if {"$al_nl" != "%*$al_w%*"} {
+                #var al_ok 0;
+            };
+        };
+    };
+} {2};
+
+#NOP -- .al_tags {<area>} {<realm>} {<1 to count rooms>}: leaves what 3kdb has for the area in al_tags;
+#alias {.al_tags} {
+    #var al_name {%1};
+    #regex {%2} {^{[A-Za-z]+}} {
+        #format {al_realm} {%l} {&1};
+    } {
+        #var al_realm {};
+    };
+    .al_norm {$al_name};
+    #NOP -- A name with something on the end, like Aegis Global (reworked) or Dexter's Laboratory -, is looked up;
+    #NOP -- without it when the full name finds nothing;
+    #var al_base {$al_name};
+    #replace {al_base} {{\s*\([^)]*\)\s*$}} {};
+    #replace {al_base} {{\s+-\s*$}} {};
+    #if {"$al_base" != "$al_name" && !&{alSp_$alNorm} && !&{alBot_$alNorm} && !&{adInfo_$alNorm}} {
+        #var al_name {$al_base};
+        .al_norm {$al_name};
+    };
+    #var al_tags {};
+    #var al_go {};
+    #var al_bot {};
+    #var al_data {};
+    #if {&{alSp_$alNorm}} {
+        #var al_go {${alSp_$alNorm}};
+        #var al_tags {<aca>go ${alSp_$alNorm}<088>};
+    };
+    #if {&{alBot_$alNorm}} {
+        #var al_bot {${alBot_$alNorm}};
+    };
+    #NOP -- The other names in al_alt fill in a speedrun the game's name didn't find, and add their bots to the row.;
+    #NOP -- A name starting with The is looked up without it too, like The Simpsons as Simpsons.;
+    #var al_alts {};
+    #if {&al_alt[$al_name]} {
+        #var al_alts {$al_alt[$al_name]};
+    };
+    #regex {$al_name} {^The {.+}$} {
+        #if {"$al_alts" == ""} {
+            #var al_alts {&1};
+        } {
+            #var al_alts {$al_alts;&1};
+        };
+    };
+    #foreach {$al_alts} {al_an} {
+        .al_norm {$al_an};
+        #if {"$al_go" == "" && &{alSp_$alNorm}} {
+            #var al_go {${alSp_$alNorm}};
+            #var al_tags {<aca>go ${alSp_$alNorm}<088> $al_tags};
+        };
+        #if {&{alBot_$alNorm}} {
+            #var al_altbots {${alBot_$alNorm}};
+            #replace {al_altbots} {,} {;};
+            #foreach {$al_altbots} {al_ab} {
+                #var al_have {,$al_bot,};
+                #regex {$al_have} {,$al_ab,} {
+                    #NOP;
+                } {
+                    #if {"$al_bot" == ""} {
+                        #var al_bot {$al_ab};
+                    } {
+                        #var al_bot {$al_bot,$al_ab};
+                    };
+                };
+            };
+        };
+    };
+    #if {"$al_bot" != ""} {
+        #var al_tags {$al_tags <acf>bot $al_bot<088>};
+    };
+    .al_norm {$al_name};
+    #NOP -- The area data key, the next numbered key when the first one is the same name in another realm;
+    .ad_map_key {$al_name};
+    #foreach {$al_alts} {al_an} {
+        #if {"$adKey" == ""} {
+            .ad_map_key {$al_an};
+        };
+    };
+    #if {"$adKey" != "" && "$al_realm" != ""} {
+        .ad_get {$adKey};
+        #format {al_kr} {%l} {$adCur[realm]};
+        #if {"$al_kr" != "$al_realm"} {
+            #var al_base {$adKey};
+            #var adKey {};
+            #loop 2 4 al_n {
+                #if {"$adKey" == "" && &{adInfo_$al_base$al_n}} {
+                    .ad_get {$al_base$al_n};
+                    #format {al_kr} {%l} {$adCur[realm]};
+                    #if {"$al_kr" == "$al_realm"} {
+                        #var adKey {$al_base$al_n};
+                    };
+                };
+            };
+        };
+    };
+    #NOP -- A bot that starts outside its area (like the Hell bots at the Portal of Evil) comes from adBots_<key>;
+    #if {"$adKey" != "" && "$al_bot" == "" && &{adBots_$adKey}} {
+        #var al_bot {${adBots_$adKey}};
+        #replace {al_bot} {;} {,};
+        #var al_tags {$al_tags <acf>bot $al_bot<088>};
+    };
+    #if {"$adKey" != ""} {
+        .ad_get {$adKey};
+        #if {"$adCur[from]" != ""} {
+            #var al_data {data+dirs};
+            #var al_tags {$al_tags <fca>data+dirs<088>};
+        } {
+            #var al_data {data};
+            #var al_tags {$al_tags <fca>data<088>};
+        };
+    };
+    #NOP -- A quest or dungeon there, by the area data key or the area name;
+    #var al_qd {no};
+    #var al_dd {no};
+    #if {&{alQd_$alNorm}} {
+        #var al_qd {yes};
+    };
+    #if {"$adKey" != ""} {
+        .al_norm {$adKey};
+        #if {&{alQd_$alNorm}} {
+            #var al_qd {yes};
+        };
+        .al_norm {$al_name};
+    };
+    #if {&{alDd_$alNorm}} {
+        #var al_dd {yes};
+    };
+    #foreach {$al_alts} {al_an} {
+        .al_norm {$al_an};
+        #if {&{alDd_$alNorm}} {
+            #var al_dd {yes};
+        };
+        #if {&{alQd_$alNorm}} {
+            #var al_qd {yes};
+        };
+    };
+    .al_norm {$al_name};
+    #if {"%3" == "1"} {
+        #NOP -- The rooms under the other names in al_alt count too;
+        #var al_rooms {};
+        #map list {} {} {} {$al_name} {variable} {al_rooms};
+        #var al_nrooms &al_rooms[];
+        #foreach {$al_alts} {al_an} {
+            #var al_rooms {};
+            #map list {} {} {} {$al_an} {variable} {al_rooms};
+            #math al_nrooms {$al_nrooms + &al_rooms[]};
+        };
+        #var al_rooms {};
+        #var al_tags {$al_tags <ccc>$al_nrooms rooms on the map<088>};
+    };
+    #if {"$al_tags" == ""} {
+        #var al_tags {<faa>nothing in 3kdb<088>};
+    };
+} {2};
+
+#NOP -- One row of the full list: number, creator, area and realm, with two or more spaces between them;
+#action {{^\s*(\d+)\.\s+(.+?)\s\s+(.+?)\s\s+(\S.*?)\s*$}} {
+    #if {!$al[on]} {
+        #return;
+    };
+    #math al[count] {$al[count] + 1};
+    .al_tags {%4} {%5} {0};
+    #delay {al_end} {.al_end} {1};
+    #NOP -- The row is printed again in narrow fixed columns: number, area, realm, go, bot, adata, qdata and ddata;
+    #NOP -- The creator is left out to make room, arealist <word> still shows it.;
+    #if {"$al_go" == ""} {
+        #var al_go {-};
+    };
+    #if {"$al_bot" == ""} {
+        #var al_bot {no};
+    };
+    #else {
+        #var al_bot {yes};
+    };
+    #if {"$al_data" == "data+dirs"} {
+        #var al_data {yes};
+    };
+    #elseif {"$al_data" == "data"} {
+        #var al_data {no dirs};
+    };
+    #else {
+        #var al_data {-};
+    };
+    #NOP -- An area in more than one realm has its realms wrapped over lines, so it says Several;
+    #var al_rcol {%5};
+    #if {"$al_rcol" == "%*,%*"} {
+        #var al_rcol {Several};
+    };
+    #line gag;
+    #var al_rowname {%4};
+    .al_match {%5};
+    #if {!$al_ok} {
+        #return;
+    };
+    #math al[shown] {$al[shown] + 1};
+    #if {"$al_go" != "-"} {#math al[go] {$al[go] + 1}};
+    #if {"$al_bot" == "yes"} {#math al[bot] {$al[bot] + 1}};
+    #if {"$al_data" != "-"} {#math al[data] {$al[data] + 1}};
+    #if {"$al_data" == "yes"} {#math al[dirs] {$al[dirs] + 1}};
+    #if {"$al_qd" == "yes"} {#math al[qd] {$al[qd] + 1}};
+    #if {"$al_dd" == "yes"} {#math al[dd] {$al[dd] + 1}};
+    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-4.4s<088> <fca>%-8.8s<088> <cfa>%-5.5s<088> <fac>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data} {$al_qd} {$al_dd};
+    #echo {$al_row};
+} {4};
+
+#NOP -- arealist <word> shows one area as a card: its number and name, then Creator(s) and Realm lines;
+#action {^%d. %*$} {
+    #if {$al[on]} {
+        #var al[card] {%2};
+    };
+} {5};
+
+#action {^Realm            : %*$} {
+    #if {$al[on] && "$al[card]" != ""} {
+        #var al[on] 0;
+        #undelay {al_end};
+        .al_tags {$al[card]} {%1} {1};
+        #var al[card] {};
+        #if {"$al_go" == ""} {
+            #var al_go {none};
+        };
+        #if {"$al_bot" == ""} {
+            #var al_bot {none};
+        };
+        #if {"$al_data" == "data+dirs"} {
+            #var al_data {yes, with the walk there and back};
+        };
+        #elseif {"$al_data" == "data"} {
+            #var al_data {yes, without the walk there};
+        };
+        #else {
+            #var al_data {none};
+        };
+        #echo {3kdb             : <aca>Speedrun<088> $al_go   <acf>Bot<088> $al_bot   <fca>adata<088> $al_data   <cfa>qdata<088> $al_qd   <fac>ddata<088> $al_dd   Rooms on the map $al_nrooms};
+    };
+} {4};
+
+#NOP -- The total, once the rows stop coming;
+#alias {.al_end} {
+    #class {arealist_hide} {kill};
+    #var al[list] 0;
+    #if {!$al[on]} {
+        #return;
+    };
+    #var al[on] 0;
+    #if {$al[count] == 0} {
+        #return;
+    };
+    #NOP -- The list scrolls, so the bottom is what you see first: the column names again, what they mean, the totals,;
+    #NOP -- then the filters. The = lines are as wide as the columns.;
+    #echo {<ccc>=========================================================================================<088>};
+    #echo {$al_head};
+    #echo {<ccc>=========================================================================================<088>};
+    #echo {<aca>Speedrun<ccc>  type go <name> to walk into the area, - when there is none<088>};
+    #echo {<acf>Bot     <ccc>  yes when a bot runs there, botlist shows their names<088>};
+    #echo {<fca>adata   <ccc>  yes = area info with the walk there and back, no dirs = info without it<088>};
+    #echo {<ccc>          adata <area> shows the info, arealist <word> shows one area with its rooms on the map<088>};
+    #echo {<cfa>qdata   <ccc>  yes when qdata has a quest there, qdata <word> shows it<088>};
+    #echo {<fac>ddata   <ccc>  yes when ddata has the area as a dungeon, ddata <word> shows it<088>};
+    #if {"$al[filters]$al[search]" == ""} {
+        #echo {<fff>Areas: <ffa>$al[count]<fff>   with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<fff>   qdata: <cfa>$al[qd]<fff>   ddata: <fac>$al[dd]<088>};
+    } {
+        #var al_used {$al[filters]};
+        #replace {al_used} {;} { };
+        #if {"$al[search]" != ""} {
+            #var al_used {$al_used <ccc>matching<fff> $al[search]};
+        };
+        #echo {<fff>Shown: <ffa>$al[shown]<fff> of $al[count] areas for <dfc>$al_used<088>};
+        #echo {<fff>Of those, with a speedrun: <aca>$al[go]<fff>   with a bot: <acf>$al[bot]<fff>   in adata: <fca>$al[data]<fff>   qdata: <cfa>$al[qd]<fff>   ddata: <fac>$al[dd]<088>};
+    };
+    #echo {<fff>Realms:  <ccf>chaos  fantasy  science  pinnacle  newbieland<088>};
+    #echo {<fff>Columns: <ccf>go  bot  adata  dirs  qdata  ddata<fff>, or <ccf>no<fff> in front for the ones without (<ccf>nobot<fff>, <ccf>noadata<fff>)<088>};
+    #echo {<ccc>A few letters are enough (<dfc>ch<ccc>, <dfc>sci<ccc>, <dfc>qd<ccc>). Mix them and add words from an area's name:<088>};
+    #echo {<ccc><dfc>arealist ch nobot<ccc>, <dfc>arealist fan qdata<ccc>, <dfc>arealist sci castle<ccc>. One word alone, <dfc>arealist jazz<ccc>, shows that area<088>};
+} {2};
+
+#class {arealist} {close};
+
+#NOP -- .arealist_watch: with toggle arealist off it kills the class above, with its alias and actions.;
+#NOP -- It clears the per-area lookups too. Turned back on, it reads this file again.;
+#NOP -- It sits outside the class so it is still there to turn the class back on.;
+#alias {.arealist_watch}
+{
+    #if {"$toggles[arealist]" == "0"}
+    {
+        #undelay {al_end};
+        #class {arealist} {kill};
+        #class {arealist_hide} {kill};
+        #unvar {alSp_%*};
+        #unvar {alBot_%*};
+        #unvar {alQd_%*};
+        #unvar {alDd_%*};
+        #unvar {al};
+        #return;
+    };
+    #if {!&{al_loaded}}
+    {
+        #read common/areas/arealist.tin;
+    };
+};
+#NOP -- Saved toggles are in by the time this runs at login;
+#delay {arealist_watch} {.arealist_watch} {7};

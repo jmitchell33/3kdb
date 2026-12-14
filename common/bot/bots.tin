@@ -1,281 +1,8 @@
-#class {botlist} {kill}
+#NOP -- Every bot goes here, one .add_bot line each, under the header it fits. The commands that use them are;
+#NOP -- in common/bot/bot_logic.tin, read first so this file still works when it is read on its own.;
+#read common/bot/bot_logic.tin;
+
 #class {botlist} {open}
-
-#read common/bot/bot_cycle.tin;
-#read common/bot/bot_findstep.tin;
-
-#NOP -- The Section Z bots (but sectionz-arcade) resume through .sz_resume (common/areas/sectionz.tin), which;
-#NOP -- unpauses and checks the room and step the same way starting the bot does;
-#alias {.resume} {
-    #if {"$lastBot[alias]" == "{sectionz|sectionz-fast|sectionz-20|sectionz-40}"} {
-        .sz_resume;
-    };
-    #elseif {"$lastBot[area]" == "Section Z"} {
-        #map run 24786;
-        unpause game;
-        #echo {10 seconds until $lastBot[rating] resumes...};
-        #delay 10 {..};
-    };
-    #else {
-        #if {$lastBot[pause_room]} {
-            .run_to $lastBot[pause_room];
-        };
-        #echo {10 seconds until $lastBot[rating] resumes...};
-        #delay 10 {..};
-    };
-};
-
-
-
-#NOP -- Walk to the bot's start room. The sewers bot gets there itself (common/areas/chaos_sewers.tin): the;
-#NOP -- map can't walk into the Chaos Sewers, and inside them a slip breaks a speedwalk.;
-#NOP -- The Section Z bots (but sectionz-arcade) get in themselves (common/areas/sectionz.tin): a map walk;
-#NOP -- from inside the game goes through pause game, which fails in a fight, and 20 and 40 need the code;
-#alias {.bot_run_start} {
-    #map get roomarea bot_start_area {$bot[start_vnum]};
-    #if {"$bot_start_area" == "Chaotic Sewers"} {
-        #return;
-    };
-    #if {"$bot[alias]" == "sectionz" || "$bot[alias]" == "sectionz-fast" || "$bot[alias]" == "sectionz-20" || "$bot[alias]" == "sectionz-40"} {
-        #return;
-    };
-    #NOP -- The Borg Cubes are behind the Midway shuttle, which a map walk can't wait for, so go-midway (in;
-    #NOP -- modules/map/maphelper.tin) waits for it and walks on. Already on Midway (the arcade, the station);
-    #NOP -- the map walks there as for any bot. Either way the arcade's enter puts you in a holo pod first;
-    #NOP -- (not on the map) and only some seconds later in the cube, at You gaze about as the room;
-    #NOP -- solidifies. The bot_start every caller sets right after this would start the bot in the pod, so;
-    #NOP -- it goes a moment later and is set again at that line;
-    #map get roomarea bot_here_area;
-    #map get roomvnum bot_here_vnum;
-    #if {"$bot[alias]" == "borg" && "$bot_here_area" != "Borg Cubes"} {
-        #line oneshot #action {^You gaze about as the room solidifies} {
-            #delay {bot_start} {#read common/bot/bots/$bot[file].tin;update_xp start;.pre_bot_check;..} {2};
-        };
-        #if {$bot_here_vnum < 8053 || $bot_here_vnum > 8200} {
-            go-midway {#map run $bot[start_vnum]};
-        } {
-            #map run $bot[start_vnum];
-        };
-        #delay {bot_start_hold} {#undelay {bot_start}} {0.1};
-        #return;
-    };
-    #map run $bot[start_vnum];
-};
-
-#alias {+%1} {
-    #NOP -- This assumes your 3k location and the map location are in sync;
-    
-    #var bot[alias] %1;
-
-    #loop 1 &botlist_alias[] index {
-        #if {"${bot[alias]}" == "$botlist_alias[$index]"} {
-            #var bot[loop] $botlist_loop[$index];
-            #var bot[playercheck] $botlist_playercheck[$index];
-            #var bot[start_vnum] $botlist_start_vnum[$index];
-            #var bot[file] $botlist_file[$index];
-            .bot_run_start;
-        };
-    };
-    
-    #NOP -- .stop only exists once a bot is loaded, so until then it cancels this start instead;
-    #if {"$bot[active]" != "1"} {
-        #alias {.stop} {
-            #undelay {bot_start};
-            #NOP -- and a wait for the Midway shuttle on the way (go-midway, the Borg Cubes);
-            #if {"$midway[state]" != ""} {.midwayStop {bot start cancelled}};
-            #unaction {^You gaze about as the room solidifies};
-            #unalias {.stop};
-            #echo {Bot start cancelled.};
-        };
-    };
-    #delay {bot_start} {
-        #read common/bot/bots/$bot[file].tin;
-        update_xp start;
-        .pre_bot_check;
-        ..;
-    } {4};
-};
-
-
-#ALIAS {-%1} {
-    #var bot[alias] %1;
-
-    #macro {1} {
-        .bot_run_start;
-        #delay {bot_start} {
-            #read common/bot/bots/$bot[file].tin;
-            update_xp start;
-            .pre_bot_check;
-            ..;
-        } {2};
-        #unmacro {1};
-        #unmacro {2};
-        #unmacro {3};
-    };
-
-    #macro {2} {
-        #map goto $bot[start_vnum];
-        #delay {bot_start} {
-            #read common/bot/bots/$bot[file].tin;
-            update_xp start;
-            .pre_bot_check;
-            ..;
-        } {.5};
-        #unmacro {1};
-        #unmacro {2};
-        #unmacro {3};
-    };
-
-    #macro {3} {
-        #read common/bot/bots/%1.tin;
-        update_xp start;
-        .pre_bot_check;
-        ..;
-        #unmacro {1};
-        #unmacro {2};
-        #unmacro {3};
-    };
-
-    #NOP -- Get the bot info from the list and verify if you're in the correct room to start the bot;
-    #map get roomvnum curvnum;
-
-    #loop 1 &botlist_alias[] index {
-        #if {"${bot[alias]}" == "$botlist_alias[$index]"} {
-            #var bot[loop] $botlist_loop[$index];
-            #var bot[playercheck] $botlist_playercheck[$index];
-            #var bot[start_vnum] $botlist_start_vnum[$index];
-            #var bot[file] $botlist_file[$index];
-        };
-    };
-
-    #delay .2 {#if {$curvnum == $bot[start_vnum]} {
-        #read common/bot/bots/$bot[file].tin;
-        update_xp start;
-        .pre_bot_check;
-        ..;
-        #unmacro {1};
-        #unmacro {2};
-        #unmacro {3};
-    } {
-        #if $cycle {
-            .bot_run_start;
-            #delay {bot_start} {
-                #read common/bot/bots/$bot[file].tin;
-                update_xp start;
-                .pre_bot_check;
-                ..;
-            } {2};
-        } {
-            #echo {<dfa>--- YOU ARE NOT IN THE CORRECT START ROOM ---<088>};
-            #echo {<dfa>   Press (1) If you are not in the correct room, and would like to run there.<088>};
-            #echo {<dfa>   Press (2) If you are in the correct room, but the map needs to be relocated.<088>};
-            #echo {<dfa>   Press (3) To STFU and run the bot.<088>};
-            #echo {<dfa>--- These options expire in 5 seconds ---<088>};
-        };
-    };
-
-    #delay 5 {
-        #unmacro {1};
-        #unmacro {2};
-        #unmacro {3};
-    };};
-};
-
-#alias format_botlist {
-    #format {bot_name} {%-25s} {%1};
-    #format {bot_desc} {%-30s} {%2};
-    #echo {$bot_name $bot_desc};
-};
-
-#alias botlist {
-    #var tempflag 0;
-    #var number &botlist_alias[];
-    #echo {<ccf>  -------     CURRENT BOTS ($number)    -------    <088>  };
-    #echo {<ccf>  ---------------------------------------    <088>  };
-    #echo {<ccf>  <faa>-alias <fff>to load a bot with options <088>  };
-    #echo {<ccf> <faa>+alias <fff>to auto run to start & begin bot <088>};
-    #echo {<ccf>  ---------------------------------------    <088>  };
-    #echo {<ccf>     Alias                Description        <088>  };
-
-    #list tmpList copy botlist_alias;
-    #list tmpList sort;
-
-    #loop 1 &tmpList[] tmpItem {
-        #var tmpIndex 0;
-        #list botlist_alias find {$tmpList[$tmpItem]} tmpIndex;
-        format_botlist {     $tmpList[$tmpItem]} {$botlist_desc[$tmpIndex]};
-    };
-
-    #unvar tmpList;
-    #unvar tmpitem;
-    #unvar tmpIndex;
-};
-
-#alias _area_bots {
-	#local tmpItem {};
-    #local tmpArea {};
-	#loop 1 &botlist_start_vnum[] tmpItem {
-		#var tmpArea {};
-		#map at $botlist_start_vnum[$tmpItem] {#map get roomarea tmpArea};
-		#list botlist_area add {$tmpArea};
-	};
-};
-
-#NOP -- This alias shows the available bots based on the area you're in;
-#alias .area_bots {
-    #if {"$area" == ""} {#NOP} {
-        #if {"${botlist_area}" === ""} {
-            #echo {Bot Areas not populated...repopulating list};
-            _area_bots
-        } {
-            #list tmpKeys clear;
-            #loop 1 &botlist_area[] tmpItem {
-                #if {"$botlist_area[$tmpItem]" == "$area"} {
-                    #list tmpKeys add $tmpItem;
-                };
-            };
-            #if {"${tmpKeys}" === ""} {#NOP} {
-                #if {&tmpKeys[] > 0} {
-                    #echo {   <cfc>Bots in $area include:<088>};
-                    #loop 1 &tmpKeys[] tmpItem {
-                        format_botlist {     $botlist_alias[$tmpKeys[$tmpItem]]} {$botlist_desc[$tmpKeys[$tmpItem]]};
-                    };
-                    #echo {};
-                };
-            };
-            #unvar botlist_tmp;
-            #unvar tmpItem;
-        };
-    };
-};
-
-#list botlist_file clear;
-#list botlist_alias clear;
-#list botlist_desc clear;
-#list botlist_start_vnum clear;
-#list botlist_loop clear;
-#list botlist_playercheck clear;
-#list botlist_tags clear;
-#list botlist_area clear;
-
-
-#alias .add_bot {
-    #format tmpFile {%p} {%1};
-    #format tmpAlias {%p} {%2};
-    #format tmpDesc {%p} {%3};
-    #format tmpStartVnum {%p} {%4};
-    #format tmpLoop {%p} {%5};
-    #format tmpPlayerCheck {%p} {%6};
-    #format tmpTags {%p} {%7};
-
-    #list botlist_file add {$tmpFile};
-    #list botlist_alias add {$tmpAlias};
-    #list botlist_desc add {$tmpDesc};
-    #list botlist_start_vnum add {$tmpStartVnum};
-    #list botlist_loop add {$tmpLoop};
-    #list botlist_playercheck add {$tmpPlayerCheck};
-    #list botlist_tags add {$tmpTags};
-};
 
 
 #NOP -------------------------- Chaos Steppers ----------------------------------;
@@ -283,7 +10,7 @@
 .add_bot {android} {android} {Androids} {5223} {0} {0} {chaos, dungeon};
 .add_bot {mahjong} {mahjong} {Mahjong} {1900} {0} {0} {chaos, dungeon};
 .add_bot {mahjong-easy} {mahjong-easy} {Mahjong: Just E/B Mobs} {1900} {0} {0} {chaos, dungeon};
-.add_bot {lucky-charms} {lucky-charms} {Forest of Charms: Lucky's 8 charms for a bracelet} {53483} {0} {0} {chaos};
+.add_bot {lucky-charms} {lucky-charms} {Forest of Charms: Lucky's 8 charms for a bracelet} {53483} {0} {1} {chaos};
 .add_bot {treehouse} {treehouse} {Treehouse - All Mobs} {25462} {0} {0} {chaos, dungeon};
 .add_bot {treehouse-easy} {treehouse-easy} {Treehouse - Only Smaller Mobs} {25462} {0} {0} {chaos, dungeon};
 .add_bot {treehouse-blue} {treehouse-blue} {Treehouse - Make Blue Ring (SP regen)} {25462} {0} {0} {chaos, dungeon};
@@ -296,7 +23,7 @@
 .add_bot {hoteltrans} {hoteltrans} {Hotel Transylvania} {1850} {0} {0} {chaos, dungeon};
 .add_bot {hoteltrans2} {hoteltrans2} {Hotel Transylvania - Basement} {26417} {0} {0} {chaos, dungeon};
 .add_bot {hoteltrans3} {hoteltrans3} {Hotel Transylvania - Vamps + Zombies} {1850} {0} {0} {chaos, dungeon};
-.add_bot {angels} {angels} {Tree of Life} {24584} {0} {0} {chaos};
+.add_bot {angels} {angels} {Tree of Life} {24584} {0} {1} {chaos};
 .add_bot {angels} {angels2} {Tree of Life v2.0} {24606} {0} {0} {chaos};
 .add_bot {dundee8} {dundee8} {Dundee Swamps: Swamp Level 8} {10446} {1} {1} {chaos};
 .add_bot {dundee63} {dundee63} {Dundee Swamps: Swamp Levels 6 -> 3} {3486} {1} {1} {chaos};
@@ -323,6 +50,7 @@
 .add_bot {colors_all} {colors-all} {NOC 2.0 - All Mobs} {16530} {1} {1} {chaos};
 .add_bot {colors_high} {colors-high} {NOC 2.0 - High Value Targets} {16530} {1} {1} {chaos};
 .add_bot {colors_safe} {colors-safe} {NOC 2.0 - Safe Mode / No hitarounds} {16530} {1} {1} {chaos};
+.add_bot {seal} {seal} {Mystic Seal: Full sweep from the Strange Tunnel} {31754} {0} {1};
 .add_bot {sewers} {sewers} {Chaos Sewers} {18906} {1} {1} {chaos};
 .add_bot {simpsons-plant} {simpsons-plant} {Simpsons Power Plant} {8227} {0} {1} {chaos};
 .add_bot {simpsons-plant-short} {simpsons-plant-short} {Simpsons Power Plant: Monkey Start} {17464} {0} {1} {chaos};
@@ -345,9 +73,11 @@
 .add_bot {anchorman} {anchorman} {Anchorman (skips Ron)} {4206} {1} {0} {chaos, dungeon};
 .add_bot {observatory} {observatory} {Carina's Observatory} {201} {1} {1} {chaos};
 .add_bot {cowville} {cowville} {Cowville} {30654} {1} {1} {chaos};
-.add_bot {cowville-arena} {cowville-arena} {Cowville Arena} {53020} {0} {0};
+.add_bot {cowville-arena} {cowville-arena} {Cowville Arena} {53020} {0} {1};
+.add_bot {hyperfunk} {hyperfunk} {Hyperfunkzone} {22122} {1} {1} {chaos};
 .add_bot {hyperfunk2} {hyperfunk2} {Hyperfunk 2.0} {22171} {1} {1} {chaos};
 .add_bot {mtg} {mtg} {Magic: The Gathering} {23611} {1} {1} {chaos};
+.add_bot {dbz} {dbz} {Dragonball Z} {28835} {1} {1} {chaos};
 .add_bot {dexter_lab} {dexter_lab} {Dexter's Laboratory} {29055} {1} {1} {chaos};
 .add_bot {halo} {halo} {Halo} {21481} {0} {0} {chaos};
 .add_bot {halo-belt} {halo-belt} {Halo: shield belt quest (scalpel, elite, Sandino, Keyes)} {21481} {0} {0} {chaos};
@@ -356,12 +86,30 @@
 .add_bot {puppies} {puppies} {Puppy Mill: Puppy Pen} {7340} {0} {0} {chaos};
 .add_bot {groceries} {groceries} {Grocery Store} {302} {1} {1} {chaos};
 .add_bot {archon} {archon} {Archon (above the Chessboard)} {1273} {1} {1} {chaos};
+.add_bot {freezer} {freezer} {Da Freezer! (inside the Wandering Refrigerator)} {47294} {1} {1} {chaos};
+.add_bot {forestofwolves} {forestofwolves} {Forest of Wolves: small wolves, squirrels, chipmunks and a lumberjack} {219} {1} {1} {chaos};
+.add_bot {aquarium} {aquarium} {Aquarium: fish, eels, dolphins and sharks (takes the SCUBA gear behind the thermometer to swim down, one per reset)} {22574} {1} {1} {chaos};
+.add_bot {physicslab} {physicslab} {Physics Lab: the molecule in the accelerator and every particle it breaks into, then frees Dr. Cho} {6522} {1} {1} {chaos};
+.add_bot {bedroom} {bedroom} {A Gigantic Bedroom: centipedes} {19241} {1} {1} {chaos};
+.add_bot {museum} {museum} {Chaos Museum: the wheel of death rooms} {19263} {1} {1} {chaos};
+.add_bot {electriccave} {electriccave} {Electric Cave: Shindrak the Barbarian} {18881} {1} {1} {chaos};
 
 
 #NOP -------------------------- Fantasy Steppers ----------------------------------;
 
 .add_bot {abyss} {abyss} {The Abyss} {26522} {0} {1};
-.add_bot {rastafan_hell} {hell} {Rastafan Hell: Swirling Mists, every cube room then the mountain} {4866} {0} {1};
+.add_bot {rastafan_hell} {hell} {Rastafan Hell: Swirling Mists, every cube room then the mountain} {10377} {0} {1} {fantasy};
+.add_bot {rastafan_hell2} {hell2} {Rastafan Hell: clears the Swirling Mists, then walks out to the Portal of Evil} {10377} {0} {1} {fantasy};
+.add_bot {isleofbones} {isleofbones} {Isle of Bones: skeletal guards in the caves} {36629} {1} {1} {fantasy};
+.add_bot {kellen} {kellen} {Kellen Mausoleum: Crimson Edge scouts and thieves} {6728} {1} {1} {fantasy};
+.add_bot {windmill} {windmill} {Aruwin's Windmill: the millers} {29541} {1} {1} {fantasy};
+.add_bot {balur} {balur} {Balur's Cave: the ghost of Balur} {36516} {1} {1} {fantasy};
+.add_bot {darklyndpark} {darklyndpark} {Darklynd Park: dogs, dog packs and feral cats (the dogs hunt you)} {4022} {1} {1} {fantasy};
+.add_bot {menhirs} {menhirs} {Menhirs: the Celtic and Nemed woods, the tor and the stone circle (kills the dark clerics that block the way)} {25425} {1} {1} {fantasy};
+.add_bot {nomads} {nomads} {Desert Nomad Village: nomads, shepherds, goats, Artin and Said} {27143} {1} {1} {fantasy};
+.add_bot {guilesforest} {guilesforest} {Guiles Forest: orcish guards} {1671} {1} {1} {fantasy};
+.add_bot {hobgoblin} {hobgoblin} {Hobgoblin Cave: hobgoblins and their mage} {25755} {1} {1} {fantasy};
+.add_bot {shadowtree} {shadowtree} {Shadow Tree: the black mass} {37194} {1} {1} {fantasy};
 .add_bot {alizarian} {alizarian} {Alizarian Forest (need to slow to start)} {23545} {1} {1};
 .add_bot {catacombs} {catacombs} {Catacombs} {7996} {1} {1};
 .add_bot {catacombs} {catacombs2} {Catacombs v2.0} {20967} {1} {1};
@@ -384,13 +132,14 @@
 .add_bot {banshees3} {banshees3} {Banshee's Lair: Level 3} {51379} {1} {0};
 .add_bot {wsea-slum} {wsea-slum} {Westersea: Slum Cleanup} {4757} {1} {1};
 .add_bot {wsea-sewer} {wsea-sewer} {Westersea: Sewer Cleanup} {4757} {1} {1};
-.add_bot {wsea-reports} {wsea-reports} {Westersea: Grab Guard Reports (walls)} {6016} {0} {0};
+.add_bot {wsea-reports} {wsea-reports} {Westersea: Grab Guard Reports (walls)} {6016} {0} {1};
 .add_bot {encampment} {encampment} {Encampment: Battlefield} {4811} {1} {1};
 .add_bot {longshadow} {longshadow} {Longshadow: Orcs + Elves} {9019} {1} {1};
 .add_bot {longshadow-elf} {longshadow-elf} {Longshadow: Elves} {9019} {1} {1};
 .add_bot {serinth-castle} {serinth-castle} {Serinth: Keyloncia Castle} {28110} {1} {1};
 .add_bot {serinth-castle-easy} {serinth-castle-easy} {Serinth: Keyloncia Castle - No Salinsha} {28110} {1} {1};
 .add_bot {serinth-wex} {serinth-wex} {Serinth: Wexsmuk - No Poritha} {28213} {1} {1};
+.add_bot {serinth1} {serinth} {Serinth 1.0: every room of the main land} {16722} {1} {1};
 .add_bot {lucanus} {lucanus} {Serinth 2.0: Lucanus gear, every room (luc for the pieces)} {27784} {1} {1};
 .add_bot {heaven} {heaven} {Heaven} {21185} {1} {1};
 .add_bot {harfain} {harfain} {Harfain} {23305} {1} {1};
@@ -404,7 +153,9 @@
 .add_bot {anthole} {ants} {Ant Hole} {12441} {1} {1};
 .add_bot {cubes} {cubes} {Westersea: Cubes & Jellies} {6176} {1} {1};
 .add_bot {jellies} {jellies} {Westersea: Jellies} {6176} {1} {1};
-.add_bot {big_pedes} {big_pedes} {Centipedes: BigPedes} {13636} {1} {1};
+.add_bot {pedes} {pedes} {Centipedes: the 12 primal centipedes, opens the way down to the swarms} {13208} {1} {1};
+.add_bot {big_pedes} {big_pedes} {Centipedes: BigPedes} {13634} {1} {1};
+.add_bot {swarms} {swarms} {Centipedes: Scythius and the Hellswarms below the hub, run to the last room and fight all that follow} {13208} {0} {1};
 .add_bot {czodiacs} {zodiacs} {Celestial Zodiacs: All targets (light)} {53582} {0} {0};
 .add_bot {czodiacs_noboss} {zodiacs-noboss} {Celestial Zodiacs: No Aeonos (light)} {53582} {0} {0};
 .add_bot {czodiacs2} {zodiacs2} {Celestial Zodiacs: All targets (shadows)} {53582} {0} {0};
@@ -441,14 +192,19 @@
 .add_bot {whores} {whores} {Whorehouse} {2084} {1} {1};
 .add_bot {whores-easy} {whores-easy} {Whorehouse} {2084} {1} {1};
 .add_bot {starcraft2} {starcraft2} {Starcraft 2: Brood War (no zerglings)} {8208} {1} {1};
-.add_bot {inductor} {inductor} {Rejected Game: Inductor} {27662} {0} {0};
-.add_bot {crack} {crack} {Rejected Game: Crack} {27662} {0} {0};
+.add_bot {inductor} {inductor} {Rejected Game: Inductor} {27662} {0} {1};
+.add_bot {crack} {crack} {Rejected Game: Crack} {27662} {0} {1};
 .add_bot {aegis5-7} {aegis-5-7} {Aegis Global: Lvl 5-7} {2726} {0} {0};
 .add_bot {aegis7} {aegis-7} {Aegis Global: Lvl 7} {2476} {0} {0};
 .add_bot {troopers} {troopers} {Aegis Global: Lvl 7} {2951} {0} {0};
 .add_bot {aegis_all} {aegis-all} {Aegis Global: All Levels 1-7} {2476} {0} {0};
 .add_bot {bombfreaks} {bombfreaks} {Bombfreaks' Abbey} {32427} {1} {0};
+.add_bot {antimammonist} {antimammonist} {Antimammonist Vault} {32462} {0} {1};
 .add_bot {chicken} {chicken} {Murdock Chicken Plant} {14125} {1} {1};
+.add_bot {camazots} {camazots} {Camazots: Demon Guards and Icodileies} {14304} {0} {1} {science};
+.add_bot {mortimer} {mortimer} {Mortimer's Church: mutated lizard men} {14401} {1} {1} {science};
+.add_bot {lostcity} {lostcity} {Lost City: the Dragons gang under the rubble, Lee and Sung (the door back up locks, port out. The gangs can steal and leave all your items unkept)} {24299} {1} {1} {science};
+.add_bot {gasstation} {gasstation} {Gas Station} {541} {1} {1} {science};
 .add_bot {carnegie} {carnegie2} {Carnegie Hall: No Celebrities} {2254} {0} {0};
 .add_bot {carnegie-celeb} {carnegie-celeb} {Carnegie Hall: All mobs except Mel and force-leaves} {2254} {0} {0};
 .add_bot {carnegie} {carnegie1} {Carnegie Hall: No Celebrities} {2160} {0} {1};

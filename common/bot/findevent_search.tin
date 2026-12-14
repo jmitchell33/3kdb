@@ -1,0 +1,135 @@
+#NOP -- The Kayos event portal search, read by the findevent and findevent2 bots after they set fe_mode.;
+#NOP -- fe_mode find stops at the portal, plunge also plunges in and loads the kayos stepper.;
+#NOP -- The bot sends its next move as soon as a room shows, so the portal line can arrive after the next move;
+#NOP -- has gone out. When the portal shows, the bot stops and looks. With no portal in the room it steps back;
+#NOP -- the way it came, one room at a time, looking each time, until it finds the portal.;
+#NOP -- A walk that ends with no portal at all (the event portal only opens once it has stabilized) starts the;
+#NOP -- bot again after fe_retry_wait seconds, at most fe_retry_max times.;
+
+#NOP -- The walk count lives outside the class below, which is killed and read again on every walk.;
+#NOP -- A start from .fe_none keeps the count of walks, a start you type begins at 0;
+#if {"$fe_retry" == "1"} {
+    #var fe_retry 0;
+} {
+    #var fe_tries 0;
+};
+#var fe_retry_max 5;
+#var fe_retry_wait 20;
+
+#class {findevent_search} {kill};
+#class {findevent_search} {open};
+
+#unvar fe;
+#var fe[state] walk;
+#var fe[seen] 0;
+#var fe[sent] {};
+#var fe[backs] 0;
+#NOP -- At most this many steps back before giving up;
+#var fe[back_max] 15;
+
+#action {Interdimensional Portal.} {
+    #var fe[seen] 1;
+    #if {"$fe[state]" == "walk" && "$bot[active]" == "1"} {
+        .fe_hit;
+    };
+} {1};
+
+#NOP -- The portal showed up. Keep the moves already sent, stop the bot and look once the last move has landed;
+#alias {.fe_hit} {
+    #var fe[state] back;
+    #var fe[backs] 0;
+    #var fe[sent] {};
+    #math fe_last {$bot[step] - 1};
+    #if {$fe_last > 0} {
+        #loop 1 $fe_last fe_i {
+            #list fe[sent] add {$bot[steps][$fe_i]};
+        };
+    };
+    .stop;
+    #echo {<afa>PORTAL SEEN, CHECKING THIS ROOM<088>};
+    #delay {fe_look} {.fe_look} {2};
+};
+
+#alias {.fe_look} {
+    #var fe[seen] 0;
+    #send {look};
+    #delay {fe_judge} {.fe_judge} {2};
+};
+
+#NOP -- The portal is in this room, or step back one room the way the bot came;
+#alias {.fe_judge} {
+    #if {$fe[seen]} {
+        .fe_found;
+        #return;
+    };
+    #var fe_dir {};
+    #if {&fe[sent][] > 0} {
+        #var fe_dir {@oppositeDir{$fe[sent][-1]}};
+        #list fe[sent] delete {-1};
+    };
+    #if {"$fe_dir" == "" || $fe[backs] >= $fe[back_max]} {
+        #echo {<faa>PORTAL NOT FOUND WALKING BACK, LOOK AROUND THE LAST FEW ROOMS<088>};
+        #class {findevent_search} {kill};
+        #return;
+    };
+    #math fe[backs] {$fe[backs] + 1};
+    #echo {<afa>NO PORTAL HERE, STEPPING BACK $fe_dir ($fe[backs])<088>};
+    #send {$fe_dir};
+    #delay {fe_look} {.fe_look} {2};
+};
+
+#alias {.fe_found} {
+    #var fe[state] found;
+    #var fe_tries 0;
+    #map get roomvnum vnum_event;
+    #echo { \n\n<116>EVENT FOUND<088>!!!!!!!!!!!!!\n\n};
+    #if {"$fe_mode" != "plunge"} {
+        #class {findevent_search} {kill};
+        #return;
+    };
+    #NOP -- Kayos loads only after the plunge works. Priority 1 so the leap line wins over the maphelper leap action,;
+    #NOP -- .kayosLeap keeps the map in step;
+    #class {findevent_search} {open};
+    #action {You leap into the unknown!} {
+        .kayosLeap;
+        #class {findevent_search} {kill};
+        #delay 3 {
+            #read common/bot/bots/kayos.tin;
+            #var bot[alias] kayos;
+            enter;
+        };
+    } {1};
+    #action {^There is no reason to 'plunge' here.$} {
+        #class {findevent_search} {kill};
+        #echo {<faa>PLUNGE FAILED - NOT AT THE PORTAL (VNUM $vnum_event), KAYOS NOT LOADED<088>};
+    } {1};
+    #class {findevent_search} {close};
+    plunge;
+};
+
+#NOP -- The step after the walk: no portal anywhere on it. Start the bot again a little later.;
+#NOP -- The bot files put a look after it, so it is never the last step and the bot's own finish doesn't run;
+#alias {.fe_none} {
+    #if {"$fe[state]" != "walk"} {
+        #return;
+    };
+    #NOP -- It runs as a bot step, so the bot stops once that step is over;
+    #delay {fe_none} {.fe_none_run} {0};
+};
+
+#alias {.fe_none_run} {
+    #math fe_tries {$fe_tries + 1};
+    #var fe_alias {$bot[alias]};
+    .stop;
+    #if {$fe_tries >= $fe_retry_max} {
+        #echo {<faa>NO EVENT PORTAL AFTER $fe_tries WALKS, events SHOWS IF ONE IS ON<088>};
+        #var fe_tries 0;
+    } {
+        #echo {<faa>NO EVENT PORTAL ON THE WALK (IT MAY NOT HAVE STABILIZED YET), WALKING AGAIN IN $fe_retry_wait SECONDS ($fe_tries/$fe_retry_max)<088>};
+        #var fe_retry 1;
+        #delay {fe_retry} {+$fe_alias} {$fe_retry_wait};
+    };
+    #class {findevent_search} {kill};
+};
+
+#class {findevent_search} {close};

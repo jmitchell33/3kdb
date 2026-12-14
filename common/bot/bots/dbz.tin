@@ -1,0 +1,103 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#showme ---- Dragonball Z ----;
+
+#NOP -- Starts in the Capsule Corp Lobby and goes round the whole area with the taxi and the boat,;
+#NOP -- then up Snake Way to King Kai's planet and back.;
+#NOP -- A street sweeper pushes you off Snake Way if you walk on past it, so sweepers are killed like any mob.;
+#NOP -- HFIL and King Yemma's office are only reached by falling, so they are left out.;
+#var {bot[path]} {nw;ne;sw;w;s;n;n;s;w;sw;.dbzRide taxi;s;s;e;n;e;s;e;n;e;hole;out;w;s;s;w;w;w;w;n;n;w;s;s;w;n;n;e;climb;climb;s;s;s;e;e;e;e;s;s;.dbzRide boat;s;enter;s;w;e;n;stairs;s;n;w;e;d;out;e;s;s;w;w;n;n;e;n;.dbzRide boat;n;e;e;e;n;n;e;s;s;ne;n;s;e;n;s;s;cave;out;n;w;sw;w;w;w;w;n;w;s;w;w;w;n;w;w;n;s;w;enter;n;e;s;w;w;n;n;e;u;s;w;se;ne;nw;d;e;w;u;sw;.dbzWindow;.dbzTower;ne;d;s;s;out;e;e;e;e;e;s;s;enter;stairs;n;s;w;e;e;w;stairs;kitchen;e;e;w;out;n;n;n;e;e;e;se;nw;n;n;w;w;w;n;.dbzRide taxi;ne;nw;se;sw;.dbzRide taxi;s;s;e;e;s;s;s;s;.dbzRide boat;s;e;s;s;w;s;sw;sw;w;w;nw;nw;w;w;sw;sw;w;w;nw;nw;jump;s;n;e;n;enter;out;e;s;jump;se;se;e;e;ne;ne;e;e;se;se;e;e;ne;ne;n;w;n;n;e;n;.dbzRide boat;n;n;n;n;n;w;w;n;.dbzRide taxi;ne;e;e;se}
+
+#list botmobs clear;
+#NOP -- A name matches any mob it is part of, so the longer names come first.;
+#list botmobs add {{{long} {Piccolo's Clone} {target} {clone}}};
+#NOP -- Piccolo blocks the way into Korin's Tower until he is killed (maphelper.tin).;
+#list botmobs add {{{long} {Piccolo} {target} {piccolo}}};
+#list botmobs add {{{long} {Goku} {target} {goku}}};
+#list botmobs add {{{long} {Krillin} {target} {krillin}}};
+#list botmobs add {{{long} {Yamcha} {target} {yamcha}}};
+#list botmobs add {{{long} {Tien} {target} {tien}}};
+#list botmobs add {{{long} {Yajirobe} {target} {yajirobe}}};
+#list botmobs add {{{long} {Bubbles} {target} {bubbles}}};
+#list botmobs add {{{long} {street sweeper} {target} {sweeper}}};
+#list botmobs add {{{long} {Tyrannosaur} {target} {tyrannosaurus}}};
+#list botmobs add {{{long} {Brontosaurus} {target} {brontosaurus}}};
+#list botmobs add {{{long} {dactyl} {target} {pterodactyl}}};
+#list botmobs add {{{long} {giant scorpion} {target} {scorpion}}};
+#list botmobs add {{{long} {filthy vulture} {target} {vulture}}};
+#list botmobs add {{{long} {scientist} {target} {scientist}}};
+#list botmobs add {{{long} {tiger} {target} {tiger}}};
+
+#NOP -- .dbzRide <taxi|boat>: the bot pauses for the ride, since getting in shows the cab or boat as a room.;
+#NOP -- The move still starts the map's own ride (common/map/rides.tin), which waits for the same landing line.;
+#NOP -- Only one action runs on a line, so the landing here finishes that ride too, then unpauses.;
+#NOP -- The room you get out in then starts the next step.;
+#NOP -- dbz_riding is 1 while the bot is on its own ride. A taxi or boat taken by a morgue or donate trip, or a;
+#NOP -- go, lands with the same line, and then only the map's ride is finished, the bot stays paused.;
+#var dbz_riding 0;
+
+#alias {.dbzRide} {
+    .pause;
+    #var dbz_riding 1;
+    #send {%1};
+    #delay {dbz_ride} {
+        #echo {<fab>DBZ: the %1 never arrived, carrying on.<088>};
+        #var dbz_riding 0;
+        .unpause;
+        ..;
+    } {40};
+};
+
+#NOP -- After landing the room is sometimes never read (no prompt follows it), so the bot would wait there.;
+#NOP -- If it still hasn't been read 1.5 seconds later, one glance reads it again.;
+#alias {.dbzLanded} {
+    #if {@ride_waiting{}} {
+        .ride_arrived;
+    } {
+        #map goto %1;
+    };
+    #if {"$dbz_riding" != "1"} {
+        #return;
+    };
+    #var dbz_riding 0;
+    #undelay {dbz_ride};
+    #var room[updated] 0;
+    .unpause;
+    #delay {dbz_kick} {
+        #if {$bot[active] && !$bot[paused] && !$room[updated] && !$incombat} {
+            #var bot[await] 0;
+            ..;
+        };
+    } {1.5};
+};
+
+#NOP -- Kami's Lookout is out the tower window, which needs flying (.fly in common/aliases.tin).;
+#NOP -- If .fly has nothing for this guild yet, or the fly didn't work, the window says so and the lookout is skipped.;
+#alias {.dbzWindow} {
+    .fly;
+    window;
+};
+
+#action {^be a bad idea unless you were able to fly.$} {
+    #map undo;
+    #NOP -- Past the way back from the lookout, then the next step from this room;
+    #math bot[step] {$bot[step] + 1};
+    #var bot[await] 0;
+    #var bot[walk] 0;
+    #delay {dbz_skip} {.bot} {1};
+} {2};
+
+#NOP -- Back down from the lookout, then stop flying;
+#alias {.dbzTower} {
+    tower;
+    #delay {dbz_land} {.land} {2};
+};
+
+#action {^The trip is quickly over as the cab drops down into a clearing.$} {.dbzLanded 28943} {2};
+#action {^The trip is quickly over as the cab drops down onto the landing pad.$} {.dbzLanded 28941} {2};
+#action {^Finally, you pull up to the dock.$} {.dbzLanded 28999} {2};
+#action {^Finally, you arrive at the shore.$} {.dbzLanded 28997} {2};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

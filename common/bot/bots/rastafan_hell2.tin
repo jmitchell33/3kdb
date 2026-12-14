@@ -1,0 +1,145 @@
+#class {bot} {kill};
+#class {bot} {open};
+
+#NOP -- Rastafan Hell clear and out (+hell2): starts at the Portal of Evil, goes in through the portal, clears;
+#NOP -- the Swirling Mists like +hell (every room of planes 1-4, then the plane 5 route to the mountain room),;
+#NOP -- then takes the way out and finishes back at the Portal of Evil, so it can sit in a bot cycle.;
+#NOP -- The way out: scale mountain, scale past the Devil Guards, disbelieve until the mountain fades, ahead past;
+#NOP -- the Blood Beast, portal, portal back into the mists entrance, then out.;
+#NOP -- Each step on the way out is picked from the room you are in, so a disbelieve that doesn't work or a;
+#NOP -- fight on the way never puts it out of step.;
+#NOP -- The kill targets are full names, so a summoned chain devil is never the one attacked.;
+
+#var {area} {Hell};
+#var check_room 1;
+#var hell2_out 0;
+
+#var bot_message_1 '---- RASTAFAN HELL CLEAR AND OUT ----';
+#var bot_message_2 '---- ALL DEVILS, THE MOUNTAIN, THEN BACK TO THE PORTAL OF EVIL ----';
+#show $bot_message_1;
+#show $bot_message_2;
+
+#NOP -- The path is one step command over and over, each one picks its own direction.;
+#NOP -- .check_room puts bot[step] back to 1, so the end is never reached;
+#var {bot[path]} {};
+#loop 1 100 hell_i {
+    #var {bot[path]} {$bot[path]hellstep;};
+};
+
+#alias {hellstep} {
+    .hell2_bot_step;
+};
+
+#alias {.check_room} {
+    #var bot[walk] 1;
+    #var bot[step] 1;
+    .botStep;
+};
+
+#NOP -- hell2_room: the room title without the exits, to pick the step on the way in and out;
+#alias {.hell2_room_name} {
+    #var hell2_room {$room_short};
+    #replace hell2_room {-R-_} {};
+    #regex {$hell2_room} {{^(.*?)\s*\(}} {
+        #var hell2_room {&2};
+    };
+};
+
+#alias {.hell2_bot_step} {
+    .hell2_room_name;
+    #NOP -- Back at the Portal of Evil after the way out: done;
+    #if {$hell2_out && "$hell2_room" == "Portal of Evil"} {
+        #var hell2_out 0;
+        #echo {<128>Hell clear and out: back at the Portal of Evil.<088>};
+        .botComplete;
+        #return;
+    };
+    #if {$hell2_out} {
+        .hell2_out_step;
+        #return;
+    };
+    #NOP -- The start room is the Portal of Evil, outside the mists;
+    #if {!$hell[active] && "$hell2_room" == "Portal of Evil"} {
+        enter portal;
+        #return;
+    };
+    #if {!$hell[active]} {
+        #echo {<138>Hell clear and out: not in the Swirling Mists, paused.  Go in through the portal and type ..<088>};
+        .pause;
+        #return;
+    };
+    #NOP -- Still waiting for the last room's exits: .hell_room_now asks again when they come;
+    #if {$hell[defer]} {
+        #var hell[botwait] 1;
+        #return;
+    };
+    #NOP -- The room for the last move has arrived by now, anything left is a move that never landed;
+    #list hell[queue] clear;
+    .hell_pick_sweep;
+    .hell_check_pick {.hell_pick_sweep};
+    #if {"$hell_pick" == ""} {
+        #echo {<138>Hell clear and out: no step to take, paused.  Type hell to see why, then ..<088>};
+        .pause;
+        #return;
+    };
+    #if {"$hell_pick" == "scale mountain"} {
+        #echo {<128>Hell clear and out: at the mountain room, taking the way out.<088>};
+        #var hell2_out 1;
+        scale mountain;
+        #return;
+    };
+    .hell_go $hell_pick;
+};
+
+#NOP -- One step of the way out, from the room you are in;
+#alias {.hell2_out_step} {
+    #switch {"$hell2_room"} {
+        #case {"Mountain Base"} {
+            scale;
+        };
+        #case {"Mountain Face"} {
+            disbelieve;
+        };
+        #case {"Cavern"} {
+            #if {"$room_short" == "%*portal%*"} {
+                portal;
+            } {
+                ahead;
+            };
+        };
+        #case {"The 6th Plane of Hell"} {
+            portal;
+        };
+        #case {"Swirling Mists"} {
+            #NOP -- The mists entrance, where the 6th plane portal lands. Anywhere else in the mists is lost;
+            #regex {$room[long]} {Turn back now or be forever lost} {
+                .hell_off;
+                out;
+            } {
+                #echo {<138>Hell clear and out: in the mists but not at the entrance, paused.<088>};
+                .pause;
+            };
+        };
+        #default {
+            #echo {<138>Hell clear and out: no way out step for $hell2_room, paused.<088>};
+            .pause;
+        };
+    };
+};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Cerberus} {target} {cerberus}}};
+#list botmobs add {{{long} {Lesser Devil} {target} {lesser devil}}};
+#list botmobs add {{{long} {Large Devil} {target} {large devil}}};
+#list botmobs add {{{long} {Greater Devil} {target} {greater devil}}};
+#list botmobs add {{{long} {Devil Prince} {target} {devil prince}}};
+#list botmobs add {{{long} {Devil Lord} {target} {devil lord}}};
+#list botmobs add {{{long} {Devil Guard} {target} {devil guard}}};
+#list botmobs add {{{long} {Riioul} {target} {riioul}}};
+#list botmobs add {{{long} {Ibnixis} {target} {ibnixis}}};
+#list botmobs add {{{long} {Rabsitho} {target} {rabsitho}}};
+#list botmobs add {{{long} {Blood Beast} {target} {blood beast}}};
+#list botmobs add {{{long} {Haggard Beast} {target} {haggard beast}}};
+
+#class {bot} {close};
+#read common/bot/generic.tin;

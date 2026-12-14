@@ -7,10 +7,6 @@
 #NOP -- Runs on its own 10 seconds after login (tickers.tin), abagsoff turns that off. Sends the game's;
 #NOP -- own i, so the i alias extras don't run;
 #alias {bagcount} {
-    #if {"$incombat" == "1"} {
-        #delay {bags_count} {bagcount} {10};
-        #return;
-    };
     #var bagc[total] 0;
     #var bagc[satchel] 0;
     #NOP -- Matches both inventory styles: " *Bag of Honey Nut Clusters" (necromancer) and;
@@ -23,7 +19,11 @@
             #var bagc_n 1;
         };
         #math bagc[total] {$bagc[total] + $bagc_n};
-        #regex {%%4} {Satchel} {#var bagc[satchel] 1};
+        #NOP -- This takes the satchel line before common's action can, so it sets inventory[satchel] (toggle eat_pride) too;
+        #regex {%%4} {Satchel} {
+            #var bagc[satchel] 1;
+            #var inventory[satchel] 1;
+        };
     } {1};
     #class {bagcount_list} {close};
     #send {i};

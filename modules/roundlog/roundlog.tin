@@ -10,6 +10,7 @@
 #NOP -- Guild level comes from score (modules/score/score.tin, which never stores bank, quests, title and so on);
 #NOP -- Levels can be numbers or tiers like I, II, IV. Necros read it from score's Circle: line, since the;
 #NOP -- Guild line stays at (59) after the chalice. Drinking the chalice is logged like a recover;
+#NOP -- Necros: read runes shows the tier message, and each message's rounds are counted too (.roundlog_tier_msg);
 #NOP -- recover (common/aliases.tin, any guild) is logged and sends a hidden score 3 seconds later. A new level;
 #NOP -- then counts its rounds up to that recover;
 #NOP -- 'rounds' shows the counts, 'rounds note <text>' adds a line to the log, 'rounds check' reads score again;
@@ -223,6 +224,82 @@
     #delay {roundlog_recover_pending} {#var roundlog[recover][pending] 0} {30};
 };
 
+#NOP -- Necros: .roundlog_tier_msg <number> runs when read runes shows your tier message (common/guilds/necromancer/actions.tin).;
+#NOP -- A message is not a tier, so the tier's own count goes on as before. Each message counts its rounds from;
+#NOP -- the read where it was first seen to the read that shows the next one. Messages that came and went between;
+#NOP -- two reads are skipped, which is fine. Message 1 seen in a tier tracked from the chalice starts at the chalice;
+#alias {.roundlog_tier_msg} {
+    #if {"$toggles[rounds]" != "1" || "$roundlog[char]" != "$user"} {
+        #return;
+    };
+    #if {"$roundlog[level][text]" == ""} {
+        #return;
+    };
+    #var roundlog_msg_num {%1};
+    #var roundlog_tier {$roundlog[level][text]};
+    #format roundlog_now {%t} {%Y-%m-%d %H:%M};
+
+    #NOP -- A message saved for an older tier no longer counts;
+    #if {"$roundlog[msg][tier]" != "$roundlog_tier"} {
+        #var roundlog[msg] {};
+    };
+    #if {"$roundlog[msg][num]" == "$roundlog_msg_num"} {
+        #math roundlog_took {$roundlog[total] - $roundlog[msg][start]};
+        #format roundlog_took_str {%g} {$roundlog_took};
+        #echo {<cfb>Rounds: Tier $roundlog_tier msg $roundlog_msg_num, $roundlog_took_str rounds since it was first seen.<088>};
+        #return;
+    };
+
+    #if {"$roundlog[msg][num]" == ""} {
+        #if {"$roundlog_msg_num" == "1" && "$roundlog[level][partial]" == "0"} {
+            #var roundlog[msg][start] $roundlog[level][start];
+            #var roundlog[msg][since] {$roundlog[level][since]};
+            #var roundlog[msg][partial] 0;
+            .roundlog_write {TIER MESSAGE} {Tier $roundlog_tier msg 1 of 11, counted from the start of the tier.};
+        } {
+            #var roundlog[msg][start] $roundlog[total];
+            #var roundlog[msg][since] {$roundlog_now};
+            #var roundlog[msg][partial] 1;
+            .roundlog_write {TIER MESSAGE} {Tier $roundlog_tier msg $roundlog_msg_num of 11 first seen. Its count starts at this read.};
+        };
+        #var roundlog[msg][tier] {$roundlog_tier};
+        #var roundlog[msg][num] {$roundlog_msg_num};
+        .roundlog_save;
+        #echo {<cfb>Rounds: now tracking Tier $roundlog_tier msg $roundlog_msg_num.<088>};
+        #return;
+    };
+
+    #NOP -- A new message: the old one's rounds go in msg_history, up to this read;
+    #math roundlog_took {$roundlog[total] - $roundlog[msg][start]};
+    #format roundlog_took_str {%g} {$roundlog_took};
+    #list {roundlog[msg_history]} {add} {{
+        {tier} {$roundlog_tier}
+        {msg} {$roundlog[msg][num]}
+        {rounds} {$roundlog_took}
+        {from} {$roundlog[msg][since]}
+        {to} {$roundlog_now}
+        {partial} {$roundlog[msg][partial]}
+    }};
+    #var roundlog_skipped {};
+    #math roundlog_gap {$roundlog_msg_num - $roundlog[msg][num]};
+    #if {$roundlog_gap == 2} {
+        #math roundlog_first {$roundlog[msg][num] + 1};
+        #var roundlog_skipped { Msg $roundlog_first came and went between reads.};
+    };
+    #elseif {$roundlog_gap > 2} {
+        #math roundlog_first {$roundlog[msg][num] + 1};
+        #math roundlog_last {$roundlog_msg_num - 1};
+        #var roundlog_skipped { Msgs $roundlog_first to $roundlog_last came and went between reads.};
+    };
+    .roundlog_write {TIER MESSAGE} {Tier $roundlog_tier msg $roundlog[msg][num] -> msg $roundlog_msg_num. Msg $roundlog[msg][num] took $roundlog_took_str rounds (since $roundlog[msg][since]), counted up to this read.$roundlog_skipped};
+    #echo {<cfb>Rounds: Tier $roundlog_tier msg $roundlog[msg][num] -> msg $roundlog_msg_num. Msg $roundlog[msg][num] took $roundlog_took_str rounds.<088>};
+    #var roundlog[msg][num] {$roundlog_msg_num};
+    #var roundlog[msg][start] $roundlog[total];
+    #var roundlog[msg][since] {$roundlog_now};
+    #var roundlog[msg][partial] 0;
+    .roundlog_save;
+};
+
 #NOP -- toggle rounds runs this (common/toggles.tin);
 #alias {.roundlog_toggle} {
     #if {"$toggles[rounds]" == "1"} {
@@ -267,6 +344,10 @@
     #echo {<fff>    necros). If there is one, the old level's rounds are counted up to that recover.<088>};
     #echo {<fff>  - Necros: the tier comes from score's Circle: line (I, II, IV...), since the Guild line stays<088>};
     #echo {<fff>    at 59. Drinking the chalice is logged like a recover, and the new tier starts there.<088>};
+    #echo {<fff>  - Necros: read runes (2 down from the well) shows your tier message (msg 1 to 11). Each new<088>};
+    #echo {<fff>    message is logged with the rounds the last one took, counted from the read it was first<088>};
+    #echo {<fff>    seen to the read that showed the next. It's not a tier, so the tier count goes on too.<088>};
+    #echo {<fff>    Messages that came and went between two reads are skipped.<088>};
     #echo {<fff>  - The counts are saved every round, so a crash, linkdeath or lost connection loses at most one.<088>};
     #echo {};
     #echo {<fff>Files (in logs/, which is never sent to git):<088>};
@@ -331,6 +412,15 @@
             #var roundlog_show[partial] { (tracking started partway through this level)};
         };
         #echo {<fff>  Guild level:   $roundlog[level][guild] $roundlog[level][text], <ffa>$roundlog_show[level]<fff> rounds so far, since $roundlog[level][since]$roundlog_show[partial]<088>};
+        #if {"$roundlog[msg][num]" != "" && "$roundlog[msg][tier]" == "$roundlog[level][text]"} {
+            #math roundlog_show[msg] {$roundlog[total] - $roundlog[msg][start]};
+            #format roundlog_show[msg] {%g} {$roundlog_show[msg]};
+            #var roundlog_show[partial] {};
+            #if {"$roundlog[msg][partial]" == "1"} {
+                #var roundlog_show[partial] { (first seen partway through it)};
+            };
+            #echo {<fff>  Tier message:  Tier $roundlog[msg][tier] msg $roundlog[msg][num] of 11, <ffa>$roundlog_show[msg]<fff> rounds so far, since $roundlog[msg][since]$roundlog_show[partial]<088>};
+        };
     };
     #if {"$roundlog[recover][at]" != ""} {
         #math roundlog_show[recover] {$roundlog[total] - $roundlog[recover][at]};
@@ -346,6 +436,17 @@
                 #var roundlog_show[partial] { (partway, real count is higher)};
             };
             #echo {<fff>    $roundlog[history][$roundlog_idx][guild] $roundlog[history][$roundlog_idx][level]: <ffa>$roundlog_show[rounds]<fff> rounds, $roundlog[history][$roundlog_idx][from] to $roundlog[history][$roundlog_idx][to]$roundlog_show[partial]<088>};
+        };
+    };
+    #if {&roundlog[msg_history][] > 0} {
+        #echo {<fff>  Finished tier messages (each counted from the read it was first seen to the read of the next):<088>};
+        #foreach {*roundlog[msg_history][]} {roundlog_idx} {
+            #format roundlog_show[rounds] {%g} {$roundlog[msg_history][$roundlog_idx][rounds]};
+            #var roundlog_show[partial] {};
+            #if {"$roundlog[msg_history][$roundlog_idx][partial]" == "1"} {
+                #var roundlog_show[partial] { (first seen partway through it)};
+            };
+            #echo {<fff>    Tier $roundlog[msg_history][$roundlog_idx][tier] msg $roundlog[msg_history][$roundlog_idx][msg]: <ffa>$roundlog_show[rounds]<fff> rounds, $roundlog[msg_history][$roundlog_idx][from] to $roundlog[msg_history][$roundlog_idx][to]$roundlog_show[partial]<088>};
         };
     };
     #echo {<fff>  Log file:      $roundlog_file[log]<088>};

@@ -3,41 +3,77 @@
 
 
 #NOP --------------------------------------- BBB: BEST BARD BOONBOX ------------------------------------------;
+#NOP -- rock soul, toggle emote_songs;
 #action {^%w expresses %* feelings about you rocking the mud.} {
-    #format playerLower {%l} {%1};
-    #send {say DAMN RIGHT BARDS ROCK THE MUD!!!};
-    #send {say Currently on rotation in the Best Bard Boonbox include:};
-    #send {say hero --> +con boost and takes 56 rounds to perform};
-    #send {say son of man --> +str/wis boost and takes 40 rounds to perform};
-    #send {say memory --> +int boost and takes 38 rounds to perform};
-    #send {say let it be --> +wis boost and takes 59 rounds to perform};
-    #send {say naked sunday --> +str/int/wis boost and takes 20 rounds to perform};
-    #send {say 'say select <song>' to select a tune!};
-    #send {say Bonus depends on glvl and luck, and the best way to create luck is with coin!};
-    #action {^%w says: select %*} {
-        #format songLower {%l} {%%2};
-        perform $songLower for $playerLower;
-    };
-    #action {^You say: select %*} {
-        #format songLower {%l} {%%1};
-        perform $songLower for $playerLower
+    #if {!$idle_flag && "$toggles[emote_songs]" != "0"}
+    {
+        #format playerLower {%l} {%1};
+        #send {say DAMN RIGHT BARDS ROCK THE MUD!!!};
+        #send {say Currently on rotation in the Best Bard Boonbox include:};
+        #send {say hero --> +con boost and takes 56 rounds to perform};
+        #send {say son of man --> +str/wis boost and takes 40 rounds to perform};
+        #send {say memory --> +int boost and takes 38 rounds to perform};
+        #send {say let it be --> +wis boost and takes 59 rounds to perform};
+        #send {say naked sunday --> +str/int/wis boost and takes 20 rounds to perform};
+        #send {say 'say select <song>' to select a tune!};
+        #send {say Bonus depends on glvl and luck, and the best way to create luck is with coin!};
+        #action {^%w says: select %*} {
+            #format songLower {%l} {%%2};
+            perform $songLower for $playerLower;
+        };
+        #action {^You say: select %*} {
+            #format songLower {%l} {%%1};
+            perform $songLower for $playerLower
+        };
     };
 };
 
 
 #NOP --------------------------------------- BARD SPECIFIC ACTIONS ------------------------------------------;
+#NOP -- low5 soul, toggle emote_tune;
 #ACTION {^%w gives you a low-five!} {
-    #if !$idle_flag {
+    #if {!$idle_flag && "$toggles[emote_tune]" != "0"} {
         #format {lower} {%l} {%1};
         add_action {{{name} {it $lower} {action} {perform invigorating tune for $lower}}}
     };
 } {6};
-#ACTION {^%w eeps at you.} {#if !$idle_flag {#format {lower} {%l} {%1};defend $lower};} {6};
-#ACTION {^%w grovels shamelessly before you.} {#if !$idle_flag {#format {lower} {%l} {%1};soothe $lower};} {6};
-#action {^%w acks at you.} {#if !$idle_flag {heartening laugh};} {6};
-#action {^%w brandishes %w weapon before you.} {#if !$idle_flag {identify ROOM};} {6};
+#NOP -- eep soul, toggle emote_defend;
+#ACTION {^%w eeps at you.}
+{
+    #if {!$idle_flag && "$toggles[emote_defend]" != "0"}
+    {
+        #format {lower} {%l} {%1};
+        defend $lower;
+    };
+} {6};
+#NOP -- grovel soul, toggle emote_soothe;
+#ACTION {^%w grovels shamelessly before you.}
+{
+    #if {!$idle_flag && "$toggles[emote_soothe]" != "0"}
+    {
+        #format {lower} {%l} {%1};
+        soothe $lower;
+    };
+} {6};
+#NOP -- ack soul, toggle emote_laugh;
+#action {^%w acks at you.}
+{
+    #if {!$idle_flag && "$toggles[emote_laugh]" != "0"}
+    {
+        heartening laugh;
+    };
+} {6};
+#NOP -- brandish soul, toggle emote_identify;
+#action {^%w brandishes %w weapon before you.}
+{
+    #if {!$idle_flag && "$toggles[emote_identify]" != "0"}
+    {
+        identify ROOM;
+    };
+} {6};
+#NOP -- whisper <bard> lore <item>, toggle emote_lore;
 #action {^%w whispers to you: lore %*} {
-    #if !$idle_flag {
+    #if {!$idle_flag && "$toggles[emote_lore]" != "0"} {
         #format tmpItem {%p} {%2};
         #format {lower} {%l} {%1};
         lore $tmpItem for $lower;

@@ -28,6 +28,41 @@
     };
 };
 
+#NOP -- Mages get find familiar at guild level 8. _mfam_ok is 0 below that, and 1 while the guild level;
+#NOP -- isn't known yet (score at login fills it in);
+#alias {_mage_has_familiar} {
+    #var _mfam_ok 1;
+    #if {"$my[score][guild_level]" == "{[0-9]+}" && $my[score][guild_level] < 8} {
+        #var _mfam_ok 0;
+    };
+};
+
+#NOP -- A teleport or a linkdeath can leave the familiar behind, and then gem and golem material fetches fail.;
+#NOP -- Every 10 minutes out of combat, fcome checks it is with you. Its reply is hidden, and the game saying;
+#NOP -- there is no reason to fcome means it is missing, so find familiar is cast to bring it back (mage actions.tin);
+#alias {_mage_familiar_check} {
+    #format _mfnow {%T};
+    #if {$_mfnow - $_mfam_last < 600} {
+        #return;
+    };
+    #var _mfam_last $_mfnow;
+    #var _mfam_wait 1;
+    fcome;
+    #delay {mage_fam_wait} {
+        #var _mfam_wait 0;
+    } {10};
+};
+
+#NOP -- A teleport almost always leaves the familiar behind, so find familiar is cast a second after one.;
+#NOP -- If the familiar came along anyway the game only says you already have one, and that is hidden;
+#alias {_mage_familiar_soon} {
+    _mage_has_familiar;
+    #if {!$_mfam_ok || "$toggles[familiar_check]" == "0"} {
+        #return;
+    };
+    _mage_familiar_call 1;
+};
+
 #alias {_guild_heartbeat} {
 	#var mc_threshold 90;
     #var mc_danger 60;
@@ -73,11 +108,17 @@
 
     #if !$idle_flag {
         #if {$my[score][coins] > 2100} {#var ffetch_coins 1} {#var ffetch_coins 0};
-        #if {$my[gem] < 90 && !$go_fetch && $ffetch_coins} {
+        _mage_has_familiar;
+        #if {$_mfam_ok && !$incombat && "$toggles[familiar_check]" != "0"} {
+            _mage_familiar_check;
+        };
+        #if {$_mfam_ok && $my[gem] < 90 && !$go_fetch && $ffetch_coins} {
             #var go_fetch 1;
             ffetch gem;
             #list stats[gem] add $total_rounds;
         };
+        #NOP -- toggle shop_fetch: no familiar, so the guild shop instead (shopfetch.tin);
+        _mage_shop_tick;
 
         #NOP -- Conditions to stop bot (low sps or low mental cognition (MC));
         #NOP -- only a bot that is walking: one you (or a death) paused stays paused, see bot[autopause] in .pause;

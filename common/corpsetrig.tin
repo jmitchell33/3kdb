@@ -568,6 +568,8 @@
         .lucky_charm_hold;
         #NOP -- Lost Woods: keep the Keeper's crystal before any action bags it (common/areas/lost_woods.tin);
         .lw_crystal_hold;
+        #NOP -- Halo: the halo-belt bot keeps a gun to throw through the window (common/areas/halo.tin);
+        .halo_gun_hold;
         #if {&corpseActions[] > 0} {
             #undelay {corpse_trig_delay};
             #var corpseTrigDelayed 0;
@@ -579,6 +581,12 @@
 #NOP -- .corpse_trig_from <n>: run the list from action n, stopping at the next delay;
 #alias {.corpse_trig_from} {
     #var corpseTrigNext 0;
+    #NOP -- The thief's own corpse: your things come back now, bagging comes back 20 seconds later (actions.tin);
+    #if {&{thief_hold} && &{thief_full} && %1 == 1} {
+        #if {"$deathReport[mob_killed]" == "$thief_full"} {
+            #delay {thief_hold} {.thief_done} {20};
+        };
+    };
     #if {%1 <= &corpseActions[]} {
         #loop %1 &corpseActions[] item {
             #var corpseTrigName {$corpseActions[$item][name]};
@@ -592,6 +600,12 @@
                 #math corpseTrigNext {$item + 1};
                 #var corpseTrigWait $corpseDelaySecs[$corpseTrigName];
                 #break;
+            };
+            #NOP -- A thief took the keeps off your things (thief_hold, actions.tin), so nothing gets bagged until it is dead;
+            #if {&{thief_hold}} {
+                #regex {$corpseTrigName} {{bag|pocket}} {
+                    #continue;
+                };
             };
             $corpseActions[$item][action];
         };

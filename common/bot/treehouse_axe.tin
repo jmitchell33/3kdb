@@ -1,0 +1,69 @@
+#NOP -- The treehouse ring bots chop the tree, which needs an axe. Read inside a ring bot's class, so it goes with the bot.;
+#NOP -- .th_axe is the bot's first step, in its start room. With no axe it buys one at the Pinnacle Smithy (speedrun;
+#NOP -- smithy, 240 coins), keeps it and walks back, then the bot carries on. An axe already carried is kept too;
+#var th_axe[start] 25462;
+#var th_axe[state] {};
+
+#alias {.th_axe} {
+    #var th_axe[state] {asked};
+    keep axe;
+};
+
+#NOP -- keep axe only looks at what you carry, and keeps the one you have;
+#action {^You have no axe.$} {
+    #if {"$th_axe[state]" == "asked"} {
+        #var th_axe[state] {smithy};
+        #var th_axe[tries] 0;
+        #echo {<ffa>TREEHOUSE: no axe, off to the smithy for one<088>};
+        go smithy;
+        #NOP -- .stop clears bot, so the ticker ends itself then instead of sending the check to the game;
+        #ticker {th_axe} {
+            #if {"$bot[active]" == "1"} {
+                .th_axe_check;
+            } {
+                #unticker {th_axe};
+            };
+        } {1};
+    };
+} {4};
+
+#action {^You keep %*Axe.$} {
+    #if {"$th_axe[state]" == "asked"} {
+        #var th_axe[state] {};
+        .th_axe_go;
+    };
+} {4};
+
+#NOP -- One check a second: at the smithy buy and keep the axe, back in the start room the bot carries on;
+#alias {.th_axe_check} {
+    #math th_axe[tries] {$th_axe[tries] + 1};
+    #map get roomvnum th_axe_vnum;
+    #if {"$th_axe[state]" == "smithy" && "$th_axe_vnum" == "67"} {
+        #var th_axe[state] {back};
+        buy axe;
+        keep axe;
+        go treehouse;
+    } {
+        #if {"$th_axe[state]" == "back" && "$th_axe_vnum" == "$th_axe[start]"} {
+            #unticker {th_axe};
+            #var th_axe[state] {};
+            .unpause;
+            .th_axe_go;
+        } {
+            #if {$th_axe[tries] >= 300} {
+                #unticker {th_axe};
+                #var th_axe[state] {};
+                #echo {<faa>TREEHOUSE: the axe trip never got back, the bot stays paused<088>};
+            };
+        };
+    };
+};
+
+#alias {.th_axe_go} {
+    #delay {th_axe_go} {
+        #if {"$bot[active]" == "1"} {
+            #var bot[await] 0;
+            .bot;
+        };
+    } {1};
+};

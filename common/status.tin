@@ -214,6 +214,10 @@
     #var xdeadmanTimeoutActions $deadmanTimeoutActions;
     #var xdeadman_armed $deadman_armed;
     #var xmajor_prof $major_prof;
+    #NOP -- Whether you have a freezer and how many corpses are in it, for toggle login_inventory off, when no i at;
+    #NOP -- login finds it;
+    #var xinventory_freezer {$inventory[freezer]};
+    #var xfreezer_corpses {$corpses[freezer]};
     #NOP -- Who you follow, so map follow works again after a reconnect. A quit (menu_ld_skip, startmenu.tin);
     #NOP -- ends the follow in game, so don't keep it then;
     #if {&{following} && "$menu_ld_skip" != "1"} {
@@ -264,7 +268,12 @@
         #var mapFollow 1;
     };
     #var lastBot $xlastBot;
-    #var theme $xtheme;
+    #NOP -- Bring back the saved theme, or leave it empty so themes.tin uses default.;
+    #if {&{xtheme}} {
+        #var {theme} {$xtheme};
+    } {
+        #var theme {};
+    };
     #var gags $xgags;
     #var my $xmy;
     #NOP -- Effects the guild line doesn't show can wear off while you're away, so they start off;
@@ -274,6 +283,14 @@
     #var chat[log][emotes] $xchat[log][emotes];
     #var dReportList $xdReportList;
     #var toggles $xtoggles;
+    #NOP -- The freezer is only seen in an i. The login i (toggle login_inventory) sets it again when it runs;
+    #if {"$xinventory_freezer" == "1"} {
+        #var inventory[freezer] 1;
+        #format {_freezer_import} {%d} {$xfreezer_corpses};
+        #if {$_freezer_import > 0} {
+            #var corpses[freezer] $_freezer_import;
+        };
+    };
     #NOP -- The fremen ready flags used to be kept in toggles[fremen], now fremen_ready. Drop an old saved copy;
     #if {&toggles[fremen]} {
         #unvar toggles[fremen];
@@ -289,7 +306,12 @@
     } {
         #if {$_dm_import_int <= 0} {#var deadmanIdleTimeout 900};
     };
-    #var deadmanTimeoutActions $xdeadmanTimeoutActions;
+    #NOP -- Bring back the saved deadman queue, or start it empty if vars.tin doesn't have one.;
+    #if {&{xdeadmanTimeoutActions}} {
+        #var {deadmanTimeoutActions} {$xdeadmanTimeoutActions};
+    } {
+        #list deadmanTimeoutActions clear;
+    };
 
     #NOP -- Restore chat blacklist from saved xblacklist so it persists across ld;
     #list blacklist clear;
@@ -322,7 +344,6 @@
     #if {"$hpbar" == "$xhpbar"} {#var hpbar {}};
     #if {"$spiceBeers" == "$xspiceBeers"} {#var spiceBeers {$xspiceBeers}};
     #if {"$lastBot" == "$xlastBot"} {#var lastBot {}};
-    #if {"$theme" == "$xtheme"} {#var theme {}};
     #if {"$gags" == "$xgags"} {#var gags {}};
     #NOP -- Check that xmy exists, comparing the text crashes tt++ once my gets very large;
     #if {!&{xmy}} {#var my {}};
@@ -337,7 +358,6 @@
         #if {&webhook[url][general]} {#var discordPost 1} {#var discordPost 0};
     };
     #var toggles[discord_post] $discordPost;
-    #if {"$deadmanTimeoutActions" == "$xdeadmanTimeoutActions"} {#list deadmanTimeoutActions clear};
     #if {"$major_prof" == "$xmajor_prof"} {#var major_prof {}};
     #if {"$dungeon" == "$xdungeon"} {#var dungeon {}};
 

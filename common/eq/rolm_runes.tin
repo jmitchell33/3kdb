@@ -1,0 +1,161 @@
+#class {eq_rolm_runes} {kill};
+#class {eq_rolm_runes} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Angel and demon rune of the Rod of Lordly Might, set when a bot starts.;
+#NOP -- The angel side is for evil mobs and the demon side is for good mobs.;
+#NOP -- common/bot/generic.tin runs .rolm_bot_rune each time a bot file loads.;
+#NOP -- It only touches the rune while the rod is wielded (any of its forms) and the rune is attuned.;
+#NOP -- toggle rolm_runes turns the touching on or off, toggle rolm_runes_echo the line saying what it did.;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- The side each bot wants. A bot that isn't listed uses the alignment of its area;
+#NOP -- from common/areas/area_data.tin, but only when that says just Good or Evil.;
+#var rolmBotSide {
+    {aegis-14} {angel}
+    {aegis-15} {angel}
+    {aegis5-7} {angel}
+    {aegis7} {angel}
+    {aegis_all} {angel}
+    {aegis} {angel}
+    {carebears_all} {demon}
+    {carebears} {demon}
+    {carebears_most} {demon}
+    {crack} {angel}
+    {czodiacs2} {angel}
+    {czodiacs2-easy} {angel}
+    {czodiacs2_noboss} {angel}
+    {czodiacs} {demon}
+    {czodiacs-easy} {demon}
+    {czodiacs_noboss} {demon}
+    {czodiacs_spitering} {angel}
+    {inductor} {angel}
+    {mahjong} {demon}
+    {mahjong-easy} {demon}
+    {sectionz-20} {angel}
+    {sectionz-40} {angel}
+    {sectionz} {angel}
+    {sectionz-arcade} {angel}
+    {sectionz-fast} {angel}
+    {serinth-castle} {demon}
+    {serinth-castle-easy} {demon}
+    {serinth-wex} {demon}
+    {stonemaze} {demon}
+    {troopers} {angel}
+};
+
+#NOP -- rolm_grace is 1 when the rune is attuned, 0 when it isn't, and empty until known.;
+#NOP -- rolm_side is the side the rod is on now (angel or demon), empty until known.;
+#if {!&{rolm_grace}} {#var rolm_grace {}};
+#if {!&{rolm_side}} {#var rolm_side {}};
+#var rolm_exam 0;
+#var rolm_want {};
+#var rolm_wielded 0;
+#var rolm_bot {};
+
+#NOP -- .rolm_say {<text>}: the rune report line, shown while toggle rolm_runes_echo is on;
+#alias {.rolm_say} {
+    #if {"$toggles[rolm_runes_echo]" == "0"} {#return};
+    #echo {<fcd>ROLM rune: <fff>%1<088>};
+} {2};
+
+#NOP -- Leaves 1 in rolm_wielded when the rod is wielded in any of its forms, else 0;
+#alias {.rolm_check_wielded} {
+    #var rolm_wielded 0;
+    #regex {$wielded} {^{rod|(The )?Rod of Lordly Might|DragonBlade|PsiMace|AcidSlinger|VenomClaw|PhotonSphere|HolyScythe|GlacialAxe|ArcLance|SolarFlail}$} {
+        #var rolm_wielded 1;
+    } {#NOP};
+} {2};
+
+#NOP -- Leaves the side this bot wants in rolm_want, empty for none;
+#alias {.rolm_want_side} {
+    #var rolm_want {};
+    #var rolm_key {$bot[file]};
+    #if {"$rolm_key" == ""} {#var rolm_key {$bot[alias]}};
+    #if {"$rolm_key" != "" && "$rolmBotSide[$rolm_key]" != ""} {
+        #var rolm_want {$rolmBotSide[$rolm_key]};
+        #return;
+    };
+    #map get roomarea rolm_area;
+    #if {"$rolm_area" == ""} {#return};
+    .ad_map_key {$rolm_area};
+    #if {"$adKey" == ""} {#return};
+    .ad_get {$adKey};
+    #if {"$adCur[align]" == "Evil"} {#var rolm_want {angel}};
+    #if {"$adCur[align]" == "Good"} {#var rolm_want {demon}};
+} {2};
+
+#NOP -- Run when a bot file loads. The runes are examined once when it isn't known yet if this one is attuned;
+#alias {.rolm_bot_rune} {
+    #var rolm_bot {$bot[alias]};
+    #if {"$rolm_bot" == ""} {#var rolm_bot {$bot[file]}};
+    #if {"$toggles[rolm_runes]" == "0"} {
+        .rolm_say {rune switching is off (toggle rolm_runes), left as it is for $rolm_bot};
+        #return;
+    };
+    .rolm_check_wielded;
+    #if {!$rolm_wielded} {
+        .rolm_say {no rod wielded, no rune set for $rolm_bot};
+        #return;
+    };
+    .rolm_want_side;
+    #if {"$rolm_want" == ""} {
+        .rolm_say {$rolm_bot has no angel or demon side, left as it is};
+        #return;
+    };
+    #if {"$rolm_grace" == "0"} {
+        .rolm_say {the rune isn't attuned, so $rolm_bot can't use $rolm_want};
+        #return;
+    };
+    #if {"$rolm_grace" == ""} {
+        .rolm_say {checking examine runes to see if the rune is attuned};
+        #var rolm_exam 1;
+        .rolm_exam_quiet;
+        #return;
+    };
+    .rolm_touch_side;
+} {2};
+
+#alias {.rolm_touch_side} {
+    #if {"$rolm_want" == ""} {#return};
+    #if {"$rolm_want" == "angel"} {#var rolm_for {evil}} {#var rolm_for {good}};
+    #if {"$rolm_side" == "$rolm_want"} {
+        .rolm_say {already on $rolm_want for $rolm_bot ($rolm_for mobs)};
+        #return;
+    };
+    .rolm_say {touching the $rolm_want rune for $rolm_bot ($rolm_for mobs)};
+    touch $rolm_want rune;
+} {2};
+
+#NOP -- examine runes sets rolm_grace and rolm_side through .rolmFace in common/eq/rolm.tin.;
+#NOP -- The last line action below also ends that reading, through .rolm_exam_end.;
+
+#NOP -- Last line of examine runes. No attuned angel or demon by then means the rune isn't attuned.;
+#NOP -- The text wraps differently for each form of the rod, so only the end of the line is matched;
+#action {~^%*that you never even knew were missing.%*$} {
+    .rolm_exam_end {%0};
+    #if {!$rolm_exam} {#return};
+    #var rolm_exam 0;
+    #if {"$rolm_grace" == ""} {#var rolm_grace 0};
+    #if {"$rolm_grace" == "1"} {
+        .rolm_touch_side;
+    } {
+        .rolm_say {the rune isn't attuned, so $rolm_bot can't use $rolm_want};
+    };
+} {4};
+
+#NOP -- Touching the rune, or the rod working, also tells which side it is on;
+#action {^The {angel|demon} rune {cackles|weeps} {softly|quietly} as it flips over to the {angel|demon} rune.} {
+    #var rolm_grace 1;
+    #var rolm_side %4;
+} {4};
+#action {^The %* spirit of the {Angel|Demon} is already aligned with the relic.} {
+    #var rolm_grace 1;
+    #format rolm_side {%l} {%2};
+} {4};
+#action {^A wave of {warmth|coolness} flows from the {angel|demon} rune into} {
+    #var rolm_grace 1;
+    #var rolm_side %2;
+} {4};
+
+#class {eq_rolm_runes} {close};

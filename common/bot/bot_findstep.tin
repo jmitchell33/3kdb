@@ -27,6 +27,34 @@
     };
 };
 
+#NOP -- @bot_room_match{<key>;<key>}: 1 when two room keys are the same room. Some map rooms were saved;
+#NOP -- without the exits in their name, so when either key has no exits only the names are compared;
+#function {bot_room_match} {
+    #var brm_a {%1};
+    #var brm_b {%2};
+    #var brm_same 0;
+    #if {"$brm_a" == "$brm_b"} {
+        #var brm_same 1;
+    } {
+        #var brm_an {$brm_a};
+        #var brm_bn {$brm_b};
+        #var brm_ax 0;
+        #var brm_bx 0;
+        #regex {$brm_a} {{^(.*) ,[a-z0-9 ,]+$}} {
+            #var brm_an {&2};
+            #var brm_ax 1;
+        };
+        #regex {$brm_b} {{^(.*) ,[a-z0-9 ,]+$}} {
+            #var brm_bn {&2};
+            #var brm_bx 1;
+        };
+        #if {(!$brm_ax || !$brm_bx) && "$brm_an" == "$brm_bn"} {
+            #var brm_same 1;
+        };
+    };
+    #var result $brm_same;
+};
+
 #alias {.bot_path_rooms} {
     #unvar bot_path_room;
     #var bpr_v {$bot[start_vnum]};
@@ -75,7 +103,7 @@
             #math bfs_hprev {$bfs_hint - 1};
             #var bfs_hvnum {$bot_path_room[$bfs_hprev]};
         };
-        #if {"@bot_room_key{@bot_vnum_name{$bfs_hvnum}}" == "$bfs_here"} {
+        #if {@bot_room_match{@bot_room_key{@bot_vnum_name{$bfs_hvnum}};$bfs_here}} {
             #var bot_found[step] $bfs_hint;
             #var bot_found[vnum] $bfs_hvnum;
             #return;
@@ -84,16 +112,16 @@
     #map get roomvnum bfs_map;
     #map get roomname bfs_name {$bfs_map};
     #var bfs_vnum 0;
-    #if {"@bot_room_key{$bfs_name}" == "$bfs_here" && @bot_on_path{$bfs_map}} {
+    #if {@bot_room_match{@bot_room_key{$bfs_name};$bfs_here} && @bot_on_path{$bfs_map}} {
         #var bfs_vnum $bfs_map;
     } {
         #var bfs_cands {};
-        #if {"@bot_room_key{@bot_vnum_name{$bot[start_vnum]}}" == "$bfs_here"} {
+        #if {@bot_room_match{@bot_room_key{@bot_vnum_name{$bot[start_vnum]}};$bfs_here}} {
             #var bfs_cands[$bot[start_vnum]] 1;
         };
         #foreach {*bot_path_room[]} {bfs_i} {
             #var bfs_v {$bot_path_room[$bfs_i]};
-            #if {"@bot_room_key{@bot_vnum_name{$bfs_v}}" == "$bfs_here"} {
+            #if {@bot_room_match{@bot_room_key{@bot_vnum_name{$bfs_v}};$bfs_here}} {
                 #var bfs_cands[$bfs_v] 1;
             };
         };

@@ -1,0 +1,64 @@
+#NOP -- Toggle death_notify (on by default): a NOTE in the chat window and Discord general when a player dies.;
+#NOP -- The game says it a few ways, all read here:;
+#NOP --   [-=DEATH=-]: <name> fell to <killer> in <room>;
+#NOP --   [[DEATH]] <name> has been slain by <killer>!;
+#NOP --   [[<GUILD>]] <name> has been slain by <killer> (<alignment>)!!!   on a guild channel;
+#NOP -- The death channel line is the one to go by, every death gets one with the killer and the room. Not every;
+#NOP -- guild channel says who died to what, so only guild lines that name a killer are read, and they wait 3 seconds.;
+#NOP -- When the death channel line comes in that time, the guild line is dropped. A name gets one NOTE in death_notify_wait seconds.;
+#NOP -- The death channel's other lines (the dying player's own death message) say nothing about the killer and are left alone.;
+
+#class {common_deaths} {kill};
+#class {common_deaths} {open};
+
+#var death_notify_wait 15;
+#var death_notify_last {};
+
+#NOP -- .death_note <name> <killer> [room]: the NOTE and the Discord post, once per death;
+#alias {.death_note} {
+    #if {"$toggles[death_notify]" == "0"} {
+        #return;
+    };
+    #format death_now {%T};
+    #if {&death_notify_last[%1]} {
+        #math death_age {$death_now - $death_notify_last[%1]};
+        #if {$death_age < $death_notify_wait} {
+            #return;
+        };
+    };
+    #var {death_notify_last[%1]} {$death_now};
+    #if {"%3" == ""} {
+        #var death_text {%1 died to %2};
+    } {
+        #var death_text {%1 died to %2 in %3};
+    };
+    .notify {<faa>DEATH<ddd> $death_text};
+    #if {&webhook[url][general]} {
+        #var discordChannel $webhook[url][general];
+        postDiscord DEATH: $death_text;
+    };
+};
+
+#NOP -- The room part keeps its exits, like (e,w), off the end;
+#action {{^\[-=DEATH=-\]: (\w+) fell to (.+?) in (.+?)(?:\s+\([a-z,]+\))?\s*$}} {
+    #undelay {death_%2};
+    .death_note {%2} {%3} {%4};
+} {4};
+
+#action {{^\[\[DEATH\]\] (\w+) has been slain by (.+?)!+\s*$}} {
+    .death_later {%2} {%3};
+} {4};
+
+#action {{^\[\[[A-Z]+\]\] (\w+) has been slain by (.+?)\s*(?:\([^)]*\))?!+\s*$}} {
+    .death_later {%2} {%3};
+} {4};
+
+#NOP -- .death_later <name> <killer>: a death seen on a guild channel, noted after 3 seconds unless the death channel says it first;
+#alias {.death_later} {
+    #if {"$toggles[death_notify]" == "0"} {
+        #return;
+    };
+    #delay {death_%1} {.death_note {%1} {%2}} {3};
+};
+
+#class {common_deaths} {close};

@@ -1,0 +1,45 @@
+#class {antimammonist_area} {kill};
+#class {antimammonist_area} {open};
+
+#NOP -- Antimammonist Vault: the blast doors north of the entrance (32462) need a code typed with enter <code>.;
+#NOP -- The code changes every hour. The door warden at the entrance carries a datapad with the new one, which;
+#NOP -- exa datapad shows ("The new code is 8025."). The map's north exit there runs .am_door, which types the;
+#NOP -- last code seen and walks in. A wrong or old code leaves the doors shut, so the datapad is read for the;
+#NOP -- new code and the door is tried again, twice at most.;
+#var am_door[code] {};
+#var am_door[retry] 0;
+#var am_door[tries] 0;
+
+#alias {.am_door} {
+    #if {"$am_door[code]" != ""} {
+        #send {enter $am_door[code]};
+    };
+    #send {n};
+};
+
+#action {^The new code is %d.$} {
+    #var am_door[code] {%1};
+    #if {$am_door[retry]} {
+        #var am_door[retry] 0;
+        n;
+    };
+} {2};
+
+#action {^The mighty blast doors remain closed, you cannot go inside.$} {
+    mapUndo;
+    #math am_door[tries] {$am_door[tries] + 1};
+    #if {$am_door[tries] > 2} {
+        #echo {<faa>Antimammonist Vault: the doors stay shut. Kill the door warden for a datapad and go north again.<088>};
+        #var am_door[tries] 0;
+        #return;
+    };
+    #var am_door[retry] 1;
+    exa datapad;
+} {2};
+
+#action {^rumble, the mighty door raises slowly into the rock face.} {
+    #var am_door[tries] 0;
+    #var am_door[retry] 0;
+} {2};
+
+#class {antimammonist_area} {close};

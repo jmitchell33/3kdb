@@ -1,0 +1,76 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Ant Hole};
+#var check_room 0;
+
+#var bot_message_1 '----  CENTIPEDES STEPPER  ----';
+#var bot_message_2 '----  THE TWELVE PRIMAL CENTIPEDES  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the centipede hub (speedrun pedes) and walks to the twelve primal centipedes, one in each dead end.;
+#NOP -- Each attacks on sight. Hit hard it tears a rift and leaves for a while, hit softly it can die. Gone either way,;
+#NOP -- its thread over the way down at the hub goes too. With no thread left the hub's d opens to the swarms (bot swarms).;
+#NOP -- A centipede that left comes back after about 25 minutes, so the bot walks the loop again while any thread is;
+#NOP -- left, up to pedes_max_loops times;
+#var {bot[path]} {e;{.pedes_reset;e};e;e;e;w;se;s;sw;sw;sw;w;e;ne;ne;ne;n;nw;w;w;nw;n;n;se;se;w;e;nw;nw;s;s;se;w;w;w;w;se;s;s;nw;nw;e;w;se;se;n;n;nw;w;w;nw;n;ne;ne;ne;e;w;sw;sw;sw;s;se;w;sw;s;n;ne;e;e;e;e;e;n;n;sw;w;w;ne;ne;s;n;sw;sw;e;e;ne;n;n;ne;e;se;se;se;s;n;nw;nw;nw;w;sw;n;ne;sw;s;s;s;s;s;s;s;ne;e;e;sw;sw;n;s;ne;ne;w;w;sw;s;s;s;n;sw;w;nw;nw;nw;sw;w;n;s;e;ne;se;se;se;e;ne;n;n;n;n;.pedes_end};
+
+#var pedes_loops 0;
+#var pedes_walked 0;
+#var pedes_max_loops 3;
+
+#NOP -- A centipede that tears a rift or explodes leaves no corpse and the fight just ends. The bot picks up whatever;
+#NOP -- is on the ground and glances to walk on, with no wait for the stuck kick. The line says god or goddess;
+#action {^The centipedal %w steps through the tear, disappearing in a} {#delay {pedes_gone} {.pedes_gone} {1}} {4};
+#action {^The centipedal %w then explodes in a shower of} {#delay {pedes_gone} {.pedes_gone} {1}} {4};
+
+#alias {.pedes_gone} {
+    #if {"$bot[active]" != "1" || "$bot[paused]" == "1"} {
+        #return;
+    };
+    get all;
+    .bot;
+};
+
+#NOP -- The first step. A start in the hub runs the last step first, which then only starts the loop;
+#alias {.pedes_reset} {
+    #var pedes_walked 1;
+};
+
+#NOP -- The last step, back at the hub. Its things show a thread for every centipede still here, like;
+#NOP -- The thread of ice. or The filaments of steam and dust. None left: the bot finishes with the way down open.;
+#NOP -- Threads left: the loop runs again, until pedes_max_loops loops;
+#alias {.pedes_end} {
+    #if {"$pedes_walked" != "1"} {
+        #return;
+    };
+    #math pedes_loops {$pedes_loops + 1};
+    #var pedes_thread {};
+    #foreach {$room[items][%*]} {pedes_it} {
+        #regexp {$pedes_it} {The %w of %*.} {
+            #if {"$pedes_thread" == ""} {
+                #var pedes_thread {&2};
+            } {
+                #var pedes_thread {$pedes_thread and &2};
+            };
+        };
+    };
+    #if {"$pedes_thread" == ""} {
+        #echo {<afa>CENTIPEDES: every thread is gone, the hub's d is open (bot swarms)<088>};
+        #var bot[loop] 0;
+    } {
+        #if {$pedes_loops >= $pedes_max_loops} {
+            #echo {<faa>CENTIPEDES: still the threads of $pedes_thread after $pedes_loops loops, stopping<088>};
+            #var bot[loop] 0;
+        } {
+            #echo {<ffa>CENTIPEDES: the threads of $pedes_thread are still there, walking the loop again<088>};
+        };
+    };
+};
+
+#list botmobs clear;
+#list botmobs add {{{long} {%*, Primal Centipede of %*} {target} {centipede}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

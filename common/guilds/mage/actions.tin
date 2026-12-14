@@ -6,7 +6,16 @@
 #var my[immersion][active] 0;
 
 #NOP --- Generic actions to assist others;
-#ACTION {^%w gives you a low-five!} {#format {lower} {%l} {%1};cast giant strength $lower;cast strength on $lower} {6};
+#NOP -- low5 soul, toggle emote_strength;
+#ACTION {^%w gives you a low-five!}
+{
+    #if {!$idle_flag && "$toggles[emote_strength]" != "0"}
+    {
+        #format {lower} {%l} {%1};
+        cast giant strength $lower;
+        cast strength on $lower;
+    };
+} {6};
 
 #NOP --- MOB STATUS TRACKING;
 #ACTION {You wave your hands and *POOF*, %* worst nightmare steps from} {#var mob[phantasmal] 1} {1};
@@ -72,6 +81,7 @@
 #ACTION {^%* darts out of the room.$} {#var go_fetch 1} {1};
 #ACTION {^%* darts into the room.$} {
     #NOP -- When your familiar comes back, give it 2 rounds to update your stat lines before sending it out again if necessary;
+    #var _mfam_away 0;
     #delay 5 {#var go_fetch 0};
 } {1};
 
@@ -113,14 +123,114 @@
 #NOP -- Golem materials cost 1500 coins;
 #NOP -- Gem costs 2100 coins;
 
-#ACTION {^There is no reason to 'ffetch' here.$} {
+#NOP -- Casting find familiar while the familiar is left somewhere else brings it back to you.;
+#NOP -- What the game says about it in the next 10 seconds is hidden (_mfam_calling).;
+#NOP -- %1 is how many seconds to wait first, 4 when it is left out;
+#alias {_mage_familiar_call} {
+    #var _mfam_delay 4;
+    #if {"%1" != ""} {
+        #var _mfam_delay %1;
+    };
     #if {!$idle_flag && $toggle_find_familiar} {
         #var toggle_find_familiar 0;
-        #delay 4 {cast find familiar;#var toggle_find_familiar 1}
+        #delay {mage_fam_call} {
+            #var toggle_find_familiar 1;
+            #NOP -- No cast if the deadman went off during the wait;
+            #if {$idle_flag} {
+                #return;
+            };
+            #var _mfam_calling 1;
+            cast find familiar;
+            #delay {mage_fam_calling} {
+                #var _mfam_calling 0;
+            } {10};
+        } {$_mfam_delay};
+    };
+};
+
+#NOP -- The familiar is back, so a fetch held back after a failed one can go again;
+#ACTION {^%* says: Woa, wtf?!  Where'd you go?$} {
+    #undelay {mage_fetch_retry};
+    #var go_fetch 0;
+    #var _mfam_away 0;
+    #if {$_mfam_calling} {
+        #line gag;
     };
 } {1};
 
+#ACTION {^You already have a familiar!$} {
+    #if {$_mfam_calling} {
+        #line gag;
+    };
+} {1};
+
+#NOP -- find familiar can't call one right now, so the familiar stays away. Hidden like the other replies;
+#ACTION {^You must wait %* before you can summon another.$} {
+    #if {$_mfam_calling} {
+        #line gag;
+    };
+} {1};
+
+#NOP -- The familiar is not here for the fetch. go_fetch stays 1, so no gem or materials fetch is sent again;
+#NOP -- until the familiar is back (it shows in the room or answers find familiar) or 10 minutes have passed.;
+#NOP -- If find familiar can't bring it back, that is one fetch and one cast every 10 minutes, not every round.;
+#NOP -- _mfam_away stays 1 until the familiar is back, so toggle shop_fetch buys instead (shopfetch.tin);
+#ACTION {^There is no reason to 'ffetch' here.$} {
+    #var go_fetch 1;
+    #var _mfam_away 1;
+    #delay {mage_fetch_retry} {
+        #var go_fetch 0;
+    } {600};
+    _mage_familiar_call;
+} {1};
+
+#NOP -- Replies to the familiar check (_mage_familiar_check in heartbeat.tin). They are hidden only for the check;
+#ACTION {^There is no reason to 'fcome' here.$} {
+    #if {$_mfam_wait} {
+        #var _mfam_wait 0;
+        #line gag;
+    };
+    _mage_familiar_call 1;
+} {1};
+
+#NOP -- The crystal matrix teleport can leave the familiar behind, so find familiar is cast right after.;
+#NOP -- The rolm port line does the same from common/eq/rolm.tin;
+#ACTION {^Instantly, you vanish and find yourself elsewhere!$} {
+    _mage_familiar_soon;
+} {5};
+
+#NOP -- Every famlink line starts with your familiar's full name, the way rooms show it. It is saved in;
+#NOP -- my[familiar] (rooms, themes and the summoner use it), so nobody has to set it in their character file.;
+#NOP -- A name still set there is fine, the one the game shows replaces it. The check's fcome reply is hidden;
+#ACTION {^%1 <famlink>: %2$} {
+    #if {"$my[familiar]" != "%1"} {
+        #var my[familiar] {%1};
+        .theme_familiar_sub;
+    };
+    #if {$_mfam_wait && "%2" == "Alright."} {
+        #var _mfam_wait 0;
+        #line gag;
+    };
+} {1};
+
+#NOP -- Your golem's full name is learned when it joins your fight, and saved in my[golem][name] (rooms use it).;
+#NOP -- Nobody has to set it in their character file. A name still set there is fine, this one replaces it;
+#ACTION {^%1 \(%2 Golem\) assists %3 in the fight!$} {
+    #format _mgolem_owner {%l} {%3};
+    #if {"$_mgolem_owner" == "$user" && "$my[golem][name]" != "%1"} {
+        #var my[golem][name] {%1};
+    };
+} {5};
+
+#NOP -- With no familiar to fetch them, the golem materials are noted for toggle shop_fetch (shopfetch.tin);
+#alias {_mage_mat_need} {
+    #if {!$_mfam_ok || "$_mfam_away" == "1"} {
+        #var _mshop_mat 1;
+    };
+};
+
 #action {^You don't have any basic construction materials!$} {
+    _mage_mat_need;
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
         ffetch materials;
         #var ffetch_materials 0;
@@ -129,6 +239,7 @@
 } {2};
 
 #action {^The last of your Golem Materials has been used up.$} {
+    _mage_mat_need;
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
         ffetch materials;
         #var ffetch_materials 0;
@@ -137,6 +248,7 @@
 } {2};
 
 #action {You need some basic construction materials to create a golem.} {
+    _mage_mat_need;
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {ffetch materials};
 } {2};
 

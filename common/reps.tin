@@ -234,6 +234,7 @@
             #action {^%*} {#if {$rep_record && $debug[reps]} {#echo {<ffa>debug reps - raw line [%%1]<088>}}} {5};
         };
         
+        .reps_fragment_actions;
         #action {%*%s {condemned|hated|despised|scorned|disliked|neutral|liked|respected|admired|beloved|idolized} %s%*} {
             #if $rep_record {
                 #line gag;
@@ -325,6 +326,34 @@
     #delay .5 {.reps_cleanup $rep_query_seq};
 } {2};
 
+#NOP -- A command typed while the hidden list comes in can land in the middle of a row and split it in two, like;
+#NOP -- "Pinnacle Tower    admi" with the typed text after it, then "red    501122". Neither half matches the row;
+#NOP -- action, so both would show. These hide the halves: a line that starts with a faction name and spaces, and a;
+#NOP -- line that is only the end of a standing word and a value. They only live while the list is read;
+#alias {.reps_fragment_actions} {
+    #class {reps_fragments} {kill};
+    #var rep_frag_names {};
+    #foreach {$repData[%*]} {rep_frag_row} {
+        #var rep_frag_name {$rep_frag_row[rep_key]};
+        #replace rep_frag_name {.} {[.]};
+        #if {"$rep_frag_names" == ""} {
+            #var rep_frag_names {$rep_frag_name};
+        } {
+            #var rep_frag_names {$rep_frag_names|$rep_frag_name};
+        };
+    };
+    #class {reps_fragments} {open};
+    #line substitute variables {#action {{^(?:$rep_frag_names)\s{2,}}} {.reps_fragment_gag} {6}};
+    #action {{^[a-z]{0,10}\s+-?[\d,]+\s*$}} {.reps_fragment_gag} {6};
+    #class {reps_fragments} {close};
+};
+
+#alias {.reps_fragment_gag} {
+    #if {$rep_record} {
+        #line gag;
+    };
+};
+
 #NOP -- Clears the burst state once a faction list has been read.  Two guards;
 #NOP -- keep a multi faction burst from losing rows.  A cleanup left over from;
 #NOP -- an older query stands down so it cannot switch off rep_record while a;
@@ -336,6 +365,7 @@
         #var rep_seed 0;
         #unaction {^%%*};
         #unaction {%*%s {condemned|hated|despised|scorned|disliked|neutral|liked|respected|admired|beloved|idolized} %s%*};
+        #class {reps_fragments} {kill};
         #if {$rep_hits_total > $rep_hits_queried} {
             #if {$debug[reps]} {#echo {<ffa>debug reps - cleanup held, $rep_hits_total hits with only $rep_hits_queried queried<088>}};
         } {

@@ -1,0 +1,956 @@
+#class {quest_data} {kill};
+#class {quest_data} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- How to solve each quest in the game's questlist, queried with 3kdb_quest_data or qdata.;
+#NOP -- Data gathered from the quest pages of wemudtogether.com/quests.;
+#NOP -- common/quests/quest_index.tin holds one qInfo_<key> per quest, read at login.;
+#NOP -- The steps of a quest are only read when shown, from common/quests/info/<key>.tin.;
+#NOP -- Quests with many small parts, like single marbles, have a folder of one file per part.;
+#NOP -- No variable ever holds a whole walkthrough, so none of them grows big.;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -------------------------- Display -------------------------------------;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- .qd_get <key>: copies that quest into qdCur, one quest at a time.;
+#alias .qd_get
+{
+    #var {qdCur} {${qInfo_%1}};
+}
+
+#NOP -- .qd_has {<text>}: sets qdHas to 1 when qdHay has the text in it, case ignored.;
+#alias .qd_has
+{
+    #var {qdHas} {0};
+    #format {qdHay} {%l} {$qdHay};
+    #replace {qdHay} {"} {'};
+    #if {"$qdHay" == "%*%1%*"}
+    {
+        #var {qdHas} {1};
+    };
+}
+
+#NOP -- One line in a list of quests, laid out like the game's questlist.;
+#NOP -- A * after the name means newbies can do it too.;
+#alias .qd_list_row
+{
+    .qd_get {%1};
+    #var {qdMark} {};
+    #if {$qdCur[newbie]}
+    {
+        #var {qdMark} {*};
+    };
+    #var {qdNote} {};
+    #switch {"$qdCur[status]"}
+    {
+        #case {"removed"}
+        {
+            #var {qdNote} {<fba>removed from the game};
+        };
+        #case {"nopage"}
+        {
+            #var {qdNote} {<fba>no walkthrough yet};
+        };
+    };
+    #format {qdOut} {  <fff>%+3s  <cff>%-26.26s<ffa>%-2s<fff>%+5s <ddd>lvl <fff>%+4s <ddd>qp  <eaf>%-11s%s<088>} {$qdCur[num]} {$qdCur[name]} {$qdMark} {$qdCur[lvl]} {$qdCur[pts]} {$qdCur[realm]} {$qdNote};
+    #echo {$qdOut};
+}
+
+#NOP -- .qd_list: prints the quest keys in qdHits under the header line in qdWhy.;
+#alias .qd_list
+{
+    .ad_rule;
+    #echo {  <ffa>$qdWhy<088>};
+    .ad_rule;
+    #foreach {$qdHits[%*]} {qdKey}
+    {
+        .qd_list_row {$qdKey};
+    };
+    .ad_rule;
+    #echo {  <cfc>qdata <number or name> shows how to solve one. * means newbies can do it too<088>};
+}
+
+#NOP -- .qd_area_quests <area key>: leaves the quests of one adata area in qdAreaText, for the adata card.;
+#alias .qd_area_quests
+{
+    #var {qdAreaText} {};
+    #foreach {${qArea_%1}} {qdK}
+    {
+        .qd_get {$qdK};
+        #if {"$qdAreaText" != ""}
+        {
+            #var {qdAreaText} {$qdAreaText, };
+        };
+        #var {qdAreaText} {$qdAreaText#$qdCur[num] $qdCur[name] (qdata $qdCur[num])};
+    };
+}
+
+#NOP -- .qd_columns {<a;b;c list>}: prints names in four columns.;
+#NOP -- When qdMarkDone is 1, marbles on your returned list are green and the rest white.;
+#alias .qd_columns
+{
+    #var {qdLine} {};
+    #var {qdCol} {0};
+    #foreach {%1} {qdName}
+    {
+        #format {qdCell} {%-19.19s} {$qdName};
+        #var {qdColour} {<cff>};
+        #if {$qdMarkDone}
+        {
+            .qd_marble_key {$qdName};
+            .qd_marble_is {$qdMarbleKey};
+            #if {$qdIsDone}
+            {
+                #var {qdColour} {<afa>};
+            };
+            #else
+            {
+                #var {qdColour} {<fff>};
+            };
+        };
+        #var {qdLine} {$qdLine$qdColour$qdCell};
+        #math {qdCol} {$qdCol + 1};
+        #if {$qdCol == 4}
+        {
+            #echo {    $qdLine<088>};
+            #var {qdLine} {};
+            #var {qdCol} {0};
+        };
+    };
+    #if {"$qdLine" != ""}
+    {
+        #echo {    $qdLine<088>};
+    };
+}
+
+#NOP -- .qd_marble_status: one line on how many marbles this character has returned.;
+#alias .qd_marble_status
+{
+    .qd_marble_load;
+    #if {"$qdMarbleCount" == ""}
+    {
+        #echo {  <cfc>Type <fff>marbles<cfc> in game once, and qdata marks the ones you have returned in green<088>};
+        #return;
+    };
+    .qd_marble_left;
+    #echo {  <cfc>You have returned <fff>$qdMarbleCount<cfc>, in green. <fff>$qdMarbleLeft<cfc> with walkthroughs are left, <fff>qdata marbles todo<cfc> lists them<088>};
+    #echo {  <cfc>This is from the last time you typed <fff>marbles<cfc>, type it again after handing more in<088>};
+}
+
+#NOP -- .qd_parts <key>: the parts of a quest such as single marbles, in columns.;
+#alias .qd_parts
+{
+    #var {qdPartList} {${qParts_%1}};
+    #list {qdPartN} {create} {$qdPartList};
+    #var {qdMarkDone} {0};
+    #if {"%1" == "marbles"}
+    {
+        #var {qdMarkDone} {1};
+    };
+    #echo {  <ffa>&qdPartN[] WITH WALKTHROUGHS, qdata $qdCur[num] <name> shows one, like qdata $qdCur[num] $qdPartN[1]<088>};
+    .qd_columns {$qdPartList};
+    #if {&{qMissing_%1}}
+    {
+        #list {qdPartN} {create} {${qMissing_%1}};
+        #echo {  <ffa>&qdPartN[] MORE THE SITE KNOWS OF, NO WALKTHROUGH YET<088>};
+        .qd_columns {${qMissing_%1}};
+    };
+    #if {$qdMarkDone}
+    {
+        .qd_marble_status;
+    };
+    #var {qdMarkDone} {0};
+}
+
+#NOP -- .qd_marble_todo: every marble you still need, with where it is when that is known.;
+#alias .qd_marble_todo
+{
+    .qd_marble_load;
+    #if {"$qdMarbleCount" == ""}
+    {
+        #echo {  <fab>No marble list saved for you yet. Type <fff>marbles<fab> in game first, then <fff>qdata marbles todo<088>};
+        #return;
+    };
+    #list {qdPartHits} {clear};
+    #foreach {$qParts_marbles} {qdP}
+    {
+        .qd_marble_is {$qdP};
+        #if {!$qdIsDone}
+        {
+            #list {qdPartHits} {add} {marbles $qdP};
+        };
+    };
+    .ad_rule;
+    #echo {  <ffa>MARBLES YOU STILL NEED, you have returned $qdMarbleCount<088>};
+    .ad_rule;
+    #echo {  <ffa>&qdPartHits[] with walkthroughs<088>};
+    .qd_part_rows;
+    #var {qdNeed} {};
+    #foreach {$qMissing_marbles} {qdName}
+    {
+        .qd_marble_key {$qdName};
+        .qd_marble_is {$qdMarbleKey};
+        #if {!$qdIsDone}
+        {
+            #if {"$qdNeed" == ""}
+            {
+                #var {qdNeed} {$qdName};
+            };
+            #else
+            {
+                #var {qdNeed} {$qdNeed;$qdName};
+            };
+        };
+    };
+    #if {"$qdNeed" != ""}
+    {
+        #list {qdPartN} {create} {$qdNeed};
+        #echo {  <ffa>&qdPartN[] the site knows of but has no walkthrough for<088>};
+        .qd_columns {$qdNeed};
+    };
+    #if {&{qHintAreas_marbles}}
+    {
+        #var {qdText} {$qHintAreas_marbles};
+        #replace {qdText} {;} {, };
+        .ad_rule;
+        .ad_row {try these} {Areas the site says hold a marble that has no walkthrough yet: $qdText};
+    };
+    .ad_rule;
+}
+
+#NOP -- .qd_marble_done: the marbles on your saved list.;
+#alias .qd_marble_done
+{
+    .qd_marble_load;
+    #if {"$qdMarbleCount" == ""}
+    {
+        #echo {  <fab>No marble list saved for you yet. Type <fff>marbles<fab> in game first<088>};
+        #return;
+    };
+    .ad_rule;
+    #echo {  <ffa>MARBLES YOU HAVE RETURNED: $qdMarbleCount<088>};
+    .ad_rule;
+    .qd_columns {$qdMarblesDone};
+    .ad_rule;
+}
+
+#NOP -- Full card for one quest key, then its steps from its own file.;
+#alias .qd_show
+{
+    .qd_get {%1};
+    #var {qdKey} {%1};
+    .ad_rule;
+    #var {qdMark} {};
+    #if {$qdCur[newbie]}
+    {
+        #var {qdMark} {  <cfc>newbies too};
+    };
+    #format {qdOut} {  <fff>#%s <ffa>%-40s<eaf>%s%s<088>} {$qdCur[num]} {$qdCur[name]} {$qdCur[realm]} {$qdMark};
+    #echo {$qdOut};
+    #if {"$qdCur[status]" == "removed"}
+    {
+        .ad_rule;
+        #echo {  <fab>This quest was taken out of the game.<088>};
+        .ad_rule;
+        #return;
+    };
+    #echo {  <fff>$qdCur[pts] <ddd>quest points, made for level <fff>$qdCur[lvl]<088>};
+    .ad_rule;
+    #if {"$qdCur[status]" == "nopage"}
+    {
+        #echo {  <fab>wemudtogether.com has no walkthrough for this quest yet. Try <fff>questlist $qdCur[num]<fab> in game.<088>};
+        .ad_rule;
+        #return;
+    };
+    .ad_row {about} {$qdCur[desc]};
+    .ad_row {creator} {$qdCur[creator]};
+    #if {"$qdCur[think]$qdCur[explore]$qdCur[fight]" != ""}
+    {
+        .ad_row {thinking} {$qdCur[think]   exploring $qdCur[explore]   fighting $qdCur[fight]};
+    };
+    #if {"$qdCur[reboot]" != ""}
+    {
+        .ad_row {reboot} {once per reboot: $qdCur[reboot]};
+    };
+    #var {qdArea} {$qdCur[areaname]};
+    #if {"$qdArea" == "" && "$qdCur[area]" != "" && &{adInfo_$qdCur[area]}}
+    {
+        #var {qdAreaInfo} {${adInfo_$qdCur[area]}};
+        #var {qdArea} {$qdAreaInfo[name]   (adata $qdAreaInfo[name])};
+    };
+    .ad_row {area} {$qdArea};
+    #if {"$qdCur[from]" != ""}
+    {
+        #if {"$qdCur[fromrealm]" != ""}
+        {
+            .ad_row {there} {from $qdCur[fromrealm]: $qdCur[from]};
+        };
+        #else
+        {
+            .ad_row {there} {$qdCur[from]};
+        };
+    };
+    .ad_row {back} {$qdCur[back]};
+    #if {"$qdCur[solved]" != "" && "$qdCur[solved]" != "-"}
+    {
+        .ad_row {checked} {last solved and checked $qdCur[solved]};
+    };
+    .ad_rule;
+    #if {$qdCur[steps]}
+    {
+        #read {common/quests/info/$qdKey.tin};
+    };
+    #if {$qdCur[parts]}
+    {
+        .qd_parts {$qdKey};
+    };
+    .ad_rule;
+}
+
+#NOP -- .qd_part_show <key> <part>: one part, like a single marble.;
+#alias .qd_part_show
+{
+    .qd_get {%1};
+    #var {qdPartInfo} {${qPart_%1_%2}};
+    .ad_rule;
+    #format {qdOut} {  <fff>#%s <ffa>%s: %s<088>} {$qdCur[num]} {$qdCur[name]} {$qdPartInfo[name]};
+    #echo {$qdOut};
+    #if {"$qdPartInfo[where]" != ""}
+    {
+        #echo {  <eaf>$qdPartInfo[where]<088>};
+    };
+    .ad_rule;
+    #read {common/quests/info/%1/%2.tin};
+    .ad_rule;
+    #if {"%1" == "marbles"}
+    {
+        .qd_marble_load;
+        .qd_marble_is {%2};
+        #if {$qdIsDone}
+        {
+            #echo {  <afa>You have already returned this marble.<088>};
+        };
+        #elseif {"$qdMarbleCount" != ""}
+        {
+            #echo {  <fff>You have not returned this marble yet.<088>};
+        };
+        #echo {  <cfc>Hand marbles in at Peeron's castle: <fff>qdata 1<cfc> has the way there<088>};
+    };
+}
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -------------------------- Searches ------------------------------------;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- .qd_by_number <number>: leaves that quest's key in qdKey, empty when there is none.;
+#alias .qd_by_number
+{
+    #var {qdKey} {};
+    #foreach {$qKeys} {qdK}
+    {
+        .qd_get {$qdK};
+        #if {"$qdCur[num]" == "%1"}
+        {
+            #var {qdKey} {$qdK};
+        };
+    };
+}
+
+#NOP -- .qd_by_name {<text>}: fills qdHits with quests whose name has the text.;
+#NOP -- A name typed in full leaves only that quest in qdExact.;
+#alias .qd_by_name
+{
+    #list {qdHits} {clear};
+    #var {qdExact} {};
+    #format {qdNeedle} {%l} {%1};
+    #foreach {$qKeys} {qdK}
+    {
+        .qd_get {$qdK};
+        #var {qdHay} {$qdCur[name]};
+        .qd_has {$qdNeedle};
+        #if {$qdHas}
+        {
+            #list {qdHits} {add} {$qdK};
+            #if {"$qdHay" == "$qdNeedle" || "$qdK" == "$qdNeedle"}
+            {
+                #var {qdExact} {$qdK};
+            };
+        };
+    };
+}
+
+#NOP -- .qd_find_parts <key> <text>: fills qdPartHits with parts of that quest whose name, key or place has the text.;
+#alias .qd_find_parts
+{
+    #list {qdPartHits} {clear};
+    #var {qdExact} {};
+    #format {qdNeedle} {%l} {%2};
+    #foreach {${qParts_%1}} {qdP}
+    {
+        #var {qdPartInfo} {${qPart_%1_$qdP}};
+        #if {"$qdP" == "$qdNeedle"}
+        {
+            #var {qdExact} {$qdP};
+        };
+        #var {qdHay} {$qdP $qdPartInfo[name] $qdPartInfo[where]};
+        .qd_has {$qdNeedle};
+        #if {$qdHas}
+        {
+            #list {qdPartHits} {add} {%1 $qdP};
+        };
+    };
+}
+
+#NOP -- .qd_find_all_parts {<text>}: fills qdPartHits from every quest that has parts.;
+#alias .qd_find_all_parts
+{
+    #list {qdAllParts} {clear};
+    #foreach {$qKeys} {qdK}
+    {
+        #if {&{qParts_$qdK}}
+        {
+            .qd_find_parts {$qdK} {%1};
+            #foreach {$qdPartHits[%*]} {qdP}
+            {
+                #list {qdAllParts} {add} {$qdP};
+            };
+        };
+    };
+    #list {qdPartHits} {clear};
+    #foreach {$qdAllParts[%*]} {qdP}
+    {
+        #list {qdPartHits} {add} {$qdP};
+    };
+}
+
+#NOP -- .qd_part_rows: prints the parts in qdPartHits, one line each.;
+#alias .qd_part_rows
+{
+    #foreach {$qdPartHits[%*]} {qdP}
+    {
+        #var {qdQuest} {};
+        #var {qdPart} {};
+        #regex {$qdP} {^%S %S$}
+        {
+            #var {qdQuest} {&1};
+            #var {qdPart} {&2};
+        };
+        .qd_get {$qdQuest};
+        #var {qdPartInfo} {${qPart_${qdQuest}_$qdPart}};
+        #var {qdMark} {};
+        #if {"$qdQuest" == "marbles"}
+        {
+            .qd_marble_load;
+            .qd_marble_is {$qdPart};
+            #if {$qdIsDone}
+            {
+                #var {qdMark} {  <afa>returned};
+            };
+        };
+        #format {qdOut} {  <fff>qdata %-22s <cff>%-30.30s <eaf>%s%s<088>} {$qdCur[num] $qdPart} {$qdPartInfo[name]} {$qdPartInfo[where]} {$qdMark};
+        #echo {$qdOut};
+    };
+}
+
+#NOP -- .qd_grep {<text>} {<note>}: every quest and part whose walkthrough has the text.;
+#NOP -- The note, when given, is printed above the results.;
+#NOP -- Only letters, digits, spaces and a few marks go to grep, so the shell never sees quotes.;
+#alias .qd_grep
+{
+    #var {qdSafe} {%1};
+    #replace {qdSafe} {{[^a-zA-Z0-9 ,.:!?-]}} {};
+    #if {"$qdSafe" == ""}
+    {
+        #echo {  <fab>Nothing left to search for in <efc>%1<088>};
+        #return;
+    };
+    #var {qdGrep} {};
+    #script {qdGrep} {grep -ril -F -- '$qdSafe' common/quests/info 2>/dev/null | sort};
+    #list {qdHits} {clear};
+    #list {qdPartHits} {clear};
+    #format {qdNeedle} {%l} {$qdSafe};
+    #foreach {$qKeys} {qdK}
+    {
+        .qd_get {$qdK};
+        #var {qdHay} {$qdCur[name] $qdCur[desc] $qdCur[creator] $qdCur[areaname] $qdCur[from] $qdCur[back]};
+        .qd_has {$qdNeedle};
+        #if {$qdHas}
+        {
+            #list {qdHits} {add} {$qdK};
+        };
+    };
+    #foreach {$qdGrep[%*]} {qdPath}
+    {
+        #var {qdQuest} {};
+        #var {qdPart} {};
+        #regex {$qdPath} {info/{[a-z0-9]+}/{[a-z0-9]+}.tin$}
+        {
+            #var {qdQuest} {&1};
+            #var {qdPart} {&2};
+        };
+        #if {"$qdQuest" != ""}
+        {
+            #list {qdPartHits} {add} {$qdQuest $qdPart};
+            #continue;
+        };
+        #regex {$qdPath} {info/{[a-z0-9]+}.tin$}
+        {
+            #var {qdQuest} {&1};
+        };
+        #if {"$qdQuest" != "" && &{qInfo_$qdQuest}}
+        {
+            #list {qdHits} {find} {$qdQuest} {qdAt};
+            #if {$qdAt == 0}
+            {
+                #list {qdHits} {add} {$qdQuest};
+            };
+        };
+    };
+    #if {&qdHits[] == 0 && &qdPartHits[] == 0}
+    {
+        #echo {  <fab>No quest mentions <efc>$qdSafe<fab>. Try fewer words or <fff>qdata help<088>};
+        #return;
+    };
+    #if {"%2" != ""}
+    {
+        #echo {  <cfc>%2<088>};
+    };
+    #if {&qdHits[] > 0}
+    {
+        .qd_sort_hits;
+        .qd_count {&qdHits[]} {quest} {quests};
+        #var {qdWhy} {$qdCount mentioning $qdSafe};
+        .qd_list;
+    };
+    #if {&qdPartHits[] > 0}
+    {
+        .qd_count {&qdPartHits[]} {marble or hunt item} {marbles and hunt items};
+        #echo {  <ffa>$qdCount mentioning $qdSafe<088>};
+        .qd_part_rows;
+    };
+}
+
+#NOP -- .qd_count <n> <one> <many>: leaves the number and the right word in qdCount.;
+#alias .qd_count
+{
+    #if {%1 == 1}
+    {
+        #var {qdCount} {1 %2};
+    };
+    #else
+    {
+        #var {qdCount} {%1 %3};
+    };
+}
+
+#NOP -- .qd_sort_hits: puts qdHits back in questlist order.;
+#alias .qd_sort_hits
+{
+    #list {qdSorted} {clear};
+    #foreach {$qKeys} {qdK}
+    {
+        #list {qdHits} {find} {$qdK} {qdAt};
+        #if {$qdAt > 0}
+        {
+            #list {qdSorted} {add} {$qdK};
+        };
+    };
+    #list {qdHits} {clear};
+    #foreach {$qdSorted[%*]} {qdK}
+    {
+        #list {qdHits} {add} {$qdK};
+    };
+}
+
+#NOP -- .qd_filter <field> <value>: lists quests that pass one filter (realm, level, newbie, all).;
+#alias .qd_filter
+{
+    #list {qdHits} {clear};
+    #foreach {$qKeys} {qdK}
+    {
+        .qd_get {$qdK};
+        #switch {"%1"}
+        {
+            #case {"all"}
+            {
+                #list {qdHits} {add} {$qdK};
+            };
+            #case {"realm"}
+            {
+                #format {qdHay} {%l} {$qdCur[realm]};
+                #if {"$qdHay" == "%2%*" || "$qdHay" == "all realms"}
+                {
+                    #list {qdHits} {add} {$qdK};
+                };
+            };
+            #case {"level"}
+            {
+                #if {"$qdCur[status]" == "" && $qdCur[lvn] <= %2}
+                {
+                    #list {qdHits} {add} {$qdK};
+                };
+            };
+            #case {"newbie"}
+            {
+                #format {qdHay} {%l} {$qdCur[realm]};
+                #if {"$qdCur[status]" == "" && ($qdCur[newbie] || "$qdHay" == "newbieland")}
+                {
+                    #list {qdHits} {add} {$qdK};
+                };
+            };
+        };
+    };
+}
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -------------------------- Reports -------------------------------------;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- The quests of the area you are standing in, and any marbles or hunt items found there.;
+#alias .qd_here
+{
+    #var {qdAreaName} {};
+    #map get roomarea qdAreaName;
+    #if {"$qdAreaName" == ""}
+    {
+        #echo {  <fab>The map has no area for this room. Try <fff>qdata list<fab> or <fff>qdata help<088>};
+        #return;
+    };
+    .ad_map_key {$qdAreaName};
+    #list {qdHits} {clear};
+    #list {qdPartHits} {clear};
+    #if {"$adKey" != "" && &{qArea_$adKey}}
+    {
+        #foreach {${qArea_$adKey}} {qdK}
+        {
+            #list {qdHits} {add} {$qdK};
+        };
+    };
+    #var {qdPlace} {$qdAreaName};
+    #if {"$adKey" != ""}
+    {
+        .ad_get {$adKey};
+        #var {qdPlace} {$adCur[name]};
+    };
+    #format {qdNeedle} {%l} {$qdPlace};
+    #NOP -- A quest with no adata area counts here when its area name or realm is this place, like Bug in Pinnacle.;
+    #foreach {$qKeys} {qdK}
+    {
+        .qd_get {$qdK};
+        #if {"$qdCur[area]" == "" && "$qdCur[status]" == ""}
+        {
+            #format {qdHay} {%l} {$qdCur[realm]};
+            #if {"$qdHay" == "$qdNeedle"}
+            {
+                #list {qdHits} {add} {$qdK};
+            };
+            #elseif {"$qdCur[areaname]" != ""}
+            {
+                #var {qdHay} {$qdCur[areaname]};
+                .qd_has {$qdNeedle};
+                #if {$qdHas}
+                {
+                    #list {qdHits} {add} {$qdK};
+                };
+            };
+        };
+    };
+    #foreach {$qKeys} {qdK}
+    {
+        #if {&{qParts_$qdK}}
+        {
+            #foreach {${qParts_$qdK}} {qdP}
+            {
+                #var {qdPartInfo} {${qPart_${qdK}_$qdP}};
+                #var {qdHay} {$qdPartInfo[where]};
+                .qd_has {$qdNeedle};
+                #if {$qdHas}
+                {
+                    #list {qdPartHits} {add} {$qdK $qdP};
+                };
+            };
+        };
+    };
+    #if {&qdHits[] == 1 && &qdPartHits[] == 0}
+    {
+        .qd_show {$qdHits[1]};
+        #return;
+    };
+    #if {&qdHits[] == 0 && &qdPartHits[] == 0}
+    {
+        #echo {  <fab>No quest known for <efc>$qdPlace<fab>. <fff>qdata list<fab> shows them all<088>};
+        #return;
+    };
+    #if {&qdHits[] > 0}
+    {
+        #var {qdWhy} {Quests in $qdPlace};
+        .qd_list;
+    };
+    #if {&qdPartHits[] > 0}
+    {
+        #echo {  <ffa>Marbles and hunt items in $qdPlace<088>};
+        .qd_part_rows;
+    };
+}
+
+#NOP -- .qd_query <words>: a number, a quest name, a quest and a part, or any text.;
+#alias .qd_query
+{
+    #var {qdAsked} {%0};
+    #var {qdFirst} {%1};
+    #var {qdRest} {};
+    #regex {%0} {^%S %+$}
+    {
+        #var {qdRest} {&2};
+    };
+    #NOP -- A number is the questlist number, and a word after it picks one of its parts.;
+    #if {"$qdFirst" == "{[0-9]+}"}
+    {
+        .qd_by_number {$qdFirst};
+        #if {"$qdKey" == ""}
+        {
+            #echo {  <fab>No quest number <efc>$qdFirst<fab>. <fff>qdata list<fab> shows them all<088>};
+            #return;
+        };
+        #if {"$qdRest" == ""}
+        {
+            .qd_show {$qdKey};
+            #return;
+        };
+        .qd_part_query {$qdKey} {$qdRest};
+        #return;
+    };
+    #NOP -- A quest name typed in full, or a quest with parts followed by a part.;
+    .qd_by_name {$qdAsked};
+    #if {"$qdExact" != ""}
+    {
+        .qd_show {$qdExact};
+        #return;
+    };
+    #if {&qdHits[] == 1}
+    {
+        .qd_show {$qdHits[1]};
+        #return;
+    };
+    #if {&qdHits[] > 1}
+    {
+        #var {qdWhy} {&qdHits[] quests with $qdAsked in the name};
+        .qd_list;
+        #return;
+    };
+    #if {"$qdRest" != ""}
+    {
+        .qd_by_name {$qdFirst};
+        #if {&qdHits[] == 1 && &{qParts_$qdHits[1]}}
+        {
+            .qd_part_query {$qdHits[1]} {$qdRest};
+            #return;
+        };
+    };
+    #NOP -- No quest name has it, so try marbles and hunt items, then every walkthrough.;
+    .qd_find_all_parts {$qdAsked};
+    #if {&qdPartHits[] == 1}
+    {
+        #regex {$qdPartHits[1]} {^%S %S$}
+        {
+            #var {qdQuest} {&1};
+            #var {qdPart} {&2};
+        };
+        .qd_part_show {$qdQuest} {$qdPart};
+        #return;
+    };
+    #if {&qdPartHits[] > 1}
+    {
+        #echo {  <ffa>&qdPartHits[] marbles or hunt items match $qdAsked<088>};
+        .qd_part_rows;
+        #return;
+    };
+    .qd_grep {$qdAsked} {No quest name has <efc>$qdAsked<cfc>, so these are the walkthroughs that mention it};
+}
+
+#NOP -- .qd_part_query <key> <text>: one part of a quest, or a list when more match.;
+#alias .qd_part_query
+{
+    .qd_get {%1};
+    #if {!&{qParts_%1}}
+    {
+        #echo {  <fab>$qdCur[name] has no parts. <fff>qdata $qdCur[num]<fab> shows it all<088>};
+        #return;
+    };
+    .qd_find_parts {%1} {%2};
+    #if {"$qdExact" != ""}
+    {
+        .qd_part_show {%1} {$qdExact};
+        #return;
+    };
+    #if {&qdPartHits[] == 1}
+    {
+        #regex {$qdPartHits[1]} {^%S %S$}
+        {
+            #var {qdPart} {&2};
+        };
+        .qd_part_show {%1} {$qdPart};
+        #return;
+    };
+    #if {&qdPartHits[] == 0}
+    {
+        #echo {  <fab>No part of $qdCur[name] matches <efc>%2<fab>. <fff>qdata $qdCur[num]<fab> lists them<088>};
+        #return;
+    };
+    .qd_count {&qdPartHits[]} {part} {parts};
+    #echo {  <ffa>$qdCount of $qdCur[name] match %2<088>};
+    .qd_part_rows;
+}
+
+#alias .qd_help
+{
+    .ad_rule;
+    #echo {  <ffa>QUEST DATA<088>};
+    .ad_rule;
+    .dd_help_row {qdata} {quests, marbles and hunt items in the area you are in};
+    .dd_help_row {qdata <number>} {how to solve one quest, the number from questlist};
+    .dd_help_row {qdata <name>} {quests whose name has that text, one match shows it};
+    .dd_help_row {qdata list} {every quest with its level, points and realm};
+    .dd_help_row {qdata realm <realm>} {quests in one realm, a few letters will do};
+    .dd_help_row {qdata level <level>} {quests made for that level or lower};
+    .dd_help_row {qdata newbie} {quests newbies can do};
+    .dd_help_row {qdata marbles} {the marble quest and every marble it knows};
+    .dd_help_row {qdata marbles <name>} {one marble, by color or by area, like marbles jaffa};
+    .dd_help_row {qdata marbles todo} {the marbles you still need, and where to look};
+    .dd_help_row {qdata marbles done} {the marbles you have returned};
+    .dd_help_row {qdata hunt <item>} {one scavenger hunt item};
+    .dd_help_row {qdata find <text>} {every quest and part whose steps mention the text};
+    .ad_rule;
+    #echo {  <cfc>A name with no match tries marbles and hunt items, then every walkthrough<088>};
+    #echo {  <cfc>Commands to type are shown in <fff><white><cfc>, game text in <ddd>grey<cfc>, mobs in <faa>red<088>};
+    #echo {  <cfc>Quest numbers match the game's <fff>questlist<cfc>, and <fff>questlist <number><cfc> is its own hint<088>};
+    #echo {  <cfc>Type <fff>marbles<cfc> in game and qdata remembers which marbles you have returned<088>};
+    #echo {  <cfc>Every quest out of game: <fff>docs/quests.md<088>};
+    .ad_rule;
+}
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -------------------------- Entry point ---------------------------------;
+#NOP ---------------------------------------------------------------------------;
+
+#alias {3kdb_quest_data}
+{
+    #if {"%1" == ""}
+    {
+        .qd_here;
+        #return;
+    };
+    #format {qdWord} {%l} {%1};
+    #switch {"$qdWord"}
+    {
+        #case {"help"}
+        {
+            .qd_help;
+        };
+        #case {"{list|all}"}
+        {
+            .qd_filter {all} {};
+            #var {qdWhy} {Every quest, the same numbers as questlist};
+            .qd_list;
+        };
+        #case {"realm"}
+        {
+            #format {qdWant} {%l} {%2};
+            .qd_filter {realm} {$qdWant};
+            .qd_count {&qdHits[]} {quest} {quests};
+            #var {qdWhy} {$qdCount in realm $qdWant, with the ones in every realm};
+            .qd_list;
+        };
+        #case {"{level|lvl}"}
+        {
+            #if {"%2" != "{[0-9]+}"}
+            {
+                #echo {  <fab>Give a level, like <fff>qdata level 20<088>};
+                #return;
+            };
+            .qd_filter {level} {%2};
+            .qd_count {&qdHits[]} {quest} {quests};
+            #var {qdWhy} {$qdCount made for level %2 or lower};
+            .qd_list;
+        };
+        #case {"{newbie|newbies}"}
+        {
+            .qd_filter {newbie} {};
+            #var {qdWhy} {&qdHits[] quests newbies can do};
+            .qd_list;
+        };
+        #case {"{find|search|text}"}
+        {
+            #var {qdText} {};
+            #regex {%0} {^%S %+$}
+            {
+                #var {qdText} {&2};
+            };
+            .qd_grep {$qdText};
+        };
+        #case {"{hunt|scavenger}"}
+        {
+            #var {qdText} {};
+            #regex {%0} {^%S %+$}
+            {
+                #var {qdText} {&2};
+            };
+            #if {"$qdText" == ""}
+            {
+                .qd_show {scavengerhunt};
+                #return;
+            };
+            .qd_part_query {scavengerhunt} {$qdText};
+        };
+        #case {"{marble|marbles}"}
+        {
+            #var {qdText} {};
+            #regex {%0} {^%S %+$}
+            {
+                #var {qdText} {&2};
+            };
+            #switch {"$qdText"}
+            {
+                #case {""}
+                {
+                    .qd_show {marbles};
+                };
+                #case {"{todo|need|left}"}
+                {
+                    .qd_marble_todo;
+                };
+                #case {"{done|returned}"}
+                {
+                    .qd_marble_done;
+                };
+                #default
+                {
+                    .qd_part_query {marbles} {$qdText};
+                };
+            };
+        };
+        #default
+        {
+            .qd_query %0;
+        };
+    };
+}
+
+#alias {qdata}
+{
+    3kdb_quest_data %0;
+}
+
+#NOP -- Under the game's questlist, a reminder that qdata uses the same numbers.;
+#NOP -- An action runs before its line is printed, so a short delay puts the reminder below it.;
+#action {^You have %d quest points out of a possible %d.$}
+{
+    #delay {0.1}
+    {
+        #echo {  <fff>qdata <number><cfc> shows how to solve one of these quests, <fff>qdata help<cfc> lists the rest<088>};
+    };
+}
+
+#class {quest_data} {close};
