@@ -2842,7 +2842,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Altar of the Elements](#altaroftheelements) |  |  |  |  |
 | [An Amethyst Tower](#anamethysttower) |  |  |  |  |
 | [Ancient Dolmen](#ancientdolmen) | 156 to 6k | Evil - 3 (bandits) Good - 2 (children) |  |  |
-| [Ant Hole](#anthole) | 20k to 177k |  |  | crystals1, crystals4, crystals-all, ants, big_pedes |
+| [Ant Hole](#anthole) | 20k to 177k |  |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
 | [Arcanarton](#arcanarton) | 204 to 49k |  |  |  |
 | [Around the Town of Angelo](#aroundthetownofangelo) |  |  |  |  |
 | [Aruwin's Windmill](#aruwinswindmill) | 81 to 389 |  |  | windmill |
@@ -3342,9 +3342,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 2893
 - **Getting there:** portal, 12n, leave, 11n, 9e, 7n, 5e, 2n, e, d
 - **Getting back:** u, w, 2s, 16w, 4s, 3w, portal
-- **Note:** Unable to hmflee.
-- **Bot mobs:** Garnet, Quartz, Sapphire, Jade, Ruby, Spinel, Aquamarine, Amber, Emerald, Amethyst, Kyanite, Diamond, Spider beast, Arachnid soldier, Arachnid warrior, Arachnid beast, Spider creature, Mandible brute, Man-spider, Guardian ant, Warrior ant, Ant guard, Ant warrior, Man-ant, Centipede, Mantid
-- **Bots:** `crystals1`, `crystals4`, `crystals-all`, `ants`, `big_pedes`
+- **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675.
+- **Bot mobs:** Garnet, Quartz, Sapphire, Jade, Ruby, Spinel, Aquamarine, Amber, Emerald, Amethyst, Kyanite, Diamond, Spider beast, Arachnid soldier, Arachnid warrior, Arachnid beast, Spider creature, Mandible brute, Man-spider, Guardian ant, Warrior ant, Ant guard, Ant warrior, Man-ant, Centipede, Mantid, Primal Centipede, Primordial Centipede, Hydronius, Scythius, Spawn of Scythius, Hellswarm, Hellwasp, Swarm, Toxylia
+- **Bots:** `crystals1`, `crystals4`, `crystals-all`, `ants`, `pedes`, `big_pedes`, `swarms`
 
 <a id="arcanarton"></a>
 ### Arcanarton

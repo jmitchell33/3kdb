@@ -10,6 +10,7 @@
 #NOP -- toggle arealist off takes all of it away, so arealist goes to the game as it is. It is on by default.;
 
 #var al[on] 0;
+#var al[list] 0;
 #var al[built] 0;
 #NOP -- al_loaded is how .arealist_watch below tells whether this class is in.;
 #var al_loaded 1;
@@ -122,7 +123,26 @@
 
 #NOP -- arealist [filters] [words]: with no filters the words go to the game as before (one word shows that area);
 #NOP -- With filters the whole list is read and only rows that match every filter and word are shown.;
+#NOP -- The game's own options (of:<realm>, by:<name>, -fixed, -unfixed, see help arealist) go to the game as they are.;
+#NOP -- Its answer is left just as the game sends it, with nothing from 3kdb added;
 #alias {arealist} {
+    #undelay {al_end};
+    #class {arealist_hide} {kill};
+    #var al_game 0;
+    #var al_args {%0};
+    #replace {al_args} { } {;};
+    #foreach {$al_args} {al_w} {
+        #if {"$al_w" == "-%*" || "$al_w" == "%*:%*"} {
+            #var al_game 1;
+        };
+    };
+    #if {$al_game} {
+        #var al[on] 0;
+        #var al[list] 0;
+        #var al[card] {};
+        #send {arealist %0};
+        #return;
+    };
     #if {!$al[built]} {
         .al_build;
     };
@@ -159,14 +179,28 @@
         };
     };
     #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-4s<088> <fca>%-8s<088> <cfa>%-5s<088> <fac>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata} {qdata} {ddata};
+    #var al[list] 0;
     #if {"$al[filters]" == "" && "%0" != ""} {
         #send {arealist %0};
     } {
+        #NOP -- The whole list is read and shown again as the table, so the game's own lines around it are hidden;
+        #var al[list] 1;
+        .al_hide_on;
         #echo {$al_head};
         #send {arealist};
     };
     #delay {al_end} {.al_end} {5};
 };
+
+#NOP -- While the whole list is read, the game's header and the creator and realm names it wraps onto their own;
+#NOP -- indented lines are hidden, so only the table shows. The rows go to the row action, which comes first.;
+#NOP -- The hiding action only lives for the list, it would take indented lines from other actions (like inventory);
+#alias {.al_hide_on} {
+    #class {arealist_hide} {kill};
+    #class {arealist_hide} {open};
+    #action {{^\s+\S}} {#line gag} {6};
+    #class {arealist_hide} {close};
+} {2};
 
 #NOP -- .al_match: al_ok is 1 when the row being read (al_rcol, al_go, al_bot, al_data, al_qd, al_dd, al_rowname);
 #NOP -- passes every filter and has every search word in its name;
@@ -439,6 +473,8 @@
 
 #NOP -- The total, once the rows stop coming;
 #alias {.al_end} {
+    #class {arealist_hide} {kill};
+    #var al[list] 0;
     #if {!$al[on]} {
         #return;
     };
@@ -485,6 +521,7 @@
     {
         #undelay {al_end};
         #class {arealist} {kill};
+        #class {arealist_hide} {kill};
         #unvar {alSp_%*};
         #unvar {alBot_%*};
         #unvar {alQd_%*};

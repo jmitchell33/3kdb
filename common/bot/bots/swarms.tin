@@ -1,0 +1,141 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Ant Hole};
+#var check_room 0;
+
+#var bot_message_1 '----  HELLSWARM STEPPER  ----';
+#var bot_message_2 '----  BELOW THE CENTIPEDES  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the centipede hub (speedrun pedes). Its d opens once the twelve primal centipedes are gone (bot pedes).;
+#NOP -- Below it Scythius waits and splits into two spawn when he dies. Under him the level is full of Hellswarms,;
+#NOP -- Hellwasps, Swarms and Toxylia the Wasp Daemoness. The bot runs the whole level to its last room without;
+#NOP -- stopping, so they all follow it there, then fights them until no more come in;
+#var {bot[path]} {.swarms_check;d;d;.swarms_run;.swarms_settle;.swarms_back;.swarms_end};
+
+#NOP -- The hub the bot finishes in, the last room of the level, and the seconds with nothing coming in before the bot calls it done;
+#var swarms_hub 13208;
+#var swarms_room 13625;
+#var swarms_quiet 10;
+#NOP -- Seconds after reaching the last room before fry goes off on the whole room, so most of them are in by then;
+#var swarms_fry_wait 10;
+#format swarms_last {%T};
+
+#NOP -- Anything coming in or dying in the last room keeps the bot waiting there;
+#action {^{Hellswarm|Hellwasp|Swarm|Toxylia.*} arrives} {#format swarms_last {%T}} {4};
+#action {^%* dealt the killing blow to {Hellswarm|Hellwasp|Swarm|Toxylia.*}.$} {#format swarms_last {%T}} {4};
+
+#NOP -- The first step, in the hub. A centipede still up there leaves its thread over the d (The thread of ice.),;
+#NOP -- so the bot skips to its last step and finishes in the hub;
+#alias {.swarms_check} {
+    #var swarms_thread {};
+    #foreach {$room[items][%*]} {swarms_it} {
+        #regexp {$swarms_it} {The %w of %*.} {
+            #var swarms_thread {&2};
+        };
+    };
+    #if {"$swarms_thread" != ""} {
+        #echo {<faa>SWARMS: the hub's d is still barred (the thread of $swarms_thread), run bot pedes first<088>};
+        #math bot[step] {&bot[steps][] - 1};
+    };
+    #delay {swarms_settle} {
+        #if {"$bot[active]" == "1"} {
+            #var bot[await] 0;
+            .bot;
+        };
+    } {1};
+};
+
+#NOP -- The run. The bot is paused so nothing is fought on the way, then it carries on in the last room;
+#alias {.swarms_run} {
+    #echo {<ffa>SWARMS: running to the last room, everything follows<088>};
+    .swarms_walk $swarms_room;
+};
+
+#NOP -- The level is clear, so run back up to the hub and finish there;
+#alias {.swarms_back} {
+    #undelay {swarms_fry};
+    get all;
+    #echo {<afa>SWARMS: nothing left coming in, back to the hub<088>};
+    .swarms_walk $swarms_hub;
+};
+
+#NOP -- A paused run to a room. Once the map is in it the bot carries on, after 90 seconds it gives up and stays paused;
+#alias {.swarms_walk} {
+    .pause;
+    #var swarms_to %1;
+    #map run $swarms_to;
+    #var swarms_tries 0;
+    #NOP -- .stop clears bot, so the ticker ends itself then instead of sending the check to the game;
+    #ticker {swarms_arrive} {
+        #if {"$bot[active]" == "1"} {
+            .swarms_arrive_check;
+        } {
+            #unticker {swarms_arrive};
+        };
+    } {1};
+};
+
+#alias {.swarms_arrive_check} {
+    #math swarms_tries {$swarms_tries + 1};
+    #map get roomvnum swarms_vnum;
+    #if {"$swarms_vnum" == "$swarms_to"} {
+        #unticker {swarms_arrive};
+        #if {"$swarms_to" == "$swarms_room"} {
+            #format swarms_last {%T};
+            #delay {swarms_fry} {#if {"$bot[active]" == "1"} {.swarms_fry}} {$swarms_fry_wait};
+        };
+        .unpause;
+        #var bot[await] 0;
+        .bot;
+    } {
+        #if {$swarms_tries >= 90} {
+            #unticker {swarms_arrive};
+            #echo {<faa>SWARMS: never reached room $swarms_to, the bot stays paused<088>};
+        };
+    };
+};
+
+#NOP -- Fry on the whole room, only in this bot's last room and only when the epower is ready;
+#alias {.swarms_fry} {
+    #map get roomvnum swarms_vnum;
+    #if {"$swarms_vnum" != "$swarms_room" || "${eternal}" != "1"} {
+        #return;
+    };
+    #if {"${my[eternal][fry]}" == "1"} {
+        fry;
+    };
+};
+
+#NOP -- The room is clear for now. Wait while they still come in, go on once nothing has for swarms_quiet seconds;
+#alias {.swarms_settle} {
+    #format swarms_now {%T};
+    #math swarms_since {$swarms_now - $swarms_last};
+    #if {$swarms_since < $swarms_quiet} {
+        #math bot[step] {$bot[step] - 1};
+    };
+    #delay {swarms_settle} {
+        #if {"$bot[active]" == "1"} {
+            #var bot[await] 0;
+            .bot;
+        };
+    } {3};
+};
+
+#NOP -- The last step, back in the hub;
+#alias {.swarms_end} {
+    #echo {<afa>SWARMS: back at the centipede hub<088>};
+};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Spawn of Scythius} {target} {spawn}}};
+#list botmobs add {{{long} {Scythius, Primordial Scorpion} {target} {scythius}}};
+#list botmobs add {{{long} {Toxylia} {target} {toxylia}}};
+#list botmobs add {{{long} {Hellswarm} {target} {hellswarm}}};
+#list botmobs add {{{long} {Hellwasp} {target} {hellwasp}}};
+#list botmobs add {{{long} {Swarm} {target} {swarm}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

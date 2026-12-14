@@ -7,6 +7,8 @@
 #NOP -- A kept item an inventory listing shows without its * is kept again.;
 #NOP -- "You unkeep" lines (typed or from a script) take the item off the list, so letting one go still works.;
 #NOP -- Corpses and remains are left out, the corpse scripts keep and unkeep those themselves.;
+#NOP -- It only acts while a bot is running. Outside a bot an inventory, a put or an unkeep sends nothing.;
+#NOP -- The list still learns from those, so a bot later knows what you keep.;
 #NOP -- akeepguardon and akeepguardoff turn it on and off (btoggle keepguard), keepguard lists the items.;
 
 #class {char_keepguard} {kill};
@@ -109,6 +111,11 @@
     };
 };
 
+#NOP -- @kgActive{}: 1 when keep guard is on and a bot is running, paused or not;
+#function {kgActive} {
+    #if {"$kg[on]" == "1" && "$bot[active]" == "1"} {#return 1} {#return 0};
+};
+
 #function {kgOnOff} {
     #if {"%0" == "1"} {#return on} {#return off};
 };
@@ -139,7 +146,7 @@
     #regex {$kg_line} {{^\*(.+)$}} {
         .kg_add {&1};
     } {
-        #if {!&{kg_items}} {
+        #if {!&{kg_items} || !@kgActive{}} {
             #return;
         };
         #var kg_k {@kgKey{$kg_line}};
@@ -166,7 +173,7 @@
 #NOP -- .kg_put <item> <container>: called by the "You put" action in gypsyid.tin (one action per line).;
 #NOP -- A kept item that went in is queued, and fetched back once the corpse burst has finished;
 #alias {.kg_put} {
-    #if {"$kg[on]" != "1"} {
+    #if {!@kgActive{}} {
         #return;
     };
     #if {!&{kg_items}} {
@@ -287,7 +294,7 @@
 #NOP -- in the Lost City unkeeping everything. Keep the bags at once, then an i keeps every other listed item again.;
 #NOP -- The delay stops a whole bagging burst from sending it more than once.;
 #action {^You can't when there are things in the bag.$} {
-    #if {"$kg[on]" != "1"} {
+    #if {!@kgActive{}} {
         #return;
     };
     #if {&{kg_rekeep_wait}} {
