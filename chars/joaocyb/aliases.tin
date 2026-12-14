@@ -1,0 +1,130 @@
+#class {player_aliases} {kill}
+#class {player_aliases} {open}
+
+#NOP -- Player specific aliases;
+
+#show ALIAS READ
+
+#NOP -- deadman;
+#alias {_player_deadmanActions} {
+    #if {$bot[active]} {
+         .pause;
+         #echo {stepper paused due to deadman timer}
+    };
+};
+
+
+#NOP -- stanely cup;
+#alias {dcup} {
+	(reload item Lord Stanley's Cup
+    kill mike;
+    (duplicate creature mike;
+    hmcharm;
+    kill mike 1;
+};
+
+#NOP -- strategy
+#alias {mystrategy} {
+    strategy-clear;
+    strategy epowers;
+};
+
+#NOP -- corpsetrig;
+#alias {mycorpsetrig} {
+		corpsetrig-clear;
+		corpsetrig+ delay;
+		corpsetrig+ wrap;
+		corpsetrig+ decompose;
+		corpsetrig+ decompose2;
+		corpsetrig+ divvy;
+		corpsetrig+ getAll;
+	};
+
+#nop -------------------------------------------------------------------------
+#nop Check if safe to continue by confirming if current power is above the threshold (90% of max power)
+#nop if it is not safe and we have corpses it removes 1 from coffin and decomposes for rapid power gain
+#nop it will then wait 5 seconds check the coffin to update the corpse count and recheck.
+#nop If it's now safe or no more corpses it will wait 2.5 seconds and restart
+#nop -------------------------------------------------------------------------
+
+
+#alias {waitforpower} {
+  #math {pwrthreshold} {$my[gp1][max] * 0.9};
+  #if {$my[gp1][current] < $pwrthreshold} {
+	#if {$debug_msg == 1} {#show "RECOVER ON"};
+    #if {$corpses[total] > 0} {
+		.pause;
+		boogie;
+		#delay {1.5} {#var cooldown_active 1;waitforpower}
+    } {
+		#delay {5} {#var cooldown_active 1;waitforpower}
+    }
+  } {
+    #delay {0.5} {cooldown}
+  }
+}
+
+#nop -------------------------------------------------------------------------
+#nop Check heat levels
+#nop -------------------------------------------------------------------------
+
+#alias {cooldown} {
+  #if {$my[gp2][current] > 25} {
+	#if {$debug_msg == 1} {#show "COOLDOWN ON"};
+    #if {$corpses[total] > 0} {boogie};
+    #delay {2.5} {cooldown}
+  } {
+		#if {$cooldown_active == 1} {
+		#var cooldown_active 0;
+		#if {$debug_msg == 1} {#show "RESUMING WITH RECOVER"};
+		..
+		}{ 
+		#if {$debug_msg == 1} {#show "RESUMING WITHOUT RECOVER"};
+		}
+	}
+}
+
+#NOP -- config alias;
+#alias {kickoff} {
+    #DELAY {20} {
+    setup_config;
+    reflex clear;
+    reflex add gp1 <40% drop banana;
+    mystrategy;
+    mycorpsetrig;
+    deadman 900;
+    wear mask;
+    xp;
+    numoff;
+      };
+};
+
+#NOP -- einsteins brain (+3 int);
+#alias {ein_brain} {
+    n;w;n;n;e;n;
+    enter;
+    e;e;e;s;s;e;e;n;n;n;
+    trail;ne;climb gate;
+    w;search tree;
+    e;e;n;n;enter;
+    unlock paperholder;
+    turn paperholder;
+    climb bench;stagedive;
+    climb down;out;
+    s;s;w;unlock door;open door;n;
+};
+
+#nop reforge 12 daggers for pxp;
+#alias {refd} {
+    go smithy;
+    #12 buy dagger;
+    go reforge;
+    #12 {reforge dagger with little from edged to penetrate;dispose dagger};
+};
+
+#NOP -- numpad off & on;
+#alias {numoff} {
+    #class numpad kill;
+};
+
+#class {player_aliases} {close}
