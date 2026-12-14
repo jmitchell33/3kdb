@@ -515,7 +515,7 @@ help rules
 
 ### How do I start a bot?
 
-`botlist` shows them. `+` walks to the start and begins, and `-` checks first:
+`botlist` shows them (`botlist chaos` or `botlist fan dun` to filter it). `+` walks to the start and begins, and `-` checks first:
 
 ```text
 +turkeys

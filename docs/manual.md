@@ -607,6 +607,20 @@ See all of them:
 botlist
 ```
 
+The list is long, so you can filter it the same way as `speedruns`. The filters and the total are at the bottom of the list too.
+
+- By type: `dungeon` (the start room is in a dungeon), `loop` (the bot starts over by itself when it's done) or `here` (the start room is in the area you're in).
+- By realm: `chaos`, `fantasy`, `science`, `pinnacle` or `newbieland`. The realm comes from the area the map has for the bot's start room.
+- By any word from a bot's name or description (`botlist tree` finds the Tree of Life and Treehouse bots).
+
+The first few letters of a filter are enough (`ch`, `fan`, `sci`, `dun`, `lo`), as long as no other filter starts the same way. You can mix them, and any word that isn't a filter is searched for:
+
+```text
+botlist dungeon
+botlist fan dun
+botlist ch tree
+```
+
 Before you start, check your map is right with `findhere`. Some bots are much too dangerous for new characters. Read the area's name, and check you're strong enough for it.
 
 **Walk to the start and begin automatically** with `+` and the bot's name:
@@ -1986,7 +2000,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `bot_report`: displays the progress and spoils of the current bot.
 - `playercheck`: toggles the playercheck.
 - `autocollect`: toggles picking up items on the grab list (`common/itemlist.tin`).
-- `botlist`: displays all available bots to run.
+- `botlist`: displays all available bots to run, filtered by type (dungeon, loop, here), realm or any word.
 - `.stop`: stop and kill the bot.
 - `.pause`: pauses the bot.
 - `.unpause`: unpauses the bot.

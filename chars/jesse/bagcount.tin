@@ -6,16 +6,12 @@
 #NOP -- the satchel it is dropped, picked up and kept again first. The satchel alone counts as no bags.;
 #NOP -- Sends the game's own i, so the i alias extras don't run. bagcount quiet hides the listing;
 #alias {bagcount} {
-    #if {"$incombat" == "1"} {
-        #delay {bags_count} {bagcount %0} {10};
-    } {
-        .bagcount_watch;
-        #if {"%1" == "quiet"} {
-            .inv_quiet;
-        };
-        #send {i};
-        #delay {bags_count} {.bagcount_done} {3};
+    .bagcount_watch;
+    #if {"%1" == "quiet"} {
+        .inv_quiet;
     };
+    #send {i};
+    #delay {bags_count} {.bagcount_done} {3};
 };
 
 #NOP -- .bagcount_watch: count the bag lines of the next inventory listing, until .bagcount_done;
@@ -95,12 +91,17 @@
     };
     bagset $bagc[total];
     #NOP -- a count of 0 earlier (.bag1_nobags) took bag1 out of corpsetrig, so put it back. bag1 isn't in;
-    #NOP -- corpseList, so corpsetrig+ adds it on the second try, like the trigsets in aliases.tin;
-    #list corpseActions indexate name;
-    #list corpseActions find {bag1} bagc_at;
-    #if {$bagc_at < 1} {
-        corpsetrig+ bag1;
-        corpsetrig+ bag1;
+    #NOP -- corpseList, so corpsetrig+ adds it on the second try, like the trigsets in aliases.tin.;
+    #NOP -- Only a set that bags its loot gets it back. The plain, Section Z and party sets never bag, and;
+    #NOP -- right after a login the set isn't known yet, so the next bot start picks it;
+    #var bagc_trigset {$jesse_trigset};
+    #regex {$bagc_trigset} {^(donate|sewers)$} {
+        #list corpseActions indexate name;
+        #list corpseActions find {bag1} bagc_at;
+        #if {$bagc_at < 1} {
+            corpsetrig+ bag1;
+            corpsetrig+ bag1;
+        };
     };
     #if {$bagc[satchel]} {
         #echo {<ceb>Bag count:<088> $bagc[total] bags, the satchel included.};
