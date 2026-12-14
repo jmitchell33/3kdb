@@ -18,13 +18,18 @@
 #var al_alt {
     {A High Tor} {Tor}
     {Care Bears 2.0} {Care Bears}
+    {Catacombs} {Catacombs 2}
+    {Crevice of the Mystic Seal} {Mystic Seal;Mystic Seal - Lair of the Kraken}
     {Desert Nomad Village} {Desert Nomads}
     {Dragonball Z} {Dragonball Z Classic}
     {Forest of Menhirs} {Menhirs}
     {Freezer} {Da Freezer!}
+    {Happy Ed's Chinchilla Farm} {Happy Ed's Chinchilla Farm 2.0}
     {Longshadow Orc Encampment} {Longshadow Camp;Longshadow Battleground}
     {Rimalkin Cave 2.0} {Rimalkins Cave 2.0}
     {Ryogi-Pei} {Ryogi-Pei Docks}
+    {Serinth 2.0} {Serinth: The 2nd Dimension}
+    {The Simpsons 2.0} {Simpsons Expansion}
     {The Tree of Life} {Tree of Life;Tree of Life 2.0}
 };
 
@@ -225,12 +230,19 @@
     };
     #if {&{alBot_$alNorm}} {
         #var al_bot {${alBot_$alNorm}};
-        #var al_tags {$al_tags <acf>bot ${alBot_$alNorm}<088>};
     };
-    #NOP -- The other names in al_alt fill in a speedrun or bot the game's name didn't find;
+    #NOP -- The other names in al_alt fill in a speedrun the game's name didn't find, and add their bots to the row.;
+    #NOP -- A name starting with The is looked up without it too, like The Simpsons as Simpsons.;
     #var al_alts {};
     #if {&al_alt[$al_name]} {
         #var al_alts {$al_alt[$al_name]};
+    };
+    #regex {$al_name} {^The {.+}$} {
+        #if {"$al_alts" == ""} {
+            #var al_alts {&1};
+        } {
+            #var al_alts {$al_alts;&1};
+        };
     };
     #foreach {$al_alts} {al_an} {
         .al_norm {$al_an};
@@ -238,10 +250,25 @@
             #var al_go {${alSp_$alNorm}};
             #var al_tags {<aca>go ${alSp_$alNorm}<088> $al_tags};
         };
-        #if {"$al_bot" == "" && &{alBot_$alNorm}} {
-            #var al_bot {${alBot_$alNorm}};
-            #var al_tags {$al_tags <acf>bot ${alBot_$alNorm}<088>};
+        #if {&{alBot_$alNorm}} {
+            #var al_altbots {${alBot_$alNorm}};
+            #replace {al_altbots} {,} {;};
+            #foreach {$al_altbots} {al_ab} {
+                #var al_have {,$al_bot,};
+                #regex {$al_have} {,$al_ab,} {
+                    #NOP;
+                } {
+                    #if {"$al_bot" == ""} {
+                        #var al_bot {$al_ab};
+                    } {
+                        #var al_bot {$al_bot,$al_ab};
+                    };
+                };
+            };
         };
+    };
+    #if {"$al_bot" != ""} {
+        #var al_tags {$al_tags <acf>bot $al_bot<088>};
     };
     .al_norm {$al_name};
     #NOP -- The area data key, the next numbered key when the first one is the same name in another realm;
