@@ -37,6 +37,26 @@
     };
 };
 
+#NOP -- .zel_gloves_check is sent with the step into the acid pool, and the inventory rows come before the room line.;
+#NOP -- By the next step .zel_brass_checked knows whether the gloves are carried. Kept rows start with a *.;
+#alias {.zel_gloves_check} {
+    #var zel_gloves_seen 0;
+    #action {^%s%d %?Gloves of Acid Protection.$} {#var zel_gloves_seen 1};
+    i;
+    #delay {zel_gloves_check} {#unaction {^%s%d %?Gloves of Acid Protection.$}} {5};
+};
+
+#NOP -- At the acid pool: without the gloves the bot stops here. With them it gets the brass key and walks on east;
+#alias {.zel_brass_checked} {
+    #if {"$zel_gloves_seen" != "1"} {
+        #echo {<faa>Zelligar: no Gloves of Acid Protection in your inventory, the bot stops at the acid pool.<088>};
+        .stop;
+    } {
+        .zel_brass_get;
+        e;
+    };
+};
+
 #NOP -- Leaving Erig's room. The brass key opened his door and goes first, the iron key is for the door west of 6621;
 #alias {.zel_iron_get} {
     #if {"$zel_kept[brass]" == "1"} {
