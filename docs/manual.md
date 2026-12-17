@@ -2243,7 +2243,7 @@ A `ROLM rune:` line says what it did: which rune it touched, that the rune was a
 - `banu2`: Banu Step 2: search trees/east with key from step 1.
 - `banu3`: Banu Step 3: search pillar/fly/grab orb - orb 1.
 - `banu4`: Banu Step 4: search fountain/get journal.
-- `banu5`: Banu Step 5: search pathway/enter.
+- `banu5`: Banu Step 5: search pathway/enter, the map follows you into the hidden alcove.
 - `banu6`: Banu Step 6: chat with him/give journal to knight.
 - `banu7`: Banu Step 7: open powder/sprinkle powder/enter.
 - `banu8`: Banu Step 8: search ivy/get dynamite.

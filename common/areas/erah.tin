@@ -72,6 +72,28 @@
 #var erah_open[dirs] {n;n;n;e;e};
 #var erah_open[back] {s;s;s;w;w};
 #var erah_open[i] {0};
+#var erah_open[rooms] {28859;28860;28861;28862;28863};
+
+#NOP -- A hand typed banu5 or enter has no map exit to follow, so these actions keep the map right.;
+#NOP -- A typed out in the alcove runs the out exit (.erah_out), so it needs nothing extra.;
+#NOP -- The orb line saves which pathway room holds the opening, unless a ride already counted it.;
+#action {^opening through the trees that you could probably enter.} {
+    #map get roomvnum erah_open[vnum];
+    #list erah_open_rooms create {$erah_open[rooms]};
+    #list erah_open_rooms find {$erah_open[vnum]} erah_open[found];
+    #if {$erah_open[found] > 0} {
+        #var erah_open[i] {$erah_open[found]};
+    };
+} {2};
+
+#NOP -- Walking into the alcove puts the map there if it was left on the pathway.;
+#NOP -- Room lines come with the -R-_ and -D-_ markers in front, so both patterns allow them.;
+#action {^{-D-_|}You have discovered a hidden alcove within the trees.} {
+    #map get roomvnum erah_open[vnum];
+    #if {$erah_open[vnum] != 54471} {
+        #map goto {54471};
+    };
+} {2};
 
 #alias {.erah_search} {
     #var erah_open[i] {0};
