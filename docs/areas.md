@@ -583,8 +583,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Air Force Base](areas/airforcebase.md) | 1k to 30k |  |  |  |
 | [Airport Arcade](areas/airportarcade.md) |  |  |  |  |
 | [Alien Ship](areas/alienship.md) | 92 to 69k | 16 : Neutral 1 : Good |  | alienship |
-| [Alien/Alpha](areas/alienalpha.md) | 92 to 69k |  |  |  |
-| [Alpha Team and Alien Ship 2.0](areas/alphateamandalienship20.md) | 48k to 92M |  |  | alphateam |
+| [Alien/Alpha](areas/alienalpha.md) | 92 to 69k |  |  | alphateam |
+| [Alpha Team and Alien Ship 2.0](areas/alphateamandalienship20.md) | 48k to 92M |  |  | alphateam2 |
 | [Antimammonist Vault](areas/antimammonistvault.md) | 43k to 328k | Neutral |  | antimammonist |
 | [Atlanta](areas/atlanta.md) | 71 to 13k |  |  | atlanta |
 | [Aurora Missile Base](areas/auroramissilebase.md) | 347 to 14k | Good |  |  |

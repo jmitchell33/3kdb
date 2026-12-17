@@ -130,4 +130,45 @@
     };
 };
 
+#NOP -- Wearing Freeway, the teddy bear from Amy in the Alien ship, puts ted2 (cuddle bear) in your corpse actions.;
+#NOP -- Taking the bear off takes ted2 out again. Each mycorpsetrig set adds it back while the bear is worn.;
+#if {&{bear_worn} == 0} {
+    #var bear_worn 0;
+};
+#action {^You wear the freeway.$} {
+    #var bear_worn 1;
+    .bear_trig;
+} {2};
+#action {^You remove your freeway.$} {
+    #var bear_worn 0;
+    #list corpseActions indexate name;
+    #list corpseActions find ted2 bear_ti;
+    #if {$bear_ti} {
+        corpsetrig- ted2;
+    };
+} {2};
+
+#NOP -- .bear_trig adds ted2 when the bear is worn and ted2 is not in the corpse actions yet.;
+#alias {.bear_trig} {
+    #if {"$bear_worn" != "1"} {
+        #return;
+    };
+    #list corpseActions indexate name;
+    #list corpseActions find ted2 bear_ti;
+    #if {!$bear_ti} {
+        corpsetrig+ ted2;
+    };
+};
+
+#NOP -- A bear already worn when you log in never shows a wear line, so the inventory listing sets it too.;
+#NOP -- Called by the inventory line action in keepguard.tin, with the line after its count;
+#alias {.bear_worn_line} {
+    #regex {%0} {A little bear named Freeway%*(worn} {
+        #if {"$bear_worn" != "1"} {
+            #var bear_worn 1;
+            .bear_trig;
+        };
+    };
+};
+
 #class {player_actions} {close};

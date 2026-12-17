@@ -2,9 +2,10 @@
 #class {bagcount} {open};
 
 #NOP -- bagcount: count your bags and run bagset with the total. Bags are the Chaos Mall shopping bags,;
-#NOP -- the Bags of Honey Nut Clusters, the Satchel of Holding and the Celestial Satchel of Balance, which answers to bag too.;
-#NOP -- With the celestial satchel it is dropped, picked up and kept again first. It alone counts as no bags.;
-#NOP -- The Satchel of Holding only answers to satchel, so it is always the last bag, see @bagId below.;
+#NOP -- the Bags of Honey Nut Clusters, the Satchel of Holding, a claimed Cloud and the Celestial Satchel of Balance,;
+#NOP -- which answers to bag too. With the celestial satchel it is dropped, picked up and kept again first.;
+#NOP -- It alone counts as no bags.;
+#NOP -- The Satchel of Holding and the Cloud don't answer to bag, so they are the last bags, see @bagId below.;
 #NOP -- Sends the game's own i, so the i alias extras don't run. bagcount quiet hides the listing;
 #alias {bagcount} {
     .bagcount_watch;
@@ -20,11 +21,12 @@
     #var bagc[total] 0;
     #var bagc[satchel] 0;
     #var bagc[holding] 0;
+    #var bagc[cloud] 0;
     #NOP -- Matches both inventory styles: " *Bag of Honey Nut Clusters" (necromancer) and;
     #NOP -- " 1 *a Chaos Mall shopping bag." (everyone else, with how many). Only lives while the list comes in;
     #class {bagcount_list} {kill};
     #class {bagcount_list} {open};
-    #action {^{\s*}{\d+\s+|}{\*}{a Chaos Mall shopping bag|Bag of Honey Nut Clusters|Celestial Satchel of Balance|Satchel of Holding}{\.|}$} {
+    #action {^{\s*}{\d+\s+|}{\*}{a Chaos Mall shopping bag|Bag of Honey Nut Clusters|Celestial Satchel of Balance|Satchel of Holding|[^ ]+'s Cloud}{ \(open\)|}{\.|}$} {
         #format bagc_n {%d} {%%2};
         #if {$bagc_n < 1} {
             #var bagc_n 1;
@@ -38,9 +40,12 @@
         #regex {%%4} {Satchel of Holding} {
             #var bagc[holding] 1;
         };
+        #regex {%%4} {'s Cloud} {
+            #var bagc[cloud] 1;
+        };
     } {1};
     #NOP -- In a shop, i is the sell list, one row each: "5  : *Bag of Honey Nut Clusters   keeping";
-    #action {^{\d+}{\s+}: {\*}{a Chaos Mall shopping bag|Bag of Honey Nut Clusters|Celestial Satchel of Balance|Satchel of Holding}{\s+}{keeping|\d+}{\s*}$} {
+    #action {^{\d+}{\s+}: {\*}{a Chaos Mall shopping bag|Bag of Honey Nut Clusters|Celestial Satchel of Balance|Satchel of Holding|[^ ]+'s Cloud}{ \(open\)|}{\s+}{keeping|\d+}{\s*}$} {
         #NOP -- This takes the satchel line before common's action can, so it sets inventory[satchel] (toggle eat_pride) too;
         #math bagc[total] {$bagc[total] + 1};
         #regex {%%4} {Celestial Satchel} {
@@ -49,6 +54,9 @@
         };
         #regex {%%4} {Satchel of Holding} {
             #var bagc[holding] 1;
+        };
+        #regex {%%4} {'s Cloud} {
+            #var bagc[cloud] 1;
         };
     } {1};
     #class {bagcount_list} {close};
@@ -80,7 +88,14 @@
     #class {bagcount_list} {kill};
     #NOP -- The satchel alone isn't a bag. Only count it when there are real bags too;
     #math bagc[real] {$bagc[total] - $bagc[satchel]};
-    #var bag_holding $bagc[holding];
+    #NOP -- bag_named: the bags that go by name, in the order @bagId gives them after the numbered bags;
+    #var bag_named {};
+    #if {$bagc[holding]} {
+        #list bag_named add {satchel of holding};
+    };
+    #if {$bagc[cloud]} {
+        #list bag_named add {cloud};
+    };
     #if {$bagc[real] < 1} {
         #var bagcount 0;
         #var bag_first 1;
@@ -204,13 +219,19 @@
 };
 
 #NOP -- @bagId{n}: what bag number n answers to, like bag 2.;
-#NOP -- The Satchel of Holding doesn't answer to bag. It is the last one (bagcount counts it) and goes by its full name.;
-#NOP -- Plain satchel would pick whichever satchel is on top.;
+#NOP -- The Satchel of Holding and the Cloud don't answer to bag. They are the last ones (bagcount counts them),;
+#NOP -- in the order of bag_named, and go by name.;
+#NOP -- The satchel goes by its full name, since plain satchel would pick whichever satchel is on top.;
 #function {bagId} {
     #format bagid_n {%d} {%1};
     #format bagid_max {%d} {$bagcount};
-    #if {"$bag_holding" == "1" && $bagid_n == $bagid_max} {
-        #return satchel of holding;
+    #var bagid_named 0;
+    #if {&{bag_named}} {
+        #var bagid_named &bag_named[];
+    };
+    #math bagid_at {$bagid_n - ($bagid_max - $bagid_named)};
+    #if {$bagid_at >= 1 && $bagid_at <= $bagid_named} {
+        #return $bag_named[$bagid_at];
     };
     #return bag $bagid_n;
 };
