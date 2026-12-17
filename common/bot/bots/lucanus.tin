@@ -8,7 +8,9 @@
 #NOP -- The walk there is worked out from the map, one room at a time, so a mob that blocks a move is seen and dealt with.;
 #NOP -- Only the bosses and the mobs that block the way are fought.;
 #NOP -- At a boss: ktrig and corpse_trig go off for the kill so nothing touches the corpse.;
-#NOP -- The piece is taken and kept (never worn), then both go back on and corpse_trig runs for the rest of the corpse.;
+#NOP -- Every piece it drops that you don't carry is taken and kept (never worn), the skipped and had ones too.;
+#NOP -- Then both go back on and corpse_trig runs for the rest of the corpse.;
+#NOP -- The other Serinth 2.0 mobs in the boss's room are killed after that, before the bot walks on (.lucClear).;
 #NOP -- Other players (not in your whitelist, see whitelist-party) are handled like this.;
 #NOP --   At a boss they were at first, the boss is left and tried again after the others.;
 #NOP --   At a blocker they were at first, the bot backs out and tries again later.;
@@ -26,7 +28,7 @@
 #NOP -- Nothing is fought just for being there. Blockers are fought when they block (.lucBlocked);
 #list botmobs clear;
 
-#NOP -- lucb[state]: idle (walking or nothing), boss (fighting a boss), loot, ride, fling (Byrontic threw you).;
+#NOP -- lucb[state]: idle (walking or nothing), boss (fighting a boss), loot, clear (the rest of its room), ride, fling (Byrontic threw you).;
 #NOP -- Also assist (fighting a blocker in a room another player was in first) and wait (every boss resting).;
 #var lucb[state] idle;
 #var lucb[target] {};
@@ -614,11 +616,19 @@
     #format {luc_visit[%1]} {%T};
 };
 
-#NOP -- The boss is dead (.lucTick saw it): take the pieces (.lucTake in common/areas/lucanus.tin);
+#NOP -- The boss is dead (.lucTick saw it): take the pieces (.lucTake in common/areas/lucanus.tin).;
+#NOP -- All of its pieces are taken, the wanted ones (luc_take) and the others (luc_extra) you don't carry.;
 #alias {.lucLoot} {
     .lucState loot;
     #var luc[looting] 1;
-    .lucTake {$luc_take} {.lucLootDone};
+    #var luc_extra {};
+    #foreach {$luc_boss[$lucb[target]][pieces]} {luc_p} {
+        #if {"$luc_carry[$luc_p]" != "1" && !@lucWant{$luc_p}} {
+            #var luc_extra {$luc_extra;$luc_p};
+        };
+    };
+    #replace luc_extra {^;} {};
+    .lucTake {$luc_boss[$lucb[target]][pieces]} {.lucLootDone};
 };
 
 #alias {.lucLootDone} {
@@ -631,6 +641,11 @@
             .lucSay no $luc_pieces[$luc_p][name] came out of the corpse.;
         };
     };
+    #foreach {$luc_extra} {luc_p} {
+        #if {"$luc_carry[$luc_p]" == "1"} {
+            .lucSay kept the $luc_pieces[$luc_p][name] too, it isn't on your wanted list.;
+        };
+    };
     .lucSave;
     .lucCaption;
     .lucRestore;
@@ -641,7 +656,58 @@
         corpse_trig;
         #var luc[looting] 0;
     };
-    #delay {luc_next} {.lucNext} {3};
+    #delay {luc_next} {.lucClear} {3};
+};
+
+#NOP -- After the boss and its loot, the other mobs in its room are killed before the bot walks on (.lucClearTick).;
+#NOP -- Only names in the Serinth 2.0 mob list (adMobs_serinththe2nddimension, common/areas/area_mobs.tin) count.;
+#NOP -- So a pet, a familiar or another player's summon is never picked.;
+#alias {.lucClear} {
+    .lucState clear;
+    #var lucb[clears] 0;
+    #send {glance};
+    #var lucb[ticks] 2;
+};
+
+#NOP -- @lucAreaMob{name}: 1 when a room line starts with a name from the Serinth 2.0 mob list;
+#NOP -- A #local set inside the #regexp would not reach the end, so luc_amr is a plain variable.;
+#function {lucAreaMob} {
+    #var luc_amr 0;
+    #foreach {$adMobs_serinththe2nddimension} {luc_am} {
+        #regexp {%1} {^%i$luc_am} {
+            #var luc_amr 1;
+        };
+    };
+    #var result $luc_amr;
+};
+
+#NOP -- Waits out each fight, glances, then attacks the next area mob in the room.;
+#NOP -- With none left, or after 8 tries (a mob that can't be fought), it goes on to the next boss.;
+#alias {.lucClearTick} {
+    #if {$incombat} {
+        #var lucb[ticks] 0;
+        #return;
+    };
+    #if {$lucb[ticks] == 2} {
+        #send {glance};
+        #return;
+    };
+    #if {$lucb[ticks] < 3} {
+        #return;
+    };
+    #var luc_cm {};
+    #foreach {$room[mobs][%*]} {luc_m} {
+        #if {"$luc_cm" == "" && @lucAreaMob{$luc_m[name]}} {
+            #var luc_cm {$luc_m[autoName]};
+        };
+    };
+    #if {"$luc_cm" == "" || $lucb[clears] >= 8} {
+        .lucNext;
+        #return;
+    };
+    #math lucb[clears] {$lucb[clears] + 1};
+    #var lucb[ticks] 0;
+    .lucKillAs @botKillTarget{$luc_cm};
 };
 
 #NOP -- Byrontic threw you somewhere on Dragon Isle. common/areas/serinth.tin calls this, the bot walks back;
@@ -680,7 +746,7 @@
     #if {"$lucb[noloot]" == "" && $bot[foundplayer] && "$lucb[state]" != "boss" && "$lucb[state]" != "loot"} {
         .lucNoLoot;
     };
-    #if {$lucb[upause] && "$lucb[state]" != "boss" && "$lucb[state]" != "loot"} {
+    #if {$lucb[upause] && "$lucb[state]" != "boss" && "$lucb[state]" != "loot" && "$lucb[state]" != "clear"} {
         #return;
     };
     #math lucb[ticks] {$lucb[ticks] + 1};
@@ -725,6 +791,9 @@
         };
         #case {"boss"} {
             .lucBossTick;
+        };
+        #case {"clear"} {
+            .lucClearTick;
         };
         #case {"fling"} {
             .lucFlingTick;

@@ -258,12 +258,14 @@
 #alias {.lucScan} {
     #var luc_scan_then {%1};
     #var luc_carry {};
+    #var luc_worn {};
+    #var luc_count {};
     #class {luc_scan} {kill};
     #class {luc_scan} {open};
     #gag {%*};
     #NOP -- An inventory line can start with a count, a * for kept and The (  1 *The Bracelet of Lucanus (glowing).);
     #action {^{[ 0-9]*\*?(?:The )?}{Amulet|Boots|Bracelet|Breastplate|Cloak|Gloves|Greaves|Helmet|Ring|Sash|Shield} of Lucanus%*$} {
-        .lucSeen {%%2};
+        .lucSeen {%%2} {%%3};
     } {1};
     #NOP -- Its own gag, since .lucScanDone takes the class gag away while this line is still on its way;
     #action {^There is no reason to 'luc_iend' here.$} {
@@ -278,12 +280,17 @@
     } {6};
 };
 
+#NOP -- .lucSeen <piece> <rest of the line>: luc_carry, luc_count (copies on you) and luc_worn for the piece;
 #alias {.lucSeen} {
     #var luc_sp @lucPiece{%1};
     #if {"$luc_sp" == ""} {
         #return;
     };
     #var luc_carry[$luc_sp] 1;
+    #math {luc_count[$luc_sp]} {$luc_count[$luc_sp] + 1};
+    #if {"%2" == "%*(worn %*"} {
+        #var luc_worn[$luc_sp] 1;
+    };
     #var luc_state[skip][$luc_sp] 0;
     #if {"$luc_state[have][$luc_sp]" != "1"} {
         #var luc_state[have][$luc_sp] 1;
@@ -392,18 +399,13 @@
 
 #NOP -- Called from corpse_trig (common/corpsetrig.tin) before any corpse action.;
 #NOP -- So a piece is taken and kept before an action can bag it, whatever bags, pockets or followers a player uses.;
-#NOP -- Only a Lucanus boss killed in Serinth 2.0 counts, and only while the +lucanus or +serinth2 bot runs.;
+#NOP -- Only a Lucanus boss killed in Serinth 2.0 counts, with a bot running or not.;
+#NOP -- Every piece that boss drops counts, the wanted ones and the skipped or had ones alike.;
 #NOP -- The +lucanus bot turns corpse_trig off for its boss kills and loots them itself (.lucLoot in the bot).;
-#NOP -- So this is for the +serinth2 bot.;
+#NOP -- So this is for the +serinth2 bot and for manual play.;
 #NOP -- The pickup itself is .lucTake below.;
 #alias {.luc_hold} {
     #if {"$luc[looting]" == "1"} {
-        #return;
-    };
-    #if {"$bot[active]" != "1"} {
-        #return;
-    };
-    #if {"$bot[alias]" != "lucanus" && "$bot[alias]" != "serinth2"} {
         #return;
     };
     #var luc_hk @lucBossOf{$deathReport[mob_killed]};
@@ -432,13 +434,92 @@
 #NOP -- The new one is up to your corpse actions. A second copy pops (is lost) once you have it, even smuggled.;
 #alias {.lucTake} {
     #var luc_tk_then {%2};
+    .lucFreshWatch;
     #foreach {%1} {luc_p} {
         #if {"$luc_carry[$luc_p]" != "1"} {
+            #if {"$luc_fw_on" == "1"} {
+                #list luc_fq add {$luc_p};
+            };
             get $luc_p from corpse;
             keep $luc_p;
         };
     };
     #delay {luc_take} {.lucScan {$luc_tk_then}} {2};
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  A FRESH DROP;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- luc_fresh_do: a command a player can set in their own files, empty by default.;
+#NOP -- It runs once for each piece that just came out of a Lucanus boss's corpse, with the piece's word and 1 or 0 for on you.;
+#NOP -- An example is .my_luc_drop helmet 1.;
+#NOP -- It never runs for a piece got back out of a bag or smuggle, only for one seen leaving the boss's corpse.;
+#NOP -- It doesn't run for a piece you wear, or when the inventory shows two copies of it (the new one pops).;
+#if {&{luc_fresh_do} == 0} {
+    #var luc_fresh_do {};
+};
+
+#NOP -- .lucFreshWatch: for 8 seconds after a Lucanus boss dies, note each piece that comes out of its corpse.;
+#NOP -- The get from .lucTake answers Ok. or There is no <piece> in the corpse., in the order they were sent (luc_fq).;
+#NOP -- A get all from the corpse answers <name>: Ok. for each thing.;
+#NOP -- That is how the cooler step empties a corpse it picks up once the coffin is full, so those count too.;
+#NOP -- {Ok[.]} keeps the pattern apart from the {Ok\.} one in a character file, two actions with the same pattern are one action.;
+#alias {.lucFreshWatch} {
+    #if {"$luc_fresh_do" == ""} {
+        #return;
+    };
+    #if {"$luc_fw_on" != "1"} {
+        #var luc_fw_on 1;
+        #var luc_fresh {};
+        #list luc_fq create {};
+        #class {luc_fresh} {kill};
+        #class {luc_fresh} {open};
+        #action {^{Ok[.]}$} {
+            #if {&luc_fq[] > 0} {
+                #var luc_fresh[$luc_fq[1]] 1;
+                #list luc_fq delete 1;
+            };
+        } {4};
+        #action {^There is no %w in the corpse.$} {
+            #if {&luc_fq[] > 0 && "$luc_fq[1]" == "%%1"} {
+                #list luc_fq delete 1;
+            };
+        } {4};
+        #action {^{[ 0-9]*\*?(?:The )?}{Amulet|Boots|Bracelet|Breastplate|Cloak|Gloves|Greaves|Helmet|Ring|Sash|Shield} of Lucanus%*: {Ok|Taken}.$} {
+            #var luc_fw_p @lucPiece{%%2};
+            #if {"$luc_fw_p" != ""} {
+                #var luc_fresh[$luc_fw_p] 1;
+            };
+        } {4};
+        #class {luc_fresh} {close};
+    };
+    #delay {luc_fresh} {.lucFreshEnd} {8};
+};
+
+#NOP -- The watch is over: read the inventory, then run luc_fresh_do for each fresh piece;
+#alias {.lucFreshEnd} {
+    #class {luc_fresh} {kill};
+    #var luc_fw_on 0;
+    #list luc_fq create {};
+    #if {&luc_fresh[] == 0} {
+        #return;
+    };
+    .lucScan {.lucFreshRun};
+};
+
+#alias {.lucFreshRun} {
+    #foreach {*luc_fresh[]} {luc_fp} {
+        #format luc_fn {%d} {$luc_count[$luc_fp]};
+        #if {"$luc_worn[$luc_fp]" != "1" && $luc_fn < 2} {
+            #var luc_fc 0;
+            #if {"$luc_carry[$luc_fp]" == "1"} {
+                #var luc_fc 1;
+            };
+            $luc_fresh_do $luc_fp $luc_fc;
+        };
+    };
+    #var luc_fresh {};
 };
 
 #NOP -------------------------------------------------------------------;
