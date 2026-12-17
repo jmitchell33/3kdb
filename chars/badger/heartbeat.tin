@@ -204,8 +204,7 @@
 };
 
 #NOP -- SP shelter (on by default). When SPs drop under sp_danger in a fight the heals go in this order:;
-#NOP -- mystic immersion (the guild heartbeat casts it), your own hmheal, your own eternal (heal,;
-#NOP -- then other 3kdb players in sp_heal_friends via the jc (hmheal) and acp ((heal) souls.;
+#NOP -- mystic immersion (the guild heartbeat casts it), your own hmheal, then your own eternal (heal.;
 #NOP -- With nothing left, cast secure shelter, even mid fight, and stay in until SPs are full.;
 #NOP -- The sat shelter (shelter on) and this one share one shelter, it is left once both are done.;
 #NOP -- percent of max SP to reach before leaving;
@@ -216,21 +215,10 @@
 #var shelter_sat_stuck 0;
 #NOP -- secure shelter costs 150 SP, under this many it isn't tried;
 #var sp_shelter_min 300;
-#NOP -- under this many SP, stop waiting on other players and go to the shelter while it can still be cast;
-#var sp_shelter_urgent 1500;
 #NOP -- seconds to wait for a heal to land before trying the next one;
 #var sp_heal_wait_own 6;
-#var sp_heal_wait_friend 10;
-#NOP -- seconds before asking the same player again, after a heal or after nothing came (their heal is used up, or they are offline), both an hour;
-#var sp_heal_again_ok 3600;
-#var sp_heal_again_fail 3600;
-#NOP -- most players asked in one low SP spell before going to the shelter, offline ones never answer;
-#var sp_heal_friend_max 4;
-#var sp_heal_asks 0;
 #var sp_heal[type] {};
 #var sp_heal[until] 0;
-#var sp_heal[key] {};
-#var sp_heal_next {};
 #var shelter_want[sat] 0;
 #var shelter_want[sp] 0;
 #var shelter_reason[sat] 0;
@@ -269,34 +257,6 @@
     };
 };
 
-#NOP -- healfriends lists who gets asked, healfriends add <name> or healfriends del <name> changes it;
-#alias {healfriends}
-{
-    #format {sphf_name} {%l} {%2};
-    #switch {"%1"}
-    {
-        #case {"add"}
-        {
-            #if {"$sphf_name" == ""}
-            {
-                #echo {healfriends add <name>};
-                #return;
-            };
-            #var sp_heal_friends[$sphf_name] 1;
-        };
-        #case {"del"}
-        {
-            #unvar sp_heal_friends[$sphf_name];
-        };
-    };
-    #var sphf_list {};
-    #foreach {*sp_heal_friends[]} {sphf_name}
-    {
-        #var sphf_list {$sphf_list $sphf_name};
-    };
-    #echo {<ffa>Heal friends:<088>$sphf_list};
-};
-
 #NOP -- Is a heal we tried still on its way. Sets sp_heal_busy, and once it's over marks how it went;
 #alias {_sp_heal_pending}
 {
@@ -308,10 +268,6 @@
     #format {sp_heal_now} {%T};
     #if {$my[sp][current] >= $sp_danger}
     {
-        #if {"$sp_heal[type]" == "friend"}
-        {
-            #math {sp_heal_next[$sp_heal[key]]} {$sp_heal_now + $sp_heal_again_ok};
-        };
         #var sp_heal[type] {};
         #return;
     };
@@ -334,75 +290,15 @@
             #var my[eternal][heal] 0;
             _check_eternal_powers;
         };
-        #case {"friend"}
-        {
-            #math {sp_heal_next[$sp_heal[key]]} {$sp_heal_now + $sp_heal_again_fail};
-        };
     };
     #var sp_heal[type] {};
 };
-
-#NOP -- the heal friend isn't online: give up on that ask now instead of waiting sp_heal_wait_friend;
-#action {^Perform {jc|acp} at whom?$} {
-    #if {"$sp_heal[type]" == "friend"} {
-        #format {sp_heal[until]} {%T};
-    };
-} {5};
 
 #alias {_sp_heal_start}
 {
     #format {sp_heal_now} {%T};
     #var sp_heal[type] {%1};
-    #var sp_heal[key] {%2};
-    #math {sp_heal[until]} {$sp_heal_now + %3};
-};
-
-#NOP -- Ask the next heal friend who hasn't been asked lately. Sets sp_heal_asked to 1 if someone was asked;
-#alias {_sp_heal_ask_friend}
-{
-    #var sp_heal_asked 0;
-    #if {$sp_heal_asks >= $sp_heal_friend_max}
-    {
-        #return;
-    };
-    #format {sp_heal_now} {%T};
-    #foreach {*sp_heal_friends[]} {sphf_name}
-    {
-        #if {$sp_heal_asked || "$sphf_name" == "$user"}
-        {
-            #continue;
-        };
-        #foreach {hm;eternal} {sphf_type}
-        {
-            #if {$sp_heal_asked}
-            {
-                #continue;
-            };
-            #var sphf_key {${sphf_name}_$sphf_type};
-            #var sphf_next 0;
-            #if {&sp_heal_next[$sphf_key]}
-            {
-                #var sphf_next $sp_heal_next[$sphf_key];
-            };
-            #if {$sp_heal_now < $sphf_next}
-            {
-                #continue;
-            };
-            #var sp_heal_asked 1;
-            #math {sp_heal_asks} {$sp_heal_asks + 1};
-            #if {"$sphf_type" == "hm"}
-            {
-                #echo {<ffa>SP low, nothing of mine left to heal it, asking $sphf_name for a hmheal.<088>};
-                jc $sphf_name;
-            };
-            #else
-            {
-                #echo {<ffa>SP low, nothing of mine left to heal it, asking $sphf_name for an eternal heal.<088>};
-                acp $sphf_name;
-            };
-            _sp_heal_start {friend} {$sphf_key} {$sp_heal_wait_friend};
-        };
-    };
+    #math {sp_heal[until]} {$sp_heal_now + %2};
 };
 
 #NOP -- Sets shelter_want[sp] when SPs are low and every heal is used up or already being tried;
@@ -419,7 +315,7 @@
         #return;
     };
     _sp_heal_pending;
-    #NOP -- out of combat SPs just regen (the bot pauses for it), so no heals, friend asks, golem or shelter;
+    #NOP -- out of combat SPs just regen (the bot pauses for it), so no heals, golem or shelter;
     #if {"$incombat" != "1"}
     {
         #return;
@@ -427,18 +323,7 @@
     #if {$my[sp][current] >= $sp_danger}
     {
         #var sp_shelter_noted 0;
-        #var sp_heal_asks 0;
         #return;
-    };
-    #NOP -- SPs going fast: don't wait on other players any longer;
-    #var sp_urgent 0;
-    #if {$my[sp][current] < $sp_shelter_urgent}
-    {
-        #var sp_urgent 1;
-    };
-    #if {$sp_urgent && "$sp_heal[type]" == "friend"}
-    {
-        #var sp_heal_busy 0;
     };
     #if {"$my[immersion][active]" == "1" || $sp_heal_busy}
     {
@@ -454,23 +339,14 @@
     {
         #echo {<ffa>SP low and no immersions left, using hmheal.<088>};
         hmheal;
-        _sp_heal_start {hm} {} {$sp_heal_wait_own};
+        _sp_heal_start {hm} {$sp_heal_wait_own};
         #return;
     };
     #if {$my[eternal][heal]}
     {
         #echo {<ffa>SP low and no immersions left, using eternal heal.<088>};
         (heal $user;
-        _sp_heal_start {eternal} {} {$sp_heal_wait_own};
-        #return;
-    };
-    #var sp_heal_asked 0;
-    #if {!$sp_urgent}
-    {
-        _sp_heal_ask_friend;
-    };
-    #if {$sp_heal_asked}
-    {
+        _sp_heal_start {eternal} {$sp_heal_wait_own};
         #return;
     };
     #NOP -- last thing before the shelter: the golem tanks, so the prots stop being hit and SPs come back;
@@ -2683,7 +2559,7 @@
 
 #class {player_heartbeat} {close};
 
-#NOP -- SP shelter switch and heal friends, set outside the class so a reload of this file keeps them;
+#NOP -- SP shelter switch and golem tank switch, set outside the class so a reload of this file keeps them;
 #if {!&{sp_shelter_switch}}
 {
     #var sp_shelter_switch 1;
@@ -2712,13 +2588,4 @@
         {4};
     }
     {6};
-};
-#NOP -- heal friends list version 2 adds these names once, names added or removed later are kept;
-#if {"$sp_heal_friends_ver" != "2"}
-{
-    #foreach {oscar;toren;byron;spyron;antiochus;martyr;maximon;pancho;psyron;untouchable;askum;getrdone;wannabe;brianna;star;treznor} {sphf_name}
-    {
-        #var sp_heal_friends[$sphf_name] 1;
-    };
-    #var sp_heal_friends_ver 2;
 };
