@@ -36,6 +36,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Search the map](#search-the-map)
   - [Look up an area](#look-up-an-area)
   - [Look up a quest](#look-up-a-quest)
+  - [Look up artifacts and world drops](#look-up-artifacts-and-world-drops)
   - [Update the map](#update-the-map)
 - [Bots](#bots)
   - [Start a bot](#start-a-bot)
@@ -45,6 +46,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Run several areas in a row](#run-several-areas-in-a-row)
   - [Add your own steps](#add-your-own-steps)
   - [Rastafan Hell](#rastafan-hell)
+  - [Serinth 1.0, 2.0 and the Lucanus set](#serinth-10-20-and-the-lucanus-set)
 - [Deadman timer](#deadman-timer)
 - [Fighting](#fighting)
   - [Strategies](#strategies)
@@ -491,13 +493,15 @@ A bot whose start room is in one of these step walk areas (`+bot` or a bot cycle
 
 Rides (a truck, a shuttle, a boat) carry you somewhere and let you out a while later. A speedwalk would send the moves after boarding while you're still riding, so a walk that boards a ride stops there, waits for the ride to arrive, then walks the rest by itself. A bot start (`+bot`) waits for it too. `ridestop` gives up waiting. The rides are listed in `common/map/rides.tin`. The same wait covers a few other slow or tricky moves: the Ravenloft mists (it kills the Nightmare that shows up when you don't wear the phylactery, then goes in), the Seahaven glacier climb and slide, the Wayhaven Dock ferries, and the Necropolis opening in Erah, which moves between the pathway rooms (it searches each one until the orb lights it up, so you need the Step 3 orb). It also covers the Midway and Houston shuttles in Science (it waits for the shuttle to dock before boarding), the Starcraft pod, the Ravenloft coach and the trapworks cart, the ship between Florin and the Cliffs of Insanity, the temple portal in the Overlands, the two Fallout Shelter doors, the Mystic Seal matrix, and in The Secret of Nimh the haze at the gate (it turns you into a mouse and drops you in the field) and touching your reflection to get back to the lane. The fall down the shaft in the cave above Pyron's tomb and the Gargoyle Den is one too. So is the Chaos TV, which wanders the streets of Chaos: a walk into Dexter's Laboratory (channel 3) or Dragonball Z (channel 1) goes to the Center of Chaos, walks the TV finder loop one room at a time until the TV is in the room, turns the knob to the channel and enters the screen (`tvsearch` stops the search). Going out by `enter door` or `enter vortex` lets you out wherever the TV is, and the walk goes back to the Center of Chaos and on from there. The Erratio Forest is through the TV too: the walk finds it showing the forest and squeezes in, and `enter gap` lets you out wherever the TV is, so the walk goes back to the Center of Chaos the same way. The Ice Cream Truck drives the same streets, so a walk into the Good Humor Truck finds it the same way and enters, and `out` lets you out wherever it is parked. The first word at the Alizarian Tower (`recite teleuteiu`) slows time for a while before it moves you, so the walk waits for it before the second word. The old ship from the beach dock east of Fantasy to Taslen (Desert Nomads and the desert areas) is a ride both ways: the walk boards, waits for the ship to dock on the far side and walks off. You lose your followers on the fall, and they wait for you at the top. A ride that never arrives stops the walk, and in a bot cycle the next bot starts instead. A bot whose start room the map can't reach isn't started either, and a cycle moves on the same way.
 
-The Fallout Shelter doors want a color code that changes every few hours. The walk tries the saved code (`fdkey`) and, if it has changed, solves it again with `dsolve`, then goes on through. `go cooler` walks through both doors and down the west side of the core to Mike Mckelly. Core Guards stand in the core passages. The walk stops at each one so you can check for players and kill it yourself, then `go cooler` again.
+The Fallout Shelter doors want a color code that changes every few hours. The walk tries the saved code (`fdkey`) and, if it has changed, solves it again with `dsolve`, then goes on through. `go cooler` walks through both doors and down the west side of the core and stops in the room north of Mike Mckelly, so you choose when to go in. Core Guards stand in the core passages. The walk stops at each one so you can check for players and kill it yourself, then `go cooler` again.
 
 The Mystic Seal matrix is behind a shield. Once it is down it stays down for a while, and the walk just touches the matrix. While it is up, say `zinfandel` to Marcus in Lally's Pub (`go seal1`) so he walks to the seal, and the walk waits for him and Arlane to open it (`incantation`). The earth elementals in the crevice and inside the Seal block some moves, and in the Titan ruins (`go seal_titans`) the titans bar the way up the path, so walks into and around the Seal and the Titan ruins go one step at a time and kill them. `go seal_exit` walks back out through the exit matrix, no port needed.
 
 Aegis Global's mobs are aggressive, so `go` and `go_back` walk carefully there, both into the building and out of it. They walk one room at a time. If a mob attacks, they stop and fight until the room is quiet, then take the next step. Outside the building it's a normal speedwalk again. A `go` to one of the Aegis speedruns (`aegis1` to `aegis7`, `troopers`, `aegis_passcard`, `aegis_bodyarmor`, `aegis_faceplate`) is still a plain speedwalk, even from inside the building, so you can rush through and leave the mobs be. The careful walk is for `go_back` (like the walk back after a donate trip) and for a `go` from inside Aegis to somewhere outside it.
 
 Some rooms are marked `avoid` on the map so walks never go through them, like a trap or a beach that only leads to a dock. When the only way to a place goes through one of those, `go`, `go_back` and a bot's walk to its start room go through it anyway, just for that walk. The rooms allowed are listed in `map_pass_avoid` in `modules/map/maphelper.tin`, and they stay marked `avoid` for every other walk.
+
+`curenow` walks to the doctor in the Disease Control Center above the Pinnacle Hospital, has him `diagnose` you and pays to cure whatever he finds, like rabies from the Laboratory Maze rats. He tells you the price first, and it costs coins. It checks again after each cure in case there was more than one, then walks back to where you were. With nothing to cure it just walks back.
 
 ### Add a speedrun
 
@@ -528,12 +532,12 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 
 `adata` shows what 3kdb knows about an area: mob class range, alignment, reset and timer, rewards, how to walk there and back, notes, and which mobs the 3kdb bots kill there. On its own it shows the area you're standing in, with a reminder that `adata help` lists everything.
 
-- `adata <name>` finds areas by name. One match shows its card, more show a list. `adata section z` shows Section Z.
+- `adata <name>` finds areas by name. One match shows its card, more show a list. `adata section z` shows Section Z. The area key that `go` uses works too, like `adata lastchancetruckstop`.
 - `adata <size>` or `adata class <size>` lists areas whose mobs span that class. Sizes can be `1m`, `1.5m`, `620k`, `2b` or a plain `1000000`. `class 1m-5m` takes a range.
 - `adata realm <realm>` lists one realm: chaos, fantasy, science, pinnacle or newbieland. A few letters will do, like `realm sci`.
 - `adata align <word>` matches the alignment, like `good`, `evil` or `neutral`.
 - `adata creator <name>` (or `by <name>`) lists the areas one wizard made.
-- `adata mob <name>` lists areas where the 3kdb bots kill that mob, and areas with no bot where that mob was found while walking them. adata shows them as `bot mobs` or `mobs`. Not every mob in the game is known.
+- `adata mob <name>` lists areas where the 3kdb bots kill that mob, and areas with no bot where that mob was found while walking them. adata shows them as `bot mobs` or `mobs`. Not every mob in the game is known. A size in place of a name, like `adata mob 15k`, lists the areas whose mobs span that class, the same as `adata class 15k`.
 - `adata reward <text>` matches rewards, like `quest`, `stat boost` or `coins`.
 - `adata find <text>` searches every field: notes, rewards, directions and mobs.
 - `adata dungeons` lists areas that scale, and `adata bots` lists areas that have a 3kdb bot.
@@ -549,7 +553,7 @@ adata mob clone soldier realm science
 
 A name with no match tries mob names next, then any text, so `adata groma` finds Section Z. In a list, `bot` at the end of a line means a 3kdb bot runs there.
 
-Every area is also in [areas.md](areas.md), to read outside the game.
+Every area is also in [areas.md](areas.md), to read outside the game. It lists them by realm, and each area has its own page in `docs/areas/`.
 
 `arealist` shows the game's area list in narrow columns: the area, its realm (Several for areas in more than one), its `go` speedrun, whether a bot runs there (`yes` or `no`, `botlist` names them), whether `adata` has it (`yes`, or `no dirs` when it has no walk there and back), and whether `qdata` has a quest there and `ddata` has it as a dungeon (`yes` or `no`). A `-` means none. The list scrolls, so the bottom repeats the column names between two lines of `=`, says what each one means and counts the areas with each. Areas the game lists under another name than the map (Serinth 2.0 is Serinth: The 2nd Dimension on the map) still match, and an area with more than one version (The Tree of Life, Catacombs) shows the bots of every version. `arealist <word>` shows the game's card for one area with a `3kdb` line that also counts its rooms on the map. Filters pick rows from the whole list: a realm (`chaos`, `fantasy`, `science`, `pinnacle`, `newbieland`) or a column (`go`, `bot`, `adata`, `dirs`, `qdata`, `ddata`, or `nogo`, `nobot` and the rest for the ones without). A few letters are enough when no other filter starts the same way (`ch`, `sci`, `qd`). Mix them, and add words that must be in the area's name: `arealist ch nobot`, `arealist fan qdata`, `arealist sci castle`. With filters the bottom says how many areas were shown and counts the columns for those, and only the table shows, none of the game's own header or wrapped lines. The game's own options (`of:<realm>`, `by:<name>`, `-fixed`, `-unfixed`, see `help arealist`) go to the game as they are, and its answer shows with nothing from 3kdb added.
 
@@ -574,7 +578,13 @@ A name that isn't a quest tries marbles and hunt items next, then every walkthro
 
 The game's `marbles` command lists only the marbles you've returned. When you type it, 3kdb remembers that list for your character (in `logs/<character>/marbles.tin`) and says how many marbles with walkthroughs you still need. After that, `qdata marbles` shows the ones you've returned in green, and a single marble says whether you've returned it. Type `marbles` again after handing more in.
 
-Every quest is also in [quests.md](quests.md), to read or search outside the game.
+`getmarble <name>` walks to a marble from anywhere, like `go`, and once there sends what gets it, like `getmarble indigo` searching the box in the Mastermind room. When a key or a kill is needed on the way, it says so first. `getmarble` on its own lists the marbles it knows. The full steps of each are still in `qdata marbles <name>`.
+
+Every quest is also in [quests.md](quests.md), to read or search outside the game. Each quest has its own page in `docs/quests/`, and each marble and scavenger hunt item its own page in `docs/quests/marbles/` and `docs/quests/scavengerhunt/`, named like the game's files in `common/quests/info/`.
+
+### Look up artifacts and world drops
+
+`artdata` lists every guild artifact, grouped by guild, with what it does and any notes. `wddata` does the same for world drops. A word after either one keeps only the rows that have it somewhere, so `artdata necro` shows the necromancer ones and `wddata regen` the drops that give regen. `artdata help` and `wddata help` explain them. The details come from [wemudtogether.com](https://wemudtogether.com/artifacts-and-world-drops/), plus the items 3kdb watches for that the site doesn't list, marked with a note.
 
 ### Update the map
 
@@ -707,6 +717,21 @@ Hell's Swirling Mists, through the Portal of Evil, is a stack of dark rooms whos
 
 Past the sign room on plane 4, monsters won't let you leave a fight. You can't quit, teleport or run. In the mountain room, type `scale mountain` to climb.
 
+### Serinth 1.0, 2.0 and the Lucanus set
+
+The Lucanus set is 11 pieces dropped by 10 bosses in Serinth: The 2nd Dimension (the Skeletal Warrior Lord drops two). A boss can drop its piece even when `examine` doesn't show it, so it is always worth the kill. Sometimes `examine` does show it ("Byrontic is carrying: The Amulet of Lucanus"), and that can change from one minute to the next.
+
+- `luc` checks your inventory and shows each piece, its boss, and whether it is wanted, carried or had. It works without the bot too, for players who walk to the bosses themselves.
+- `+lucanus` goes after the wanted pieces only, from anywhere. It walks to the nearest boss that hasn't been killed lately, fights nothing on the way but the mobs that block it, kills the boss and takes its piece. What it has is kept between runs (and across a game reboot), so stopping and starting carries on where it left off. `luc reset` wants every piece again, to run the whole set again.
+- `luc next` makes the bot leave the boss it's on and go to the next one. It comes back to that boss after the others. `luc skip <piece>` takes a piece off the wanted list (`luc` shows it SKIPPED and the bot leaves its boss alone, `luc have` is the old name and still works), and `luc get <piece>` adds it back. Both take `all` too. `luc farm` (on or off, saved) has the bot go after every boss, the pieces you have included, for more copies. While it's on, `luc skip` takes nothing off. The bot never sits and waits for a boss to come back: it goes round the wanted bosses in turn, the one it saw longest ago first, and fights each one that is back. After a whole round with none of them there, or once every piece is had, it walks back to the tear (the Serinth 2.0 entrance) and finishes there. `luc help` lists them all.
+- Another player who was at a boss first owns it: the bot backs off and comes back after the other bosses. The Keyloncia castle (Syrena) has two doors with guards: with a player at one, both bots go round and in by the other, and with players at both, they leave the castle for later (`+serinth2` skips it). A blocker that keeps you in its room (Sopem's skeletal warriors) is killed to get free, without any corpse actions for it.
+- While `+lucanus` or `+serinth2` runs, a piece you don't have yet is picked up and kept before any corpse action, and never worn (they bind when worn). A piece you already carry or wear is never touched, so your copy is safe. The new copy is left to your own corpse actions. A second copy pops (is lost) once you have it, even smuggled. With `#var ser_rune_keep 1` the Runesword's ancient runes (Brytex, Koricu) and the Rune sword (Sholitia) are taken out of the corpse and kept before any corpse action too.
+- Byrontic throws you across Dragon Isle. The bot walks back, waits a few seconds in the inner cave below his lair, then goes back in and fights on. Durantalist vanishes in smoke now and then: the bot waits in his room and fights him again when he's back. He robs you while he's there, and it all comes back on his corpse (toggle `thief_attack`). The Sunset Pygmy in the Toric forest robs you too, when you fight it: its dark power takes the keeps off what you carry and steals one thing, which comes back on its corpse (same toggle).
+- `.pause` works anywhere, at a boss too. A throw, a kill or a vanish doesn't start the bot again. The fight you're in carries on and its pieces are still taken, but the bot stays where it is until you type `..`. After a throw, `..` walks back first.
+- `+serinth2` walks every room of the area from the tear and back and fights every mob, bosses included. Started again inside the area (after a lost connection or a death), it walks back to where it stopped and carries on. Start it at the tear, or from outside the area, for a new lap. The Lucanus pieces it finds are kept the same way, wanted or not. The wanted list (`luc get`, `luc skip`, `luc farm`) only steers `+lucanus`: changed during `+serinth2`, `luc` says so and saves it for the next `+lucanus` run. Byrontics moved out of his lair are fought where they are, and after a throw the bot walks back to the room you were thrown from (a rest first, if one is due). Hurinteon's door needs his silver key: when the door says you don't have it, the bot gets it from the loose board a floor below and tries again, and with no key there either it skips his workroom. With more than one of a boss in the room and its piece still wanted, both bots examine each one first and attack the one that shows the piece (a `LUCANUS:` line says what it's doing). Not everyone sees what a boss carries, and the bots still kill them all, so this only gets the piece sooner.
+- `+serinth` is the Serinth 1.0 bot. It starts where the ferry lands and fights every mob of the main land, Sopem and the Raric vortex tower, then takes the time travelers at the Port of Porih to Devil's Isle and Dragon Isle and back. Like `+serinth2` it fetches Hurinteon's key only when his door refuses, keeps pushing through the energy field on Devil's Isle, and picks up where it stopped when started again inside the area. A fall on the rubble of Desaren's stairs skips the rest of the stairs.
+- Sopem: `go sopem` (Serinth 2.0) and `go sopem1` (Serinth 1.0) walk in and sleep on the altar. When you wake, the long spike in the east wall is searched for and pushed by itself, and the floor drops you into the Foul smelling room. `go lord` and `go dorth` walk Sopem one room at a time and kill the skeletal warriors that block the way.
+
 [Back to top](#3kdb-manual)
 
 ---
@@ -759,8 +784,8 @@ Your strategies, mob kill actions and corpse actions are saved for each guild, s
 
 **Every guild:**
 
-- `lucanus`: Automatically uses amulet and ring
-- `epowers`: Automatically use fry, shred, ewell
+- `lucanus`: Automatically uses amulet and ring (push symbol, push diamond) early in each fight. Their pushes need more of the set worn to work
+- `epowers`: Automatically use fry, shred, ewell. Fry hits every mob in the room, so `#var fry_hold {Byrontic}` (mob name starts, `|` between them) skips it while more than one of those is in the room.
 - `quicken`: Use eternal quicken when it is ready in combat
 - `rolm`: Automatically use owl & raven runes
 - `rolm1`: ROLM Auto-Use Runes + Offhand Weapon
@@ -864,6 +889,7 @@ Your strategies, mob kill actions and corpse actions are saved for each guild, s
 - `no_ash`: No ASH Management
 - `no_immersion`: Don't cast Mystic Immersion
 - `shoosummons`: Shoo summons away if room damage has caused you to attack them (summon tanking)
+- `polymorph`: Polymorph other on your target while other mobs attack you, so they hit it instead. Nothing is cast with only one mob left attacking you, or when the ones attacking you have your target's name. A kill made by another mob still counts for corpsetrig and the bots. `pmo_need` (a regex of mob names) limits it to rooms with one of those mobs in it
 
 Mages don't need to set their familiar's or golem's name in their character file. 3kdb learns the familiar's full name from its `<famlink>` lines (the familiar check's hidden `fcome` gets one about 20 seconds after login) and the golem's from `<name> (<type> Golem) assists <you> in the fight!`, and saves both with your other settings. The names mark your familiar with `[familiar]` in room lists and keep your golem and familiar out of the room's mob list. A name still set in a character file does no harm, the one the game shows replaces it. `toggle familiar_check` (on by default) also brings back a familiar a teleport or linkdeath left behind, see the toggle table.
 
@@ -1148,6 +1174,8 @@ To put every toggle back to how it started, use `toggle-reset`. It lists what wo
 toggle-reset confirm
 ```
 
+Some toggles only matter in one area, like `zel_headband` in Zelligar's Castle or `sz_shield` in Section Z. When you arrive in such an area, its toggles show last in the area banner, under the speedruns and bots, with whether each is on or off and what it does, so you can change one before you start. Areas with no toggles of their own show none.
+
 Some toggles let other 3kdb players ask you for things with a soul, like `jc <name>` for an hmheal or `tap <name>` to have you follow and assist. They're the `emote_` toggles: `toggle-list emote` shows yours. `emotes` lists every soul, who answers it and the toggle that goes with it. Every one has a toggle and they're all on to start with. Nobody answers while their deadman has timed out.
 
 #### Every toggle
@@ -1172,7 +1200,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
-| `death_notify` | on | A NOTE in your chat window (and Discord general) when any player dies: who died, to what and where, from the death channel and the guild channels |
+| `death_notify` | on | A NOTE in your chat window (and Discord general) when any player dies: who died, to what and where, from the death channel, the guild channels or the Grim Reaper taking the corpse |
 | `delivery_echo` | on | Shows SPECIAL DELIVERY!!!! with the item when a psicorps delivery lands on the ground in front of you |
 | `delivery_get` | off | Sends get all when a psicorps delivery lands in front of you, so it grabs everything else on the floor too |
 | `discord_post` | off | Sends your chat over to Discord |
@@ -1205,6 +1233,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `emote_tune` | on | Bards: someone gives you a low-five, you perform invigorating tune for them |
 | `emote_water` | on | Fremen: someone tugs your sleeve, you offer them 200 water |
 | `emote_wine` | on | Priests: someone moans Braaaainnnnnsssss! to you, you make wine (createbw wine) and give it to them |
+| `ep_gear` | on | Elemental Planes: the elementalplanes bot picks up and keeps the Greaves and Armour of the Elements when the 2.0 boss drops them (both bind on pickup) |
 | `eternal_levels` | on | Puts the game's [BOOM!] line in your chat window (and Discord general) when anyone reaches a new eternal level |
 | `eternal_tracking` | on | Eternals: checks (hp after each kill for the G2L each fight gave in the kill report. Off: no check, the fight shows 0 G2L. Turning it back on reads G2L again first, so the next kill counts from there |
 | `ewell_echo` | on | Shows EWELL IS ACTIVE when the brilliant sphere flashes. Does nothing while the combat_generic gag hides the sphere's line |
@@ -1245,6 +1274,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `map_click_walk` | on | Clicking a room on the map walks you there. Off: clicks on the map do nothing |
 | `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
 | `map_vnum` | off | Shows the room number in the bottom right corner of the map |
+| `mip_image` | off | Shows the MIP image line the game sends when you look at a monster (the AAB flag, like `~A Tiny Sparrow`). Nothing uses it |
 | `mission` | off | Asks for a mission when you find a mission giver |
 | `mission_accept` | on | Accepts every mission you're offered. Bots that need a mission still accept their own |
 | `numbers` | on | Numbers vaf perk: 3kdb checks for it at login (or from your first damage line), then loads dstats and aims at mobs by the name in that line. Off: sends numbers off to the game and 3kdb acts like you don't have the perk. Typing numbers on/off in the game flips it too. See numbers-info |
@@ -1272,12 +1302,13 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `sz_dev` | on | Section Z: after Brain the bots visit the Developer and finish in the arcade. Off: they pause game out to the arcade and finish there |
 | `sz_shield` | on | Section Z: the bots pick up and keep the barrier shield Brain drops (it binds on pickup) before leaving Brain's room |
 | `teleport` | on | Pulls the rope when someone offers you a teleport |
-| `thief_attack` | on | Attacks a mob the moment it scans your inventory to rob you (Durantalist in Serinth). It takes your coins and anything you don't wear or wield, and it all comes back on its corpse. Off: nothing is done |
+| `thief_attack` | on | Attacks a mob the moment it robs you: Durantalist in Serinth scans your inventory and takes your coins and anything you don't wear or wield, the Sunset Pygmy's dark power takes your keeps off and steals one thing, Moonwick the kender picks your purse, Admiral Rogers in ROTC takes your keeps off and makes you drop things. It all comes back on its corpse. A running bot waits until the thief is dead and your things are kept again. A theft with no fight (a mob robbing you as you walk past) is reported with the room and the mobs in it. Off: nothing is done |
 | `tskill` | on | Sends tskill when the game tells you a skill is ready to train |
 | `worlddrops` | off | Pauses the bot when a world drop shows up |
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
 | `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |
 | `xp_tracking` | on | Checks xp after each kill for the XP tracker, bot stats and 3kReport. Off: no check, kills still count but xp earned shows 0. Turning it back on reads your xp again first, so xp from while it was off isn't counted |
+| `zel_headband` | on | Zelligar's Castle: the zelligars and zelligars-headband bots pick up and keep Zelligar's Headband after he dies (it binds on pickup) |
 
 ### Hide spam (gags)
 
@@ -1291,6 +1322,8 @@ That lists the groups you can hide, such as combat spam and blank lines.
 - `gag- <group>` shows it again.
 - `gag-all` hides them all.
 - `gag-clear` shows them all.
+
+`gag+ hpbar` hides your guild's hpbar line. For mages it also hides the summon status under it (`  --> Chain devil:mf100%, ...`), however many lines it wraps onto, while 3kdb still reads your summons from it.
 
 ### Colours
 
@@ -1340,6 +1373,8 @@ hidechat
 ```
 
 Only the window goes. Chat is still logged, tracked and posted to Discord like before, and the one row TELLS / PARTY / CLAN / GUILD / HM header stays at the top and still lights up when something comes in. To hide that header too, also type `toggle hidechat_header`. `showchat` brings the window back and turns `hidechat_header` off again. `halfchat` and `bigchat` do nothing while it's hidden.
+
+The round in that box counts the whole fight: when a mob breaks off and comes back (it vanishes, flees, or throws you out of the room), the game starts its own count again, but the box and the kill report add the rounds from before. Fights with other mobs in between (on the walk back after a throw) don't lose them: the last 5 fights that broke off are remembered until their mob comes back or dies.
 
 The Idle/Deadman box under the chat (idle, deadman, uptime, reboot, round and mob) can be hidden the same way:
 
@@ -1831,7 +1866,7 @@ Run `ld` and log back in, or run `.reload`, to load the new code. If only one fi
 - **`logs/`:** your chat and session logs
 - **`vars/`:** the saved reboot times, door combos, Rastafan Hell's exit words and dblog's list of changes, shared by all your characters
 - **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub.
-- **`docs/`:** these guides, `areas.md`, every area `adata` knows about, and `quests.md`, every quest `qdata` knows about
+- **`docs/`:** these guides, `areas.md`, every area `adata` knows about (one page each in `docs/areas/`), and `quests.md`, every quest `qdata` knows about (one page each in `docs/quests/`)
 
 [Back to top](#3kdb-manual)
 
@@ -1857,7 +1892,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `cwho1`: list currently online clan members.
 - `calc`: perform mathematical calculations. Usage: `calc <mathproblem> - Ex: calc 100/5*25`
 - `dwitch`: duplicate witch then dove them & attack first witch.
-- `sra`: search the room for hidden things. It examines and searches the room's own items (sent by the game over MIP) and every word of the description, one at a time, then searches the words each answer mentions. At the end it lists what answered, the lines that hint at something to try (pull, push, enter...) and the words that gave nothing. `sra <words>` searches only those words, `sra items` only the room's items, `sra last` shows the report again, `sra stop` stops, and `sra wait <secs>` sets how long it waits for each answer on a slow link.
+- `sra`: search the room for hidden things. It examines and searches the room's own items (sent by the game over MIP) and every word of the description, ten words at a time with no waiting between them, then searches the words each answer mentions. At the end it lists what answered, the lines that hint at something to try (pull, push, enter...) and the words that gave nothing. `sra <words>` searches only those words, `sra items` only the room's items, `sra last` shows the report again, `sra stop` stops, and `sra wait <secs>` sets how long a batch of words gets to answer before it moves on (10 seconds, raise it on a slow link).
 - `roomnouns`: strip filler words from the room description and list the nouns left. Usage: `roomnouns' or roomnouns <text>`
 - `gags`: setup gags for a variety of things around the mud.
 - `gag+`: turn on one gag group by list name. Usage: `gag-plus then group name from gags output`
@@ -1943,6 +1978,10 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `arealist`: the game's area list in columns: area, realm, its go speedrun, whether a bot runs there (yes or no, botlist names them) whether adata has it (yes, or no dirs when it has no walk there), and whether qdata has a quest there and ddata has it as a dungeon (yes or no), with a key, totals and the filters at the bottom. Filters by realm or column mix with words: arealist ch nobot, arealist fan qdata. arealist <word> shows one area with its rooms on the map. The game's own options (of:, by:, -fixed) go to the game untouched. Usage: `arealist [word]`
 - `3kdb_quest_data`: how to solve each quest in questlist, step by step, plus every known marble and scavenger hunt item, with searches. Type marbles in game and qdata marbles todo lists the ones you still need. Usage: `3kdb_quest_data <number|name|list|realm|level|newbie|marbles|hunt|find|help>`, nothing for the area you are in
 - `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
+- `artdata`: lists every guild artifact with its guild, what it does and notes. A word after it keeps only the rows that have it. Usage: `artdata [word]` or `artdata help`
+- `wddata`: lists every world drop with what it does and notes. A word after it keeps only the rows that have it. Usage: `wddata [word]` or `wddata help`
+- `curenow`: walks to the Disease Control Center doctor above the Pinnacle Hospital, pays to cure any disease he finds, then walks back.
+- `getmarble`: walks to a marble from anywhere and sends what gets it there, and says what to do first when a key or a kill is needed. `getmarble` alone lists the marbles it knows. Usage: `getmarble <name>`
 
 ### Mapping
 
@@ -2193,6 +2232,7 @@ A `ROLM rune:` line says what it did: which rune it touched, that the rune was a
 - `charmcheck`: Lucky's charms: shows which of the 8 you have and where the missing ones are. The `lucky-charms` bot only goes for the missing ones and keeps each charm as it's picked up.
 - `charmgive`: at Lucky with all 8 charms, unkeeps and gives them one at a time, then you pick your bracelet with `rotate <color>`. It stops if Lucky isn't there, or if he's thanking another player for charms (`charmgive force` gives anyway). Set `charm_rotate` to a colour to rotate the bracelet straight away.
 - `sewers-in`: Chaos Sewers: go in through the bowl, find where you landed and walk to the sewers bot start room. Usage: `sewers-in / sewers-in stop`
+- `tacoinfo`: Death Taco: what goes in each taco you can assemble and what it gives, also shown when the deathtaco bot ends.
 
 ### Fantasy areas
 
@@ -2224,8 +2264,6 @@ A `ROLM rune:` line says what it did: which rune it touched, that the rune was a
 - `stopfishing`: stop fishing.
 - `fishlog`: show your fishing journal, after startfishing.
 - `wsea`: Westersea mission helper: mission book, hand-ins, rep grind, guard work and the main line. wsea alone lists the commands. Usage: `wsea [command]`
-- `sopem1`: enter sopem part 1.
-- `sopem2`: enter sopem part 2.
 - `run_uk`: undead knight book and hunt loop.
 - `hell-help`: Rastafan Hell: list the hell commands and what they do.
 - `hnext`: Rastafan Hell (Swirling Mists): one step toward the mountain, learning the week's exit names on the way, then scales the mountain.
@@ -2234,6 +2272,13 @@ A `ROLM rune:` line says what it did: which rune it touched, that the rune was a
 - `hellplane`: Rastafan Hell: say which plane you are on if hnext lost count. Usage: `hellplane <1-5>`
 - `hellreset`: Rastafan Hell: forget the learned exit names and learn them again.
 - `hellclear`: Rastafan Hell: put n e s w u d and the exit words back to normal now (leaving the mists does it by itself).
+- `ejars`: Elemental Planes: which of the 4 jars you carry, and whether the winds are open in an altar room.
+- `luc`: Serinth 2.0 Lucanus pieces: checks your inventory and shows each piece, its boss and wanted, carried or had. The `+lucanus` bot goes after the wanted ones. `luc help` lists every command.
+- `luc get`: add a piece to the wanted list. Usage: `luc get <piece|all>`
+- `luc skip`: take a piece off the wanted list, the `+lucanus` bot leaves it alone. Usage: `luc skip <piece|all>`
+- `luc farm`: Lucanus bot: go after every piece, the ones you have too, for more copies. On or off, saved.
+- `luc next`: Lucanus bot: leave the boss it is on, it comes back to it after the other bosses.
+- `luc reset`: want every Lucanus piece again, to run the whole set again.
 
 ### Science areas
 

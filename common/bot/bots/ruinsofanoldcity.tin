@@ -1,0 +1,44 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Ruins of an Old City};
+#var check_room 0;
+
+#var bot_message_1 '----  RUINS OF AN OLD CITY STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends on the old brick road. Walks the city, then the tomb under its center.;
+#NOP -- The three burial chambers each hold a sarcophagus. Opening it lets out a mummy, and the treasure is taken once it is dead.;
+#NOP -- The way into each chamber is a map exit command: stones taken from the cave-in (east), or a block smashed (west and north).;
+#var {bot[path]} {s;e;n;e;s;s;w;w;e;n;d;n;e;n;n;w;w;n;e;n;n;e;e;.ocStones;.ocOpen;.ocLoot;w;w;w;w;.ocOpen;.ocLoot;e;e;n;n;.ocOpen;.ocLoot;s;s;s;s;s;s;s;s;u;w;n};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A small sandspider} {target} {sandspider}}};
+#list botmobs add {{{long} {A sandspider} {target} {sandspider}}};
+#NOP -- The Old Mummy attacks as soon as its sarcophagus is opened, so it never needs a room line.;
+
+#NOP -- .ocStones: the stones taken from the cave-in on the way east are dropped before the fight, or the corpse actions bag them.;
+#alias {.ocStones}
+{
+    #5 {drop stone};
+    glance;
+};
+
+#NOP -- .ocOpen: pushes the lid off. The mummy inside charges at once and the bot fights it.;
+#alias {.ocOpen}
+{
+    open sarcophagus;
+    glance;
+};
+
+#NOP -- .ocLoot: the treasure (coins, a stat scroll in the west and north ones) once the mummy is dead.;
+#alias {.ocLoot}
+{
+    get all from sarcophagus;
+    glance;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

@@ -1,0 +1,14 @@
+# Florida Sinkhole
+
+**Science**, mob class 435 to 2k
+
+- **Creator:** Delenn
+- **Align:** 1 - Good 1 - Neutral
+- **Rewards:** Quest - #1 Marbles
+- **Rooms:** 6
+- **Getting there:** enter, u, 3e, d, e, path, 14e, 4s, d
+- **Getting back:** u, 4n, 14w, path, w, u, 3w, d, out
+- **Note:** A sinkhole of six rooms going straight down (go floridasinkhole): below the rim, waterfalls with a small cave to the east where a scruffy wild boy lives, and the bottom. Mosquitoes bite near the bottom and can make you sick.
+- **Bots:** `floridasinkhole`
+
+[All areas](../areas.md)

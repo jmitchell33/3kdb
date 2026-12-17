@@ -1,18 +1,22 @@
 #class {bot} {kill}
 #class {bot} {open}
 
-#var {area} {Smurfs};
+#var {area} {Smurfland};
 #var check_room 0;
 
-#var bot_message_1 '----  SMURF STEPPER  ----';
-#showme $bot_message_1;
+#var bot_message_1 '----  SMURFLAND STEPPER  ----';
+#var bot_message_2 '----  WHOLE AREA: VILLAGE, FOREST AND CASTLE  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
 
-#var {bot[path]} {s;s;s;w;e;e;w;s;w;e;e;e;w;sw;se;w;e;s;w;w;n;s;e;e;n;e;s;s;w;w;e;e;s;s;e;w;w;w;w;e;e;e;s;s;enter;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;n;e;out;n}
-
+#NOP -- Starts at the forest entrance and ends there. Walks every room of the village, the dark forest and the castle.;
+#NOP -- smurfcastle is the castle part on its own.;
+#var {bot[path]} {s;s;s;w;e;e;w;s;w;e;e;e;n;s;s;s;w;nw;se;w;e;s;w;w;w;e;n;s;s;e;e;e;n;e;e;e;w;s;s;s;s;w;w;n;n;e;n;s;s;n;w;w;e;s;w;s;w;w;n;n;e;s;n;w;s;w;e;s;w;e;s;s;n;n;e;s;s;n;n;e;s;n;n;e;s;s;enter;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;n;n;n;n;n;n;out;n;e;s;s;n;n;e;s;s;n;n;e;w;n;n;e;w;n;e;w;n;w;w;s;w;w;w;w;e;n;e;e;n;e;n;n;w;w;n;n;n;n};
 
 #list botmobs clear;
 #list botmobs add {{{long} {An ugly and disgusting Smurf-Eater} {target} {eater}}};
-#list botmobs add {{{long} {Smurfette} {target} {smurf}}};
+#list botmobs add {{{long} {Smurfette} {target} {smurfette}}};
+#list botmobs add {{{long} {ClockWork the Robo-Smurf} {target} {clockwork}}};
 #list botmobs add {{{long} {%* Smurf} {target} {smurf}}};
 #list botmobs add {{{long} {A very large rat%*} {target} {rat}}};
 #list botmobs add {{{long} {A large furry spider%*} {target} {spider}}};
@@ -20,10 +24,34 @@
 #list botmobs add {{{long} {Gargamel%*} {target} {gargamel}}};
 #list botmobs add {{{long} {A cute and fuzzy Squirrel} {target} {squirrel}}};
 
-
 #act {-M-_Papa Smurf <?>} {mission ask};
 #act {-M-_Papa Smurf <!>} {mission return};
 #act {-M-_Papa Smurf <.>} {#nop};
+
+#NOP -- Smurfs charge you and the fear can make you panic, then your legs run you out a random exit.;
+#NOP -- The bot pauses on the panic so the room it lands in isn't taken as its next step.;
+#NOP -- It walks back the way it ran and carries on, so the smurf that charged is fought again.;
+#action {^Your wit is sharp, but not sharp enough, you panic!$} {
+    #var smurf_panic 1;
+    .pause;
+} {2};
+
+#NOP -- Only one action fires per line, so this one moves the map itself (maphelper has the same line).;
+#action {^Your legs run away with you %w.$} {
+    .followMapMove %1;
+    #if {"$smurf_panic" == "1"} {
+        #var smurf_panic 0;
+        #var smurf_back @oppositeDir{%1};
+        #if {"$smurf_back" != ""} {
+            #delay {smurf_back} {
+                $smurf_back;
+                #delay {smurf_resume} {..} {2};
+            } {1};
+        } {
+            #echo {<faa>Smurfland: ran %1 in a panic and there is no way back, the bot stays paused.<088>};
+        };
+    };
+} {2};
 
 #class {bot} {close}
 #read common/bot/generic.tin;

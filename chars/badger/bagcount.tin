@@ -79,13 +79,25 @@
         .bag1_nobags;
         #return;
     };
-    #NOP -- The satchel answers to bag too, and only takes food and zodiac souls. Dropped and picked up again it;
-    #NOP -- is bag 1, so bag_first 2 makes bag1, bag2 and the rest start after it (common/aliases.tin reads it too);
+    #NOP -- The satchel answers to bag too, and only takes food and zodiac souls.;
+    #NOP -- Dropped and picked up again it is bag 1, so bag_first 2 makes bag1, bag2 and the rest start after it.;
+    #NOP -- common/aliases.tin reads bag_first too.;
+    #NOP -- Never while a bot is moving. Its next steps are already sent, so the get ran in the next room once.;
+    #NOP -- The satchel was left behind that time. The order from the last count is kept then.;
     #if {$bagc[satchel]} {
-        #send {drop satchel};
-        #send {get satchel};
-        #send {keep satchel};
-        #var bag_first 2;
+        #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+            #if {"$bag_first" != "2"} {
+                #var bag_first 2;
+            };
+        } {
+            #map get roomvnum bagc_sat_room;
+            #var bagc_sat_wait 1;
+            #send {drop satchel};
+            #send {get satchel};
+            #send {keep satchel};
+            #var bag_first 2;
+            #delay {bagc_sat} {.bagc_sat_check} {4};
+        };
     } {
         #var bag_first 1;
     };
@@ -151,6 +163,35 @@
     #delay {bagc_fixing} {#unvar bagc_fixing} {60};
     #echo {<ceb>Bag count:<088> the satchel isn't bag 1, counting again to put it back on top.};
     bagcount quiet;
+};
+
+#NOP -- The satchel was dropped to put it on top. Once it is kept again the check below stands down.;
+#NOP -- Only one action fires per line, so this one goes first and hands the line to keep guard too;
+#action {^You keep Celestial Satchel of Balance.$} {
+    #var bagc_sat_wait 0;
+    #if {"$kg[on]" == "1"} {
+        .kg_add {Celestial Satchel of Balance};
+    };
+} {7};
+
+#NOP -- Not kept 4 seconds after the drop: the get missed it. Pause any bot, walk back to where it fell and pick it up;
+#alias {.bagc_sat_check} {
+    #if {"$bagc_sat_wait" != "1"} {
+        #return;
+    };
+    #var bagc_sat_wait 0;
+    #echo {<faa>Bag count:<088> the satchel was dropped and not picked up, going back to room $bagc_sat_room for it.};
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        .pause;
+    };
+    #map get roomvnum bagc_sat_here;
+    #if {"$bagc_sat_here" != "$bagc_sat_room"} {
+        .swalk_back $bagc_sat_room;
+    };
+    #delay {bagc_sat_get} {
+        #send {get satchel};
+        #send {keep satchel};
+    } {10};
 };
 
 #class {bagcount} {close};

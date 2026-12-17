@@ -1,21 +1,6 @@
 #class {player_actions} {kill};
 #class {player_actions} {open};
 
-#NOP -- tacos;
-#action {The melting cheese finally evaporates from Badger.} {
-    #if {!$idle_flag} {
-        wield rod;
-        wield shard;
-    };
-} {1};
-
-#nop slippery that none of your armor seems to want to stay on!;
-#action {The guacamole coating Badger finally oozes off.} {
-    #if {!$idle_flag} {
-        wear all;
-    };
-} {1};
-
 #NOP -- Immort immediately on seeing inductor since i'm usually idle/iaw;
 #nop #act {^-M-_A Colossal Inductor} {(immortality} {1};
 
@@ -49,6 +34,11 @@
             };
         };
         #else {
+            #NOP -- A corpse burst (_sat_burst_tick, heartbeat.tin) is already lowering sat.;
+            #NOP -- Charges that came back during the burst are saved for later.;
+            #if {"$sat_burst[on]" == "1"} {
+                #return;
+            };
             #if {$tmp_explosive_release == 0} {
                 #var tmp_explosive_release 1;
                 cast explosive release;
@@ -87,5 +77,57 @@
 
 #ticker {pipe} {#if {$pipe && !$idle_flag} {smoke pipe}} {63};
 #ticker {pipe2} {#if {$pipe && !$idle_flag} {smoke pipe}} {75};
+
+#NOP -- The lucanus strategy (push diamond and push symbol, common/strategy.tin) goes on by itself when you put on the Amulet or the Ring of Lucanus.;
+#NOP -- It goes off again when neither is worn, if it went on this way.;
+#if {&{lucanus_worn} == 0} {
+    #var lucanus_worn {};
+};
+#NOP -- The game writes the piece in lowercase (You wear the amulet of lucanus.), %i matches either case;
+#action {%iYou {wear|put on|are now wearing} %*{amulet|ring} of lucanus} {
+    #format luc_wp {%l} {%3};
+    #var lucanus_worn[$luc_wp] 1;
+    #var lucanus_$luc_wp 1;
+    #NOP -- Saved lists come back without their index, so it is set before the find;
+    #list strategyActive indexate name;
+    #list strategyActive find lucanus luc_si;
+    #if {!$luc_si} {
+        strategy lucanus;
+        #var lucanus_strat_auto 1;
+    };
+} {2};
+#action {%iYou {remove|take off|stop wearing} %*{amulet|ring} of lucanus} {
+    #format luc_wp {%l} {%3};
+    #var lucanus_worn[$luc_wp] 0;
+    #if {"$lucanus_worn[amulet]" != "1" && "$lucanus_worn[ring]" != "1" && "$lucanus_strat_auto" == "1"} {
+        #var lucanus_strat_auto 0;
+        #NOP -- Saved lists come back without their index, so it is set before the find;
+        #list strategyActive indexate name;
+        #list strategyActive find lucanus luc_si;
+        #if {$luc_si} {
+            strategy lucanus;
+        };
+    };
+} {2};
+
+#NOP -- A piece already on when you log in never shows a wear line, so the inventory listing turns it on too.;
+#NOP -- Called by the inventory line action in keepguard.tin, with the line after its count;
+#alias {.luc_worn_line} {
+    #regex {%0} {%i{amulet|ring} of lucanus%*(worn} {
+        #format luc_wp {%l} {&1};
+        #var lucanus_worn[$luc_wp] 1;
+        #var lucanus_$luc_wp 1;
+        #NOP -- The strategy is checked on every worn line, not only the first one.;
+        #NOP -- After a lost connection the worn flag is still set, but the strategy can be off (saved every 10 minutes).;
+        #NOP -- A strategy that is already on counts as turned on by the piece, so it goes off once no piece is worn.;
+        #NOP -- Saved lists come back without their index, so it is set before the find;
+        #list strategyActive indexate name;
+        #list strategyActive find lucanus luc_si;
+        #if {!$luc_si} {
+            strategy lucanus;
+        };
+        #var lucanus_strat_auto 1;
+    };
+};
 
 #class {player_actions} {close};

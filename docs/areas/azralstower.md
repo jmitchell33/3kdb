@@ -1,0 +1,13 @@
+# Azral's Tower
+
+**Fantasy**, mob class 30k to 32k
+
+- **Creator:** Kohl
+- **Rooms:** 2
+- **Getting there:** portal, 12w, leave, 6w, 6n, enter
+- **Getting back:** leave, 5n, 3w, portal
+- **Note:** Only two rooms: the entrance, where the lock on the door has been forced, and the top of the tower. The Ghost of Azral haunts the top room, which is cluttered with books and scrolls. A book open on a round table shows the word Imyxx or Inyxx (the Inyxx marble is in the Black Pyramid). The ghost drops nothing and carries no gold.
+- **Bot mobs:** The Ghost of Azral
+- **Bots:** azralstower
+
+[All areas](../areas.md)

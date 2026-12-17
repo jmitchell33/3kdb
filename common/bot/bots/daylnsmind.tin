@@ -1,0 +1,97 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Dayln's Mind};
+#var check_room 0;
+
+#var bot_message_1 '----  DAYLN'S MIND STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the entrance and begins the journey, which drops you in any room of the outer ring.;
+#NOP -- Each ring room but the dome has one misspelled word and no way on.;
+#NOP -- fix <word> calls up a Typo Foot Soldier, and once it is dead the exits open.;
+#NOP -- The words don't change, the mountain peak's is in its search message.;
+#NOP -- .dmStart finds the room the journey began in and adds the walk once round the ring, fixing each room, then on to the dome.;
+#NOP -- The dome's crack leads to the foggy loop and Dalyn's cabin, its vortex out to the center of Chaos.;
+#NOP -- The vortex is already the last step, so the bot doesn't see its path end before the walk is added in front of it.;
+#var {bot[path]} {begin;.dmStart;vortex};
+
+#NOP -- The ring in walking order: a word from the room name, the typo (- for none), the way to the next room and its map room.;
+#list dm_ring_name create {Classroom;raging storm;hay field;Black Void;smokey forest;Mountain Peak;dining room;Battlefield;Snow Storm;dessert;Viewing Stand;Dome of;moonlit forest;Fish};
+#list dm_ring_fix create {grammer;you're;it's;won;an;definately;there;then;were;dessert;too;-;its;where};
+#list dm_ring_go create {e;e;se;s;s;sw;w;w;w;n;n;n;n;e};
+#list dm_ring_vnum create {41545;41546;41547;41548;41549;41550;41551;41552;41553;41554;41555;41556;41558;41544};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Typo Foot Soldier} {target} {soldier}}};
+#list botmobs add {{{long} {Typo Guardian} {target} {guardian}}};
+#list botmobs add {{{long} {Humanoid Shaped Mass of Mental Energy} {target} {guardian}}};
+#list botmobs add {{{long} {Dalyn, The High Wizard of Typos} {target} {dalyn}}};
+
+#NOP -- .dmFix <word>: fixes the room's typo, then lets the bot look again so it kills the soldier before moving on.;
+#alias {.dmFix}
+{
+    .pause;
+    fix %1;
+    #delay {dm_fix} {..} {2};
+};
+
+#NOP -- The room line comes a moment after begin, so the ring is read a second later.;
+#alias {.dmStart}
+{
+    .pause;
+    #delay {dm_fix} {.dmRoute} {1.5};
+};
+
+#alias {.dmRoute}
+{
+    #var dm_at 0;
+    #loop 1 14 dm_i
+    {
+        #if {$dm_at == 0}
+        {
+            #regex {$room_short} {%i$dm_ring_name[$dm_i]} {#var dm_at $dm_i};
+        };
+    };
+    #if {$dm_at == 0}
+    {
+        #echo {<faa>Dayln's Mind: the room the journey began in isn't on the ring, stopping.<088>};
+        .stop;
+        #return;
+    };
+    #NOP -- The map always follows begin to the classroom, so it is put in the room the journey really began in.;
+    #map goto {$dm_ring_vnum[$dm_at]};
+    #var dm_pos 3;
+    #var dm_j $dm_at;
+    #loop 1 14 dm_k
+    {
+        #if {"$dm_ring_fix[$dm_j]" != "-"}
+        {
+            .dmAdd {.dmFix $dm_ring_fix[$dm_j]};
+        };
+        .dmAdd {$dm_ring_go[$dm_j]};
+        #math dm_j {$dm_j % 14 + 1};
+    };
+    #while {$dm_j != 12}
+    {
+        .dmAdd {$dm_ring_go[$dm_j]};
+        #math dm_j {$dm_j % 14 + 1};
+    };
+    #foreach {crack;n;e;se;enter;out;sw;w;n;crack} {dm_step}
+    {
+        .dmAdd {$dm_step};
+    };
+    #delay {dm_fix} {..} {1};
+};
+
+#NOP -- .dmAdd <step>: puts the step in front of the closing vortex, after the ones added before it.;
+#alias {.dmAdd}
+{
+    #list bot[steps] insert {$dm_pos} {%1};
+    #math dm_pos {$dm_pos + 1};
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

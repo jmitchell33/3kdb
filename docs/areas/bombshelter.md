@@ -1,0 +1,14 @@
+# Bomb Shelter
+
+**Science**, mob class 2k to 24k
+
+- **Creator:** Flaxen
+- **Align:** Good - 2 Evil - 1
+- **Rewards:** Quest - #1 Marbles
+- **Rooms:** 5
+- **Getting there:** enter, u, 4n, d, 12n, 2w, open door, enter
+- **Getting back:** exit, 2e, 12s, u, 4s, d, out
+- **Note:** A starving family hides in the shelter. The desperate mother keeps you away from the washroom door until she is killed, and a boy wanders the rooms. The washroom is locked from the inside (a note on the body in the kitchen says Timothy locked himself in), and no key was found.
+- **Bots:** `bombshelter`
+
+[All areas](../areas.md)

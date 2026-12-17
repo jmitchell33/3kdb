@@ -1,0 +1,11 @@
+# Longshadow Camp
+
+**Fantasy**, mob class 375k to 4M
+
+- **Creator:** Andeddu
+- **Rooms:** 12
+- **Getting there:** portal, 12n, leave, 5n, 4e, enter
+- **Getting back:** leave, 4w, 5s, enter, 12s, portal
+- **Note:** There are aggressive enemies in this area, but they do not appear to follow you. To access the Longshadow Battleground, you must first visit the Captain, 'say hello, say battle', then visit the Archers, 'say hello, say battle', and finally visit the Mage, 'say hello, say battle'.
+
+[All areas](../areas.md)

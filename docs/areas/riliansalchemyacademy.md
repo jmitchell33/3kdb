@@ -1,0 +1,15 @@
+# Rilian's Alchemy Academy
+
+**Fantasy**, mob class 3k to ?
+
+- **Creator:** Kohl
+- **Align:** Neutral
+- **Rewards:** Quest - #1 Marbles
+- **Rooms:** 12
+- **Getting there:** portal, 7w, 3s, e, n
+- **Getting back:** s, w, 3n, 7e, portal
+- **Note:** A small area of 12 rooms on two floors, listed in the game's area list as Alchemy School. Apprentices, a journeyman, the cook and the maid are spread through the rooms, and Rilian, the Master Alchemist is usually in the classroom. His corpse has a small silver key that opens the box in his private chamber upstairs (unlock box, open box). The box holds the Philosopher's Stone, and transmute stone turns it into the Mercury Marble. The key jams in the lock once used.
+- **Bot mobs:** An Apprentice, A Journeyman, Rilian, the Master Alchemist, The Cook, The Maid
+- **Bots:** rilians
+
+[All areas](../areas.md)

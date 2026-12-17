@@ -103,6 +103,7 @@
 
 #alias {.bid_rows_on} {
     #var bid[reading] 1;
+    #var bid[rows] {%1};
     #class {bident_rows} {kill};
     #class {bident_rows} {open};
     #if {"%1" == "plain"} {
@@ -125,6 +126,17 @@
         .bid_inv_cont {%%1};
     } {8};
     #class {bident_rows} {close};
+};
+
+#NOP -- keepguard.tin's inventory row action wins every row line, one action per line, so it hands them here.;
+#NOP -- Both readers below look for the star of a kept item themselves.;
+#alias {.bid_row} {
+    #var bid_rowline {%1};
+    #if {"$bid[rows]" == "plain"} {
+        .bid_inv_line {$bid_rowline};
+    } {
+        .bid_inv_shopline {$bid_rowline};
+    };
 };
 
 #alias {.bid_inv_kept} {
@@ -206,6 +218,8 @@
     #replace result {[%*]} {};
     #replace result {<%*>} {};
     #format result {%l} {$result};
+    #NOP -- A name that wrapped onto a second line has a run of spaces where the lines were joined;
+    #replace result {{ {2,}}} { };
     #regex {$result} {{^(?:a|an|the) (.*)$}} {
         #var result {&2};
     };
@@ -242,7 +256,8 @@
         #var bid_w {@bid_word{$bid_clean}};
         #var bid_q $bid_inv[$bid_i][qty];
         #var bid_skip 0;
-        #if {$bid_inv[$bid_i][kept] || "$bid_clean" == "%*coffin%*" || "$bid_clean" == "%*coins%*"} {
+        #NOP -- Corpses and remains can't be identified, every try only fails;
+        #if {$bid_inv[$bid_i][kept] || "$bid_clean" == "%*coffin%*" || "$bid_clean" == "%*coins%*" || "$bid_clean" == "%*corpse%*" || "$bid_clean" == "%*remains%*"} {
             #var bid_skip 1;
         };
         #if {&bid_known[$bid_clean]} {
@@ -270,6 +285,8 @@
         };
     };
     #var bid[total] &bid_todo[];
+    #var bid_nothing {};
+    #var bid_nofull {};
     #var bid[done] 0;
     #var bid[cursed] 0;
     #var bid_cursed {};
@@ -307,11 +324,21 @@
         #return;
     };
     #math bid[i] {$bid[i] + 1};
+    #NOP -- Once the game says there is nothing to identify about a name (weapons), its other copies are skipped;
+    #while {$bid[i] <= &bid_todo[] && &bid_nothing[$bid_todo[$bid[i]][name]]} {
+        #math bid[missed] {$bid[missed] + 1};
+        #math bid[i] {$bid[i] + 1};
+    };
     #if {$bid[i] > &bid_todo[]} {
         .bid_ident_end;
         #return;
     };
-    #var bid[try] target;
+    #NOP -- A name the game didn't know for an earlier copy goes straight to the last word for the rest;
+    #if {&bid_nofull[$bid_todo[$bid[i]][name]]} {
+        #var bid[try] fallback;
+    } {
+        #var bid[try] target;
+    };
     .bid_cast;
 };
 
@@ -386,6 +413,7 @@
     } {5};
     #action {^There is nothing to identify about %*} {
         #var {bid_known[$bid_todo[$bid[i]][name]]} {1};
+        #var {bid_nothing[$bid_todo[$bid[i]][name]]} {1};
         #var bid[answer] ok;
         #delay {bid_wait} {.bid_answer} {0.3};
     } {4};
@@ -414,6 +442,7 @@
             #var {bid_known[$bid_todo[$bid[i]][name]]} {1};
             #math bid[done] {$bid[done] + 1};
         } {
+            #var {bid_nofull[$bid_todo[$bid[i]][name]]} {1};
             #var bid[try] fallback;
             .bid_cast;
             #return;
@@ -421,6 +450,10 @@
     };
     #else {
         #math bid[missed] {$bid[missed] + 1};
+        #NOP -- Neither the name nor its last word was found, so the other copies of that name are skipped too;
+        #if {"$bid[answer]" == "missing"} {
+            #var {bid_nothing[$bid_todo[$bid[i]][name]]} {1};
+        };
     };
     .bid_ident_next;
 };
@@ -1046,6 +1079,8 @@
         .bsell_row {%%0};
     } {8};
     #class {bident_shop} {close};
+    #NOP -- keepguard.tin's inventory row action wins the shop rows too, and hands them to .bsell_handrow while this is set;
+    #var bsell[reading] 1;
     #NOP -- sent past the i alias. It clears the freezer and cooler flags and waits for your inventory lines to set;
     #NOP -- them back, but a shop lists them as sell rows, so after a shop run the morgue check thought you had neither;
     #send {i};
@@ -1064,8 +1099,17 @@
     };
 };
 
+#NOP -- A shop list row from keepguard.tin's row action, the kept star is read by .bsell_row;
+#alias {.bsell_handrow} {
+    #var bsell_hline {%1};
+    #regex {$bsell_hline} {{^[0-9]+ +: .*? +(keeping|[0-9]+) *$}} {
+        .bsell_row {$bsell_hline};
+    };
+};
+
 #alias {.bsell_read} {
     #class {bident_shop} {kill};
+    #var bsell[reading] 0;
     #var gid[state] idle;
     #if {&bsell_rows[] == 0} {
         .bid_echo {<faa>no price list at $bsell[shop], skipping it.<088>};

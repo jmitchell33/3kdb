@@ -41,8 +41,9 @@
 #NOP -- We don't want to track a KB on certain killers, like the mob we're fighting;
 #alias _killerCheckIgnore {
     #format tmpName {%l} $deathReport[mob_killer];
-    #NOP -- The target is often cleared by the time the killing blow line arrives, and an empty pattern matches everything;
-    #if {"$enemy[target]" != ""} {
+    #NOP -- The target is often cleared by the time the killing blow line arrives, and an empty pattern matches everything.;
+    #NOP -- Right after a polymorph other (the polymorph strategy) the mobs kill each other on purpose, so those count;
+    #if {"$enemy[target]" != "" && "$pmo[on]" != "1"} {
         #regex {$tmpName} {$enemy[target]} {#var fakeKill 1};
     };
 };
@@ -134,7 +135,8 @@
     };
 };
     #if $bot[active] {
-        #delay {bot_registered_kill} {#showme {----- BOT REGISTERED KILL -----}} {0.1};
+        #NOP -- Nothing is printed here. A line printed while the hpbar is still coming in splits it and the hpbar gag misses it.;
+        #delay {bot_registered_kill} {.botRegisteredKill} {0.1};
         #NOP #local lastItem &deathSummary[];
         #NOP #foreach *deathSummary[$lastItem][] key {
         #NOP     #if {"$deathSummary[$lastItem][$key]" > 0} {
@@ -148,6 +150,13 @@
     #NOP -- Using last round + 1 tends to be more accurate than mip[round] since it captures blicks and;
     #NOP -- instances that the mip data comes through with an update upon death to set the round to 0;
     #math deathReport[mob_rounds_to_kill] {$mip[last_round] + 1}; 
+    #NOP -- Rounds from before the mob broke off the fight and came back (.roundCarry, modules/mip/stats.tin);
+    #if {"$deathReport[mob_killed]" != "" && "$round_carry[name]" != ""} {
+        #regex {$round_carry[name]} {^$deathReport[mob_killed]} {
+            #math deathReport[mob_rounds_to_kill] {$deathReport[mob_rounds_to_kill] + $round_carry[base]};
+            #var round_carry {};
+        };
+    };
     #var deathReport[damage_dealt] 0;
     #var deathReport[corpses_used] $mob[corpses_used];
     #var deathReport[summons_killed] $mob[summons_killed];
@@ -570,6 +579,20 @@
         .lw_crystal_hold;
         #NOP -- Halo: the halo-belt bot keeps a gun to throw through the window (common/areas/halo.tin);
         .halo_gun_hold;
+        #NOP -- Serinth 2.0: get and keep a Lucanus piece before any action bags it (common/areas/lucanus.tin);
+        .luc_hold;
+        #NOP -- Serinth 2.0: the Runesword's runes and the Rune sword, with ser_rune_keep on (common/areas/serinth.tin);
+        .ser_rune_hold;
+        #NOP -- Mount Knivur: the door keys and a digging pick for the mountknivur bot (common/areas/knivur.tin);
+        .knivur_hold;
+        #NOP -- Elemental Planes: the jars for the altars, while the elementalplanes bot runs (common/areas/elementalplanes.tin);
+        .ep_hold;
+        #NOP -- Warhammer 40,000: the security card from Commissar Hevok, for the gunship vault (common/areas/warhammer.tin);
+        .wh_hold;
+        #NOP -- Death Taco: each ingredient off its corpse, while the deathtaco bot runs (common/areas/deathtaco.tin);
+        .dt_hold;
+        #NOP -- Otyugh Cave: a Phish head, eaten to bounce up into the hole on the way out (common/areas/otyughcave.tin);
+        .oty_hold;
         #if {&corpseActions[] > 0} {
             #undelay {corpse_trig_delay};
             #var corpseTrigDelayed 0;
@@ -581,9 +604,10 @@
 #NOP -- .corpse_trig_from <n>: run the list from action n, stopping at the next delay;
 #alias {.corpse_trig_from} {
     #var corpseTrigNext 0;
-    #NOP -- The thief's own corpse: your things come back now, bagging comes back 20 seconds later (actions.tin);
-    #if {&{thief_hold} && &{thief_full} && %1 == 1} {
-        #if {"$deathReport[mob_killed]" == "$thief_full"} {
+    #NOP -- The thief's own corpse: your things come back now, bagging comes back 20 seconds later (actions.tin).;
+    #NOP -- A thief no line named is the mob you were fighting, so the first corpse ends it;
+    #if {&{thief_hold} && %1 == 1} {
+        #if {!&{thief_full} || "$deathReport[mob_killed]" == "$thief_full"} {
             #delay {thief_hold} {.thief_done} {20};
         };
     };

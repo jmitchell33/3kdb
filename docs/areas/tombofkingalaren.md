@@ -1,0 +1,12 @@
+# Tomb of King Alaren
+
+**Fantasy**, mob class 55k to 1.6M
+
+- **Creator:** Druss
+- **Rooms:** 52
+- **Getting there:** portal, 15e, leave, 4e, 3n, path, 2n, 3w, 3n
+- **Getting back:** 3s, 3e, 2s, path, 3e, 2ne, 2e, portal
+- **Note:** Prior to visiting this area, it is advised that you locate a pickaxe or a crowbar in order to gain access to a few rooms. Crowbar can be located in the OJ Cow area within Chaos. Once inside the tomb, travel 'd, smash through wall' (continue to 'smash through wall' until it crumbles and you can proceed east). The Large Clunky Crowbar is carried by the second story thief on OJ Cow's balcony. With it, break down wall opens the walled chambers of the Champion (Harakir), the High Priestess (Mircarla) and the Vizier (Sumaren), and push lid wakes each of them. Harakir's gaze keeps you from leaving until he is dead. Pull ring in the silent chamber leads down the stairway, and push gates opens the passage to the Hall of the King. Arovian honor guards wander the silent chambers in pairs and block your way out until they are killed. Smashing the jars in the antechamber drops you in a stone room with no exits.
+- **Bots:** `tombofkingalaren`
+
+[All areas](../areas.md)

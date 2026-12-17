@@ -639,52 +639,101 @@
     };
 };
 
-#NOP -- Sets shelter_want[sat] and shelter_want[sp] for this heartbeat;
-#NOP -- Sat order: explosive release while it has charges, then a corpse (spell tap on corpse and corpse blast,;
-#NOP -- like the guild heartbeat does over 89), then the shelter. The shelter still goes when there's no corpse,;
-#NOP -- a corpse didn't bring sat down within sat_corpse_wait seconds, or sat reaches sat_corpse_max;
-#var sat_corpse_wait 30;
-#var sat_corpse_max 95;
-#var sat_corpse[at] 0;
-#var sat_corpse[sat] 0;
+#NOP -- Sets shelter_want[sat] and shelter_want[sp] for this heartbeat.;
+#NOP -- Sat order: explosive release while it has charges, then stored corpses, then the shelter.;
+#NOP -- Every corpse is spell tapped at the kill before it is stored, so a stored one is only good for corpse blast, which lowers sat.;
+#NOP -- Once sat reaches the shelter point a burst starts: one corpse is blasted at a time.;
+#NOP -- The next one goes once the prompt shows what the last did, until sat is down to sat_corpse_target.;
+#NOP -- Nothing shows a stored corpse's size, so the burst goes by how far sat really drops.;
+#NOP -- A big corpse simply needs fewer blasts than a small one.;
+#NOP -- The shelter goes only when there's no corpse left or sat still reaches sat_corpse_max.;
+#NOP -- Explosive release charges that come back during a burst are saved, the burst still finishes with corpses.;
+#var sat_corpse_target 50;
+#var sat_corpse_max 99;
+#NOP -- Seconds after a cast for the prompt to show the new sat before the next corpse is used;
+#var sat_corpse_wait 4;
+#var sat_burst {{on}{0}{at}{0}{from}{0}{before}{0}{n}{0}};
 #alias {_shelter_check_want}
 {
     #var shelter_want[sat] 0;
-    #if {"$secure_shelter_switch" == "1" && $my[gp1][current] > 78 && "$my[super][current]" == "0"}
+    #format {sat_corpse_n} {%d} {$corpses[total]};
+    #if {"$sat_burst[on]" == "1"}
     {
-        #format {sat_corpse_now} {%T};
-        #math {sat_corpse_age} {$sat_corpse_now - $sat_corpse[at]};
+        _sat_burst_tick;
+    };
+    #elseif {"$secure_shelter_switch" == "1" && $my[gp1][current] > 78 && "$my[super][current]" == "0"}
+    {
         #NOP -- unset corpses[total] (corpse manager not loaded) counts as none;
-        #format {sat_corpse_n} {%d} {$corpses[total]};
-        #NOP -- 10 seconds after a corpse sat should be lower than when it was used, or the corpse didn't work;
-        #var sat_corpse_failed 0;
-        #if {$sat_corpse_age >= 10 && $sat_corpse_age < $sat_corpse_wait && $my[gp1][current] >= $sat_corpse[sat]}
-        {
-            #var sat_corpse_failed 1;
-        };
-        #if {$my[gp1][current] >= $sat_corpse_max}
+        #if {$my[gp1][current] >= $sat_corpse_max || $sat_corpse_n == 0}
         {
             #var shelter_want[sat] 1;
         };
-        #elseif {"$corpse_toggle" == "0" || $sat_corpse_age < 10}
+        #elseif {"$corpse_toggle" != "0"}
         {
-            #NOP -- a corpse is being used or was just used, see if it lowers sat first;
+            #var sat_burst[on] 1;
+            #var sat_burst[from] $my[gp1][current];
+            #var sat_burst[n] 0;
+            #echo {<ffa>Sat $my[gp1][current]: no explosive release left, blasting corpses down to $sat_corpse_target ($sat_corpse_n stored) before any shelter.<088>};
+            _sat_burst_blast;
         };
-        #elseif {$sat_corpse_n > 0 && !$sat_corpse_failed}
-        {
-            #var sat_corpse[at] $sat_corpse_now;
-            #var sat_corpse[sat] $my[gp1][current];
-            #echo {<ffa>Sat $my[gp1][current]: no explosive release left, using a corpse before the shelter.<088>};
-            #var corpse_toggle 0;
-            corpse_select;
-            #delay {sat_corpse_use} {cast spell tap on corpse;cast corpse blast;slab all;wrap all;#var corpse_toggle 1;i} {4};
-        };
-        #elseif {$sat_corpse_n == 0 || $sat_corpse_failed}
+    };
+    _sp_shelter_check;
+};
+
+#NOP -- One corpse out of storage and blasted, the cast goes once it is on the ground;
+#alias {_sat_burst_blast}
+{
+    #format {sat_burst[at]} {%T};
+    #var sat_burst[before] $my[gp1][current];
+    #math sat_burst[n] {$sat_burst[n] + 1};
+    #var corpse_toggle 0;
+    corpse_select;
+    #delay {sat_corpse_use} {cast corpse blast;slab all;wrap all;#var corpse_toggle 1;i} {4};
+};
+
+#NOP -- Each heartbeat of a burst: wait for the cast and the prompt after it, then blast again or stop;
+#alias {_sat_burst_tick}
+{
+    #if {"$corpse_toggle" == "0"}
+    {
+        #return;
+    };
+    #format {sat_burst_now} {%T};
+    #math {sat_burst_age} {$sat_burst_now - $sat_burst[at]};
+    #if {$sat_burst_age < 4 + $sat_corpse_wait}
+    {
+        #return;
+    };
+    #var sat_burst_stop {};
+    #if {"$secure_shelter_switch" != "1"}
+    {
+        #var sat_burst_stop {shelter switched off};
+    };
+    #elseif {$my[gp1][current] <= $sat_corpse_target}
+    {
+        #var sat_burst_stop {down to target};
+    };
+
+    #elseif {$my[gp1][current] >= $sat_corpse_max}
+    {
+        #var sat_burst_stop {still rising, sheltering};
+        #var shelter_want[sat] 1;
+    };
+    #elseif {$sat_corpse_n == 0}
+    {
+        #var sat_burst_stop {no corpse left};
+        #if {$my[gp1][current] > 78}
         {
             #var shelter_want[sat] 1;
         };
     };
-    _sp_shelter_check;
+    #if {"$sat_burst_stop" != ""}
+    {
+        #var sat_burst[on] 0;
+        #echo {<ffa>Sat $sat_burst[from] -> $my[gp1][current] with $sat_burst[n] corpses ($sat_burst_stop, $sat_corpse_n left).<088>};
+        #return;
+    };
+    _sat_burst_blast;
 };
 
 #NOP -- Cast secure shelter for whatever shelter_want asks for;
@@ -1088,7 +1137,117 @@
     {
         #var bbox[hold] {in a centipede bot};
     };
+    #NOP -- No trips at all during the Lucanus bot (no donating or selling). The Serinth 2.0 bot goes on them;
+    #elseif {@bbox_lucanus{}}
+    {
+        #var bbox[hold] {in the Lucanus bot};
+    };
+    #NOP -- The Serinth bots mark the parts you can't walk out of (Sopem, the tower past the energy field);
+    #elseif {("$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2") && "$s2_notrip" == "1"}
+    {
+        #var bbox[hold] {in a part of Serinth you can't walk out of};
+    };
+    #NOP -- On a ride (ferry, shuttle, boat) or in a bot room marked as no way out, see @bot_notrip in common/bot/bot_logic.tin;
+    #elseif {@bot_notrip{}}
+    {
+        #var bbox[hold] {on a ride or where the bot can't be left};
+    };
 };
+
+#NOP -- @bbox_serinth_user_paused{}: 1 when you paused the Lucanus or Serinth 2.0 bot yourself (.pause), not one of its own holds;
+#function {bbox_serinth_user_paused} {
+    #var result 0;
+    #if {"$bot[alias]" == "lucanus" && "$lucb[upause]" == "1" && "$bot[autopause]" != "1"} {
+        #var result 1;
+    };
+    #if {"$bot[alias]" == "serinth2" && "$bot[paused]" == "1" && "$bot[autopause]" != "1"} {
+        #var result 1;
+    };
+    #NOP -- Walking back after a Byrontic throw: the walk back starts the bot again, not the regen;
+    #if {"$bot[alias]" == "lucanus" && "$lucb[state]" == "fling"} {
+        #var result 1;
+    };
+    #if {"$bot[alias]" == "serinth2" && ("$s2_fling_on" == "1" || "$s2_fling_wait" == "1")} {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_serinth_fling{}: 1 while a Serinth bot walks back after a Byrontic throw;
+#function {bbox_serinth_fling} {
+    #var result 0;
+    #if {"$bot[alias]" == "lucanus" && "$lucb[state]" == "fling"} {
+        #var result 1;
+    };
+    #if {"$bot[alias]" == "serinth2" && ("$s2_fling_on" == "1" || "$s2_fling_wait" == "1")} {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_lucanus{}: 1 while the Lucanus bot runs, the one bot with no trips at all;
+#function {bbox_lucanus}
+{
+    #var result 0;
+    #if {"$bot[alias]" == "lucanus"}
+    {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_big_serinth{}: 1 while the Lucanus or Serinth 2.0 bot runs. No morgue trips then (@bbox_no_morgue), and polymorph and the MC rest treat them alike;
+#function {bbox_big_serinth}
+{
+    #var result 0;
+    #regex {$bot[alias]} {^{lucanus|serinth2}$}
+    {
+        #var result 1;
+    };
+};
+
+
+#NOP -- .bser_check: full bags in the Serinth bots.;
+#NOP -- bagsearch looks in the bags and the deep pocket for Lucanus pieces and the Runesword's ancient runes and Rune sword.;
+#NOP -- Clean ones go to the shops, anything found stays put.;
+#if {&{bser_chk} == 0}
+{
+    #var bser_chk {{state}{idle}{at}{0}};
+};
+#alias {.bser_check}
+{
+    #format {bser_chk[at]} {%T};
+    #var bser_chk[state] running;
+    #echo {<ceb>Full bags:<088> looking for Lucanus pieces and runes before anything is sold.};
+    #var bser_chk[n] 0;
+    #var bs_then {.bser_check_done};
+    #NOP -- The braces make it one PCRE group, so any of the three names counts;
+    bagsearch {of lucanus|ancient rune|rune sword};
+};
+
+#alias {.bser_check_done}
+{
+    #math bser_chk[n] {$bser_chk[n] + $bs_found};
+    #format {bser_chk[at]} {%T};
+    #if {$bser_chk[n] > 0}
+    {
+        #var bser_chk[state] found;
+        #echo {<faa>Full bags: a Lucanus piece or rune is in a bag or the pocket (see above). Nothing is sold or boxed, take it out by hand.<088>};
+    };
+    #else
+    {
+        #var bser_chk[state] clean;
+        #echo {<ceb>Full bags:<088> no Lucanus piece or rune in them, selling.};
+    };
+};
+
+#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the Serinth ones and every Zodiac bot;
+#function {bbox_no_morgue}
+{
+    #var result @bbox_big_serinth{};
+    #regex {$bot[alias]} {^czodiacs}
+    {
+        #var result 1;
+    };
+};
+
 
 #NOP -- @bbox_pedes{}: 1 while a centipede bot runs (pedes, big_pedes, swarms). Their mobs leave or come in all at once;
 #function {bbox_pedes}
@@ -1218,8 +1377,20 @@
         {
             #math bbox[bot_step] {$bbox[bot_step] + 1};
             #var bot[step] $bbox[bot_step];
+            .bbox_echo {the map was a room behind, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
+            #return;
         };
-        .bbox_echo {the map was a room behind, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
+        #NOP -- A move that failed in the game (a slip or a fall) still moved the map, so the map is a room ahead.;
+        #NOP -- Going back the way the bot's last step came puts the step back too, so it is sent again on resume.;
+        #math bbox_mc_prev {$bbox[bot_step] - 1};
+        #if {$bbox_mc_prev > 0 && "@oppositeDir{$bot[steps][$bbox_mc_prev]}" == "$bbox_mc_found"}
+        {
+            #var bbox[bot_step] $bbox_mc_prev;
+            #var bot[step] $bbox[bot_step];
+            .bbox_echo {the map was a room ahead, moved it back $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
+            #return;
+        };
+        .bbox_echo {the map was off by a room, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
         #return;
     };
     #var bbox[map_ok] 0;
@@ -1233,6 +1404,16 @@
 #NOP -- arrival. They stop when gid[state] is idle, so it says magebox (or bank) for the whole trip;
 #alias {.bbox_go}
 {
+    #NOP -- A trip that was already waiting when the Lucanus bot started doesn't go either;
+    #if {@bbox_lucanus{}}
+    {
+        .bbox_abort {no trips during the Lucanus bot};
+        #if {"$bot[active]" == "1"}
+        {
+            ..;
+        };
+        #return;
+    };
     #var bbox[state] to_box;
     #map get roomvnum bbox[back];
     #if {"$bbox[kind]" == "bank"}
@@ -1840,6 +2021,27 @@
             #var bbox[want_why] {coins spilled on the floor, you can't carry more};
             #var bbox[want_where] {the bank};
         };
+        #elseif {"$gid[bags_full]" == "1" && @bbox_big_serinth{}}
+        {
+            #NOP -- In the Serinth bots full bags are searched for Lucanus pieces and runes first (.bser_check).;
+            #NOP -- Clean bags are sold, with something found the bags stay as they are;
+            #format bser_now {%T};
+            #if {"$bser_chk[state]" == "clean" && $bser_now - $bser_chk[at] < 120 && ("$bshop_on" == "1" || $bbox[on])}
+            {
+                #var bser_chk[state] idle;
+                #var bbox[want] shop;
+                #var bbox[want_why] {bags are full, no Lucanus piece or rune in them};
+                #var bbox[want_where] {the shops};
+            };
+            #elseif {"$bser_chk[state]" == "found" && $bser_now - $bser_chk[at] < 600}
+            {
+                #NOP -- Found one: nothing is sold or boxed for 10 minutes, then the bags are searched again;
+            };
+            #elseif {"$bser_chk[state]" != "running" || $bser_now - $bser_chk[at] > 120}
+            {
+                .bser_check;
+            };
+        };
         #elseif {"$bshop_on" == "1" && "$gid[bags_full]" == "1"}
         {
             #NOP -- ashopon: full bags are sold at the shops instead (ident sell in ident.tin);
@@ -1872,7 +2074,7 @@
             #var bbox[want_why] {$mshop[why]};
             #var bbox[want_where] {the mage shop};
         };
-        #elseif {"$bmorgue_on" == "1"}
+        #elseif {"$bmorgue_on" == "1" && !@bbox_no_morgue{}}
         {
             .bmorg_full;
             #NOP -- not while the wait after a busy morgue floor is on (morgue.tin);
@@ -1911,10 +2113,18 @@
             {
                 #var bbox[noted] {$bbox[want]};
                 #var bbox[kind] $bbox[want];
-                .bbox_echo {$bbox[want_why] but $bbox[hold], going to $bbox[want_where] once that's over.};
+                #if {@bbox_lucanus{}}
+                {
+                    #NOP -- Nothing waits for the end of this bot. Your next bot starts the trip, or do it by hand;
+                    .bbox_echo {$bbox[want_why], but no trips during the Lucanus bot. Your next bot goes to $bbox[want_where], or start it yourself.};
+                };
+                #else
+                {
+                    .bbox_echo {$bbox[want_why] but $bbox[hold], going to $bbox[want_where] once that's over.};
+                };
                 #var bbox[kind] box;
             };
-            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1"}
+            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1" && !@bbox_no_morgue{}}
             {
                 .bmorg_full;
                 #if {$bmorg[full] && @bmorg_ready{}}
@@ -2125,7 +2335,7 @@
                 #var go_back $bbox[back];
                 go_back;
             };
-            #elseif {"$swalk[state]" != "idle"}
+            #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""}
             {
                 #var bbox[timer] 0;
             };
@@ -2151,9 +2361,9 @@
             {
                 .bbox_back_done;
             };
-            #elseif {"$swalk[state]" != "idle"}
+            #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""}
             {
-                #NOP -- still stepping or fighting a blocker on the way (common/areas/stepwalk.tin);
+                #NOP -- still stepping, fighting a blocker on the way (common/areas/stepwalk.tin) or on a ride;
                 #var bbox[timer] 0;
             };
             #else
@@ -2346,6 +2556,36 @@
     };
 };
 
+#NOP -- The polymorph strategy is on only while the Lucanus, Serinth 2.0 or Zodiac bots run.;
+#NOP -- It is turned off again afterwards only when this turned it on, so turning it on by hand is left alone.;
+#alias {.bpmo_strategy_check} {
+    #list strategyActive indexate name;
+    #list {strategyActive} {find} {polymorph} {bpmo_i};
+    #var bpmo_want 0;
+    #if {@bbox_big_serinth{}} {
+        #var bpmo_want 1;
+    };
+    #elseif {"$bot[active]" == "1"} {
+        #NOP -- Any bot in the Celestial Zodiacs (zodiacs, zodiacs2, the easy and noboss ones, spitering);
+        #map get roomarea bpmo_area;
+        #if {"$bpmo_area" == "Celestial Zodiacs"} {
+            #var bpmo_want 1;
+        };
+    };
+    #if {$bpmo_want} {
+        #if {!$bpmo_i} {
+            strategy polymorph;
+            #var bpmo_auto 1;
+        };
+    };
+    #elseif {"$bpmo_auto" == "1"} {
+        #var bpmo_auto 0;
+        #if {$bpmo_i} {
+            strategy polymorph;
+        };
+    };
+};
+
 #alias {_player_heartbeat} {
     #NOP -- mfset[focus] can change after aliases.tin set mantle_cmd, so keep it in step every tick;
     _mantle_cmd;
@@ -2357,6 +2597,7 @@
         _golem_tank_tick;
         .bbox_tick;
         .brolm_strategy_check;
+        .bpmo_strategy_check;
         #NOP -- at 100 the super reset refills the charges to full and any left over are lost, so spend them;
         #NOP -- all just before (one every heartbeat while the reset is over 95). Until then they stay for the;
         #NOP -- sat over 84 reflex;
@@ -2381,6 +2622,10 @@
                 #var regen_bot_foreign 0;
                 #NOP -- bot_toggle 1 with bot[autopause] cleared: the guild rest had it, then a death or the player paused it;
                 #if {$bot[paused] && ("$bot_toggle" != "1" || ("$bot[autopause]" != "1" && !$shelter_bot_wait)) && "$shelter_pause" == "1"} {#var regen_bot_foreign 1};
+                #NOP -- The Lucanus and Serinth 2.0 bots hold themselves paused in a boss fight: only a .pause you typed is waited on;
+                #if {@bbox_big_serinth{}} {
+                    #var regen_bot_foreign @bbox_serinth_user_paused{};
+                };
                 .pause;
                 #var pausedtoregen 0;
                 _regen_hold;
@@ -2394,10 +2639,12 @@
         #if {$my[mental_cognition] > 97 && "$pausedtoregen" == "0"} {
             #var pausedtoregen 1;
             _regen_release;
+
             #NOP -- while sheltered (or waiting after it) the shelter hands the bot back itself;
             #if {"$shelter_pause" == "1" && !$shelter_bot_wait} {
                 #var bot_toggle 0;
-                #if {$bot[active] && !$regen_bot_foreign} {
+                #NOP -- The Serinth bots' walk back after a throw starts the bot itself (@bbox_serinth_fling);
+                #if {$bot[active] && !$regen_bot_foreign && !@bbox_serinth_fling{}} {
                     _check_sp_low_unhealed;
                     #if {$sp_low_unhealed} {
                         #NOP -- SPs are low: the guild heartbeat right after this pauses and resumes the bot for SPs;
@@ -2420,6 +2667,16 @@
             .pause;
             #var regen_bot_foreign 0;
         };
+    };
+    #NOP -- bot_rest tells shared bot code (the Serinth bots' walk back after a throw) that the regen pause or the shelter is holding the bot.;
+    #NOP -- That code then waits for them.;
+    #if {"$pausedtoregen" == "0" || "$shelter_in" == "1"}
+    {
+        #var bot_rest 1;
+    };
+    #else
+    {
+        #var bot_rest 0;
     };
 };
 
@@ -2459,7 +2716,7 @@
 #NOP -- heal friends list version 2 adds these names once, names added or removed later are kept;
 #if {"$sp_heal_friends_ver" != "2"}
 {
-    #foreach {oscar;toren;byron;spyron;antiochus;boscar;martyr;maximon;pancho;psyron;untouchable;askum;getrdone;wannabe;brianna;star;treznor} {sphf_name}
+    #foreach {oscar;toren;byron;spyron;antiochus;martyr;maximon;pancho;psyron;untouchable;askum;getrdone;wannabe;brianna;star;treznor} {sphf_name}
     {
         #var sp_heal_friends[$sphf_name] 1;
     };

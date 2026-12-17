@@ -241,27 +241,38 @@
 	#format {summon_string} {%.${summon_string_size}s} {$summon_string};
 };
 
-#action {  --> %*\n%a-hp-} {
-    #if $gags[hpbar] {
-		#line oneshot #gag {  --> %*};
-		#line oneshot #gag { %*-hp-};
-	};
+#NOP -- The summon status comes after the hpbar. It starts with "  -->", a long one wraps onto lines;
+#NOP -- indented 6 spaces, and its last line ends in -hp-. Every piece is gagged as it arrives when gag+ hpbar;
+#NOP -- is on, and the summons are read once the -hp- end comes in.;
+#action {^  --> %*} {
+    #if $gags[hpbar] {#line gag};
+    #format {summon_wrap} {%p} {%1};
+    #var summon_wrap_on 1;
+    #regex {$summon_wrap} {{.*}-hp-$} {
+        #var summon_wrap {&1};
+        .summon_status_done;
+    };
+} {2};
+
+#NOP -- A wrapped line of the summon status, like "      Fey sprite:mf103%, Crystal golem:mf100%-hp-".;
+#action {^      {[A-Za-z][^:]*:(?:mf)?[0-9]+%.*(?:,|-hp-)}$} {
+    #if {"$summon_wrap_on" != "1"} {#return};
+    #if $gags[hpbar] {#line gag};
+    #format {summon_part} {%p} {%1};
+    #cat summon_wrap { $summon_part};
+    #regex {$summon_wrap} {{.*}-hp-$} {
+        #var summon_wrap {&1};
+        .summon_status_done;
+    };
+} {2};
+
+#alias .summon_status_done {
+    #var summon_wrap_on 0;
     #list summonList clear;
-    #format summon1 {%p} {%1};
-    #format summon2 {%p} {%2};
-    #var summonList $summon1 $summon2;
+    #var summonList {$summon_wrap};
     #list summonList explode {, };
     _handleSummonString;
-} {1};
-
-#action {  --> %*-hp-} {
-	#if $gags[hpbar] {#line gag};
-	#list summonList clear;
-	#format summon1 {%p} {%1};
-	#var summonList $summon1;
-	#list summonList explode {, };
-	_handleSummonString;
-} {2};
+};
 
 #alias _summonTankSwap {
 	#list summonTankList clear;

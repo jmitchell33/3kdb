@@ -1,0 +1,12 @@
+# Darkmoore Mansion
+
+**Chaos**, mob class 502 to 49k
+
+- **Creator:** Vraal
+- **Rewards:** Quest - #96 Evil God
+- **Rooms:** 24
+- **Getting there:** enter, 3e, 2s, 2e, n, 7e, n, mansion
+- **Getting back:** 2s, 7w, s, 2w, 2n, 3w, vortex
+- **Note:** Home to Tim Burton and the ever-changing puzzlebox, you'll need your wits about you to locate Leviathan in order to escape.
+
+[All areas](../areas.md)

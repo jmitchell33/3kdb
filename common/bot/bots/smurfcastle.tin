@@ -1,14 +1,48 @@
+#class {bot} {kill}
 #class {bot} {open}
-#var {areaname} {Smurf Castle}
-#var {bot[path]} {w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;s;w;e;e;w;n;e;out}
+
+#var {area} {Smurfland};
+#var check_room 0;
+
+#var bot_message_1 '----  SMURF CASTLE STEPPER  ----';
+#var bot_message_2 '----  THE DARK CASTLE ONLY  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the front hall of the dark castle (go smurfcastle) and ends there after every hallway and room.;
+#NOP -- smurfs walks the whole of Smurfland, the castle included.;
+#var {bot[path]} {w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;s;w;e;e;w;n;n;n;n;n;n};
 
 #list botmobs clear;
-#list botmobs add {{{long} {A very large rat} {target} {rat}}};
-#list botmobs add {{{long} {A large furry spider} {target} {spider}}};
-#list botmobs add {{{long} {Azreal} {target} {azreal}}};
-#list botmobs add {{{long} {Gargamel} {target} {gargamel}}};
-#list botmobs add {{{long} {Azrael} {target} {azrael}}};
+#list botmobs add {{{long} {A very large rat%*} {target} {rat}}};
+#list botmobs add {{{long} {A large furry spider%*} {target} {spider}}};
+#list botmobs add {{{long} {Azrael%*} {target} {azrael}}};
+#list botmobs add {{{long} {Gargamel%*} {target} {gargamel}}};
 
+#NOP -- Smurfs charge you and the fear can make you panic, then your legs run you out a random exit.;
+#NOP -- The bot pauses on the panic so the room it lands in isn't taken as its next step.;
+#NOP -- It walks back the way it ran and carries on, so the smurf that charged is fought again.;
+#action {^Your wit is sharp, but not sharp enough, you panic!$} {
+    #var smurf_panic 1;
+    .pause;
+} {2};
+
+#NOP -- Only one action fires per line, so this one moves the map itself (maphelper has the same line).;
+#action {^Your legs run away with you %w.$} {
+    .followMapMove %1;
+    #if {"$smurf_panic" == "1"} {
+        #var smurf_panic 0;
+        #var smurf_back @oppositeDir{%1};
+        #if {"$smurf_back" != ""} {
+            #delay {smurf_back} {
+                $smurf_back;
+                #delay {smurf_resume} {..} {2};
+            } {1};
+        } {
+            #echo {<faa>Smurfland: ran %1 in a panic and there is no way back, the bot stays paused.<088>};
+        };
+    };
+} {2};
 
 #class {bot} {close}
-#read common/bot/generic.tin
+#read common/bot/generic.tin;

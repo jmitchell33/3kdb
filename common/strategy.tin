@@ -85,6 +85,9 @@
 #list strategyList clear;
 #list strategyList add {{{guild} {all} {name} {lucanus} {active} {0} {description} {Automatically uses amulet and ring}}};
 #list strategyList add {{{guild} {all} {name} {epowers} {active} {0} {description} {Automatically use fry, shred, ewell}}};
+#NOP -- Mobs that dodge an energy well, so epowers never wastes one on them: Serinth 2.0's Tanary and Salinsha;
+#var ewell_dodge {Tanary|Salinsha};
+#list strategyList add {{{guild} {mage} {name} {polymorph} {active} {0} {description} {Mage: polymorph other on your target while other mobs attack you, so they hit it instead}}};
 #list strategyList add {{{guild} {all} {name} {quicken} {active} {0} {description} {Use eternal quicken when it is ready in combat}}};
 #list strategyList add {{{guild} {all} {name} {rolm}    {active} {0} {description} {Automatically use owl & raven runes}}};
 #list strategyList add {{{guild} {all} {name} {rolm1}   {active} {0} {description} {ROLM Auto-Use Runes + Offhand Weapon}}};
@@ -113,6 +116,153 @@
         #if {"$debug[strategy]" == "1"} {#echo {<efc>Strategy: %1   <fab>ACTION: %3<088>}};
         %3;
     };
+};
+
+#NOP -- Polymorph strategy (mages): polymorph other makes the mobs attacking you go after someone else.;
+#NOP -- Each round, a mob other than the one you fight may hit or swing at you (.pmoSeen).;
+#NOP -- .pmoSeen comes from the attack lines in modules/dmgtracker and modules/defense_tracker.;
+#NOP -- When that happens, polymorph other is cast on your target, so the rest turn on it.;
+#NOP -- It is cast again after 10 rounds while others still attack.;
+#NOP -- With only one mob left attacking you nothing is cast and the fight goes on normally.;
+#NOP -- pmo[on] is set for a minute after each cast, so corpsetrig counts a kill made by another mob.;
+#NOP -- pmo_need: when set (a regex of mob name starts), polymorph is cast only while a mob in the room matches it.;
+#NOP -- So a character can keep it for the rooms where it helps most.;
+#var pmo {{enemy}{}{round}{0}{on}{0}};
+#var pmo_seen {};
+#if {&{pmo_need} == 0} {
+    #var pmo_need {};
+};
+
+#NOP -- The spell's answers. The others turn on the target with "is confused into attacking".;
+#NOP -- The target itself gets "attack itself" (in either order).;
+#NOP -- Only "attack itself" with no one turned means nobody else was fooled, then it isn't cast on that enemy again.;
+#action {^You cannot get something to attack itself!$} {
+    #delay {pmo_refused} {
+        #if {"$pmo[turned]" != "1"} {
+            #var pmo[refused] 1;
+        };
+    } {1.5};
+} {5};
+#NOP -- The fight's enemy can be a mob that already left the room, so it isn't cast at it again;
+#action {^There is no %* here to polymorph!$} {
+    #var pmo[refused] 1;
+} {5};
+#action {^%* is confused into attacking %*!$} {
+    #var pmo[turned] 1;
+    #var pmo[refused] 0;
+} {5};
+
+#NOP -- fry_hold: a regex of mob name starts. Fry hits every mob in the room.;
+#NOP -- So it isn't used on one of these while another of the same name is in the room (a room of Byrontics wakes them all).;
+#if {&{fry_hold} == 0} {
+    #var fry_hold {};
+};
+#function {fryHeld} {
+    #var result 0;
+    #if {"$fry_hold" == ""} {
+        #return;
+    };
+    #regex {$enemy[name]} {^{$fry_hold}} {
+        #var fry_n 0;
+        #foreach {$room[mobs][%*]} {fry_m} {
+            #regex {$fry_m[name]} {^{$fry_hold}} {
+                #math fry_n {$fry_n + 1};
+            };
+        };
+        #if {$fry_n > 1} {
+            #var result 1;
+        };
+    };
+};
+
+#alias {.pmoSeen} {
+    #if {"$guild" == "mage"} {
+        #var pmo_seen[%1] 1;
+    };
+};
+
+#alias {.pmoRound} {
+    #if {!$incombat || "$enemy[name]" == "" || "$enemy[name]" == "0"} {
+        #var pmo_seen {};
+        #return;
+    };
+    #NOP -- The round count starting over is a new fight, the next mob with the same name can be cast at again;
+    #if {"$enemy[name]" == "$pmo[enemy]" && $mip[round] < $pmo[round]} {
+        #var pmo[enemy] {};
+        #var pmo[refused] 0;
+    };
+    #NOP -- Without a tag like (elite), which the attack lines leave out;
+    #var pmo_enr {$enemy[name]};
+    #replace pmo_enr { (%*)} {};
+    #format pmo_en {%l} {$pmo_enr};
+    #var pmo_others 0;
+    #foreach {*pmo_seen[]} {pmo_n} {
+        #format pmo_nl {%l} {$pmo_n};
+        #NOP -- Attack lines can use a shorter name (Brytex for Brytex the hill giant king);
+        #if {"$pmo_en" != "$pmo_nl%*" && "$pmo_nl" != "$pmo_en%*"} {
+            #math pmo_others {$pmo_others + 1};
+        };
+    };
+    #NOP -- Attackers with the target's own name (two castle guards) look like one in the attack lines.;
+    #NOP -- So a second mob of that name in the room counts as another attacker.;
+    #if {$pmo_others == 0 && &pmo_seen[] > 0} {
+        #var pmo_same 0;
+        #foreach {$room[mobs][%*]} {pmo_m} {
+            #format pmo_ml {%l} {$pmo_m[name]};
+            #if {"$pmo_ml" == "$pmo_en%*" || "$pmo_en" == "$pmo_ml%*"} {
+                #math pmo_same {$pmo_same + 1};
+            };
+        };
+        #if {$pmo_same > 1} {
+            #var pmo_others 1;
+        };
+    };
+    #var pmo_seen {};
+    #if {$pmo_others == 0} {
+        #return;
+    };
+    #if {"$pmo_need" != ""} {
+        #var pmo_needed 0;
+        #foreach {$room[mobs][%*]} {pmo_m} {
+            #regex {$pmo_m[name]} {^{$pmo_need}} {
+                #var pmo_needed 1;
+            };
+        };
+        #if {!$pmo_needed} {
+            #return;
+        };
+    };
+    #var pmo[on] 1;
+    #delay {pmo_on} {#var pmo[on] 0} {60};
+    #if {"$enemy[name]" == "$pmo[enemy]" && "$pmo[refused]" == "1"} {
+        #return;
+    };
+    #if {"$enemy[name]" == "$pmo[enemy]" && $mip[round] >= $pmo[round] && $mip[round] < $pmo[round] + 10} {
+        #return;
+    };
+    #NOP -- The bot's target word when there is one, otherwise the last word of the enemy's name;
+    #var pmo_kw {};
+    #if {"$bot[active]" == "1" && &{mob[target]}} {
+        #NOP -- Only when it is still this enemy's word, a bot's last target can be another mob;
+        #format pmo_mt {%l} {$mob[target]};
+        #if {"$pmo_mt" != "" && "$pmo_en" == "%*$pmo_mt%*"} {
+            #var pmo_kw {$mob[target]};
+        };
+    };
+    #if {"$pmo_kw" == ""} {
+        #var pmo_kw {};
+        #regex {$pmo_en} {{\w+}$} {
+            #var pmo_kw {&1};
+        };
+    };
+    #if {"$pmo_kw" == ""} {
+        #return;
+    };
+    #var pmo[enemy] {$enemy[name]};
+    #var pmo[round] $mip[round];
+    #var pmo[refused] 0;
+    #var pmo[turned] 0;
+    cast polymorph other on $pmo_kw;
 };
 
 #alias {.ticklerRound} {
@@ -209,6 +359,11 @@
 
         #if {$action_round < $mip[round]} {
 
+            #NOP -- Mage polymorph other, once other mobs are attacking you too;
+            #if {"$guild" == "mage"} {
+                checkStrategy {polymorph} {.pmoRound};
+            };
+
             #NOP -- Actions to perform the first rounds of combat;
             #if {$mip[round] >= 1 && $mip[round] <= 3} {
                 _strategy_guild_start;
@@ -221,7 +376,12 @@
                     checkStrategy {epowers} {
                         #if $eternal {
                             #if {"${my[eternal][energy well]}" != "" && "${my[eternal][shred]}" != ""} {
-                                #if {$my[eternal][energy well]} {
+                                #NOP -- Mobs that dodge an energy well (ewell_dodge, a regex of name starts) get shred instead;
+                                #var ewell_dodged 0;
+                                #regex {$enemy[name]} {^{$ewell_dodge}} {
+                                    #var ewell_dodged 1;
+                                };
+                                #if {$my[eternal][energy well] && !$ewell_dodged} {
                                     (energy well;
                                     #var mob[ewell] 1;
                                     #delay 180 {#var mob[ewell] 0};
@@ -234,7 +394,7 @@
                                 };
                             };
                             #if {"${my[eternal][fry]}" != ""} {
-                                #if {$my[eternal][fry]} {(fry;};
+                                #if {$my[eternal][fry] && !@fryHeld{}} {(fry;};
                             };
                         };
                     };

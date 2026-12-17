@@ -163,6 +163,10 @@
     #if {"$gid[state]" != "idle"} {
         #return;
     };
+    #NOP -- the Serinth bots mark the parts you can't walk out of (Sopem, the tower past the energy field);
+    #if {("$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2") && "$s2_notrip" == "1"} {
+        #return;
+    };
     #NOP -- a trip by hand with no bot running does only that trip, the others only happen during a bot;
     #if {$jdonate[manual] && !$jdonate[had_bot]} {
         #return;
@@ -399,8 +403,18 @@
         #map goto {$jdonate_mc_exits[$jdonate_mc_found]};
         #if {"$bot[steps][$bot[step]]" == "$jdonate_mc_found"} {
             #math bot[step] {$bot[step] + 1};
+            .jdonate_echo {the map was a room behind, moved it $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
+            #return;
         };
-        .jdonate_echo {the map was a room behind, moved it $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
+        #NOP -- A move that failed in the game (a slip or a fall) still moved the map, so the map is a room ahead.;
+        #NOP -- Going back the way the bot's last step came puts the step back too, so it is sent again on resume.;
+        #math jdonate_mc_prev {$bot[step] - 1};
+        #if {$jdonate_mc_prev > 0 && "@oppositeDir{$bot[steps][$jdonate_mc_prev]}" == "$jdonate_mc_found"} {
+            #var bot[step] $jdonate_mc_prev;
+            .jdonate_echo {the map was a room ahead, moved it back $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
+            #return;
+        };
+        .jdonate_echo {the map was off by a room, moved it $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
         #return;
     };
     #var jdonate[map_ok] 0;
@@ -660,6 +674,10 @@
         #var jdonate[zroom] 1;
     };
     #if {"$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$jdonate[vnum_now]" == "$zodiac_riftVnum"} {
+        #var jdonate[zroom] 1;
+    };
+    #NOP -- None on a ride (ferry, shuttle, boat) or in a bot room marked as no way out, see @bot_notrip in common/bot/bot_logic.tin;
+    #if {@bot_notrip{}} {
         #var jdonate[zroom] 1;
     };
 };
@@ -1119,7 +1137,7 @@
                     #var go_back $jdonate[home];
                     go_back;
                 };
-                #elseif {"$swalk[state]" != "idle"} {
+                #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""} {
                     #var jdonate[timer] 0;
                 };
                 #else {
@@ -1163,8 +1181,8 @@
                 #if {"$jdonate[vnum]" == "$go_back" && "$swalk[state]" == "idle" && @jdonate_room_line{$go_back}} {
                     .jdonate_back_done;
                 };
-                #elseif {"$swalk[state]" != "idle"} {
-                    #NOP -- still stepping or fighting a blocker on the way (common/areas/stepwalk.tin);
+                #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""} {
+                    #NOP -- still stepping, fighting a blocker on the way (common/areas/stepwalk.tin) or on a ride;
                     #var jdonate[timer] 0;
                 };
                 #else {

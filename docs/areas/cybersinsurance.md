@@ -1,0 +1,10 @@
+# Cybers Insurance
+
+**Science**, mob class 184 to 4k
+
+- **Creator:** Snookie
+- **Rooms:** 10
+- **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 6e, s, e
+- **Getting back:** w, n, 6w, 6n, 12w, 3s, path, w, u, 3w, d, out
+
+[All areas](../areas.md)

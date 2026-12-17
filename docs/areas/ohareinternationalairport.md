@@ -1,0 +1,9 @@
+# O'Hare International Airport
+
+**Science**, mob class 16k to 50k
+
+- **Creator:** Alerik
+- **Getting there:** enter, u, 3e, d, e, path, 16n, 4e, enter
+- **Getting back:** leave, 4w, 16s, path, w, u, 3w, d, out
+
+[All areas](../areas.md)

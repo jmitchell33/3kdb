@@ -1,17 +1,17 @@
 #class {stepwalk} {kill};
 #class {stepwalk} {open};
 
-#NOP -- Step walk: some rooms have a mob that blocks a move until it is killed. A speedwalk sends every move;
-#NOP -- at once, so the ones after the block run from the wrong room and the map ends up lost. So go_back to a;
-#NOP -- room in one of the zones below (modules/map/maphelper.tin) speedwalks to the zone's start room, then;
-#NOP -- walks one step at a time, kills the mob that blocks the way and goes on.;
+#NOP -- Step walk: some rooms have a mob that blocks a move until it is killed.;
+#NOP -- A speedwalk sends every move at once, so the ones after the block run from the wrong room and the map ends up lost.;
+#NOP -- So go_back to a room in one of the zones below (modules/map/maphelper.tin) speedwalks to the zone's start room.;
+#NOP -- From there it walks one step at a time, kills the mob that blocks the way and goes on.;
 #NOP --   Catacombs: the dwarven statue in an archway blocks the way down (The statue moves to block your way).;
-#NOP --   The Land, Doriendor Corishev and Doom's Retreat: the four winds and the vortexes block exits;
-#NOP --   (The Westron Wind takes you and throws you violently to the ground).;
+#NOP --   The Land, Doriendor Corishev and Doom's Retreat: the four winds and the vortexes block exits.;
+#NOP --   The winds show as The Westron Wind takes you and throws you violently to the ground.;
 #NOP --   Chaos Sewers: a slip on the wet floor (You lose your footing) loses the move, so it is sent again.;
 #NOP --   Carnegie Hall: an usher steps in your path north of the lobby until it is killed.;
-#NOP --   Aegis Global: the mobs are aggressive. A mob that attacks is fought until the room is quiet again;
-#NOP --   before the next step, never walked past.;
+#NOP --   Aegis Global: the mobs are aggressive.;
+#NOP --   A mob that attacks is fought until the room is quiet again before the next step, never walked past.;
 #NOP --   Mystic Seal: earth elementals step in the way of some moves until they are killed.;
 #NOP --   Mystic Seal Titan ruins: a titan bars the way up the path until it is killed.;
 #NOP --   Fallout Shelter core: Core Guards block the passages. The walk stops at each one for you to kill.;
@@ -20,6 +20,8 @@
 #NOP --   Kilton Research: a security guard at the security station blocks the way until he is killed.;
 #NOP --   Rastafan Hell way out: Devil Guards block the climb and the Blood Beast blocks the cavern until killed.;
 #NOP --   Rastafan Hell way out: a disbelieve on the Mountain Face that doesn't work is sent again.;
+#NOP --   Serinth 2.0 Sopem: skeletal warriors keep you in their rooms (both ways) until they are dead.;
+#NOP --   Serinth 2.0 Razorin: lizardman guards block the way south to Satarus and to Tanary's swamp. Only the rooms from the huge tree in, so the rest of the walk stays a speedwalk.;
 #NOP --   Drow Temple: temple guards at the junction block the way to the Portal of Evil until they are killed.;
 #NOP --   O'Hare International Airport: the weary old man in the line and the ticket agent at the counter.;
 #NOP --   Alfonzo's Nightmare: the laughing students in the School Dream and Mr. Kargo in the classroom.;
@@ -31,23 +33,30 @@
 #NOP --   Wandering Refrigerator: the lightbulb sits in the socket up to Da Freezer!, so it is killed on the way.;
 #NOP --   Dundee Poachers: thick foliage loses a move now and then (more effort to cut through), so it is sent again.;
 #NOP --   Dragonball Z Korin's Tower: Piccolo stands in the way in until he is killed.;
+#NOP --   Askar's Aviary: the Mintak guard in the Reception Room steps in the way south until he is paid or killed.;
+#NOP --   Pandaemonium 1.0 and 2.0: the huge demon, Orus and the daemon guards block moves until killed.;
+#NOP --   Their sanctum's out exit lands in a random Inner Circle room, so the next step is picked from there.;
+#NOP --   The Simpsons and Simpsons 2.0: guards, monkeys, a bee, Radioactive Man and Smithers keep you in until killed.;
+#NOP --   The same goes for Skinner, the Lunchlady, the studio gatepost guards and Smithers at the manor.;
 #NOP --   Dragonball Z Snake Way: a street sweeper pushes you off if you walk on past it, so it is killed first.;
 #NOP --   If you fall anyway, into the fountain in HFIL, the walk holds until you land, then goes on from there.;
 #NOP -- A bot start (+bot, a bot cycle) whose start room is in a zone walks there the same way, see .swalk_hold_bot.;
-#NOP -- go (maphelper.tin) uses it too. A go out of a zone with out 1 steps until it has left the zone, then;
-#NOP -- speedwalks the rest.;
-#NOP -- A zone with fast_go 1 lets go to a speedrun inside it speedwalk, from inside or outside the zone, so;
-#NOP -- players can rush through it (Aegis speedruns like aegis7 and aegis_passcard). go_back and a go from;
-#NOP -- inside it to somewhere else still step.;
+#NOP -- go (maphelper.tin) uses it too.;
+#NOP -- A go out of a zone with out 1 steps until it has left the zone, then speedwalks the rest.;
+#NOP -- A zone with fast_go 1 lets go to a speedrun inside it speedwalk, from inside or outside the zone.;
+#NOP -- So players can rush through it (Aegis speedruns like aegis7 and aegis_passcard).;
+#NOP -- go_back and a go from inside it to somewhere else still step.;
 #NOP --;
 #NOP -- .swalk_back <vnum>: walk to that room. .swalk_stop: stop where you are.;
-#NOP -- swalk_zone: the map area, the start room (empty when it can't be walked into), the room names (a regex,;
-#NOP -- empty for every room), out (1 to step on the way out too) and wait (1 to wait out every fight) of each zone;
-#NOP -- fast_go 1 in a zone makes go to a speedrun inside it a plain speedwalk;
+#NOP -- swalk_zone: the settings of each zone.;
+#NOP -- They are the map area, the start room (empty when it can't be walked into) and the room names (a regex, empty for every room).;
+#NOP -- Then out (1 to step on the way out too) and wait (1 to wait out every fight).;
+#NOP -- fast_go 1 in a zone makes go to a speedrun inside it a plain speedwalk.;
 #NOP -- The area is a regex for the whole map area name, so one zone can take in a few areas (a | between them).;
-#NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first;
-#NOP -- kill <word> in a zone kills a mob with that word in its name in each room you step into, before the next step;
-#NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted;
+#NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first.;
+#NOP -- noline <names> in a zone are rooms that send no room line (the Megatech elevators), the walk takes the map's word there.;
+#NOP -- kill <word> in a zone kills a mob with that word in its name in each room you step into, before the next step.;
+#NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted.;
 #var swalk_zone {
     {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
     {Catacombs 2}{{area}{Catacombs 2}{start}{20967}{names}{}{out}{0}}
@@ -64,6 +73,7 @@
     {Hell Way Out}{{area}{Hell}{start}{}{names}{Mountain Base|Mountain Face|Cavern|The 6th Plane of Hell}{out}{1}}
     {Dundee}{{area}{Dundee Poachers}{start}{3115}{names}{}{out}{1}}
     {Korin's Tower}{{area}{Dragonball Z Classic}{start}{28980}{names}{Outside Korin's Tower|Korin's Tower|Kami's Lookout}{out}{1}}
+    {Simpsons}{{area}{Simpsons|Simpsons Expansion}{start}{}{names}{Restricted|Principal Skinner|The Lunchroom|Studios Gatepost|Outside Mr. Burns}{out}{1}}
     {Snake Way}{{area}{Dragonball Z Classic}{start}{29027}{names}{Snake Way|A Small Planet|A Small House}{out}{1}{kill}{sweeper}}
     {Alfonzo}{{area}{Alfonzo's Nightmare}{start}{40067}{names}{}{out}{1}}
     {O'Hare}{{area}{O'Hare International Airport}{start}{14877}{names}{}{out}{1}}
@@ -73,7 +83,14 @@
     {Mortimer's Church}{{area}{Mortimer's Church}{start}{14401}{names}{}{out}{1}}
     {Hobgoblin Cave}{{area}{Hobgoblin Cave}{start}{25755}{names}{}{out}{1}}
     {Wandering Refrigerator}{{area}{Wandering Refrigerator}{start}{34388}{names}{}{out}{0}{kill}{lightbulb}}
+    {Razorin}{{area}{Serinth: The 2nd Dimension}{start}{28150}{names}{A huge tree|Tree in Razorin|Inside a large tree|Wood and rope bridge|Inside a tree \((?!s\))|Top of tree|Throne room \(s,n\)|Wooden [Pp]ath|Shallow swamp|Swamp(?! \((w,e|s,w|n)\))}{out}{0}}
+    {Sopem}{{area}{Serinth: The 2nd Dimension}{start}{28275}{names}{Foul smelling room|Dark corridor|A throne room|Dark room|Crystal room|Pool room|Dungeon}{out}{1}}
+    {Sopem 1.0}{{area}{Serinth}{start}{26527}{names}{Foul smelling room|Dark corridor|A throne room|Dark room \(n\)|Crystal room|Pool room|Dungeon|Corridor \((n,s,w|n,s|n,w,e)\)|A strange room \(s\)}{out}{1}}
     {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{out}{1}}
+    {Askar's Aviary}{{area}{Askar's Aviary}{start}{24467}{names}{}{out}{0}}
+    {Pandaemonium}{{area}{Pandaemonium}{start}{29851}{names}{}{out}{1}{kill}{orus}}
+    {Pandaemonium 2.0}{{area}{Pandaemonium 2.0}{start}{49569}{names}{}{out}{1}{kill}{orus}}
+    {D.C. Megatech}{{area}{D.C. Megatech}{start}{1485}{names}{}{out}{1}{wait}{1}{noline}{An elevator}}
 };
 #var swalk[zone] {};
 #var swalk[area] {};
@@ -214,7 +231,17 @@
     #regex {$swo_area} {^{$swalk[area]}$} {
         #var swo_in 1;
     };
-    #if {$swo_in == 1} {
+    #NOP -- A room that sends no room line (noline in the zone) can't be checked, so it counts as right;
+    #var swo_noline 0;
+    #if {$swo_in == 1 && "$swalk_zone[$swalk[zone]][noline]" != ""} {
+        #regex {$swo_name} {^{$swalk_zone[$swalk[zone]][noline]}$} {
+            #var swo_noline 1;
+        };
+    };
+    #if {$swo_noline == 1} {
+        #var swo_ok 1;
+    };
+    #elseif {$swo_in == 1} {
         #if {"@swalk_exits{$swo_name}" != ""} {
             #if {"@swalk_exits{$swo_name}" == "@swalk_exits{$room_short}"} {
                 #var swo_ok 1;
@@ -375,6 +402,14 @@
     #if {$swalk[hold]} {
         #return;
     };
+    #NOP -- A step onto a ride (an elevator) waits for it. The ride lands the map, and the walk steps on from there.;
+    #NOP -- So the ride must not speedwalk the rest of the path itself.;
+    #if {@ride_waiting{}} {
+        #var ride[rest] {};
+        #var swalk[stepping] 0;
+        #var swalk[ticks] 0;
+        #return;
+    };
     #if {$swalk[blocked]} {
         #if {"$swalk_zone[$swalk[zone]][nokill]" == "1"} {
             .swalk_abort {$swalk[blocker] blocks the way. Kill it and go again};
@@ -486,7 +521,8 @@
     #if {"$mob_kill_action" == "1"} {
         mka $swalk[blocker];
     } {
-        kill $swalk[blocker];
+        #NOP -- Numbered past your own summons or golem with the same word, when they show first;
+        kill @botKillTarget{$swalk[blocker]};
     };
 };
 

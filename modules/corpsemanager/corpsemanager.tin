@@ -182,7 +182,7 @@
 	#if {$corpses[freezer]  < 0} {#var corpses[freezer] 0;};
 	#if {$corpses[cooler] < 0} {#var corpses[cooler] 0;};
 	#math corpses[total] {$corpses[coffin] + $corpses[inventory] + $corpses[smuggle] + $corpses[freezer] + $corpses[cooler] + $corpses[servant] + $corpses[golem]};
-	#delay 0.1 {
+	#delay {mod_corpsemanager_corpsemanager_d1} {
 		#var corpse_string <088>💀 <ceb>$corpses[total] <088>Corpses 💀\n;
 	    #if {$corpses[coffin] > 0} {#var corpse_string $corpse_string C: $corpses[coffin];};
 		#if {$corpses[inventory] > 0} {#var corpse_string $corpse_string I: $corpses[inventory];};
@@ -202,7 +202,7 @@
 		#if {$corpses[golem] > 0} {#cat corpse_string_plain { Gol: $corpses[golem]}};
 		#format corpse_string_plain {%p} {$corpse_string_plain};
 		#if {"$draw[caption][active]" == "on"} {_caption_data_corpses};
-	};
+	} {0.1};
 };
 
 #NOP -- Corpse use order is:  Coffin -> Freezer -> Cooler -> Golem/Servant -> Inventory -> Smuggle;
@@ -348,7 +348,9 @@
 #NOP -- Your own listing is indented, " 1 *Death's Freezer (50 corpses)." or " *Death's Freezer (50 corpses)".;
 #NOP -- Looking at someone lists theirs with no indent, so it doesn't count as yours.;
 #NOP -- Priority 1 so it runs before the inventory corpse counter below, which also matches "(50 corpses).";
-#action {^{\s+(?:\d+\s+)?\*?}Death's Freezer \({\d+} corpses\)} {
+#NOP -- In a shop i is the shop's price list instead, "44 : *Death's Freezer (50 corpses)   keeping", which counts too.;
+#NOP -- Without that a sell trip's i in a shop cleared the freezer from the caption.;
+#action {^{\s+(?:\d+\s+)?\*?|\d+ +: \*?}Death's Freezer \({\d+} corpses\)} {
 	#var inventory[freezer] 1;
 	#if $corpse_check {
 		#if {%2 != $corpses[freezer]} {
@@ -711,7 +713,8 @@
 
 #NOP -- Track whether you own a cooler, so corpsetrig cooler steps don't pick up a corpse they can't store;
 #NOP -- Inventory line: normal is " 1 *Tech Ultra-Cooler." and necro is " *Tech Ultra-Cooler" (see kayos.tin);
-#act {^{\s*(?:\d+\s+)?\*?}Tech Ultra-Cooler{\.?}$} {#var inventory[cooler] 1} {2};
+#NOP -- In a shop i is the shop's price list, "36 : *Tech Ultra-Cooler   keeping", which counts too;
+#act {^{\s*(?:\d+\s+)?\*?|\d+ +: \*?}Tech Ultra-Cooler{\.?(?: +(?:keeping|\d+))? *}$} {#var inventory[cooler] 1} {2};
 #act {^That is not here or it is uninteresting. (cooler?)$} {
 	#var inventory[cooler] 0;
 	#var corpses[cooler] 0;

@@ -1,0 +1,36 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Unicorns};
+#var check_room 0;
+
+#var bot_message_1 '----  FOREST OF UNICORNS STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the Forest Entry on the island in Lake Pebich. The go there swims from the forest shore (unicorn_swim ride).;
+#NOP -- Walks the north of the island first, then the Silent Forest south past the vines, the tree, the brook and the pool.;
+#NOP -- Every exit of the pool leads round in the woods. Swimming in it washes you down the stream, and climb bank gets out on the north bank.;
+#NOP -- The path ends back at the Forest Entry, so a second round starts where it should.;
+#NOP -- The vines grow back after a reset and only a wielded blade cuts them (cut vines). A pile left from cutting is moved first.;
+#NOP -- Uncut vines are a vines map block, and the bot finishes there (on_block below), so the north part still gets done.;
+#var {bot[path]} {s;e;se;nw;w;w;sw;s;{move vines;s};se;climb tree;d;e;e;w;squeeze through trees;swim;climb bank;n;nw;w;n};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A Miniature Unicorn} {target} {unicorn}}};
+#list botmobs add {{{long} {A beautiful woman} {target} {woman}}};
+#list botmobs add {{{long} {A Winged Unicorn} {target} {unicorn}}};
+#list botmobs add {{{long} {A baby unicorn} {target} {unicorn}}};
+#list botmobs add {{{long} {A sleek black unicorn} {target} {unicorn}}};
+
+#alias {.unicornsBlocked} {
+    #if {"%1" == "vines"} {
+        #var bot[finish_wait] 1;
+        .botFinishArrived;
+    };
+};
+#var bot[on_block] {.unicornsBlocked};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

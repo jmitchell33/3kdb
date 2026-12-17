@@ -15,6 +15,8 @@
 #var bot[foundmob] 0;
 #var bot[foundobject] 0;
 #var bot[foundplayer] 0;
+#NOP -- Text a bot adds to the end of its Bot Complete report, like why it stopped early.;
+#var bot[finish_note] {};
 #NOP -- Room the bot last started a fight in, see the player check in room.tin;
 #var bot[fight_vnum] 0;
 #NOP -- .skip waiting to leave the room, cleared when .botStep takes the step;
@@ -130,6 +132,11 @@
 
 #nop kill the bot;
 #alias {.stop} {
+    #NOP -- bot_release: what a bot file kept only for its own run (door keys, a pick) is let go when it ends.;
+    #NOP -- The bot file sets it to the command that does that, and the bot class takes the variable away below;
+    #if {&{bot_release} && "$bot_release" != ""} {
+        $bot_release;
+    };
     #NOP -- A .stop typed after the bot already ended finds .backupBot gone with the bot class, so skip it;
     #if {&{bot}} {
         .backupBot;
@@ -206,7 +213,7 @@
             } {
                 #if {$bot[step] >= &bot[steps][]} {
                     ${bot[steps][${bot[step]}]};
-                    #if {&{bot_finish_on}} {
+                    #if {&{bot_finish_on} || &{bot_finish_vnum}} {
                         .botFinishWait;
                     } {
                         .botComplete;
@@ -231,11 +238,19 @@
     #var bot[loop_wait] 0;
     #var bot[await] 0;
     #var bot[move_sent] 0;
+    #NOP -- bot_finish_vnum: the bot finishes once a room with that map room's name comes, see .botFinishWait;
+    #if {"$bot[finish_wait]" == "1" && &{bot_finish_vnum}} {
+        .botFinishRoomCheck;
+    };
     #if !$bot[paused] {
         .botStopWalking;
         #if {$bot[foundplayer]} {
             #if $debug[bot] {#echo {<cfa>BOT DEBUG:  Found player - calling .botStep<088>}};
             #var bot[walk] 1;
+            #NOP -- A bot that lists bot[player_rooms] turns back from those rooms, see .botPlayerBack;
+            #if {"$bot[player_rooms]" != ""} {
+                .botPlayerBack;
+            };
             .botStep;
         } {
             #if {$collector[items]} {
@@ -257,10 +272,17 @@
                 #NOP -- The room this fight started in, so a glance here later ignores players who came in after, see room.tin;
                 #map get roomvnum bot[fight_vnum];
                 #if {!$bot[aggro-mob] || $bot[tickled]} {
-                    #if {$mob_kill_action} {
-                        mka $mob[target];
-                    } {
-                        kill $mob[target];
+                    #NOP -- Numbered past your own summons and golem when they share the word (room.tin);
+                    #var bot_kill_target @botKillTarget{$mob[target]};
+                    #NOP -- A bot can send its own kill (bot[kill_via] <alias>), which is given the target;
+                    #if {"$bot[kill_via]" != ""} {
+                        $bot[kill_via] {$bot_kill_target};
+                    };
+                    #elseif {$mob_kill_action} {
+                        mka $bot_kill_target;
+                    };
+                    #else {
+                        kill $bot_kill_target;
                     };
                 };
             } {
@@ -321,7 +343,9 @@
     };
 };
 
-#action {----- BOT REGISTERED KILL -----} {
+#NOP -- A kill while a bot runs. corpsetrig.tin calls this a moment after the death line.;
+#NOP -- Nothing is printed for it, since a line printed while the hpbar is still coming in splits the hpbar.;
+#alias {.botRegisteredKill} {
     #var botTickler 0;
     #delay {bot_tickler} {#var botTickler 1} {4};
     #NOP -- If the bot is running in reverse mode, flip it after killing a monster;
@@ -372,7 +396,7 @@
             };
         };
     };
-} {1};
+};
 
 
 #NOP -- The mob the bot went for left the room before the kill reached it (There is no horse herd here.),;
@@ -386,6 +410,39 @@
         #delay {bot_resume} {#if {!$bot[walk] && !$incombat} {.bot}} {.5};
     };
 } {9};
+
+#NOP -- Some mobs stay in the room in death convulsions and still answer to their name.;
+#NOP -- A kill that hits such a body gets "Trooper is not a living thing." and no fight starts.;
+#NOP -- So the kill goes to the next one with that word, up to the fifth, instead of waiting for the stuck kick.;
+#NOP -- Priority 9 so a bot's own action on this line (the zodiac bots) still runs instead.;
+#action {^%w is not a living thing.$} {
+    #if {$bot[active] && !$bot[paused] && !$incombat && $bot[foundmob]} {
+        .botKillNext;
+    };
+} {9};
+
+#alias {.botKillNext} {
+    #var bkn_word {$bot_kill_target};
+    #var bkn_n 1;
+    #regexp {$bot_kill_target} {^%S %d$} {
+        #var bkn_word {&1};
+        #var bkn_n {&2};
+    };
+    #math bkn_n {$bkn_n + 1};
+    #if {$bkn_n > 5} {
+        #return;
+    };
+    #var bot_kill_target {$bkn_word $bkn_n};
+    #if {"$bot[kill_via]" != ""} {
+        $bot[kill_via] {$bot_kill_target};
+    };
+    #elseif {$mob_kill_action} {
+        mka $bot_kill_target;
+    };
+    #else {
+        kill $bot_kill_target;
+    };
+};
 
 #NOP -- Blinded at the kill (the hockey Cup's skeleton blinds), the corpse actions and the glance only get;
 #NOP -- You are blind. back, so no room line comes and the bot waited for the stuck kick. Carry on as soon as;
@@ -472,6 +529,45 @@
     } {60};
 };
 
+#NOP -- bot_finish_vnum came: the room line names the same room as the map room the bot finishes in.;
+#NOP -- A speedwalk has the map at its end at once, so the game's room line is checked, not the map's room.;
+#alias {.botFinishRoomCheck} {
+    #map get roomname bot_finish_name $bot_finish_vnum;
+    #var bot_finish_here {$room_short};
+    #replace bot_finish_here {-R-_} {};
+    #format bot_finish_here {%p} {$bot_finish_here};
+    #regex {$bot_finish_name} {^%* (%*)$} {#var bot_finish_name {&1}};
+    #regex {$bot_finish_here} {^%* (%*)$} {#var bot_finish_here {&1}};
+    #if {"$bot_finish_here" == "$bot_finish_name"} {
+        .botFinishArrived;
+    };
+};
+
+#NOP -- A player in a room the bot is there for (a boss room) means the bot can't do its job, so it turns back.;
+#NOP -- The bot sets bot[player_rooms] to those vnums (a|b|c) and bot[player_goal] to what it is after.;
+#NOP -- It skips ahead to its last step, the walk back to the start, and finishes there with a note on its report.;
+#NOP -- bot[player_exit][<vnum>] names the step to go on from in a room the last step can't walk out of.;
+#alias {.botPlayerBack} {
+    #map get roomvnum bot_pb_vnum;
+    #if {"$bot_pb_vnum" != "{$bot[player_rooms]}"} {
+        #return;
+    };
+    #list botlist_alias find {$bot[alias]} bot_pb_idx;
+    #if {$bot_pb_idx} {
+        #var bot_pb_name {$botlist_desc[$bot_pb_idx]};
+        #regex {$bot_pb_name} {^%*:%*$} {#var bot_pb_name {&1}};
+    } {
+        #var bot_pb_name {$bot[alias]};
+    };
+    #echo {<faa>$bot_pb_name bot ($bot[alias]): a player is in the way to $bot[player_goal], going back to the start of the bot to finish there.<088>};
+    #var bot[finish_note] { Stopped early: a player was in the way to $bot[player_goal].};
+    #if {&{bot[player_exit][$bot_pb_vnum]}} {
+        #list bot[steps] find {$bot[player_exit][$bot_pb_vnum]} bot[step];
+    } {
+        #math bot[step] {&bot[steps][]};
+    };
+};
+
 #NOP -- bot_finish_on came. A paused bot finishes on its next step, once it carries on;
 #alias {.botFinishArrived} {
     #if {"$bot[finish_wait]" != "1"} {
@@ -505,7 +601,7 @@
             .xp_rate {$bot[stats][xp]} {$bot[start-time]};
             #var xp_rate_str $xp_rate_str/hr ($xp_time_str);
             #var temp_xp $bot[stats][xp];
-            #send {ptell $tmpName Bot Complete. Mobs Killed: $bot[stats][mobs] XP Gained: @thousandsFormatNumber{$temp_xp} ($xp_rate_str)};
+            #send {ptell $tmpName Bot Complete. Mobs Killed: $bot[stats][mobs] XP Gained: @thousandsFormatNumber{$temp_xp} ($xp_rate_str)$bot[finish_note]};
             #echo {<dfa>Coins Earned: $bot[stats][coins]<088>};
             #if {&{botcycle[]} > 0} {
                 .stop;
@@ -540,7 +636,7 @@
                 .xp_rate {$bot[stats][xp]} {$bot[start-time]};
                 #var xp_rate_str $xp_rate_str/hr ($xp_time_str);
                 #var temp_xp $bot[stats][xp];
-                #send {ptell $tmpName Bot Complete. Mobs Killed: $bot[stats][mobs] XP Gained: @thousandsFormatNumber{$temp_xp} ($xp_rate_str)};
+                #send {ptell $tmpName Bot Complete. Mobs Killed: $bot[stats][mobs] XP Gained: @thousandsFormatNumber{$temp_xp} ($xp_rate_str)$bot[finish_note]};
                 #echo {Coins Earned: $bot[stats][coins]};
                 #if {&{botcycle[]} > 0} {
                     .stop;

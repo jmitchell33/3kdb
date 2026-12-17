@@ -1,0 +1,13 @@
+# Aquarium
+
+**Chaos**, mob class 7k to 20k
+
+- **Creator:** Blizzard
+- **Rooms:** 19
+- **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, 2w, 3n, e
+- **Getting back:** out, 3s, 2e, s, 3w, s, 2w, 2n, 3w
+- **Note:** you can't breathe below the top level without the SCUBA gear stuck behind the thermometer in the first room (`get scuba`, then `breathe through scuba`). There is one per reset. The hole on the bottom level leads into the filtration pump, which knocks the gear off and spits you out on the top level barely alive (`go with the flow`).
+- **Bot mobs:** French Angelfish, Queen Triggerfish, Green Moray Eel, Bottlenose Dolphin, Sea Snake, Bull Shark, Tiger Shark, Great white shark
+- **Bots:** `aquarium`
+
+[All areas](../areas.md)

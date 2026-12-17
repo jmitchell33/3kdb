@@ -61,4 +61,29 @@
     #delay {death_%1} {.death_note {%1} {%2}} {3};
 };
 
+#NOP -- Without the death channel a death still shows as the Grim Reaper taking the corpse, over two or three lines:;
+#NOP --   You see the Grim Reaper drift over to the corpse of <name>.  The dark;
+#NOP --   wraith expresses gratitude to <killer> for providing it with the <guild>'s soul.;
+#NOP -- The name comes first and the killer on the next line. If the killer's line never matches (a long name wrapped), the note says something.;
+#action {{^You see the Grim Reaper drift over to the corpse of (\w+)\.}} {
+    #var death_reaper_name {%2};
+    #delay {death_reaper} {.death_note {$death_reaper_name} {something}} {2};
+} {4};
+
+#action {{^wraith expresses gratitude to (.+?) for providing}} {
+    #if {"$death_reaper_name" != ""} {
+        #undelay {death_reaper};
+        .death_note {$death_reaper_name} {%2};
+        #var death_reaper_name {};
+    };
+} {4};
+
+#NOP -- Other deaths show as buzzards eating the corpse, with the name and the killer on the second line:;
+#NOP --   You see a flock of buzzards fly over and descend upon the tattered;
+#NOP --   corpse of <name>, courtesy of <killer>.  The buzzards feed like piranhas ...;
+#NOP -- A long killer name can wrap, then the note has as much of it as that line holds.;
+#action {{^corpse of ([A-Z]\w+), courtesy of (.+?)(?:\.\s.*|\.)?$}} {
+    .death_note {%2} {%3};
+} {4};
+
 #class {common_deaths} {close};

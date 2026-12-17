@@ -97,7 +97,23 @@
     .thief_seen;
 } {6};
 
+#NOP -- The Sunset Pygmy (Serinth) robs with its dark power instead of a scan.;
+#NOP -- It takes the keeps off what you carry and steals one of them, which comes back on its corpse.;
+#action {^The Pygmy whacks you with dark power!$} {
+    #var thief_name pygmy;
+    #var thief_full {Sunset Pygmy};
+    .thief_seen;
+} {6};
+
+#NOP -- Moonwick Lightfinger, the kender in the Inn of the Last Home, picks your purse and takes bags.;
+#action {^You look down to find %1's hand in your purse.$} {
+    #format thief_name {%l} {%1};
+    #var thief_full {%1};
+    .thief_seen;
+} {6};
+
 #NOP -- The same thief taking something. The line doesn't name it, so the name from its last scan is used.;
+#NOP -- Admiral Rogers (ROTC) gives only this line: he takes the keeps off what you carry and makes you drop things.;
 #action {^You notice something missing from your inventory!$} {
     .thief_seen;
 } {6};
@@ -109,6 +125,11 @@
     #var thief_hold 1;
     #NOP -- Ends by itself after 10 minutes if its corpse never comes.;
     #delay {thief_hold} {.thief_done} {600};
+    #NOP -- A running bot holds still until the thief is dead and your things are kept again (.thief_done);
+    #if {$bot[active] && !$bot[paused] && !&{thief_bot_paused}} {
+        #var thief_bot_paused 1;
+        .pause;
+    };
     #NOP -- It scans every round of the fight, so attack it once and stay quiet for 30 seconds.;
     #if {&{thief_quiet}} {
         #return;
@@ -119,16 +140,60 @@
         #echo {<faa>Thief:<088> $thief_full is robbing you, attacking it. Bagging waits until it is dead.};
         kill $thief_name;
     } {
-        #echo {<faa>Thief:<088> something is robbing you. Bagging waits until it is dead.};
-        kill thief;
+        #NOP -- No scan named it (Admiral Rogers in ROTC robs the moment you attack him), so it is the mob you fight;
+        #echo {<faa>Thief:<088> something is robbing you. Bagging waits until what you fight is dead.};
+        #NOP -- A mob can also rob you as you walk past, like an Arms Merchant on the Science plains did.;
+        #NOP -- With no fight no corpse ends the hold, so it ends after 20 seconds out of combat.;
+        #NOP -- It says the room and the mobs in it first. Your things are kept again and the bot carries on.;
+        #map get roomvnum thief_vnum;
+        #var thief_seen_mobs {};
+        #foreach {$room[mobs][%*]} {thief_mob} {
+            #if {"$thief_seen_mobs" == ""} {
+                #var thief_seen_mobs {$thief_mob[name]};
+            } {
+                #var thief_seen_mobs {$thief_seen_mobs, $thief_mob[name]};
+            };
+        };
+        #if {"$thief_seen_mobs" == ""} {
+            #var thief_seen_mobs {no mobs seen};
+        };
+        #delay {thief_nofight} {
+            #if {!$incombat} {
+                #echo {<faa>Thief:<088> you were robbed with no fight, in room $thief_vnum. In the room: $thief_seen_mobs. Check your inventory for what is missing.};
+                .thief_done;
+            };
+        } {20};
     };
 };
 
 #NOP -- After the thief's corpse (corpsetrig.tin) or 10 minutes. The i shows what lost its keep.;
+#NOP -- A character file can set thief_rekeep to an alias that keeps its own items again (sent here first).;
 #alias {.thief_done} {
     #unvar thief_hold;
-    #echo {<faa>Thief:<088> bagging is back on. Keep again anything that lost its keep.};
-    i;
+    #undelay {thief_hold};
+    #undelay {thief_nofight};
+    #NOP -- The next theft names its own thief, an old name would attack the wrong mob;
+    #unvar thief_name;
+    #unvar thief_full;
+    #NOP -- The i shows what lost its keep. A character re-keep sends its own i, so none is sent then.;
+    #NOP -- A bag count in the re-keep reads the next listing, and a second i would be counted twice.;
+    #if {"$thief_rekeep" != ""} {
+        #echo {<faa>Thief:<088> bagging is back on, keeping your items again.};
+        $thief_rekeep;
+    } {
+        #echo {<faa>Thief:<088> bagging is back on. Keep again anything that lost its keep.};
+        i;
+    };
+    #NOP -- The bot carries on once the keeps and the i are done;
+    #if {&{thief_bot_paused}} {
+        #unvar thief_bot_paused;
+        #delay {thief_bot_go} {
+            #if {$bot[active] && $bot[paused]} {
+                #echo {<faa>Thief:<088> your things are kept again, the bot carries on.};
+                ..;
+            };
+        } {10};
+    };
 };
 #NOP -- toggle graft_yes: say yes when the daemon offers you a graft;
 #action {^The daemon hisses: Dost thou choose to graft with me %w?} {
@@ -473,8 +538,9 @@
 } {2};
 
 #NOP -- inventory[satchel] is 1 while your last i listed a Celestial Satchel of Balance (the i alias sets it back to 0).;
-#NOP -- Inventory line: normal is " 1 *Celestial Satchel of Balance." and necro is " *Celestial Satchel of Balance";
-#action {^{\s*(?:\d+\s+)?\*?}Celestial Satchel of Balance{\.?}$} {#var inventory[satchel] 1} {2};
+#NOP -- Inventory line: normal is " 1 *Celestial Satchel of Balance." and necro is " *Celestial Satchel of Balance".;
+#NOP -- In a shop i is the shop's price list, "12 : *Celestial Satchel of Balance   keeping", which counts too.;
+#action {^{\s*(?:\d+\s+)?\*?|\d+ +: \*?}Celestial Satchel of Balance{\.?(?: +(?:keeping|\d+))? *}$} {#var inventory[satchel] 1} {2};
 
 #NOP --- Play Cult;
 #action {Gargoyle <cgame>: The remaining roles were:} {#if {$toggles[cult] && !$idle_flag} {#delay 6 {cult join}}} {2};

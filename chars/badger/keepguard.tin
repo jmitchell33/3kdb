@@ -1,14 +1,16 @@
-#NOP -- keepguard: kept items stay kept. A thief or bandit that takes an item, a disarm, a death or anything;
-#NOP -- else can leave an item unkept without saying so. Then bag1, bpocket or a mage box trip puts it away.;
+#NOP -- keepguard: kept items stay kept.;
+#NOP -- A thief or bandit that takes an item, a disarm, a death or anything else can leave an item unkept without saying so.;
+#NOP -- Then bag1, bpocket or a mage box trip puts it away.;
 #NOP -- A thief's inventory scan holds bag1 and bpocket (thief_hold, common/actions.tin) until it is dead.;
-#NOP -- The kept items are learned from every inventory listing (the * in front) and every "You keep" line,;
-#NOP -- and saved to keepguard_data.tin, so an item that loses its keep while you're away is still known.;
+#NOP -- The kept items are learned from every inventory listing (the * in front) and every "You keep" line.;
+#NOP -- They are saved to keepguard_data.tin, so an item that loses its keep while you're away is still known.;
 #NOP -- A kept item that goes into a bag, the deep pocket or the box is taken back out and kept again.;
 #NOP -- A kept item an inventory listing shows without its * is kept again.;
 #NOP -- "You unkeep" lines (typed or from a script) take the item off the list, so letting one go still works.;
 #NOP -- Corpses and remains are left out, the corpse scripts keep and unkeep those themselves.;
-#NOP -- It only acts while a bot is running. Outside a bot an inventory, a put or an unkeep sends nothing.;
-#NOP -- The list still learns from those, so a bot later knows what you keep.;
+#NOP -- It acts with or without a bot.;
+#NOP -- A thief once robbed with no bot running, nothing was kept again, and the next bot bagged and sold it all.;
+#NOP -- To let an item go, unkeep it, that takes it off the list.;
 #NOP -- akeepguardon and akeepguardoff turn it on and off (btoggle keepguard), keepguard lists the items.;
 
 #class {char_keepguard} {kill};
@@ -30,8 +32,15 @@
     };
 };
 
+#NOP -- Off means off at once: a fetch or keep already waiting on a delay is dropped too;
 #alias {akeepguardoff} {
     #var kg[on] 0;
+    #undelay {kg_fetch};
+    #undelay {kg_rekeep};
+    #undelay {kg_bagcount};
+    #unvar kg_rekeep_wait;
+    #var kg[queue] {};
+    #var kg[count] {};
     #echo {<ceb>Keep guard:<088> off.};
     #if {&{bt_list}} {
         .bt_save {keepguard};
@@ -58,10 +67,19 @@
     #replace result {{^(a|an|the) }} {};
 };
 
-#NOP -- Corpses, remains and anything preserved belong to the corpse scripts;
+#NOP -- Corpses, remains and anything preserved belong to the corpse scripts.;
+#NOP -- The pub crawl button can't be dropped or put away, so it never needs keeping again.;
+#NOP -- "You keep all your <word>s." is the game's answer to keep all, not an item.;
+#NOP -- A plain unidentified bag is loot (Hefa's bag of sending looks like this).;
+#NOP -- Keeping it again would make it the first bag, so the bags would put loot into it.;
+#NOP -- Items a bot keeps only for its run (door keys, the Knivur pick, the Ralintaro scroll, the Lost Woods crystal) are let go again.;
+#NOP -- That happens when they are used or the bot ends, so they are never learned as yours.;
 #function {kgSkip} {
     #var result 0;
-    #regex {%0} {{corpse|remains|preserved|^~}} {
+    #regex {%0} {{corpse|remains|preserved|pub crawl|^~|^all your |^bag$}} {
+        #var result 1;
+    };
+    #regex {%0} {{^(?:a )?(?:steel key|gold key|dwarven steel pick|scroll|small dark crystal|small brass key|small iron key|gloves of acid protection)$}} {
         #var result 1;
     };
 };
@@ -76,7 +94,11 @@
             #return;
         };
     };
-    #var {kg_items[$kg_k]} {@kgId{$kg_k}};
+    #if {&kg_old_id[$kg_k]} {
+        #var {kg_items[$kg_k]} {$kg_old_id[$kg_k]};
+    } {
+        #var {kg_items[$kg_k]} {@kgId{$kg_k}};
+    };
     #delay {kg_save} {.kg_save} {5};
 };
 
@@ -86,6 +108,9 @@
     };
     #var kg_k {@kgKey{%1}};
     #if {"$kg_k" != "" && &kg_items[$kg_k]} {
+        #NOP -- The word is remembered. Unkeeping a spare copy takes the item off the list.;
+        #NOP -- The kept copy goes back on at the next listing with the word that worked, not a guess the game may not know.;
+        #var {kg_old_id[$kg_k]} {$kg_items[$kg_k]};
         #unvar {kg_items[$kg_k]};
         #delay {kg_save} {.kg_save} {5};
     };
@@ -111,40 +136,154 @@
     };
 };
 
-#NOP -- @kgActive{}: 1 when keep guard is on and a bot is running, paused or not;
+#NOP -- @kgActive{}: 1 when keep guard is on, bot or not;
 #function {kgActive} {
-    #if {"$kg[on]" == "1" && "$bot[active]" == "1"} {#return 1} {#return 0};
+    #if {"$kg[on]" == "1"} {#return 1} {#return 0};
 };
 
 #function {kgOnOff} {
     #if {"%0" == "1"} {#return on} {#return off};
 };
 
-#NOP -- Every "You keep" line: one item goes on the list. "You keep all your ..." says nothing about which;
-#NOP -- items, the next inventory listing fills those in;
+#NOP -- Every "You keep" line: one item goes on the list.;
+#NOP -- "You keep all your ..." says nothing about which items, the next inventory listing fills those in.;
+#NOP -- A keep that keep guard sent itself is checked against the item it was for (.kg_keep).;
+#NOP -- A word like shield can catch a looted shield, so an item caught that is not on the list is unkept at once.;
+#NOP -- A keep you type yourself (the keep alias) teaches keep guard the word that worked for that item.;
 #action {^You keep %*$} {
-    #if {"$kg[on]" == "1"} {
-        #regex {%1} {{^all }} {
-            #NOP;
-        } {
-            .kg_add {%1};
-        };
+    #NOP -- Only one action fires per line, so the Mount Knivur hold (common/areas/knivur.tin) rides on this one.;
+    .kn_inv_row {%1};
+    #if {"$kg[on]" != "1"} {
+        #return;
     };
+    #NOP -- A #return inside a #regex body would not leave this action, so it is an #if.;
+    #if {"%1" == "all %*"} {
+        #return;
+    };
+    #var kg_got {@kgKey{%1}};
+    #if {&kg_wait[]} {
+        #var kg_want {$kg_wait[1]};
+        #list kg_wait delete 1;
+        #if {"$kg_got" != "$kg_want" && !&kg_items[$kg_got]} {
+            #echo {<faa>Keep guard:<088> keeping $kg_want caught $kg_got instead, unkeeping it. Type keep <word> for $kg_want once so the right word is learned.};
+            #send {unkeep $kg_items[$kg_want]};
+        };
+        #return;
+    };
+    .kg_add {%1};
+    .kg_learn {$kg_got};
 } {8};
+
+#NOP -- keep <words>: sent as typed, and the words are saved for the item the game names.;
+#NOP -- Words with a number are not saved, since button 2 points at a different item once the inventory changes.;
+#NOP -- Words starting with all are not saved either.;
+#alias {keep} {
+    #var kg_typed {%0};
+    #delay {kg_typed} {#var kg_typed {}} {3};
+    #send {keep %0};
+};
+
+#alias {.kg_learn} {
+    #if {"$kg_typed" == "" || "%1" == "" || !&{kg_items}} {
+        #return;
+    };
+    #if {!&kg_items[%1]} {
+        #return;
+    };
+    #var kg_learn_ok 1;
+    #regex {$kg_typed} {{^all\b|\d}} {
+        #var kg_learn_ok 0;
+    };
+    #if {$kg_learn_ok && "$kg_items[%1]" != "$kg_typed"} {
+        #var {kg_items[%1]} {$kg_typed};
+        #delay {kg_save} {.kg_save} {5};
+    };
+    #var kg_typed {};
+};
+
+#NOP -- .kg_keep_bags: keep the real bags by their own names.;
+#NOP -- keep all bag would also keep loot bags and other containers that answer to bag (a lunch box).;
+#NOP -- The bags would then put loot into them.;
+#alias {.kg_keep_bags} {
+    .kg_send {keep all shopping bag};
+    .kg_send {keep all bag of honey nut clusters};
+};
+
+#NOP -- .kg_keep <key>: keep one listed item by its saved word and wait for the game to say which item it kept.;
+#NOP -- The satchel's keep line goes to its own action in bagcount.tin, so it is not waited for.;
+#alias {.kg_keep} {
+    #if {"$kg[on]" != "1" || !&kg_items[%1]} {
+        #return;
+    };
+    #if {"%1" == "celestial satchel of balance"} {
+        #send {keep satchel};
+        #return;
+    };
+    #list kg_wait add {%1};
+    #delay {kg_wait} {#list kg_wait clear} {10};
+    #send {keep $kg_items[%1]};
+};
 
 #action {^You unkeep %*$} {
     .kg_remove {%1};
 } {8};
 
-#NOP -- Inventory lines while the i alias is reading them (inventory_check). With a * the item is kept and;
-#NOP -- goes on the list, without one an item on the list gets kept again. A bag only needs keep all bag.;
+#NOP -- Inventory lines while the i alias is reading them (inventory_check).;
+#NOP -- With a * the item is kept and goes on the list, without one an item on the list gets kept again.;
+#NOP -- A bag only needs keep all for its kind.;
+#NOP -- It runs before the shared actions on the cooler line (corpsemanager.tin) and the satchel line (actions.tin).;
+#NOP -- Those won the line before, so a cooler that lost its keep was never kept again. Their flags are set here instead.;
 #action {{^\s*\d+ (.+)$}} {
+    #NOP -- Only one action fires per line, so the Lucanus wear check (actions.tin) rides on this one too.;
+    #NOP -- So do the rows ident.tin reads before a sell trip, while it is reading them.;
+    #if {"$bid[reading]" == "1"} {
+        .bid_row {%0};
+    };
+    #if {"$bsell[reading]" == "1"} {
+        .bsell_handrow {%0};
+    };
+    #if {"$inventory_check" == "1"} {
+        .luc_worn_line {%2};
+        .kn_inv_row {%2};
+    };
+    #NOP -- In a shop the row is the price list's, ": *Tech Ultra-Cooler   keeping";
+    #regex {%2} {{^(?:: )?\*?Tech Ultra-Cooler\.?(?: +(?:keeping|\d+))? *$}} {
+        #var inventory[cooler] 1;
+    };
+    #regex {%2} {{^(?:: )?\*?Celestial Satchel of Balance\.?(?: +(?:keeping|\d+))? *$}} {
+        #var inventory[satchel] 1;
+    };
+    #NOP -- Same for the coffin line (corpsemanager.tin), the morgue trip only runs when it has seen a coffin.;
+    #NOP -- [FULL] on the line means the coffin holds all it can, so that count is its max.;
+    #regex {%2} {{^(?:: )?\*?An enchanted coffin \((\d+) corpses?\)(.*)$}} {
+        #var kg_cof_n &1;
+        #var kg_cof_rest {&2};
+        #var inventory[coffin] 1;
+        #if {$corpse_check} {
+            #var corpses[coffin] $kg_cof_n;
+        };
+        #regex {$kg_cof_rest} {\[FULL\]} {
+            #var corpses[coffin] $kg_cof_n;
+            #var corpses[coffin_max] $kg_cof_n;
+        };
+    };
     #if {"$inventory_check" != "1" || "$kg[on]" != "1"} {
         #return;
     };
     #var kg_line {%2};
+    #NOP -- The listing is checked as a whole once it has all come in (.kg_inv_end).;
+    #if {"$kg_inv_open" != "1"} {
+        #var kg_inv_open 1;
+        #var kg_inv_kept {};
+        #var kg_inv_unkept {};
+    };
+    #delay {kg_inv_end} {.kg_inv_end} {1};
     #regex {$kg_line} {{^\*(.+)$}} {
         .kg_add {&1};
+        #var kg_k {@kgKey{&1}};
+        #if {"$kg_k" != ""} {
+            #var {kg_inv_kept[$kg_k]} {1};
+        };
     } {
         #if {!&{kg_items} || !@kgActive{}} {
             #return;
@@ -155,8 +294,9 @@
             #return;
         };
         #if {&kg_items[$kg_k]} {
-            #regex {$kg_k} {{\bbag\b}} {
-                .kg_send {keep all bag};
+            #NOP -- Each kind of bag is kept by its own name. keep all bag would keep every loot bag and lunch box too.;
+            #regex {$kg_k} {{shopping bag|bag of honey nut clusters}} {
+                .kg_keep_bags;
                 #NOP -- The satchel's own line goes to the shared satchel action first, so it is kept with the bags;
                 #if {&kg_items[celestial satchel of balance]} {
                     .kg_send {keep satchel};
@@ -164,11 +304,48 @@
                     #delay {kg_bagcount} {bagcount quiet} {4};
                 };
             } {
-                .kg_send {keep $kg_items[$kg_k]};
+                #var {kg_inv_unkept[$kg_k]} {1};
             };
         };
     };
-} {9};
+} {1.5};
+
+#NOP -- .kg_inv_end: the whole listing is in.;
+#NOP -- An unkept copy of a listed item is kept again only when no kept copy of it is in the listing.;
+#NOP -- One kept copy is enough, so a second key or tool picked up stays loot.;
+#alias {.kg_inv_end} {
+    #var kg_inv_open 0;
+    #NOP -- Waiting on this listing after a put (.kg_fetch_check).;
+    #NOP -- A kept copy still on you means the one put away was a spare, so it stays in the bag.;
+    #if {"$kg_fetch_wait" == "1"} {
+        #var kg_fetch_wait 0;
+        #undelay {kg_fetch_fallback};
+        #foreach {*kg[queue][]} {kg_k} {
+            #if {"$kg_k" == ""} {
+                #continue;
+            };
+            #var kg_is_bag 0;
+            #regex {$kg_k} {{shopping bag|bag of honey nut clusters}} {
+                #var kg_is_bag 1;
+            };
+            #if {!$kg_is_bag && &kg_inv_kept[$kg_k]} {
+                #echo {<ceb>Keep guard:<088> your kept $kg_k is still on you, the one put away was a spare.};
+                #unvar {kg[queue][$kg_k]};
+                #unvar {kg[count][$kg_k]};
+            };
+        };
+        #if {&kg[queue][]} {
+            .kg_fetch;
+        };
+    };
+    #foreach {*kg_inv_unkept[]} {kg_k} {
+        #if {!&kg_inv_kept[$kg_k]} {
+            .kg_keep {$kg_k};
+        };
+    };
+    #var kg_inv_kept {};
+    #var kg_inv_unkept {};
+};
 
 #NOP -- .kg_put <item> <container>: called by the "You put" action in gypsyid.tin (one action per line).;
 #NOP -- A kept item that went in is queued, and fetched back once the corpse burst has finished;
@@ -181,6 +358,15 @@
     };
     #var kg_k {@kgKey{%1}};
     #if {"$kg_k" == "" || !&kg_items[$kg_k]} {
+        #return;
+    };
+    #NOP -- Lucanus pieces are legendary, so one put away is a second copy and the kept one is still on you.;
+    #NOP -- Taking the copy back out would make it pop, so it stays in the bag;
+    #var kg_legend 0;
+    #regex {%1} {%iof lucanus} {
+        #var kg_legend 1;
+    };
+    #if {$kg_legend} {
         #return;
     };
     #NOP -- A second put away of the same item within 10 minutes is a loot copy that was never kept.;
@@ -201,14 +387,54 @@
     };
     #NOP -- Once per item, a put all runs for every bag;
     #if {!&kg[queue][$kg_k]} {
-        #echo {<ceb>Keep guard:<088> $kg_k was put away, getting it back out.};
+        #echo {<ceb>Keep guard:<088> $kg_k was put away, checking your inventory for the kept one.};
     };
     #var {kg[queue][$kg_k]} {$kg_where};
-    #delay {kg_fetch} {.kg_fetch} {2};
+    #NOP -- Counted, so ten bags that went into the pocket all come back out, not just one;
+    #if {&kg[count][$kg_k]} {
+        #math {kg[count][$kg_k]} {$kg[count][$kg_k] + 1};
+    } {
+        #var {kg[count][$kg_k]} {1};
+    };
+    #delay {kg_fetch} {.kg_fetch_check} {2};
 };
 
-#NOP -- Everything keepguard sends goes through here;
+#NOP -- .kg_fetch_check: the put line can't say whether the kept copy went in or a loot copy of the same item.;
+#NOP -- The game never puts a kept item away, so the inventory is listed first.;
+#NOP -- .kg_inv_end fetches only the items with no kept copy left on you.;
+#NOP -- Bags are fetched straight away, many of one kind are kept.;
+#NOP -- If the listing never comes, everything is fetched after 8 seconds, a spare back out is better than a loss.;
+#alias {.kg_fetch_check} {
+    #var kg_only_bags 1;
+    #foreach {*kg[queue][]} {kg_k} {
+        #if {"$kg_k" == ""} {
+            #continue;
+        };
+        #regex {$kg_k} {{shopping bag|bag of honey nut clusters}} {
+            #NOP;
+        } {
+            #var kg_only_bags 0;
+        };
+    };
+    #if {$kg_only_bags} {
+        .kg_fetch;
+        #return;
+    };
+    #var kg_fetch_wait 1;
+    #delay {kg_fetch_fallback} {
+        #if {"$kg_fetch_wait" == "1"} {
+            #var kg_fetch_wait 0;
+            .kg_fetch;
+        };
+    } {8};
+    i;
+};
+
+#NOP -- Everything keepguard sends goes through here, so nothing goes out while it is off;
 #alias {.kg_send} {
+    #if {"$kg[on]" != "1"} {
+        #return;
+    };
     #send {%1};
 };
 
@@ -225,11 +451,19 @@
         };
         #NOP -- Remembered for the "You have no" and "There is no" replies below;
         #var {kg[asked][$kg_id]} {{key}{$kg_k}{where}{$kg[queue][$kg_k]}};
+        #var kg_n 1;
+        #if {&kg[count][$kg_k]} {
+            #var kg_n $kg[count][$kg_k];
+        };
         #if {"$kg[queue][$kg_k]" == "pocket"} {
-            .kg_send {get $kg_id from deep pocket};
+            #loop 1 $kg_n kg_i {
+                .kg_send {get $kg_id from deep pocket};
+            };
         };
         #elseif {"$kg[queue][$kg_k]" == "box"} {
-            .kg_send {get $kg_id from box};
+            #loop 1 $kg_n kg_i {
+                .kg_send {get $kg_id from box};
+            };
         };
         #else {
             #format kg_bags {%d} {$bagcount};
@@ -237,39 +471,32 @@
                 .kg_send {get $kg_id from bag $kg_bag};
             };
         };
-        .kg_send {keep $kg_id};
+        #NOP -- keep with a name keeps only one copy, so the real bags are kept with keep all by their name;
+        #regex {$kg_k} {{shopping bag|bag of honey nut clusters}} {
+            .kg_keep_bags;
+        } {
+            .kg_keep {$kg_k};
+        };
     };
     #var kg[queue] {};
+    #var kg[count] {};
     #delay {kg_asked} {#var kg[asked] {}} {15};
 };
 
-#NOP -- @kgShort{name}: the last word of a name, which is what most items answer to;
-#function {kgShort} {
-    #var result {};
-    #regex {%0} {{(\S+)\s*$}} {
-        #var result {&2};
-    };
-};
-
-#NOP -- The game doesn't know every item by its whole name. A metallic plasma pistol only answers to pistol,;
-#NOP -- so its keep gets "You have no metallic plasma pistol." back. Then the last word is tried and saved;
-#NOP -- as the item's name, so the next fetch uses it straight away;
+#NOP -- The game doesn't know every item by its whole name, a metallic plasma pistol only answers to pistol.;
+#NOP -- Guessing the last word once fetched and kept looted shields for the barrier shield, so it only warns now.;
+#NOP -- Typing keep <word> for the item once saves the word that works (the keep alias above).;
 #action {^You have no %*.$} {
-    #if {"%1" == "" || !&kg[asked][%1]} {
+    #if {&kg_wait[]} {
+        #var kg_want {$kg_wait[1]};
+        #list kg_wait delete 1;
+        #echo {<faa>Keep guard:<088> the game doesn't know $kg_items[$kg_want] for $kg_want. Type keep <word> for it once.};
         #return;
     };
-    #var kg_k {$kg[asked][%1][key]};
-    #var kg_w {$kg[asked][%1][where]};
-    #unvar {kg[asked][%1]};
-    #var kg_short {@kgShort{%1}};
-    #if {"$kg_short" == "" || "$kg_short" == "%1" || !&kg_items[$kg_k]} {
-        #return;
+    #if {&kg[asked][%1]} {
+        #unvar {kg[asked][%1]};
+        #echo {<faa>Keep guard:<088> the game doesn't know %1. Type keep <word> for it once.};
     };
-    #var {kg_items[$kg_k]} {$kg_short};
-    #delay {kg_save} {.kg_save} {5};
-    #var {kg[queue][$kg_k]} {$kg_w};
-    #echo {<ceb>Keep guard:<088> the game doesn't know %1, trying $kg_short.};
-    .kg_fetch;
 } {8};
 
 #NOP -- A fetch tries every bag, so the bags without the item are hidden;
@@ -290,6 +517,34 @@
 #NOP -- (common/actions.tin) holds bag1 and bpocket with thief_hold and sends an i after its corpse.;
 #NOP -- That i lets keep guard keep everything on the list again.;
 
+#NOP -- After a thief dies, every item on the list is kept again by name.;
+#NOP -- This doesn't rely on the i listing, which once left everything unkept and the next shop run sold or disposed of it.;
+#NOP -- A thief can take or drop a bag, so the bags are counted again after the keeps (bag1 fills by number).;
+#var thief_rekeep {.kg_rekeep_all;bagcount quiet};
+#alias {.kg_rekeep_all} {
+    #if {"$kg[on]" != "1" || !&{kg_items}} {
+        #return;
+    };
+    .kg_keep_bags;
+    #foreach {*kg_items[]} {kg_k} {
+        #if {"$kg_k" == ""} {
+            #continue;
+        };
+        #NOP -- Bags were all kept above. A continue inside the regex would not reach the loop, so a flag is used;
+        #var kg_skip 0;
+        #regex {$kg_k} {{shopping bag|bag of honey nut clusters|^\*}} {
+            #var kg_skip 1;
+        };
+        #if {!$kg_skip} {
+            .kg_keep {$kg_k};
+        };
+    };
+    #if {&kg_items[celestial satchel of balance]} {
+        .kg_send {keep satchel};
+        #delay {kg_bagcount} {bagcount quiet} {4};
+    };
+};
+
 #NOP -- A put all that tries to put one bag in another only happens when the bags lost their keep, like a thief;
 #NOP -- in the Lost City unkeeping everything. Keep the bags at once, then an i keeps every other listed item again.;
 #NOP -- The delay stops a whole bagging burst from sending it more than once.;
@@ -302,7 +557,7 @@
     };
     #var kg_rekeep_wait 1;
     #echo {<faa>Keep guard:<088> the bags lost their keep, keeping them and everything on the list again.};
-    #send {keep all bag};
+    .kg_keep_bags;
     #delay {kg_rekeep} {
         #unvar kg_rekeep_wait;
         i;

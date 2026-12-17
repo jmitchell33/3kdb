@@ -1,0 +1,14 @@
+# Gamer's House
+
+**Chaos**, mob class 1k to 13k
+
+- **Creator:** Kendric
+- **Rewards:** Quest - #1 Marbles
+- **Rooms:** 11
+- **Getting there:** enter, 4w, e, s, w, s, 2e, grab joystick
+- **Getting back:** out, 2w, n, e, n, 2w, 3e, vortex
+- **Note:** Kendric's game house. The den has play diablo 2 and play 3kraft, the living room play halo and play dead or alive 3. Fred the lazy gamer lies in the bedroom. The lint marble comes from the laundry (qdata marbles lint, getmarble lint). The vent in the west hallway hides something, close vent shuts its air slits but it still does not come out, not solved yet.
+- **Bot mobs:** Fred the lazy gamer
+- **Bots:** gamershouse
+
+[All areas](../areas.md)

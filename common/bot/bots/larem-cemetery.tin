@@ -1,21 +1,39 @@
 #class {bot} {kill}
 #class {bot} {open}
 
+#var {area} {Larem Cemetery};
 #var check_room 0;
 
-#echo {<afb>----            Larem Cemetery            ----<088>};
+#var bot_message_1 '----  LAREM CEMETERY STEPPER  ----';
+#var bot_message_2 '----  MAUSOLEUMS, TUNNELS AND KORONDIR  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
 
-#var {bot[path]} {enter mausoleum;out;s;enter mausoleum;out;e;n;e;s;enter mausoleum;out;e;n;{say shalandra;enter mausoleum;push lid;search coffin;d};n;e;s;n;n;s;w;w;w;{search roots;get key;keep key;e};n;n;w;e;e;e;w;{unlock door;open door;n};{push altar;d};u;s;w;s;s;e;s;u;out;w;w;w};
+#NOP -- Starts at the cemetery path (30237) and ends there.;
+#NOP -- The map exits do the special moves by themselves.;
+#NOP -- Entering the very large mausoleum says shalandra.;
+#NOP -- Going down pushes the coffin lid and searches it, and the steel door north is unlocked and opened.;
+#NOP -- Going down in the antechamber pushes the altar, and going up from under the coffin pushes the lid.;
+#NOP -- Vampires jump out of the coffins and dirt mounds as you leave a dead end.;
+#NOP -- maphelper.tin steps the map back, the bot kills them and sends the move again.;
+#NOP -- The steel key for the door is found in the roots of the west dead end.;
+#NOP -- It is kept until the door is open, so the corpse actions after a vampire kill don't bag it.;
+#NOP -- Then it is let go to be bagged like loot.;
+#var {bot[path]} {enter mausoleum;out;s;enter mausoleum;out;e;n;e;s;enter mausoleum;out;e;n;enter mausoleum;d;n;e;n;s;s;n;w;w;w;{search roots;keep steel key;#var larem_key 1;e};n;n;w;e;e;e;w;{n;unkeep steel key;#var larem_key 0};d;u;s;w;s;s;e;s;u;out;w;w;w};
+
+#NOP -- A bot stopped between the roots and the door still lets the key go.;
+#alias {.larem_release} {
+    #if {"$larem_key" == "1"} {
+        unkeep steel key;
+    };
+    #var larem_key 0;
+};
+#var bot_release {.larem_release};
 
 #list botmobs clear;
-
 #list botmobs add {{{long} {A wandering vampire} {target} {vampire}}};
 #list botmobs add {{{long} {A vampire} {target} {vampire}}};
 #list botmobs add {{{long} {Korondir the Anti-Paladin} {target} {korondir}}};
-
-
-#action {As you turn to walk out, a vampire jumps out from inside the coffin} {#var incombat 1;mapUndo};
-#action {The vampire blocks your way!} {mapUndo} {2};
 
 #class {bot} {close}
 #read common/bot/generic.tin
