@@ -432,19 +432,72 @@
 #NOP -- Only the first copy of a piece matters. One you don't have yet is picked up and kept.;
 #NOP -- One you carry or wear already is left alone, so your copy is never at risk.;
 #NOP -- The new one is up to your corpse actions. A second copy pops (is lost) once you have it, even smuggled.;
+#NOP -- Only the get is sent at first. The keep goes only after its Ok., and the inventory is read only when a piece came out.;
+#NOP -- When nothing came out of the corpse, nothing more is sent and <then> runs at once.;
 #alias {.lucTake} {
     #var luc_tk_then {%2};
+    #var luc_tk_got 0;
+    #list luc_tq create {};
     .lucFreshWatch;
     #foreach {%1} {luc_p} {
         #if {"$luc_carry[$luc_p]" != "1"} {
-            #if {"$luc_fw_on" == "1"} {
-                #list luc_fq add {$luc_p};
-            };
-            get $luc_p from corpse;
-            keep $luc_p;
+            #list luc_tq add {$luc_p};
         };
     };
-    #delay {luc_take} {.lucScan {$luc_tk_then}} {2};
+    #if {&luc_tq[] == 0} {
+        .lucTakeEnd;
+        #return;
+    };
+    #class {luc_take} {kill};
+    #class {luc_take} {open};
+    #NOP -- {Ok[.]} keeps the pattern apart from the {Ok\.} one in a character file, two actions with the same pattern are one action.;
+    #action {^{Ok[.]}$} {
+        .lucTakeAnswer 1;
+    } {4};
+    #action {^There is no %w in the corpse.$} {
+        #if {"$luc_tq[1]" == "%%1"} {
+            .lucTakeAnswer 0;
+        };
+    } {4};
+    #class {luc_take} {close};
+    #foreach {$luc_tq[%*]} {luc_p} {
+        get $luc_p from corpse;
+    };
+    #delay {luc_take} {.lucTakeEnd} {3};
+};
+
+#NOP -- .lucTakeAnswer <1|0>: the get for the first piece in luc_tq answered, 1 when the piece came out;
+#alias {.lucTakeAnswer} {
+    #if {&luc_tq[] == 0} {
+        #return;
+    };
+    #var luc_ta_p {$luc_tq[1]};
+    #list luc_tq delete 1;
+    #if {%1} {
+        #var luc_tk_got 1;
+        keep $luc_ta_p;
+        #if {"$luc_fw_on" == "1"} {
+            #var luc_fresh[$luc_ta_p] 1;
+        };
+    };
+    #if {&luc_tq[] == 0} {
+        .lucTakeEnd;
+    };
+};
+
+#alias {.lucTakeEnd} {
+    #undelay {luc_take};
+    #class {luc_take} {kill};
+    #list luc_tq create {};
+    #var luc_te_then {$luc_tk_then};
+    #var luc_tk_then {};
+    #if {"$luc_tk_got" == "1"} {
+        #var luc_tk_got 0;
+        .lucScan {$luc_te_then};
+    };
+    #else {
+        $luc_te_then;
+    };
 };
 
 #NOP -------------------------------------------------------------------;
@@ -461,10 +514,9 @@
 };
 
 #NOP -- .lucFreshWatch: for 8 seconds after a Lucanus boss dies, note each piece that comes out of its corpse.;
-#NOP -- The get from .lucTake answers Ok. or There is no <piece> in the corpse., in the order they were sent (luc_fq).;
+#NOP -- A piece .lucTake got out of the corpse is noted by .lucTakeAnswer.;
 #NOP -- A get all from the corpse answers <name>: Ok. for each thing.;
 #NOP -- That is how the cooler step empties a corpse it picks up once the coffin is full, so those count too.;
-#NOP -- {Ok[.]} keeps the pattern apart from the {Ok\.} one in a character file, two actions with the same pattern are one action.;
 #alias {.lucFreshWatch} {
     #if {"$luc_fresh_do" == ""} {
         #return;
@@ -472,20 +524,8 @@
     #if {"$luc_fw_on" != "1"} {
         #var luc_fw_on 1;
         #var luc_fresh {};
-        #list luc_fq create {};
         #class {luc_fresh} {kill};
         #class {luc_fresh} {open};
-        #action {^{Ok[.]}$} {
-            #if {&luc_fq[] > 0} {
-                #var luc_fresh[$luc_fq[1]] 1;
-                #list luc_fq delete 1;
-            };
-        } {4};
-        #action {^There is no %w in the corpse.$} {
-            #if {&luc_fq[] > 0 && "$luc_fq[1]" == "%%1"} {
-                #list luc_fq delete 1;
-            };
-        } {4};
         #action {^{[ 0-9]*\*?(?:The )?}{Amulet|Boots|Bracelet|Breastplate|Cloak|Gloves|Greaves|Helmet|Ring|Sash|Shield} of Lucanus%*: {Ok|Taken}.$} {
             #var luc_fw_p @lucPiece{%%2};
             #if {"$luc_fw_p" != ""} {
@@ -501,7 +541,6 @@
 #alias {.lucFreshEnd} {
     #class {luc_fresh} {kill};
     #var luc_fw_on 0;
-    #list luc_fq create {};
     #if {&luc_fresh[] == 0} {
         #return;
     };
