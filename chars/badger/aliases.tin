@@ -382,7 +382,7 @@
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
     #loop $tmpBagCount @bag_first{} tmpBag {
-        put all in bag $tmpBag;
+        put all in @bagId{$tmpBag};
     };
     #NOP -- the "You put" line clears bagsFull and bag1_active in gypsyid.tin, one action per line;
 };
@@ -396,7 +396,7 @@
     };
     #format tmpBagCount {%d} $bagcount;
     #loop @bag_first{} $tmpBagCount tmpBag {
-        get %0 from bag $tmpBag;
+        get %0 from @bagId{$tmpBag};
     };
     keep %0;
 };
@@ -416,7 +416,7 @@
     #class {bagsearch_watch} {open};
     #NOP -- Only one action fires on a line, and item lines can have others (colours, highlights).;
     #NOP -- So this one goes first, and only on lines with the item that aren't a "You put", which the bagging code needs.;
-    #action {%i{^(?!You put|look in bag).*}$bs_item%*} {
+    #action {%i{^(?!You put|look in bag|look in satchel).*}$bs_item%*} {
         #if {"$bs_bag" != "0"} {
             #regex {%%0} {(worn } {
                 #var bs_worn 1;
@@ -449,8 +449,8 @@
         #delay {bagsearch_done} {.bs_done} {1};
         #return;
     };
-    #var bs_bag {bag $bs_next};
-    look in bag $bs_next;
+    #var bs_bag {@bagId{$bs_next}};
+    look in @bagId{$bs_next};
     #delay {bagsearch_next} {.bs_next} {1};
 };
 
@@ -493,7 +493,8 @@
     };
     drop all;
     #loop @bag_first{} $tmpBagCount tmpBag {
-        get all from bag $tmpBag;drop all;
+        get all from @bagId{$tmpBag};
+        drop all;
     };
     #var bagsFull 0;
     #var bag1_active 0;

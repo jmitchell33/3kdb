@@ -692,7 +692,8 @@ This is the bot cycler:
 
 - `bcy+ <bot>` adds a bot to the list, such as `bcy+ smurfs`.
 - `bcy- <bot>` removes one.
-- `bcy` shows the list.
+- `bcy` shows the list and how long the next bot waits after one ends.
+- `bcy delay <seconds>` sets that wait, 8 seconds by default and 3 at the lowest. It is saved.
 - `botclear` clears it.
 - `nextarea` starts the next area.
 
@@ -2047,7 +2048,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `..`: tells the bot to walk if it stopped and you don't know why.
 - `.skip`: leave the mob in this room alone and walk on, the bot fights the next mob it finds.
 - `3kdb`: share current bot status on party line.
-- `bcy`: current bot area cycler list.
+- `bcy`: current bot area cycler list, and the wait before the next bot. Usage: `bcy`, `bcy delay <seconds>` (3 or more, default 8)
 - `bcy+`: add bot to cycler list. Usage: `bcy+ <botalias> - Ex: bcy+ smurfs`
 - `bcy-`: remove bot from cycler list. Usage: `bcy+ <botalias> - Ex: bcy- smurfs`
 - `botclear`: clears bot cycler.

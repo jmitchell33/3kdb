@@ -361,7 +361,8 @@
     };
     #var gid[state] cycle;
     .gid_echo {emptying $bagcount bags onto the floor.};
-    unbagall $bagcount;
+    #NOP -- bag2 empties every bag onto the floor, the Satchel of Holding included (@bagId in bagcount.tin);
+    bag2;
     #NOP -- the deep pocket (pPocket) holds loot too, onto the floor with the rest;
     #if {"$deeppocket" == "1"} {
         get all from deep pocket;
@@ -394,7 +395,10 @@
     #if {"$deeppocket" == "1"} {
         put all in deep pocket;
     };
-    bagall $bagcount;
+    #format gid_bags {%d} {$bagcount};
+    #loop @bag_first{} $gid_bags gid_b {
+        put all in @bagId{$gid_b};
+    };
     .gid_sync .gid_check;
 };
 
