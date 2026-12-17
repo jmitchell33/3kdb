@@ -111,7 +111,7 @@
 } {2};
 
 #NOP -- A piece already on when you log in never shows a wear line, so the inventory listing turns it on too.;
-#NOP -- Called by the inventory line action in keepguard.tin, with the line after its count;
+#NOP -- Called by the inventory row action at the bottom of this file, with the line after its count;
 #alias {.luc_worn_line} {
     #regex {%0} {%i{amulet|ring} of lucanus%*(worn} {
         #format luc_wp {%l} {&1};
@@ -161,7 +161,7 @@
 };
 
 #NOP -- A bear already worn when you log in never shows a wear line, so the inventory listing sets it too.;
-#NOP -- Called by the inventory line action in keepguard.tin, with the line after its count;
+#NOP -- Called by the inventory row action at the bottom of this file, with the line after its count;
 #alias {.bear_worn_line} {
     #regex {%0} {A little bear named Freeway%*(worn} {
         #if {"$bear_worn" != "1"} {
@@ -170,5 +170,44 @@
         };
     };
 };
+
+#NOP -- Every inventory row. Only one action fires per line, so this one hands each row to everything that reads it.;
+#NOP -- The ident and sell row readers (ident.tin) get them while they are reading.;
+#NOP -- The Lucanus and bear wear checks and the Mount Knivur items get them during an i.;
+#NOP -- It runs before the shared actions on the cooler line (corpsemanager.tin) and the satchel line (common actions.tin), so it sets their flags too.;
+#action {{^\s*\d+ (.+)$}} {
+    #if {"$bid[reading]" == "1"} {
+        .bid_row {%0};
+    };
+    #if {"$bsell[reading]" == "1"} {
+        .bsell_handrow {%0};
+    };
+    #if {"$inventory_check" == "1"} {
+        .luc_worn_line {%2};
+        .bear_worn_line {%2};
+        .kn_inv_row {%2};
+    };
+    #NOP -- In a shop the row is the price list's, ": *Tech Ultra-Cooler   keeping";
+    #regex {%2} {{^(?:: )?\*?Tech Ultra-Cooler\.?(?: +(?:keeping|\d+))? *$}} {
+        #var inventory[cooler] 1;
+    };
+    #regex {%2} {{^(?:: )?\*?Celestial Satchel of Balance\.?(?: +(?:keeping|\d+))? *$}} {
+        #var inventory[satchel] 1;
+    };
+    #NOP -- Same for the coffin line (corpsemanager.tin), the morgue trip only runs when it has seen a coffin.;
+    #NOP -- [FULL] on the line means the coffin holds all it can, so that count is its max.;
+    #regex {%2} {{^(?:: )?\*?An enchanted coffin \((\d+) corpses?\)(.*)$}} {
+        #var inv_cof_n &1;
+        #var inv_cof_rest {&2};
+        #var inventory[coffin] 1;
+        #if {$corpse_check} {
+            #var corpses[coffin] $inv_cof_n;
+        };
+        #regex {$inv_cof_rest} {\[FULL\]} {
+            #var corpses[coffin] $inv_cof_n;
+            #var corpses[coffin_max] $inv_cof_n;
+        };
+    };
+} {1.5};
 
 #class {player_actions} {close};

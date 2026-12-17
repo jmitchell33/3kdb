@@ -9,7 +9,7 @@
 - **Rooms:** 45
 - **Getting there:** portal, 12n, leave, 10n, 10w, nw, w
 - **Getting back:** e, se, portal
-- **Note:** An area full of orcs that hate dwarves. They certainly suspect you've been sent by the dwarves as well. They roam, they steal from your inventory, and some will attack you on sight! A full bot run (25 kills) saw no theft. If one does rob you, toggle thief_attack holds bagging and a running bot until what you fight is dead and your things are kept again.
+- **Note:** An area full of orcs that hate dwarves. They certainly suspect you've been sent by the dwarves as well. They roam, they steal from your inventory, and some will attack you on sight! A full bot run (25 kills) saw no theft. If one does rob you, what it took comes back on its corpse.
 - **Bot mobs:** Graktah, Orc Chief, Orc Commander, Orc Bodyguard, Orc Soldier, Burly Orc, Female Orc, Young Orc
 - **Bots:** `orc-village`
 
