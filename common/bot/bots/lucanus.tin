@@ -322,7 +322,7 @@
     #foreach {$luc_route[%*]} {luc_st} {
         #list bot[steps] add {{$luc_st}};
     };
-    #list bot[steps] add {{.lucFinish}};
+    #list bot[steps] add {{.lucFinishReport}};
     #var bot[step] 1;
     #var bot[walk] 1;
     #var lucb[blocks] 0;
@@ -334,7 +334,14 @@
 };
 
 #NOP -- luc_why, set before a walk out, says in the report why the bot ended;
+#NOP -- .lucFinishReport is the walk out's last step, and .botStep runs .botComplete after it by itself.;
+#NOP -- .lucFinish is the report plus .botComplete, for ending the bot from anywhere else.;
 #alias {.lucFinish} {
+    .lucFinishReport;
+    .botComplete;
+};
+
+#alias {.lucFinishReport} {
     #var luc_w @lucWantedList{};
     #if {"$luc_w" == ""} {
         #var luc_w {none};
@@ -352,7 +359,6 @@
     #list bot[steps] create {glance};
     #var bot[step] 1;
     .unpause;
-    .botComplete;
 };
 
 #NOP -------------------------------------------------------------------;
