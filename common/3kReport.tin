@@ -253,7 +253,26 @@
     #list deathSummary_sp_spent clear;
     #list deathSummary_eternal_gxp clear;
     #list deathSummary_reps clear;
+    #list deathSummary_mob_attacks_total clear;
+    #list deathSummary_eternal_erad clear;
+    #list deathSummary_summons_killed clear;
+    #list deathSummary_songs_lost clear;
     #echo {<eef>   -=+=-  -=+=-  -=+=-  -=+=-<088>      <eaa>3k KILL REPORT CLEARED          <eef>-=+=-  -=+=-  -=+=-  -=+=-<088>};
+};
+
+#NOP -- Kill report cap: every kill adds a row to each deathSummary list, and nothing else empties them.;
+#NOP -- Over a long session they can get big enough to crash tt++, so at report_cap_kills kills the report clears itself.;
+#NOP -- toggle report_cap turns this off. Called from common/corpsetrig.tin after each kill is added.;
+#var report_cap_kills 1000;
+#alias {.report_cap_check} {
+    #if {"$toggles[report_cap]" == "0"} {
+        #return;
+    };
+    #if {&deathSummary_mob[] < $report_cap_kills} {
+        #return;
+    };
+    3kReport-clear;
+    #echo {<ffa>3kReport: cleared after $report_cap_kills kills. A kill report that keeps growing all session can crash tt++, so it starts over. toggle report_cap turns this off.<088>};
 };
 
 #alias 3kReport {

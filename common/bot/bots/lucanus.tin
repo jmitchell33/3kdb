@@ -7,7 +7,7 @@
 #NOP -- Each wanted boss in turn, nearest first.;
 #NOP -- The walk there is worked out from the map, one room at a time, so a mob that blocks a move is seen and dealt with.;
 #NOP -- Only the bosses and the mobs that block the way are fought.;
-#NOP -- At a boss: ktrig and corpse_trig go off for the kill so nothing touches the corpse.;
+#NOP -- At a boss: ktrig (only if it was on, common/ktrig.tin) and corpse_trig go off for the kill so nothing touches the corpse.;
 #NOP -- Every piece it drops that you don't carry is taken and kept (never worn), the skipped and had ones too.;
 #NOP -- Then both go back on and corpse_trig runs for the rest of the corpse.;
 #NOP -- The other Serinth 2.0 mobs in the boss's room are killed after that, before the bot walks on (.lucClear).;
@@ -29,7 +29,7 @@
 #list botmobs clear;
 
 #NOP -- lucb[state]: idle (walking or nothing), boss (fighting a boss), loot, clear (the rest of its room), ride, fling (Byrontic threw you).;
-#NOP -- Also assist (fighting a blocker in a room another player was in first) and wait (every boss resting).;
+#NOP -- Also wait (every boss resting).;
 #var lucb[state] idle;
 #var lucb[target] {};
 #var lucb[upause] 0;
@@ -91,7 +91,6 @@
     #var luc_sk {$lucb[target]};
     .lucRestore;
     #undelay {luc_loot};
-    #undelay {luc_back};
     .lucHoldBot;
     #if {"$luc_sk" != ""} {
         #NOP -- Not rested, only put last: the bot comes back to it once the others are done;
@@ -403,11 +402,6 @@
 #alias {.lucBlocked} {
     #math lucb[blocks] {$lucb[blocks] + 1};
     #var luc_bn {%1};
-    #if {"$lucb[state]" == "assist"} {
-        #NOP -- Still kept in by the blocker while backing out: help kill it, then try again;
-        .lucAssist {$luc_bn};
-        #return;
-    };
     #map get roomvnum luc_dv;
     #if {$bot[foundplayer] && "$luc_doors[$luc_dv]" != "" && "$lucb[door_avoid]" == ""} {
         #NOP -- A player at a castle door: the map leaves this door out and goes in by the other one;
@@ -418,59 +412,22 @@
         #return;
     };
     #if {$bot[foundplayer]} {
-        #NOP -- A player was here first and this blocker is theirs: back out, try this boss later;
-        .lucSay $luc_bn blocks the way and $room[players][1] was here first, backing out and trying $luc_boss[$lucb[target]][name] later.;
-        .lucBackOut;
-        #return;
+        #NOP -- A player was here first: help kill the blocker so the way opens sooner, with corpse actions off here;
+        .lucSay $luc_bn blocks the way and $room[players][1] was here first, helping kill it. Corpse actions stay off in this room.;
+        .lucNoLoot;
     };
     #if {$lucb[blocks] > 12} {
         .lucSay blocked by $luc_bn 12 times, the bot is paused. .. to carry on.;
         .pause;
         #return;
     };
-    .lucDbg $luc_bn blocks the way, fighting it;
+    #if {!$bot[foundplayer]} {
+        .lucSay $luc_bn blocks the way, fighting it.;
+    };
     .lucHoldBot;
     #var lucb[blocker] {$luc_bn};
     .lucState block;
     .lucKill {$luc_bn};
-};
-
-#NOP -- .lucBackOut: put the target off and leave the way you came. That move can be blocked too;
-#alias {.lucBackOut} {
-    #var luc_later[$lucb[target]] 1;
-    #math luc_bi {$bot[step] - 1};
-    #if {$luc_bi < 1} {
-        .lucNext;
-        #return;
-    };
-    #var luc_back @oppositeDir{$bot[steps][$luc_bi]};
-    #if {"$luc_back" == "" || "$luc_back" == "$bot[steps][$luc_bi]"} {
-        #NOP -- The way in wasn't a plain direction, so the map finds the way on to the next boss;
-        .lucNext;
-        #return;
-    };
-    .lucHoldBot;
-    .lucState assist;
-    #var lucb[assist_back] {$luc_back};
-    .lucNoLoot;
-    $luc_back;
-    #delay {luc_back} {.lucBackedOut} {3};
-};
-
-#alias {.lucBackedOut} {
-    #if {"$lucb[state]" != "assist" || $incombat} {
-        #return;
-    };
-    #NOP -- The move went through (no block line in 3 seconds), on to the next boss from here;
-    .lucNext;
-};
-
-#NOP -- Kept in a room another player was in first: fight the blocker without corpse_trig, then leave;
-#alias {.lucAssist} {
-    #undelay {luc_back};
-    .lucSay kept in by %0, helping kill it. Corpse actions stay off in this room.;
-    .lucNoLoot;
-    .lucKill {%0};
 };
 
 #NOP -- .lucKill <mob>: kill by its full name, so a summon or golem sharing a word is never hit;
@@ -574,8 +531,7 @@
         #var lucb[ct] {$lucb[noloot_ct]};
     };
     #var corpsetrigStatus 0;
-    #send {ktrig OFF};
-    #var lucb[ktrig] 1;
+    .ktrig_hold;
     #var lucb[kills0] {$bot[stats][mobs]};
     #var lucb[boss_seen] @lucNow{};
     .lucState boss;
@@ -600,10 +556,7 @@
 
 #NOP -- ktrig and corpse_trig as they were before the boss fight;
 #alias {.lucRestore} {
-    #if {"$lucb[ktrig]" == "1"} {
-        #send {ktrig ON};
-        #var lucb[ktrig] 0;
-    };
+    .ktrig_release;
     #if {"$lucb[ct]" != ""} {
         #var corpsetrigStatus {$lucb[ct]};
         #var lucb[ct] {};
@@ -746,7 +699,7 @@
 #alias {.lucTick} {
     #NOP -- corpse_trig back on once you leave a room where it was off;
     #map get roomvnum luc_tv;
-    #if {"$lucb[noloot]" != "" && "$luc_tv" != "$lucb[noloot]" && "$lucb[state]" != "assist"} {
+    #if {"$lucb[noloot]" != "" && "$luc_tv" != "$lucb[noloot]"} {
         .lucLootBack;
     };
     #NOP -- A player was in this room before you: their kills aren't yours to loot;
@@ -781,19 +734,6 @@
                 .unpause;
                 #var bot[await] 0;
                 glance;
-            };
-        };
-        #case {"assist"} {
-            #if {$incombat} {
-                #var lucb[ticks] 0;
-            };
-            #elseif {$lucb[ticks] == 3} {
-                #NOP -- Out of the fight: try leaving again;
-                $lucb[assist_back];
-                #delay {luc_back} {.lucBackedOut} {3};
-            };
-            #elseif {$lucb[ticks] > 30} {
-                .lucNext;
             };
         };
         #case {"boss"} {
@@ -952,7 +892,7 @@
         #var byrontic_found 0;
         #return;
     };
-    #if {"$lucb[resume]" == "1" || "$lucb[state]" == "assist"} {
+    #if {"$lucb[resume]" == "1"} {
         #var lucb[resume] 0;
         .lucSay carrying on from here.;
         .lucNext;
@@ -969,7 +909,6 @@
     .lucLootBack;
     #class {luc_scan} {kill};
     #undelay {luc_loot};
-    #undelay {luc_back};
     #undelay {luc_next};
     #untick {luc_tick};
     #var bot[cycle_caption] {};

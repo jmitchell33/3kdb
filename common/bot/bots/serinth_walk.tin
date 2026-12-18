@@ -117,13 +117,13 @@
         #return;
     };
     #math s2_hold_n {$s2_hold_n + 1};
-    #var s2_back 0;
+    #var s2_hold_seen 0;
     #foreach {$room[mobs][%*]} {s2_m} {
         #regexp {$s2_m[name]} {^$s2_hold} {
-            #var s2_back 1;
+            #var s2_hold_seen 1;
         };
     };
-    #if {$incombat || $s2_back || $s2_hold_n > 20} {
+    #if {$incombat || $s2_hold_seen || $s2_hold_n > 20} {
         #NOP -- Back, or gone for good: carry on, the room line starts the fight again;
         ..;
         #return;
@@ -178,11 +178,6 @@
     };
     .pause;
     #var bot[autopause] 1;
-    #if {"$s2_back[state]" == "out"} {
-        #NOP -- Backing out of a player's room and the blocker keeps you in both ways: help kill it;
-        .s2Assist;
-        #return;
-    };
     #if {"$s2_door[state]" != ""} {
         #NOP -- The other door's walk (.s2DoorTick) handles its own blocks;
         #return;
@@ -205,8 +200,8 @@
             #delay {s2_block} {.s2BlockWait} {1};
             #return;
         };
-        #NOP -- Anything else: back out the way you came, and come back in a while (.s2BackOut);
-        .s2BackOut;
+        #NOP -- Anything else: help kill the blocker so the way opens sooner, with corpse actions off (.s2Assist);
+        .s2Assist;
         #return;
     };
     #echo {<fab>$ser_tag: $s2_blocker blocks the way, fighting it.<088>};
@@ -321,54 +316,13 @@
     .bot;
 };
 
-#NOP -- .s2BackOut: a player's blocker stops the walk.;
-#NOP -- Step back the way you came, wait 30 seconds, then walk back in and try again.;
-#NOP -- Blocked on the way out too (.s2Blocked) or still in the room after the move (.s2BackedOut) means the blocker keeps you in.;
-#NOP -- Then help kill it with corpse actions off (.s2Assist).;
+#NOP -- .s2Assist: a player's blocker stops the walk. Help kill it with corpse actions off in this room.;
+#NOP -- s2_back keeps the corpse_trig setting and the room it was turned off in.;
 #var s2_back {{state}{}{room}{}{ct}{}};
-#alias {.s2BackOut} {
-    #math s2_bi {$bot[step] - 1};
-    #if {$s2_bi < 1} {
-        #delay {s2_block} {.s2BlockWait} {15};
-        #return;
-    };
-    #var s2_bdir @oppositeDir{$bot[steps][$s2_bi]};
-    #if {"$s2_bdir" == ""} {
-        #NOP -- The way in wasn't a plain direction (a door, a ride): wait for the player instead;
-        #echo {<fab>$ser_tag: $s2_blocker blocks the way, but a player was here first. Waiting for them.<088>};
-        #delay {s2_block} {.s2BlockWait} {15};
-        #return;
-    };
-    #echo {<fab>$ser_tag: $s2_blocker blocks the way and a player was here first, backing out for a while.<088>};
-    #map get roomvnum s2_back[room];
-    #var s2_back[state] out;
-    $s2_bdir;
-    #delay {s2_block} {.s2BackedOut} {4};
-};
-
-#alias {.s2BackedOut} {
-    #map get roomvnum s2_bov;
-    #if {"$s2_bov" == "$s2_back[room]"} {
-        .s2Assist;
-        #return;
-    };
-    #var s2_back[state] away;
-    #delay {s2_block} {.s2BackIn} {30};
-};
-
-#NOP -- Back into the room: the step into it runs again, then the blocked step;
-#alias {.s2BackIn} {
-    #var s2_back[state] {};
-    #math bot[step] {$bot[step] - 1};
-    #var bot[autopause] 0;
-    .unpause;
-    .bot;
-};
-
 #alias {.s2Assist} {
     #undelay {s2_block};
     #var s2_back[state] assist;
-    #echo {<fab>$ser_tag: kept in by $s2_blocker, helping kill it. Corpse actions stay off in this room.<088>};
+    #echo {<fab>$ser_tag: $s2_blocker blocks the way and a player was here first, helping kill it. Corpse actions stay off in this room.<088>};
     #if {"$s2_back[ct]" == ""} {
         #var s2_back[ct] {$corpsetrigStatus};
         #var corpsetrigStatus 0;

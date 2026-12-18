@@ -725,7 +725,7 @@ The Lucanus set is 11 pieces dropped by 10 bosses in Serinth: The 2nd Dimension 
 - `luc` checks your inventory and shows each piece, its boss, and whether it is wanted, carried or had. It works without the bot too, for players who walk to the bosses themselves.
 - `+lucanus` goes after the wanted pieces only, from anywhere. It walks to the nearest boss that hasn't been killed lately, fights nothing on the way but the mobs that block it, kills the boss and takes its piece. Then it kills the other mobs in the boss's room (like the Warlord's skeletal warriors) before it walks on. What it has is kept between runs (and across a game reboot), so stopping and starting carries on where it left off. `luc reset` wants every piece again, to run the whole set again.
 - `luc next` makes the bot leave the boss it's on and go to the next one. It comes back to that boss after the others. `luc skip <piece>` takes a piece off the wanted list (`luc` shows it SKIPPED and the bot leaves its boss alone), `luc have <piece>` marks one you already have some other way (shown HAVE), and `luc get <piece>` adds it back. Both take `all` too. `luc farm` (on or off, saved) has the bot go after every boss, the pieces you have included, for more copies. While it's on, `luc skip` takes nothing off. The bot never sits and waits for a boss to come back: it goes round the wanted bosses in turn, the one it saw longest ago first, and fights each one that is back. After a whole round with none of them there, or once every piece is had, it walks back to the tear (the Serinth 2.0 entrance) and finishes there. `luc help` lists them all.
-- Another player who was at a boss first owns it: the bot backs off and comes back after the other bosses. The Keyloncia castle (Syrena) has two doors with guards: with a player at one, both bots go round and in by the other, and with players at both, they leave the castle for later (`+serinth2` skips it). A blocker that keeps you in its room (Sopem's skeletal warriors) is killed to get free, without any corpse actions for it.
+- Another player who was at a boss first owns it: the bot backs off and comes back after the other bosses. The Keyloncia castle (Syrena) has two doors with guards: with a player at one, both bots go round and in by the other, and with players at both, they leave the castle for later (`+serinth2` skips it). A blocker that keeps you in its room (Sopem's skeletal warriors) is killed to get free, without any corpse actions for it. A blocker in the way with a player who got there first is fought alongside that player so the way opens sooner, with corpse actions off in that room, and the walk carries on once it dies. Each blocker fight prints a line saying why.
 - When a Lucanus boss dies in Serinth 2.0, with a bot running or not, every piece it drops that you don't have yet is picked up and kept before any corpse action, the skipped ones included, and never worn (they bind when worn). A piece you already carry or wear is never touched, so your copy is safe. The new copy is left to your own corpse actions. A second copy pops (is lost) once you have it, even smuggled. To do something more with a fresh drop, set `luc_fresh_do` in your own character files to a command. It runs once for each piece that just left a Lucanus boss's corpse, with the piece's word and 1 (on you) or 0 (a corpse action bagged it). It never runs for a worn piece, a second copy, or a piece you take back out of a bag or smuggle. With `#var ser_rune_keep 1` the Runesword's ancient runes (Brytex, Koricu) and the Rune sword (Sholitia) are taken out of the corpse and kept before any corpse action too (during the `+serinth2` and `+lucanus` bots). Set `ser_rune_do` in your own character files to a command to do more with one, it runs with `rune` or `sword` after it once the piece is kept.
 - Byrontic throws you across Dragon Isle. The bot walks back, waits a few seconds in the inner cave below his lair, then goes back in and fights on. Durantalist vanishes in smoke now and then: the bot waits in his room and fights him again when he's back. He robs you while he's there, and it all comes back on his corpse. The Sunset Pygmy in the Toric forest robs you too, when you fight it: its dark power takes the keeps off what you carry and steals one thing, which comes back on its corpse. It never attacks and only robs once fought, so `+serinth2` and `+lucanus` leave it alone and walking past it is safe.
 - `.pause` works anywhere, at a boss too. A throw, a kill or a vanish doesn't start the bot again. The fight you're in carries on and its pieces are still taken, but the bot stays where it is until you type `..`. After a throw, `..` walks back first.
@@ -1038,7 +1038,7 @@ If 3kdb has no scripts for the guild you name, only the game swaps and 3kdb says
 
 ## Trackers and reports
 
-- `3kReport` is the kill report. `3kReport 10` shows your last 10 kills, and `3kReport <mob>` filters by mob. `3kReport-clear` clears it.
+- `3kReport` is the kill report. `3kReport 10` shows your last 10 kills, and `3kReport <mob>` filters by mob. `3kReport-clear` clears it. At 1000 kills it clears itself and tells you, since a report that grows all session can get big enough to crash tt++. `toggle report_cap` turns that off.
 - `dstats` is the damage report, and `dreset` resets it. It needs the numbers perk.
 - 3kdb checks for the numbers perk at each login, including coming back from linkdeath, by sending `numbers` and hiding the answer. If the game doesn't answer, it finds the perk from your first `You hit ... for N damage.` line instead. `toggle numbers` turns it off: 3kdb sends `numbers off` to the game and acts like you don't have the perk, so no `dstats`, and it aims at mobs by their short name. Turning it back on sends `numbers on`. Typing `numbers on` or `numbers off` yourself flips the toggle to match, and nothing you type is hidden. `numbers-info` shows where it's at.
 - `defStats` is the defense report, and `defStats_reset` resets it.
@@ -1181,7 +1181,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 
 #### Every toggle
 
-**Starts** is how a new character has it. Some toggles are only for one guild. Every character sees them all in `toggle-list` and can set them, but they only do something for that guild: `circle_tracker`, `emote_aid`, `emote_graft`, `emote_preserve`, `emote_rapture`, `hide_repower`, `recover_parser_off` and `repower_check` for necros, `emote_defend`, `emote_identify`, `emote_laugh`, `emote_lore`, `emote_songs`, `emote_soothe` and `emote_tune` for bards, `emote_invigorate`, `emote_radiance` and `emote_wine` for priests, `emote_water` for fremen, `emote_cbs` for gentechs and `emote_strength` for mages. Fremen also have guild toggles of their own (`fblock`, `audible`, `litany`, `quasibrief`, `showdodge`), which `toggle` passes to the game.
+**Starts** is how a new character has it. Some toggles are only for one guild. Every character sees them all in `toggle-list` and can set them, but they only do something for that guild: `circle_tracker`, `emote_aid`, `emote_graft`, `emote_preserve`, `emote_rapture`, `hide_repower`, `recover_parser_off` and `repower_check` for necros, `emote_defend`, `emote_identify`, `emote_laugh`, `emote_lore`, `emote_songs`, `emote_soothe` and `emote_tune` for bards, `emote_invigorate`, `emote_radiance` and `emote_wine` for priests, `emote_water` for fremen, `emote_cbs` for gentechs and `emote_strength`, `maint_align` and `mob_align_learn` for mages. Fremen also have guild toggles of their own (`fblock`, `audible`, `litany`, `quasibrief`, `showdodge`), which `toggle` passes to the game.
 
 | Toggle | Starts | What it does |
 |---|---|---|
@@ -1272,12 +1272,14 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `login_pinnacle_map` | on | Puts your map in Pinnacle at login, and coming back from linkdeath at the Pinnacle entrance. Off: the map stays where it was, type findhere if it's lost |
 | `login_score` | on | Sends score at login for coins, guild level and the necro tier. Off: no score at login, coins show 0 until the next coins check and the necro Cr[] shows the next circle % until a score. toggle rounds can still send one score if it has no guild level. hide_login_score hides it instead |
 | `login_who` | on | Sends who2 at login to fill the list of players online. Off: no who2 at login, players in a room are still spotted by name and the dblog notice still shows. hide_login_who hides it instead |
+| `maint_align` | on | Mages with maint on and protection from good or evil picked: when a bot starts, or you walk into an area, switches to the side its mobs need (bot list in common/areas/mob_align.tin, else the area's alignment). Neutral, mixed or unknown areas keep what you have. It swaps at once, in a fight too |
 | `map_click_walk` | on | Clicking a room on the map walks you there. Off: clicks on the map do nothing |
 | `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
 | `map_vnum` | off | Shows the room number in the bottom right corner of the map |
 | `mip_image` | off | Shows the MIP image line the game sends when you look at a monster (the AAB flag, like `~A Tiny Sparrow`). Nothing uses it |
 | `mission` | off | Asks for a mission when you find a mission giver |
 | `mission_accept` | on | Accepts every mission you're offered. Bots that need a mission still accept their own |
+| `mob_align_learn` | on | Mages: when protection from good or evil blocks an attack, remembers that mob as good or evil for its area, saved in logs/<character>/mob_align.tin. maint_align uses it where the area data has no alignment. mobalign shows what was learned. Works with or without maint |
 | `numbers` | on | Numbers vaf perk: 3kdb checks for it at login (or from your first damage line), then loads dstats and aims at mobs by the name in that line. Off: sends numbers off to the game and 3kdb acts like you don't have the perk. Typing numbers on/off in the game flips it too. See numbers-info |
 | `party_bot_replies` | on | While your bot runs, answers party members who ptell 3kdb bot status, path-find, tao or help. Off: no answer. Corpse requests still work |
 | `party_nofollow` | on | The party member you follow can make you send a command with a nofollow: ptell. Bots like sopem use it, so leave it on for them |
@@ -1290,6 +1292,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `recover_parser_off` | off | Necros: recover also sends parser off |
 | `repower_check` | on | Necros: 3kdb sends repower at login, after each repower and when a soulbind breaks, to read which repower powers are ready. Off, for players with their own hpbar: never sent, so the hpbar's Prime, Bfuse, Maim, Di/Nocturnum, GH, BA, Soulbind, Skullfire, CU, UG and Souls stop updating, and after your next repower the strategies stop using invoke prime, diurnum/nocturnum, bloodfuse, unholy ground, soulbind, bloodarc and grim harvest, since they only use powers repower showed as ready |
 | `reforge_notify` | off | Reforgers: NOTE in your chat window (and Discord) when you gain a reforge charge |
+| `report_cap` | on | Clears the 3kReport kill report after 1000 kills and tells you why. Off: it keeps every kill until you type 3kReport-clear, and a long session can get it big enough to crash tt++ |
 | `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
 | `rewield` | on | Wields your weapon again when you're disarmed, picking it up off the floor first and keeping it again after. Bots that need it, like the zodiac ones, still rewield |
 | `rolm_runes` | on | Rod of Lordly Might: when a bot starts with the rod wielded, touches the angel rune for evil mobs or the demon rune for good ones. Does nothing without the rod or an attuned rune |
@@ -2217,7 +2220,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `port`: teleport to saved anchor point.
 - `dove`: stops all combat in room.
 
-When a bot starts with the rod wielded (in any of its forms, like PsiMace), it sets the angel or demon rune for you: angel for evil mobs, demon for good ones. The side each bot wants is listed in `common/eq/rolm_runes.tin`. A bot that isn't listed uses its area's alignment from `adata`, but only when that says just Good or Evil. The first time, it checks `examine runes` to see if the rune is attuned, with that output hidden (typing `examine runes` yourself still shows it). It never touches a rune you haven't attuned, or one that is already on the right side.
+When a bot starts with the rod wielded (in any of its forms, like PsiMace), it sets the angel or demon rune for you: angel for evil mobs, demon for good ones. The side each bot wants comes from the alignment of its mobs, in `common/areas/mob_align.tin`. A bot that isn't listed there uses the alignment of the area it starts in (from `adata`, even when you start it from somewhere else), but only when that names one side, like Good, Slightly Evil or Neutral Good. Where `adata` has no alignment, what mages learned with `mob_align_learn` is used (see `mobalign`). The first time, it checks `examine runes` to see if the rune is attuned, with that output hidden (typing `examine runes` yourself still shows it). It never touches a rune you haven't attuned, or one that is already on the right side.
 
 A `ROLM rune:` line says what it did: which rune it touched, that the rune was already on the right side, that no rod is wielded, that the bot has no side, or that the rune isn't attuned. `toggle rolm_runes` turns the rune switching on or off, and `toggle rolm_runes_echo` turns that line on or off. Both are on to start.
 
@@ -2439,8 +2442,8 @@ A `ROLM rune:` line says what it did: which rune it touched, that the rune was a
 - `prots_MG`: cast major globe.
 - `prots_mg`: cast minor globe.
 - `prots_ms`: cast magnificent shield.
-- `prots_pfe`: cast protection from evil.
-- `prots_pfg`: cast protection from good.
+- `prots_pfe`: swap to protection from evil: removes protection from good from your contingencies, depletes it, casts evil and puts back the same kind of contingency (maint moves its pick over too).
+- `prots_pfg`: swap to protection from good: removes protection from evil from your contingencies, depletes it, casts good and puts back the same kind of contingency (maint moves its pick over too).
 - `prots_rs`: cast rhino skin.
 - `prots_ss`: cast stoneskin.
 - `prots_shield`: cast shield.
@@ -2457,8 +2460,8 @@ A `ROLM rune:` line says what it did: which rune it touched, that the rune was a
 - `gc_mg`: setup major globe with greater contingency.
 - `gc_shield`: setup shield with greater contingency.
 - `gc_armor`: setup armor with greater contingency.
-- `gc_pfg`: setup protection from good with greater contingency.
-- `gc_pfe`: setup protection from evil with greater contingency.
+- `gc_pfg`: swap to protection from good, kept up by greater contingency (removes evil first).
+- `gc_pfe`: swap to protection from evil, kept up by greater contingency (removes good first).
 - `gc_mantle`: setup mantle with greater contingency, with your mantle_cmd focus if set (see `maint-help`).
 - `gc_ps`: setup prismatic sphere with greater contingency.
 - `c_rs`: setup rhino skin with contingency.
@@ -2466,13 +2469,14 @@ A `ROLM rune:` line says what it did: which rune it touched, that the rune was a
 - `c_shield`: setup shield with contingency.
 - `c_mshield`: setup magnificent shield with contingency.
 - `c_armor`: setup armor with contingency.
-- `c_pfg`: setup protection from good with contingency.
-- `c_pfe`: setup protection from evil with contingency.
+- `c_pfg`: swap to protection from good, kept up by contingency (removes evil first).
+- `c_pfe`: swap to protection from evil, kept up by contingency (removes good first).
 - `c_blur`: setup blur with contingency.
 - `c_blink`: setup blink with contingency.
 - `c_invis`: setup invisibility with contingency.
 - `clear_align`: clear prot-good and prot-evil flags in defs before recasting.
 - `clear_prots`: remove entire defs table used by mage defense tracking.
+- `mobalign`: mob alignment mages learned from protection from good or evil blocks: the mobs of the area you are in and the side used there, all for every area, forget to clear this area. Usage: `mobalign [all|forget]`
 - `maint`: keep picked defenses up via the heartbeat, maint setup also sets their contingencies. Usage: `maint setup, maint, maint <spell>, maint default/off/all/clear/list`
 - `maint-help`: help for maint: commands, spell names and how it works.
 - `summon_types`: print summon roster by slot with scroll panels.

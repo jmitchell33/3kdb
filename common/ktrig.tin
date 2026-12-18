@@ -1,0 +1,101 @@
+#class {ktrig_state} {kill};
+#class {ktrig_state} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- The game's kill trigger (ktrig, a vaf perk), turned off for a while and back only if it was on.;
+#NOP -- A script that must keep ktrig away from a corpse runs .ktrig_hold before the kill and .ktrig_release after.;
+#NOP -- .ktrig_hold sends ktrig OFF only while ktrig is on, and .ktrig_release sends ktrig ON only when the hold;
+#NOP -- turned it off. A player who keeps ktrig off, or has no ktrig perk, never gets it turned on.;
+#NOP -- ktrig_on is 1 (on), 0 (off or no perk) or empty (not known yet), read from the game's own lines.;
+#NOP -- While it is not known, .ktrig_hold asks the game once with a plain ktrig. No answer in 5 seconds counts as off.;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- A reread keeps what is known and what is held;
+#if {!&{ktrig_on}} {
+    #var ktrig_on {};
+};
+#if {!&{ktrig_held}} {
+    #var ktrig_held 0;
+};
+#var ktrig_query 0;
+#var ktrig_expect_off 0;
+
+#NOP -- Turned off by ktrig OFF. One the hold did not send means the player turned it off, so it stays off;
+#action {^Your kill trigger is now off.} {
+    #var ktrig_on 0;
+    #if {$ktrig_expect_off} {
+        #var ktrig_expect_off 0;
+    } {
+        #var ktrig_held 0;
+    };
+} {5};
+
+#NOP -- Turned on, by the player or by .ktrig_release. Either way there is nothing left to give back;
+#action {^Your kill trigger is now on} {
+    #var ktrig_on 1;
+    #var ktrig_held 0;
+} {5};
+
+#NOP -- The answer to a plain ktrig. gswap reads the same lines with priority 9 actions, so these (9.5) come after it;
+#action {^Your kill trigger is set to do the following commands:$} {
+    #var ktrig_on 1;
+} {9.5};
+#action {^But it is currently turned OFF.$} {
+    #var ktrig_on 0;
+    .ktrig_answered;
+} {9.5};
+#action {^It will trigger while %*} {
+    .ktrig_answered;
+} {9.5};
+#action {^Check out 'vaf ktrig1'%*} {
+    #var ktrig_on 0;
+    .ktrig_answered;
+} {9.5};
+
+#NOP -- .ktrig_hold: keep ktrig from firing until .ktrig_release;
+#alias {.ktrig_hold} {
+    #if {$ktrig_held} {
+        #return;
+    };
+    #if {"$ktrig_on" == "1"} {
+        #var ktrig_held 1;
+        #var ktrig_expect_off 1;
+        #send {ktrig OFF};
+        #return;
+    };
+    #if {"$ktrig_on" == "" && !$ktrig_query} {
+        #var ktrig_query 1;
+        #send {ktrig};
+        #NOP -- No answer it knows (no perk, or a reply worded another way) counts as off, so it asks once a login;
+        #delay {ktrig_query} {
+            #var ktrig_query 0;
+            #var ktrig_on 0;
+        } {5};
+    };
+} {2};
+
+#NOP -- The game answered the plain ktrig that .ktrig_hold sent;
+#alias {.ktrig_answered} {
+    #if {!$ktrig_query} {
+        #return;
+    };
+    #var ktrig_query 0;
+    #undelay {ktrig_query};
+    #if {"$ktrig_on" == "1"} {
+        #var ktrig_held 1;
+        #var ktrig_expect_off 1;
+        #send {ktrig OFF};
+    };
+} {2};
+
+#NOP -- .ktrig_release: ktrig back on, only if .ktrig_hold turned it off;
+#alias {.ktrig_release} {
+    #var ktrig_query 0;
+    #undelay {ktrig_query};
+    #if {$ktrig_held} {
+        #var ktrig_held 0;
+        #send {ktrig ON};
+    };
+} {2};
+
+#class {ktrig_state} {close};
