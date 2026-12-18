@@ -274,7 +274,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Around the Town of Angelo](areas/aroundthetownofangelo.md) |  |  |  |  |
 | [Aruwin's Windmill](areas/aruwinswindmill.md) | 81 to 389 |  |  | windmill |
 | [Askar's Aviary](areas/askarsaviary.md) | 2.7k to 60k |  |  | aviary |
-| [Askar's Manor](areas/askarsmanor.md) | 43 to 150k |  |  |  |
+| [Askar's Manor](areas/askarsmanor.md) | 43 to 150k |  |  | askarsmanor |
 | [Attrition](areas/attrition.md) | 34 to 373 |  |  |  |
 | [Aunt May's Cottage](areas/auntmayscottage.md) | 373 to 4k |  |  | auntmay |
 | [Azra's Tunnel](areas/azrastunnel.md) | 13k to 68k |  |  |  |
