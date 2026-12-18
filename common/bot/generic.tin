@@ -36,6 +36,9 @@
 #var temp_coins 0;
 
 #var bot[corpsetrigfailed] 1;
+#NOP -- bot[kb_seen]: a killing blow line came that no other action took, so the death line wasn't known.;
+#NOP -- Only then can the corpse actions have been missed (see CORPSETRIG FAILED below).;
+#var bot[kb_seen] 0;
 
 #NOP -- A bot whose last step takes a while to come out (a swim or a fall back to the dungeon entrance) sets;
 #NOP -- bot_finish_on to a line that shows up once it gets there. The bot then holds after its last step;
@@ -198,6 +201,15 @@
                 #echo {<cfb>   BOT HOLDING: BLOODARC IS ACTIVE   <088>};
             };
         } {
+            #NOP -- bot_step_hook: an alias a player can set in their own files, run before each step is sent.;
+            #NOP -- It may pause the bot (.pause) to hold this step, then carry on later with .. (the step is sent then).;
+            #NOP -- Nothing runs when the variable doesn't exist, so it changes nothing for anyone who hasn't set it.;
+            #if {&{bot_step_hook}} {
+                $bot_step_hook;
+                #if {$bot[paused]} {
+                    #return;
+                };
+            };
             #var bot[holding] 0;
             #var bot[skip] 0;
             #var bot_first_in_room_check 1;
@@ -454,7 +466,7 @@
         #undelay {bot_kick};
         #undelay {bot_restart};
         #var bot[await] 0;
-        #if {"$bot[corpsetrigfailed]" == "1"} {
+        #if {"$bot[corpsetrigfailed]" == "1" && "$bot[kb_seen]" == "1"} {
             #showme {----- CORPSETRIG FAILED -----};
         };
         #delay {bot_restart} {#if {!$bot[walk] && !$incombat} {.bot}} {1};
@@ -468,7 +480,7 @@
             #delay {bot_kick} {
                 #if {!$bot[walk] && !$incombat} {
                     #echo {<dfa>BOT STUCK RESUMING IN 3 SECONDS<088>};
-                    #if {"$bot[corpsetrigfailed]" == "1"} {#showme {----- CORPSETRIG FAILED -----}};
+                    #if {"$bot[corpsetrigfailed]" == "1" && "$bot[kb_seen]" == "1"} {#showme {----- CORPSETRIG FAILED -----}};
                     #delay {bot_restart} {.bot} {3};
                 };
             } {3};
@@ -476,9 +488,17 @@
     };
 } {5};
 
-#NOP -- if corpsetrig failed to fire then we will call most of the killing blow logic only once when bot_ticker fires;
+#NOP -- A death line corpsetrig.tin doesn't know never runs corpse_trig, but the game still sends its killing blow line.;
+#NOP -- Priority 9, so it only fires when no other action takes the line (a known death's oneshot, a bot's own).;
+#action {^%* dealt the killing blow to %*.$} {
+    #var bot[kb_seen] 1;
+} {9};
+
+#NOP -- if corpsetrig failed to fire then we will call most of the killing blow logic only once when bot_ticker fires.;
+#NOP -- Only after a killing blow nothing else took (bot[kb_seen]). A mob that vanished or fled died nowhere, so nothing is sent.;
 #action {^----- CORPSETRIG FAILED -----$} {
-    #if {"$bot[corpsetrigfailed]" == "1"} {
+    #if {"$bot[corpsetrigfailed]" == "1" && "$bot[kb_seen]" == "1"} {
+        #var bot[kb_seen] 0;
         corpse_trig;
         update_xp;
         update_coins;

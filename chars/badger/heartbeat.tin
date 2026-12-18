@@ -996,6 +996,11 @@
     {
         #var bbox[hold] {gypsyid is running};
     };
+    #NOP -- Items are in the Durantalist cache (duracache.tin), no trip until they are back;
+    #elseif {&{dc} && "$dc[state]" != ""}
+    {
+        #var bbox[hold] {with items in the Durantalist cache};
+    };
     #elseif {"$bbox[vnum]" == "54572" || "$bbox[vnum]" == "56138" || ("$zodiac_portalVnum" != "" && "$zodiac_portalVnum" != "0" && "$bbox[vnum]" == "$zodiac_portalVnum") || ("$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$bbox[vnum]" == "$zodiac_riftVnum")}
     {
         #var bbox[hold] {at a zodiac portal or rift};
@@ -1013,10 +1018,10 @@
     {
         #var bbox[hold] {in a centipede bot};
     };
-    #NOP -- No trips at all during the Lucanus bot (no donating or selling). The Serinth 2.0 bot goes on them;
-    #elseif {@bbox_lucanus{}}
+    #NOP -- No trips at all during the Lucanus and Serinth 2.0 bots (no donating, selling, banking or morgue);
+    #elseif {@bbox_big_serinth{}}
     {
-        #var bbox[hold] {in the Lucanus bot};
+        #var bbox[hold] {in the $bot[alias] bot};
     };
     #NOP -- The Serinth bots mark the parts you can't walk out of (Sopem, the tower past the energy field);
     #elseif {("$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2") && "$s2_notrip" == "1"}
@@ -1059,17 +1064,7 @@
     };
 };
 
-#NOP -- @bbox_lucanus{}: 1 while the Lucanus bot runs, the one bot with no trips at all;
-#function {bbox_lucanus}
-{
-    #var result 0;
-    #if {"$bot[alias]" == "lucanus"}
-    {
-        #var result 1;
-    };
-};
-
-#NOP -- @bbox_big_serinth{}: 1 while the Lucanus or Serinth 2.0 bot runs. No morgue trips then (@bbox_no_morgue), and polymorph and the MC rest treat them alike;
+#NOP -- @bbox_big_serinth{}: 1 while the Lucanus or Serinth 2.0 bot runs. No trips at all then, and polymorph and the MC rest treat them alike;
 #function {bbox_big_serinth}
 {
     #var result 0;
@@ -1080,210 +1075,14 @@
 };
 
 
-#NOP -- .bser_check: full bags in the Serinth bots.;
-#NOP -- bagsearch looks in the bags and the deep pocket for Lucanus pieces and the Runesword's ancient runes and Rune sword.;
-#NOP -- Clean ones go to the shops, anything found stays put.;
-#if {&{bser_chk} == 0}
-{
-    #var bser_chk {{state}{idle}{at}{0}};
-};
-#alias {.bser_check}
-{
-    #format {bser_chk[at]} {%T};
-    #var bser_chk[state] running;
-    #echo {<ceb>Full bags:<088> looking for Lucanus pieces and runes before anything is sold.};
-    #var bser_chk[n] 0;
-    #var bs_then {.bser_check_done};
-    #NOP -- The braces make it one PCRE group, so any of the three names counts;
-    bagsearch {of lucanus|ancient rune|rune sword};
-};
-
-#alias {.bser_check_done}
-{
-    #math bser_chk[n] {$bser_chk[n] + $bs_found};
-    #format {bser_chk[at]} {%T};
-    #if {$bser_chk[n] > 0}
-    {
-        #var bser_chk[state] found;
-        #echo {<faa>Full bags: a Lucanus piece or rune is in a bag or the pocket (see above). Nothing is sold or boxed, take it out by hand.<088>};
-    };
-    #else
-    {
-        #var bser_chk[state] clean;
-        #echo {<ceb>Full bags:<088> no Lucanus piece or rune in them, selling.};
-    };
-};
-
-#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the Serinth ones and every Zodiac bot;
-#function {bbox_no_morgue}
-{
-    #var result @bbox_big_serinth{};
-    #regex {$bot[alias]} {^czodiacs}
-    {
-        #var result 1;
-    };
-};
-
-
-#NOP -- @bbox_pedes{}: 1 while a centipede bot runs (pedes, big_pedes, swarms). Their mobs leave or come in all at once;
-#function {bbox_pedes}
-{
-    #var result 0;
-    #regex {$bot[alias]} {^{pedes|big_pedes|swarms}$}
-    {
-        #var result 1;
-    };
-};
-
-#NOP -- @bbox_kayos{}: 1 while a Kayos Wars bot runs (findevent, findevent2, kayos) or the map is in Kayos Wars;
-#function {bbox_kayos}
-{
-    #var result 0;
-    #regex {$bot[alias]} {^{kayos|findevent|findevent2}$}
-    {
-        #var result 1;
-    };
-    #map get roomarea bbox_kayos_area;
-    #if {"$bbox_kayos_area" == "Kayos Wars"}
-    {
-        #var result 1;
-    };
-};
-
-#NOP -- .bbox_start <why>: the bot trip. Pause the bot, keep its step and wait out the fight;
-#alias {.bbox_start}
-{
-    .pause;
-    #NOP -- a failed move on the way runs mapUndo, which also takes one off the bot step, so keep it;
-    #var bbox[bot_step] $bot[step];
-    #var bbox[state] wait_fight;
-    #var bbox[calm] 0;
-    #if {"$bbox[kind]" == "bank"}
-    {
-        .bbox_echo {%1. Bot paused, going to the bank once the fight is over.};
-    };
-    #elseif {"$bbox[kind]" == "morgue"}
-    {
-        .bbox_echo {%1. Bot paused, going to the morgue once the fight is over.};
-    };
-    #elseif {"$bbox[kind]" == "shop"}
-    {
-        .bbox_echo {%1. Bot paused, going to the shops once the fight is over.};
-    };
-    #elseif {"$bbox[kind]" == "mshop"}
-    {
-        .bbox_echo {%1. Bot paused, going to the mage shop once the fight is over.};
-    };
-    #else
-    {
-        .bbox_echo {%1. Bot paused, going to the mage box once the fight is over.};
-    };
-};
-
-#NOP -- .bbox_now <kind>: magebox (box) and banknow (bank) in aliases.tin. The aboxon/aboxoff switch;
-#NOP -- doesn't matter. With a bot running, paused or not, it is the bot trip: pause, go, back, resume.;
-#NOP -- Without one it walks there, does it and stays;
-#alias {.bbox_now}
-{
-    #if {"$bbox[state]" != "idle"}
-    {
-        .bbox_echo {<faa>a trip is already running ($bbox[state]), magebox-stop stops it.<088>};
-        #return;
-    };
-    #NOP -- set first so the messages below say Bank or Mage box, and back to box when it doesn't start;
-    #var bbox[kind] {%1};
-    #var bbox[why] {};
-    .bbox_hold_check;
-    #if {"$bbox[hold]" != ""}
-    {
-        #var bbox[why] {$bbox[hold], try again once that's over};
-    };
-    #elseif {"%1" == "box" && ("$bagcount" == "" || "$bagcount" == "0" || "$bagcount" == "\$bagcount") && "$deeppocket" != "1"}
-    {
-        #var bbox[why] {set your bag count first with bagset <number>};
-    };
-    #elseif {"$bot[active]" != "1" && "$incombat" == "1"}
-    {
-        #var bbox[why] {finish the fight first};
-    };
-    #if {"$bbox[why]" != ""}
-    {
-        .bbox_echo {<faa>$bbox[why].<088>};
-        #var bbox[kind] box;
-        #return;
-    };
-    #if {"$bot[active]" == "1"}
-    {
-        #var bbox[manual] 0;
-        .bbox_start {started by hand};
-    };
-    #else
-    {
-        #var bbox[manual] 1;
-        .bbox_go;
-    };
-};
-
-#NOP -- The trip goes back to the map's room, so the map has to be in the room you're really in before it leaves.;
-#NOP -- If it isn't, the map most likely missed the bot's last move. A neighbour of the map's room that matches;
-#NOP -- the room line is used, and when that exit is the bot's next step, the step moves on too.;
-#NOP -- With no single match, findhere places the map and the find_map state waits for it;
-#alias {.bbox_map_check}
-{
-    #var bbox[map_ok] 1;
-    #map get roomvnum bbox[vnum];
-    #if {@bbox_room_line{$bbox[vnum]}}
-    {
-        #return;
-    };
-    #map get roomexits bbox_mc_exits;
-    #var bbox_mc_count 0;
-    #foreach {*bbox_mc_exits[]} {bbox_mc_dir}
-    {
-        #if {@bbox_room_line{$bbox_mc_exits[$bbox_mc_dir]}}
-        {
-            #math bbox_mc_count {$bbox_mc_count + 1};
-            #var bbox_mc_found {$bbox_mc_dir};
-        };
-    };
-    #if {$bbox_mc_count == 1}
-    {
-        #map goto {$bbox_mc_exits[$bbox_mc_found]};
-        #if {"$bot[steps][$bbox[bot_step]]" == "$bbox_mc_found"}
-        {
-            #math bbox[bot_step] {$bbox[bot_step] + 1};
-            #var bot[step] $bbox[bot_step];
-            .bbox_echo {the map was a room behind, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
-            #return;
-        };
-        #NOP -- A move that failed in the game (a slip or a fall) still moved the map, so the map is a room ahead.;
-        #NOP -- Going back the way the bot's last step came puts the step back too, so it is sent again on resume.;
-        #math bbox_mc_prev {$bbox[bot_step] - 1};
-        #if {$bbox_mc_prev > 0 && "@oppositeDir{$bot[steps][$bbox_mc_prev]}" == "$bbox_mc_found"}
-        {
-            #var bbox[bot_step] $bbox_mc_prev;
-            #var bot[step] $bbox[bot_step];
-            .bbox_echo {the map was a room ahead, moved it back $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
-            #return;
-        };
-        .bbox_echo {the map was off by a room, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
-        #return;
-    };
-    #var bbox[map_ok] 0;
-    #var bbox[state] find_map;
-    #var bbox[timer] 0;
-    .bbox_echo {the map doesn't match this room, finding it before going.};
-    findhere;
-};
-
 #NOP -- .gid_go and .gid_walk (gypsyid.tin) walk out of the sewers a step at a time and check the room on;
 #NOP -- arrival. They stop when gid[state] is idle, so it says magebox (or bank) for the whole trip;
 #alias {.bbox_go}
 {
-    #NOP -- A trip that was already waiting when the Lucanus bot started doesn't go either;
-    #if {@bbox_lucanus{}}
+    #NOP -- A trip that was already waiting when the Lucanus or Serinth 2.0 bot started doesn't go either;
+    #if {@bbox_big_serinth{}}
     {
-        .bbox_abort {no trips during the Lucanus bot};
+        .bbox_abort {no trips during the $bot[alias] bot};
         #if {"$bot[active]" == "1"}
         {
             ..;
@@ -1897,27 +1696,6 @@
             #var bbox[want_why] {coins spilled on the floor, you can't carry more};
             #var bbox[want_where] {the bank};
         };
-        #elseif {"$gid[bags_full]" == "1" && @bbox_big_serinth{}}
-        {
-            #NOP -- In the Serinth bots full bags are searched for Lucanus pieces and runes first (.bser_check).;
-            #NOP -- Clean bags are sold, with something found the bags stay as they are;
-            #format bser_now {%T};
-            #if {"$bser_chk[state]" == "clean" && $bser_now - $bser_chk[at] < 120 && ("$bshop_on" == "1" || $bbox[on])}
-            {
-                #var bser_chk[state] idle;
-                #var bbox[want] shop;
-                #var bbox[want_why] {bags are full, no Lucanus piece or rune in them};
-                #var bbox[want_where] {the shops};
-            };
-            #elseif {"$bser_chk[state]" == "found" && $bser_now - $bser_chk[at] < 600}
-            {
-                #NOP -- Found one: nothing is sold or boxed for 10 minutes, then the bags are searched again;
-            };
-            #elseif {"$bser_chk[state]" != "running" || $bser_now - $bser_chk[at] > 120}
-            {
-                .bser_check;
-            };
-        };
         #elseif {"$bshop_on" == "1" && "$gid[bags_full]" == "1"}
         {
             #NOP -- ashopon: full bags are sold at the shops instead (ident sell in ident.tin);
@@ -1989,10 +1767,10 @@
             {
                 #var bbox[noted] {$bbox[want]};
                 #var bbox[kind] $bbox[want];
-                #if {@bbox_lucanus{}}
+                #if {@bbox_big_serinth{}}
                 {
                     #NOP -- Nothing waits for the end of this bot. Your next bot starts the trip, or do it by hand;
-                    .bbox_echo {$bbox[want_why], but no trips during the Lucanus bot. Your next bot goes to $bbox[want_where], or start it yourself.};
+                    .bbox_echo {$bbox[want_why], but no trips during the $bot[alias] bot. Your next bot goes to $bbox[want_where], or start it yourself.};
                 };
                 #else
                 {

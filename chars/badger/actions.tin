@@ -79,13 +79,31 @@
 #ticker {pipe2} {#if {$pipe && !$idle_flag} {smoke pipe}} {75};
 
 #NOP -- The lucanus strategy (push diamond and push symbol, common/strategy.tin) goes on by itself when you put on the Amulet or the Ring of Lucanus.;
+#NOP -- The Bracelet of Lucanus is twisted to the clock icon (wisdom) each time it goes on.;
 #NOP -- It goes off again when neither is worn, if it went on this way.;
 #if {&{lucanus_worn} == 0} {
     #var lucanus_worn {};
 };
 #NOP -- The game writes the piece in lowercase (You wear the amulet of lucanus.), %i matches either case;
-#action {%iYou {wear|put on|are now wearing} %*{amulet|ring} of lucanus} {
-    #format luc_wp {%l} {%3};
+#action {%iYou {wear|put on|are now wearing} %*{amulet|ring|bracelet} of lucanus} {
+    .luc_wear_piece {%3};
+} {2};
+#NOP -- wear all answers "The Amulet of Lucanus (glowing): OK." instead of a You wear line.;
+#NOP -- Only the capital OK. is a wear, a get answers Ok. and is left to the Lucanus pickup (common/areas/lucanus.tin).;
+#NOP -- Priority 2 runs before the %*: Ok. encumbrance action (common/actions.tin), so it does that job too.;
+#action {^The {Amulet|Ring|Bracelet} of Lucanus%*: OK.$} {
+    #var inventory[encumberance] 0;
+    .luc_wear_piece {%1};
+} {2};
+
+#NOP -- .luc_wear_piece <amulet|ring|bracelet>: a piece just went on. The amulet or ring turns the lucanus strategy on.;
+#NOP -- The bracelet is twisted to the clock icon (wisdom).;
+#alias {.luc_wear_piece} {
+    #format luc_wp {%l} {%1};
+    #if {"$luc_wp" == "bracelet"} {
+        twist bracelet to clock;
+        #return;
+    };
     #var lucanus_worn[$luc_wp] 1;
     #var lucanus_$luc_wp 1;
     #NOP -- Saved lists come back without their index, so it is set before the find;
@@ -95,7 +113,7 @@
         strategy lucanus;
         #var lucanus_strat_auto 1;
     };
-} {2};
+};
 #action {%iYou {remove|take off|stop wearing} %*{amulet|ring} of lucanus} {
     #format luc_wp {%l} {%3};
     #var lucanus_worn[$luc_wp] 0;

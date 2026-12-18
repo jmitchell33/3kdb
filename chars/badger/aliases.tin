@@ -292,6 +292,12 @@
     #NOP -- each item that doesn't fit, once per bag. gypsyid.tin's bags full count still sees them;
     #gag {^%* is too heavy for %*.$};
     #gag {^You can't put a lit Orb of Light in something!$};
+    #NOP -- put all tries every item in every bag. These are the ones that never go in: kept or worn things, a bag;
+    #NOP -- with things in it, the lit torch, and what is too big for the cloud. Only while bag1 runs.;
+    #gag {^You can't put that into anything!$};
+    #gag {^You can't when there are things in the bag.$};
+    #gag {^You can't put a lit torch in something!$};
+    #gag {^That doesn't fit in the cloud!$};
     #NOP -- cans of food never go in a container, once per can per bag, they are sold at the shop instead;
     #gag {^You can't put the can into a container.$};
     #gag {^The food would spoil if stored too long.$};
@@ -381,6 +387,20 @@
         put all in @bagId{$tmpBag};
     };
     #NOP -- the "You put" line clears bagsFull and bag1_active in gypsyid.tin, one action per line;
+    #NOP -- Typed by hand (not from the corpse actions): say so when nothing went into a bag.;
+    #NOP -- A too heavy for line (gypsyid.tin sets bag1_heavy) means the bags are full, none means nothing could go in.;
+    #var bag1_heavy 0;
+    #if {"$corpseTrigRunning" != "1"} {
+        #delay {bag1_none} {
+            #if {"$bag1_active" == "1"} {
+                #if {"$bag1_heavy" == "1"} {
+                    #echo {<ceb>bag1:<088> your bags are full, nothing more fits in them.};
+                } {
+                    #echo {<ceb>bag1:<088> nothing to bag.};
+                };
+            };
+        } {3};
+    };
 };
 
 #NOP -- bagget <item>: get <item> out of every bag (bagset count) and keep it, so the bag1 corpsetrig doesn't;
@@ -1162,6 +1182,11 @@ _mantle_cmd;
     #nop strategy shoosummons;
     #NOP -- rolm only goes on with the rod wielded, the same check heartbeat.tin runs every tick;
     .brolm_strategy_check;
+    #NOP -- lucanus goes back on when the Amulet or Ring of Lucanus is worn (actions.tin), strategy-clear took it off;
+    #if {"$lucanus_worn[amulet]" == "1" || "$lucanus_worn[ring]" == "1"} {
+        strategy lucanus;
+        #var lucanus_strat_auto 1;
+    };
 };
 
 #alias {stclear} {
@@ -1880,6 +1905,12 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {charm} {type} {areas} {desc} {Forest of charms steps: charm 1-8 or key, charm help}}};
 #list badger3kdb add {{{name} {smug1} {type} {areas} {desc} {Durantalist: smuggle gear, drop the rest before the fight}}};
 #list badger3kdb add {{{name} {smug2} {type} {areas} {desc} {Durantalist: take gear back out of smuggle after the fight}}};
+#list badger3kdb add {{{name} {dcstore} {type} {areas} {desc} {Durantalist: in the room west of him, cache your kept items (bots do it by themselves)}}};
+#list badger3kdb add {{{name} {dcback} {type} {areas} {desc} {Durantalist: in the room west of him, take every item out of the cache and keep yours}}};
+#list badger3kdb add {{{name} {dccache} {type} {areas} {desc} {Durantalist: show what is cached and the cache state}}};
+#list badger3kdb add {{{name} {dcreset} {type} {areas} {desc} {Durantalist: clear a stuck cache state, then .. to carry on the bot}}};
+#list badger3kdb add {{{name} {lucsome} {type} {areas} {desc} {Lucanus: want only amulet, bracelet, cloak, greaves, ring and sash, skip the rest}}};
+#list badger3kdb add {{{name} {lucall} {type} {areas} {desc} {Lucanus: want every piece, the ones you have too (farm on)}}};
 #list badger3kdb add {{{name} {hell_pots} {type} {areas} {desc} {Jar puzzle: place fire/earth/water/air jars on shelves 1-4}}};
 #list badger3kdb add {{{name} {sr_holes} {type} {areas} {desc} {Put a hand in the left, centre and right holes}}};
 #list badger3kdb add {{{name} {amy1} {type} {areas} {desc} {Freeway bear (amy): walk part 1}}};
@@ -2056,8 +2087,50 @@ _mantle_cmd;
 #NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
 #read chars/$user/smuggle.tin;
 
+#NOP -- Lucanus wanted list at a new boot (common/areas/lucanus.tin). lucsome wants only the pieces in b_luc_some,;
+#NOP -- the rest are skipped. lucall wants every piece, the ones you have too (farm on).;
+#var b_luc_some {amulet;bracelet;cloak;greaves;ring;sash};
+#alias {lucsome} {
+    .lucLoad;
+    .lucBootQuery {.b_luc_set some};
+};
+#alias {lucall} {
+    .lucLoad;
+    .lucBootQuery {.b_luc_set all};
+};
+#alias {.b_luc_set} {
+    #foreach {*luc_pieces[]} {b_lp} {
+        #var b_lw 1;
+        #if {"%1" == "some"} {
+            #var b_lw 0;
+            #foreach {$b_luc_some} {b_ls} {
+                #if {"$b_ls" == "$b_lp"} {
+                    #var b_lw 1;
+                };
+            };
+        };
+        #if {$b_lw} {
+            #var luc_state[have][$b_lp] 0;
+            #var luc_state[skip][$b_lp] 0;
+        } {
+            #var luc_state[have][$b_lp] 1;
+            #var luc_state[skip][$b_lp] 1;
+        };
+    };
+    #if {"%1" == "all"} {
+        #var luc_state[farm] 1;
+    } {
+        #var luc_state[farm] 0;
+    };
+    .lucSave;
+    .lucShow;
+};
+
 #NOP -- zodiac satchel guard: zodiac souls and orbs put in the pocket or a bag go to the satchel, see zsatchel.tin;
 #read chars/$user/zsatchel.tin;
+
+#NOP -- Durantalist cache: everything but worn gear and the tome is cached west of him before a bot fights him, see duracache.tin;
+#read chars/$user/duracache.tin;
 
 #NOP -- ident: identify with the mage spell, see ident.tin;
 #read chars/$user/ident.tin;
