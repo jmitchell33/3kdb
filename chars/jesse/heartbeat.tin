@@ -1306,8 +1306,8 @@
 
 #NOP -- Party mode: mycorpsetrig-party turns off the bot trips (jt_party_keys in jtoggle.tin: corpses, morgue,;
 #NOP -- shop, gypsy, coins, reagents, reforge). They come back as jtoggle has them once the party list (party[member],;
-#NOP -- common/party.tin) empties, or when another corpsetrig set is picked (a solo bot start does that). Two;
-#NOP -- empty heartbeats in a row, so a members refresh mid-read doesn't count;
+#NOP -- common/party.tin) has no one in it but you, or when another corpsetrig set is picked (a solo bot start does;
+#NOP -- that). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
 #var jparty[seen] 0;
 #var jparty[empty] 0;
 
@@ -1340,9 +1340,18 @@
     #echo {<afa>Party over: the bot trips are back to your jtoggle settings (jtoggle shows them).<088>};
 };
 
+#NOP -- jparty_others is how many are in the party besides you. Left alone in your own party counts as no party;
+#alias {_jparty_others_count} {
+    #math {jparty_others} {&party[member][]};
+    #if {&party[member][$user_cap]} {
+        #math {jparty_others} {$jparty_others - 1};
+    };
+};
+
 #alias {_jparty_tick} {
     #if {"$jparty_mode" == "1"} {
-        #if {&party[member][] > 0} {
+        _jparty_others_count;
+        #if {$jparty_others > 0} {
             #var jparty[seen] 1;
             #var jparty[empty] 0;
         };
@@ -1484,7 +1493,8 @@
     #delay {jparty_login} {
         members;
         #delay {jparty_login2} {
-            #if {&party[member][] > 0} {
+            _jparty_others_count;
+            #if {$jparty_others > 0} {
                 #var jparty[seen] 1;
             } {
                 _jparty_default;

@@ -2112,8 +2112,8 @@
 
 #NOP -- Party mode: mycorpsetrig-party turns off both shelters, the golem tank and the bot trips (mage box, shop,;
 #NOP -- bank, morgue), bt_party_keys in btoggle.tin. They come back as btoggle has them once the party list;
-#NOP -- (party[member], common/party.tin) empties, or when another corpsetrig set is picked (a solo bot start does;
-#NOP -- that). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
+#NOP -- (party[member], common/party.tin) has no one in it but you, or when another corpsetrig set is picked;
+#NOP -- (a solo bot start does that). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
 #var party_shelter[seen] 0;
 #var party_shelter[empty] 0;
 
@@ -2153,12 +2153,23 @@
     #echo {<afa>Party over: SP shelter, sat shelter, golem tank and the bot trips back to your btoggle settings (btoggle shows them).<088>};
 };
 
+#NOP -- party_others is how many are in the party besides you. Left alone in your own party counts as no party;
+#alias {_party_others_count}
+{
+    #math {party_others} {&party[member][]};
+    #if {&party[member][$user_cap]}
+    {
+        #math {party_others} {$party_others - 1};
+    };
+};
+
 #NOP -- no #return here: it runs from the heartbeat ticker and a #return cut off the hpbar build after it;
 #alias {_party_shelter_tick}
 {
     #if {"$party_shelter_mode" == "1"}
     {
-        #if {&party[member][] > 0}
+        _party_others_count;
+        #if {$party_others > 0}
         {
             #var party_shelter[seen] 1;
             #var party_shelter[empty] 0;
@@ -2210,7 +2221,7 @@
     };
 };
 
-#NOP -- The polymorph strategy is on only while the Lucanus, Serinth 2.0 or Zodiac bots run.;
+#NOP -- The polymorph strategy is on only while the Lucanus, Serinth 2.0, Zodiac, Section Z or Aegis bots run.;
 #NOP -- It is turned off again afterwards only when this turned it on, so turning it on by hand is left alone.;
 #alias {.bpmo_strategy_check} {
     #list strategyActive indexate name;
@@ -2225,6 +2236,8 @@
         #if {"$bpmo_area" == "Celestial Zodiacs"} {
             #var bpmo_want 1;
         };
+        #NOP -- Every Section Z bot (sectionz, -fast, -20, -40, -arcade) and every Aegis bot (aegis, -14, -all and the rest);
+        #regex {$bot[alias]} {^{sectionz|aegis}} {#var bpmo_want 1};
     };
     #if {$bpmo_want} {
         #if {!$bpmo_i} {
@@ -2354,7 +2367,8 @@
         members;
         #delay {party_shelter_login2}
         {
-            #if {&party[member][] > 0}
+            _party_others_count;
+            #if {$party_others > 0}
             {
                 #var party_shelter[seen] 1;
             };
