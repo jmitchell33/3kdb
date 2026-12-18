@@ -4,7 +4,7 @@
 
 - **Creator:** Alayna
 - **Align:** 7 - Honorable 1 - Good
-- **Rewards:** Quest - #62 Scavenger Hunt Stat Boost
+- **Rewards:** Quest - #62 Scavenger Hunt Stat Boost Items - A sprig of Nightshade (Gunthor)
 - **Rooms:** 13
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 3nw, 6ne, e, 2n, path
 - **Getting back:** path, 2s, 5w, 2n, portal

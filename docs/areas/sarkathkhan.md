@@ -3,7 +3,7 @@
 **Fantasy**, mob class 34 to 10k
 
 - **Creator:** Johnny
-- **Rewards:** Quest - #25 Sarkath Khan. About 1k coins a run, most from the crypt (Hugur Huggtand and the snottlings). Rusty old daggers, a Huge wooden club, a dirty robe, leather sandals, a Long wooden staff. Golden Brazier from the coffin once the quest is solved.
+- **Rewards:** Quest - #25 Sarkath Khan. About 1k coins a run, most from the crypt (Hugur Huggtand and the snottlings). Rusty old daggers, a Huge wooden club, a dirty robe, leather sandals, a Long wooden staff. Golden Brazier from the coffin once the quest is solved. Items - A Rusty old dagger (Snottling), A Shovel (Snottling), A Huge wooden club (Snottling), A pair of leather sandals (Snottling), A dirty robe (Snottling), A Long wooden staff (Snottling), A Pick (Snottling)
 - **Rooms:** 44
 - **Getting there:** portal, 12w, leave, 4w, 11n, path
 - **Getting back:** path, 5w, portal

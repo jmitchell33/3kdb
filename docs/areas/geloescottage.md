@@ -3,7 +3,7 @@
 **Fantasy**, mob class 73 to 9k
 
 - **Creator:** Kohl
-- **Rewards:** A silver talisman, An iron-tipped staff
+- **Rewards:** A silver talisman, An iron-tipped staff Coins - none, the mobs carry no gold
 - **Rooms:** 1
 - **Getting there:** portal, 12w, leave - Stick to the roads of Fantasy and search for "A strange cottage on stilts." - climb ladder
 - **Getting back:** out - unable to give further directions since this area roams

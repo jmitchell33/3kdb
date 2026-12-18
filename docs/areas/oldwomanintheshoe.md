@@ -3,7 +3,7 @@
 **Chaos**, mob class 155 to 2k
 
 - **Creator:** Foggie
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles Coins - none, the mobs carry no gold Items - Julie's Jump rope (Julie), Jacks (Jimmy), A joke book (Johnny), Betsy's Bubbles (Betsy), A turtle (Timmy), A pair of lace shoelaces (Susie)
 - **Rooms:** 11
 - **Getting there:** enter, 2s, open book, read book, read chapter 1, (say games, enter shoe)
 - **Getting back:** (s), leave, 2n, vortex

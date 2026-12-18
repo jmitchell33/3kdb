@@ -4,7 +4,7 @@
 
 - **Creator:** Flaxen
 - **Align:** Good - 2 Evil - 1
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles Coins - none, the mobs carry no gold Items - A can of food (Man)
 - **Rooms:** 5
 - **Getting there:** enter, u, 4n, d, 12n, 2w, open door, enter
 - **Getting back:** exit, 2e, 12s, u, 4s, d, out

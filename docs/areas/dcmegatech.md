@@ -3,7 +3,7 @@
 **Science**, mob class 19 to 52k
 
 - **Creator:** Cletus
-- **Rewards:** Quest - #85 Megatech
+- **Rewards:** Quest - #85 Megatech Coins - about 3,000 from 31 kills (5/5 fleecing) Items - Silver Megatech Security Armour (Enforcer), A visored helmet (Enforcer), A Megatech Taser Stick (TM) (Enforcer), A Megatech Taser Stick (TM) (enchanted) (Enforcer), A secure-guard SMG (A Bored Security Guard), An ammo clip (A Bored Security Guard)
 - **Rooms:** 890
 - **Getting there:** enter, u, 3e, d, e, path, 13n, 15e, enter
 - **Getting back:** leave, 15w, 13s, path, w, u, 3w, d, out. From Science to Megatech: enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 2w, 3s, w. Return to Science: e, 3n, 2e, 6n, 12w, 3s, path, w, u, 3w, d, out

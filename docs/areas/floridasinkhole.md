@@ -4,7 +4,7 @@
 
 - **Creator:** Delenn
 - **Align:** 1 - Good 1 - Neutral
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles Coins - none, the mobs carry no gold Items - A chunk of lizard meat (Mutant Lizard)
 - **Rooms:** 6
 - **Getting there:** enter, u, 3e, d, e, path, 14e, 4s, d
 - **Getting back:** u, 4n, 14w, path, w, u, 3w, d, out

@@ -4,7 +4,7 @@
 
 - **Creator:** Dayln
 - **Align:** 1 - Repulsive and loathsome 1 - Honorable 12 - Evil
-- **Rewards:** Quest - #1 Marbles, The Golden Book of Severing, Sprintf ERROR (Dalyn)
+- **Rewards:** Quest - #1 Marbles, The Golden Book of Severing, Sprintf ERROR (Dalyn) Coins - none, the mobs carry no gold Items - The Golden Book of Severing (closed) (Dalyn), Sprintf ERROR (enchanted) (Dalyn)
 - **Rooms:** 22
 - **Getting there:** enter, 3e, 2s, 2e, fix typo
 - **Getting back:** leave, vortex

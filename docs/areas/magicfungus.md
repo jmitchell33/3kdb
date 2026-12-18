@@ -3,7 +3,7 @@
 **Chaos**, mob class 3k to 9k
 
 - **Creator:** Jr
-- **Rewards:** Queen Verloc's crown
+- **Rewards:** Queen Verloc's crown Coins - none, the mobs carry no gold Items - An insect's shell (Captain, Guard), A fungusect antenna (Fungusect), Queen Verloc's crown (Queen Verloc)
 - **Rooms:** 13
 - **Getting there:** enter. Locate the roaming 'A plastic magnifying glass' gaze through glass
 - **Getting back:** climb grass, vortex

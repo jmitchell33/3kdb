@@ -242,7 +242,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Witch's Hat](areas/witchshat.md) | 1M to 2M | Neutral |  | witchhat |
 | [Wormhole Laboratory](areas/wormholelaboratory.md) |  |  |  |  |
 | [WWF Ring](areas/wwfring.md) | 36 to 27k |  |  |  |
-| [Xanth Swamp](areas/xanthswamp.md) | 9k to 10k |  |  |  |
+| [Xanth Swamp](areas/xanthswamp.md) | 9k to 10k |  |  | xanthswamp |
 | [Zippo Showcase](areas/zipposhowcase.md) | 92 to 1009 |  |  |  |
 
 <a id="fantasy"></a>
@@ -332,7 +332,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Dreamville](areas/dreamville.md) | 71 to 374k |  |  | dreamville |
 | [Druid Copse](areas/druidcopse.md) | 4k to 13k | Good |  |  |
 | [Dryad Tree](areas/dryadtree.md) | 2k to 423k |  |  |  |
-| [Dune Cave](areas/dunecave.md) | 21k to 63k |  |  |  |
+| [Dune Cave](areas/dunecave.md) | 21k to 63k |  |  | dunecave |
 | [Durhal's Ant Caves](areas/durhalsantcaves.md) | 15k to 24k | Evil |  |  |
 | [Ebonbane](areas/ebonbane.md) | 385 to 224k |  |  |  |
 | [Elemental Planes](areas/elementalplanes.md) | 31k to 642k |  |  | elementalplanes |
@@ -471,7 +471,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ruins of an Old City](areas/ruinsofanoldcity.md) | 180 to 30k | Neutral |  | ruinsofanoldcity |
 | [Ryogi-Pei](areas/ryogipei.md) |  |  |  |  |
 | [Ryogi-Pei Docks](areas/ryogipeidocks.md) | 92 to 69k | 1 - Honorable 2 - Good 5 - Neutral |  |  |
-| [Sand Pit](areas/sandpit.md) | 30k to 35k |  |  |  |
+| [Sand Pit](areas/sandpit.md) | 30k to 35k |  |  | sandpit |
 | [Sarkath Khan](areas/sarkathkhan.md) | 34 to 10k |  |  | sarkathkhan |
 | [Scorpion Caves](areas/scorpioncaves.md) | 2k to 3k |  |  |  |
 | [Sea of Suffering](areas/seaofsuffering.md) | 16k to 144k | Good |  |  |
@@ -500,7 +500,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Stormrock Castle: Dark Forest](areas/stormrockcastledarkforest.md) |  | Evil Good |  |  |
 | [Symbearn Crypt](areas/symbearncrypt.md) | 35k to 309k |  |  | symbearncrypt |
 | [Talbo's Forest Home](areas/talbosforesthome.md) | 168 to 4k |  |  |  |
-| [Taslen](areas/taslen.md) | 92 to 418k |  |  |  |
+| [Taslen](areas/taslen.md) | 92 to 418k |  |  | taslen |
 | [Teek's Island](areas/teeksisland.md) | 26k to 57k |  |  |  |
 | [Temple of Alythra](areas/templeofalythra.md) | 19k to 40k |  |  |  |
 | [Temple of Drackonus](areas/templeofdrackonus.md) | 156 to 99k |  |  |  |
@@ -666,13 +666,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [New York City](areas/newyorkcity.md) |  |  |  |  |
 | [NYPD](areas/nypd.md) | 14k to 37k | 10 - Good |  |  |
 | [O'Hare International Airport](areas/ohareinternationalairport.md) | 16k to 50k |  |  |  |
-| [Oasis in the Badlands](areas/oasisinthebadlands.md) | 3k to 4k |  |  |  |
+| [Oasis in the Badlands](areas/oasisinthebadlands.md) | 3k to 4k |  |  | oasisinthebadlands |
 | [Oil Storage Cave](areas/oilstoragecave.md) | 12k to 13k |  |  |  |
 | [Old Guard Tower](areas/oldguardtower.md) | 984 to 5k |  |  |  |
 | [Outlaw's Train](areas/outlawstrain.md) | 4k to 37k |  |  |  |
 | [Patisserie](areas/patisserie.md) | 1.3M to 1.3M |  |  |  |
 | [Pittsburgh](areas/pittsburgh.md) | 34 to 73k | Neutral |  | pittsburgh |
-| [Redneck Trailer](areas/rednecktrailer.md) | 2k to 20k |  |  |  |
+| [Redneck Trailer](areas/rednecktrailer.md) | 2k to 20k |  |  | rednecktrailer |
 | [Rocky Mountainside](areas/rockymountainside.md) | 22k to 24k | Neutral |  |  |
 | [Ruined Barn](areas/ruinedbarn.md) | 53k to 59k |  |  |  |
 | [Ruined Bunker](areas/ruinedbunker.md) | 3k to 75k |  |  | ruinedbunker |

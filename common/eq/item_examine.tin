@@ -1,0 +1,244 @@
+#class {item_examine} {kill};
+#class {item_examine} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- What you learn about items, for idata (common/eq/idata.tin). Toggle idata_learn, on by default.;
+#NOP -- Loot: an item picked up right after a kill gets idSeen_<key> with the mob, area, room and bot it came off.;
+#NOP -- Examine: .ix_examine <target> <then> sends examine once per item name and keeps the whole answer in idGame_<key>.;
+#NOP -- The numbers are read out of the answer and kept with it. Then it runs <then>. A script that goes through loot can call it for each item.;
+#NOP -- Both are one small variable per item in class idata_learned, written to logs/idata_game.tin.;
+#NOP -- <key> is the item name in lower case with only letters and digits, at most 40, like the wemudtogether list.;
+#NOP ---------------------------------------------------------------------------;
+
+#var ix_kill_time 0;
+#var ix_src {};
+#var ix_saved 0;
+#var ix_file {logs/idata_game.tin};
+
+#NOP -- .ix_key <name>: sets ixKey.;
+#alias {.ix_key} {
+    #format {ixKey} {%l} {%1};
+    #replace ixKey {{[^a-z0-9]}} {};
+    #format {ixKey} {%.40s} {$ixKey};
+};
+
+#NOP -- Writes the learned items a little after the last change, so a big loot is one write.;
+#alias {.ix_save_soon} {
+    #delay {ix_save} {
+        #class {idata_learned} {write} {$ix_file};
+    } {20};
+};
+
+#NOP -- .ix_loot <name>: from the get all answer (<name>: Ok., common/actions.tin). Only counts within 10 seconds of a kill.;
+#alias {.ix_loot} {
+    #if {"$toggles[idata_learn]" == "0"} {
+        #return;
+    };
+    #format {ix_now} {%T};
+    #math {ix_age} {$ix_now - $ix_kill_time};
+    #if {$ix_age > 10} {
+        #return;
+    };
+    .ix_key {%1};
+    #if {"$ixKey" == ""} {
+        #return;
+    };
+    #var ix_vnum {?};
+    #var ix_area {?};
+    #map get roomvnum ix_vnum;
+    #map get roomarea ix_area;
+    #var ix_bot {};
+    #if {"$bot[active]" == "1"} {
+        #var ix_bot {$bot[alias]};
+    };
+    #var ix_from {$deathReport[mob_killed] in $ix_area (room $ix_vnum)};
+    #if {"$ix_bot" != ""} {
+        #var ix_from {$ix_from, bot $ix_bot};
+    };
+    #var ix_rec {};
+    #if {&{idSeen_$ixKey}} {
+        #var ix_rec ${idSeen_$ixKey};
+        #math ix_rec[times] {$ix_rec[times] + 1};
+        #NOP -- Up to 4 different places are kept.;
+        #var ix_new 1;
+        #foreach {$ix_rec[from][%*]} {ix_f} {
+            #if {"$ix_f" == "$ix_from"} {
+                #var ix_new 0;
+            };
+        };
+        #if {$ix_new && &ix_rec[from][] < 4} {
+            #list ix_rec[from] add {{$ix_from}};
+        };
+    };
+    #else {
+        #var ix_rec {{name}{%1}{times}{1}{from}{{1}{$ix_from}}};
+    };
+    #class {idata_learned} {open};
+    #var {idSeen_$ixKey} {$ix_rec};
+    #class {idata_learned} {close};
+    .ix_save_soon;
+};
+
+#NOP -- .ix_examine <target> <then>: examine an item you carry once per name, then run <then>.;
+#NOP -- A caller can set ix_src to the name it knows the item by, .ix_done <name> then says if it was examined.;
+#function {ix_done} {
+    .ix_key {%1};
+    #var result 0;
+    #if {&{idGame_$ixKey} || &{ixDone_$ixKey}} {
+        #var result 1;
+    };
+};
+#NOP -- The answer is every line up to the get ixexend marker. Lines other actions take aren't seen, which only loses a few.;
+#alias {.ix_examine} {
+    #var ix_then {%2};
+    #if {"$toggles[idata_learn]" == "0"} {
+        $ix_then;
+        #return;
+    };
+    #var ix_target {%1};
+    #var ix_saved 0;
+    #list ix_lines create {};
+    #class {ix_cap} {kill};
+    #class {ix_cap} {open};
+    #action {^There is no ixexend here.$} {
+        #line gag;
+        #undelay {ix_wait};
+        .ix_parse;
+    } {1};
+    #NOP -- The game's prompt (a lone >) is not part of the answer.;
+    #action {%*} {
+        #if {"%%1" != ">" && "%%1" != "> "} {
+            #list ix_lines add {{%%1}};
+        };
+    } {9};
+    #class {ix_cap} {close};
+    #send {examine $ix_target};
+    #send {get ixexend};
+    #delay {ix_wait} {
+        #class {ix_cap} {kill};
+        #var ix_src {};
+        $ix_then;
+    } {5};
+};
+
+#NOP -- Reads the examine lines into idGame_<key>.;
+#alias {.ix_parse} {
+    #class {ix_cap} {kill};
+    #if {&ix_lines[] < 2} {
+        #var ix_src {};
+        $ix_then;
+        #return;
+    };
+    #var ix_name {$ix_lines[1]};
+    #replace ix_name {{^\*}} {};
+    #replace ix_name {{( \((worn|wielded|kept|held)\))+$}} {};
+    #var ix_missing 0;
+    #regex {$ix_lines[1]} {{^That is not here|^What do you want}} {
+        #var ix_missing 1;
+    };
+    #if {$ix_missing} {
+        #var ix_src {};
+        $ix_then;
+        #return;
+    };
+    .ix_key {$ix_name};
+    #var ix_g {{name}{$ix_name}};
+    #var ix_text {};
+    #var ix_res {};
+    #var ix_inres 0;
+    #var ix_i 1;
+    #while {$ix_i <= &ix_lines[]} {
+        #var ix_l {$ix_lines[$ix_i]};
+        #if {$ix_i > 1} {
+            #var ix_text {$ix_text $ix_l};
+        };
+        #if {$ix_inres} {
+            #regex {$ix_l} {{^[0-9a-z ,]+$}} {
+                #var ix_res {$ix_res $ix_l};
+            } {
+                #var ix_inres 0;
+            };
+        };
+        #regex {$ix_l} {{^This armou?r has the following resistances:}} {
+            #var ix_inres 1;
+        };
+        #regex {$ix_l} {{^This weapon's classifications: (.+?)\s*$}} {
+            #var ix_g[wc] {&2};
+        };
+        #regex {$ix_l} {{^This weapon deals (.+) damage\.$}} {
+            #var ix_g[damage] {&2};
+        };
+        #regex {$ix_l} {{^You must be level (\d+) to}} {
+            #var ix_g[level] {&2};
+        };
+        #regex {$ix_l} {{legendary}} {
+            #var ix_g[legendary] {yes};
+        };
+        #regex {$ix_l} {{^This item is bound}} {
+            #var ix_g[bound] {yes};
+        };
+        #regex {$ix_l} {{ is in (\w+) condition\.$}} {
+            #var ix_g[condition] {&2};
+        };
+        #regex {$ix_l} {{^It looks (.+)\.$}} {
+            #var ix_g[weight] {&2};
+        };
+        #regex {$ix_l} {{^It doesn't look too (.+)\.$}} {
+            #var ix_g[weight] {not too &2};
+        };
+        #regex {$ix_l} {{^Equip Sets: (.+)$}} {
+            #var ix_g[set] {&2};
+        };
+        #regex {$ix_l} {{special defense against (.+)\.$}} {
+            #var ix_g[special] {&2};
+        };
+        #math ix_i {$ix_i + 1};
+    };
+    #if {"$ix_res" != ""} {
+        #format {ix_g[res]} {%p} {$ix_res};
+    };
+    #format {ix_text} {%p} {$ix_text};
+    #format {ix_g[text]} {%.1500s} {$ix_text};
+    #class {idata_learned} {open};
+    #var {idGame_$ixKey} {$ix_g};
+    #var ix_saved 1;
+    #NOP -- ix_src is the name the caller knew it by (an inventory name), marked done so it isn't examined again.;
+    #if {"$ix_src" != ""} {
+        .ix_key {$ix_src};
+        #var {ixDone_$ixKey} {1};
+        #var ix_src {};
+    };
+    #class {idata_learned} {close};
+    .ix_save_soon;
+    $ix_then;
+};
+
+#NOP -- ixexamine <item>: examine one item you carry by hand and keep what it says for idata.;
+#alias {ixexamine} {
+    #if {"%0" == ""} {
+        #echo {<faa>Usage: ixexamine <item>, e.g. ixexamine cloak<088>};
+        #return;
+    };
+    #NOP -- Only what you carry can be examined, an item in a bag answers that it is not here.;
+    #NOP -- The answer is read by .ix_report once examine is done. Written here, the variables would be filled in too soon.;
+    .ix_examine {%0} {.ix_report %0};
+};
+
+#alias {.ix_report} {
+    #if {$ix_saved} {
+        #echo {<ceb>idata:<088> kept what examine says about $ix_name, see idata $ix_name.};
+    };
+    #else {
+        #echo {<faa>idata: nothing to examine for %0. Only items you carry can be examined, get it out of the bag first.<088>};
+    };
+};
+
+#class {item_examine} {close};
+
+#NOP -- What was learned before, kept outside the repo.;
+#class {idata_learned} {open};
+#class {idata_learned} {close};
+#script {ix_have} {test -f logs/idata_game.tin && echo 1};
+#if {"$ix_have[1]" == "1"} {
+    #read logs/idata_game.tin;
+};

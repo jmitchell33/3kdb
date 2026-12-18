@@ -20,6 +20,13 @@
 #NOP -- For example #map at 605 {#map exit {enter truck} command {.ride alpha_jeep}}.;
 #NOP -- The ferry_ rides are the Wayhaven Dock ferries, out with charter <place> and back with board ferry.;
 #NOP -- The taslen_ship rides are the old sailing ship between the forest dock and the Taslen desert dock.;
+#NOP -- taslen_hay is getting out of the hay storage room on that ship. out often fails there and is sent again (maphelper.tin) until you reach the hold.;
+#NOP -- Its arrive is the first line of the hold's description, which the game starts with the -D-_ marker.;
+#NOP -- taslen_plank_w and taslen_plank_e are walking off that ship. It stops at both docks, so from on board there is no telling which side you get off at.;
+#NOP -- They are find rides, so findhere-auto works out which dock it was. The rest of the walk goes on only from the dock it was planned from.;
+#NOP -- A find ride with retry that lands somewhere else takes that ride (the ship across) and then itself again, and the walk goes on after.;
+#NOP -- Off the ship at sea the game says you would drown, so the gangplank is sent once it docks.;
+#NOP -- sandpit_up is climbing out of the Sand Pit. u often slips you back in, so it is sent again (maphelper.tin) until you scramble out.;
 #NOP -- A ride that only comes now and then has dock, a word in the name of the craft when it is in the room.;
 #NOP -- The walk then glances every few seconds and boards once it is docked.;
 #NOP -- A ride with out sends that command when it arrives, before the rest of the walk.;
@@ -90,6 +97,10 @@
     {rloft_cart_up}{{board}{enter cart}{arrive}{Slowly the mechanism grinds to a halt}{room}{34749}{wait}{60}}
     {taslen_ship}{{board}{.ship_board}{arrive}{Ship: docked at the far side.}{room}{24674}{leave}{gangplank}{land}{26740}{wait}{600}}
     {taslen_ship_back}{{board}{.ship_board}{arrive}{Ship: docked at the far side.}{room}{24674}{leave}{gangplank}{land}{4306}{wait}{600}}
+    {sandpit_up}{{board}{u}{arrive}{You manage to scramble out of the pit.}{room}{14064}{wait}{60}}
+    {taslen_hay}{{board}{out}{arrive}{-D-_You are in the ship's hold.}{room}{24677}{wait}{90}}
+    {taslen_plank_w}{{board}{gangplank}{arrive}{{-D-_You are on a dock that extends east|-D-_You stand on a dock just east of the vast forest}}{room}{4306}{wait}{300}{find}{1}{retry}{taslen_ship_back}}
+    {taslen_plank_e}{{board}{gangplank}{arrive}{{-D-_You are on a dock that extends east|-D-_You stand on a dock just east of the vast forest}}{room}{26740}{wait}{300}{find}{1}{retry}{taslen_ship}}
     {disney_kingdom}{{board}{board}{dock}{monorail}{arrive}{You feel the monorail lurch to a stop.}{room}{41398}{out}{exit}{wait}{360}}
     {disney_epcot}{{board}{board}{dock}{monorail}{arrive}{You feel the monorail lurch to a stop.}{room}{41446}{out}{exit}{wait}{360}}
     {disney_station}{{board}{board}{dock}{monorail}{arrive}{You feel the monorail lurch to a stop.}{room}{4185}{out}{exit}{wait}{360}}
@@ -194,7 +205,15 @@
 #var ride[bot] {};
 #var ride_again_tries 0;
 
+#NOP -- With toggle go_echo off only the warnings (in red) show. The rides work the same either way.;
 #alias {.ride_echo} {
+    #var echo_warn 0;
+    #regex {%1} {<faa>} {
+        #var echo_warn 1;
+    };
+    #if {"$toggles[go_echo]" == "0" && !$echo_warn} {
+        #return;
+    };
     #echo {<ceb>Ride:<088> %1};
 };
 
@@ -333,7 +352,15 @@
             #foreach {$ride_steps[%*]} {ride_step} {
                 #var ride[rest] {$ride[rest]$ride_step;};
             };
+            #NOP -- The way off can itself be a map exit that starts a ride (the Taslen gangplank), which clears the steps.;
+            #NOP -- Then that ride takes over and gets the steps after it, to walk once it lands.;
+            #var ride_leave_name {$ride[name]};
+            #var ride_leave_rest {$ride[rest]};
             $ride_info[$ride[name]][leave];
+            #if {"$ride[name]" != "$ride_leave_name"} {
+                #var ride[rest] {$ride_leave_rest};
+                #return;
+            };
             #map goto {$ride_info[$ride[name]][land]};
         };
     };
@@ -368,6 +395,12 @@
 #NOP -- When it stops (a fight or out of steps) it starts again once the fight is over, up to 5 times.;
 #alias {.ride_find} {
     #map goto {$ride_info[$ride[name]][room]};
+    #NOP -- A find ride started by the walk on from another ride has the steps after it in rest, not a dest.;
+    #NOP -- They are kept, and .ride_found walks them only if it landed in the room they start from.;
+    #var ride[find_rest] {};
+    #if {"$ride[dest]" == ""} {
+        #var ride[find_rest] {$ride[rest]};
+    };
     #var ride[rest] {};
     #var ride_find_tries 1;
     #class {map_ride_find} {kill};
@@ -423,6 +456,30 @@
         .map_run $ride[dest];
         #var ride[dest] {};
     };
+    #elseif {"$ride[find_rest]" != "" && "$ride_landed" == "$ride_info[$ride[name]][room]"} {
+        .ride_echo {walking on.};
+        #list ride_walk create {$ride[find_rest]};
+        #var ride[find_rest] {};
+        #foreach {$ride_walk[%*]} {ride_step} {
+            #if {"$ride[state]" == "wait"} {
+                #var ride[rest] {$ride[rest]$ride_step;};
+            };
+            #else {
+                $ride_step;
+            };
+        };
+    };
+    #elseif {"$ride[find_rest]" != "" && "$ride_info[$ride[name]][retry]" != ""} {
+        #var ride_retry_rest {.ride $ride[name];$ride[find_rest]};
+        #var ride[find_rest] {};
+        .ride_echo {landed at the other end, going round again.};
+        .ride $ride_info[$ride[name]][retry];
+        #var ride[rest] {$ride_retry_rest};
+    };
+    #elseif {"$ride[find_rest]" != ""} {
+        #var ride[find_rest] {};
+        .ride_echo {<faa>landed somewhere the walk did not plan from, walk stopped. Use go again.<088>};
+    };
     #if {"$ride[bot]" != ""} {
         #line substitute {variables} {#delay {bot_start} {$ride[bot]} {4}};
         #var ride[bot] {};
@@ -473,8 +530,23 @@
     #var ship_on 0;
 } {2};
 
+#action {^You would surely drown if you left while the ship was at sea.$} {
+    #regex {$ride[name]} {^taslen_plank} {
+        #var ship_plank_wait 1;
+    };
+} {2};
+#var ship_plank_wait 0;
+
 #action {^The ship pulls to a stop and the gangplank} {
     #if {"$ride[state]" != "wait"} {
+        #return;
+    };
+    #NOP -- The gangplank exit runs .ride taslen_plank_w, so boarding is set for that name and only the gangplank goes out.;
+    #if {"$ship_plank_wait" == "1"} {
+        #var ship_plank_wait 0;
+        #var ride[boarding] {taslen_plank_w};
+        gangplank;
+        #var ride[boarding] {};
         #return;
     };
     #regex {$ride[name]} {^taslen_ship} {

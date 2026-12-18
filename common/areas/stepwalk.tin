@@ -40,6 +40,7 @@
 #NOP --   The same goes for Skinner, the Lunchlady, the studio gatepost guards and Smithers at the manor.;
 #NOP --   Dragonball Z Snake Way: a street sweeper pushes you off if you walk on past it, so it is killed first.;
 #NOP --   If you fall anyway, into the fountain in HFIL, the walk holds until you land, then goes on from there.;
+#NOP --   Taslen desert: the wind pushes you into another room after a move, and the room names change, so the exits are compared.;
 #NOP -- A bot start (+bot, a bot cycle) whose start room is in a zone walks there the same way, see .swalk_hold_bot.;
 #NOP -- go (maphelper.tin) uses it too.;
 #NOP -- A go out of a zone with out 1 steps until it has left the zone, then speedwalks the rest.;
@@ -57,6 +58,9 @@
 #NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first.;
 #NOP -- noline <names> in a zone are rooms that send no room line (the Megatech elevators), the walk takes the map's word there.;
 #NOP -- kill <word> in a zone kills a mob with that word in its name in each room you step into, before the next step.;
+#NOP -- settle <ticks> in a zone waits that many ticks (0.2 seconds each) in each room before the next step.;
+#NOP -- It is for a push that comes right after the room line, like the Taslen wind, so the map follows it before the walk goes on.;
+#NOP -- compass 1 in a zone compares only compass exits, for rooms with an exit the room line leaves out.;
 #NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted.;
 #var swalk_zone {
     {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
@@ -92,6 +96,7 @@
     {Pandaemonium}{{area}{Pandaemonium}{start}{29851}{names}{}{out}{1}{kill}{orus}}
     {Pandaemonium 2.0}{{area}{Pandaemonium 2.0}{start}{49569}{names}{}{out}{1}{kill}{orus}}
     {D.C. Megatech}{{area}{D.C. Megatech}{start}{1485}{names}{}{out}{1}{wait}{1}{noline}{An elevator}}
+    {Taslen Desert}{{area}{Taslen|Dune Cave}{start}{26740}{names}{Desert|Wastelands}{all}{Dune Cave}{out}{1}{settle}{3}{compass}{1}}
 };
 #var swalk[zone] {};
 #var swalk[area] {};
@@ -118,7 +123,15 @@
     };
 };
 
+#NOP -- With toggle go_echo off only the warnings (in red) show. The walk works the same either way.;
 #alias {.swalk_echo} {
+    #var echo_warn 0;
+    #regex {%1} {<faa>} {
+        #var echo_warn 1;
+    };
+    #if {"$toggles[go_echo]" == "0" && !$echo_warn} {
+        #return;
+    };
     #echo {<ceb>Walk back:<088> %1};
 };
 
@@ -251,6 +264,13 @@
         #if {"@swalk_exits{$swo_name}" != ""} {
             #if {"@swalk_exits{$swo_name}" == "@swalk_exits{$room_short}"} {
                 #var swo_ok 1;
+            };
+            #NOP -- A compass zone leaves out exits the room line doesn't list (in, ride turtle), using the map's real exits.;
+            #elseif {"$swalk_zone[$swalk[zone]][compass]" == "1"} {
+                #map get roomvnum swo_vnum;
+                #if {"@compassExits{@mapExitList{$swo_vnum}}" == "@compassExits{@swalk_exits{$room_short}}"} {
+                    #var swo_ok 1;
+                };
             };
         } {
             #var swo_line {$room_short};
@@ -461,6 +481,10 @@
             #return;
         };
     };
+    #if {"$swalk_zone[$swalk[zone]][settle]" != "" && $swalk[settle] < $swalk_zone[$swalk[zone]][settle]} {
+        #math swalk[settle] {$swalk[settle] + 1};
+        #return;
+    };
     #map get roomvnum swalk[vnum];
     #if {"$swalk[mode]" == "out" && "@swalk_zone{$swalk[vnum]}" != "$swalk[zone]"} {
         #NOP -- out of the zone, start again from here: a speedwalk, or a step walk into the target's zone;
@@ -485,9 +509,16 @@
     #var swalk[step_wait] 0;
     #var swalk[stepping] 1;
     .swalk_mark_round;
-    #map find {$swalk[target]};
-    #NOP -- no path from here (an avoid flag or a missing exit) would try again every tick, so stop instead;
+    #NOP -- Quiet, since a target past a ride has no plain path and the fallback below handles it.;
+    #line quiet {#map find {$swalk[target]}};
     #path get length swalk_len;
+    #NOP -- On the way out the target can be past a ride (a ship) that a plain map path can't take.;
+    #NOP -- Then step to the zone's start room, and once out of the zone the normal walk takes the ride.;
+    #if {"$swalk_len" == "0" && "$swalk[mode]" == "out" && "$swalk_zone[$swalk[zone]][start]" != ""} {
+        #line quiet {#map find {$swalk_zone[$swalk[zone]][start]}};
+        #path get length swalk_len;
+    };
+    #NOP -- no path from here (an avoid flag or a missing exit) would try again every tick, so stop instead;
     #if {"$swalk_len" == "0"} {
         .swalk_abort {no path from here to room $swalk[target]};
         #return;

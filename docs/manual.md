@@ -453,7 +453,7 @@ speedruns
 
 The list is long, so you can filter it. The filters and the total are at the bottom of the list too.
 
-- By type: `shop`, `mob`, `area`, `eq`, `item`, `misc`, `clan` or `crafting`.
+- By type: `shop`, `mob`, `area`, `eq`, `item`, `misc`, `clan`, `crafting` or `deathtrap`.
 - By realm: `chaos`, `fantasy`, `science`, `pinnacle` or `newbieland`. The realm comes from the area the map has for the speedrun's room, so guild and clan halls are left out.
 - By any word from a speedrun's name or description (`speedruns vampires` finds `parisvampires`).
 
@@ -496,6 +496,10 @@ Rides (a truck, a shuttle, a boat) carry you somewhere and let you out a while l
 The Fallout Shelter doors want a color code that changes every few hours. The walk tries the saved code (`fdkey`) and, if it has changed, solves it again with `dsolve`, then goes on through. `go cooler` walks through both doors and down the west side of the core and stops in the room north of Mike Mckelly, so you choose when to go in. Core Guards stand in the core passages. The walk stops at each one so you can check for players and kill it yourself, then `go cooler` again.
 
 The Mystic Seal matrix is behind a shield. Once it is down it stays down for a while, and the walk just touches the matrix. While it is up, say `zinfandel` to Marcus in Lally's Pub (`go seal1`) so he walks to the seal, and the walk waits for him and Arlane to open it (`incantation`). The earth elementals in the crevice and inside the Seal block some moves, and in the Titan ruins (`go seal_titans`) the titans bar the way up the path, so walks into and around the Seal and the Titan ruins go one step at a time and kill them. `go seal_exit` walks back out through the exit matrix, no port needed.
+
+The death trap speedruns (`deathtrap1`, `deathtrap2` and so on, `speedruns deathtrap` lists them) walk you to the room just outside a death trap and stop there. Nothing deadly is sent. When you get there, a message names the trap and the command that would kill you, in case you really want to. If the room doesn't look like the one on the map, it says so instead.
+
+In the Taslen desert the wind ("Hot desert winds buffet you around") pushes you on into a room next door after a move, and most desert rooms look the same. The map keeps a list of every room you could be in and weeds it out with each room line, so it finds its place again after a push. `go` walks the desert one step at a time and waits a moment in each room so the map follows the wind before the next step. Dust devils can also blind you with sand. While blind there are no room lines, so a step walk waits, and when your sight returns it glances once and the map finds its place again from the exits. Some desert exits (`in` at the stone entranceway, `ride turtle`) aren't in the room line, so only compass exits are compared there. The old ship stops at both docks, so a walk that starts on board gets off at whichever dock it reaches, works out which one it was, and takes the ship across again if that was the wrong side. Getting out of the hay storage room often fails, and `out` is sent again until it works.
 
 Aegis Global's mobs are aggressive, so `go` and `go_back` walk carefully there, both into the building and out of it. They walk one room at a time. If a mob attacks, they stop and fight until the room is quiet, then take the next step. Outside the building it's a normal speedwalk again. A `go` to one of the Aegis speedruns (`aegis1` to `aegis7`, `troopers`, `aegis_passcard`, `aegis_bodyarmor`, `aegis_faceplate`) is still a plain speedwalk, even from inside the building, so you can rush through and leave the mobs be. The careful walk is for `go_back` (like the walk back after a donate trip) and for a `go` from inside Aegis to somewhere outside it.
 
@@ -585,6 +589,8 @@ Every quest is also in [quests.md](quests.md), to read or search outside the gam
 ### Look up artifacts and world drops
 
 `artdata` lists every guild artifact, grouped by guild, with what it does and any notes. `wddata` does the same for world drops. A word after either one keeps only the rows that have it somewhere, so `artdata necro` shows the necromancer ones and `wddata regen` the drops that give regen. `artdata help` and `wddata help` explain them. The details come from [wemudtogether.com](https://wemudtogether.com/artifacts-and-world-drops/), plus the items 3kdb watches for that the site doesn't list, marked with a note.
+
+`idata` looks up gear: weapons, armour, bags and light sources from the [wemudtogether.com item list](https://wemudtogether.com/items/), plus what 3kdb has learned in game. `idata` on its own lists every item in a table (number, name, kind, slot, total, area, and a * for items examined in game), with the commands at the bottom. `idata <words>` lists the items whose name, area, mob or note has all the words, and shows the full card when only one fits. A slot word lists that slot (`idata boots`) and can go with other words (`idata ring cha`). `idata <number>` shows that row of the last list. The card shows where the item is worn (Light body for a cloak, Wielded for a weapon), resists spelled out (or damage for weapons) by type, the total, binding, the mob class, the area and mob, and how to get there: the area's `go` speedrun and the walk from the portal and back when 3kdb has data for that area. Items examined in game also show the wc and resists from the game, level, legendary, bound, condition, weight, set, special, the whole examine text, how often each was looted and the mob, area and room it came from. The `idata_learn` toggle notes where loot came from, and `ixexamine <item>` examines a carried item and saves it. `idata help` explains it.
 
 ### Update the map
 
@@ -1244,9 +1250,10 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `farmtools` | off | Auto-farming reads the soil every growth round (looks, then the tools for your farming level, goblins from 25) before it pours, and logs the readings when farmlog is on |
 | `farsight_ctell` | off | Eternals: farsight_notify, and ctells your clan too |
 | `farsight_notify` | off | Eternals: NOTE in your chat window (and Discord) when a mob you can see resets |
+| `fixmob` | on | While your bot runs, a mob stuck half dead ([Dead(unkillable)]) still fighting after 8 seconds gets fixmob. If it still won't die, a party tell says to contact a wizard and which room, and the bot moves on. Off: the bot waits for the stuck kick |
 | `fracture_ctell` | off | Zodiacs: fracture_notify, and ctells your clan too |
 | `fracture_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a fracture (grimoire) hour |
-| `go_echo` | on | Says 'here we go!' when go finds the room |
+| `go_echo` | on | Says 'here we go!' when go finds the room, and shows how rides, walk backs and the Taslen desert map are getting on. Off hides those lines only (warnings like a stopped walk still show). The rides, walks and map following still work the same, since speedruns and bots need them |
 | `graft_yes` | on | Says yes when the daemon asks if you choose to graft with it |
 | `halfchat` | off | Makes the chat window and the Idle/Deadman box take the top half of the space above the hpbar, so game text still gets the bottom half. Turning it on turns bigchat off. Does nothing while hidechat is on |
 | `hide_kill_coins` | off | Only hides the coins lines from the coins check 3kdb sends after each kill. The check still runs, so coins earned are still counted. coins_tracking off stops the check. A coins you type still shows |
@@ -1262,6 +1269,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `hidechat_header` | off | With hidechat on, hides the TELLS/PARTY/CLAN/GUILD/HM header row too. Turning hidechat off turns this off too |
 | `hidemap` | off | Hides the map to give its space to the side panel. go and bots still work |
 | `hideticker` | off | Hides the Idle/Deadman/uptime/reboot/round box so game text gets more room. Deadman, idle and the timers still run. Same as hideticker/showticker |
+| `idata_learn` | on | Saves what you learn about items for idata in logs/idata_game.tin: the mob, area, room and bot loot came off, and the whole examine of each item you examine with ixexamine (or that a script hands to .ix_examine). The real numbers need VAF perks: showwc for weapon WC (needs the Perception 4 mskill) and showac for armour AC and resists (needs the Appraisal 1 mskill). Without them examine gives fewer numbers. Off: nothing is saved or examined |
 | `input_echo` | on | Keeps your last command on the input line, highlighted, after you send it. Any key but enter clears it |
 | `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
 | `knight_shield` | on | When bash fails (There is no reason to 'bash' here) outside a song, removes your shield and wears the knight shield again |
@@ -1895,7 +1903,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `cwho1`: list currently online clan members.
 - `calc`: perform mathematical calculations. Usage: `calc <mathproblem> - Ex: calc 100/5*25`
 - `dwitch`: duplicate witch then dove them & attack first witch.
-- `sra`: search the room for hidden things. It examines and searches the room's own items (sent by the game over MIP) and every word of the description, ten words at a time with no waiting between them, then searches the words each answer mentions. At the end it lists what answered, the lines that hint at something to try (pull, push, enter...) and the words that gave nothing. `sra <words>` searches only those words, `sra items` only the room's items, `sra last` shows the report again, `sra stop` stops, and `sra wait <secs>` sets how long a batch of words gets to answer before it moves on (10 seconds, raise it on a slow link).
+- `sra`: search the room for hidden things. It examines and searches the room's own items (sent by the game over MIP) and every word of the description, ten words at a time with no waiting between them, then searches the words each answer mentions. A big room goes in batches of 80 words with a 3 second pause between them, up to 400 words in all. At the end it lists what answered, the lines that hint at something to try (pull, push, enter...) and the words that gave nothing. `sra <words>` searches only those words, `sra items` only the room's items, `sra last` shows the report again, `sra stop` stops, and `sra wait <secs>` sets how long a batch of words gets to answer before it moves on (10 seconds, raise it on a slow link).
 - `roomnouns`: strip filler words from the room description and list the nouns left. Usage: `roomnouns' or roomnouns <text>`
 - `gags`: setup gags for a variety of things around the mud.
 - `gag+`: turn on one gag group by list name. Usage: `gag-plus then group name from gags output`
@@ -1983,6 +1991,8 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
 - `artdata`: lists every guild artifact with its guild, what it does and notes. A word after it keeps only the rows that have it. Usage: `artdata [word]` or `artdata help`
 - `wddata`: lists every world drop with what it does and notes. A word after it keeps only the rows that have it. Usage: `wddata [word]` or `wddata help`
+- `idata`: looks up gear from the wemudtogether.com item list plus what was learned in game, with resists or damage, eq slot, binding, area, mob, room, how to get there and the full examine. On its own it lists every item. Usage: `idata`, `idata <words>`, `idata <slot>`, `idata <number>` or `idata help`
+- `ixexamine`: examines a carried item and saves the whole examine for idata. Needs `idata_learn` on, and the showwc and showac VAF perks for the real numbers. Usage: `ixexamine <item>`
 - `curenow`: walks to the Disease Control Center doctor above the Pinnacle Hospital, pays to cure any disease he finds, then walks back.
 - `getmarble`: walks to a marble from anywhere and sends what gets it there, and says what to do first when a key or a kill is needed. `getmarble` alone lists the marbles it knows. Usage: `getmarble <name>`
 

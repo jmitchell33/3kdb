@@ -3,7 +3,7 @@
 **Chaos**, mob class 6k to 81k
 
 - **Creator:** Kendric
-- **Rewards:** Quest - #1 Marbles. Ein's trench coat, Leifang's heels, a gourd (Brad Wong), a grenade (Leon), Bass's Glasses, Tina's Gloves, Hitomi's Jacket, Energy Staff (enchanted) from Omega
+- **Rewards:** Quest - #1 Marbles. Ein's trench coat, Leifang's heels, a gourd (Brad Wong), a grenade (Leon), Bass's Glasses, Tina's Gloves, Hitomi's Jacket, Energy Staff (enchanted) from Omega Coins - none, the mobs carry no gold Items - Ein's trench coat (Ein), Leifang's heels (Leifang), A gourd (Brad Wong), A grenade (Leon), Bass's Glasses (Bass), Tina's Gloves (Tina), Average essence of ascension (Tina), Hitomi's Jacket (Hitomi), Energy Staff (enchanted) (Omega)
 - **Rooms:** 23
 - **Getting there:** From Chaos: enter, 4w, e, s, w, s, 2e, grab joystick, w, s, play dead or alive 3
 - **Getting back:** gameover, n, e, out, 2w, n, e, n, 2w, 3e, vortex

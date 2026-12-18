@@ -3,7 +3,7 @@
 **Fantasy**, mob class 1k to 18k
 
 - **Creator:** Kelson
-- **Rewards:** A hand-carved staff from Philatarius
+- **Rewards:** A hand-carved staff from Philatarius Coins - none, the mobs carry no gold
 - **Rooms:** 10
 - **Getting there:** portal, 12w, leave, 6w, 7n, enter
 - **Getting back:** leave, 4n, 3w, portal

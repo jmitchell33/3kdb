@@ -6,7 +6,7 @@
 - **Align:** Smurfs - Good Castle - Evil
 - **Reset:** Natural, mobs will respawn approximately every 30-45 minutes.
 - **Hit around:** No (Until scaler 111 = room damage)
-- **Rewards:** Quest - #1 Marbles Mission - Death to Gargamel! Coins - 12,696
+- **Rewards:** Quest - #1 Marbles Mission - Death to Gargamel! Coins - 12,696 Items - A Large Cog (Clockwork Smurf), A Sturdy Compass (Tracker Smurf), Gargamel's Staff (Gargamel), A Silver Mirror (Vanity Smurf)
 - **Timer:** 12 hours
 - **Scaling:** Yes
 - **Getting there:** enter, e, s

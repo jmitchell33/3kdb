@@ -458,22 +458,48 @@
     };
 };
 
-#NOP -- Blinded at the kill (the hockey Cup's skeleton blinds), the corpse actions and the glance only get;
-#NOP -- You are blind. back, so no room line comes and the bot waited for the stuck kick. Carry on as soon as;
-#NOP -- sight returns, unless bloodarc holds it. The glance sent while blind never got its room, so clear;
-#NOP -- bot[await] first. Priority 9 so a bot's own action on this line (the zodiac bots unpause and;
-#NOP -- glance) still runs instead;
-#action {^Sight returns to your eyes, darkness becomes light again.$} {
-    #if {$bot[active] && !$bot[paused] && !$incombat && !$bot[walk] && !$bloodarc_active} {
-        #undelay {bot_kick};
-        #undelay {bot_restart};
-        #var bot[await] 0;
-        #if {"$bot[corpsetrigfailed]" == "1" && "$bot[kb_seen]" == "1"} {
-            #showme {----- CORPSETRIG FAILED -----};
-        };
-        #delay {bot_restart} {#if {!$bot[walk] && !$incombat} {.bot}} {1};
+#NOP -- A mob shown as [dying] [Dead(unkillable)] is stuck half dead, a bug in the game. Some blow up by themselves a moment later.;
+#NOP -- If the fight is still on after 8 seconds, fixmob (the game's command for it) is sent once.;
+#NOP -- If the fight is still on 8 seconds after that, a party tell says a wizard is needed and in which room, and the bot moves on.;
+#NOP -- Called by the mob line action in common/room.tin with the mob's line. Toggle fixmob turns it off.;
+#alias {.botUnkillSeen} {
+    #if {!$bot[active] || "$toggles[fixmob]" == "0"} {
+        #return;
     };
-} {9};
+    #var bot_unkill_name {%1};
+    #replace bot_unkill_name { [dying]%*} {};
+    #regex {$bot_unkill_name} {{([A-Za-z]+)$}} {
+        #format {bot_unkill_word} {%l} {&2};
+    };
+    #if {"$bot_unkill_sent" != "1"} {
+        #delay {bot_unkill} {.botUnkillCheck} {8};
+    };
+};
+#var bot_unkill_sent 0;
+
+#alias {.botUnkillCheck} {
+    #if {!$bot[active] || !$incombat} {
+        #var bot_unkill_sent 0;
+        #return;
+    };
+    #if {"$bot_unkill_sent" != "1"} {
+        #var bot_unkill_sent 1;
+        #echo {<ffa>BOT: $bot_unkill_name is stuck half dead, sending fixmob $bot_unkill_word.<088>};
+        fixmob $bot_unkill_word;
+        #delay {bot_unkill} {.botUnkillCheck} {8};
+        #return;
+    };
+    #var bot_unkill_sent 0;
+    #map get roomvnum bot_unkill_vnum;
+    #map get roomarea bot_unkill_area;
+    #echo {<ffa>BOT: fixmob did not end $bot_unkill_name, moving on.<088>};
+    ptell fixmob did not fix $bot_unkill_name, it is stuck half dead in room $bot_unkill_vnum ($bot_unkill_area). Contact a wizard about it.;
+    #undelay {bot_kick};
+    #var bot[await] 0;
+    .botStep;
+};
+
+#NOP -- When sight comes back after a blinding, the bot carries on from the action in modules/map/maphelper.tin.;
 
 #NOP -- If you're not in combat and not walking, then begin walking;
 #ticker {bot_ticker} {

@@ -4,7 +4,7 @@
 
 - **Creator:** Kintax
 - **Align:** Neutral : 12+
-- **Rewards:** Quest - #1 Marbles, Fecal gear
+- **Rewards:** Quest - #1 Marbles, Fecal gear Coins - about 1,116 from 62 kills (5/5 fleecing) Items - Spear of the deep (Deep One), Dagger of the deep (Deep One), Mace of the deep (Deep One), Fecal Cloak (Pile of Dung), Fecal Shield (Pile of Dung), Fecal Helmet (Pile of Dung), Fecal Armour (Pile of Dung), Fecal Boots (Pile of Dung), Fecal Gloves (Pile of Dung), A Phish head (Phish)
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 21
 - **Getting there:** enter, 3w, 3n, d, cave, squeeze between stalagmites

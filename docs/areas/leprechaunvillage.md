@@ -3,7 +3,7 @@
 **Chaos**, mob class 92 to 5k
 
 - **Creator:** Druss
-- **Rewards:** Quest - #62, Scavenger Hunt
+- **Rewards:** Quest - #62, Scavenger Hunt Coins - about 863 from 33 kills (5/5 fleecing) Items - little green linen cloak (Leprechaun), little green linen suit (Leprechaun), little green boots (Leprechaun), A hurley stick (Warrior), little green felt hat (Leprechaun), A large shillelagh (glowing) (enchanted) (Cormac), A small shillelagh (Adult)
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 26
 - **Getting there:** enter, s, e

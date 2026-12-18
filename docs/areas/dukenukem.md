@@ -3,7 +3,7 @@
 **Science**, mob class 11k to 48k
 
 - **Creator:** Distortion
-- **Rewards:** A 9mm Pistol (troopers)
+- **Rewards:** A 9mm Pistol (troopers) Coins - none, the mobs carry no gold Items - A 9mm Pistol (enhanced) (Trooper, Floating Trooper), A set of used armor (Bigpig)
 - **Rooms:** 24
 - **Getting there:** enter, u, 3n, w, place head
 - **Getting back:** fan, wimp, e, 3s, d, out

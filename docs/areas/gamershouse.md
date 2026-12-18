@@ -3,7 +3,7 @@
 **Chaos**, mob class 1k to 13k
 
 - **Creator:** Kendric
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles Coins - none, the mobs carry no gold Items - A dirty shirt (Hamper Monster)
 - **Rooms:** 11
 - **Getting there:** enter, 4w, e, s, w, s, 2e, grab joystick
 - **Getting back:** out, 2w, n, e, n, 2w, 3e, vortex

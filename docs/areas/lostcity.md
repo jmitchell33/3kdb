@@ -4,7 +4,7 @@
 
 - **Creator:** Aserena
 - **Align:** 4 - Good 10 - Neutral 13 - Evil
-- **Rewards:** Stat Boost item
+- **Rewards:** Stat Boost item Coins - about 414 from 14 kills (5/5 fleecing) Items - Black Belt (Gangmember, Lee), Spiked Pipe (Gangmember), Belt of Wisdom (Sung)
 - **Rooms:** 46
 - **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, n, 3w, 5n, w, 12n, ne
 - **Getting back:** sw, 9e, 17s, u, 4s, d, out

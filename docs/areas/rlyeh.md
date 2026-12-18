@@ -4,7 +4,7 @@
 
 - **Creator:** Kintax
 - **Align:** Neutral - 9 Evil - 82 Repulsive and Loathsome - 1
-- **Rewards:** Ring of Unholy Protection, Father Dagon's Scales, Mother Hydra's Scales
+- **Rewards:** Ring of Unholy Protection, Father Dagon's Scales, Mother Hydra's Scales Coins - none, the mobs carry no gold
 - **Rooms:** 64
 - **Getting there:** enter, 3w, 3n, d, cave, squeeze between stalagmites, n, ne, nw, n, ne, enter hole, n, pod 3
 - **Getting back:** 2s, 5e, 3se, dropoff ...wait pull cord, 3s, 3e, vortex

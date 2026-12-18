@@ -3,7 +3,7 @@
 **Fantasy**, mob class 31k to 642k
 
 - **Creator:** Watson
-- **Rewards:** The 2.0 boss can drop Greaves of the Elements and Armour of the Elements (level 70, both bind on pickup, toggle ep_gear), or nothing
+- **Rewards:** The 2.0 boss can drop Greaves of the Elements and Armour of the Elements (level 70, both bind on pickup, toggle ep_gear), or nothing Coins - none, the mobs carry no gold
 - **Rooms:** 28
 - **Getting there:** portal, 12n, leave, 11n, 7e, 4n, enter, u, portal
 - **Getting back:** portal, d, leave, s, 12w, portal

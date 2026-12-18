@@ -5,7 +5,7 @@
 - **Creator:** Cletus
 - **Align:** Neutral
 - **Reset:** Natural
-- **Rewards:** Mission - Pittsburgh Cleanup
+- **Rewards:** Mission - Pittsburgh Cleanup Coins - about 950 from 18 kills (5/5 fleecing) Items - An explosive ammo clip (Fred, Al), 6-14K2 Integrated Combat Rifle (Fred), A crumpled up piece of paper (Creature), A shredded scrap of newspaper (Slug), A fragmentation grenade (Al), A gyro-mount (Al), A Glock Excel-IV Series Minigun (Al)
 - **Rooms:** 34
 - **Getting there:** enter, u, 4n, d, 18n, 19e, (enter)
 - **Getting back:** 19w, 18s, u, 4s, d, out

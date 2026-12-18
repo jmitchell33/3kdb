@@ -3,7 +3,7 @@
 **Chaos**, mob class 7k to 163k
 
 - **Creator:** Flaxen
-- **Rewards:** Quest - #81 Ring of Power
+- **Rewards:** Quest - #81 Ring of Power Coins - none, the mobs carry no gold Items - Shield (Zooguard, Lion Warrior, Lion King), A shiny sword (enchanted) (Lion Warrior), A long, diamond blade (enchanted) (Lion King), A unicorn's horn (Lion King), A griffon's feather (Polar Bear), A scorpion's tail (Black Panther)
 - **Rooms:** 43
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, 2w, 2n, 3e
 - **Getting back:** 3w, 2s, 2e, s, 3w, s, 2w, 2n, 3w, vortex

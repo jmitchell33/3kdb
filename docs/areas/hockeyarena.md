@@ -3,7 +3,7 @@
 **Chaos**, mob class 13k to 40k
 
 - **Creator:** Heath
-- **Rewards:** Item - Hockey cup (produces small corpses). Hockey sticks, a hockey helmet and goalie leg pads drop from the players
+- **Rewards:** Item - Hockey cup (produces small corpses). Hockey sticks, a hockey helmet and goalie leg pads drop from the players Coins - about 84 from 9 kills (5/5 fleecing)
 - **Rooms:** 17
 - **Getting there:** enter, 3e, 2s, 2e, n, grab ticket
 - **Getting back:** exit, s, 2w, 2n, 3w, vortex

@@ -3,7 +3,7 @@
 **Chaos**, mob class 26k to 78k
 
 - **Creator:** Fido
-- **Rewards:** Bone Amulet, skull helmet
+- **Rewards:** Bone Amulet, skull helmet Items - An executioner's axe (enchanted) (Executioner), A bone (Shakkamar), skull helmet (Shakkamar), Bone Amulet (Shakkamar)
 - **Rooms:** 59
 - **Getting there:** enter, 4w, e, s, w, s, 2e, 2n, enter whirlpool, d, 2n, 2w
 - **Getting back:** enter circle, e, 2s, climb up, u, w, s, 2w, n, e, n, 2w, 3e, vortex

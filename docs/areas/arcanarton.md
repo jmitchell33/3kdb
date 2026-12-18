@@ -3,7 +3,7 @@
 **Fantasy**, mob class 204 to 49k
 
 - **Creator:** Cletus
-- **Rewards:** Quest - #1 Marbles Quest - #15 Arcanarton Stat boost
+- **Rewards:** Quest - #1 Marbles Quest - #15 Arcanarton Stat boost Coins - about 160 from 34 kills (5/5 fleecing) Items - Dragonscale Shield (Ghoul), A spiked club (Ghoul), A long thin blackjack (Ghoul), Staff of Arcanarton (Dark Priest of Arcanarton), A long thin, obsidian quarterstaff (enchanted) (Ghoul), Bone White Shield (Ghoul), A shining, granite blackjack (enchanted) (Ghoul), Iron Chainmail (Ghoul), A lightly glowing, ebony hammer (Ghoul), A lightly glowing, cedar club (Ghoul)
 - **Rooms:** 20
 - **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 9w, s, 2w, sw, trail, (enter)
 - **Getting back:** (s), trail, ne, 2e, n, portal

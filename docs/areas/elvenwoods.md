@@ -3,7 +3,7 @@
 **Fantasy**, mob class 24k to 724k
 
 - **Creator:** Kohl
-- **Rewards:** Quest - #1 Marbles, Elven swords, Elven breastplate, Elven Bow, arrows
+- **Rewards:** Quest - #1 Marbles, Elven swords, Elven breastplate, Elven Bow, arrows Coins - about 6,380 from 43 kills (5/5 fleecing) Items - a bundle of 25 arrows (Elven Guard, Celyndil), Elven breastplate (Kerridis, Aris, Dorilian), Elven Bow (Elven Guard, Celyndil), Elven sword (electrum plated) (Elven Guard), Elven sword (platinum plated) (enchanted) (Kerridis, Aris, Dorilian), A gleaming, mithril scimitar (ensharpened) (Eremon), A short two-handed sword (Yriadne), Average fragment of blasting (Eremon), A long sabre (Yriadne), A double-edged no-dachi (Yriadne)
 - **Rooms:** 36
 - **Getting there:** portal, 15e, leave, 11e, n, path
 - **Getting back:** path, e, 4n, w, portal

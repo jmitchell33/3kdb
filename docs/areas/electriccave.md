@@ -4,7 +4,7 @@
 
 - **Creator:** Aserena
 - **Align:** Evil
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles Coins - none, the mobs carry no gold Items - Sparkling Diamond Shield (Shindrak), Star Helmet (Shindrak)
 - **Rooms:** 5
 - **Getting there:** enter, 3w, 3n
 - **Getting back:** d, cave, 3s, 3e, vortex

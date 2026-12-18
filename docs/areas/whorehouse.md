@@ -3,7 +3,7 @@
 **Science**, mob class 25k to 1.6M
 
 - **Creator:** Doh and Rumor
-- **Rewards:** Bitch Blade, Bitch Boots, Bitch Hide, Bitch Plate, Megabitch Plate, Midget Bitchmail, CyberBitch Dermal Plating, Pimp Shells, Purple and gold ceramic armour, Staff of Elemental Fury, Whips and Chains, digital plasticard voucher
+- **Rewards:** Bitch Blade, Bitch Boots, Bitch Hide, Bitch Plate, Megabitch Plate, Midget Bitchmail, CyberBitch Dermal Plating, Pimp Shells, Purple and gold ceramic armour, Staff of Elemental Fury, Whips and Chains, digital plasticard voucher Coins - about 80,252 from 135 kills (5/5 fleecing)
 - **Align:** Evil Good
 - **Rooms:** 88
 - **Getting there:** enter, u, 3e, d, e, path, 13e, 18n, 7e, bridge, 5e, n, w

@@ -130,6 +130,13 @@
                 } {
                     .map_run $speedruns_vnum[$tmpItem];
                 };
+                #NOP -- A death trap speedrun says on arrival what is there, using the .run_then room watch without a second walk.;
+                #if {"$speedruns_type[$tmpItem]" == "deathtrap"} {
+                    #var run_then_vnum {$speedruns_vnum[$tmpItem]};
+                    #var run_then_cmd {.deathtrap_arrived %1};
+                    #var run_then_ticks 0;
+                    #ticker {run_then_check} {.run_then_check} {1};
+                };
 			};
 		};
         #if !$roomfound {#echo {Unable to find %1}};
@@ -602,6 +609,67 @@
 #NOP Dead or Alive 3;
 #NOP -- Each level can be played once a reset. Selecting a finished one leaves you at character selection.;
 #action {^That level has already been completed. Try again later.$} {.map_block doa3} {2};
+
+#NOP Oasis in the Badlands;
+#NOP -- Private Tylor guards the way south into Briggs's office until he dies.;
+#action {^Tylor stops you and says: Have you got an appointment?$} {.map_block tylor} {2};
+
+#NOP Sand Pit;
+#NOP -- Climbing out of the pit often slips you back in, so the map goes back to the pit.;
+#NOP -- The map's u exit there is the sandpit_up ride (rides.tin), which holds the rest of a walk and climbs again until you are out.;
+#action {^You slip in the sand and fall back into the pit.$} {
+    #map get roomvnum _pit_vnum;
+    #if {"$_pit_vnum" == "14064"} {
+        #map goto 14073;
+    };
+    #if {"$ride[name]" == "sandpit_up" && "$ride[state]" == "wait"} {
+        #delay {sandpit_up} {.sandpit_up} {1};
+    };
+} {2};
+#NOP -- Typing u runs the sandpit_up ride. While that ride waits, ride[boarding] makes the exit only send u again and keeps the rest of the walk.;
+#alias {.sandpit_up} {
+    #var ride[boarding] {sandpit_up};
+    u;
+    #var ride[boarding] {};
+};
+
+#NOP Taslen;
+#NOP -- Leaving the hay storage room on the Taslen ship often fails, so out is sent again until it works.;
+#NOP -- The map's out exit there is the taslen_hay ride (rides.tin), which holds the rest of a walk until you reach the hold.;
+#NOP -- The map only moved if out was sent some other way, and then it goes back.;
+#action {^You can't seem to make it out of the hay.$} {
+    #map get roomvnum _hay_vnum;
+    #if {"$_hay_vnum" == "24677"} {
+        mapUndo;
+    };
+    #delay {taslen_hay} {.taslen_hay_out} {1};
+} {2};
+#NOP -- Typing out runs the taslen_hay ride. While that ride waits, ride[boarding] makes the exit only send out again and keeps the rest of the walk.;
+#alias {.taslen_hay_out} {
+    #if {"$ride[name]" == "taslen_hay" && "$ride[state]" == "wait"} {
+        #var ride[boarding] {taslen_hay};
+        out;
+        #var ride[boarding] {};
+    };
+    #else {
+        out;
+    };
+};
+#NOP -- The dark keep north of one desert room is shut, so the move north fails with no room line.;
+#NOP -- The map goes back, and a running bot glances to get its room line and carry on.;
+#action {^The keep does not seem to be open for you yet.$} {
+    .map_block {desertkeep};
+    #if {$bot[active]} {
+        glance;
+    };
+} {2};
+#NOP -- The map exit into the storage room is called door. Typing open door yourself moves you but not the map, so this moves it.;
+#action {^You open the door and suddenly fall into the room, it is full of hay.$} {
+    #map get roomvnum _hay_vnum;
+    #if {"$_hay_vnum" == "24677"} {
+        #map move {door};
+    };
+} {2};
 
 #NOP Otyugh Cave;
 #NOP -- The Neo-Otyugh in the lair east of the Dungheap blocks the way west until it dies.;
@@ -2054,6 +2122,13 @@
 #NOP -- Other rooms the map can lose its place in are put back by their room line here too.;
 #alias {.mapRoomLine}
 {
+    #map get roomarea _mrl_area;
+    #if {"$_mrl_area" == "Taslen"} {
+        .taslenRoomLine {%1};
+    } {
+        #var taslen_cands {};
+        #var taslen_lost 0;
+    };
     #switch {"%1"}
     {
         #case {"Abyssmal Portal (s,portal)"} {#map goto 5159};
@@ -2079,6 +2154,180 @@
         #var map_rl_sanctum 1;
     };
 };
+#NOP -- The Taslen desert wind pushes you on into a room next door after a move, with a second room line.;
+#NOP -- Most desert rooms have all eight exits, and whole blocks of the desert look the same, so one room line can't say where you are.;
+#NOP -- taslen_cands keeps every room you could be in, and each room line moves them on and weeds them out by its exits.;
+#NOP -- A plain move takes each of them the way the map went. After a wind line any room next to them (or the same one) can be it.;
+#NOP -- The map stays put while its room is still one of them, or else goes to the first one.;
+#action {^Hot desert winds buffet you around.$} {#var taslen_wind 1} {2};
+#action {^The winds and sun blur your senses of where you are.$} {#var taslen_wind 1} {2};
+#var taslen_wind 0;
+#NOP -- A dust devil can blind you with sand. While blind there is no room line, so the map can't follow a move.;
+#NOP -- A step walk holds until sight returns, then a glance gives a room line and the map looks over the whole desert again.;
+#action {^your eyes tear profusely, leaving you BLIND!$} {
+    #var taslen_lost 1;
+    #if {&{swalk}} {
+        #var swalk[hold] 1;
+    };
+} {2};
+#NOP -- This one action also carries a bot on, since only one action fires for a line.;
+#NOP -- Blinded at the kill (the hockey Cup's skeleton blinds), the corpse actions and the glance only get You are blind. back.;
+#NOP -- Blinded on the way, the move went out but no room line came. Either way the bot waited for the stuck kick or for ever.;
+#NOP -- So the bot carries on as soon as sight returns, unless bloodarc holds it, and a move made blind gets a glance.;
+#NOP -- Priority 9 so a bot's own action on this line (the zodiac bots unpause and glance) still runs instead.;
+#action {^Sight returns to your eyes, darkness becomes light again.$} {
+    #var sight_glance 0;
+    #if {&{swalk}} {
+        #var swalk[hold] 0;
+    };
+    #map get roomarea _tsl_sight_area;
+    #if {"$_tsl_sight_area" == "Taslen" && $taslen_lost} {
+        #var sight_glance 1;
+    };
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1" && "$incombat" != "1" && "$bloodarc_active" != "1"} {
+        #undelay {bot_kick};
+        #var bot[await] 0;
+        #if {"$bot[walk]" == "1"} {
+            #var sight_glance 1;
+        };
+        #else {
+            #undelay {bot_restart};
+            #if {"$bot[corpsetrigfailed]" == "1" && "$bot[kb_seen]" == "1"} {
+                #showme {----- CORPSETRIG FAILED -----};
+            };
+            #delay {bot_restart} {
+                #if {!$bot[walk] && !$incombat} {
+                    .bot;
+                };
+            } {1};
+        };
+    };
+    #if {$sight_glance} {
+        glance;
+    };
+} {9};
+#var taslen_lost 0;
+#NOP -- Some desert rooms have an exit the room line leaves out (in at the stone entranceway, ride turtle), so only compass exits are compared.;
+#alias {.taslenRoomLine}
+{
+    #var tsl_want {@compassExits{@swalk_exits{%1}}};
+    #if {"$tsl_want" == ""} {
+        #return;
+    };
+    #NOP -- The real exits of the room you stand in, for the bot to step out by when the map has no path.;
+    #var taslen_exits {$tsl_want};
+    #map get roomvnum tsl_here;
+    #NOP -- The way the map moved since the last room line, none for a glance.;
+    #var tsl_dir {};
+    #if {&taslen_cands[] == 0} {
+        #var {taslen_cands[$tsl_here]} 1;
+    };
+    #elseif {"$taslen_last" != "$tsl_here"} {
+        #map get roomexit tsl_ex $taslen_last;
+        #foreach {*tsl_ex[]} {tsl_d} {
+            #if {"$tsl_ex[$tsl_d]" == "$tsl_here"} {
+                #var tsl_dir {$tsl_d};
+            };
+        };
+    };
+    #var tsl_new {};
+    #NOP -- After blindness the moves since are unknown, so only the whole desert search below is left.;
+    #if {$taslen_lost} {
+        #var taslen_lost 0;
+        #var taslen_cands {};
+        #var taslen_wind 0;
+    };
+    #elseif {!$taslen_wind} {
+        #foreach {*taslen_cands[]} {tsl_c} {
+            #var tsl_to {$tsl_c};
+            #if {"$tsl_dir" != ""} {
+                #map get roomexit tsl_ex $tsl_c;
+                #var tsl_to {$tsl_ex[$tsl_dir]};
+            };
+            #if {"$tsl_to" != "" && "@compassExits{@mapExitList{$tsl_to}}" == "$tsl_want"} {
+                #var {tsl_new[$tsl_to]} 1;
+            };
+        };
+    };
+    #NOP -- After a wind line, or when no plain move fits, any room next to them can be the one.;
+    #if {&tsl_new[] == 0 && &taslen_cands[] > 0} {
+        #foreach {*taslen_cands[]} {tsl_c} {
+            #if {"@compassExits{@mapExitList{$tsl_c}}" == "$tsl_want"} {
+                #var {tsl_new[$tsl_c]} 1;
+            };
+            #map get roomexit tsl_ex $tsl_c;
+            #foreach {*tsl_ex[]} {tsl_d} {
+                #if {"@compassExits{@mapExitList{$tsl_ex[$tsl_d]}}" == "$tsl_want"} {
+                    #var {tsl_new[$tsl_ex[$tsl_d]]} 1;
+                };
+            };
+        };
+    };
+    #var taslen_wind 0;
+    #NOP -- Still nothing fits, so every desert room with these exits is a choice.;
+    #if {&tsl_new[] == 0} {
+        #loop 26740 27200 tsl_v {
+            #map get roomarea tsl_a $tsl_v;
+            #if {"$tsl_a" == "Taslen" && "@compassExits{@mapExitList{$tsl_v}}" == "$tsl_want"} {
+                #var {tsl_new[$tsl_v]} 1;
+            };
+        };
+    };
+    #if {&tsl_new[] == 0} {
+        #var taslen_cands {};
+        #var {taslen_cands[$tsl_here]} 1;
+        #var taslen_last {$tsl_here};
+        #echo {<faa>Taslen: no desert room has these exits, the map is lost.<088>};
+        #return;
+    };
+    #var tsl_before {&taslen_cands[]};
+    #var taslen_cands {$tsl_new};
+    #if {"$taslen_cands[$tsl_here]" == "1" && $tsl_before > 1 && &taslen_cands[] == 1} {
+        #if {"$toggles[go_echo]" != "0"} {
+            #echo {<aca>Taslen: found your place again, the map is now in room $tsl_here.<088>};
+        };
+    };
+    #if {"$taslen_cands[$tsl_here]" != "1"} {
+        #map goto *taslen_cands[+1];
+        #if {&taslen_cands[] == 1} {
+            #if {"$toggles[go_echo]" != "0"} {
+                #echo {<aca>Taslen: the wind blew you off course, the map is now in room *taslen_cands[+1].<088>};
+            };
+        } {
+            #if {"$toggles[go_echo]" != "0"} {
+                #echo {<aca>Taslen: the wind blew you off course into one of &taslen_cands[] rooms, the next moves will tell which.<088>};
+            };
+        };
+    };
+    #map get roomvnum taslen_last;
+};
+
+#NOP -- @mapExitList{<vnum>}: the map exits of a room, sorted and joined like @swalk_exits gives them.;
+#function {mapExitList}
+{
+    #map get roomexit tse_ex %1;
+    #list tse_keys create {*tse_ex[]};
+    #list tse_keys sort;
+    #var result {};
+    #foreach {$tse_keys[%*]} {tse_one} {
+        #cat result {,$tse_one};
+    };
+};
+
+#NOP -- @compassExits{<,a,b,c>}: keeps only the compass and up/down exits of a sorted exit list.;
+#function {compassExits}
+{
+    #var result {};
+    #var cpx_list {%1};
+    #replace cpx_list {,} {;};
+    #list cpx_l create {$cpx_list};
+    #foreach {$cpx_l[%*]} {cpx_one} {
+        #if {"$cpx_one" == "{n|s|e|w|ne|nw|se|sw|u|d}"} {
+            #cat result {,$cpx_one};
+        };
+    };
+};
+
 #NOP -- The game lists the exits in any order, so they are sorted before the lookup.;
 #alias {.pandaRing}
 {

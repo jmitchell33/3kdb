@@ -3,7 +3,12 @@
 **Fantasy**, mob class 21k to 63k
 
 - **Creator:** Lockheed
+- **Rooms:** 8
 - **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 3e, 6n, w, cavern
 - **Getting back:** desert, e, 6s, 3w, board ship ...wait gangplank, 5w, nw, 3w, portal
+- **Rewards:** A fire ring from the Cave Beast, an enchanted ice dagger from Theresa. No coins
+- **Note:** The game's arealist calls it Cavern in the Dunes. A short cave off the desert reached by the Taslen ship: the Cave Beast attacks at the bend, the Cave Bear waits in a dark corner, and a climb at the dead end leads up to Theresa the Mystic Enchantress, a caster. The dunecave bot kills all three and walks back to the entrance.
+- **Bot mobs:** A ferocious Cave Bear, A vicious Cave Beast, Theresa the Mystic Enchantress
+- **Bots:** dunecave
 
 [All areas](../areas.md)

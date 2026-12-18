@@ -3,7 +3,7 @@
 **Fantasy**, mob class 3k to 7k
 
 - **Creator:** Dayln
-- **Rewards:** Pitted Scimitar (Fierce Desert Nomad)
+- **Rewards:** Pitted Scimitar (Fierce Desert Nomad) Coins - none, the mobs carry no gold
 - **Rooms:** 3
 - **Getting there:** portal, 12w, leave, 10w, 5s, path
 - **Getting back:** path, 2n, 2e, portal

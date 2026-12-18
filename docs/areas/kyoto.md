@@ -3,7 +3,7 @@
 **Chaos**, mob class 17k to 43k
 
 - **Creator:** Dozy
-- **Rewards:** Quest - #71 Miyu
+- **Rewards:** Quest - #71 Miyu Coins - none, the mobs carry no gold Items - Bag of Honey Nut Clusters (Miyu the Vampiress), A ticket (Miyu the Vampiress), A golden chalice (Cop), A finely cut, adamantium blade (enchanted) (Walking Suit of Armour), A Statue of a Smiling Leprechaun (Cop), A short, ebony shortsword (enchanted) (Walking Suit of Armour), Ring of Spite, rose quartz (malevolent) (Miyu the Vampiress), Celestial Pocket Watch (Miyu the Vampiress), Axe (Miyu the Vampiress), holy torch (lit) (Miyu the Vampiress)
 - **Rooms:** 30
 - **Getting there:** enter. Find A strange boy wandering around Chaos, trace symbol
 - **Getting back:** left, right, 4forward, left, forward, right, forward, buy dose of reality (when you leave Kyoto, it drops you off at wherever the boy wandered to)

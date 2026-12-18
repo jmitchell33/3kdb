@@ -4,7 +4,7 @@
 
 - **Creator:** Ganzie
 - **Align:** 7 - Neutral
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles Coins - none, the mobs carry no gold
 - **Rooms:** 14
 - **Getting there:** portal, 12n, leave, 7n, 10w, nw
 - **Getting back:** se, e, 3n, w, portal

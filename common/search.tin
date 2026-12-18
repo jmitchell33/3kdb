@@ -186,6 +186,7 @@
 #NOP -- A word that answers with more than a miss is a hit, and the words in its answer are searched next (up to sra[maxdepth] deep).;
 #NOP -- That is because hidden things often hide inside other things (a desk, then its drawer, then a note).;
 #NOP -- At the end it lists every hit and the lines that hint at something to do (pull, push, enter, ...).;
+#NOP -- A big room goes in batches of sra[max] words (80) with a short pause between them, up to sra[maxall] words (400) in all.;
 #NOP --;
 #NOP --   sra              search the room you are in;
 #NOP --   sra <words>      search only those words (and what they turn up);
@@ -208,9 +209,19 @@
 {
     #var sra[maxdepth] 3;
 };
+#NOP -- sra[max] is how many words go out in one batch. Words past it wait for the next batch, after a short pause.;
 #if {!&{sra[max]}}
 {
     #var sra[max] 80;
+};
+#NOP -- sra[maxall] is the most words one sra searches in all its batches, so a huge room cannot flood the game.;
+#if {!&{sra[maxall]}}
+{
+    #var sra[maxall] 400;
+};
+#if {!&{sra[batchwait]}}
+{
+    #var sra[batchwait] 3;
 };
 #var sra[state] idle;
 
@@ -386,7 +397,7 @@
     {
         #return;
     };
-    #if {&sra[queue][] + $sra[count] >= $sra[max]} {
+    #if {&sra[queue][] + $sra[count] >= $sra[maxall]} {
         #var sra[capped] 1;
         #return;
     };
@@ -413,6 +424,7 @@
     #var sra[leads] {};
     #var sra[misses] {};
     #var sra[count] 0;
+    #var sra[bstart] 0;
     #var sra[capped] 0;
     #var sra[mode] all;
     #map get roomvnum sra[vnum];
@@ -539,6 +551,14 @@
     };
     #if {&sra[queue][] == 0} {
         .sraDone;
+        #return;
+    };
+    #NOP -- After sra[max] words the batch ends, and the rest go out after a pause of sra[batchwait] seconds.;
+    #math sraInBatch {$sra[count] - $sra[bstart]};
+    #if {$sraInBatch >= $sra[max]} {
+        #var sra[bstart] $sra[count];
+        .sraEcho {<ffa>Batch done at $sra[count] words, the next &sra[queue][] go out in $sra[batchwait]s.<088> (sra stop to stop)};
+        #delay {sraBatch} {.sraNext} {$sra[batchwait]};
         #return;
     };
     #NOP -- Up to 10 words go out at once, each followed by a made up command (zqsra<n>).;
@@ -695,7 +715,7 @@
     };
     #echo {<fff>Room:<088> $sra[room]   <fff>Searched:<088> $sra[count] words   <fff>Hits:<088> &sra[hits][]};
     #if {$sra[capped]} {
-        #echo {<faa>Stopped adding words at $sra[max] (sra[max]), so some were left out.<088>};
+        #echo {<faa>Stopped adding words at $sra[maxall] (sra[maxall]), so some were left out.<088>};
     };
     #echo {<ceb>====================================================================<088>};
 };
@@ -758,6 +778,7 @@
         };
         #undelay {sraWord};
         #undelay {sraLookWait};
+        #undelay {sraBatch};
         #class {sraCapture} {kill};
         #var sra[state] idle;
         .sraEcho {<faa>Stopped.<088>};

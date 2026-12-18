@@ -3,7 +3,7 @@
 **Fantasy**, mob class 57k to 1.6M
 
 - **Creator:** Druss
-- **Rewards:** Gear, Tarnished breastplate, Tarnished amulet, Oathmaker, dark elixir, Darkheart
+- **Rewards:** Gear, Tarnished breastplate, Tarnished amulet, Oathmaker, dark elixir, Darkheart Coins - about 2,000 from 6 kills (5/5 fleecing)
 - **Rooms:** 38
 - **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist, in, n, nw, 2e, 2n, e, n. HM Directions: portal eforest, 2s, sw, w, nw, enter mist, in, n, nw, 2e, 2n, e, n
 - **Getting back:** s, w, 2s, 2w, se, s, enter mist, e, n, portal

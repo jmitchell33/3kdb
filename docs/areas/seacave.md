@@ -3,7 +3,7 @@
 **Fantasy**, mob class 8.6k to 71k
 
 - **Creator:** Cirrus
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles Coins - none, the mobs carry no gold
 - **Rooms:** 11
 - **Getting there:** portal, 7w, 8s, e, charter vilanthia, swim, s, se
 - **Getting back:** 2nw, w, 6n, 2e, enter, 12e, portal
