@@ -1018,10 +1018,10 @@
     {
         #var bbox[hold] {in a centipede bot};
     };
-    #NOP -- No trips at all during the Lucanus and Serinth 2.0 bots (no donating, selling, banking or morgue);
-    #elseif {@bbox_big_serinth{}}
+    #NOP -- During the Serinth bots a trip only starts in a Serinth town, where the walk out and back is easy (see @bbox_serinth_town);
+    #elseif {@bbox_serinth_bot{} && !@bbox_serinth_town{}}
     {
-        #var bbox[hold] {in the $bot[alias] bot};
+        #var bbox[hold] {the $bot[alias] bot is away from a Serinth town};
     };
     #NOP -- The Serinth bots mark the parts you can't walk out of (Sopem, the tower past the energy field);
     #elseif {("$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2") && "$s2_notrip" == "1"}
@@ -1064,7 +1064,7 @@
     };
 };
 
-#NOP -- @bbox_big_serinth{}: 1 while the Lucanus or Serinth 2.0 bot runs. No trips at all then, and polymorph and the MC rest treat them alike;
+#NOP -- @bbox_big_serinth{}: 1 while the Lucanus or Serinth 2.0 bot runs. Polymorph and the MC rest treat them alike (trips: @bbox_serinth_bot);
 #function {bbox_big_serinth}
 {
     #var result 0;
@@ -1075,10 +1075,52 @@
 };
 
 
+#NOP -- @bbox_serinth_bot{}: 1 while the Lucanus, Serinth 1.0 or Serinth 2.0 bot runs. Their trips wait for a Serinth town;
+#function {bbox_serinth_bot}
+{
+    #var result 0;
+    #regex {$bot[alias]} {^{lucanus|serinth|serinth2}$}
+    {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_serinth_town{}: 1 in the streets of a Serinth town (Keyloncia, Raric, Zolifo, Porih, Razorin, and Pieb, Flinia, Waff and Vitaca in 1.0).;
+#NOP -- Castles, alleys, towers and the shops' back rooms don't count, only the open town rooms named here.;
+#function {bbox_serinth_town}
+{
+    #var result 0;
+    #map get roomarea bbox_town_area;
+    #if {"$bbox_town_area" != "Serinth" && "$bbox_town_area" != "Serinth: The 2nd Dimension"}
+    {
+        #return 0;
+    };
+    #map get roomname bbox_town_name;
+    #regex {$bbox_town_name} {^{Law street|Intersection of Law street|T-intersection of Law street|City of Raric|North gate of Raric|Road of Raric intersection|City of Zolifo|Zolifo road|Town of Porih|Porih road|Village of Razorin|Pieb Square|Gates of Pieb|Road of Flinia|West gate of Flinia|Town center|Vitaca village}{| \(.*\)}$}
+    {
+        #var result 1;
+    };
+};
+
+#NOP -- .bbox_town_step: run before each bot step (bot_step_hook, duracache.tin). A Serinth bot walks through a town faster;
+#NOP -- than the heartbeat, so a trip held for a town is started here, as the bot stands in a town room.;
+#alias {.bbox_town_step}
+{
+    #if {"$bbox[state]" != "idle" || "$bbox[noted]" == ""}
+    {
+        #return;
+    };
+    #if {!@bbox_serinth_bot{} || !@bbox_serinth_town{}}
+    {
+        #return;
+    };
+    .bbox_tick;
+};
+
 #NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the Serinth ones and every Zodiac bot;
 #function {bbox_no_morgue}
 {
-    #var result @bbox_big_serinth{};
+    #var result @bbox_serinth_bot{};
     #regex {$bot[alias]} {^czodiacs}
     {
         #var result 1;
@@ -1156,7 +1198,12 @@
     #var bbox[kind] {%1};
     #var bbox[why] {};
     .bbox_hold_check;
-    #if {"$bbox[hold]" != ""}
+    #NOP -- The Serinth bots never go to the morgue, in a town or not;
+    #if {"%1" == "morgue" && @bbox_serinth_bot{}}
+    {
+        #var bbox[why] {no morgue during the $bot[alias] bot. Type morguenow again once it is over, or your next bot goes when the coffin is full};
+    };
+    #elseif {"$bbox[hold]" != ""}
     {
         #var bbox[why] {$bbox[hold], try again once that's over};
     };
@@ -1243,10 +1290,19 @@
 #NOP -- arrival. They stop when gid[state] is idle, so it says magebox (or bank) for the whole trip;
 #alias {.bbox_go}
 {
-    #NOP -- A trip that was already waiting when the Lucanus or Serinth 2.0 bot started doesn't go either;
-    #if {@bbox_big_serinth{}}
+    #NOP -- During the Serinth bots no morgue trip goes at all, and the others only from a Serinth town;
+    #if {@bbox_serinth_bot{} && "$bbox[kind]" == "morgue"}
     {
-        .bbox_abort {no trips during the $bot[alias] bot};
+        .bbox_abort {no morgue during the $bot[alias] bot};
+        #if {"$bot[active]" == "1"}
+        {
+            ..;
+        };
+        #return;
+    };
+    #if {@bbox_serinth_bot{} && !@bbox_serinth_town{}}
+    {
+        .bbox_abort {the $bot[alias] bot is away from a Serinth town, trips only go from one};
         #if {"$bot[active]" == "1"}
         {
             ..;
@@ -1931,10 +1987,10 @@
             {
                 #var bbox[noted] {$bbox[want]};
                 #var bbox[kind] $bbox[want];
-                #if {@bbox_big_serinth{}}
+                #if {@bbox_serinth_bot{}}
                 {
-                    #NOP -- Nothing waits for the end of this bot. Your next bot starts the trip, or do it by hand;
-                    .bbox_echo {$bbox[want_why], but no trips during the $bot[alias] bot. Your next bot goes to $bbox[want_where], or start it yourself.};
+                    #NOP -- The trip starts the next time the walk is in a Serinth town;
+                    .bbox_echo {$bbox[want_why], but $bbox[hold]. Going to $bbox[want_where] the next time the walk is in a town.};
                 };
                 #else
                 {

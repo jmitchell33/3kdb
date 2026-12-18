@@ -27,7 +27,17 @@
 } {5};
 #var dc_mob_room 28312;
 #var dc_east_room 28313;
-#var bot_step_hook {.dc_step};
+#NOP -- The bot step hook: the Durantalist cache first, then a trip waiting for a Serinth town (heartbeat.tin);
+#var bot_step_hook {.badger_step};
+#alias {.badger_step} {
+    .dc_step;
+    #if {$bot[paused]} {
+        #return;
+    };
+    #if {&{bbox}} {
+        .bbox_town_step;
+    };
+};
 
 #NOP -- A reread keeps what is cached and the state;
 #if {!&{dc}} {
