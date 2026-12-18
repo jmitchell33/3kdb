@@ -129,8 +129,9 @@
     .lucNext;
 };
 
-#NOP -- .lucNext: the wanted boss visited longest ago (never visited first), nearest first between equals.;
-#NOP -- Bosses put off for a player or luc next go last. Builds the walk there and starts it.;
+#NOP -- .lucNext: picks the next wanted boss, builds the walk there and starts it.;
+#NOP -- Bosses not visited yet this round come first. Among those, the one visited longest ago (never visited first) wins.;
+#NOP -- Bosses put off for a player or luc next go after the others of the same kind, and the nearest wins between equals.;
 #alias {.lucNext} {
     .lucDoorBack;
     .lucHoldBot;
@@ -141,6 +142,7 @@
     #var luc_bestlen 999999;
     #var luc_bestlater 1;
     #var luc_bestvisit -1;
+    #var luc_bestdone 1;
     #var luc_any 0;
     #var luc_alldone 1;
     #foreach {*luc_boss[]} {luc_bk} {
@@ -155,8 +157,10 @@
         #if {"$luc_visit[$luc_bk]" != ""} {
             #var luc_vt $luc_visit[$luc_bk];
         };
+        #var luc_dn 1;
         #if {$luc_vt < $luc_round[start]} {
             #var luc_alldone 0;
+            #var luc_dn 0;
         };
         #var luc_lat 0;
         #if {"$luc_later[$luc_bk]" == "1"} {
@@ -168,8 +172,10 @@
             #var luc_noway[$luc_bk] 1;
             #continue;
         };
-        #if {$luc_bestvisit < 0 || $luc_lat < $luc_bestlater || ($luc_lat == $luc_bestlater && ($luc_vt < $luc_bestvisit || ($luc_vt == $luc_bestvisit && $luc_plen < $luc_bestlen)))} {
+        #NOP -- Not visited this round beats visited, so a boss put off for later still comes up before the round ends;
+        #if {$luc_bestvisit < 0 || $luc_dn < $luc_bestdone || ($luc_dn == $luc_bestdone && ($luc_lat < $luc_bestlater || ($luc_lat == $luc_bestlater && ($luc_vt < $luc_bestvisit || ($luc_vt == $luc_bestvisit && $luc_plen < $luc_bestlen)))))} {
             #var luc_best {$luc_bk};
+            #var luc_bestdone $luc_dn;
             #var luc_bestlen $luc_plen;
             #var luc_bestlater $luc_lat;
             #var luc_bestvisit $luc_vt;
@@ -501,6 +507,8 @@
     #if {$bot[foundplayer]} {
         .lucSay $room[players][1] was at $luc_boss[%1][name] first, trying again after the others.;
         #var luc_later[%1] 1;
+        #NOP -- It counts as visited this round, so the round can end and it comes up last in the next one;
+        .lucRestBoss %1;
         .lucHoldBot;
         #delay {luc_next} {.lucNext} {0.2};
         #return;
