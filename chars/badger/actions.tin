@@ -228,4 +228,31 @@
     };
 } {1.5};
 
+#NOP -- spellfocus show: adds up the rounds on each spell row and prints the total under the list.;
+#NOP -- The header starts the count, each row adds to it, and a short named delay prints it after the last row.;
+#var sfs_on 0;
+#var sfs_total 0;
+#action {^You are focused as follows:$} {
+    #var sfs_on 1;
+    #var sfs_total 0;
+    #var sfs_spells 0;
+    #delay {sfs_total} {.sfs_print} {1};
+} {5};
+#action {^{[A-Z][a-z]+(?: [a-z]+)*}%s{\d+} {[A-Z][A-Za-z -]+}$} {
+    #if {!$sfs_on} {
+        #return;
+    };
+    #math sfs_total {$sfs_total + %3};
+    #math sfs_spells {$sfs_spells + 1};
+    #delay {sfs_total} {.sfs_print} {0.3};
+} {9};
+#alias {.sfs_print} {
+    #var sfs_on 0;
+    #if {$sfs_spells == 0} {
+        #return;
+    };
+    #format sfs_fmt {%g} {$sfs_total};
+    #echo {<ceb>Spell focus:<088> $sfs_fmt rounds in all, over $sfs_spells spells.};
+};
+
 #class {player_actions} {close};
