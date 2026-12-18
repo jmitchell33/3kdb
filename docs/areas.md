@@ -445,7 +445,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Owlbears](areas/owlbears.md) | 369 to 47k |  |  |  |
 | [Pegasus Port](areas/pegasusport.md) |  |  |  |  |
 | [Phantom Ship](areas/phantomship.md) | 8k to 35k |  |  |  |
-| [Pirate Ship](areas/pirateship.md) | 3k to 13k |  |  |  |
+| [Pirate Ship](areas/pirateship.md) | 3k to 13k |  |  | pirateship |
 | [Portal of Life](areas/portaloflife.md) | 2k to 7.4M\* |  |  | pol, pol-easy |
 | [Portal of Life v2.0](areas/portaloflifev20.md) | 46k to 969k |  |  | pol2, pol2-easy |
 | [Portal of Life v3.0](areas/portaloflifev30.md) | 713k to 13M |  |  | pol3, pol3-easy |

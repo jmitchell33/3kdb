@@ -64,6 +64,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Hide spam (gags)](#hide-spam-gags)
   - [Colours](#colours)
   - [Data panel](#data-panel)
+  - [The room strip under the map](#the-room-strip-under-the-map)
   - [Hide the map](#hide-the-map)
   - [Bigger chat window](#bigger-chat-window)
   - [Phones](#phones)
@@ -1282,6 +1283,10 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `maint_align` | on | Mages with maint on and protection from good or evil picked: when a bot starts, or you walk into an area, switches to the side its mobs need (bot list in common/areas/mob_align.tin, else the area's alignment). Neutral, mixed or unknown areas keep what you have. It swaps at once, in a fight too |
 | `map_click_walk` | on | Clicking a room on the map walks you there. Off: clicks on the map do nothing |
 | `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
+| `map_area` | on | Shows the area's name in the room strip under the map |
+| `map_cmds` | on | Adds a Cmds line under the room name in the map panel: what you can type in that room that its exits don't show, like touch stone, or e: push button, e |
+| `map_notes` | on | Shows the room's map notes (like its speedrun name) in the room strip under the map |
+| `map_room` | on | Shows the room's name in the room strip under the map |
 | `map_vnum` | off | Shows the room number in the bottom right corner of the map |
 | `mip_image` | off | Shows the MIP image line the game sends when you look at a monster (the AAB flag, like `~A Tiny Sparrow`). Nothing uses it |
 | `mission` | off | Asks for a mission when you find a mission giver |
@@ -1353,6 +1358,17 @@ That lists the groups you can hide, such as combat spam and blank lines.
 - `caption-layout joao` loads a whole layout at once: no skull line, labeled Bot Status, Playercheck and Loop lines, and the HA, IMMORTALITY and EMBIGGEN epowers. `caption-layout default` puts the standard panel back.
 - `caption-style labeled` shows RUNNING and PAUSED on the Bot tab, and a warning sign when playercheck is off. `caption-style default` goes back.
 - Eternals: `caption-epowers` lists every epower and which ones show. `caption-epower+ HA` adds one and `caption-epower- fry` takes one off, by full or short name. `caption-epowers all` shows every one, `caption-epowers none` empties the list, and `caption-epowers default` goes back to the standard ones. `caption- eternal` hides the whole line, and the epowers are still tracked and used.
+
+### The room strip under the map
+
+Under the map are up to four lines about the room you're in:
+
+- **Area:** the area's name and how many rooms the map has for it, like `Pirate Ship (7 rooms)`.
+- **Room:** the room's name.
+- **Notes:** the map's notes for the room, like its speedrun name.
+- **Cmds:** what you can type there that the room's exits don't show. That is an exit missing from the exit list, like `touch stone`, or a direction that needs a command first, like `n: unlock door, open door, n`. A `-` means there's nothing extra.
+
+Each line has its own toggle, all on by default: `map_area`, `map_room`, `map_notes` and `map_cmds`. The strip shrinks with each one you turn off, and goes with all four off.
 
 ### Hide the map
 

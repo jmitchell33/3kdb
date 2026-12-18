@@ -216,6 +216,21 @@
 
     #format map[height] {%d} {$draw[map][size] * $screen[height]};
 
+    #NOP -- The room strip under the map has a line for each of the map_area, map_room, map_notes and map_cmds toggles that is on.;
+    #NOP -- It was two lines high before, so draw_room[extra] is how many more it has now. With all four off the strip goes.;
+    #var draw_room[lines] 0;
+    #foreach {map_area;map_room;map_notes;map_cmds} {draw_room_tg} {
+        #if {"$toggles[$draw_room_tg]" != "0"} {
+            #math draw_room[lines] {$draw_room[lines] + 1};
+        };
+    };
+    #if {$draw_room[lines] > 0} {
+        #var draw[room][active] on;
+        #math draw_room[extra] {$draw_room[lines] - 2};
+    } {
+        #var draw[room][active] off;
+        #var draw_room[extra] 0;
+    };
     #if {"$draw[map][active]" == "on" && !$draw[side][hidden]} {
         #if {$draw[map][istop]} {
             #var map[top] 2;
@@ -223,7 +238,7 @@
             #math map[top] {$chat[height] + 2};
         };
         #if {"$draw[room][active]" == "on"} {
-            #math map[bottom] {$map[top] + $map[height] + 2};
+            #math map[bottom] {$map[top] + $map[height] + 2 + $draw_room[extra]};
         } {
             #math map[bottom] {$map[top] + $map[height]};
         };
@@ -247,7 +262,7 @@
     #if {"$draw[map][active]" == "on" && "$draw[caption][active]" == "off" && !$draw[side][hidden] && $draw[map][istop]} {
         #math tmpMapLast {$screen[height] - $hpbar[height] - 2};
         #if {"$draw[room][active]" == "on"} {
-            #math tmpMapLast {$tmpMapLast - 1};
+            #math tmpMapLast {$tmpMapLast - 1 - $draw_room[extra]};
         };
         #if {$tmpMapLast > $map[bottom]} {
             #var map[bottom] $tmpMapLast;
@@ -354,7 +369,7 @@
     };
 
     #NOP -- The map room details goes right inside the map area;
-    #math draw_room[top] {$map[bottom] - 1};
+    #math draw_room[top] {$map[bottom] - 1 - $draw_room[extra]};
     #var draw_room[bottom] {$map[bottom]};
     #math draw_room[left] {$map[left] + 2};
 
@@ -1065,7 +1080,8 @@
     #NOP -- only when the map preference is on. Keep mapFull's child session separate.;
     #if {"$draw[map][active]" == "on" && !$draw[side][hidden]} {
         #draw {tile} $map[top]-1 -$map[width] $map[bottom]+1 -1 {};
-        #map offset $map[top] -$map[width]+2 $map[bottom]-2 -2;
+        #math map_off_bottom {$map[bottom] - 2 - $draw_room[extra]};
+        #map offset $map[top] -$map[width]+2 $map_off_bottom -2;
         #map flag vtmap on;
         #if {"$draw[room][active]" == "on"} {
             #draw <ccc> tubed box $map[top]-1 -$map[width] $map[bottom]+1 -1;
@@ -1101,28 +1117,113 @@
     {
         #return;
     };
-    #NOP Notes from mapper;
-    #map get roomname roomMapNameStr;
-    #map get roomnote roomMapNoteStr;
-    #NOP -- A name wider than the box would wrap and push its start out of the two-line strip, so it is cut to fit.;
+    #NOP -- Each line is cut to fit the box, a longer one would wrap and push the others out of the strip.;
     #screen get cols draw_room_cols;
     #math draw_room_fit {$draw_room_cols - 2 - $draw_room[left] - 8};
-    #format draw_room_len {%L} {$roomMapNameStr};
-    #if {$draw_room_fit > 4 && $draw_room_len > $draw_room_fit} {
-        #math draw_room_fit {$draw_room_fit - 2};
-        #format roomMapNameStr {%.${draw_room_fit}s..} {$roomMapNameStr};
+    #var draw_room_text {};
+    #NOP -- The area's room count comes from the map. It is counted only when the area changes, the list is never expanded as text.;
+    #if {"$toggles[map_area]" != "0"} {
+        #map get roomarea draw_room_area;
+        #if {"$draw_room_area" != "$draw_room_area_was"} {
+            #var draw_room_area_was {$draw_room_area};
+            #var draw_room_count 0;
+            #if {"$draw_room_area" != ""} {
+                #map list {roomarea} {$draw_room_area} {variable} {draw_room_list};
+                #var draw_room_count &draw_room_list[];
+                #unvar draw_room_list;
+            };
+        };
+        #if {"$draw_room_area" == ""} {
+            #var draw_room_val {-};
+        } {
+            #var draw_room_val {$draw_room_area ($draw_room_count rooms)};
+        };
+        .draw_room_add {Area :};
     };
-    #format draw_room_len {%L} {$roomMapNoteStr};
-    #math draw_room_fit {$draw_room_cols - 2 - $draw_room[left] - 8};
-    #if {$draw_room_fit > 4 && $draw_room_len > $draw_room_fit} {
-        #math draw_room_fit {$draw_room_fit - 2};
-        #format roomMapNoteStr {%.${draw_room_fit}s..} {$roomMapNoteStr};
+    #if {"$toggles[map_room]" != "0"} {
+        #map get roomname roomMapNameStr;
+        #var draw_room_val {$roomMapNameStr};
+        .draw_room_add {Room :};
+    };
+    #if {"$toggles[map_notes]" != "0"} {
+        #map get roomnote roomMapNoteStr;
+        #var draw_room_val {$roomMapNoteStr};
+        .draw_room_add {Notes:};
+    };
+    #if {"$toggles[map_cmds]" != "0"} {
+        .map_cmds_line;
+        #var draw_room_val {$roomMapCmdStr};
+        .draw_room_add {Cmds :};
     };
 
     #if $draw[initiated] {
         #nop -- Clear any old drawings;
         #draw {<dda>} {tile} $draw_room[top] $draw_room[left] $draw_room[bottom] -2 {};
-        #draw {<dda>} {tile} $draw_room[top] $draw_room[left] $draw_room[bottom] -2 { Room : ${roomMapNameStr} \n Notes: ${roomMapNoteStr}};
+        #draw {<dda>} {tile} $draw_room[top] $draw_room[left] $draw_room[bottom] -2 {$draw_room_text};
+    };
+};
+
+#NOP -- .draw_room_add <label>: adds draw_room_val to the room strip after the label, cut to fit the box.;
+#alias {.draw_room_add} {
+    #format draw_room_len {%L} {$draw_room_val};
+    #if {$draw_room_fit > 4 && $draw_room_len > $draw_room_fit} {
+        #math draw_room_cut {$draw_room_fit - 2};
+        #format draw_room_val {%.${draw_room_cut}s..} {$draw_room_val};
+    };
+    #if {"$draw_room_text" == ""} {
+        #var draw_room_text { %1 $draw_room_val};
+    } {
+        #var draw_room_text {$draw_room_text \n %1 $draw_room_val};
+    };
+};
+
+#NOP -- .map_cmds_line: the Cmds line, what you can type in the map's room that the room line doesn't show.;
+#NOP -- That is an exit the room line leaves out (touch stone), or a direction that needs a command first (e: push button, e).;
+#NOP -- An exit the map runs its own code for (a ride) shows by name, since typing the name runs it.;
+#alias {.map_cmds_line} {
+    #var roomMapCmdStr {};
+    #map get roomname draw_cmd_name;
+    #var draw_cmd_seen {,};
+    #regex {$draw_cmd_name} {{\(([^()]*)\)\s*$}} {
+        #var draw_cmd_seen {,&2,};
+    };
+    #replace draw_cmd_seen { } {};
+    #map get roomexit draw_cmd_ex;
+    #foreach {*draw_cmd_ex[]} {draw_cmd_x} {
+        #map exit {$draw_cmd_x} save {draw_cmd_e};
+        #var draw_cmd_c {$draw_cmd_e[command]};
+        #NOP -- With no exit list in the room's name there is nothing to compare, so only commands show.;
+        #var draw_cmd_in 0;
+        #if {"$draw_cmd_seen" == "," || "$draw_cmd_seen" == "%*,$draw_cmd_x,%*"} {
+            #var draw_cmd_in 1;
+        };
+        #var draw_cmd_show {};
+        #var draw_cmd_code 0;
+        #regex {$draw_cmd_c} {{^[.#]|#}} {
+            #var draw_cmd_code 1;
+        };
+        #if {$draw_cmd_code} {
+            #if {!$draw_cmd_in} {
+                #var draw_cmd_show {$draw_cmd_x};
+            };
+        };
+        #elseif {"$draw_cmd_c" != "$draw_cmd_x"} {
+            #replace draw_cmd_c {;} {, };
+            #var draw_cmd_show {$draw_cmd_x: $draw_cmd_c};
+        };
+        #elseif {!$draw_cmd_in} {
+            #var draw_cmd_show {$draw_cmd_x};
+        };
+        #if {"$draw_cmd_show" != ""} {
+            #if {"$roomMapCmdStr" == ""} {
+                #var roomMapCmdStr {$draw_cmd_show};
+            } {
+                #var roomMapCmdStr {$roomMapCmdStr | $draw_cmd_show};
+            };
+        };
+    };
+    #if {"$roomMapCmdStr" == ""} {
+        #var roomMapCmdStr {-};
     };
 };
 
