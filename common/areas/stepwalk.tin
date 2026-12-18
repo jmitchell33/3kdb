@@ -22,7 +22,7 @@
 #NOP --   Rastafan Hell way out: a disbelieve on the Mountain Face that doesn't work is sent again.;
 #NOP --   Serinth 2.0 Sopem: skeletal warriors keep you in their rooms (both ways) until they are dead.;
 #NOP --   Serinth 2.0 Razorin: lizardman guards block the way south to Satarus and to Tanary's swamp. Only the rooms from the huge tree in, so the rest of the walk stays a speedwalk.;
-#NOP --   Drow Temple: temple guards at the junction block the way to the Portal of Evil until they are killed.;
+#NOP --   Drow Temple: temple guards at the junction block the way to the Portal of Evil and Deep Mountain until they are killed.;
 #NOP --   O'Hare International Airport: the weary old man in the line and the ticket agent at the counter.;
 #NOP --   Alfonzo's Nightmare: the laughing students in the School Dream and Mr. Kargo in the classroom.;
 #NOP --   Isle of Bones: skeletal guards in the cave block the way east to the treasure room.;
@@ -53,6 +53,7 @@
 #NOP -- Then out (1 to step on the way out too) and wait (1 to wait out every fight).;
 #NOP -- fast_go 1 in a zone makes go to a speedrun inside it a plain speedwalk.;
 #NOP -- The area is a regex for the whole map area name, so one zone can take in a few areas (a | between them).;
+#NOP -- all <areas> in a zone (a regex too) are areas whose rooms are all in the zone, whatever the room names.;
 #NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first.;
 #NOP -- noline <names> in a zone are rooms that send no room line (the Megatech elevators), the walk takes the map's word there.;
 #NOP -- kill <word> in a zone kills a mob with that word in its name in each room you step into, before the next step.;
@@ -86,7 +87,7 @@
     {Razorin}{{area}{Serinth: The 2nd Dimension}{start}{28150}{names}{A huge tree|Tree in Razorin|Inside a large tree|Wood and rope bridge|Inside a tree \((?!s\))|Top of tree|Throne room \(s,n\)|Wooden [Pp]ath|Shallow swamp|Swamp(?! \((w,e|s,w|n)\))}{out}{0}}
     {Sopem}{{area}{Serinth: The 2nd Dimension}{start}{28275}{names}{Foul smelling room|Dark corridor|A throne room|Dark room|Crystal room|Pool room|Dungeon}{out}{1}}
     {Sopem 1.0}{{area}{Serinth}{start}{26527}{names}{Foul smelling room|Dark corridor|A throne room|Dark room \(n\)|Crystal room|Pool room|Dungeon|Corridor \((n,s,w|n,s|n,w,e)\)|A strange room \(s\)}{out}{1}}
-    {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{out}{1}}
+    {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad|Deep Mountain}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{all}{Deep Mountain}{out}{1}}
     {Askar's Aviary}{{area}{Askar's Aviary}{start}{24467}{names}{}{out}{0}}
     {Pandaemonium}{{area}{Pandaemonium}{start}{29851}{names}{}{out}{1}{kill}{orus}}
     {Pandaemonium 2.0}{{area}{Pandaemonium 2.0}{start}{49569}{names}{}{out}{1}{kill}{orus}}
@@ -198,6 +199,11 @@
                     #var result {$swz_one};
                 } {
                     #regex {$swz_name} {^{$swalk_zone[$swz_one][names]}} {
+                        #var result {$swz_one};
+                    };
+                };
+                #if {"$result" == "" && "$swalk_zone[$swz_one][all]" != ""} {
+                    #regex {$swz_area} {^{$swalk_zone[$swz_one][all]}$} {
                         #var result {$swz_one};
                     };
                 };
