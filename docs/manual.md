@@ -1201,7 +1201,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
-| `death_notify` | on | A NOTE in your chat window (and Discord general) when any player dies: who died, to what and where, from the death channel, the guild channels or the Grim Reaper taking the corpse |
+| `death_notify` | on | A NOTE in your chat window (and Discord general) when any player dies: who died, to what and where, from the death channel, the guild channels, the Grim Reaper or buzzards taking the corpse, or divine judgment (a burst of them is one NOTE) |
 | `delivery_echo` | on | Shows SPECIAL DELIVERY!!!! with the item when a psicorps delivery lands on the ground in front of you |
 | `delivery_get` | off | Sends get all when a psicorps delivery lands in front of you, so it grabs everything else on the floor too |
 | `discord_post` | off | Sends your chat over to Discord |

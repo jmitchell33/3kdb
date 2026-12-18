@@ -32,6 +32,13 @@
     } {
         #var death_text {%1 died to %2 in %3};
     };
+    #if {"%1" == "$death_judged"} {
+        #undelay {death_judged};
+        #var death_judged {};
+        #if {"%2" != "divine judgment"} {
+            #var death_text {$death_text (divine judgment)};
+        };
+    };
     .notify {<faa>DEATH<ddd> $death_text};
     #if {&webhook[url][general]} {
         #var discordChannel $webhook[url][general];
@@ -83,6 +90,32 @@
 #NOP --   corpse of <name>, courtesy of <killer>.  The buzzards feed like piranhas ...;
 #NOP -- A long killer name can wrap, then the note has as much of it as that line holds.;
 #action {{^corpse of ([A-Z]\w+), courtesy of (.+?)(?:\.\s.*|\.)?$}} {
+    .death_note {%2} {%3};
+} {4};
+
+#NOP -- Divine judgment kills a player on the spot and everyone in the game sees it, with no death channel line.;
+#NOP -- It can come many times in a row, and the NOTE comes once, for the first:;
+#NOP --   Faced with divine judgment for his trespasses against the people of;
+#NOP --   3Kingdoms, <name> looks up towards the sky, searching, fearful of;
+#NOP -- The killer's own death message comes next, the Grim Reaper or buzzards lines above, and its NOTE says (divine judgment).;
+#NOP -- With no such line in 2 seconds the NOTE says the player died to divine judgment.;
+#var death_judged {};
+#action {{^3Kingdoms, (\w+) looks up towards the sky, searching, fearful of}} {
+    #var death_judged {%2};
+    #delay {death_judged} {.death_judged_end} {2};
+} {4};
+
+#alias {.death_judged_end} {
+    #var death_judged_name {$death_judged};
+    #var death_judged {};
+    #if {"$death_judged_name" != ""} {
+        .death_note {$death_judged_name} {divine judgment};
+    };
+};
+
+#NOP -- Another killer's death message, all on one line:;
+#NOP --   <name> screams as <killer> tears his heart out! (c) Castle Arg;
+#action {{^([A-Z]\w+) screams as (.+?) tears (?:his|her|its) heart out!}} {
     .death_note {%2} {%3};
 } {4};
 
