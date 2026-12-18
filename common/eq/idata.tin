@@ -7,10 +7,31 @@
 #NOP -- idata <number> shows that row of the last list. idata help explains it.;
 #NOP -- Items are read one at a time and the key lists are split by slot, so no big variable is ever copied.;
 
+#NOP -- .ix_key <name>: sets ixKey, the key an item name has in the item data (idInfo_, idGame_, idSeen_).;
+#alias {.ix_key} {
+    #NOP -- tt++ holds braces in game text as escape codes. Those go first, so a word in braces keys like one in round brackets.;
+    #var ixKey {%1};
+    #replace ixKey {{\\x7[BbDd]}} {};
+    #format {ixKey} {%l} {$ixKey};
+    #replace ixKey {{[^a-z0-9]}} {};
+    #format {ixKey} {%.40s} {$ixKey};
+} {2};
+
 #NOP -- .id_get <key>: copies that item into idCur.;
 #alias {.id_get} {
     #var idCur {${idInfo_%1}};
 } {2};
+
+#NOP -- .id_same <game name> <list key>: an item the game names differently from the list. Its card is the list's,;
+#NOP -- and what was learned in game under the game's name shows on that card too.;
+#alias {.id_same} {
+    .ix_key {%1};
+    #var {idSame_$ixKey} {%2};
+    #var {idSameOf_%2} {$ixKey};
+} {2};
+
+#NOP -- Balangool gear made in Section Z. The orange aura set is the list's scaler 150 set.;
+.id_same {Balangool Boots (Bright Orange Aura)} {balangoolboots150};
 
 #NOP -- .id_lower <text>: leaves the text in lower case in idLow.;
 #alias {.id_lower} {
@@ -102,7 +123,8 @@
         #var idG ${idGame_%1};
         #NOP -- What examine said is marked "in game", so it isn't mixed up with the list's own numbers above.;
         #NOP -- Damage is left out, since the wc row already names the damage type.;
-        #foreach {wc wc in game;res resists in game;level level;legendary legendary;bound bound;condition condition;weight weight;set set;special special} {idF} {
+        #NOP -- Before identify is the name the item showed until it was identified.;
+        #foreach {unid before identify;wc wc in game;res resists in game;level level;legendary legendary;bound bound;condition condition;weight weight;set set;special special} {idF} {
             #var idFK {};
             #var idFN {};
             #regex {$idF} {{^(\w+) (.+)$}} {
@@ -161,9 +183,12 @@
     #NOP -- The list's Class column is the class of the mob that drops it.;
     .id_row {mob class} {$idCur[mclass]};
     .id_row {note} {$idCur[note]};
-    #NOP -- What examine said in game and where it dropped, from common/eq/item_examine.tin (toggle idata_learn).;
+    #NOP -- What examine said in game and where it dropped, from common/eq/item_data_game.tin.;
     .ix_key {$idCur[name]};
     .id_learned {$ixKey};
+    #if {&{idSameOf_$ixKey}} {
+        .id_learned {${idSameOf_$ixKey}};
+    };
     .id_area_link {$idCur[area]};
     .id_rule;
     #echo {<ccc>  These numbers may be out of date. Items examined in game show the game's own numbers.<088>};
@@ -176,7 +201,7 @@
     #regex {$idAreaName} {{^(.*?)\s+scaler.*$}} {
         #var idAreaName {&2};
     };
-    #NOP -- The list doesn't say, so the area it was first seen dropping in is used (common/eq/item_examine.tin).;
+    #NOP -- The list doesn't say, so the area it was first seen dropping in is used (common/eq/item_data_game.tin).;
     #if {"$idAreaName" == "" && &{idSeen_$ixKey}} {
         #var idS ${idSeen_$ixKey};
         #regex {$idS[from][1]} {{ in (.+?) \(room }} {
@@ -271,9 +296,14 @@
         .id_show {$idHits[1]};
         #return;
     };
-    #NOP -- An item learned in game by its full name (ixexamine or a script) but not on the list still has a card.;
+    #NOP -- An item learned in game but not on the list still has a card.;
     #if {&idHits[] == 0} {
         .ix_key {%1};
+        #NOP -- A game name linked to a list item (.id_same) shows the list's card.;
+        #if {&{idSame_$ixKey}} {
+            .id_show {${idSame_$ixKey}};
+            #return;
+        };
         #if {&{idGame_$ixKey} || &{idSeen_$ixKey}} {
             #var idLName {%1};
             #if {&{idGame_$ixKey}} {
