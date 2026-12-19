@@ -12,3 +12,15 @@
 - **Bots:** `solchem`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 5,593 coins (with 7/7 fleecing) and 9 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A huge rager member | 37,401 to 39,776 | 543 | 1,010 | 1 | A vial of dark red fluid |
+| A tough rager member | 25,850 to 27,502 | 559 | 876 | 1 | A vial of dark red fluid |
+| A DMR member | 24,970 | 0 | 0 | 1 |  |
+| A quick rager member | 19,237 to 20,522 | 576 | 1,108 | 1 | A vial of dark red fluid |
+| A rager member | 15,481 | 0 | 0 | 0 |  |

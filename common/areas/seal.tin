@@ -180,4 +180,40 @@
     .seal_open;
 };
 
+#NOP -- Two ruined buildings in the Titan ruins (west of 32238, east of 32244) stand on giant steps you can only fly up.;
+#NOP -- The bot flies before the first one and lands after the second.;
+#alias {.seal_up} {
+    .pause;
+    .fly;
+    #delay {seal_step} {..} {3};
+};
+#alias {.seal_down} {
+    .pause;
+    .land;
+    #delay {seal_step} {..} {3};
+};
+
+#NOP -- The steps refused the move, so you aren't flying. The bot leaves that building out and goes on with the move after it.;
+#NOP -- The west building is two rooms deep, so three more moves are skipped there. The east one is a single room, so one is.;
+#alias {.seal_steps} {
+    #if {"$bot[active]" != "1" || "$bot[paused]" == "1" || "$bot[alias]" != "seal"} {
+        mapUndo;
+        #return;
+    };
+    #map undo;
+    #echo {<faa>You can't get up the giant steps without flying, the bot skips the building there.<088>};
+    .pause;
+    #var bot[await] 0;
+    #var bot[move_sent] 0;
+    #var bot[walk] 0;
+    #map get roomvnum seal_steps_at;
+    #if {"$seal_steps_at" == "32238"} {
+        #math bot[step] {$bot[step] + 3};
+    };
+    #else {
+        #math bot[step] {$bot[step] + 1};
+    };
+    #delay {seal_step} {..} {2};
+};
+
 #class {area_seal} {close};
