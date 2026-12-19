@@ -78,6 +78,31 @@
 #ACTION {^You will cast spell tap every round in combat.$} {#var spelltap 1} {1};
 #ACTION {^You will not cast spell tap every round in combat.$} {#var spelltap 0} {1};
 
+#NOP -- The right number of ST on the hpbar counts corpses you just tapped. The game's own status comes only every few seconds;
+#NOP -- and by then the tap is already in the left number, so it nearly always says 0. Each tap is counted here instead,;
+#NOP -- shown at once and taken off again after 2.5 seconds.;
+#var st_tap_n 0;
+#var my[spelltap][corpses] 0;
+#alias {.st_tap} {
+    #math my[spelltap][corpses] {$my[spelltap][corpses] + 1};
+    #math st_tap_n {($st_tap_n + 1) % 100};
+    #delay {st_tap_$st_tap_n} {.st_tap_done} {2.5};
+    .st_tap_draw;
+};
+#alias {.st_tap_done} {
+    #if {$my[spelltap][corpses] > 0} {
+        #math my[spelltap][corpses] {$my[spelltap][corpses] - 1};
+    };
+    .st_tap_draw;
+};
+#alias {.st_tap_draw} {
+    #if {$guild_miphp && !$idle_flag} {
+        _guild_miphp;
+        #if {$draw[initiated] && "$draw[hpbar][active]" == "on"} {draw_hpbar};
+    };
+};
+#ACTION {^You weave a magical tendril into %*} {.st_tap} {5};
+
 #ACTION {^%* darts out of the room.$} {#var go_fetch 1} {1};
 #ACTION {^%* darts into the room.$} {
     #NOP -- When your familiar comes back, give it 2 rounds to update your stat lines before sending it out again if necessary;

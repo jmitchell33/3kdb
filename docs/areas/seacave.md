@@ -12,3 +12,16 @@
 - **Bots:** `seacave`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Head of Bartek | 102,040 | 0 | 0 | 2 |  |
+| A Carpet Anemone | 60,676 | 0 | 0 | 1 |  |
+| A Sea Snake | 38,467 to 50,393 | 0 | 0 | 1 |  |
+| A Sea Lion | 33,405 | 0 | 0 | 1 |  |
+| Tentacle of Bartek | 10,000 to 11,033 | 0 | 0 | 0 |  |
+| A Fur Seal | 8,577 to 9,326 | 0 | 0 | 0 |  |

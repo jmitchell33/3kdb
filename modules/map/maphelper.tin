@@ -931,6 +931,8 @@
 #NOP Seacave;
 #NOP -- Swimming to the small cave needs the swimming trunks gathered on the rocks.;
 #action {^appropriately dressed to go swimming right now.$} {.mapStayed} {2};
+#NOP -- Pushing the boulder only gets you into the fissure when your feet slip, which is up to chance.;
+#action {^You heave on the boulder, it starts to go but settles back into place.$} {.mapSlip 100} {2};
 
 #NOP SolChem;
 #NOP -- Gang members on the production floor keep you back until they are killed.;
@@ -1913,11 +1915,16 @@
 
 #NOP -- A slip stops a move by chance, so unlike a blocked exit it shouldn't count towards BOT BLOCKED after;
 #NOP -- 5 tries. Step back, wait a second and try again, and only pause after 20 slips on the same step.;
+#NOP -- .mapSlip <number> allows that many slips instead, for a move that works only now and then.;
 #NOP -- With the bot paused (a walk back or walk out) it is a plain mapUndo, which also fixes the step when;
 #NOP -- the slipped move was the bot's own, sent just before it paused;
 #NOP -- bot[walk] stays 1 during the wait, so bot_ticker doesn't call it stuck and send its own glance;
 #NOP -- (and corpsetrig's) on top of the retry. Two glances would send two moves at once;
 #alias {.mapSlip} {
+	#var slip_max 20;
+	#if {"%1" != ""} {
+		#var slip_max {%1};
+	};
 	#if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
 		#map undo;
 		#var bot[await] 0;
@@ -1931,8 +1938,8 @@
 			#var bot[slip][step] $bot[step];
 			#var bot[slip][count] 1;
 		};
-		#if {$bot[slip][count] > 20} {
-			#echo {<faa>BOT SLIPPED 20 TIMES AT STEP $bot[step] - PAUSED<088>};
+		#if {$bot[slip][count] > $slip_max} {
+			#echo {<faa>BOT SLIPPED $slip_max TIMES AT STEP $bot[step] - PAUSED<088>};
 			#var bot[slip][count] 0;
 			.pause;
 		} {

@@ -12,3 +12,11 @@
 - **Bots:** `banshees3`, `seal`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,491 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Earth elemental | 14,263 to 16,125 | 1,246 | 1,291 | 0 |  |
