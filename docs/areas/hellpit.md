@@ -11,3 +11,13 @@
 - **Bots:** `hellpit`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,520 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Shakkamar the Pit Lord | 65,172 | 0 | 0 | 1 | A bone, skull helmet, Bone Amulet |
+| A pit skeleton | 28,269 to 31,115 | 840 | 840 | 0 | A bone |
+| An Executioner | 27,142 to 28,293 | 986 | 1,089 | 0 | An executioner's axe (enchanted) |

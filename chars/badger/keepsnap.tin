@@ -15,8 +15,34 @@
     .keep_restore;
 };
 
+#NOP Chapel;
+#NOP -- A Brigand Party unkeeps everything you can drop and steals some of it, again and again while you stand there.;
+#NOP -- The only lines it shows are the ones for things that can't be dropped, so they mean everything is unkept now.;
+#NOP -- Their corpse gives back what they took. The hooks are in common/areas/chapel.tin.;
+#var chapel_before {.keep_snap {..}};
+#var chapel_after {.keep_chapel_back};
+#action {^You can't drop your party banner.$} {
+    .keep_robbed;
+};
+#NOP -- Each corpse's loot is bagged right away, so what is loose here is yours, and a plain keep all gets every item.;
+#NOP -- Some items are not kept by their full name, the game says it kept them all and keeps none.;
+#NOP -- On a shop trip loot is loose too, so nothing is kept then (bid[state], ident.tin).;
+#alias {.keep_robbed} {
+    #if {"$bot[alias]" == "chapel" && "$bid[state]" != "sell"} {
+        #delay {keep_robbed} {
+            keep all;
+        } {0.1};
+    };
+};
+#NOP -- Runs on the corpse before the corpse actions. All bags are kept by that one word, then the noted names.;
+#alias {.keep_chapel_back} {
+    get all from corpse;
+    keep all bag;
+    .keep_restore;
+};
+
 #NOP -- .keep_snap {<command>}: an inventory between two markers notes every kept item you carry, then runs the command.;
-#NOP -- Rows can be normal " 1 *Tech Ultra-Cooler.", necromancer " *Tech Ultra-Cooler", or in a shop "12 : *Tech Ultra-Cooler   keeping".;
+#NOP -- Rows can be normal " 1 *Tech Ultra-Cooler.", necromancer " *Tech Ultra-Cooler", or in a shop "12 : *Tech Ultra-Cooler   keeping" or "112: *...".;
 #NOP -- Worn, wielded and held items are left out, since a thief can't take those.;
 #NOP -- Between the markers one action takes every line first (priority 1), so no other row action can take a row from it.;
 #alias {.keep_snap} {
@@ -52,7 +78,7 @@
     #regex {$keep_snap_row} {{^There is no keepsnapend here\.$}} {
         .keep_snap_done;
     } {
-        #regex {$keep_snap_row} {{^\s*(?:\d+\s+(?::\s+)?)?\*(.+?)(?:\s+keeping)?\s*$}} {
+        #regex {$keep_snap_row} {{^\s*(?:\d+\s*(?::\s*)?)?\*(.+?)(?:\s+keeping)?\s*$}} {
             #var keep_snap_row {&2};
             #if {"$keep_snap_row" != "%*(worn%*" && "$keep_snap_row" != "%*(wielded%*" && "$keep_snap_row" != "%*(held%*"} {
                 .keep_snap_add;

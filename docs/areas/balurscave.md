@@ -11,3 +11,12 @@
 - **Bots:** `balur`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The ghost of Balur, Master of Stone | 29,321 | 0 | 0 | 1 | Balur's hammer (enchanted) |
+| A demon | 8,379 | 0 | 0 | 0 |  |

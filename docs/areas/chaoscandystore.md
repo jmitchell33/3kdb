@@ -11,3 +11,20 @@
 - **Bots:** `chaoscandystore`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,129 coins (with 7/7 fleecing) and 10 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Don Ravioli | 20,229 | 0 | 0 | 0 | A flambouyant white suit |
+| Krusher the troll | 8,177 | 408 | 408 | 0 |  |
+| Johnny Knuckles | 7,617 | 302 | 302 | 0 |  |
+| Rocco Nine Fingers | 6,955 | 268 | 268 | 0 |  |
+| Frosty the Snowman | 5,605 | 0 | 0 | 0 | A silver ring |
+| A golden haired girl | 3,883 | 0 | 0 | 0 | A brightly coloured lollipop |
+| Bella the secretary | 1,966 | 151 | 151 | 0 |  |
+| Benny the goblin flunky | 1,524 to 1,922 | 0 | 0 | 0 | A green woolen cloak |
+| Salvatore the goblin flunky | 734 to 1,845 | 0 | 0 | 0 | a small pointed hat, A pair of blue overalls, A small pair of leather gloves |
+| Frankie the goblin flunky | 1,827 | 0 | 0 | 0 | A green woolen cloak |

@@ -11,3 +11,15 @@
 - **Bots:** `gnolloutpost`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 770 coins (with 7/7 fleecing) and 23 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Gnoll Acolyte | 43,880 | 146 | 146 | 1 | A gnollish deity amulet, Bone-tipped Whip (enchanted), Soiled Robes |
+| A Scrawny Gnoll Commander | 38,379 | 624 | 624 | 1 | A Gnarled Club, Tarnished chainmail |
+| A Gnoll | 14,435 to 16,743 | 0 | 0 | 0 | Rusty bastard sword, Rusty studded leather |
+| A Scrawny Gnoll | 12,841 to 13,913 | 0 | 0 | 0 | Rusty long spear, Rusty studded leather |
+| An Enslaved Hobgoblin | 400 to 786 | 0 | 0 | 0 |  |

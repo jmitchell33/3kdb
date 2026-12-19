@@ -548,6 +548,14 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 - `adata dungeons` lists areas that scale, and `adata bots` lists areas that have a 3kdb bot.
 - `adata realms` shows the realms and how many areas each has, plus the bots that search a whole realm (like `findtv` in Chaos and `findevent` in Fantasy). `adata realm <realm>` lists those bots under its areas too.
 
+Areas and mobs whose bot round was counted also have what they gave. Coins are with 7/7 fleecing, so less of it gives fewer.
+
+- `adata coins` lists the areas with coins for one full bot round, most first, with the total. `adata coins 10k` shows 10k and up. `adata area coins` is the same list.
+- `adata items` lists the areas whose mobs drop items to donate or sell, and how many.
+- `adata mob coins` lists mobs by coins per kill. `adata mob coins 1k` shows 1k and up.
+- `adata kills` lists the mobs of the area you're in with their class, coins and bonus eternal gxp. `adata kills <area or mob>` looks one up, and `adata kills 100k+`, `adata kills 50k-120k` or `adata kills 100k` (a tenth either way) go by class.
+- `adata bonus` lists the mobs that gave bonus eternal gxp, with the total. The bonus is about 100 gxp on the first kill of some mobs over 100k class, not of all of them, and the next kills of that mob give the usual few.
+
 Filters can be mixed, and an area has to match them all. A filter's text runs until the next filter word:
 
 ```text
@@ -591,7 +599,7 @@ Every quest is also in [quests.md](quests.md), to read or search outside the gam
 
 `artdata` lists every guild artifact, grouped by guild, with what it does and any notes. `wddata` does the same for world drops. A word after either one keeps only the rows that have it somewhere, so `artdata necro` shows the necromancer ones and `wddata regen` the drops that give regen. `artdata help` and `wddata help` explain them. The details come from [wemudtogether.com](https://wemudtogether.com/artifacts-and-world-drops/), plus the items 3kdb watches for that the site doesn't list, marked with a note.
 
-`idata` looks up gear in 3kdb's own item data: 1204 weapons, armour, bags and light sources built into 3kdb, plus what has been learned in game. `idata` on its own lists every item in a table (number, name, kind, slot, total, area, and a * for items examined in game), with the commands at the bottom. `idata <words>` lists the items whose name, area, mob or note has all the words, and shows the full card when only one fits. A slot word lists that slot (`idata boots`) and can go with other words (`idata ring cha`). `idata <number>` shows that row of the last list. The card shows where the item is worn (Light body for a cloak, Wielded for a weapon), resists spelled out (or damage for weapons) by type, the total, binding, the mob class, the area and mob, and how to get there: the area's `go` speedrun and the walk from the portal and back when 3kdb has data for that area. Items examined in game also show the wc and resists from the game, level, legendary, bound, condition, weight, set, special, the whole examine text, how often each was looted and the mob, area and room it came from. Items that had to be identified also show the name they had before identify. A word in braces in the game's name, like `{unyielding}`, is the same as the list's `(unyielding)`. A few items the game names differently from the list (Balangool gear with a Bright Orange Aura is the list's scaler 150 set) show the list's card. `idata help` explains it.
+`idata` looks up gear in 3kdb's own item data: 1204 weapons, armour, bags and light sources built into 3kdb, plus what has been learned in game. `idata` on its own lists every item in a table (number, name, kind, slot, WC for weapons or AC for armour, area, and a * for items examined in game), with the commands at the bottom. `idata <words>` lists the items whose name, area, mob or note has all the words, and shows the full card when only one fits. A slot word lists that slot (`idata boots`, and `sword` or `axe` takes the two handed ones too) and can go with other words (`idata ring cha`). `idata kills 100k` lists what drops from mobs of 100k class and up, biggest first (a range like `idata kills 50k-120k` works too), and `idata kills halo` what drops in one area or from one mob. `idata <number>` shows that row of the last list. The card shows where the item is worn (Light body for a cloak, Wielded for a weapon), resists spelled out (or damage for weapons) by type, the WC (weapons) or AC (armour), binding, the mob class, the area and mob, and how to get there: the area's `go` speedrun and the walk from the portal and back when 3kdb has data for that area. Items examined in game also show the wc and resists from the game, level, legendary, bound, condition, weight, set, special, the whole examine text, how often each was looted and the mob, area and room it came from. Items that had to be identified also show the name they had before identify. A word in braces in the game's name, like `{unyielding}`, is the same as the list's `(unyielding)`. A few items the game names differently from the list (Balangool gear with a Bright Orange Aura is the list's scaler 150 set) show the list's card. `idata help` explains it.
 
 ### Update the map
 
@@ -668,7 +676,7 @@ The Section Z bots can start from anywhere. `+sectionz` and `+sectionz-fast` pre
 
 `+findevent` walks Fantasy looking for the Kayos Wars event portal and stops at it, `+findevent2` also plunges in and runs the kayos stepper. When the portal shows up the bot stops and looks, and if the walk had already carried it past, it steps back the way it came one room at a time until it is in the portal's room. A walk with no portal on it (the portal only opens once the event has stabilized) starts again after 20 seconds, up to 5 walks. The kayos stepper ends out at the portal after the ship's briefcase, shows `bot_report` and finishes like any bot, so the next one in a bot cycle starts from there.
 
-The Ant Hole centipedes have three bots, run in this order. `+pedes` walks to the 12 primal centipedes around the hub. Each one either tears a rift and leaves for a while or explodes, and the bot picks up anything left on the ground and walks on. Each one also has a thread barring the hub's ways up and down, so while any is alive you can't leave the hub level on foot (port out). Back at the hub the bot walks the loop again while a thread is left, up to 3 times. `+big_pedes` fights the big centipedes on the level below (they grow over a boot). `+swarms` goes down from the hub, kills Scythius and his two spawn, runs the whole level below to its last room so the Hellswarms, Hellwasps, Swarms and Toxylia all follow, fights them until nothing has come in for 10 seconds, then runs back to the hub and finishes. An eternal with fry ready uses it on the whole room once there. If a thread still bars the hub's down, it finishes without going down.
+The Ant Hole centipedes have three bots, run in this order. `+pedes` walks to the 12 primal centipedes around the hub. Each one either tears a rift and leaves for a while or explodes, and the bot picks up anything left on the ground and walks on. Each one also has a thread barring the hub's ways up and down, so while any is alive you can't leave the hub level on foot (port out). Back at the hub the bot walks the loop again while a thread is left, up to 3 times. `+big_pedes` fights the big centipedes on the level below (they grow over a boot). `+swarms` goes down from the hub, kills Scythius and his two spawn, walks the whole level below (294 rooms) and fights the Hellswarms, Hellwasps, Swarms and Toxylia where it meets them, waits in the last room until nothing has come in for 10 seconds, then runs back to the hub and finishes. If a centipede came back meanwhile and bars the way out, the bot stays paused there and says which one. If a thread still bars the hub's down, it finishes without going down.
 
 The treehouse ring bots (`+treehouse-blue`, red, green, white, purple) chop the tree with an axe. If you carry none, the bot first buys one at the Pinnacle Smithy (240 coins), keeps it and walks back.
 
@@ -699,7 +707,7 @@ This is the bot cycler:
 
 - `bcy+ <bot>` adds a bot to the list, such as `bcy+ smurfs`.
 - `bcy- <bot>` removes one.
-- `bcy` shows the list and how long the next bot waits after one ends.
+- `bcy` shows the next 30 bots, how many are left in the cycle and how long the next bot waits after one ends. `bcy all` lists every one.
 - `bcy delay <seconds>` sets that wait, 8 seconds by default and 3 at the lowest. It is saved.
 - `botclear` clears it.
 - `nextarea` starts the next area.
@@ -2001,14 +2009,14 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `toggle dungeons_clear`: at a dungeon entrance, check `dungeons` and run `dungeons clear all` when one says it can reset `now`, before your preferred scaler is set. Off by default.
 - `3kdb_dungeon_data`: dungeon mob class sizes by scaler with filters. Usage: `3kdb_dungeon_data <dungeon|scaler n|class size|town name|jumps|fixed|help>`
 - `ddata`: short form of 3kdb_dungeon_data. Usage: `ddata help`
-- `3kdb_area_data`: area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix. Usage: `3kdb_area_data <name|size|class|realm|align|creator|mob|reward|find|dungeons|bots|realms|help>`, nothing for the area you are in
+- `3kdb_area_data`: area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix. Usage: `3kdb_area_data <name|size|class|realm|align|creator|mob|reward|find|coins|items|mob coins|kills|bonus|dungeons|bots|realms|help>`, nothing for the area you are in
 - `adata`: short form of 3kdb_area_data. Usage: `adata help`
 - `arealist`: the game's area list in columns: area, realm, its go speedrun, whether a bot runs there (yes or no, botlist names them) whether adata has it (yes, or no dirs when it has no walk there), and whether qdata has a quest there and ddata has it as a dungeon (yes or no), with a key, totals and the filters at the bottom. Filters by realm or column mix with words: arealist ch nobot, arealist fan qdata. arealist <word> shows one area with its rooms on the map. The game's own options (of:, by:, -fixed) go to the game untouched. Usage: `arealist [word]`
 - `3kdb_quest_data`: how to solve each quest in questlist, step by step, plus every known marble and scavenger hunt item, with searches. Type marbles in game and qdata marbles todo lists the ones you still need. Usage: `3kdb_quest_data <number|name|list|realm|level|newbie|marbles|hunt|find|help>`, nothing for the area you are in
 - `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
 - `artdata`: lists every guild artifact with its guild, what it does and notes. A word after it keeps only the rows that have it. Usage: `artdata [word]` or `artdata help`
 - `wddata`: lists every world drop with what it does and notes. A word after it keeps only the rows that have it. Usage: `wddata [word]` or `wddata help`
-- `idata`: looks up gear in 3kdb's own item data plus what was learned in game, with resists or damage, eq slot, binding, area, mob, room, how to get there and the full examine. On its own it lists every item. Usage: `idata`, `idata <words>`, `idata <slot>`, `idata <number>` or `idata help`
+- `idata`: looks up gear in 3kdb's own item data plus what was learned in game, with resists or damage, eq slot, binding, area, mob, room, how to get there and the full examine. On its own it lists every item. Usage: `idata`, `idata <words>`, `idata <slot>`, `idata kills <class, area or mob>`, `idata <number>` or `idata help`
 - `curenow`: walks to the Disease Control Center doctor above the Pinnacle Hospital, pays to cure any disease he finds, then walks back.
 - `getmarble`: walks to a marble from anywhere and sends what gets it there, and says what to do first when a key or a kill is needed. `getmarble` alone lists the marbles it knows. Usage: `getmarble <name>`
 
@@ -2076,7 +2084,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `..`: tells the bot to walk if it stopped and you don't know why.
 - `.skip`: leave the mob in this room alone and walk on, the bot fights the next mob it finds.
 - `3kdb`: share current bot status on party line.
-- `bcy`: current bot area cycler list, and the wait before the next bot. Usage: `bcy`, `bcy delay <seconds>` (3 or more, default 8)
+- `bcy`: the next 30 bots in the cycler, how many are left, and the wait before the next bot. Usage: `bcy`, `bcy all` (every bot), `bcy delay <seconds>` (3 or more, default 8)
 - `bcy+`: add bot to cycler list. Usage: `bcy+ <botalias> - Ex: bcy+ smurfs`
 - `bcy-`: remove bot from cycler list. Usage: `bcy+ <botalias> - Ex: bcy- smurfs`
 - `botclear`: clears bot cycler.

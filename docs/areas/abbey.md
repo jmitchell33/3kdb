@@ -11,3 +11,15 @@
 - **Bots:** `abbey`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,400 coins (with 7/7 fleecing) and 2 items, and 100 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Sir Gareth De'Lyonsbane, champion of Tyr | 1,485,082 | 0 | 0 | 5 |  |
+| Sir Fenick the skeletal knight | 112,985 | 0 | 0 | 101 | Tarnished shield |
+| The ghost of Sarnloc, high priest of Tyr | 107,213 | 2,400 | 2,400 | 1 | shovel |
+| Sir Marcus, paladin of Tyr | 69,123 | 0 | 0 | 2 | Oathmaker (enchanted) |
+| A nightmare of you | 96 | 0 | 0 | 0 |  |

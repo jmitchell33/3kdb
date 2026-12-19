@@ -11,3 +11,14 @@
 - **Bots:** `fidohell`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,555 coins (with 7/7 fleecing) and 16 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Fido the Hell Hound | 33,037 | 1,339 | 1,339 | 0 |  |
+| The Fidonian High Priest | 23,929 | 240 | 240 | 0 | Dog bone |
+| Hell Hound | 14,442 to 16,259 | 139 | 431 | 0 |  |
+| A CrAzEd Fidonian follower | 11,496 to 12,332 | 0 | 0 | 0 | Fidonian robe |

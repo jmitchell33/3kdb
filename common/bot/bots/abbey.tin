@@ -23,6 +23,7 @@
 #list botmobs add {{{long} {Ostford} {target} {ostford}}};
 #list botmobs add {{{long} {The ghost of Sarnloc} {target} {ghost}}};
 #list botmobs add {{{long} {Lord Dakath} {target} {dakath}}};
+#list botmobs add {{{long} {Sir Fenick the skeletal knight} {target} {fenick}}};
 
 #NOP -- .abWrench: the first wrench in the bell chamber brings out the ghost of Sarnloc, the second takes the medallion.;
 #NOP -- The glance after shows the room again, so the bot sees the ghost and fights it.;
@@ -39,17 +40,25 @@
 } {2};
 
 #NOP -- .abShovel: the gravedigger's shovel lies in the clearing southwest of the grave, and the grave can't be dug without it.;
+#NOP -- It is kept so a kill on the way there doesn't bag it, and let go once the grave is dug.;
+#NOP -- The first get only pulls it out of the grass, the second one picks it up.;
 #alias {.abShovel}
 {
     sw;
     get shovel;
+    get shovel;
+    keep shovel;
 };
 
 #NOP -- .abGrave: digging up the grave opens the way down to Sir Saren.;
+#NOP -- The map's own way down fetches the shovel first and passes extra rooms, which made the bot walk on too early.;
+#NOP -- So the map is put in the chamber before the plain d goes out, since a d from the clearing would run that long way.;
 #alias {.abGrave}
 {
     desecrate grave;
-    d;
+    unkeep shovel;
+    #map goto {4370};
+    #send {d};
 };
 
 #NOP -- .abAltar: pushing the altar opens the stairs down to the crypt.;

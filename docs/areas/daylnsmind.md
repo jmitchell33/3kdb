@@ -12,3 +12,15 @@
 - **Bots:** `daylnsmind`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Dalyn, The High Wizard of Typos | 77,670 | 0 | 0 | 1 | The Golden Book of Severing (closed), Sprintf ERROR (enchanted) |
+| A Humanoid Shaped Mass of Mental Energy | 46,044 to 48,729 | 0 | 0 | 2 |  |
+| A Ravenous Where-Shark | 17,038 | 0 | 0 | 0 |  |
+| A Formless Mass of Mental Energy | 10,662 to 11,092 | 0 | 0 | 0 |  |
+| A Dessert Nomad | 8,744 | 0 | 0 | 0 |  |

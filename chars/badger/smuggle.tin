@@ -222,6 +222,26 @@
     };
 };
 
+#NOP -- The game doesn't know some artifacts by a key of two words (large cage), only by the last one (cage).;
+#NOP -- .smug_retry_arm <key>: when the smuggle finds nothing under such a key, it is fetched and smuggled again by its last word.;
+#alias {.smug_retry_arm} {
+    #class {smug_retry} {kill};
+    #var smug_retry_key {};
+    #regex {%1} {^%* %S$} {#var smug_retry_key {&2}};
+    #if {"$smug_retry_key" != ""} {
+        #class {smug_retry} {open};
+        #action {^You don't appear to be carrying that.$} {.smug_retry_go} {1};
+        #class {smug_retry} {close};
+        #delay {smug_retry} {#class {smug_retry} {kill}} {10};
+    };
+};
+#alias {.smug_retry_go} {
+    #undelay {smug_retry};
+    #class {smug_retry} {kill};
+    #echo {<ceb>Smuggle drops:<088> not found under its full name, trying $smug_retry_key.};
+    .smug_fetch {$smug_retry_key};
+};
+
 #alias {.smug_artifact} {
     #var smug_guild {};
     #var smug_art_key {%1};
@@ -233,6 +253,7 @@
     };
     #NOP -- Smuggle by the table's key (matrix). The game doesn't know every artifact by its full name.;
     #if {"$smug_guild" != "$guild"} {
+        .smug_retry_arm {$smug_art_key};
         .smug_item {$smug_art_key};
     };
     #NOP -- What artifacts_watch would have done with the Ok line. Last and on a delay, since its #return;

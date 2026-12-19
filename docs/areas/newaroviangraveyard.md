@@ -11,3 +11,17 @@
 - **Bots:** `newaroviangraveyard`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 5,001 coins (with 7/7 fleecing) and 9 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A malevolent pherale | 19,158 to 22,707 | 0 | 0 | 0 |  |
+| A voracious jendore | 8,318 | 0 | 0 | 0 |  |
+| A malicious jendore | 7,877 to 7,928 | 340 | 410 | 0 | Armour of the Dead |
+| A bloated alkanen | 6,822 to 7,348 | 240 | 240 | 0 | A rotted helmet |
+| A gibbering trist | 3,095 to 4,346 | 240 | 240 | 0 |  |
+| A rift shadow | 429 to 474 | 0 | 0 | 0 | A veil of mists |
+| Some vines | 405 to 432 | 240 | 240 | 0 | A veil of mists |

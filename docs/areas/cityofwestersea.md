@@ -13,3 +13,13 @@
 - **Bots:** `wsea-slum`, `wsea-sewer`, `wsea-reports`, `cubes`, `jellies`, `wsea-box`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 51,880 coins (with 7/7 fleecing) and 9 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A gigantic gelatinous cube | 28,891,178 to 29,396,862 | 1,678 | 1,999 | 91 |  |
+| A massive ochre jelly | 8,816,899 to 9,805,027 | 1,560 | 1,701 | 13 | A strong lockbox made of steel, A slimy piece of corrosive ooze |
+| A small gelatinous cube | 1,831,597 to 1,938,155 | 856 | 1,036 | 6 | A sturdy stone lockbox, A strong lockbox made of steel |

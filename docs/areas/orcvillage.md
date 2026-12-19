@@ -14,3 +14,18 @@
 - **Bots:** `orc-village`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 4,499 coins (with 7/7 fleecing) and 38 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Graktah, Orc Chief | 147,967 | 0 | 0 | 2 |  |
+| Orc Commander | 89,386 | 0 | 0 | 1 | Sturdy leather armour, A pair of heavy leather boots, A large spear |
+| Orc Bodyguard | 74,743 to 77,421 | 272 | 376 | 1 |  |
+| Orc Soldier | 47,344 to 50,022 | 0 | 0 | 2 | Light leather armour, A long, spiked club, A pair of heavy leather boots |
+| Burly Orc | 43,478 to 45,901 | 208 | 451 | 1 | A pair of heavy leather boots, A long, spiked club, A large spear |
+| Female Orc | 13,383 to 13,791 | 363 | 674 | 0 |  |
+| Young Orc | 7,805 to 8,348 | 194 | 280 | 0 |  |
+| Troll | 476 to 490 | 0 | 0 | 0 | A piece of oakwood, A bit of thyme, A piece of marjoram, A nwerm leaf |

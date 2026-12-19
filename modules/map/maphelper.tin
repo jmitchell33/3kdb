@@ -456,12 +456,11 @@
 
 #NOP Chaos Museum;
 #NOP -- The wheel of death throws you into one of four rooms at random, so findhere puts the map in the right one;
-#NOP -- The museum bot spins again when the wheel does not move you, so a move clears its retry;
+#NOP -- The museum bot spins again when the wheel does not move you, so a move clears its count;
 #action {^Your very essence is ripped out of space and time!$} {
 	#delay {museum_wheel} {findhere} {1};
 	#if {&{museum_spins}} {
 		#var {museum_spins} {0};
-		#undelay {museum_respin}
 	}
 } {2}
 
@@ -805,6 +804,8 @@
 #action {^You could not pass through this panel, as you have not experienced$} {.mapStayed} {2};
 
 #NOP The Simpsons;
+#NOP -- Opening the manor door calls two hounds, and the move inside does not happen until they are dead.;
+#action {^Two large hounds come charging from around the side of the house!$} {.map_block hound} {2};
 #NOP -- The robotic guards in the restricted area of the power plant block the way on until they are dead.;
 #action {^   The Robotic guard extends a telescoping robotic arm to block you!$} {.map_block guard} {2};
 #action {^   The Robotic Guard is blocking the exit!$} {.map_block guard} {2};
@@ -820,9 +821,14 @@
 #NOP -- Bird poop on the hotel roof holds your feet now and then, the move is lost and sent again.;
 #action {^Your feet are mired in the bird poop, you can't seem to move!!$} {.mapSlip} {2};
 
+#NOP Deep Mountain;
+#NOP -- The soldiers at the portal door turn you back once now and then, and let you pass the next time, so the move is sent again.;
+#action {^Soldier says: You don't wanna go in there.  We'll lock you in.$} {.mapSlip} {2};
+
 #NOP Dreamville;
 #NOP -- A swamp creature in the room keeps you from leaving that way until it is dead.;
-#action {^The Swamp Beast will not allow you to go %w!!$} {.map_block fiend} {2};
+#NOP -- A Swamp Fiend's screech makes you try to run several times at once, and those tries never moved the map.;
+#action {^The Swamp Beast will not allow you to go %w!!$} {.mapStayed} {2};
 #NOP -- Some ways out of the swamp rooms are only slime, the move doesn't happen.;
 #action {^There is nothing in that direction but swamp slime and devastation.$} {.mapStayed} {2};
 
@@ -1103,6 +1109,11 @@
 #action {^Isis raises his hand, speaks a word, and you run into an invisible$} {.map_block isis} {2};
 #NOP -- Thammuz at the shrine in the Inner Circle holds you spellbound until Thammuz is killed.;
 #action {^Spellbound, you stop and stare.$} {.map_block thammuz} {2};
+
+#NOP Ant Hole;
+#NOP -- Scythius below the centipede hub, and the two spawn he splits into, bar the way down until they are dead.;
+#action {^Scythius blocks the path down.$} {.map_block spawn} {2};
+
 #NOP -- Forest of Charms faerie ring without the river key, see common/areas/charms.tin;
 #action {^You try to step inside the faerie ring, but it feels like an invisible} {.charmRingBlocked} {2};
 #action {^You touch the beacon, and a friendly ship belonging to The Vigilant swings by.} {#map goto 10278} {2};
@@ -1399,8 +1410,11 @@
 		#NOP -- In brief mode the arrival shows no description, so a look brings the door line that sets the facing.;
 		#NOP -- .kyFacing then shows the arrive line the kyoto ride waits for, or this delay does if no door line comes.;
 		#var ky_arrive 1;
+		#NOP -- A look sent in the same moment as the arrival can come back as the room name only, so it waits a second.;
+		#NOP -- It is sent once more if the door line still has not come.;
 		#delay {ky_arrive} {.kyArrived} {5};
-		#send {look};
+		#delay {ky_look} {#send {look}} {1};
+		#delay {ky_look_again} {#send {look}} {3};
 	};
 } {1}
 
@@ -1432,6 +1446,8 @@
 };
 #alias {.kyArrived} {
 	#undelay {ky_arrive};
+	#undelay {ky_look};
+	#undelay {ky_look_again};
 	#var ky_arrive 0;
 	#showme {Kyoto: arrived on the first street.};
 };
@@ -1868,7 +1884,11 @@
 			.pause;
 		} {
 			#var bot[walk] 0;
-			#line substitute variables {#if !$incombat {.bot}};
+			#NOP -- incombat can still say fighting for a few seconds after a kill. So the first block on a step always looks,;
+			#NOP -- and what blocks the way is fought at once. Blocked there again in a fight, bot_ticker looks once it is over.;
+			#if {!$incombat || $bot[retry][count] == 1} {
+				.bot;
+			};
 		};
 	} {
 		.botPausedMoveLost;
@@ -2033,11 +2053,36 @@
 #NOP -- Sir Marcus, paladin of Tyr, guards the altar and keeps you from going down until he is killed.;
 #action {^Marcus blocks your path and says 'None shall pass!'$} {.map_block marcus} {2};
 
+#NOP Ladder;
+#NOP -- Climbing down from the first rung you sometimes lose your grip and land in the deserted alleyway on the second rung.;
+#NOP -- The map follows you there, and a running bot walks back to the center of the second rung before it goes on.;
+#action {^As you begin to climb down the ladder, you lose your grip and go$} {.ladder_fall} {2};
+#alias {.ladder_fall}
+{
+    #var ladder_bot 0;
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        .pause;
+        #var ladder_bot 1;
+    };
+    #delay {ladder_landed} {.ladder_landed} {1};
+};
+#alias {.ladder_landed}
+{
+    #map goto {34249};
+    #if {"$ladder_bot" == "1"} {
+        #var ladder_bot 0;
+        .run_to 34220;
+        #delay {ladder_go_on} {..} {2};
+    };
+};
+
 #NOP Symbearn Crypt;
 #NOP -- The first step east in the dark corridor springs the spike trap and you stay where you are, so the map is put back.;
 #action {^Flouting danger you proceed along the corridor, after just a few steps$} {mapUndo} {2};
 #NOP -- Walking east past the spikes drops you into the spike-filled pit. Climb out, then jump across to reach the hall.;
 #action {^Suddenly as you walk across the corridor towards the room, you$} {#map goto 30870} {2};
+#NOP -- The first step east in the Hall of Farewells sets off a fire trap and you stay there too, the second one gets through.;
+#action {^Standing out in the open, you feel your flesh bubble and melt as your$} {mapUndo} {2};
 
 #NOP Dan's Garage;
 #NOP -- Bunj the Road Warrior keeps you out of the back room until he is killed.;

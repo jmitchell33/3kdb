@@ -11,3 +11,17 @@
 - **Bots:** `desertpalace`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,440 coins (with 7/7 fleecing) and 8 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A groom | 52,908 | 0 | 0 | 1 | A horse whip (enchanted) |
+| Sheikh | 50,980 | 0 | 0 | 1 | The Desert Sun Shield, A large emerald ring |
+| Hold Guard | 20,151 to 31,124 | 0 | 0 | 0 | A sharp scimitar |
+| Bodyguard | 27,467 to 27,633 | 720 | 720 | 0 |  |
+| The cook | 20,759 | 0 | 0 | 0 |  |
+| Corimene | 16,108 | 0 | 0 | 0 | A small ruby ring |
+| Sherasbe | 13,821 | 0 | 0 | 0 | A small diamond ring |

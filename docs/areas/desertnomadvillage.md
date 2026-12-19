@@ -11,3 +11,15 @@
 - **Bots:** `nomads`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,942 coins (with 7/7 fleecing) and 10 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Artin (powerful) | 45,663 | 0 | 0 | 0 |  |
+| Nomadic Man | 34,106 to 37,168 | 0 | 0 | 0 | Crescent Sword (enchanted) |
+| Shepherd | 34,828 to 37,141 | 0 | 0 | 0 | Scroll |
+| Said (scholarly) | 36,719 | 708 | 708 | 0 | Lead ring |
+| Nomadic Woman | 28,874 to 29,939 | 808 | 1,200 | 2 | Titanium ring, Peridot ring, Electrum ring, Mirror of Sending (charged), Superior Sword (enchanted) |

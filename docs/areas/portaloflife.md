@@ -12,3 +12,20 @@
 - **Bots:** `pol`, `pol-easy`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,628 coins (with 7/7 fleecing) and 110 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Queen's Elite Guardswoman | 44,091 to 44,457 | 480 | 480 | 1 | Adamantite Dual Staff |
+| Shadow Guard | 33,963 to 38,011 | 0 | 0 | 0 | Shadow Staff |
+| Faerie Lizard | 14,780 to 29,414 | 0 | 0 | 0 | Faerie Lizard Wings |
+| Black Patrol Leader | 27,762 | 1,188 | 1,188 | 0 |  |
+| Wild Stag | 19,572 to 22,845 | 0 | 0 | 0 | Stag Antlers |
+| Baby Dragon | 20,083 to 22,773 | 0 | 0 | 0 | Baby Dragon Talons |
+| Sylvan Elf | 15,826 to 18,251 | 0 | 0 | 0 | Sylvan Sword |
+| Wyvern | 16,720 to 18,226 | 0 | 0 | 0 | Wyvern Talons |
+| Rabid Wolf | 15,039 to 16,247 | 0 | 0 | 0 | Wolf claws |
+| Ragged Peasant | 3,771 | 0 | 0 | 0 | Peasant's Rags (Gloves) |

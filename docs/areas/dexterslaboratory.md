@@ -11,3 +11,19 @@
 - **Bots:** `dexter_lab`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 10 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The Dex Transformer | 169,821 | 0 | 0 | 2 | a flux capacitor, a sheet of armor plating |
+| Ultrabot 6000 | 95,460 | 0 | 0 | 1 | a mechanical arm (enchanted) |
+| Dexter | 49,514 to 50,465 | 0 | 0 | 1 | an apron, a pair of rubber cleaning gloves, a micro-piston |
+| Grandpa Dexter | 25,300 | 0 | 0 | 0 | a cane |
+| Dexter's Dad | 25,295 | 0 | 0 | 0 |  |
+| Dee Dee | 22,692 | 0 | 0 | 0 |  |
+| Charlie the Chupacabra | 19,860 | 0 | 0 | 0 | a chupacabra fang |
+| Dexter's dog, Rover | 14,393 | 0 | 0 | 1 | a solenoid |
+| Rover | 0 | 0 | 0 | 0 | a gear |

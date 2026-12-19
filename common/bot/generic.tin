@@ -142,6 +142,8 @@
     #if {&{bot_release} && "$bot_release" != ""} {
         $bot_release;
     };
+    #NOP -- Cleared by name too, since one set outside the bot class would run again at the end of every later bot;
+    #unvar bot_release;
     #NOP -- A .stop typed after the bot already ended finds .backupBot gone with the bot class, so skip it.;
     #NOP -- Room lines can make bot[...] again after the end, so bot[active] (set only by this file) is checked too.;
     #if {&{bot} && "$bot[active]" == "1"} {
@@ -502,9 +504,32 @@
 
 #NOP -- When sight comes back after a blinding, the bot carries on from the action in modules/map/maphelper.tin.;
 
+#NOP -- .bot_unread: now and then a room arrives without a prompt and is never read, so the bot waits for a move that is over.;
+#NOP -- When the last room title matches the map's room 8 seconds after the move went out, it looks again.;
+#alias {.bot_unread} {
+    #if {"$bot[move_sent]" == "" || "$bot[move_sent]" == "0" || @ride_waiting{} || "$swalk[state]" != "idle"} {
+        #return;
+    };
+    #format bot_unread_now {%T};
+    #if {$bot_unread_now - $bot[move_sent] < 8} {
+        #return;
+    };
+    #map get roomname bot_unread_name;
+    #var bot_unread_here {$room_short};
+    #replace bot_unread_here {-R-_} {};
+    #format bot_unread_here {%p} {$bot_unread_here};
+    #if {"@mapStayedKey{$bot_unread_here}" == "@mapStayedKey{$bot_unread_name}"} {
+        #var bot[await] 0;
+        ..;
+    };
+};
+
 #NOP -- If you're not in combat and not walking, then begin walking;
 #ticker {bot_ticker} {
     #if !$bot[paused] {
+        #if {$bot[active] && !$idle_flag && $bot[walk] && !$incombat && !$bot[holding]} {
+            .bot_unread;
+        };
         #if {$bot[active] && !$idle_flag && !$bot[walk] && !$incombat && !$bloodarc_active && !$bot[holding]} {
             #delay {bot_kick} {
                 #if {!$bot[walk] && !$incombat} {

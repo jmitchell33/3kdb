@@ -494,7 +494,20 @@
     #var jdonate_rl_exits {@swalk_exits{$jdonate_rl_name}};
     #if {"$jdonate_rl_exits" != ""}
     {
-        #if {"@swalk_exits{$room_short}" == "$jdonate_rl_exits"}
+        #var jdonate_rl_got {@swalk_exits{$room_short}};
+        #if {"$jdonate_rl_got" == "$jdonate_rl_exits"}
+        {
+            #return 1;
+        };
+        #NOP -- An exit that opened since the room was mapped (a hidden door) is in the room's exits but not in its name.;
+        #map get roomexits jdonate_rl_table {%1};
+        #var jdonate_rl_list {};
+        #foreach {*jdonate_rl_table[]} {jdonate_rl_one}
+        {
+            #var jdonate_rl_list {$jdonate_rl_list,$jdonate_rl_one};
+        };
+        #regex {$jdonate_rl_list} {^,%*$} {#var jdonate_rl_list {(&1)}};
+        #if {"$jdonate_rl_got" == "@swalk_exits{$jdonate_rl_list}"}
         {
             #return 1;
         };

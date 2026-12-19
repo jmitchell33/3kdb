@@ -11,3 +11,12 @@
 - **Bots:** `globalmercdetroit`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 3 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Mr. Yuan Shu's Personal Secretary | 6,123 | 0 | 0 | 0 |  |
+| Guard Roberts, Global Merc Information Technician | 6,024 | 0 | 0 | 0 | Model 93RS Pistol (enhanced), Model 93RS Clip, Scarlet and Gold Uniform |

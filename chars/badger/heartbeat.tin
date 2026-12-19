@@ -1458,7 +1458,20 @@
     #var bbox_rl_exits {@swalk_exits{$bbox_rl_name}};
     #if {"$bbox_rl_exits" != ""}
     {
-        #if {"@swalk_exits{$room_short}" == "$bbox_rl_exits"}
+        #var bbox_rl_got {@swalk_exits{$room_short}};
+        #if {"$bbox_rl_got" == "$bbox_rl_exits"}
+        {
+            #return 1;
+        };
+        #NOP -- An exit that opened since the room was mapped (a hidden door) is in the room's exits but not in its name.;
+        #map get roomexits bbox_rl_table {%1};
+        #var bbox_rl_list {};
+        #foreach {*bbox_rl_table[]} {bbox_rl_one}
+        {
+            #var bbox_rl_list {$bbox_rl_list,$bbox_rl_one};
+        };
+        #regex {$bbox_rl_list} {^,%*$} {#var bbox_rl_list {(&1)}};
+        #if {"$bbox_rl_got" == "@swalk_exits{$bbox_rl_list}"}
         {
             #return 1;
         };

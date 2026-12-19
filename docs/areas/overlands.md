@@ -11,3 +11,18 @@
 - **Bots:** `overlands`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 5,076 coins (with 7/7 fleecing) and 13 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Strong Mountain Lion | 9,259 to 9,428 | 480 | 480 | 0 | A Lion's Claw |
+| A Small Lion | 7,804 to 8,314 | 240 | 240 | 0 |  |
+| A Small Sheep | 2,913 to 4,136 | 0 | 0 | 0 |  |
+| A Python | 3,174 to 3,646 | 156 | 156 | 0 |  |
+| A Red Fox | 2,754 to 3,221 | 180 | 180 | 0 | A Fox Tail |
+| Small Bunny Rabbit | 869 to 895 | 84 | 84 | 0 |  |
+| Snapper Turtle | 371 to 738 | 0 | 0 | 0 | Turtle Shell |
+| Small Fuzzy Squirrel | 384 to 733 | 60 | 60 | 0 |  |

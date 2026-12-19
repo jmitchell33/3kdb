@@ -10,3 +10,12 @@
 - **Bots:** `merctraining`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Polar Bear | 3,257 to 3,419 | 0 | 0 | 0 |  |
+| Timber Wolf | 263 to 277 | 0 | 0 | 0 |  |

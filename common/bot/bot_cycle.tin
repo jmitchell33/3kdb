@@ -110,10 +110,20 @@
 	#echo {<228> +-----------------------------------------+}<088>;
 };
 
+#NOP -- .cycler_list_bots [all]: the next $cycle_list_max bots, from the one the cycle is on. The rest are counted at the;
+#NOP -- bottom and move up as bots finish. all lists every one.;
+#var cycle_list_max 30;
 #alias {.cycler_list_bots} {
-	#var cnt 0;
-	#while {$cnt < &{botcycle[]}} {
-		#math {cnt} {$cnt + 1};
+	#var cnt 1;
+	#if {"%1" != "all" && $cycle > 1 && $cycle <= &botcycle[]} {
+		#var cnt $cycle;
+	};
+	#math cyc_last {$cnt + $cycle_list_max - 1};
+	#if {"%1" == "all" || $cyc_last > &botcycle[]} {
+		#var cyc_last &botcycle[];
+	};
+	#math cyc_more {&botcycle[] - $cyc_last};
+	#while {$cnt <= $cyc_last} {
 		#if {$cnt == $cycle} {
 			#format {cntnum} {%+8s} {<cff>--> $cnt\.<088>};
 			#format {area_display} {%-29s} {<cff>$botcycle[$cnt]<088>};
@@ -122,8 +132,15 @@
 			#format {area_display} {%-29s} {<ddd>$botcycle[$cnt]<088>};
 		};
 		#echo { <228>| $cntnum $area_display <228>|<088>};
+		#math {cnt} {$cnt + 1};
 	};
 	#echo {<228> +-----------------------------------------+}<088>;
+	#if {$cyc_more > 0} {
+		#format cyc_line {%-40s} {and $cyc_more more (bcy all lists them)};
+		#echo {<228> |<ddd> $cyc_line<228>|<088>};
+	};
+	#format cyc_line {%-40s} {Bots left in the cycle: &botcycle[]};
+	#echo {<228> |<efe> $cyc_line<228>|<088>};
 };
 
 #alias {bcy} {
@@ -142,7 +159,7 @@
 		#if {&{botcycle[]} == 0} {
 			.cycler_help_file
 		} {
-			.cycler_list_bots
+			.cycler_list_bots %1;
 		};
 		#format cd_show {%-40s} {Next bot after: @cycleDelay{} seconds};
 		#echo {<228> |<ddd> $cd_show<228>|<088>};

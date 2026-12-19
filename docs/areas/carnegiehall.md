@@ -10,3 +10,17 @@
 - **Bots:** `carnegie1`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 48,044 coins (with 7/7 fleecing) and 7 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An angry audience member | 99,239 to 105,454 | 1,200 | 1,200 | 2 | An expensive suitcoat |
+| A bodyguard (ex-mafia) | 78,949 | 1,886 | 1,886 | 1 |  |
+| A polite audience member | 67,938 to 69,137 | 1,200 | 1,200 | 1 |  |
+| A New Yorker (waiting in line) | 22,576 to 51,932 | 533 | 960 | 1 |  |
+| A sleeping audience member | 46,299 to 46,949 | 960 | 960 | 2 |  |
+| An Usher | 29,216 to 40,184 | 960 | 960 | 0 |  |
+| An audience member rushing to get to his seat | 34,378 to 38,821 | 1,200 | 1,200 | 1 |  |

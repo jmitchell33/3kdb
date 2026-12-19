@@ -12,3 +12,12 @@
 - **Bots:** `kellen`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Crimson Edge Thief | 5,739 | 0 | 0 | 0 | A crimson coloured sash, A long, iron dirk |
+| A Crimson Edge Scout | 1,908 to 5,098 | 0 | 0 | 0 | A crimson coloured sash, A small, granite machete, A small, bronze main gauche |

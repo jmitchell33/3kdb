@@ -12,3 +12,17 @@
 - **Bots:** `lost-woods`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 2 items, and 100 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Keeper of Souls | 103,988 | 0 | 0 | 101 | A small dark crystal |
+| Celestian the Arch-Mage of Death | 80,567 | 0 | 0 | 1 | Celestian's Amulet of Magic |
+| A bloodthirsty beast | 10,741 to 19,727 | 0 | 0 | 0 |  |
+| A flesh-devouring beast | 13,245 | 0 | 0 | 0 |  |
+| A vile beast | 12,526 | 0 | 0 | 0 |  |
+| Lost Souls | 8,981 to 11,994 | 0 | 0 | 0 |  |
+| A hideous beast | 11,271 | 0 | 0 | 0 |  |

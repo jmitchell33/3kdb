@@ -12,3 +12,18 @@
 - **Bots:** `physicslab`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Molecule | 15,563 | 0 | 0 | 1 |  |
+| An Atom | 7,988 to 8,147 | 0 | 0 | 0 |  |
+| An Electron | 3,917 to 4,238 | 0 | 0 | 0 |  |
+| A Neutron | 3,215 to 4,180 | 0 | 0 | 0 |  |
+| A Proton | 4,009 to 4,119 | 0 | 0 | 0 |  |
+| A Gluon | 2,084 to 2,264 | 0 | 0 | 0 |  |
+| An Up Quark | 789 to 869 | 0 | 0 | 0 |  |
+| A Down Quark | 769 to 845 | 0 | 0 | 0 |  |

@@ -11,3 +11,11 @@
 - **Bots:** `mortimer`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 720 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Lizard Man (mutated) | 13,050 to 14,549 | 240 | 240 | 0 | H&K USP9 Handgun, 9mm Hollow Point Clip |

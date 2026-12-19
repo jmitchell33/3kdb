@@ -11,3 +11,24 @@
 - **Bots:** `disneyworld`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,906 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Mickey Mouse | 27,055 | 561 | 561 | 0 |  |
+| Minnie Mouse | 26,535 | 624 | 624 | 0 |  |
+| Goofy | 26,482 | 19 | 19 | 0 |  |
+| The pirate captain | 11,080 | 751 | 751 | 0 |  |
+| A pirate with a peg leg | 3,682 | 156 | 156 | 0 |  |
+| A pirate with a hook | 387 to 2,955 | 162 | 189 | 0 | A Tome of 'Deep Delving', Volume I |
+| A swiss skier | 1,980 | 0 | 0 | 0 |  |
+| A german baker | 1,689 | 0 | 0 | 0 |  |
+| A swedish chef | 1,496 | 0 | 0 | 0 |  |
+| A rude tourist | 338 to 417 | 29 | 31 | 0 | A ticket |
+| A fat tourist | 389 | 43 | 43 | 0 | A ticket |
+| An angry tourist | 156 to 376 | 46 | 62 | 0 | A ticket |
+| A happy tourist | 327 | 43 | 43 | 0 | A ticket |
+| A loud tourist | 156 to 163 | 0 | 0 | 0 |  |

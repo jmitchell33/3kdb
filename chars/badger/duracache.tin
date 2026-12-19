@@ -2,8 +2,9 @@
 #NOP  DURANTALIST CACHE;
 #NOP -------------------------------------------------------------------;
 
-#NOP -- Durantalist in Serinth 2.0 (room 28312) robs kept items and bags, so before a bot walks into his room;
-#NOP -- everything but worn gear and the tome goes into the game's cache in the room west of him (28310).;
+#NOP -- Durantalist robs kept items and bags, in Serinth 2.0 (room 28312) and in Serinth 1.0 (room 28423), so before;
+#NOP -- a bot walks into his room everything but worn gear and the tome goes into the game's cache in the room west of;
+#NOP -- him (28310 in 2.0, 28421 in 1.0). The rooms around him are the same in both, .dc_rooms picks the right ones.;
 #NOP -- The steps are unkeep all, keep all equip, keep tome, then an inventory, and cache <item> for each unkept item.;
 #NOP -- An item the game won't let go of (You cannot drop that.) is saved in dc_nodrop and never tried again.;
 #NOP -- Everything you carry before the cache is yours and is cached. Anything that shows up later (junk from his;
@@ -13,20 +14,43 @@
 #NOP -- of each as were kept before, checks every item is back and runs bagcount, then the bot carries on.;
 #NOP -- Each item is kept by itself, never keep all, so junk from his corpse is left to your corpse actions.;
 #NOP -- Coins stay on you, his corpse gives them back.;
-#NOP -- A bot coming from the east (28313) walks through his room to the cache room first.;
+#NOP -- A bot coming from the east (28313 in 2.0, 28424 in 1.0) walks through his room to the cache room first.;
 #NOP -- It runs for any bot, from bot_step_hook in .botStep (common/bot/generic.tin).;
 #NOP -- By hand in the cache room: dcstore caches your items, dcback takes them all back out,;
 #NOP -- dccache shows what is cached (cache with no item lists it in the room), dcreset clears a stuck state.;
 
-#var dc_room 28310;
+#NOP -- The cache room, his room and the room east of him. A reread keeps them, items may be in the cache right then;
+#if {!&{dc_room} || !&{dc_mob_room} || !&{dc_east_room}} {
+    #var dc_room 28310;
+    #var dc_mob_room 28312;
+    #var dc_east_room 28313;
+};
+
+#NOP -- .dc_rooms <vnum>: near either Durantalist, use his three rooms. Nothing changes while items are in a cache.;
+#alias {.dc_rooms} {
+    #if {"$dc[state]" != "" || &dc[items][] > 0} {
+        #return;
+    };
+    #switch {"%1"} {
+        #case {"{28310|28312|28313}"} {
+            #var dc_room 28310;
+            #var dc_mob_room 28312;
+            #var dc_east_room 28313;
+        };
+        #case {"{28421|28423|28424}"} {
+            #var dc_room 28421;
+            #var dc_mob_room 28423;
+            #var dc_east_room 28424;
+        };
+    };
+};
+
 #NOP -- Numbers each inventory read (.dc_inv), so its end marker can't be taken for another one's;
 #var dc_inv_n 0;
 #NOP -- An inventory end marker that comes after its read already ended is only gagged;
 #action {^There is no reason to 'dc_iend%d' here.$} {
     #line gag;
 } {5};
-#var dc_mob_room 28312;
-#var dc_east_room 28313;
 #NOP -- The bot step hook: the Durantalist cache first, then a trip waiting for a Serinth town (heartbeat.tin);
 #var bot_step_hook {.badger_step};
 #alias {.badger_step} {
@@ -75,6 +99,7 @@
         #return;
     };
     #map get roomvnum dc_v;
+    .dc_rooms $dc_v;
     #var dc_st {$bot[steps][$bot[step]]};
     #NOP -- Something else let the bot go on while items go in or out of the cache: hold it again;
     #if {"$dc[state]" == "caching" || "$dc[state]" == "returning" || "$dc[state]" == "stuck" || "$dc[state]" == "glimpse"} {
@@ -1127,6 +1152,7 @@
 #NOP -- dccache: in the cache room the game's own list too (cache with no item);
 #alias {dccache} {
     #map get roomvnum dc_v;
+    .dc_rooms $dc_v;
     #if {"$dc_v" == "$dc_room"} {
         cache;
     };
@@ -1143,6 +1169,7 @@
 #NOP -- dcstore: cache your items here by hand, with no bot. Fight him yourself, then dcback;
 #alias {dcstore} {
     #map get roomvnum dc_v;
+    .dc_rooms $dc_v;
     #if {"$dc_v" != "$dc_room"} {
         .dc_echo {go to the cache room ($dc_room, west of Durantalist) first.};
         #return;
@@ -1157,6 +1184,7 @@
 
 #alias {dcback} {
     #map get roomvnum dc_v;
+    .dc_rooms $dc_v;
     #if {"$dc_v" != "$dc_room"} {
         .dc_echo {go to the cache room ($dc_room, west of Durantalist) first.};
         #return;

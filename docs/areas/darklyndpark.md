@@ -11,3 +11,13 @@
 - **Bots:** `darklyndpark`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A pack of feral dogs | 7,082 to 7,351 | 0 | 0 | 0 | Dog collar |
+| A pack of feral cats | 5,854 to 6,030 | 0 | 0 | 0 |  |
+| Feral dog | 3,136 to 3,603 | 0 | 0 | 0 | Dog collar |

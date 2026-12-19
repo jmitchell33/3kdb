@@ -11,3 +11,17 @@
 - **Bots:** `aquarium`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Great White Shark | 19,325 | 0 | 0 | 0 |  |
+| Queen Triggerfish | 9,336 to 10,920 | 0 | 0 | 0 |  |
+| A Green Moray Eel | 9,007 | 0 | 0 | 0 |  |
+| A Bull Shark | 8,432 | 0 | 0 | 0 | Glass ring |
+| A Sea Snake | 8,221 | 0 | 0 | 0 |  |
+| A Bottlenose Dolphin | 7,868 to 8,201 | 0 | 0 | 0 |  |
+| French Angelfish | 7,828 to 8,103 | 0 | 0 | 0 | scuba |

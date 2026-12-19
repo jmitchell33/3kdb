@@ -11,3 +11,11 @@
 - **Bots:** `colosseum`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,423 coins (with 7/7 fleecing) and 8 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Guard | 27,949 to 28,301 | 856 | 1,185 | 0 | short sword, platemail |

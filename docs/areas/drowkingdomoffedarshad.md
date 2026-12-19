@@ -11,3 +11,12 @@
 - **Bots:** `hell`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Drow Temple Guard | 27,105 to 28,093 | 0 | 0 | 0 | A ridged, black, adamantium Staff |
+| Strong Drow Warrior | 22,164 | 0 | 0 | 0 |  |

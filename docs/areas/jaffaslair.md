@@ -12,3 +12,13 @@
 - **Bots:** `jaffa`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Devolgue Demon | 26,476 | 0 | 0 | 0 |  |
+| Arch mage Jaffa | 19,570 | 0 | 0 | 0 | A Glistening Ruby, Jaffa's Staff of Lightning |
+| An Evil Minion | 11,442 to 11,477 | 0 | 0 | 0 | Minion Claws |

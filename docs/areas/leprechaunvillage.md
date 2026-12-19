@@ -12,3 +12,13 @@
 - **Bots:** `leprechaunvillage`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 530 coins (with 7/7 fleecing) and 14 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An adult leprechaun | 218 to 376 | 7 | 69 | 0 | little green boots, little green linen suit, little silver emerald ring, little green felt hat, little green linen cloak, A small shillelagh |
+| A leprechaun child | 92 | 39 | 84 | 0 | little green linen suit |
+| Child | 0 | 16 | 16 | 0 |  |

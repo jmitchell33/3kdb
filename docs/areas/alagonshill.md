@@ -11,3 +11,12 @@
 - **Bots:** `alagonshill`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 43 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A skeleton of a young boy | 19,869 | 43 | 43 | 0 | a tin whistle (enchanted) |
+| The ghost of a young girl | 3,794 | 0 | 0 | 0 |  |

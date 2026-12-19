@@ -14,3 +14,11 @@
 - **Bots:** `lostsubmarine`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Radiation Creature | 94,372 | 0 | 0 | 1 | A Radioactive Essence |

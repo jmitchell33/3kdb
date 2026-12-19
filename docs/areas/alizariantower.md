@@ -11,3 +11,12 @@
 - **Bots:** `alizarian`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Lesser Demon | 33,376 to 35,145 | 0 | 0 | 0 |  |
+| Planar Spirit | 16,864 to 18,044 | 0 | 0 | 0 |  |

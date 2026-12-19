@@ -11,3 +11,12 @@
 - **Bots:** `frostgiantlair`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 556 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Frost Giant Chief | 7,611 | 204 | 204 | 0 |  |
+| Frost giant | 6,078 to 6,481 | 176 | 237 | 0 | A spiked club |

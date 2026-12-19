@@ -13,3 +13,17 @@
 - **Bots:** `aviary`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,680 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Mintak guard | 57,681 | 1,200 | 1,200 | 1 |  |
+| A vorcelhawk | 38,076 | 0 | 0 | 0 |  |
+| A black swan | 3,928 | 0 | 0 | 0 |  |
+| A preening firebird | 3,093 | 0 | 0 | 0 |  |
+| A ruby-hued hummingbird | 2,728 to 3,060 | 0 | 0 | 0 |  |
+| Gesten, the Butler | 2,993 | 480 | 480 | 0 | A serving tray |
+| An exotic flamingo | 2,838 | 0 | 0 | 0 |  |

@@ -13,3 +13,11 @@
 - **Bots:** mousetrailscottage (in through the hole, trails, basement and attic, out by the violet flask)
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Slug | 14,726 to 15,572 | 0 | 0 | 0 |  |

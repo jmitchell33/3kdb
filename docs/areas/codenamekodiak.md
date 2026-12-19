@@ -10,3 +10,15 @@
 - **Bots:** `codenamekodiak`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Warhawk Assault Mech | 96,112 to 99,042 | 0 | 0 | 1 |  |
+| Executioner Assault Mech | 94,832 | 0 | 0 | 1 |  |
+| Timber wolf Assault Mech | 90,333 to 91,419 | 0 | 0 | 1 |  |
+| Mad dog Assault Mech | 87,294 to 88,745 | 0 | 0 | 2 |  |
+| Stormcrow Assault Mech | 68,527 to 68,943 | 0 | 0 | 1 |  |

@@ -12,3 +12,17 @@
 - **Bots:** `alienship`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 10,800 coins (with 7/7 fleecing) and 46 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Despian | 60,633 to 67,613 | 600 | 600 | 2 | A Laser Cartridge, A Laser Rifle |
+| Varant Aspian | 58,835 | 0 | 0 | 1 | Power Cloak (radiating), Power Ring (radiating) |
+| A Muton Man | 29,651 to 29,829 | 1,560 | 1,560 | 0 | A Laser Cartridge, Power Bar |
+| A Sectoid Leader | 22,627 to 23,525 | 0 | 0 | 0 | A Laser Rifle, A Laser Cartridge, Power Bar |
+| A Sectoid | 20,407 to 23,324 | 600 | 600 | 0 | A Laser Rifle, A Laser Cartridge, Power Bar |
+| A Floater | 20,775 to 21,234 | 600 | 600 | 0 | A Laser Rifle, A Laser Cartridge, Power Bar |
+| A Surgeon | 20,384 | 480 | 480 | 0 | A Scalpel |

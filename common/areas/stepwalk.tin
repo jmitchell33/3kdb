@@ -35,6 +35,7 @@
 #NOP --   Dragonball Z Korin's Tower: Piccolo stands in the way in until he is killed.;
 #NOP --   Askar's Aviary: the Mintak guard in the Reception Room steps in the way south until he is paid or killed.;
 #NOP --   Pandaemonium 1.0 and 2.0: the huge demon, Orus and the daemon guards block moves until killed.;
+#NOP --   Hellpit lies past the same huge demon, so it is in the Pandaemonium 1.0 zone.;
 #NOP --   Their sanctum's out exit lands in a random Inner Circle room, so the next step is picked from there.;
 #NOP --   The Simpsons and Simpsons 2.0: guards, monkeys, a bee, Radioactive Man and Smithers keep you in until killed.;
 #NOP --   The same goes for Skinner, the Lunchlady, the studio gatepost guards and Smithers at the manor.;
@@ -94,7 +95,7 @@
     {Sopem 1.0}{{area}{Serinth}{start}{26527}{names}{Foul smelling room|Dark corridor|A throne room|Dark room \(n\)|Crystal room|Pool room|Dungeon|Corridor \((n,s,w|n,s|n,w,e)\)|A strange room \(s\)}{out}{1}}
     {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad|Deep Mountain}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{all}{Deep Mountain}{out}{1}}
     {Askar's Aviary}{{area}{Askar's Aviary}{start}{24467}{names}{}{out}{0}}
-    {Pandaemonium}{{area}{Pandaemonium}{start}{29851}{names}{}{out}{1}{kill}{orus}}
+    {Pandaemonium}{{area}{Pandaemonium|Hellpit}{start}{29851}{names}{}{out}{1}{kill}{orus}}
     {Pandaemonium 2.0}{{area}{Pandaemonium 2.0}{start}{49569}{names}{}{out}{1}{kill}{orus}}
     {D.C. Megatech}{{area}{D.C. Megatech}{start}{1485}{names}{}{out}{1}{wait}{1}{noline}{An elevator}}
     {Bukken River}{{area}{Bukken Tunnels}{start}{25717}{names}{An underground river}{out}{1}}
@@ -139,6 +140,7 @@
 
 #alias {.swalk_stop} {
     #undelay {swalk};
+    #undelay {swalk_refind};
     #var swalk[state] idle;
     #var swalk[hold] 0;
     #var swalk[botstart] {};
@@ -190,6 +192,22 @@
 #alias {.swalk_unhold} {
     #var swalk[hold] 0;
     #var swalk[stepping] 0;
+};
+
+#NOP -- .swalk_refind: the walk lost track, so findhere-auto works out the room and the walk goes on from there.;
+#NOP -- It is tried once a minute at most, and a walk that loses track again before that stops.;
+#alias {.swalk_refind} {
+    #var swrf_bot {$swalk[botstart]};
+    #var swrf_target {$swalk[target]};
+    .swalk_stop;
+    #var swalk_refound 1;
+    #delay {swalk_refound} {#var swalk_refound 0} {60};
+    .swalk_echo {the exits here don't match the map, finding the right room.};
+    findhere-auto;
+    #delay {swalk_refind} {
+        #var swalk[botstart] {$swrf_bot};
+        .swalk_back {$swrf_target};
+    } {8};
 };
 
 #alias {.swalk_abort} {
@@ -495,6 +513,14 @@
         #return;
     };
     #if {!@swalk_map_ok{}} {
+        #if {!&{swalk_refound} || "$swalk_refound" != "1"} {
+            .swalk_refind;
+            #return;
+        };
+        #NOP -- The bot that was waiting on this walk goes to the end of the cycle, so it isn't lost.;
+        #if {"$swalk[botstart]" != "" && &{botcycle[]} > 0 && "$currentarea" != "" && "$botcycle[1]" != "$currentarea"} {
+            #list botcycle add {$currentarea};
+        };
         .swalk_abort {the exits here don't match the map, so it has lost track. Set the map to the right room first};
         #return;
     };

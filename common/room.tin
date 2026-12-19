@@ -287,19 +287,21 @@
     #if {&room[players][] > 0} {
         #var bkt_others 1;
     };
+    #NOP -- With bkt_num 1 nothing is counted, so the word comes back as it is. A #return here would give back nothing;
+    #var bkt_num 0;
     #if {"%1" == "%* {[0-9]+}"} {
-        #var result {%1};
-        #return;
+        #var bkt_num 1;
     };
     #foreach {$room[order][%*]} {bkt_line} {
-        #if {$bkt_hit} {
+        #if {$bkt_hit || $bkt_num} {
             #continue;
         };
         #NOP -- A stacked line (a number in braces at the end, like two hawks on one line) counts as that many monsters.;
         #NOP -- It is read here, outside the name match, because that match would turn the &1 below into its own word.;
         #var bkt_cnt 1;
         #regex {$bkt_line} {7B{[0-9]+}} {#var bkt_cnt &1};
-        #regexp {$bkt_line} {%i%1} {
+        #NOP -- Whole words only, or the al in Celestial Hawk would count as a monster called Al.;
+        #regexp {$bkt_line} {{(?i)\b%1\b}} {
             #math bkt_first {$bkt_n + 1};
             #math bkt_n {$bkt_n + $bkt_cnt};
             #var bkt_mine 0;
@@ -333,7 +335,7 @@
     #var bkt_listn 0;
     #if {&{summonList}} {
         #foreach {$summonList[%*]} {bkt_s} {
-            #regexp {$bkt_s} {%i%1} {
+            #regexp {$bkt_s} {{(?i)\b%1\b}} {
                 #math bkt_listn {$bkt_listn + 1};
             };
         };

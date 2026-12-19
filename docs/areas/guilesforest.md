@@ -11,3 +11,13 @@
 - **Bots:** `guilesforest`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,522 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Ugly orcish guard | 39,670 | 0 | 0 | 1 | Gnome Skin |
+| Orcish guard | 35,292 to 39,178 | 364 | 528 | 2 |  |
+| Huge orcish guard | 37,780 | 242 | 242 | 1 | Gnome Skull |

@@ -9,6 +9,30 @@
 #var am_door[code] {};
 #var am_door[retry] 0;
 #var am_door[tries] 0;
+#var am_door[held] 0;
+
+#NOP -- The warden's datapad, taken off the corpse and read before any corpse action bags it (corpse_trig in common/corpsetrig.tin).;
+#NOP -- Only while the antimammonist bot runs. It is kept until the doors open.;
+#alias {.av_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "antimammonist"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Door Warden%*"} {
+        #return;
+    };
+    #var am_door[held] 1;
+    get datapad from corpse;
+    keep datapad;
+    exa datapad;
+};
+
+#NOP -- Let go of the datapad once the doors are open, or when the bot ended (bot_release in common/bot/generic.tin).;
+#alias {.av_release} {
+    #if {$am_door[held]} {
+        #var am_door[held] 0;
+        unkeep datapad;
+    };
+};
 
 #alias {.am_door} {
     #if {"$am_door[code]" != ""} {
@@ -40,6 +64,7 @@
 #action {^rumble, the mighty door raises slowly into the rock face.} {
     #var am_door[tries] 0;
     #var am_door[retry] 0;
+    .av_release;
 } {2};
 
 #class {antimammonist_area} {close};

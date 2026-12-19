@@ -14,3 +14,18 @@
 - **Bots:** `pittsburgh`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,140 coins (with 7/7 fleecing) and 10 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Antibody | 45,483 to 46,881 | 0 | 0 | 1 |  |
+| A strange animated plant | 29,701 to 29,763 | 0 | 0 | 0 |  |
+| A pool of sludge | 29,141 | 0 | 0 | 0 |  |
+| A giant slug | 28,534 | 0 | 0 | 0 | A shredded scrap of newspaper |
+| A strange furry creature, with several oozing blisters on its face | 26,792 | 0 | 0 | 0 | A crumpled up piece of paper |
+| Al, a survivalist who continues to survive | 25,724 | 0 | 0 | 0 | An explosive ammo clip, A fragmentation grenade, A gyro-mount, A Glock Excel-IV Series Minigun |
+| Fred, A survivalist friend of Al's | 25,572 | 180 | 180 | 0 | An explosive ammo clip, 6-14K2 Integrated Combat Rifle |
+| Jeffrey Walters, the blur | 8,826 | 960 | 960 | 0 |  |

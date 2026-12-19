@@ -9,3 +9,16 @@
 - **Bots:** `encampment`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 9,585 coins (with 7/7 fleecing) and 13 items, and 100 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Champion of the western hill | 1,185,836 | 1,293 | 1,293 | 5 | Poison tipped spear |
+| Champion of the eastern hill | 1,024,027 | 1,298 | 1,298 | 3 |  |
+| A supreme combatant | 463,773 to 485,671 | 990 | 1,185 | 103 | Wooden shield, Iron axe |
+| Waight | 407,323 | 1,387 | 1,387 | 2 |  |
+| A powerful fighter | 343,181 | 664 | 664 | 2 | Wooden club |
+| A warrior in training | 186,231 to 193,169 | 328 | 381 | 2 | Iron sword |

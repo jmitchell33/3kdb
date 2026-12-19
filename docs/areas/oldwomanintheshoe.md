@@ -11,3 +11,15 @@
 - **Bots:** `oldwomanintheshoe`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Betsy | 349 | 0 | 0 | 0 | Betsy's Bubbles |
+| Johnny | 348 | 0 | 0 | 0 | A joke book |
+| Julie | 242 | 0 | 0 | 0 | Julie's Jump rope |
+| Jimmy | 227 | 0 | 0 | 0 | Jacks |
+| Susie | 211 | 0 | 0 | 0 | A pair of lace shoelaces |

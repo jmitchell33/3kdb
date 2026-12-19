@@ -45,16 +45,47 @@
 #NOP -- dream_trapdoor is the Dreamville palace: the button in the knothole of the dais slides it away from a trapdoor.;
 #NOP -- The megatech rides are the D.C. Megatech elevators. A call ride steps into the car, and when its doors are shut the button by the door calls it (modules/map/maphelper.tin). A lift ride is a floor button inside the car.;
 #NOP -- The tv rides find the roaming Chaos TV, the fridge rides the HUGE refrigerator, the erratio rides the Erratio Forest, the truck rides the Ice Cream Truck the pgs rides the greasy hamburger to PG's the hat rides the velvet witch hat to the Witch's Hat and the monkey rides the monkey doll to Monkeytown and the spooky rides the eighteenth hole flag to Spooky Pines and the kyoto rides the strange boy to Kyoto and the puddle rides the mud puddle to the Mud Puddle and the shoe rides the big red shoe to the Big Red Shoe and the sincity rides the chocolate cake to Sin City and the pyramid rides the Illuminati pyramid and the glass rides the magnifying glass to The Magic Fungus, see common/areas/chaos_tv.tin.;
+#NOP -- dream_trapdoor: the button is only there once you have searched the knothole.;
 #NOP -- dream_trapdoor: the trapdoor stays open for a while, and then the button does nothing, so an open one is gone through at once.;
 #NOP -- That waits until .ride is done, since .ride sets its timeout after boarding.;
 #alias {.dream_trap_board} {
     #if {"$room_short" == "%*(d,w)%*" || "$room_short" == "%*(w,d)%*"} {
         #delay {ride_arrived} {.ride_arrived} {0};
     } {
+        #send {search knothole};
         #send {push button};
     };
 };
 
+#NOP -- If the room was last read before the trapdoor opened, the button answers that it is already pushed, so go down then too.;
+#action {^The button is already too far recessed within the knothole for you to be$} {
+    #if {@ride_waiting{} && "$ride[name]" == "dream_trapdoor"} {
+        #delay {ride_arrived} {.ride_arrived} {0};
+    };
+};
+
+#NOP -- freezer_socket is the light socket in the Wandering Refrigerator, the way up to Da Freezer!.;
+#NOP -- Its lightbulb has to die first, so it is killed and the socket is tried again until you are in.;
+#alias {.freezer_board} {
+    #send {enter socket};
+};
+#action {^There is a lightbulb in the way, silly.$} {
+    #if {@ride_waiting{} && "$ride[name]" == "freezer_socket"} {
+        #if {!$incombat} {
+            kill @botKillTarget{lightbulb};
+        };
+        #delay {freezer_socket} {
+            #if {@ride_waiting{} && "$ride[name]" == "freezer_socket"} {
+                .freezer_board;
+            };
+        } {1.5};
+    } {
+        .mapStayed;
+    };
+};
+
+#NOP -- The pod rides are the holo pods of the Midway VR arcade, which take a few seconds to bring up their world. The Borg pod is instant.;
+#NOP -- The mos_flight rides are the YT-1300 transport between the Star Wars pod and Mos Eisley, about eight seconds each way.;
 #NOP -- wwf_ring: past the WWF Ring doors the police walk you into the ring by themselves, so the board only glances.;
 #NOP -- ch_bus_school and ch_bus_home are the Calvin and Hobbes school bus. Both say the same line when you get off.;
 #NOP -- lcts_gate_in and lcts_gate_out are the Last Chance Truck Stop gates, which take a few seconds to open both ways.;
@@ -105,6 +136,13 @@
     {midway}{{board}{board shuttle}{dock}{Shuttlecraft}{arrive}{The captain announces: Welcome to Midway Space Station.}{room}{8053}{out}{exit}{wait}{360}}
     {houston}{{board}{board shuttle}{dock}{Shuttlecraft}{arrive}{The captain announces: Welcome to Houston Transport Center.}{room}{381}{out}{exit}{wait}{360}}
     {starcraft_pod}{{board}{enter}{arrive}{You feel a slight lurch as the shuttle slows down}{room}{8208}{wait}{60}}
+    {pod_kodiak}{{board}{enter}{arrive}{You gaze about as the image solidifies}{room}{29418}{wait}{60}}
+    {pod_aliens}{{board}{enter}{arrive}{You gaze about as the image solidifies}{room}{29375}{wait}{60}}
+    {pod_galactica}{{board}{enter}{arrive}{You step to the center of the docking bay}{room}{29502}{wait}{60}}
+    {pod_dune}{{board}{enter}{arrive}{You smell the faint odor of the spice as}{room}{29157}{wait}{60}}
+    {pod_starwars}{{board}{enter}{arrive}{You step slightly closer to the craft}{room}{29129}{wait}{60}}
+    {mos_flight}{{board}{#send {n}}{arrive}{You disembark the Transport and head}{room}{29130}{wait}{60}}
+    {mos_flight_back}{{board}{#send {s}}{arrive}{You disembark the Transport and shake}{room}{29129}{wait}{60}}
     {rloft_coach}{{board}{say home}{arrive}{You warily step out onto the cold, damp ground.}{room}{20756}{wait}{150}}
     {rloft_coach_back}{{board}{say return}{arrive}{You then step out of the coach and find yourself back}{room}{4631}{wait}{150}}
     {rloft_cart_down}{{board}{enter cart}{arrive}{Slowly the mechanism grinds to a halt}{room}{34750}{wait}{60}}
@@ -136,10 +174,12 @@
     {tv4}{{board}{.tv_enter 4}{arrive}{You feel your matter being erased and redrawn less realistically}{room}{8227}{wait}{600}}
     {tv3}{{board}{.tv_enter 3}{arrive}{You feel your matter being erased and redrawn less realistically}{room}{29055}{wait}{600}}
     {fridge}{{board}{.fridge_enter}{arrive}{You open the huge refrigerator and step inside.}{room}{34388}{wait}{600}}
+    {freezer_socket}{{board}{.freezer_board}{arrive}{You stealthily ease your way into the socket.}{room}{47294}{wait}{60}}
     {fridge_out}{{board}{.tv_out leave}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
     {erratio}{{board}{.erratio_enter}{arrive}{You squeeze your way into the Erratio forest.}{room}{34133}{wait}{600}}
     {erratio_out}{{board}{.tv_out enter gap}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
     {alizarian_slow}{{board}{recite teleuteiu}{arrive}{Suddenly everything goes black.}{room}{23544}{wait}{60}}
+    {alizarian_rug}{{board}{search rug}{arrive}{Suddenly everything goes black.}{room}{1650}{wait}{60}}
     {alizarian_slope}{{board}{search slope}{arrive}{Forest Outside the Tower}{room}{23543}{wait}{60}}
     {alizarian_hill}{{board}{search slope}{arrive}{Bottom of the hill}{room}{30602}{wait}{60}}
     {truck}{{board}{.truck_enter}{arrive}{You enter the truck with one thing on your mind}{room}{25241}{wait}{600}}
@@ -182,10 +222,10 @@
     {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}}
     {vilanthia_swim_back}{{board}{swim}{arrive}{You struggle onto the sandy beach of the mainland}{room}{14086}{wait}{60}}
     {dream_trapdoor}{{board}{.dream_trap_board}{arrive}{Suddenly, the rear wall of the palace opens up}{room}{37146}{out}{d}{wait}{60}}
-    {megatech_call_16226}{{board}{#send {s};#send {look}}{arrive}{You are in the elevator.}{room}{16226}{wait}{300}}
-    {megatech_call_32683}{{board}{#send {s};#send {look}}{arrive}{You are in the elevator.}{room}{32683}{wait}{300}}
-    {megatech_call_32819}{{board}{#send {w};#send {look}}{arrive}{You are in the elevator.}{room}{32819}{wait}{300}}
-    {megatech_call_32820}{{board}{#send {w};#send {look}}{arrive}{You are in the elevator.}{room}{32820}{wait}{300}}
+    {megatech_call_16226}{{board}{#send {s};#send {look}}{arrive}{{An elevator|You are in the elevator.}}{room}{16226}{wait}{300}}
+    {megatech_call_32683}{{board}{#send {s};#send {look}}{arrive}{{An elevator|You are in the elevator.}}{room}{32683}{wait}{300}}
+    {megatech_call_32819}{{board}{#send {w};#send {look}}{arrive}{{An elevator|You are in the elevator.}}{room}{32819}{wait}{300}}
+    {megatech_call_32820}{{board}{#send {w};#send {look}}{arrive}{{An elevator|You are in the elevator.}}{room}{32820}{wait}{300}}
     {megatech_lift_32683}{{board}{#send {push button 50}}{arrive}{The elevator slows down and stops}{room}{32683}{wait}{120}}
     {megatech_lift_16226}{{board}{#send {push button 1}}{arrive}{The elevator slows down and stops}{room}{16226}{wait}{120}}
     {megatech_lift_32820}{{board}{#send {push button 100}}{arrive}{The elevator slows down and stops}{room}{32820}{wait}{120}}

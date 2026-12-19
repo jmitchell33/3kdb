@@ -13,3 +13,13 @@
 - **Bots:** `monkeytown`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 3 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A guard monkey | 5,495 to 6,457 | 0 | 0 | 0 | A monkey's wrench |
+| A townsmonkey | 5,041 to 5,967 | 0 | 0 | 0 |  |
+| King of the Monkeys | 5,953 | 0 | 0 | 0 | The monkey king's treasure |

@@ -12,3 +12,19 @@
 - **Bots:** `crystals1`, `crystals4`, `crystals-all`, `ants`, `pedes`, `big_pedes`, `swarms`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,448 coins (with 7/7 fleecing) and 3 items, and 200 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Scythius, Primordial Scorpion of Duality (glowing) | 1,265,528 | 0 | 0 | 26 |  |
+| Scorpanite (primal) | 528,499 to 533,341 | 1,724 | 1,893 | 1 | Razor of Scythius (enchanted) |
+| minerals pedelisk (gold) | 192,773 | 3,060 | 3,060 | 102 |  |
+| minerals pedelisk (silver) | 119,529 | 0 | 0 | 106 |  |
+| minerals pedelisk (copper) | 103,920 | 240 | 240 | 1 |  |
+| wasp (hellswarm) | 1,573 to 2,300 | 0 | 0 | 0 |  |
+| swarm | 1,562 to 2,148 | 0 | 0 | 4 |  |
+| hellwasp | 1,572 to 2,147 | 0 | 0 | 2 |  |
+| Hellswarm | 0 | 0 | 0 | 0 | Stinger of Toxylia (enchanted) |

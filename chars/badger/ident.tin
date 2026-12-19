@@ -269,6 +269,11 @@
         #if {"$bid[state]" == "sell" && &bsell_own[$bid_clean]} {
             #var bid_skip 2;
         };
+        #NOP -- The game doesn't find a quiver by "filled with 66 arrows", so that part is left off its name.;
+        #regex {$bid_clean} {{^(.+?) filled with \d+ .+$}} {
+            #var bid_clean {&2};
+            #var bid_w {@bid_word{$bid_clean}};
+        };
         #if {$bid_skip == 0 && &bid_known[$bid_clean]} {
             #var bid_skip 1;
             #math bid[skipped] {$bid[skipped] + $bid_q};
@@ -475,6 +480,16 @@
         #NOP -- Neither the name nor its last word was found, so the other copies of that name are skipped too;
         #if {"$bid[answer]" == "missing"} {
             #var {bid_nothing[$bid_todo[$bid[i]][name]]} {1};
+            #NOP -- It is still examined once for idata, by the part of its name before to, with or a quote.;
+            #if {"$ix_on" != "0" && !@ix_done{$bid_todo[$bid[i]][name]}} {
+                #var bid_target {$bid_todo[$bid[i]][name]};
+                #regex {$bid_target} {{^(.+?) (?:to|with|containing|for) .+$}} {
+                    #var bid_target {&2};
+                };
+                #var ix_src {$bid_todo[$bid[i]][name]};
+                .ix_examine {$bid_target} {.bid_ident_next};
+                #return;
+            };
         };
     };
     .bid_ident_next;

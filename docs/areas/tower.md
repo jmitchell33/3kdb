@@ -11,3 +11,13 @@
 - **Bots:** `grandsummoner`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 3 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The Grand Summoner | 70,938 | 0 | 0 | 1 | Robes of the Archmage |
+| Greater Demon | 60,302 | 0 | 0 | 1 | Sodalite ring, Topaz ring |
+| Minor Demon | 24,762 to 29,284 | 0 | 0 | 0 |  |

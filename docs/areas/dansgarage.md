@@ -11,3 +11,13 @@
 - **Bots:** `dansgarage`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 360 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Dan the Man (scary) | 1,848 | 180 | 180 | 0 |  |
+| Lisa, Dan's old lady | 390 | 120 | 120 | 0 |  |
+| Bunj the Road Warrior | 348 | 60 | 60 | 0 |  |

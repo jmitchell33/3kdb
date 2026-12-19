@@ -12,3 +12,11 @@
 - **Bots:** `towerofpaktor`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 720 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Glimlek | 8,193 | 720 | 720 | 0 | Peridot ring |

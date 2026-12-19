@@ -12,3 +12,12 @@
 - **Bots:** `museum`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A being of pure Fear darts from shadow to shadow | 29,350 | 0 | 0 | 0 | The Pure Essence of Fear |
+| A lost, scared, insane, and hungry adventurer | 4,258 | 0 | 0 | 0 |  |

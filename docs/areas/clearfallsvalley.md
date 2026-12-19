@@ -12,3 +12,14 @@
 - **Bots:** `clearfallsvalley`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A hungry fox | 6,625 to 6,953 | 0 | 0 | 0 |  |
+| a young boy | 4,262 | 0 | 0 | 0 |  |
+| An adult hen | 3,425 | 0 | 0 | 0 |  |
+| A young hen | 2,529 | 0 | 0 | 0 |  |

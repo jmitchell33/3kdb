@@ -12,3 +12,12 @@
 - **Bots:** `usedcarlot`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,664 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Sleazy Used Car Salesman | 5,269 to 8,338 | 768 | 780 | 0 |  |
+| Bad Credit Car Payment | 8,188 | 360 | 360 | 0 |  |

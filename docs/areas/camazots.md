@@ -13,3 +13,12 @@
 - **Bots:** `camazots`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 5,345 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Icodileies | 144,529 | 2,205 | 2,205 | 1 |  |
+| Demon Guard | 42,337 to 42,397 | 1,570 | 1,708 | 1 | Energy cell, Laser Sword, Camazot Armour |

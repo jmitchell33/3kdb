@@ -11,3 +11,12 @@
 - **Bots:** `kyoto`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A huge walking suit of armour | 42,293 | 0 | 0 | 1 | A bloody, obsidian broadsword (enchanted) |
+| A frightened cop | 25,677 | 0 | 0 | 0 | Small flute |

@@ -217,7 +217,9 @@
     #format map[height] {%d} {$draw[map][size] * $screen[height]};
 
     #NOP -- The room strip under the map has a line for each of the map_area, map_room, map_notes and map_cmds toggles that is on.;
-    #NOP -- It was two lines high before, so draw_room[extra] is how many more it has now. With all four off the strip goes.;
+    #NOP -- The map box has room for a strip of two lines, so draw_room[extra] is how many more or fewer it has.;
+    #NOP -- More lines take their rows from the map, so the box and the caption under it keep their size (draw_room[less] stays 0).;
+    #NOP -- Fewer lines make the box shorter by draw_room[less], which is below 0 then. With all four off the strip goes.;
     #var draw_room[lines] 0;
     #foreach {map_area;map_room;map_notes;map_cmds} {draw_room_tg} {
         #if {"$toggles[$draw_room_tg]" != "0"} {
@@ -231,6 +233,10 @@
         #var draw[room][active] off;
         #var draw_room[extra] 0;
     };
+    #var draw_room[less] 0;
+    #if {$draw_room[extra] < 0} {
+        #var draw_room[less] $draw_room[extra];
+    };
     #if {"$draw[map][active]" == "on" && !$draw[side][hidden]} {
         #if {$draw[map][istop]} {
             #var map[top] 2;
@@ -238,7 +244,7 @@
             #math map[top] {$chat[height] + 2};
         };
         #if {"$draw[room][active]" == "on"} {
-            #math map[bottom] {$map[top] + $map[height] + 2 + $draw_room[extra]};
+            #math map[bottom] {$map[top] + $map[height] + 2 + $draw_room[less]};
         } {
             #math map[bottom] {$map[top] + $map[height]};
         };
@@ -262,7 +268,7 @@
     #if {"$draw[map][active]" == "on" && "$draw[caption][active]" == "off" && !$draw[side][hidden] && $draw[map][istop]} {
         #math tmpMapLast {$screen[height] - $hpbar[height] - 2};
         #if {"$draw[room][active]" == "on"} {
-            #math tmpMapLast {$tmpMapLast - 1 - $draw_room[extra]};
+            #math tmpMapLast {$tmpMapLast - 1};
         };
         #if {$tmpMapLast > $map[bottom]} {
             #var map[bottom] $tmpMapLast;
@@ -743,7 +749,7 @@
     #NOP -- A short screen, or one just resized, can leave no room for the box. Skip it instead of a draw error;
     #screen get rows tmpCapRows;
     #math tmpCapLast {$tmpCapRows + $caption[bottom] + 1};
-    #if {$caption[top] + 2 > $tmpCapLast} {
+    #if {$caption[top] + 3 > $tmpCapLast} {
         #return;
     };
     #list caption_data clear;
@@ -816,6 +822,9 @@
                 };
             };
             #if $caption_toggle[$key][active] {
+                #NOP -- An item with nothing to say (a map without notes) takes no rows. The box has few, and what doesn't fit at;
+                #NOP -- the bottom is not drawn.;
+                #if {"$caption_toggle[$key][string]" == "{\s*}"} {#continue};
                 #NOP -- An item in the same group as the one above goes on the next line, others get a blank line first;
                 #if {$tmpFirst || ("$caption_toggle[$key][group]" != "" && "$caption_toggle[$key][group]" == "$tmpLastGroup")} {
                     #list caption_data add {$caption_toggle[$key][string]};
@@ -892,7 +901,11 @@
         #draw calign grid table $caption[top] $caption[left]+1 $caption[bottom] -1 $caption_data[];
     } {
 		#draw $theme[caption] calign jeweled filled line $caption[top]+1 $caption[left]+1 $caption[top]+1 -1 {$caption_title_string};
-        #draw calign talign blanked box $caption[top]+2 $caption[left]+1 $caption[bottom] -1 $caption_data[];
+        #NOP -- A tile and not a box, since a box keeps its first and last row for a border, and with a bot running and a bot;
+        #NOP -- cycle loaded every row is needed. The tile clears old text by itself. Wiping it first makes the caption blink.;
+        #NOP -- The row under the header stays empty.;
+        #draw tile $caption[top]+2 $caption[left]+1 $caption[top]+2 -1 {};
+        #draw calign talign tile $caption[top]+3 $caption[left]+1 $caption[bottom] -1 $caption_data[];
     };
 };
 
@@ -1027,7 +1040,9 @@
 #alias _caption_data_bot_cycle {
     #var bot_cycle_string {<cde>Bot Cycler:<088>};
 
-    #NOP -- Only 10 bots are named, from the one the cycle is on, and the rest are counted, so a long cycle keeps the line short;
+    #NOP -- The next bots are named, from the one the cycle is on, as long as they fit in about two lines. bcy;
+    #NOP -- counts the rest. A line that wraps past the bottom of the caption box is not drawn at all, so it has to stay short.;
+    #NOP -- Only the start of a description is used, up to its first bracket or colon.;
     #if {&{botcycle[]} > 0} {
         #var bcy_from 1;
         #if {&{cycle}} {
@@ -1035,24 +1050,24 @@
                 #var bcy_from $cycle;
             };
         };
-        #math bcy_to {$bcy_from + 9};
-        #if {$bcy_to > &botcycle[]} {
-            #var bcy_to &botcycle[];
-        };
-        #math bcy_shown {$bcy_to - $bcy_from + 1};
-        #loop $bcy_from $bcy_to index {
+        #var bcy_shown 0;
+        #var bcy_len 12;
+        #loop $bcy_from &botcycle[] index {
             #list botlist_alias find {$botcycle[$index]} {tmpIndex};
             #format bot_cycle_name {%n} {${botlist_desc[$tmpIndex]}};
-            #format strat_name {%n} {$index[name]};
-            #if {"$index" == "$bcy_from"} {
+            #replace bot_cycle_name {{ *[(:].*$}} {};
+            #format bot_cycle_name {%.24s} {$bot_cycle_name};
+            #format bcy_name_len {%L} {$bot_cycle_name};
+            #math bcy_len {$bcy_len + $bcy_name_len + 4};
+            #if {$bcy_shown > 0 && $bcy_len > 84} {
+                #break;
+            };
+            #if {$bcy_shown == 0} {
                 #cat bot_cycle_string { <afa>$bot_cycle_name<088>};
             } {
                 #cat bot_cycle_string { -> <afa>$bot_cycle_name<088>};
             };
-        };
-        #if {&botcycle[] > $bcy_shown} {
-            #math bcy_more {&botcycle[] - $bcy_shown};
-            #cat bot_cycle_string { <fac>and $bcy_more more<088>};
+            #math bcy_shown {$bcy_shown + 1};
         };
     } {
         #var bot_cycle_string {<cde>Bot Cycler: <fac>N/A<088>};

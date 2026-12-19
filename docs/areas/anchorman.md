@@ -15,3 +15,19 @@
 - **Bots:** `anchorman`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 30,465 coins (with 7/7 fleecing) and 1 item, and 900 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Veronica Corningstone | 1,516,162 | 3,060 | 3,060 | 104 |  |
+| Wes Mantooth | 1,353,361 | 5,985 | 5,985 | 104 |  |
+| Frank Vitchard | 1,349,045 | 3,060 | 3,060 | 104 |  |
+| Brick Tamland | 1,348,801 | 3,060 | 3,060 | 104 |  |
+| Brian Fantana | 1,345,136 | 3,060 | 3,060 | 103 | Sex Panther by Odeon |
+| Ed Harken | 1,326,903 | 3,060 | 3,060 | 103 |  |
+| Champ Kind | 1,318,897 | 3,060 | 3,060 | 104 |  |
+| Arturo Mendes | 1,289,524 | 3,060 | 3,060 | 104 |  |
+| Garth Holladay | 1,279,687 | 3,060 | 3,060 | 103 |  |

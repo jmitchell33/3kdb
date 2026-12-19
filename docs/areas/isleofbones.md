@@ -11,3 +11,12 @@
 - **Bots:** `isleofbones`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An Insane Skeleton | 14,850 | 0 | 0 | 0 | A Rusty Saber |
+| A Skeletal Guard | 9,131 to 10,426 | 0 | 0 | 0 | A Rusty Saber |

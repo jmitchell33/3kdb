@@ -10,3 +10,14 @@
 - **Bots:** `toddlerhouse`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 912 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Toy Monster | 17,085 | 312 | 312 | 0 | Wooden Alphabet Block |
+| Diaper Pail Monster | 16,915 | 0 | 0 | 0 | A Dirty Diaper |
+| Crayon Drawing Monster | 15,955 | 300 | 300 | 0 |  |
+| Dirty Clothes Monster | 14,786 | 300 | 300 | 0 |  |

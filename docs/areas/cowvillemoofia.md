@@ -10,3 +10,16 @@
 - **Note:** This area is located within CowVille. At least 1 room has not been located yet.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 10 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Mooleone, Don Mooleone | 66,524 | 0 | 0 | 1 | a pork chop and fork set, sharpened bull horns |
+| Billy the calf | 47,010 | 0 | 0 | 1 | a starched shirt, jeans with leather chaps |
+| Bobby the fillet | 34,016 | 0 | 0 | 0 | a shiny silver coin, a heavy, pimp chain (gleaming) |
+| Mickey the steak | 26,291 | 0 | 0 | 0 |  |
+| Mario the mince | 22,793 | 0 | 0 | 0 | a trench coat, a pair of steel-capped boots, a 'Just Moo It!' t-shirt (fake) |
+| Johnny the snitchzel | 22,603 | 0 | 0 | 0 | a pair of green tinted glasses |

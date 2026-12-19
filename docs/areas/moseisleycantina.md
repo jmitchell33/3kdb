@@ -11,3 +11,20 @@
 - **Bots:** `moseisleycantina`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,080 coins (with 7/7 fleecing) and 16 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The Bathroom Attendant | 2,882 to 3,675 | 240 | 240 | 0 |  |
+| A Shiny New Stormtrooper | 340 to 344 | 0 | 0 | 0 | Blast Helmet, Blast Shield, Stormtrooper Armour |
+| A Wookiee (furball) | 185 to 192 | 0 | 0 | 0 | Bowcaster |
+| Max Rebo | 100 | 180 | 180 | 0 |  |
+| A Rodian | 96 | 0 | 0 | 0 | Smugglers Gloves |
+| A Sullustan | 95 | 0 | 0 | 0 | Sporting Blaster |
+| A hammerhead Ithorian | 84 | 0 | 0 | 0 | Senate Amulet |
+| Sy Snootles | 80 | 180 | 180 | 0 |  |
+| A Human | 73 | 0 | 0 | 0 | Smugglers Boots |
+| A brown robed Jawa | 73 | 0 | 0 | 0 | Jawa Cloak |
