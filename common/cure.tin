@@ -1,0 +1,69 @@
+#class {cure} {kill};
+#class {cure} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- curenow: walks to the doctor of the Disease Control Center above the Pinnacle Hospital,;
+#NOP -- has him diagnose you, pays to cure whatever he finds and walks back to where you were.;
+#NOP -- The cure costs coins, he says how many when he diagnoses you.;
+#NOP ---------------------------------------------------------------------------;
+
+#var cure_room 11;
+#var cure_active 0;
+
+#alias {curenow} {
+    #map get roomvnum cure_back;
+    #var cure_active 1;
+    #var cure_tries 0;
+    #echo {<ffa>curenow:<088> walking to the doctor.};
+    .run_then {$cure_room} {.cure_diagnose};
+};
+
+#alias {.cure_diagnose} {
+    #if {!$cure_active} {#return};
+    #math cure_tries {$cure_tries + 1};
+    #NOP -- More than a few cures in a row means something is wrong, so it stops and walks back.;
+    #if {$cure_tries > 4} {
+        #echo {<faa>curenow:<088> still not cured after 4 tries, walking back.};
+        .cure_done;
+        #return;
+    };
+    #send {diagnose};
+    #NOP -- No answer from the doctor (he can be away) walks back after 15 seconds.;
+    #delay {cure_wait} {
+        #echo {<faa>curenow:<088> no answer from the doctor, walking back.};
+        .cure_done;
+    } {15};
+};
+
+#alias {.cure_done} {
+    #undelay {cure_wait};
+    #var cure_active 0;
+    #if {"$cure_back" != "" && "$cure_back" != "$cure_room"} {.run_to $cure_back};
+};
+
+#action {^The Doctor says: Hmm - you seem to be suffering from %*.$} {
+    #if {!$cure_active} {#return};
+    #undelay {cure_wait};
+    #format {cure_disease} {%l} {%1};
+    #echo {<ffa>curenow:<088> curing $cure_disease.};
+    #send {cure $cure_disease};
+    #delay {cure_wait} {
+        #echo {<faa>curenow:<088> the cure didn't go through (not enough coins?), walking back.};
+        .cure_done;
+    } {15};
+};
+
+#NOP -- After a cure it diagnoses again, in case there was more than one.;
+#action {^The Doctor says: That just cost you %d gold coins.$} {
+    #if {!$cure_active} {#return};
+    #undelay {cure_wait};
+    #delay {cure_next} {.cure_diagnose} {2};
+};
+
+#action {^The Doctor says: Congrats! You've got a clean bill of health.$} {
+    #if {!$cure_active} {#return};
+    #echo {<afa>curenow:<088> all cured, walking back.};
+    .cure_done;
+};
+
+#class {cure} {close};

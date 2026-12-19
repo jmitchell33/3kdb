@@ -1,0 +1,583 @@
+#NOP -- SERINTH WALK: the helpers both Serinth bots share.;
+#NOP -- serinth1.tin and serinth2.tin read this inside their bot class, after common/bot/generic.tin.;
+#NOP -- Their names start with s2 because the 2.0 bot had them first.;
+#NOP -- A bot file sets these before reading it: ser_tag (the start of its messages).;
+#NOP -- Also s2_vanishers (bosses that vanish in a fight and come back, a regex).;
+#NOP -- Also s2_doors (guarded doors with a second way in, or nothing) and s2_key_room (the room in front of Hurinteon's door).;
+#NOP -- It also gives .. and .stop their own versions, so it has to come after generic.tin.;
+
+#NOP -- .s2Ride <ride>: a ride on the walk (the travelers, the Sopem altar), see common/map/rides.tin.;
+#NOP -- The bot waits for it, then glances from wherever it put you.;
+#alias {.s2Ride} {
+    .pause;
+    #var bot[autopause] 1;
+    .ride %1;
+    #delay {s2_ride} {.s2RideWait 1} {2};
+};
+
+#alias {.s2RideWait} {
+    #if {"$ride[state]" == "wait" && %1 < 90} {
+        #math s2_n {%1 + 1};
+        #delay {s2_ride} {.s2RideWait $s2_n} {2};
+        #return;
+    };
+    #if {"$bot[autopause]" == "1"} {
+        ..;
+    };
+};
+
+#NOP -- .s2Wait <command>: a step that takes you on after a while without a room of its own (relax, vortex);
+#alias {.s2Wait} {
+    .pause;
+    #var bot[autopause] 1;
+    %1;
+    #delay {s2_wait} {#if {"$bot[autopause]" == "1"} {..}} {5};
+};
+
+#NOP -- .s2Field <dir>: the energy field in the elven tower bounces you back now and then.;
+#NOP -- So the move is sent again, a second apart, until you are through (50 tries).;
+#alias {.s2Field} {
+    .pause;
+    #var bot[autopause] 1;
+    #var s2_fdir {%1};
+    #var s2_ftries 0;
+    #map get roomvnum s2_ffrom;
+    #class {s2_field} {kill};
+    #class {s2_field} {open};
+    #action {^You bounce off the energy field} {
+        #map goto {$s2_ffrom};
+        #delay {s2_field} {.s2FieldTry} {1};
+    } {2};
+    #action {^You somehow make it through the field} {
+        #class {s2_field} {kill};
+        #undelay {s2_field};
+        #if {"$bot[autopause]" == "1"} {
+            #delay {s2_field} {..} {1};
+        };
+    } {2};
+    #class {s2_field} {close};
+    .s2FieldTry;
+};
+
+#alias {.s2FieldTry} {
+    #math s2_ftries {$s2_ftries + 1};
+    #if {$s2_ftries > 50} {
+        #class {s2_field} {kill};
+        #echo {<fab>$ser_tag: still bounced off the field after 50 tries, the bot is paused. Go $s2_fdir yourself, then .. once you are through.<088>};
+        #var bot[autopause] 0;
+        #return;
+    };
+    $s2_fdir;
+};
+
+#NOP -- Bosses that vanish in a fight and come back: hold the bot in the room while one is gone.;
+#NOP -- That way it doesn't walk on while the room looks empty.;
+#NOP -- It is seen from the fight itself: a fight with one of them that ended without its death.;
+#NOP -- No line actions are used, since a character file may already act on the vanish lines.;
+#NOP -- Byrontic throws you somewhere on Dragon Isle, and common/areas/serinth.tin calls .lucFlung.;
+#NOP -- The bot then walks back to the room he threw you from and fights on.;
+#var s2_foe {};
+#var s2_fling_wait 0;
+#var s2_fling_on 0;
+#var s2_blocks 0;
+#ticker {s2_vanish} {
+    .s2LootBack;
+    #if {$incombat} {
+        #var s2_foe {};
+        #regex {$enemy[name]} {^{$s2_vanishers}} {
+            #var s2_foe {&1};
+        };
+    };
+    #elseif {"$s2_foe" != ""} {
+        #var s2_dead 0;
+        #regex {$deathReport[mob_killed]} {^$s2_foe} {
+            #var s2_dead 1;
+        };
+        #if {!$s2_dead} {
+            .s2Hold $s2_foe;
+        };
+        #var s2_foe {};
+    };
+} {2};
+
+#NOP -- .s2Hold <name>: pause, look every 6 seconds, fight it again when it is back, walk on after 2 minutes;
+#alias {.s2Hold} {
+    #if {"$bot[paused]" == "1" && "$bot[autopause]" != "1"} {
+        #return;
+    };
+    .pause;
+    #var bot[autopause] 1;
+    #var s2_hold {%1};
+    #var s2_hold_n 0;
+    #delay {s2_hold} {.s2HoldLook} {6};
+};
+
+#alias {.s2HoldLook} {
+    #if {"$bot[autopause]" != "1"} {
+        #return;
+    };
+    #math s2_hold_n {$s2_hold_n + 1};
+    #var s2_hold_seen 0;
+    #foreach {$room[mobs][%*]} {s2_m} {
+        #regexp {$s2_m[name]} {^$s2_hold} {
+            #var s2_hold_seen 1;
+        };
+    };
+    #if {$incombat || $s2_hold_seen || $s2_hold_n > 20} {
+        #NOP -- Back, or gone for good: carry on, the room line starts the fight again;
+        ..;
+        #return;
+    };
+    #send {glance};
+    #delay {s2_hold} {.s2HoldLook} {6};
+};
+
+#NOP -- .s2NoTrip <1|0>: marks the parts of the walk you can't walk out of (Sopem, the tower past the energy field).;
+#NOP -- s2_notrip is 1 there, so a character's trips (donating, selling) wait until the walk is out again.;
+#var s2_notrip 0;
+#alias {.s2NoTrip} {
+    #var s2_notrip {%1};
+    glance;
+};
+
+#NOP -- .s2Blocked <mob>: mapUndo (modules/map/maphelper.tin) calls this, as bot[on_block], when a move was blocked by that mob (.map_block).;
+#NOP -- The step is already taken back. Kill it, then walk on once it's gone.;
+#var bot[on_block] {.s2Blocked};
+
+#NOP -- The bot's kill goes through .s2Kill.;
+#NOP -- With more than one Byrontic here, the one an examine shows carrying the Amulet goes first (.lucPick, common/areas/lucanus.tin).;
+#NOP -- Every other kill is as usual.;
+#var bot[kill_via] {.s2Kill};
+#alias {.s2Kill} {
+    #if {"%1" == "byrontic"} {
+        .lucPick {byrontic} {.s2KillSend};
+        #return;
+    };
+    .s2KillSend {%1};
+};
+
+#alias {.s2KillSend} {
+    #if {$mob_kill_action} {
+        mka %1;
+    } {
+        kill %1;
+    };
+};
+#alias {.s2Blocked} {
+    #if {"$bot[paused]" == "1" && "$bot[autopause]" != "1"} {
+        #return;
+    };
+    #var s2_blocker {%1};
+    #math s2_blocks {$s2_blocks + 1};
+    #if {$s2_blocks > 15} {
+        #echo {<fab>$ser_tag: $s2_blocker still blocks the way after 15 tries, the bot is paused. Kill it, then ..<088>};
+        #var s2_blocks 0;
+        #var bot[autopause] 0;
+        #undelay {s2_block};
+        #return;
+    };
+    .pause;
+    #var bot[autopause] 1;
+    #if {"$s2_door[state]" != ""} {
+        #NOP -- The other door's walk (.s2DoorTick) handles its own blocks;
+        #return;
+    };
+    #map get roomvnum s2_bv;
+    #if {$bot[playercheck] && $bot[foundplayer] && "$s2_doors[$s2_bv]" != ""} {
+        #NOP -- A door with a second way in (the Keyloncia castle): go round to the other one;
+        .s2DoorStart $s2_bv;
+        #return;
+    };
+    #if {$bot[playercheck] && $bot[foundplayer]} {
+        #NOP -- A player was in this room first, so the blocker is theirs.;
+        #NOP -- A side trip into a dead end and straight back (south into Satarus' treasure room, then north) is skipped.;
+        #NOP -- The walk goes on.;
+        #math s2_bnext {$bot[step] + 1};
+        #if {"@oppositeDir{$bot[steps][$bot[step]]}" != "" && "@oppositeDir{$bot[steps][$bot[step]]}" == "$bot[steps][$s2_bnext]"} {
+            #echo {<fab>$ser_tag: $s2_blocker blocks a side room and a player was here first, skipping it.<088>};
+            #math bot[step] {$bot[step] + 2};
+            #var s2_blocks 0;
+            #delay {s2_block} {.s2BlockWait} {1};
+            #return;
+        };
+        #NOP -- Anything else: help kill the blocker so the way opens sooner, with corpse actions off (.s2Assist);
+        .s2Assist;
+        #return;
+    };
+    #echo {<fab>$ser_tag: $s2_blocker blocks the way, fighting it.<088>};
+    #regex {$s2_blocker} {{\S+}$} {
+        #var s2_bkw {&1};
+    };
+    #if {!$incombat} {
+        kill @botKillTarget{$s2_bkw};
+    };
+    #delay {s2_block} {.s2BlockWait} {3};
+};
+
+#NOP -- Guarded doors with a second way in.;
+#NOP -- door: the room outside the door the walk uses. alt: the room outside the other door.;
+#NOP -- in: what goes through a door. inside: the room the walk is in after its own door.;
+#NOP -- With a player at the walk's door the bot goes round and in by the other one, then walks inside to where the route goes on.;
+#NOP -- A player at both doors skips the part behind them, up to its leave.;
+#var s2_door {{state}{}};
+
+#alias {.s2DoorStart} {
+    #var s2_door {{state}{walk}{door}{%1}{n}{0}{resume}{0}{skip}{0}{look}{0}};
+    #math s2_door[resume] {$bot[step] + 1};
+    #NOP -- The part behind the door ends at its first leave;
+    #loop $s2_door[resume] &bot[steps][] s2_di {
+        #if {"$s2_door[skip]" == "0" && "$bot[steps][$s2_di]" == "leave"} {
+            #math s2_door[skip] {$s2_di + 1};
+        };
+    };
+    #echo {<fab>$ser_tag: a player is at this door first, going round to the other one.<088>};
+    #undelay {s2_block};
+    .run_to $s2_doors[%1][alt];
+    #delay {s2_door} {.s2DoorTick} {3};
+};
+
+#alias {.s2DoorTick} {
+    #if {"$s2_door[state]" == ""} {
+        #return;
+    };
+    #math s2_door[n] {$s2_door[n] + 1};
+    #if {$s2_door[n] > 60} {
+        #echo {<fab>$ser_tag: couldn't get in by the other door, the bot is paused. Walk on, then ..<088>};
+        #var s2_door {{state}{}};
+        #var bot[autopause] 0;
+        #return;
+    };
+    #map get roomvnum s2_dv;
+    #var s2_dd {$s2_door[door]};
+    #if {"$s2_door[state]" == "walk"} {
+        #if {"$s2_dv" == "$s2_doors[$s2_dd][alt]"} {
+            #var s2_door[state] alt;
+            #send {glance};
+        };
+    };
+    #elseif {"$s2_door[state]" == "alt"} {
+        #if {$incombat} {
+            #NOP -- Fighting its guards, so look again once the fight is over;
+            #var s2_door[look] 0;
+        };
+        #elseif {"$s2_door[look]" != "1"} {
+            #NOP -- A fresh look first, the room's mob list is from before the fight;
+            #var s2_door[look] 1;
+            #send {glance};
+        };
+        #elseif {"$s2_dv" != "$s2_doors[$s2_dd][alt]"} {
+            #NOP -- In: walk inside to where the route goes on;
+            #var s2_door[state] inside;
+            .run_to $s2_doors[$s2_dd][inside];
+        };
+        #elseif {$bot[foundplayer]} {
+            #NOP -- A player at this door too: skip the part behind them;
+            #echo {<fab>$ser_tag: a player is at the other door too, skipping the castle.<088>};
+            #var s2_door[state] skip;
+            .run_to $s2_dd;
+        };
+        #else {
+            #var s2_dg 0;
+            #foreach {$room[mobs][%*]} {s2_dm} {
+                #regexp {$s2_dm[name]} {^Castle guard} {
+                    #var s2_dg 1;
+                };
+            };
+            #if {$s2_dg} {
+                #var s2_door[look] 0;
+                kill @botKillTarget{guard};
+            } {
+                $s2_doors[$s2_dd][in];
+            };
+        };
+    };
+    #elseif {"$s2_door[state]" == "inside"} {
+        #if {"$s2_dv" == "$s2_doors[$s2_dd][inside]"} {
+            #var bot[step] $s2_door[resume];
+            .s2DoorDone;
+            #return;
+        };
+    };
+    #elseif {"$s2_door[state]" == "skip"} {
+        #if {"$s2_dv" == "$s2_dd"} {
+            #var bot[step] $s2_door[skip];
+            .s2DoorDone;
+            #return;
+        };
+    };
+    #delay {s2_door} {.s2DoorTick} {3};
+};
+
+#alias {.s2DoorDone} {
+    #var s2_door {{state}{}};
+    #var s2_blocks 0;
+    #var bot[autopause] 0;
+    .unpause;
+    .bot;
+};
+
+#NOP -- .s2Assist: a player's blocker stops the walk. Help kill it with corpse actions off in this room.;
+#NOP -- s2_back keeps the corpse_trig setting and the room it was turned off in.;
+#var s2_back {{state}{}{room}{}{ct}{}};
+#alias {.s2Assist} {
+    #undelay {s2_block};
+    #var s2_back[state] assist;
+    #echo {<fab>$ser_tag: $s2_blocker blocks the way and a player was here first, helping kill it. Corpse actions stay off in this room.<088>};
+    #if {"$s2_back[ct]" == ""} {
+        #var s2_back[ct] {$corpsetrigStatus};
+        #var corpsetrigStatus 0;
+    };
+    #map get roomvnum s2_back[room];
+    #regex {$s2_blocker} {{\S+}$} {
+        #var s2_bkw {&1};
+    };
+    kill @botKillTarget{$s2_bkw};
+    #delay {s2_block} {.s2BlockWait} {3};
+};
+
+#NOP -- Corpse actions back as they were once you are out of the room they were off in (the s2_vanish ticker);
+#alias {.s2LootBack} {
+    #if {"$s2_back[ct]" == ""} {
+        #return;
+    };
+    #map get roomvnum s2_lbv;
+    #if {"$s2_lbv" != "$s2_back[room]"} {
+        #var corpsetrigStatus {$s2_back[ct]};
+        #var s2_back {{state}{}{room}{}{ct}{}};
+    };
+};
+
+#NOP -- Out of the fight: try the move again. Blocked again calls .s2Blocked, which fights the next one;
+#alias {.s2BlockWait} {
+    #if {"$bot[autopause]" != "1"} {
+        #return;
+    };
+    #if {$incombat} {
+        #delay {s2_block} {.s2BlockWait} {2};
+        #return;
+    };
+    #if {"$s2_back[state]" == "assist"} {
+        #var s2_back[state] {};
+    };
+    #NOP -- .bot, not .., so a corpse action handing the bot back at the same time can't glance twice.;
+    #NOP -- Two room lines would put the walk a step ahead.;
+    #var bot[autopause] 0;
+    .unpause;
+    .bot;
+    #delay {s2_block_reset} {#var s2_blocks 0} {60};
+};
+
+#NOP -- Walk back to the room the throw came from (byrontic_from, common/areas/serinth.tin), not always his lair.;
+#NOP -- Byrontics moved out of the lair (a pile of them in the inner cave south of it) are fought where they are.;
+#NOP -- Once back there the bot's own walk carries on from that room.;
+#alias {.lucFlung} {
+    #var s2_fling_n 0;
+    #var s2_fling_to 28386;
+    #if {"$byrontic_from" != ""} {
+        #var s2_fling_to $byrontic_from;
+    };
+    #if {"$s2_fling_on" == "1"} {
+        #NOP -- Thrown again while walking back: the same walk carries on, from the start of its count;
+        #var s2_fling_n 0;
+        #return;
+    };
+    #if {"$bot_rest" == "1"} {
+        #NOP -- Your own rest holds the bot (bot_rest, see .s2FlingBack): rest where you landed, then walk back;
+        #var bot[autopause] 2;
+        #var s2_fling_on 1;
+        #echo {<fab>$ser_tag: thrown by Byrontic. Walking back to the room he threw you from once the regen is done.<088>};
+        #delay {s2_fling} {.s2FlingBack} {3};
+        #return;
+    };
+    #if {"$bot[paused]" == "1" && "$bot[autopause]" != "1"} {
+        #NOP -- You paused the bot: it stays where you landed, .. walks back first;
+        #var s2_fling_wait 1;
+        #echo {<fab>$ser_tag: thrown by Byrontic. The bot is paused, .. walks back to the room he threw you from.<088>};
+        #return;
+    };
+    .pause;
+    #NOP -- autopause 2: held for the walk back, which no regen or guild resume starts again;
+    #var bot[autopause] 2;
+    #var s2_fling_on 1;
+    #echo {<fab>$ser_tag: thrown by Byrontic, walking back to the room he threw you from.<088>};
+    #delay {s2_fling} {.s2FlingBack} {3};
+};
+
+
+#NOP -- s2_fling_on stays 1 until the walk is back, so a fight or a rest on the way only holds the walk.;
+#NOP -- Neither counts towards giving up.;
+#NOP -- A rest is the guild's SP or MC pause (bot_toggle) or bot_rest.;
+#NOP -- A character's own files set bot_rest to 1 while their regen or shelter holds the bot.;
+#alias {.s2FlingBack} {
+    #if {"$s2_fling_on" != "1"} {
+        #return;
+    };
+    #map get roomvnum s2_fv;
+    #if {"$s2_fv" == "$s2_fling_to" && "$bot_rest" != "1"} {
+        #var s2_fling_on 0;
+        #var bot[autopause] 1;
+        ..;
+        #return;
+    };
+    #if {$incombat || "$bot_rest" == "1" || "$bot_toggle" == "1"} {
+        #delay {s2_fling} {.s2FlingBack} {3};
+        #return;
+    };
+    #math s2_fling_n {$s2_fling_n + 1};
+    #if {$s2_fling_n == 2 && "$byrontic_found" != "1"} {
+        findhere;
+    };
+    #if {$s2_fling_n == 3 || $s2_fling_n == 15} {
+        .run_to $s2_fling_to;
+    };
+    #if {$s2_fling_n > 30} {
+        #echo {<fab>$ser_tag: not back where Byrontic threw you from, the bot is paused. Walk there, then ..<088>};
+        #var s2_fling_on 0;
+        #var bot[autopause] 0;
+        #return;
+    };
+    #delay {s2_fling} {.s2FlingBack} {3};
+};
+
+
+#NOP -- generic.tin's .., plus the walk back from a throw that came while you had the bot paused;
+#alias {..} {
+    #if {"$s2_fling_on" == "1"} {
+        #NOP -- The walk back after a throw starts the bot itself once it is there;
+        #echo {<fab>$ser_tag: still walking back to the room Byrontic threw you from, the bot goes on from there.<088>};
+        #return;
+    };
+    #if {"$s2_fling_wait" == "1"} {
+        #var s2_fling_wait 0;
+        #var bot[autopause] 2;
+        #var s2_fling_on 1;
+        #echo {<fab>$ser_tag: walking back to the room Byrontic threw you from.<088>};
+        #delay {s2_fling} {.s2FlingBack} {1};
+        #return;
+    };
+    .unpause;
+    glance;
+};
+
+#NOP -- generic.tin's .stop, plus this bot's own waits. Keep it in step with .stop there;
+#alias {.stop} {
+    #undelay {s2_ride};
+    #undelay {s2_wait};
+    #undelay {s2_field};
+    #undelay {s2_hold};
+    #undelay {s2_fling};
+    #var s2_notrip 0;
+    #var s2_fling_on 0;
+    #undelay {s2_fling};
+    #undelay {s2_door};
+    #var s2_door {{state}{}};
+    #undelay {s2_block};
+    #if {"$s2_back[ct]" != ""} {
+        #var corpsetrigStatus {$s2_back[ct]};
+    };
+    #var s2_back {{state}{}{room}{}{ct}{}};
+    #class {s2_field} {kill};
+    #if {&{bot}} {
+        .backupBot;
+    };
+    #undelay {bot_kick};
+    #undelay {bot_restart};
+    #undelay {bot_resume};
+    #undelay {bot_loop};
+    #undelay {bot_finish};
+    #undelay {bot_start};
+    #if {&{sewin} && "$sewin[state]" != "idle"} {
+        sewers-in stop;
+    };
+    #unvar bot;
+    #unalias {..};
+    #class {bot} {kill};
+    #echo {Bot killed.};
+    #if {"$draw[status][active]" == "on"} {
+        #delay {bot_caption} {_caption_data_bot} {2};
+    };
+};
+
+#NOP -- Where the walk is, for .s2ResumeStart (common/areas/serinth.tin).;
+#NOP -- Saved only between moves and outside the parts a walk can't get back into (Sopem, the tower past the energy field).;
+#NOP -- So the saved step is always the next one to take from the saved room.;
+#ticker {s2_save} {
+    #if {"$bot[active]" != "1" || "$bot[paused]" == "1" || "$s2_notrip" == "1"} {
+        #return;
+    };
+    #if {"$bot[move_sent]" != "" && "$bot[move_sent]" != "0"} {
+        #return;
+    };
+    #if {"$s2_door[state]" != "" || "$s2_back[state]" != "" || "$ride[state]" == "wait"} {
+        #return;
+    };
+    #map get roomarea s2_sa;
+    #var s2_sin 0;
+    #regex {$s2_sa} {^{$s2_resume_area[$bot[alias]]}$} {
+        #var s2_sin 1;
+    };
+    #if {!$s2_sin} {
+        #return;
+    };
+    #map get roomvnum s2_sv;
+    #var my[$bot[alias]] {{step}{$bot[step]}{vnum}{$s2_sv}};
+} {3};
+
+#NOP -- A start inside the area carries on from the saved step;
+#if {&{s2_resume_step} && $s2_resume_step > 0} {
+    #var bot[step] $s2_resume_step;
+    #var s2_resume_step 0;
+};
+
+#NOP -- Hurinteon's door needs his key, which is under the loose board a floor below.;
+#NOP -- It is only fetched when the door says you don't have it: down, search boards, keep the key, back up, and the bot tries again.;
+#NOP -- With no key there either, the door step and the step back out of the workroom are skipped.;
+#NOP -- The bot file sets s2_key_room, the room in front of the door.;
+#action {^You pry up the loose board and find a key!} {
+    #if {"$bot[active]" == "1" && ("$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2")} {
+        keep silver key;
+        #NOP -- The key is let go when the bot ends.;
+        #var bot_release {unkeep silver key};
+    };
+} {5};
+
+#NOP -- unlock and open both say it, so it runs once. The closed door line steps back one after this;
+#action {^You do not have the proper key.$} {
+    #if {"$bot[active]" != "1" || ("$bot[alias]" != "serinth" && "$bot[alias]" != "serinth2")} {
+        #return;
+    };
+    #map get roomvnum s2_key_vnum;
+    #if {"$s2_key_vnum" != "$s2_key_room" || &{s2_key_skip}} {
+        #return;
+    };
+    #var s2_key_skip 1;
+    #delay {s2_key_skip} {#unvar s2_key_skip} {3};
+    #if {"$s2_key_tried" == "1"} {
+        #var s2_key_tried 0;
+        #math bot[step] {$bot[step] + 2};
+        #echo {<fab>$ser_tag: no key for Hurinteon's door, skipping his workroom.<088>};
+        #return;
+    };
+    #var s2_key_tried 1;
+    #echo {<fab>$ser_tag: no key for Hurinteon's door, getting it from the loose board below.<088>};
+    #delay {s2_key} {.s2KeyFetch} {2};
+} {5};
+
+#action {^With a turn of the key, the door unlocks.$} {
+    #var s2_key_tried 0;
+} {5};
+
+#alias {.s2KeyFetch} {
+    .pause;
+    #var bot[autopause] 1;
+    d;
+    search boards;
+    #delay {s2_key} {
+        u;
+        #delay {s2_key} {
+            #var bot[autopause] 1;
+            .unpause;
+            glance;
+        } {2};
+    } {3};
+};

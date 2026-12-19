@@ -292,6 +292,14 @@
     #NOP -- each item that doesn't fit, once per bag. gypsyid.tin's bags full count still sees them;
     #gag {^%* is too heavy for %*.$};
     #gag {^You can't put a lit Orb of Light in something!$};
+    #NOP -- put all tries every item in every bag. These are the ones that never go in: kept or worn things, a bag;
+    #NOP -- with things in it, the lit torch, and what is too big for the cloud. Only while bag1 runs.;
+    #gag {^You can't put that into anything!$};
+    #gag {^You can't when there are things in the bag.$};
+    #gag {^You can't put a lit torch in something!$};
+    #gag {^That doesn't fit in the cloud!$};
+    #NOP -- cans of food never go in a container, once per can per bag, they are sold at the shop instead;
+    #gag {^You can't put the can into a container.$};
     #gag {^The food would spoil if stored too long.$};
     #gag {^There are no bag %* here!$};
     #NOP -- a corpse you carry, once per bag, the bags never take one;
@@ -365,10 +373,6 @@
     #if {&{bid} && "$bid[state]" == "sell"} {
         #return;
     };
-    #NOP -- A thief's scan took the keeps off (thief_hold, common/actions.tin), so no bagging until it is dead;
-    #if {&{kg_hold} || &{thief_hold}} {
-        #return;
-    };
     #NOP -- no bags (bagcount 0 or unset): #loop 0 1 would put all in bag 0 and bag 1, so do nothing;
     #format tmpBagCount {%d} $bagcount;
     #if {$tmpBagCount < 1} {
@@ -380,23 +384,129 @@
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
     #loop $tmpBagCount @bag_first{} tmpBag {
-        put all in bag $tmpBag;
+        put all in @bagId{$tmpBag};
     };
     #NOP -- the "You put" line clears bagsFull and bag1_active in gypsyid.tin, one action per line;
+    #NOP -- Typed by hand (not from the corpse actions): say so when nothing went into a bag.;
+    #NOP -- A too heavy for line (gypsyid.tin sets bag1_heavy) means the bags are full, none means nothing could go in.;
+    #var bag1_heavy 0;
+    #if {"$corpseTrigRunning" != "1"} {
+        #delay {bag1_none} {
+            #if {"$bag1_active" == "1"} {
+                #if {"$bag1_heavy" == "1"} {
+                    #echo {<ceb>bag1:<088> your bags are full, nothing more fits in them.};
+                } {
+                    #echo {<ceb>bag1:<088> nothing to bag.};
+                };
+            };
+        } {3};
+    };
 };
 
-#NOP -- bagget <item>: get <item> out of every bag (bagset count) and keep it, so the bag1 corpsetrig doesn't;
-#NOP -- put it back after the next kill. A bag without one just says so. unkeep <item> to let it go again;
+#NOP -- bagget <item>: get <item> out of every bag (bagset count, the satchel and the cloud) and the deep pocket, then keep it.;
+#NOP -- Kept, the bag1 corpsetrig doesn't put it back after the next kill. unkeep <item> lets it go again.;
 #alias {bagget} {
     #if {"%0" == ""} {
         #echo {<faa>Usage: bagget <item>, e.g. bagget silver flask<088>};
         #return;
     };
+    #NOP -- The bags that don't have it answer one line each, those are hidden while it looks.;
+    #NOP -- If none has it, one line says so in their place.;
+    #var bg_got 0;
+    #class {bagget_gag} {kill};
+    #class {bagget_gag} {open};
+    #action {{^(?:There is no .+ in .+|There is no such thing in the cloud)\.$}} {
+        #line gag;
+    } {1};
+    #action {^You keep %*.$} {
+        #var bg_got 1;
+    } {1};
+    #class {bagget_gag} {close};
     #format tmpBagCount {%d} $bagcount;
     #loop @bag_first{} $tmpBagCount tmpBag {
-        get %0 from bag $tmpBag;
+        get %0 from @bagId{$tmpBag};
+    };
+    #NOP -- The deep pocket too when it is up, since loot can go there first.;
+    #if {"$deeppocket" == "1"} {
+        get %0 from deep pocket;
     };
     keep %0;
+    #delay {bagget_gag} {
+        #class {bagget_gag} {kill};
+        #if {!$bg_got} {
+            #echo {<faa>bagget: no %0 in any bag, the cloud or the pocket.<088>};
+        };
+    } {4};
+};
+
+#NOP -- bagsearch <item>: look in every bag (bagset count) and the deep pocket, and print each line with <item> in it.;
+#NOP -- Nothing is taken out. The looks go one a second so each answer is put with its own bag, even with lag;
+#alias {bagsearch} {
+    #if {"%0" == ""} {
+        #echo {<faa>Usage: bagsearch <item>, e.g. bagsearch amulet<088>};
+        #return;
+    };
+    #var bs_item {%0};
+    #var bs_bag 0;
+    #var bs_found 0;
+    #format bs_count {%d} $bagcount;
+    #class {bagsearch_watch} {kill};
+    #class {bagsearch_watch} {open};
+    #NOP -- Only one action fires on a line, and item lines can have others (colours, highlights).;
+    #NOP -- So this one goes first, and only on lines with the item that aren't a "You put", which the bagging code needs.;
+    #action {%i{^(?!You put|look in bag|look in satchel|look in cloud).*}$bs_item%*} {
+        #if {"$bs_bag" != "0"} {
+            #regex {%%0} {(worn } {
+                #var bs_worn 1;
+            } {
+                #var bs_worn 0;
+            };
+            #if {!$bs_worn} {
+                #math bs_found {$bs_found + 1};
+                #echo {<ffa>bagsearch: $bs_bag: %%0<088>};
+            };
+        };
+    } {1};
+    #class {bagsearch_watch} {close};
+    #echo {<ffa>bagsearch: looking for $bs_item in $bs_count bags...<088>};
+    #math bs_next {@bag_first{} - 1};
+    .bs_next;
+};
+
+#NOP -- .bs_next: look in the next bag, then wait a second for its answer before the one after;
+#alias {.bs_next} {
+    #math bs_next {$bs_next + 1};
+    #NOP -- After the bags, the deep pocket when it is up, since loot goes there first;
+    #if {$bs_next == $bs_count + 1 && "$deeppocket" == "1"} {
+        #var bs_bag {deep pocket};
+        look in deep pocket;
+        #delay {bagsearch_next} {.bs_next} {1};
+        #return;
+    };
+    #if {$bs_next > $bs_count} {
+        #delay {bagsearch_done} {.bs_done} {1};
+        #return;
+    };
+    #var bs_bag {@bagId{$bs_next}};
+    look in @bagId{$bs_next};
+    #delay {bagsearch_next} {.bs_next} {1};
+};
+
+#alias {.bs_done} {
+    #class {bagsearch_watch} {kill};
+    #var bs_bag 0;
+    #if {$bs_found == 0} {
+        #echo {<ffa>bagsearch: no $bs_item in any bag or the pocket.<088>};
+    } {
+        #echo {<ffa>bagsearch: done, $bs_found found.<088>};
+    };
+    #NOP -- Code that searches sets bs_then first, run once the search is over (bs_found has the count).;
+    #NOP -- Never set, $bs_then stays as text and went to the game, so it has to exist first.;
+    #if {&{bs_then} && "$bs_then" != ""} {
+        #var bs_then_run {$bs_then};
+        #var bs_then {};
+        $bs_then_run;
+    };
 };
 
 #NOP -- bpocket: put all in the deep pocket (the pPocket corpse action, badger's way). Not while ident sell carries;
@@ -405,7 +515,7 @@
     #if {&{bid} && "$bid[state]" == "sell"} {
         #return;
     };
-    #if {"$deeppocket" != "1" || &{kg_hold} || &{thief_hold}} {
+    #if {"$deeppocket" != "1"} {
         #return;
     };
     .bag_gag;
@@ -421,7 +531,8 @@
     };
     drop all;
     #loop @bag_first{} $tmpBagCount tmpBag {
-        get all from bag $tmpBag;drop all;
+        get all from @bagId{$tmpBag};
+        drop all;
     };
     #var bagsFull 0;
     #var bag1_active 0;
@@ -1037,15 +1148,11 @@ _mantle_cmd;
 #NOP -- turn gags on;
 #alias {gagson} {
     gag+ hpbar;
-    #gag {  --> %*};
-    #gag {%*-hp-};
 };
 
 #NOP -- turn gags off;
 #alias {gagsoff} {
     gag-clear;
-    #ungag {  --> %*};
-    #ungag {%*-hp-};
 };
 
 #NOP -- rcost;
@@ -1097,6 +1204,11 @@ _mantle_cmd;
     #nop strategy shoosummons;
     #NOP -- rolm only goes on with the rod wielded, the same check heartbeat.tin runs every tick;
     .brolm_strategy_check;
+    #NOP -- lucanus goes back on when the Amulet or Ring of Lucanus is worn (actions.tin), strategy-clear took it off;
+    #if {"$lucanus_worn[amulet]" == "1" || "$lucanus_worn[ring]" == "1"} {
+        strategy lucanus;
+        #var lucanus_strat_auto 1;
+    };
 };
 
 #alias {stclear} {
@@ -1113,6 +1225,7 @@ _mantle_cmd;
     };
     corpsetrig-clear;
     corpsetrig+ spelltap;
+    .bear_trig;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
@@ -1135,6 +1248,7 @@ _mantle_cmd;
     };
     corpsetrig-clear;
     corpsetrig+ spelltap;
+    .bear_trig;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
@@ -1161,6 +1275,7 @@ _mantle_cmd;
     };
     corpsetrig-clear;
     corpsetrig+ spelltap;
+    .bear_trig;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
@@ -1170,12 +1285,12 @@ _mantle_cmd;
     corpsetrig+ .bget_all;
     corpsetrig+ .bget_all;
     corpsetrig+ crafting;
+    #NOP -- loot goes in the deep pocket first, and what doesn't fit there (or everything, with no pocket up) in the bags;
+    corpsetrig+ bpocket;
+    corpsetrig+ bpocket;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
     .bag1_nobags;
-    #NOP -- what doesn't fit in the bags (or everything, with no bags) goes in the deep pocket;
-    corpsetrig+ bpocket;
-    corpsetrig+ bpocket;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -1191,6 +1306,7 @@ _mantle_cmd;
     };
     corpsetrig-clear;
     corpsetrig+ spelltap;
+    .bear_trig;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
@@ -1203,12 +1319,12 @@ _mantle_cmd;
         corpsetrig+ zsatchel;
     };
     corpsetrig+ crafting;
+    #NOP -- loot goes in the deep pocket first, and what doesn't fit there (or everything, with no pocket up) in the bags;
+    corpsetrig+ bpocket;
+    corpsetrig+ bpocket;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
     .bag1_nobags;
-    #NOP -- what doesn't fit in the bags (or everything, with no bags) goes in the deep pocket;
-    corpsetrig+ bpocket;
-    corpsetrig+ bpocket;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -1222,6 +1338,7 @@ _mantle_cmd;
     };
     corpsetrig-clear;
     corpsetrig+ spelltap;
+    .bear_trig;
     corpsetrig+ wrap;
     corpsetrig+ .corpse_cooler;
     corpsetrig+ .corpse_cooler;
@@ -1232,12 +1349,12 @@ _mantle_cmd;
     corpsetrig+ delay;
     corpsetrig+ lootGrab;
     corpsetrig+ crafting;
+    #NOP -- loot goes in the deep pocket first, and what doesn't fit there (or everything, with no pocket up) in the bags;
+    corpsetrig+ bpocket;
+    corpsetrig+ bpocket;
     corpsetrig+ bag1;
     corpsetrig+ bag1;
     .bag1_nobags;
-    #NOP -- what doesn't fit in the bags (or everything, with no bags) goes in the deep pocket;
-    corpsetrig+ bpocket;
-    corpsetrig+ bpocket;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -1248,6 +1365,7 @@ _mantle_cmd;
     _party_shelters_off;
     corpsetrig-clear;
     corpsetrig+ spelltap;
+    .bear_trig;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
@@ -1376,10 +1494,14 @@ _mantle_cmd;
     bcy+ angels2;
     bcy+ antimammonist;
     bcy+ aquarium;
+    bcy+ arcanarton;
     bcy+ archon;
+    bcy+ atlanta;
     bcy+ balur;
     bcy+ bedroom;
+    bcy+ blingdenwood;
     bcy+ bombfreaks;
+    bcy+ bunker;
     bcy+ camazots;
     bcy+ carnegie1;
     bcy+ carnegie2;
@@ -1388,8 +1510,58 @@ _mantle_cmd;
     bcy+ chapel;
     bcy+ cowville;
     bcy+ cowville-arena;
+    bcy+ crydee;
     bcy+ cubes;
     bcy+ darklyndpark;
+    bcy+ dcmegatech;
+    bcy+ desertpalace;
+    bcy+ toddlerhouse;
+    bcy+ usedcarlot;
+    bcy+ daylnsmind;
+    bcy+ merctraining;
+    bcy+ globalmercdetroit;
+    bcy+ nomadcamp;
+    bcy+ floridasinkhole;
+    bcy+ alagonshill;
+    bcy+ alienship;
+    bcy+ dukenukem;
+    bcy+ javelinstower;
+    bcy+ overlands;
+    bcy+ tencommandments;
+    bcy+ spectralwarehouse;
+    bcy+ simpsons;
+    bcy+ simpsons2;
+    bcy+ kyoto;
+    bcy+ darkmoore;
+    bcy+ abbey;
+    bcy+ chaoscandystore;
+    bcy+ leprechaunvillage;
+    bcy+ ruinedbunker;
+    bcy+ symbearncrypt;
+    bcy+ tombofkingalaren;
+    bcy+ newaroviangraveyard;
+    bcy+ aidenscrypt;
+    bcy+ codenamekodiak;
+    bcy+ gnolloutpost;
+    bcy+ fidohell;
+    bcy+ grandsummoner;
+    bcy+ mysticforest;
+    bcy+ frostgiantlair;
+    bcy+ colosseum;
+    bcy+ hellpit;
+    bcy+ bombshelter;
+    bcy+ towerofpaktor;
+    bcy+ chicagozoo;
+    bcy+ oldwomanintheshoe;
+    bcy+ ladder;
+    bcy+ libraryofelandra;
+    bcy+ clearfallsvalley;
+    bcy+ dansgarage;
+    bcy+ moseisleycantina;
+    bcy+ quiethenge;
+    bcy+ disneyworld;
+    bcy+ epcot;
+    bcy+ ralintarostower;
     bcy+ dbz;
     bcy+ dexter_lab;
     bcy+ electriccave;
@@ -1407,14 +1579,19 @@ _mantle_cmd;
     bcy+ hobgoblin;
     bcy+ hyperfunk;
     bcy+ hyperfunk2;
+    bcy+ auntmay;
+    bcy+ aviary;
     bcy+ isleofbones;
+    bcy+ jaffa;
     bcy+ kellen;
+    bcy+ kordmutual;
     bcy+ land;
     bcy+ land2;
     bcy+ larem-cemetery;
     bcy+ lost-woods;
-    bcy+ lostcity;
+    bcy+ lostsubmarine;
     bcy+ menhirs;
+    bcy+ monkeytown;
     bcy+ mortimer;
     bcy+ mtg;
     bcy+ murus1;
@@ -1422,22 +1599,99 @@ _mantle_cmd;
     bcy+ nomads;
     bcy+ observatory;
     bcy+ orc-village;
+    bcy+ panda1;
+    bcy+ panda2;
     bcy+ pedes;
     bcy+ big_pedes;
-    bcy+ swarms;
     bcy+ physicslab;
+    bcy+ pittsburgh;
     bcy+ pol;
     bcy+ pol2;
     bcy+ pol3;
     bcy+ rimalkins;
     bcy+ seal;
+    bcy+ seacave;
     bcy+ serinth;
     bcy+ shadowtree;
+    bcy+ solchem;
+    bcy+ spookypines;
     bcy+ stonemaze;
     bcy+ truck;
     bcy+ whores;
     bcy+ windmill;
     bcy+ witchhat;
+    bcy+ bigredshoe;
+    bcy+ fragglerock;
+    bcy+ banditcamp;
+    bcy+ antietam;
+    bcy+ ultimatetournament;
+    bcy+ abandonedbuilding;
+    bcy+ mountknivur;
+    bcy+ mountknivurexpansion;
+    bcy+ rotc;
+    bcy+ devourercavern;
+    bcy+ hockeyarena;
+    bcy+ uedinstallation;
+    bcy+ elementalplanes;
+    bcy+ contention;
+    bcy+ warhammer;
+    bcy+ icefishing;
+    bcy+ templeofsyrinx;
+    bcy+ calvinandhobbes;
+    bcy+ hauntedhouse;
+    bcy+ illuminatipyramid;
+    bcy+ lastchancetruckstop;
+    bcy+ ruinsofanoldcity;
+    bcy+ sarkathkhan;
+    bcy+ hut;
+    bcy+ gremlins;
+    bcy+ smileyland;
+    bcy+ magicfungus;
+    bcy+ karakshut;
+    bcy+ richmansion;
+    bcy+ hiddencrevice;
+    bcy+ deadoralive3;
+    bcy+ gamershouse;
+    bcy+ alphateam;
+    bcy+ witchcoven;
+    bcy+ burdoggorge;
+    bcy+ unicorns;
+    bcy+ chaosmall;
+    bcy+ rlyeh;
+    bcy+ rilians;
+    bcy+ azralstower;
+    bcy+ crystaltunnel;
+    bcy+ blackpyramid;
+    bcy+ bigtop;
+    bcy+ jagsbar;
+    bcy+ seinfeldstudioset;
+    bcy+ greatwellofcrenda;
+    bcy+ valleyofthetribes;
+    bcy+ dune;
+    bcy+ lookingglassland;
+    bcy+ gamalisland;
+    bcy+ oasisinthebadlands;
+    bcy+ xanthswamp;
+    bcy+ taslen;
+    bcy+ dunecave;
+    bcy+ deserttomb;
+    bcy+ sandpit;
+    bcy+ rednecktrailer;
+    bcy+ pirateship;
+    bcy+ isleofvilanthia;
+    bcy+ necromancerslair;
+    bcy+ towerofthemoon;
+    bcy+ bukkentunnels;
+    bcy+ evilsquirreltree;
+    bcy+ cloudcity;
+    bcy+ harpyforest;
+    bcy+ mantlecorps;
+    bcy+ houseoftrix;
+    bcy+ fortinthewoods;
+    bcy+ mousetrailscottage;
+    bcy+ snowbeast;
+    bcy+ snowbeastlair;
+    bcy+ megatokyo;
     bcy+ longshadow;
     amorgueon;
 };
@@ -1469,16 +1723,11 @@ _mantle_cmd;
     bcy+ humpty;
     bcy+ icyblue;
     bcy+ knights;
-    bcy+ lucanus;
     bcy+ mantis2;
     bcy+ murus2;
-    bcy+ pande2;
     bcy+ puppies;
-    bcy+ serinth-castle;
-    bcy+ serinth-wex;
     bcy+ simpsons-plant;
     bcy+ smurfs;
-    bcy+ starcraft2;
     bcy+ summerset;
     bcy+ summerset2;
     bcy+ tao;
@@ -1610,7 +1859,7 @@ _mantle_cmd;
 #NOP -- corpses;
 #list badger3kdb add {{{name} {mycorpsetrig} {type} {corpses} {desc} {Default corpse trig}}};
 #list badger3kdb add {{{name} {mycorpsetrig-sz} {type} {corpses} {desc} {Corpsetrig for section Z cap eating}}};
-#list badger3kdb add {{{name} {mycorpsetrig-donates} {type} {corpses} {desc} {Corpsetrig for donates: loot goes in the bags, what doesn't fit (or all of it, with no bags) in the deep pocket}}};
+#list badger3kdb add {{{name} {mycorpsetrig-donates} {type} {corpses} {desc} {Corpsetrig for donates: loot goes in the deep pocket, what doesn't fit (or all of it, with no pocket up) in the bags}}};
 #list badger3kdb add {{{name} {mycorpsetrig-party} {type} {corpses} {desc} {Corpsetrig for partying. Turns off the shelters, golem tank and the mage box, shop, bank and morgue trips until the party ends or you pick another corpsetrig, then they are back as btoggle has them. A bot started while still in the party keeps it}}};
 #list badger3kdb add {{{name} {mycorpsetrig-sewers} {type} {corpses} {desc} {Corpsetrig for sewers: listed ground loot, then the bags, then the deep pocket}}};
 #list badger3kdb add {{{name} {mycorpsetrig-zodiacs} {type} {corpses} {desc} {Corpsetrig for the Celestial Zodiacs: the donates set, bag1 skips the satchel}}};
@@ -1652,6 +1901,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {bag1} {type} {misc} {desc} {put all into bags 1 through bagcount}}};
 #list badger3kdb add {{{name} {bag2} {type} {misc} {desc} {empty bags back to inventory}}};
 #list badger3kdb add {{{name} {bagget} {type} {misc} {desc} {Get an item out of every bag and keep it: bagget <item>}}};
+#list badger3kdb add {{{name} {bagsearch} {type} {misc} {desc} {Look in every bag and the deep pocket and print the lines with an item in them, nothing is taken out: bagsearch <item>}}};
 #list badger3kdb add {{{name} {mine1} {type} {misc} {desc} {mine: voidstone phasemetal chaostone}}};
 #list badger3kdb add {{{name} {mine2} {type} {misc} {desc} {mine: adamantium obsidian nethernium voidstone phasemetal chaostone}}};
 #list badger3kdb add {{{name} {craftstuff} {type} {misc} {desc} {gems/jewels/hearts/essence's that i collect/use}}};
@@ -1677,6 +1927,11 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {amshopoff} {type} {corpses} {desc} {With no familiar during a bot, buy the gem and golem materials at the mage shop: off}}};
 #list badger3kdb add {{{name} {amorgueon} {type} {corpses} {desc} {Full corpse storage during a bot goes to the morgue: on}}};
 #list badger3kdb add {{{name} {amorgueoff} {type} {corpses} {desc} {Full corpse storage during a bot goes to the morgue: off}}};
+#list badger3kdb add {{{name} {aszquieton} {type} {corpses} {desc} {Hide the Section Z corpsetrig cap swallow answers when a capsule is still working: on}}};
+#list badger3kdb add {{{name} {aszquietoff} {type} {corpses} {desc} {Hide the Section Z corpsetrig cap swallow answers when a capsule is still working: off}}};
+#list badger3kdb add {{{name} {aidlearnon} {type} {misc} {desc} {Item learning for idata, loot sources and examines: on}}};
+#list badger3kdb add {{{name} {aidlearnoff} {type} {misc} {desc} {Item learning for idata, loot sources and examines: off}}};
+#list badger3kdb add {{{name} {ixexamine} {type} {misc} {desc} {Examine a carried item and save it for idata. ixexamine <item> as <name> for an item whose examine has no name line}}};
 #list badger3kdb add {{{name} {aboxon} {type} {misc} {desc} {Full bags during a bot go to the mage box: on}}};
 #list badger3kdb add {{{name} {aboxoff} {type} {misc} {desc} {Full bags during a bot go to the mage box: off}}};
 #list badger3kdb add {{{name} {bagcount} {type} {misc} {desc} {Count your bags and bagset the total (drops, gets and keeps the satchel first)}}};
@@ -1694,6 +1949,12 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {charm} {type} {areas} {desc} {Forest of charms steps: charm 1-8 or key, charm help}}};
 #list badger3kdb add {{{name} {smug1} {type} {areas} {desc} {Durantalist: smuggle gear, drop the rest before the fight}}};
 #list badger3kdb add {{{name} {smug2} {type} {areas} {desc} {Durantalist: take gear back out of smuggle after the fight}}};
+#list badger3kdb add {{{name} {dcstore} {type} {areas} {desc} {Durantalist: in the room west of him, cache your kept items (bots do it by themselves)}}};
+#list badger3kdb add {{{name} {dcback} {type} {areas} {desc} {Durantalist: in the room west of him, take every item out of the cache and keep yours}}};
+#list badger3kdb add {{{name} {dccache} {type} {areas} {desc} {Durantalist: show what is cached and the cache state}}};
+#list badger3kdb add {{{name} {dcreset} {type} {areas} {desc} {Durantalist: clear a stuck cache state, then .. to carry on the bot}}};
+#list badger3kdb add {{{name} {lucsome} {type} {areas} {desc} {Lucanus: want only amulet, bracelet, cloak, greaves, ring and sash, skip the rest}}};
+#list badger3kdb add {{{name} {lucall} {type} {areas} {desc} {Lucanus: want every piece, the ones you have too (farm on)}}};
 #list badger3kdb add {{{name} {hell_pots} {type} {areas} {desc} {Jar puzzle: place fire/earth/water/air jars on shelves 1-4}}};
 #list badger3kdb add {{{name} {sr_holes} {type} {areas} {desc} {Put a hand in the left, centre and right holes}}};
 #list badger3kdb add {{{name} {amy1} {type} {areas} {desc} {Freeway bear (amy): walk part 1}}};
@@ -1701,8 +1962,8 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {amy3} {type} {areas} {desc} {Freeway bear (amy): walk part 3}}};
 #list badger3kdb add {{{name} {amy4} {type} {areas} {desc} {Freeway bear (amy): smash the grate, squeeze through, pry the crack}}};
 #list badger3kdb add {{{name} {amy5} {type} {areas} {desc} {Freeway bear (amy): go through the crack and walk the last part}}};
-#list badger3kdb add {{{name} {bcycle-donates} {type} {areas} {desc} {Bot cycle add: sewers, then alizarian, alphabet, anchorman, android, angels2, antimammonist, aquarium, archon, balur, bedroom, bombfreaks, camazots, carnegie1, carnegie2, catacombs, catacombs2, chapel, cowville, cowville-arena, cubes, darklyndpark, dbz, dexter_lab, electriccave, elven-woods, encampment, enchanted-spring, fire-giants, forestofwolves, freezer, gasstation, guilesforest, halo, hell2, hippies, hobgoblin, hyperfunk, hyperfunk2, isleofbones, kellen, land, land2, larem-cemetery, lost-woods, lostcity, menhirs, mortimer, mtg, murus1, museum, nomads, observatory, orc-village, pedes, big_pedes, swarms, physicslab, pol, pol2, pol3, rimalkins, seal, serinth, shadowtree, stonemaze, truck, whores, windmill, witchhat, longshadow last. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
-#list badger3kdb add {{{name} {bcycle-other} {type} {areas} {desc} {Bot cycle add: angels, ants, banshees, borg, cae, carebears-all, checkers, chessboard, chicken, chin1, chin2, colors, crystals-all, derthalas, dundee18, groceries, harfain, heaven, hoteltrans, hoteltrans2, humpty, icyblue, knights, lucanus, mantis2, murus2, pande2, puppies, serinth-castle, serinth-wex, simpsons-plant, smurfs, starcraft2, summerset, summerset2, tao, treants, treehouse-blue, turkeys, wsea-sewer, wsea-slum, xaxis, zelligars. They donate like bcycle-donates but take longer to clear. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
+#list badger3kdb add {{{name} {bcycle-donates} {type} {areas} {desc} {Bot cycle add: sewers, then alizarian, alphabet, anchorman, android, angels2, antimammonist, aquarium, arcanarton, archon, atlanta, auntmay, aviary, balur, bedroom, blingdenwood, bombfreaks, bunker, camazots, carnegie1, carnegie2, catacombs, catacombs2, chapel, cowville, cowville-arena, crydee, cubes, darklyndpark, dcmegatech, desertpalace, toddlerhouse, usedcarlot, daylnsmind, merctraining, globalmercdetroit, nomadcamp, floridasinkhole, alagonshill, alienship, dukenukem, javelinstower, overlands, tencommandments, spectralwarehouse, simpsons, simpsons2, kyoto, darkmoore, abbey, chaoscandystore, leprechaunvillage, ruinedbunker, symbearncrypt, tombofkingalaren, newaroviangraveyard, aidenscrypt, codenamekodiak, gnolloutpost, fidohell, grandsummoner, mysticforest, frostgiantlair, colosseum, hellpit, bombshelter, towerofpaktor, chicagozoo, oldwomanintheshoe, ladder, libraryofelandra, clearfallsvalley, dansgarage, moseisleycantina, quiethenge, disneyworld, epcot, ralintarostower, dbz, dexter_lab, electriccave, elven-woods, encampment, enchanted-spring, fire-giants, forestofwolves, freezer, gasstation, guilesforest, halo, hell2, hippies, hobgoblin, hyperfunk, hyperfunk2, isleofbones, jaffa, kellen, kordmutual, land, land2, larem-cemetery, lost-woods, lostsubmarine, menhirs, monkeytown, mortimer, mtg, murus1, museum, nomads, observatory, orc-village, panda1, panda2, pedes, big_pedes, physicslab, pittsburgh, pol, pol2, pol3, rimalkins, seal, seacave, serinth, shadowtree, solchem, spookypines, stonemaze, truck, whores, windmill, witchhat, bigredshoe, fragglerock, banditcamp, antietam, ultimatetournament, abandonedbuilding, mountknivur, mountknivurexpansion, rotc, devourercavern, hockeyarena, uedinstallation, elementalplanes, contention, warhammer, icefishing, templeofsyrinx, calvinandhobbes, hauntedhouse, illuminatipyramid, lastchancetruckstop, ruinsofanoldcity, sarkathkhan, hut, gremlins, smileyland, magicfungus, karakshut, richmansion, hiddencrevice, deadoralive3, gamershouse, alphateam, witchcoven, burdoggorge, unicorns, chaosmall, rlyeh, rilians, azralstower, crystaltunnel, blackpyramid, bigtop, jagsbar, seinfeldstudioset, greatwellofcrenda, valleyofthetribes, dune, lookingglassland, gamalisland, oasisinthebadlands, xanthswamp, taslen, dunecave, deserttomb (one trip on the Taslen ship), sandpit, rednecktrailer, pirateship, isleofvilanthia, necromancerslair, towerofthemoon, bukkentunnels, evilsquirreltree, cloudcity, harpyforest, mantlecorps, houseoftrix, fortinthewoods, mousetrailscottage, snowbeast, snowbeastlair, megatokyo, longshadow last. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
+#list badger3kdb add {{{name} {bcycle-other} {type} {areas} {desc} {Bot cycle add: angels, ants, banshees, borg, cae, carebears-all, checkers, chessboard, chicken, chin1, chin2, colors, crystals-all, derthalas, dundee18, groceries, harfain, heaven, hoteltrans, hoteltrans2, humpty, icyblue, knights, mantis2, murus2, puppies, simpsons-plant, smurfs, summerset, summerset2, tao, treants, treehouse-blue, turkeys, wsea-sewer, wsea-slum, xaxis, zelligars. They donate like bcycle-donates but take longer to clear. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
 #list badger3kdb add {{{name} {bcycle-xp} {type} {areas} {desc} {Bot cycle add: mahjong, aegis-all, sectionz-arcade, zodiacs, zodiacs2, mahjong, aegis-all. Turns the morgue trip off once, amorgueon keeps it on after that}}};
 
 #nop -- guild;
@@ -1731,8 +1992,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {shelter} {type} {spells} {desc} {Secure shelter: shelter casts it, shelter on or off for the auto sat shelter (on by default)}}};
 #list badger3kdb add {{{name} {shelters} {type} {spells} {desc} {Both shelters at once: shelters on or off (SP shelter and sat shelter)}}};
 #list badger3kdb add {{{name} {golemtank} {type} {spells} {desc} {Low SP with no heals left: golem tanks (defend me) before the SP shelter. golemtank on or off (on by default)}}};
-#list badger3kdb add {{{name} {spshelter} {type} {spells} {desc} {Low SP in a fight: hmheal, eternal heal, heal friends, then secure shelter until SP is full. spshelter on or off (on by default)}}};
-#list badger3kdb add {{{name} {healfriends} {type} {spells} {desc} {Players asked for a heal on low SP (jc, acp): healfriends, healfriends add <name>, healfriends del <name>}}};
+#list badger3kdb add {{{name} {spshelter} {type} {spells} {desc} {Low SP in a fight: hmheal, eternal heal, golem tank, then secure shelter until SP is full. spshelter on or off (on by default)}}};
 #list badger3kdb add {{{name} {make-forge} {type} {spells} {desc} {Fabricate: make forge}}};
 #list badger3kdb add {{{name} {make-daggers} {type} {spells} {desc} {Fabricate: make daggers x12}}};
 #list badger3kdb add {{{name} {charm1} {type} {spells} {desc} {Charm monster: mob peace}}};
@@ -1789,6 +2049,50 @@ _mantle_cmd;
     .sz_quiet_answer 1;
 } {4};
 
+#NOP -- The answer when a capsule of that color is still working. It is hidden while btoggle szquiet is on;
+#action {^You don't think you could stomach more than one of those at a time.$}
+{
+    .sz_quiet_answer $sz_quiet_on;
+} {4};
+
+#NOP -- btoggle szquiet: hide the still working answers to the corpsetrig cap swallows (on by default);
+#alias {aszquieton}
+{
+    #var sz_quiet_on 1;
+    #echo {<ceb>Section Z caps:<088> on, the corpsetrig swallow answers for a capsule still working are hidden.};
+    #if {&{bt_list}} {
+        .bt_save {szquiet};
+    };
+};
+
+#alias {aszquietoff}
+{
+    #var sz_quiet_on 0;
+    #echo {<ceb>Section Z caps:<088> off, the corpsetrig swallow answers for a capsule still working show.};
+    #if {&{bt_list}} {
+        .bt_save {szquiet};
+    };
+};
+
+#NOP -- idlearn: item learning for idata (item_examine.tin), loot sources and examines saved to logs/idata_game.tin;
+#alias {aidlearnon}
+{
+    #var ix_on 1;
+    #echo {<ceb>Item learning:<088> on, loot sources and examines are saved for idata.};
+    #if {&{bt_list}} {
+        .bt_save {idlearn};
+    };
+};
+
+#alias {aidlearnoff}
+{
+    #var ix_on 0;
+    #echo {<ceb>Item learning:<088> off.};
+    #if {&{bt_list}} {
+        .bt_save {idlearn};
+    };
+};
+
 #action {^You swallow the pale %w capsule and feel}
 {
     .sz_quiet_answer 0;
@@ -1823,6 +2127,11 @@ _mantle_cmd;
 #NOP -- swap a saved szCaps or szGreenCap in the corpsetrig list for the quiet ones;
 .sz_quiet_swap;
 
+#NOP -- On by default. Set outside the class so a reload keeps it, btoggle.tin puts the saved value on;
+#if {!&{sz_quiet_on}} {
+    #var sz_quiet_on 1;
+};
+
 #NOP -- gypsyid: identify the bags at the town gypsy, see gypsyid.tin;
 #read chars/$user/gypsyid.tin;
 
@@ -1841,8 +2150,56 @@ _mantle_cmd;
 #NOP -- smuggle: world drops and artifacts are smuggled when picked up, see smuggle.tin;
 #read chars/$user/smuggle.tin;
 
-#NOP -- keepguard: kept items that end up in a bag or unkept are kept again, see keepguard.tin;
-#read chars/$user/keepguard.tin;
+#NOP -- Lucanus wanted list at a new boot (common/areas/lucanus.tin). lucsome wants only the pieces in b_luc_some,;
+#NOP -- the rest are skipped. lucall wants every piece, the ones you have too (farm on).;
+#var b_luc_some {amulet;bracelet;cloak;greaves;ring;sash};
+#alias {lucsome} {
+    .lucLoad;
+    .lucBootQuery {.b_luc_set some};
+};
+#alias {lucall} {
+    .lucLoad;
+    .lucBootQuery {.b_luc_set all};
+};
+#alias {.b_luc_set} {
+    #foreach {*luc_pieces[]} {b_lp} {
+        #var b_lw 1;
+        #if {"%1" == "some"} {
+            #var b_lw 0;
+            #foreach {$b_luc_some} {b_ls} {
+                #if {"$b_ls" == "$b_lp"} {
+                    #var b_lw 1;
+                };
+            };
+        };
+        #if {$b_lw} {
+            #var luc_state[have][$b_lp] 0;
+            #var luc_state[skip][$b_lp] 0;
+        } {
+            #var luc_state[have][$b_lp] 1;
+            #var luc_state[skip][$b_lp] 1;
+        };
+    };
+    #if {"%1" == "all"} {
+        #var luc_state[farm] 1;
+    } {
+        #var luc_state[farm] 0;
+    };
+    .lucSave;
+    .lucShow;
+};
+
+#NOP -- zodiac satchel guard: zodiac souls and orbs put in the pocket or a bag go to the satchel, see zsatchel.tin;
+#read chars/$user/zsatchel.tin;
+
+#NOP -- Durantalist cache: everything but worn gear and the tome is cached west of him before a bot fights him, see duracache.tin;
+#read chars/$user/duracache.tin;
+
+#NOP -- keepsnap: notes what is kept before a thief (Askar's Manor Padrin) and keeps it again after, see keepsnap.tin;
+#read chars/$user/keepsnap.tin;
+
+#NOP -- item learning for idata: loot sources and examines, see item_examine.tin. ident uses it, so it is read first;
+#read chars/$user/item_examine.tin;
 
 #NOP -- ident: identify with the mage spell, see ident.tin;
 #read chars/$user/ident.tin;

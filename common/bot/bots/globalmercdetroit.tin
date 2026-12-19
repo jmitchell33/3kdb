@@ -1,0 +1,50 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Global Merc(Detroit)};
+#var check_room 0;
+
+#var bot_message_1 '----  GLOBAL MERC DETROIT STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the foyer and ends there.;
+#NOP -- Guard Roberts only lets you into the security office with an identity card, and it locks once he is dead.;
+#NOP -- So he is left alive until the end of the walk.;
+#NOP -- The bot goes upstairs first and makes a card in Mr. Yuan Shu's office (.gmCard) from the blank one in his bookshelves.;
+#NOP -- Then it walks all three floors, the security office, the barracks and the clearing where Yuan Shu stands.;
+#NOP -- Back in the security office .gmRoberts adds Roberts as a target and steps down to the desk to fight him.;
+#NOP -- With no card Roberts stops the move north, and .gmNoCard (maphelper.tin) skips to him and the walk out.;
+#NOP -- The blast door in the lab needs a code, so it is left out.;
+#var {bot[path]} {enter;w;s;u;n;e;n;s;s;.gmCard;w;s;u;n;e;w;s;d;d;n;e;n;w;w;s;n;e;e;.gmRoberts;e};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Mr. Yuan Shu's Personal Secretary} {target} {secretary}}};
+#list botmobs add {{{long} {Global Merc Rapid Response Guard} {target} {guard}}};
+#list botmobs add {{{long} {Mr. Yuan Shu, Global Merc's Detroit Manager} {target} {shu}}};
+
+#NOP -- The blank card is found by examining the bookshelves. A card you already carry works too.;
+#NOP -- The card is kept, so the bagging after a kill doesn't put it away before Roberts checks it.;
+#alias {.gmCard} {
+    exa bookshelves;
+    make identity card;
+    keep identity card;
+    #NOP -- The card is let go when the bot ends.;
+    #var bot_release {unkeep identity card};
+    n;
+};
+
+#alias {.gmNoCard} {
+    #list bot[mobs] add {{{long} {Guard Roberts, Global Merc Information Technician} {target} {roberts}}};
+    #var bot[step] {&bot[steps][]};
+    glance;
+};
+
+#alias {.gmRoberts} {
+    #list bot[mobs] add {{{long} {Guard Roberts, Global Merc Information Technician} {target} {roberts}}};
+    s;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

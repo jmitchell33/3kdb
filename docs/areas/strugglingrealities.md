@@ -1,0 +1,12 @@
+# Struggling Realities
+
+**Chaos**, mob class 326 to 339
+
+- **Creator:** Orthas
+- **Reputation:** Pinnacle Tower
+- **Rooms:** 27
+- **Getting there:** enter, 2e, s, d, e, ne, e, ne, e, ne, e
+- **Getting back:** w, sw, w, sw, w, sw, w, u, n, 2w, vortex
+- **Note:** Descriptions of rooms will change slightly with each time you look in the room (the name of the room as well as the last 2 lines of the long description), and enemies will mutate into something new...this is certainly a unique area! All enemies seem to identify to 'mutator'.
+
+[All areas](../areas.md)

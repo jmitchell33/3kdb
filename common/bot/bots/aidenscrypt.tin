@@ -1,0 +1,45 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Aiden's Crypt};
+#var check_room 0;
+
+#var bot_message_1 '----  AIDEN'S CRYPT STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the quiet alcove and ends there.;
+#NOP -- Opens the way in, wakes Prince Aiden at the end of the crypt and walks the two antechambers on the way out.;
+#var {bot[path]} {.aiIn;n;n;.aiOpen;s;s;e;w;w;e;out};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Aiden Tremayne} {target} {aiden}}};
+
+#NOP -- .aiIn: the button that opens the crypt is found by searching the trunk and the niche behind it.;
+#alias {.aiIn}
+{
+    search trunk;
+    search niche;
+    push button;
+};
+
+#NOP -- .aiOpen: Aiden rises about 15 seconds after his sarcophagus is opened, so the bot pauses until he does.;
+#NOP -- If he never rises, it carries on by itself after 30 seconds.;
+#alias {.aiOpen}
+{
+    .pause;
+    open sarcophagus;
+    #delay {ai_go_on} {.aiGoOn} {30};
+};
+#alias {.aiGoOn}
+{
+    #undelay {ai_go_on};
+    #if {"$bot[active]" == "1" && "$bot[paused]" == "1"} {
+        ..;
+    };
+};
+#action {^Prince Aiden Tremayne of the Clan Dracul walks the mortal realms once more.$} {.aiGoOn} {2};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

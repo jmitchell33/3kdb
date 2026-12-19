@@ -1,0 +1,277 @@
+#class {mob_align} {kill};
+#class {mob_align} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Which alignment the mobs of a bot or an area have, good or evil.;
+#NOP -- Anything that protects against one side uses it, like the rod's angel and demon runes;
+#NOP -- (common/eq/rolm_runes.tin) and mage protection from good or evil (common/guilds/mage/aliases.tin).;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- The side of the mobs for each bot whose area data doesn't say it, or says it wrong.;
+#NOP -- A bot that isn't listed uses the alignment of the area it starts in (common/areas/area_data.tin).;
+#var botMobAlign {
+    {aegis-14} {evil}
+    {aegis-15} {evil}
+    {aegis5-7} {evil}
+    {aegis7} {evil}
+    {aegis_all} {evil}
+    {aegis} {evil}
+    {carebears_all} {good}
+    {carebears} {good}
+    {carebears_most} {good}
+    {crack} {evil}
+    {czodiacs2} {evil}
+    {czodiacs2-easy} {evil}
+    {czodiacs2_noboss} {evil}
+    {czodiacs} {good}
+    {czodiacs-easy} {good}
+    {czodiacs_noboss} {good}
+    {czodiacs_spitering} {evil}
+    {inductor} {evil}
+    {mahjong} {good}
+    {mahjong-easy} {good}
+    {sectionz-20} {evil}
+    {sectionz-40} {evil}
+    {sectionz} {evil}
+    {sectionz-arcade} {evil}
+    {sectionz-fast} {evil}
+    {serinth-castle} {good}
+    {serinth-castle-easy} {good}
+    {serinth-wex} {good}
+    {stonemaze} {good}
+    {troopers} {evil}
+};
+
+#NOP -- .mob_align_bot: leaves good, evil or nothing in mob_align for the bot that is loading.;
+#NOP -- A bot started from anywhere is looked up by the area of its start room, not the room you are in.;
+#alias {.mob_align_bot} {
+    #var mob_align {};
+    #var mob_align_key {$bot[file]};
+    #if {"$mob_align_key" == ""} {
+        #var mob_align_key {$bot[alias]};
+    };
+    #if {"$mob_align_key" != "" && "$botMobAlign[$mob_align_key]" != ""} {
+        #var mob_align {$botMobAlign[$mob_align_key]};
+        #return;
+    };
+    #var mob_align_area {};
+    #if {"$bot[start_vnum]" != "" && "$bot[start_vnum]" != "0"} {
+        #map at {$bot[start_vnum]} {#map get roomarea mob_align_area};
+    };
+    #if {"$mob_align_area" == ""} {
+        #map get roomarea mob_align_area;
+    };
+    .mob_align_area {$mob_align_area};
+} {2};
+
+#NOP -- .mob_align_area {<area name>}: leaves good, evil or nothing in mob_align.;
+#NOP -- The area data comes first. Only an alignment that names one side counts, like Good, Slightly Evil or Neutral Good.;
+#NOP -- One that names both (Good Evil) or neither (Neutral) leaves it empty.;
+#NOP -- An area whose data has no alignment at all uses what was learned there (.mob_align_learned).;
+#alias {.mob_align_area} {
+    #var mob_align {};
+    #if {"%1" == ""} {
+        #return;
+    };
+    #var mob_align_text {};
+    .ad_map_key {%1};
+    #if {"$adKey" != ""} {
+        .ad_get {$adKey};
+        #format mob_align_text {%l} {$adCur[align]};
+    };
+    #if {"$mob_align_text" == ""} {
+        .mob_align_learned {%1};
+        #var mob_align {$mob_align_learned};
+        #return;
+    };
+    #var mob_align_good 0;
+    #var mob_align_evil 0;
+    #regex {$mob_align_text} {good} {
+        #var mob_align_good 1;
+    };
+    #regex {$mob_align_text} {evil} {
+        #var mob_align_evil 1;
+    };
+    #if {$mob_align_good && !$mob_align_evil} {
+        #var mob_align {good};
+    };
+    #if {$mob_align_evil && !$mob_align_good} {
+        #var mob_align {evil};
+    };
+} {2};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Learning: a block by protection from good or evil proves the attacker's side.;
+#NOP -- The block line has no name, the line after it does (X struck, but did no damage to you).;
+#NOP -- track_defense.tin (mage) calls .mob_align_block, modules/defense_tracker calls .mob_align_seen.;
+#NOP -- What is learned is saved to logs/<character>/mob_align.tin, one small variable per area.;
+#NOP -- toggle mob_align_learn turns it off. It works with or without maint.;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- Caps that keep every variable small. A very large variable crashes tt++ when it is copied.;
+#var mob_align_cfg {{max_mobs}{40}{max_areas}{300}{save_secs}{60}};
+#var mob_align_pending {};
+
+#NOP -- .mob_align_key {<area name>}: leaves the area name in lower case with only letters and digits in mob_align_k;
+#alias {.mob_align_key} {
+    #format mob_align_k {%l} {%1};
+    #replace mob_align_k {{[^a-z0-9]}} {};
+} {2};
+
+#NOP -- .mob_align_block <good|evil>: protection from that side just blocked an attack;
+#alias {.mob_align_block} {
+    #if {"$toggles[mob_align_learn]" == "0"} {
+        #return;
+    };
+    #var mob_align_pending {%1};
+    #delay {mob_align_pend} {#var mob_align_pending {}} {1};
+} {2};
+
+#NOP -- .mob_align_seen {<attacker>}: the line naming who just struck you, only used right after a block;
+#alias {.mob_align_seen} {
+    #if {"$mob_align_pending" == ""} {
+        #return;
+    };
+    #var mob_align_side {$mob_align_pending};
+    #var mob_align_pending {};
+    #undelay {mob_align_pend};
+    .mob_align_learn {%1} {$mob_align_side};
+} {2};
+
+#NOP -- .mob_align_learn {<mob>} {<good|evil>}: remembers that mob's side for the area you are in;
+#alias {.mob_align_learn} {
+    #var mob_align_area_now {};
+    #map get roomarea mob_align_area_now;
+    #if {"$mob_align_area_now" == ""} {
+        #var mob_align_area_now {$area};
+    };
+    .mob_align_key {$mob_align_area_now};
+    #format mob_align_mob {%l} {%1};
+    #if {"$mob_align_k" == "" || "$mob_align_mob" == ""} {
+        #return;
+    };
+    #if {&{mobAlign_$mob_align_k}} {
+        #var mob_align_t {${mobAlign_$mob_align_k}};
+    } {
+        #if {&mobAlignAreas[] >= $mob_align_cfg[max_areas]} {
+            #return;
+        };
+        #var mob_align_t {};
+    };
+    #if {"$mob_align_t[$mob_align_mob]" == "%2"} {
+        #return;
+    };
+    #if {"$mob_align_t[$mob_align_mob]" == "" && &mob_align_t[] >= $mob_align_cfg[max_mobs]} {
+        #return;
+    };
+    #var mob_align_t[$mob_align_mob] {%2};
+    #class {mob_align_data} {open};
+    #var {mobAlign_$mob_align_k} {$mob_align_t};
+    #var {mobAlignAreas[$mob_align_k]} {$mob_align_area_now};
+    #class {mob_align_data} {close};
+    #echo {<dea>  Learned: <fff>%1<dea> is %2 (protection from %2 blocked it, $mob_align_area_now).<088>};
+    #delay {mob_align_save} {.mob_align_save} {$mob_align_cfg[save_secs]};
+} {2};
+
+#NOP -- .mob_align_learned {<area name>}: leaves good or evil in mob_align_learned when every mob learned there is that side;
+#alias {.mob_align_learned} {
+    #var mob_align_learned {};
+    .mob_align_key {%1};
+    #if {"$mob_align_k" == "" || !&{mobAlign_$mob_align_k}} {
+        #return;
+    };
+    #var mob_align_t {${mobAlign_$mob_align_k}};
+    #var mob_align_ng 0;
+    #var mob_align_ne 0;
+    #foreach {$mob_align_t[]} {mob_align_s} {
+        #if {"$mob_align_s" == "good"} {
+            #math mob_align_ng {$mob_align_ng + 1};
+        } {
+            #math mob_align_ne {$mob_align_ne + 1};
+        };
+    };
+    #if {$mob_align_ng && !$mob_align_ne} {
+        #var mob_align_learned {good};
+    };
+    #if {$mob_align_ne && !$mob_align_ng} {
+        #var mob_align_learned {evil};
+    };
+} {2};
+
+#alias {.mob_align_save} {
+    #if {"$user" == ""} {
+        #return;
+    };
+    #system {mkdir -p 'logs/$user'};
+    #class {mob_align_data} {write} {logs/$user/mob_align.tin};
+} {2};
+
+#NOP -- mobalign: what was learned in the area you are in, mobalign all lists every area, mobalign forget clears this area;
+#alias {mobalign} {
+    #var mob_align_arg {%1};
+    #if {"$mob_align_arg" == "all"} {
+        #echo {<fff>  Learned mob alignment, by area:<088>};
+        #foreach {*mobAlignAreas[]} {mob_align_a} {
+            #var mob_align_t {${mobAlign_$mob_align_a}};
+            #var mob_align_ng 0;
+            #var mob_align_ne 0;
+            #foreach {$mob_align_t[]} {mob_align_s} {
+                #if {"$mob_align_s" == "good"} {
+                    #math mob_align_ng {$mob_align_ng + 1};
+                } {
+                    #math mob_align_ne {$mob_align_ne + 1};
+                };
+            };
+            #format mob_align_row {  <ccc>%-40s <afa>%+3s good  <faa>%+3s evil<088>} {$mobAlignAreas[$mob_align_a]} {$mob_align_ng} {$mob_align_ne};
+            #echo {$mob_align_row};
+        };
+        #echo {<ccc>  &mobAlignAreas[] areas. <fff>mobalign<ccc> shows the mobs of the area you are in.<088>};
+        #return;
+    };
+    #var mob_align_area_now {};
+    #map get roomarea mob_align_area_now;
+    #if {"$mob_align_area_now" == ""} {
+        #var mob_align_area_now {$area};
+    };
+    .mob_align_key {$mob_align_area_now};
+    #if {"$mob_align_arg" == "forget"} {
+        #if {&{mobAlign_$mob_align_k}} {
+            #unvar {mobAlign_$mob_align_k};
+            #unvar {mobAlignAreas[$mob_align_k]};
+            .mob_align_save;
+        };
+        #echo {<dea>  Forgot what was learned in $mob_align_area_now.<088>};
+        #return;
+    };
+    #echo {<fff>  Learned mob alignment in $mob_align_area_now:<088>};
+    #if {"$mob_align_k" != "" && &{mobAlign_$mob_align_k}} {
+        #var mob_align_t {${mobAlign_$mob_align_k}};
+        #foreach {*mob_align_t[]} {mob_align_m} {
+            #format mob_align_row {  <ccc>%-40s %s<088>} {$mob_align_m} {$mob_align_t[$mob_align_m]};
+            #echo {$mob_align_row};
+        };
+    } {
+        #echo {<ccc>  Nothing yet.<088>};
+    };
+    .mob_align_area {$mob_align_area_now};
+    #if {"$mob_align" == ""} {
+        #var mob_align {not known};
+    };
+    #echo {<ccc>  Side used here: <fff>$mob_align<ccc>. Learning needs protection from good or evil up (toggle mob_align_learn).<088>};
+    #echo {<ccc>  mobalign all: every area.  mobalign forget: clear this area.<088>};
+} {2};
+
+#class {mob_align} {close};
+
+#NOP -- Load what was learned once. A reread of this file keeps what is in memory.;
+#if {!&{mobAlignAreas} && "$user" != ""} {
+    #script {mob_align_file} {test -f 'logs/$user/mob_align.tin' && echo 1 || echo 0};
+    #if {"$mob_align_file[1]" == "1"} {
+        #read {logs/$user/mob_align.tin};
+    };
+};
+#class {mob_align_data} {open};
+#if {!&{mobAlignAreas}} {
+    #var mobAlignAreas {};
+};
+#class {mob_align_data} {close};

@@ -2,6 +2,19 @@
 #class {botcycle} {open}
 
 #var cycle 0
+#NOP -- Seconds nextarea waits before it starts the next bot. bcy delay <seconds> sets cycleDelay, and vars.tin;
+#NOP -- keeps it (status.tin). Under 3 the walk to the next bot can start while the last kill's corpse actions;
+#NOP -- (get all, bag1, the cooler) and the bot report are still going;
+#var cycle_delay_min 3;
+#var cycle_delay_default 8;
+
+#NOP -- @cycleDelay{}: the saved delay, or the default when none is saved or it is under the lowest;
+#function {cycleDelay} {
+	#format result {%d} {$cycleDelay};
+	#if {$result < $cycle_delay_min} {
+		#var result $cycle_delay_default;
+	};
+};
 #NOP Initialize botcycle as an empty list;
 #var botcycle [];
 
@@ -12,7 +25,8 @@
 	#list botlist_alias find {$tmpName} {tmpIndex};
 	#if {$tmpIndex > 0} {
 		#list {botcycle} {add} {$tmpName};
-		_caption_data_bot_cycle;
+		#NOP -- A list of bcy+ lines rebuilds the caption once, after the last one, and not once per bot;
+		#delay {bcy_caption} {_caption_data_bot_cycle} {0};
 		#echo {<bfa> +++ +++ <088> <efe>%0 added to bot cycle <bfa> +++ +++ <088>};
 	} {
 		#echo {<fbb> -+- <088> <fdc>This was not found in the botlist.  Verify the alias <ded>%0<088><fdc> and try again. <fbb> -+- <088>};
@@ -56,13 +70,29 @@
 	#list {botcycle} {get} {1} {currentarea};
 	#list {botlist_alias} {get} {$currentarea} {tmpIndex};
 	
-	#delay {16} {+$currentarea};
+	#delay {nextarea} {+$currentarea} {@cycleDelay{}};
 
 	#NOP -- If the area is not 'looped' then remove it from the botlist;
 	#if $botlist_loop[$tmpIndex] {#NOP} {
 		#list botcycle {delete} {1};
 	};
 	_caption_data_bot_cycle;
+};
+
+#NOP -- bcy delay <seconds>: how long nextarea waits before the next bot, 3 or more. Saved at once;
+#alias {.cycle_delay_set} {
+	#regex {%1} {^\d+$} {
+		#format cd_new {%d} {%1};
+		#if {$cd_new < $cycle_delay_min} {
+			#echo {<fbb> -+- <088> <fdc>The lowest is $cycle_delay_min seconds, the last kill's corpse actions and the bot report need that. <fbb> -+- <088>};
+		} {
+			#var cycleDelay $cd_new;
+			_variable_export;
+			#echo {<bfa> +++ <088> <efe>The next bot in the cycle starts $cd_new seconds after the last one ends. <bfa> +++ <088>};
+		};
+	} {
+		#echo {<fbb> -+- <088> <fdc>Usage: bcy delay <seconds>, $cycle_delay_min or more. Default $cycle_delay_default. <fbb> -+- <088>};
+	};
 };
 
 #alias {botclear} {
@@ -80,10 +110,20 @@
 	#echo {<228> +-----------------------------------------+}<088>;
 };
 
+#NOP -- .cycler_list_bots [all]: the next $cycle_list_max bots, from the one the cycle is on. The rest are counted at the;
+#NOP -- bottom and move up as bots finish. all lists every one.;
+#var cycle_list_max 30;
 #alias {.cycler_list_bots} {
-	#var cnt 0;
-	#while {$cnt < &{botcycle[]}} {
-		#math {cnt} {$cnt + 1};
+	#var cnt 1;
+	#if {"%1" != "all" && $cycle > 1 && $cycle <= &botcycle[]} {
+		#var cnt $cycle;
+	};
+	#math cyc_last {$cnt + $cycle_list_max - 1};
+	#if {"%1" == "all" || $cyc_last > &botcycle[]} {
+		#var cyc_last &botcycle[];
+	};
+	#math cyc_more {&botcycle[] - $cyc_last};
+	#while {$cnt <= $cyc_last} {
 		#if {$cnt == $cycle} {
 			#format {cntnum} {%+8s} {<cff>--> $cnt\.<088>};
 			#format {area_display} {%-29s} {<cff>$botcycle[$cnt]<088>};
@@ -92,8 +132,15 @@
 			#format {area_display} {%-29s} {<ddd>$botcycle[$cnt]<088>};
 		};
 		#echo { <228>| $cntnum $area_display <228>|<088>};
+		#math {cnt} {$cnt + 1};
 	};
 	#echo {<228> +-----------------------------------------+}<088>;
+	#if {$cyc_more > 0} {
+		#format cyc_line {%-40s} {and $cyc_more more (bcy all lists them)};
+		#echo {<228> |<ddd> $cyc_line<228>|<088>};
+	};
+	#format cyc_line {%-40s} {Bots left in the cycle: &botcycle[]};
+	#echo {<228> |<efe> $cyc_line<228>|<088>};
 };
 
 #alias {bcy} {
@@ -104,12 +151,20 @@
 		#echo {       <fab>  Bot cycler has been cleared. <088>};
 		#unvar botcycle;
 		_caption_data_bot_cycle;
-	} {
+	};
+	#elseif {"%1" == "delay"} {
+		.cycle_delay_set {%2};
+	};
+	#else {
 		#if {&{botcycle[]} == 0} {
 			.cycler_help_file
 		} {
-			.cycler_list_bots
+			.cycler_list_bots %1;
 		};
+		#format cd_show {%-40s} {Next bot after: @cycleDelay{} seconds};
+		#echo {<228> |<ddd> $cd_show<228>|<088>};
+		#echo {<228> |<ddd>  bcy delay <seconds> to change it (3+)  <228>|<088>};
+		#echo {<228> +-----------------------------------------+}<088>;
 	};
 };
 
@@ -125,9 +180,10 @@
 };
 
 
+#NOP -- Each bcy+ changes the list, so a run of them rebuilds the caption once, after the last;
 #event {VARIABLE UPDATE botcycle} {
 	#if {&{botcycle[]} > 0} {
-		_caption_data_bot_cycle;
+		#delay {bcy_caption} {_caption_data_bot_cycle} {0};
 	};
 };
 

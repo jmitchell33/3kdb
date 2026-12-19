@@ -1,0 +1,172 @@
+#class {elementalplanes} {kill};
+#class {elementalplanes} {open};
+
+#NOP -- Elemental Planes: four elementals each drop a jar (water, earth, air and fire).;
+#NOP -- With all four in your inventory, place jars on altar opens the winds up to the center and its boss.;
+#NOP -- Killing the 1.0 boss opens a gateway to the 2.0 level, which works the same way with its own jars.;
+#NOP -- Once the winds are open they stay open for a while, so someone who came through first saves you the jars.;
+#NOP -- ejars lists the jars you carry, and it shows by itself when you walk into either altar room.;
+
+#var ep_jar_list {water;earth;air;fire};
+
+#NOP -- The altar rooms of the 1.0 and 2.0 levels, and the room in front of each center.;
+#var ep_altar_rooms {1549;5209};
+
+#NOP -- .ep_hold: called at the top of corpse_trig. While the elementalplanes bot runs it gets and keeps a jar.;
+#NOP -- Kept jars stay out of the bags. They are used up on the altar, so they never need unkeeping.;
+#alias {.ep_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "elementalplanes"} {
+        #return;
+    };
+    #map get roomarea ep_hold_area;
+    #if {"$ep_hold_area" != "Elemental Planes"} {
+        #return;
+    };
+    #NOP -- An elemental vanishes and leaves its jar on the floor. Some have seasonal names, so any elemental counts.;
+    #if {"$deathReport[mob_killed]" == "%*Elemental%*"} {
+        get jar;
+        keep all jar;
+    };
+};
+
+#NOP -- .ep_scan <command>: read the inventory for jars and the room for the winds, then run the command.;
+#NOP -- The listing is hidden from the i to the answer to ep_iend, a command the game doesn't know.;
+#NOP -- The 5 second delay is in case that answer never comes.;
+#alias {.ep_scan} {
+    #unvar ep_have;
+    #var ep_winds 0;
+    #NOP -- The scan's glance shows the altar again, and ep_scanning stops that from starting another scan.;
+    #var ep_scanning 1;
+    #var ep_scan_then {%1};
+    #class {ep_scan} {kill};
+    #class {ep_scan} {open};
+    #gag {%*};
+    #action {^%i%*A small jar of {water|earth|air|fire}%*$} {
+        #var ep_have[%%2] 1;
+    } {1};
+    #NOP -- The room line comes with the -R-_ marker in front.;
+    #action {^-R-_A portal chamber (%*winds%*)} {
+        #var ep_winds 1;
+    } {1};
+    #NOP -- Its own gag, since .ep_scanDone takes the class gag away while this line is still on its way.;
+    #action {^There is no reason to 'ep_iend' here.$} {
+        #line gag;
+        .ep_scanDone;
+    } {1};
+    #class {ep_scan} {close};
+    #send {glance};
+    #send {i};
+    #send {ep_iend};
+    #delay {ep_scan} {
+        .ep_scanDone;
+    } {5};
+};
+
+#alias {.ep_scanDone} {
+    #undelay {ep_scan};
+    #class {ep_scan} {kill};
+    #var ep_scanning 0;
+    #var ep_missing {};
+    #var ep_got {};
+    #foreach {$ep_jar_list} {ep_w} {
+        #if {&ep_have[$ep_w]} {
+            #var ep_got {$ep_got $ep_w};
+        } {
+            #var ep_missing {$ep_missing $ep_w};
+        };
+    };
+    $ep_scan_then;
+};
+
+#NOP -- ejars: which jars you carry, and whether the winds are open where you stand.;
+#alias {ejars} {
+    .ep_scan {.ep_report};
+};
+
+#alias {.ep_report} {
+    #map get roomvnum ep_report_vnum;
+    #echo {<fff>---- Elemental jars ----<088>};
+    #foreach {$ep_jar_list} {ep_w} {
+        #if {&ep_have[$ep_w]} {
+            #echo {  <afa>have<088>     jar of $ep_w};
+        } {
+            #echo {  <faa>missing<088>  jar of $ep_w - the $ep_w elemental in the chamber of $ep_w};
+        };
+    };
+    #if {"$ep_report_vnum" == "{1549|5209}" && $ep_winds} {
+        #echo {<afa>The winds are open here already, no jars needed. Type winds to go up to the center.<088>};
+    };
+    #elseif {"$ep_missing" == ""} {
+        #echo {<afa>All 4. At the altar, place jars on altar opens the winds to the center.<088>};
+    };
+    #else {
+        #echo {<ffa>Missing:$ep_missing. Each elemental drops its jar when it dies.<088>};
+    };
+    #echo {<fff>ejars<088>: this list. It also shows when you walk into an altar room. The jars are used up on the altar.};
+};
+
+#NOP -- Walking into either altar room shows the jars, unless the elementalplanes bot is running (it reports itself).;
+#NOP -- The altar line comes before the map moves into the room, so the room is checked a second later.;
+#NOP -- Room items come with the -i- marker. This fires before the item action in room.tin (priority 2).;
+#NOP -- That one doesn't fire then, so this adds the altar to room[items] itself for sra and the other item checks.;
+#action {^-i-An altar.$} {
+    #list room[items] add {%0};
+    #if {"$ep_scanning" == "1"} {
+        #return;
+    };
+    #delay {ep_altar_show} {
+        #map get roomvnum ep_seen_vnum;
+        #if {"$ep_seen_vnum" == "{1549|5209}" && !("$bot[active]" == "1" && "$bot[alias]" == "elementalplanes")} {
+            ejars;
+        };
+    } {1};
+} {1};
+
+#NOP -- .ep_altar <next step on a skip>: the bot's step at an altar. It goes up the winds when they are open.;
+#NOP -- When they are closed it places the jars if all 4 are in the inventory. Otherwise it skips that center.;
+#alias {.ep_altar} {
+    #var ep_skip_to {%1};
+    .ep_scan {.ep_altarGo};
+};
+
+#alias {.ep_altarGo} {
+    #if {$ep_winds} {
+        #echo {<afa>Elemental Planes: the winds are open already, going up. Your jars stay for next time.<088>};
+        winds;
+    };
+    #elseif {"$ep_missing" == ""} {
+        #echo {<afa>Elemental Planes: all 4 jars, placing them on the altar.<088>};
+        place jars on altar;
+        winds;
+    };
+    #else {
+        #echo {<ffa>Elemental Planes: missing the jar of$ep_missing, the center is skipped. Kept jars stay for the next run.<088>};
+        #if {"$ep_skip_to" == "end"} {
+            #var bot[step] {&bot[steps][]};
+        } {
+            #math bot[step] {&bot[steps][] - 1};
+        };
+        glance;
+    };
+};
+
+#NOP -- The 2.0 boss can drop Greaves of the Elements and Armour of the Elements, or nothing.;
+#NOP -- Both bind to whoever picks them up first, so get all leaves them on the floor.;
+#NOP -- With toggle ep_gear on, the bot's step in the 2.0 center picks them up and keeps them.;
+#alias {.ep_gear} {
+    #if {"$toggles[ep_gear]" == "0"} {
+        #echo {<ffa>Elemental Planes: ep_gear is off, the boss's gear is left on the floor.<088>};
+        #return;
+    };
+    get greaves;
+    get armour of the elements;
+    keep greaves;
+    keep armour of the elements;
+};
+
+#NOP -- .ep_done: the bot's last step. Nothing to send, the bot ends where it stands.;
+#alias {.ep_done} {
+    #map get roomvnum ep_done_vnum;
+};
+
+#class {elementalplanes} {close};

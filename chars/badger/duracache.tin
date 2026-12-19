@@ -1,0 +1,1210 @@
+#NOP -------------------------------------------------------------------;
+#NOP  DURANTALIST CACHE;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- Durantalist robs kept items and bags, in Serinth 2.0 (room 28312) and in Serinth 1.0 (room 28423), so before;
+#NOP -- a bot walks into his room everything but worn gear and the tome goes into the game's cache in the room west of;
+#NOP -- him (28310 in 2.0, 28421 in 1.0). The rooms around him are the same in both, .dc_rooms picks the right ones.;
+#NOP -- The steps are unkeep all, keep all equip, keep tome, then an inventory, and cache <item> for each unkept item.;
+#NOP -- An item the game won't let go of (You cannot drop that.) is saved in dc_nodrop and never tried again.;
+#NOP -- Everything you carry before the cache is yours and is cached. Anything that shows up later (junk from his;
+#NOP -- corpse) is not. Items that stay on you are kept again one by one, never keep all. Then the bot fights him.;
+#NOP -- When the bot walks out of his room by any exit (he is dead, gone, or a player was there), it goes back to;
+#NOP -- the cache room, takes every item back out (cache remove lays it on the ground, then get it), keeps as many;
+#NOP -- of each as were kept before, checks every item is back and runs bagcount, then the bot carries on.;
+#NOP -- Each item is kept by itself, never keep all, so junk from his corpse is left to your corpse actions.;
+#NOP -- Coins stay on you, his corpse gives them back.;
+#NOP -- A bot coming from the east (28313 in 2.0, 28424 in 1.0) walks through his room to the cache room first.;
+#NOP -- It runs for any bot, from bot_step_hook in .botStep (common/bot/generic.tin).;
+#NOP -- By hand in the cache room: dcstore caches your items, dcback takes them all back out,;
+#NOP -- dccache shows what is cached (cache with no item lists it in the room), dcreset clears a stuck state.;
+
+#NOP -- The cache room, his room and the room east of him. A reread keeps them, items may be in the cache right then;
+#if {!&{dc_room} || !&{dc_mob_room} || !&{dc_east_room}} {
+    #var dc_room 28310;
+    #var dc_mob_room 28312;
+    #var dc_east_room 28313;
+};
+
+#NOP -- .dc_rooms <vnum>: near either Durantalist, use his three rooms. Nothing changes while items are in a cache.;
+#alias {.dc_rooms} {
+    #if {"$dc[state]" != "" || &dc[items][] > 0} {
+        #return;
+    };
+    #switch {"%1"} {
+        #case {"{28310|28312|28313}"} {
+            #var dc_room 28310;
+            #var dc_mob_room 28312;
+            #var dc_east_room 28313;
+        };
+        #case {"{28421|28423|28424}"} {
+            #var dc_room 28421;
+            #var dc_mob_room 28423;
+            #var dc_east_room 28424;
+        };
+    };
+};
+
+#NOP -- Numbers each inventory read (.dc_inv), so its end marker can't be taken for another one's;
+#var dc_inv_n 0;
+#NOP -- An inventory end marker that comes after its read already ended is only gagged;
+#action {^There is no reason to 'dc_iend%d' here.$} {
+    #line gag;
+} {5};
+#NOP -- The bot step hook: the Durantalist cache first, then a trip waiting for a Serinth town (heartbeat.tin);
+#var bot_step_hook {.badger_step};
+#alias {.badger_step} {
+    .dc_step;
+    #if {$bot[paused]} {
+        #return;
+    };
+    #if {&{bbox}} {
+        .bbox_town_step;
+    };
+};
+
+#NOP -- A reread keeps what is cached and the state;
+#if {!&{dc}} {
+    #var dc[state] {};
+    #var dc[items] {};
+};
+
+#NOP -- dc_nodrop: names of items the game won't let you cache, in class badger_dc_data.;
+#NOP -- It is saved to duracache_data.tin in this folder and read once, a reread keeps what is in memory.;
+#if {!&{dc_nodrop}} {
+    #class {badger_dc_data} {open};
+    #var dc_nodrop {};
+    #class {badger_dc_data} {close};
+    #script {dc_file} {test -f chars/$user/duracache_data.tin && echo 1 || echo 0};
+    #if {"$dc_file[1]" == "1"} {
+        #read chars/$user/duracache_data.tin;
+    };
+};
+
+#alias {.dc_save} {
+    #class {badger_dc_data} {write} {chars/$user/duracache_data.tin};
+};
+
+#alias {.dc_echo} {
+    #echo {<fcb>DURA CACHE:<088> %1};
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  THE STEP HOOK;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- .dc_step: called by .botStep before each step. A .pause here holds the step until .. sends it;
+#alias {.dc_step} {
+    #if {$bot[reverse]} {
+        #return;
+    };
+    #map get roomvnum dc_v;
+    .dc_rooms $dc_v;
+    #var dc_st {$bot[steps][$bot[step]]};
+    #NOP -- Something else let the bot go on while items go in or out of the cache: hold it again;
+    #if {"$dc[state]" == "caching" || "$dc[state]" == "returning" || "$dc[state]" == "stuck" || "$dc[state]" == "glimpse"} {
+        .pause;
+        #return;
+    };
+    #NOP -- The glimpse found him away: this one step into his room goes, with the guard on (.dc_guard_on);
+    #if {"$dc[pass]" == "1"} {
+        #var dc[pass] 0;
+        .dc_guard_on;
+        #return;
+    };
+    #NOP -- Into his room from the cache room or from the east: glimpse in first (.dc_glimpse);
+    #if {"$dc[state]" == "" && "$dc_v" == "$dc_room" && "$dc_st" == "e"} {
+        .pause;
+        #var dc[from] west;
+        .dc_glimpse e;
+        #return;
+    };
+    #if {"$dc[state]" == "" && "$dc_v" == "$dc_east_room" && "$dc_st" == "w"} {
+        .pause;
+        #var dc[from] east;
+        .dc_glimpse w;
+        #return;
+    };
+    #NOP -- Leaving his room with the guard on (he wasn't home): nothing is cached, the guard goes;
+    #if {"$dc[state]" == "" && "$dc_v" == "$dc_mob_room"} {
+        #class {dc_guard} {kill};
+    };
+    #NOP -- Leaving his room by either exit: get the items back first.;
+    #NOP -- He vanishes in smoke and comes back, so while he is alive the bot waits here (.dc_wait_start).;
+    #if {"$dc[state]" == "fight" && "$dc_v" == "$dc_mob_room" && ("$dc_st" == "e" || "$dc_st" == "w")} {
+        .pause;
+        #var dc[leave] {$dc_st};
+        #if {!@dc_dead{} && "$dc[seen]" == "1" && !$bot[foundplayer]} {
+            .dc_wait_start;
+            #return;
+        };
+        .dc_leave;
+        #return;
+    };
+    #NOP -- Waiting for him to come back, something else let the bot go on: hold it again;
+    #if {"$dc[state]" == "wait"} {
+        .pause;
+        #return;
+    };
+};
+
+#NOP -- .dc_glimpse <dir>: glimpse <dir> shows his room with its mobs, without walking in.;
+#NOP -- Its room line has the room marker, so room.tin reads it as the room you are in (mobs, players).;
+#NOP -- That is why the bot is paused before it, and .. glances to read the real room before the bot goes on.;
+#NOP -- He is home, or the glimpse didn't answer: cache first. He isn't: walk in with the guard on.;
+#alias {.dc_glimpse} {
+    #var dc[state] glimpse;
+    #var dc_g_home -1;
+    #class {dc_try} {kill};
+    #class {dc_try} {open};
+    #action {^There is no reason to 'dc_gend' here.$} {
+        #line gag;
+        .dc_glimpse_end;
+    } {1};
+    #class {dc_try} {close};
+    glimpse %1;
+    #send {dc_gend};
+    #delay {dc_try} {.dc_glimpse_end} {5};
+};
+
+#alias {.dc_glimpse_end} {
+    .dc_try_end;
+    #var dc_g_home 0;
+    #foreach {$room[mobs][%*]} {dc_gm} {
+        #regexp {$dc_gm[name]} {^Durantalist} {
+            #var dc_g_home 1;
+        };
+    };
+    #var dc[state] {};
+    #if {$dc_g_home} {
+        .dc_echo {Durantalist is home, caching first.};
+        #if {"$dc[from]" == "east"} {
+            .dc_echo {walking through his room to the cache room.};
+            .dc_walk {w;w} {$dc_room} {.dc_cache_start};
+        } {
+            .dc_cache_start;
+        };
+        #return;
+    };
+    .dc_echo {Durantalist isn't home, going on without caching.};
+    #var dc[pass] 1;
+    .dc_resume;
+};
+
+#NOP -- .dc_guard_on: he wasn't home, but he may still be hiding or come back.;
+#NOP -- His scan or his return from the shadows in his room with nothing cached: back to the cache room, cache, back in;
+#alias {.dc_guard_on} {
+    #class {dc_guard} {kill};
+    #class {dc_guard} {open};
+    #action {^Durantalist's eyes glimmer as he scans your inventory.$} {
+        .dc_guard_hit;
+    };
+    #action {^Durantalist emerges from the shadows and leaps toward %*.$} {
+        .dc_guard_hit;
+    };
+    #class {dc_guard} {close};
+    #delay {dc_guard} {#class {dc_guard} {kill}} {300};
+};
+
+#alias {.dc_guard_hit} {
+    #class {dc_guard} {kill};
+    #undelay {dc_guard};
+    #map get roomvnum dc_v;
+    #if {"$dc_v" != "$dc_mob_room" || "$dc[state]" != ""} {
+        #return;
+    };
+    .pause;
+    #var dc[from] guard;
+    .dc_echo {Durantalist is here after all, back to the cache room to cache first.};
+    .dc_walk {w} {$dc_room} {.dc_cache_start};
+};
+
+#alias {.dc_leave} {
+    #class {dc_watch} {kill};
+    #undelay {dc_wait};
+    #var dc[state] fight;
+    #if {@dc_dead{}} {
+        .dc_echo {Durantalist is dead, back to the cache room for your items.};
+    };
+    #elseif {$bot[foundplayer]} {
+        .dc_echo {a player is in Durantalist's room, back to the cache room for your items.};
+    };
+    #elseif {"$dc[seen]" != "1"} {
+        .dc_echo {Durantalist isn't here, back to the cache room for your items.};
+    };
+    #else {
+        .dc_echo {Durantalist hasn't come back in 3 minutes, back to the cache room for your items.};
+    };
+    .dc_walk {w} {$dc_room} {.dc_back_start};
+};
+
+#NOP -- @dc_dead{}: 1 once he died in this fight. The bot counted a kill since it went in and the last death;
+#NOP -- the corpse actions saw (deathReport, common/corpsetrig.tin) was his.;
+#function {dc_dead} {
+    #var result 0;
+    #if {"$deathReport[mob_killed]" == "Durantalist" && $bot[stats][mobs] > $dc[kills0]} {
+        #var result 1;
+    };
+};
+
+#NOP -- .dc_watch: while the bot is in his room, his scan and his return from the shadows mark him seen.;
+#NOP -- No other action uses these two lines. His death line is left to the corpse actions.;
+#alias {.dc_watch} {
+    #var dc[seen] 0;
+    #format dc[seen_at] {%T};
+    #var dc[kills0] {$bot[stats][mobs]};
+    #if {"$dc[kills0]" == ""} {
+        #var dc[kills0] 0;
+    };
+    #class {dc_watch} {kill};
+    #class {dc_watch} {open};
+    #action {^Durantalist's eyes glimmer as he scans your inventory.$} {
+        #var dc[seen] 1;
+        #format dc[seen_at] {%T};
+    };
+    #action {^Durantalist emerges from the shadows and leaps toward %*.$} {
+        #var dc[seen] 1;
+        #format dc[seen_at] {%T};
+    };
+    #class {dc_watch} {close};
+};
+
+#NOP -- .dc_wait_start: he vanished and isn't dead. The bot stays paused in his room, he attacks when he is back.;
+#NOP -- A check every 3 seconds, here only, sends nothing to the game. Once he is dead the bot carries on, and its step;
+#NOP -- out of the room comes back here and goes for the items. 3 minutes without seeing him gives up.;
+#alias {.dc_wait_start} {
+    #var dc[state] wait;
+    .dc_echo {Durantalist vanished but isn't dead, waiting here for him to come back.};
+    #delay {dc_wait} {.dc_wait_check} {3};
+};
+
+#alias {.dc_wait_check} {
+    #if {"$dc[state]" != "wait"} {
+        #return;
+    };
+    #if {@dc_dead{} && !$incombat} {
+        #var dc[state] fight;
+        .dc_echo {Durantalist is dead, carrying on.};
+        .dc_resume;
+        #return;
+    };
+    #format dc_now {%T};
+    #if {!$incombat && $dc_now - $dc[seen_at] > 180} {
+        .dc_leave;
+        #return;
+    };
+    #delay {dc_wait} {.dc_wait_check} {3};
+};
+
+#NOP -- .dc_walk <moves> <vnum> <then>: send the moves, then run <then> once the map is in that room.;
+#NOP -- Checked every second for 10 seconds. A walk that doesn't get there leaves the bot paused.;
+#alias {.dc_walk} {
+    #var dc_wk_to {%2};
+    #var dc_wk_then {%3};
+    #var dc_wk_n 0;
+    %1;
+    #delay {dc_walk} {.dc_walk_check} {1};
+};
+
+#alias {.dc_walk_check} {
+    #map get roomvnum dc_wv;
+    #if {"$dc_wv" == "$dc_wk_to"} {
+        $dc_wk_then;
+        #return;
+    };
+    #math dc_wk_n {$dc_wk_n + 1};
+    #if {$dc_wk_n >= 10} {
+        .dc_stuck {the walk to room $dc_wk_to didn't get there (map is in $dc_wv)};
+        #return;
+    };
+    #delay {dc_walk} {.dc_walk_check} {1};
+};
+
+#NOP -- .dc_stuck <why>: stop with the bot paused and say what to do;
+#alias {.dc_stuck} {
+    #var dc[state] stuck;
+    #class {dc_try} {kill};
+    #class {dc_inv} {kill};
+    #undelay {dc_try};
+    #echo {<faa>DURA CACHE STOPPED: %1. The bot stays paused.<088>};
+    #if {&dc[items][] > 0} {
+        #echo {<faa>Still in the cache: &dc[items][] items (dccache lists them). In the cache room ($dc_room) type dcback to take them out.<088>};
+    };
+    #echo {<faa>Then dcreset and .. to carry on.<088>};
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  READING THE INVENTORY;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- .dc_inv <then>: send i, read every item line into dc_kept (kept, *) and dc_loose (not kept), then run <then>.;
+#NOP -- The catch-all line action is only made once the Item header comes, and goes at the coins line.;
+#NOP -- So only the inventory lines themselves are taken from other actions, for that one listing.;
+#NOP -- Its priority is 0.5, ahead of the freezer line action (priority 1 in corpsemanager.tin), or that line is never seen.;
+#NOP -- Each item line starts with how many you carry, a line without a count is the wrapped end of the one before.;
+#alias {.dc_inv} {
+    #var dc_inv_then {%1};
+    #list dc_raw create {};
+    #var dc_inv_on 0;
+    #class {dc_inv} {kill};
+    #class {dc_inv} {open};
+    #NOP -- The header is # Item, each line starts with how many you carry;
+    #action {^%s#%sItem%s$} {
+        #var dc_inv_on 1;
+        #class {dc_inv} {open};
+        #action {^%*$} {
+            #regexp {%%%1} {^%s---} {
+                #return;
+            };
+            #regexp {%%%1} {^%s%d coins} {
+                .dc_inv_done;
+            } {
+                #regexp {%%%1} {^%sYou are } {
+                    .dc_inv_done;
+                } {
+                    #list dc_raw add {{%%%1}};
+                };
+            };
+        } {0.5};
+        #class {dc_inv} {close};
+    } {1};
+    #NOP -- Each inventory gets its own numbered marker. A late marker from an earlier inventory is only gagged,;
+    #NOP -- it must never end this one before its lines come in.;
+    #math dc_inv_n {$dc_inv_n + 1};
+    #action {^There is no reason to 'dc_iend%d' here.$} {
+        #line gag;
+        #if {%%1 == $dc_inv_n} {
+            .dc_inv_done;
+        };
+    } {1};
+    #class {dc_inv} {close};
+    #send {i};
+    #send {dc_iend$dc_inv_n};
+    #delay {dc_inv} {.dc_inv_done} {6};
+};
+
+#alias {.dc_inv_done} {
+    #undelay {dc_inv};
+    #class {dc_inv} {kill};
+    #if {"$dc_inv_then" == ""} {
+        #return;
+    };
+    .dc_parse;
+    #var dc_inv_run {$dc_inv_then};
+    #var dc_inv_then {};
+    $dc_inv_run;
+};
+
+#NOP -- .dc_parse: dc_raw into dc_kept and dc_loose (item names without article, count or the bits in brackets),;
+#NOP -- dc_lcount (how many of each loose item) and dc_kw, every word of a kept item's name;
+#alias {.dc_parse} {
+    #list dc_kept create {};
+    #list dc_loose create {};
+    #var dc_lcount {};
+    #var dc_kw {};
+    #var dc_art {};
+    #var dc_kc {};
+    #var dc_cur {};
+    #foreach {$dc_raw[%*]} {dc_line} {
+        #replace dc_line {^{\s+}} {};
+        #var dc_new 0;
+        #regexp {$dc_line} {^%d } {
+            #var dc_new 1;
+        };
+        #if {$dc_new} {
+            #if {"$dc_cur" != ""} {
+                .dc_parse_item;
+            };
+            #var dc_cur {$dc_line};
+        };
+        #elseif {"$dc_cur" != ""} {
+            #var dc_cur {$dc_cur $dc_line};
+        };
+    };
+    #if {"$dc_cur" != ""} {
+        .dc_parse_item;
+    };
+};
+
+#alias {.dc_parse_item} {
+    #var dc_pk 0;
+    #var dc_pc 1;
+    #regexp {$dc_cur} {^%s%d } {
+        #var dc_pc {&2};
+    };
+    #regexp {$dc_cur} {{^\s*[0-9]*\s*\*}} {
+        #var dc_pk 1;
+    };
+    #var dc_pn @dc_clean{$dc_cur};
+    #if {"$dc_pn" == ""} {
+        #return;
+    };
+    #NOP -- The whole name as the game shows it, article and brackets too, tried after the short name.;
+    #NOP -- Some items only answer to it (a pale green potion).;
+    #var dc_pa {$dc_cur};
+    #replace dc_pa {^{\s*[0-9]+\s+}} {};
+    #replace dc_pa {^*} {};
+    #replace dc_pa {{[.\s]+$}} {};
+    #format dc_pa {%l} {$dc_pa};
+    #var dc_art[$dc_pn] {$dc_pa};
+    #if {$dc_pk} {
+        #list dc_kept add {{$dc_pn}};
+        #math dc_kc[$dc_pn] {$dc_kc[$dc_pn] + $dc_pc};
+        .dc_forbid {$dc_pn};
+    } {
+        #NOP -- Words of an item that isn't yours are never used, so cache and keep can't catch it;
+        #if {&dc_mine[] > 0 && !@dc_mine_has{$dc_pn}} {
+            .dc_forbid {$dc_pn};
+        };
+        #if {"$dc_lcount[$dc_pn]" == ""} {
+            #list dc_loose add {{$dc_pn}};
+            #var dc_lcount[$dc_pn] $dc_pc;
+        } {
+            #math dc_lcount[$dc_pn] {$dc_lcount[$dc_pn] + $dc_pc};
+        };
+    };
+};
+
+#NOP -- .dc_forbid <name>: every word of the name goes in dc_kw, words never used to cache or keep;
+#alias {.dc_forbid} {
+    #var dc_pw {%1};
+    #replace dc_pw {{ +}} {;};
+    #foreach {$dc_pw} {dc_w} {
+        #var dc_w @dc_word{$dc_w};
+        #if {"$dc_w" != ""} {
+            #var dc_kw[$dc_w] 1;
+        };
+    };
+};
+
+#NOP -- @dc_clean{line}: the item's name in lower case, no count, *, article, brackets or full stop;
+#function {dc_clean} {
+    #var dc_cn {%0};
+    #replace dc_cn {^{\s*[0-9]+\s+}} {};
+    #replace dc_cn {^*} {};
+    #replace dc_cn {^{(?i)(a|an|the)\s+}} {};
+    #replace dc_cn {{ [(\x7b\[].*$}} {};
+    #replace dc_cn {{ -=.*$}} {};
+    #replace dc_cn {{[.\s]+$}} {};
+    #format result {%l} {$dc_cn};
+};
+
+#NOP -- @dc_word{word}: the word with only letters, digits, - and ' left;
+#function {dc_word} {
+    #format dc_wd {%l} {%0};
+    #replace dc_wd {{[^a-z0-9'\-]}} {};
+    #var result {$dc_wd};
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  CACHING;
+#NOP -------------------------------------------------------------------;
+
+#alias {.dc_cache_start} {
+    #var dc[state] caching;
+    #NOP -- The golem materials go in the cache too, so the golem summon answers are hidden till they are back;
+    #var mage_mat_hold 1;
+    #var dc[items] {};
+    #var dc_pass 0;
+    #var dc_full 0;
+    #var dc_tmo 0;
+    #list dc_mine create {};
+    .dc_echo {caching your items before Durantalist.};
+    .dc_inv {.dc_cache_mine};
+};
+
+#NOP -- .dc_cache_mine: everything you carry now is yours (dc_mine) and gets cached. Anything that shows up later,;
+#NOP -- like junk from his corpse, is not. How many of each were kept (dc_wask) is how many get kept again afterwards.;
+#alias {.dc_cache_mine} {
+    #list dc_mine create {};
+    #foreach {$dc_kept[%*]} {dc_n} {
+        #list dc_mine add {{$dc_n}};
+    };
+    #foreach {$dc_loose[%*]} {dc_n} {
+        #if {!@dc_mine_has{$dc_n}} {
+            #list dc_mine add {{$dc_n}};
+        };
+    };
+    #var dc_wask {$dc_kc};
+    unkeep all;
+    keep all equip;
+    keep tome;
+    .dc_inv {.dc_cache_pass};
+};
+
+#NOP -- @dc_num{value}: the number, or 0 when it is empty. A missing table entry is empty, and an empty value;
+#NOP -- inside a #if with || or && makes the whole check come out wrong.;
+#function {dc_num} {
+    #if {"%0" == ""} {
+        #var result 0;
+    } {
+        #var result {%0};
+    };
+};
+
+#NOP -- dc_always: words of items that are always kept, whether they were kept before or not. Each one goes out;
+#NOP -- as keep all <word>, only when an unkept item with that word is in the inventory just read (dc_loose).;
+#var dc_always {bag;satchel;coffin;stone;button};
+#alias {.dc_keep_always} {
+    #foreach {$dc_always} {dc_aw} {
+        #var dc_ahit 0;
+        #foreach {$dc_loose[%*]} {dc_n} {
+            #if {"$dc_n" == "%*$dc_aw%*"} {
+                #var dc_ahit 1;
+            };
+        };
+        #if {$dc_ahit} {
+            keep all $dc_aw;
+        };
+    };
+};
+
+#function {dc_mine_has} {
+    #var result 0;
+    #foreach {$dc_mine[%*]} {dc_mn} {
+        #if {"$dc_mn" == "%0"} {
+            #var result 1;
+        };
+    };
+};
+
+#NOP -- .dc_cache_pass: try every unkept item once. A pass that cached something reads the inventory again;
+#NOP -- for anything left, up to 3 passes;
+#alias {.dc_cache_pass} {
+    #math dc_pass {$dc_pass + 1};
+    #var dc_pass_got 0;
+    #list dc_todo create {};
+    #foreach {$dc_loose[%*]} {dc_n} {
+        #if {@dc_nodrop_has{$dc_n} == 0 && @dc_mine_has{$dc_n}} {
+            #list dc_todo add {{$dc_n}};
+        };
+    };
+    #var dc_ti 0;
+    .dc_next_item;
+};
+
+#function {dc_nodrop_has} {
+    #var result 0;
+    #foreach {$dc_nodrop[%*]} {dc_nd} {
+        #if {"$dc_nd" == "%0"} {
+            #var result 1;
+        };
+    };
+};
+
+#NOP -- .dc_next_item: the next unkept item, with its list of words to try (dc_cands);
+#alias {.dc_next_item} {
+    #math dc_ti {$dc_ti + 1};
+    #if {$dc_ti > &dc_todo[] || $dc_full} {
+        .dc_pass_done;
+        #return;
+    };
+    #var dc_name {$dc_todo[$dc_ti]};
+    #var dc_left {$dc_lcount[$dc_name]};
+    .dc_make_cands {$dc_name};
+    #var dc_ci 0;
+    .dc_next_cand;
+};
+
+#NOP -- .dc_make_cands <name>: the full name, then the main word (the last one before of, that, to ...),;
+#NOP -- then the other words from the end. A word in any kept item's name is never used, since cache takes kept;
+#NOP -- and worn items too. The full name is skipped when a kept item has the same name.;
+#alias {.dc_make_cands} {
+    #list dc_cands create {};
+    #var dc_fk 0;
+    #foreach {$dc_kept[%*]} {dc_k} {
+        #if {"$dc_k" == "%1"} {
+            #var dc_fk 1;
+        };
+    };
+    #if {!$dc_fk} {
+        #list dc_cands add {{%1}};
+        #if {"$dc_art[%1]" != "" && "$dc_art[%1]" != "%1"} {
+            #list dc_cands add {{$dc_art[%1]}};
+        };
+    };
+    #var dc_head {%1};
+    #replace dc_head {{ (of|that|to|bound|named|with|from|says)( .*)?$}} {};
+    #replace dc_head {{:.*$}} {};
+    #var dc_hw {$dc_head};
+    #replace dc_hw {{ +}} {;};
+    #list dc_hl create {$dc_hw};
+    #if {&dc_hl[] > 0} {
+        .dc_add_cand {$dc_hl[-1]};
+    };
+    #var dc_aw {%1};
+    #replace dc_aw {{ +}} {;};
+    #list dc_al create {$dc_aw};
+    #var dc_ai &dc_al[];
+    #while {$dc_ai > 0} {
+        .dc_add_cand {$dc_al[$dc_ai]};
+        #math dc_ai {$dc_ai - 1};
+    };
+};
+
+#alias {.dc_add_cand} {
+    #var dc_cw @dc_word{%1};
+    #if {"$dc_cw" == "" || "$dc_kw[$dc_cw]" == "1"} {
+        #return;
+    };
+    #format dc_cwl {%L} {$dc_cw};
+    #if {$dc_cwl < 3} {
+        #return;
+    };
+    #if {"|the|of|and|with|that|says|to|for|from|bound|sets|inlaid|named|very|" == "%*|$dc_cw|%*"} {
+        #return;
+    };
+    #if {"$dc_cw" == "%*'%*"} {
+        #return;
+    };
+    #foreach {$dc_cands[%*]} {dc_c} {
+        #if {"$dc_c" == "$dc_cw"} {
+            #return;
+        };
+    };
+    #list dc_cands add {{$dc_cw}};
+};
+
+#NOP -- .dc_next_cand: try the next word for this item;
+#alias {.dc_next_cand} {
+    #math dc_ci {$dc_ci + 1};
+    #if {$dc_ci > &dc_cands[]} {
+        .dc_echo {couldn't find a word for $dc_name, left on you.};
+        .dc_next_item;
+        #return;
+    };
+    #var dc_cand {$dc_cands[$dc_ci]};
+    .dc_send;
+};
+
+#NOP -- .dc_send: send cache with the word in dc_cand, the answer picks what comes next;
+#alias {.dc_send} {
+    #var dc_last {};
+    #var dc_unworn {};
+    #class {dc_try} {kill};
+    #class {dc_try} {open};
+    #NOP -- cache takes held and worn items too. If one comes off, it goes straight back (.dc_try_ok);
+    #action {^You unhold %*.$} {
+        #var dc_unworn hold;
+    } {1};
+    #action {^You remove %*.$} {
+        #var dc_unworn wear;
+    } {1};
+    #action {^You stealthfully cache %* in the room.$} {
+        .dc_try_ok {%%1};
+    } {1};
+    #action {^You don't appear to be carrying that.$} {
+        .dc_try_end;
+        .dc_next_cand;
+    } {1};
+    #action {^You cannot drop that.$} {
+        .dc_try_end;
+        .dc_nodrop_seen;
+        .dc_next_item;
+    } {1};
+    #NOP -- Any other line is kept, so an answer this doesn't know (the cache is full) can be shown;
+    #action {^You %*$} {
+        #var dc_last {You %%1};
+    } {9};
+    #class {dc_try} {close};
+    cache $dc_cand;
+    #delay {dc_try} {.dc_try_timeout} {4};
+};
+
+#alias {.dc_try_end} {
+    #undelay {dc_try};
+    #class {dc_try} {kill};
+};
+
+#NOP -- .dc_try_ok <name>: cached. The name is checked against the kept items, in case a word still caught one;
+#alias {.dc_try_ok} {
+    .dc_try_end;
+    #var dc_got @dc_clean{%1};
+    #if {"$dc_unworn" != ""} {
+        cache remove $dc_cand;
+        get $dc_cand;
+        $dc_unworn $dc_cand;
+        keep $dc_cand;
+        .dc_stuck {cache $dc_cand took $dc_got off you ($dc_unworn), it was put back. Check it is $dc_unworn and kept};
+        #return;
+    };
+    #foreach {$dc_kept[%*]} {dc_k} {
+        #if {"$dc_k" == "$dc_got"} {
+            #list dc[items] add {{{word}{$dc_cand}{name}{$dc_got}}};
+            .dc_stuck {cache $dc_cand took a kept item ($dc_got)};
+            #return;
+        };
+    };
+    #NOP -- Junk here means it comes back but isn't kept: it wasn't yours, or it was one of your unkept copies.;
+    #var dc_junk 0;
+    #if {!@dc_mine_has{$dc_got}} {
+        #var dc_junk 1;
+        .dc_echo {cache $dc_cand took $dc_got, which wasn't yours. It comes back but isn't kept.};
+    } {
+        #if {@dc_num{$dc_wask[$dc_got]} < 1} {
+            #var dc_junk 1;
+        } {
+            #math dc_wask[$dc_got] {$dc_wask[$dc_got] - 1};
+        };
+    };
+    #list dc[items] add {{{word}{$dc_cand}{name}{$dc_got}{junk}{$dc_junk}}};
+    #var dc_pass_got 1;
+    #var dc_tmo 0;
+    #NOP -- More of the same item: the word that worked goes again;
+    #math dc_left {$dc_left - 1};
+    #if {$dc_left > 0} {
+        .dc_send;
+        #return;
+    };
+    .dc_next_item;
+};
+
+#NOP -- No known answer in 4 seconds. Two in a row means the cache is full (or the game changed): stop caching;
+#alias {.dc_try_timeout} {
+    #class {dc_try} {kill};
+    .dc_echo {no answer to cache $dc_cand. Last line: $dc_last};
+    #math dc_tmo {$dc_tmo + 1};
+    #if {$dc_tmo >= 2} {
+        #var dc_full 1;
+    };
+    .dc_next_item;
+};
+
+#alias {.dc_pass_done} {
+    #var dc_tmo 0;
+    #if {$dc_pass_got && !$dc_full && $dc_pass < 3} {
+        .dc_inv {.dc_cache_pass};
+        #return;
+    };
+    #NOP -- Your items that stayed on you (they can't be cached) are kept again one by one, never keep all;
+    .dc_rekeep {.dc_keep_always;.dc_go_fight};
+};
+
+#alias {.dc_go_fight} {
+    #var dc[state] fight;
+    .dc_watch;
+    .dc_echo {&dc[items][] items cached. On to Durantalist.};
+    #if {"$dc[from]" == "east"} {
+        #NOP -- The bot's next step is the w from the east room, already walked, so it is skipped;
+        .dc_walk {e} {$dc_mob_room} {.dc_resume_skip};
+    };
+    #elseif {"$dc[from]" == "guard"} {
+        #NOP -- Back into his room, the bot's next step is still the one out of it;
+        .dc_walk {e} {$dc_mob_room} {.dc_resume};
+    };
+    #else {
+        .dc_resume;
+    };
+};
+
+#NOP -- .dc_resume: the bot carries on. With no bot running nothing is sent, since .. only exists with a bot loaded;
+#alias {.dc_resume} {
+    #if {&{bot[active]} && "$bot[active]" == "1"} {
+        ..;
+    };
+};
+
+#alias {.dc_resume_skip} {
+    #if {&{bot[active]} && "$bot[active]" == "1"} {
+        #math bot[step] {$bot[step] + 1};
+    };
+    .dc_resume;
+};
+
+#NOP -- .dc_nodrop_seen: the item can't leave your inventory. It is saved, so it is never tried again, only when;
+#NOP -- the word tried can't be another unkept item (the full name, or a word only this item's name has).;
+#alias {.dc_nodrop_seen} {
+    #var dc_nd_n 0;
+    #foreach {$dc_loose[%*]} {dc_n} {
+        #if {" $dc_n " == "%* $dc_cand %*"} {
+            #math dc_nd_n {$dc_nd_n + 1};
+        };
+    };
+    #if {"$dc_cand" == "$dc_name" || $dc_nd_n <= 1} {
+        .dc_echo {$dc_name can't leave your inventory, it stays on you and won't be tried again.};
+        #list dc_nodrop add {{$dc_name}};
+        .dc_save;
+    } {
+        .dc_echo {$dc_name can't leave your inventory (or another item with $dc_cand in its name can't), it stays on you.};
+    };
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  KEEPING YOUR ITEMS AGAIN;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- .dc_rekeep <then>: read the inventory, keep every item of yours (dc_mine) that isn't kept, then run <then>.;
+#NOP -- Each is kept by a word from its name, the same way as cache, words of other items are never used.;
+#alias {.dc_rekeep} {
+    #var dc_rk_then {%1};
+    .dc_inv {.dc_rekeep_list};
+};
+
+#alias {.dc_rekeep_list} {
+    #list dc_rk create {};
+    #NOP -- Only items that were kept before and are still on you (not cached) are kept again;
+    #foreach {$dc_loose[%*]} {dc_n} {
+        #if {@dc_num{$dc_wask[$dc_n]} > 0} {
+            #list dc_rk add {{$dc_n}};
+        };
+    };
+    #var dc_ri 0;
+    .dc_rekeep_next;
+};
+
+#alias {.dc_rekeep_next} {
+    #math dc_ri {$dc_ri + 1};
+    #if {$dc_ri > &dc_rk[]} {
+        #var dc_rk_run {$dc_rk_then};
+        #var dc_rk_then {};
+        $dc_rk_run;
+        #return;
+    };
+    #var dc_name {$dc_rk[$dc_ri]};
+    .dc_make_cands {$dc_name};
+    #var dc_ci 0;
+    #var dc_rk_n 1;
+    .dc_rekeep_cand;
+};
+
+#alias {.dc_rekeep_cand} {
+    #math dc_ci {$dc_ci + 1};
+    #if {$dc_ci > &dc_cands[]} {
+        .dc_echo {couldn't find a word to keep $dc_name again, keep it by hand.};
+        .dc_rekeep_next;
+        #return;
+    };
+    #var dc_cand {$dc_cands[$dc_ci]};
+    #var dc_last {};
+    #NOP -- keep <word> 2 is the second item that answers to the word, so each copy is kept by its number;
+    #if {$dc_rk_n > 1} {
+        #var dc_kn {$dc_cand $dc_rk_n};
+    } {
+        #var dc_kn {$dc_cand};
+    };
+    #class {dc_try} {kill};
+    #class {dc_try} {open};
+    #action {^You keep %*.$} {
+        .dc_try_end;
+        .dc_rekeep_ok {%%1};
+    } {1};
+    #action {^You have no %*.$} {
+        #undelay {dc_try};
+        .dc_rekeep_timeout;
+    } {1};
+    #action {^You %*$} {
+        #var dc_last {You %%1};
+    } {9};
+    #class {dc_try} {close};
+    keep $dc_kn;
+    #delay {dc_try} {.dc_rekeep_timeout} {3};
+};
+
+#NOP -- No You keep line: the word didn't find it, try the next;
+#alias {.dc_rekeep_timeout} {
+    #class {dc_try} {kill};
+    #NOP -- No copy with that number: the word already kept every copy it finds, so on to the next item;
+    #if {$dc_rk_n > 1} {
+        .dc_rekeep_next;
+        #return;
+    };
+    .dc_rekeep_cand;
+};
+
+#NOP -- .dc_rekeep_ok <name>: kept. A word that kept something not yours is undone at once;
+#alias {.dc_rekeep_ok} {
+    #var dc_got @dc_clean{%1};
+    #NOP -- A * in front: that copy was kept already, so the next number goes, up to 30;
+    #var dc_was 0;
+    #regexp {%1} {{^\*}} {
+        #var dc_was 1;
+    };
+    #if {$dc_was} {
+        #math dc_rk_n {$dc_rk_n + 1};
+        #if {$dc_rk_n > 30} {
+            .dc_rekeep_next;
+            #return;
+        };
+        #var dc_ci {$dc_ci - 1};
+        .dc_rekeep_cand;
+        #return;
+    };
+    #if {@dc_num{$dc_wask[$dc_got]} < 1} {
+        unkeep $dc_kn;
+        #var dc_rk_n 1;
+        .dc_rekeep_cand;
+        #return;
+    };
+    #math dc_wask[$dc_got] {$dc_wask[$dc_got] - 1};
+    #NOP -- More copies of the same item to keep: the same word goes again with the next number;
+    #math dc_lcount[$dc_name] {$dc_lcount[$dc_name] - 1};
+    #math dc_rk_n {$dc_rk_n + 1};
+    #if {$dc_lcount[$dc_name] > 0 && @dc_num{$dc_wask[$dc_name]} > 0} {
+        #var dc_ci {$dc_ci - 1};
+        .dc_rekeep_cand;
+        #return;
+    };
+    .dc_rekeep_next;
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  TAKING THEM BACK;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- .dc_back_start: the game's own cache list (cache with no item) says what to take out.;
+#NOP -- Each round takes out everything it lists and reads it again, until it is empty (up to 4 rounds).;
+#NOP -- So it works even when dc[items] (what was cached) is lost.;
+#alias {.dc_back_start} {
+    #var dc[state] returning;
+    #var dc_bpass 0;
+    #NOP -- dc_bkeep: how many copies of each name were kept before, so only that many are kept again;
+    #var dc_bkeep {};
+    #foreach {$dc[items][%*]} {dc_it} {
+        #if {"$dc_it[junk]" != "1"} {
+            #math dc_bkeep[$dc_it[name]] {$dc_bkeep[$dc_it[name]] + 1};
+        };
+    };
+    #var dc_bneed {$dc_bkeep};
+    .dc_echo {taking your items back out of the cache.};
+    .dc_cache_list {.dc_back_pass};
+};
+
+#NOP -- .dc_cache_list <then>: send cache, dc_left gets one name for each >name line, then <then> runs.;
+#NOP -- An empty cache answers There used to be items cached here... right after it is emptied, and Cache what? later.;
+#NOP -- A bare > line is the prompt, not an item.;
+#alias {.dc_cache_list} {
+    #var dc_cl_then {%1};
+    #list dc_left create {};
+    #class {dc_try} {kill};
+    #class {dc_try} {open};
+    #action {^>%+$} {
+        #list dc_left add {{@dc_clean{%%1}}};
+    } {1};
+    #action {^Cache what?$} {
+        .dc_cache_list_end;
+    } {1};
+    #action {^There used to be items cached here...$} {
+        .dc_cache_list_end;
+    } {1};
+    #class {dc_try} {close};
+    cache;
+    #delay {dc_try} {.dc_cache_list_end} {3};
+};
+
+#alias {.dc_cache_list_end} {
+    .dc_try_end;
+    #var dc_cl_run {$dc_cl_then};
+    #var dc_cl_then {};
+    $dc_cl_run;
+};
+
+#alias {.dc_back_pass} {
+    #if {&dc_left[] == 0} {
+        #NOP -- Everything is out. Keep as many of each as were kept before, each keep checked by the name it kept.;
+        #var dc_wask {$dc_bneed};
+        .dc_rekeep {.dc_keep_always;.dc_inv {.dc_back_check}};
+        #return;
+    };
+    #math dc_bpass {$dc_bpass + 1};
+    #if {$dc_bpass > 4} {
+        #foreach {$dc_left[%*]} {dc_m} {
+            #echo {<faa>DURA CACHE: still in the cache: $dc_m<088>};
+        };
+        .dc_stuck {&dc_left[] items are still in the cache};
+        #return;
+    };
+    #list dc_btodo create {};
+    #foreach {$dc_left[%*]} {dc_n} {
+        #list dc_btodo add {{$dc_n}};
+    };
+    #var dc_bi 0;
+    .dc_back_next;
+};
+
+#NOP -- .dc_back_next: the next listed item. The word that cached it is tried first, then words from its name;
+#alias {.dc_back_next} {
+    #math dc_bi {$dc_bi + 1};
+    #if {$dc_bi > &dc_btodo[]} {
+        .dc_cache_list {.dc_back_pass};
+        #return;
+    };
+    #var dc_bname {$dc_btodo[$dc_bi]};
+    #list dc_bcands create {};
+    #foreach {$dc[items][%*]} {dc_it} {
+        #if {"$dc_it[name]" == "$dc_bname"} {
+            #if {&dc_bcands[] == 0} {
+                #list dc_bcands add {{$dc_it[word]}};
+            };
+        };
+    };
+    #var dc_kw {};
+    .dc_make_cands {$dc_bname};
+    #foreach {$dc_cands[%*]} {dc_c} {
+        #if {"$dc_c" != "$dc_bcands[1]"} {
+            #list dc_bcands add {{$dc_c}};
+        };
+    };
+    #var dc_bci 0;
+    .dc_back_cand;
+};
+
+#NOP -- cache remove lays the item on the ground, then it is picked up with the same word.;
+#NOP -- A long name wraps, so the line is matched only up to from your cache.;
+#alias {.dc_back_cand} {
+    #math dc_bci {$dc_bci + 1};
+    #if {$dc_bci > &dc_bcands[]} {
+        .dc_echo {couldn't find a word to take $dc_bname out of the cache.};
+        .dc_back_next;
+        #return;
+    };
+    #var dc_bw {$dc_bcands[$dc_bci]};
+    #class {dc_try} {kill};
+    #class {dc_try} {open};
+    #action {^You remove %* from your cache} {
+        .dc_try_end;
+        .dc_back_get;
+    } {1};
+    #class {dc_try} {close};
+    cache remove $dc_bw;
+    #delay {dc_try} {.dc_back_cand} {3};
+};
+
+#NOP -- .dc_back_get: pick up what cache remove laid down. Nothing is kept here. Once all are out, .dc_rekeep keeps;
+#NOP -- them one by one, never keep all, checking each keep by the name the game answers with.;
+#alias {.dc_back_get} {
+    #class {dc_try} {kill};
+    #class {dc_try} {open};
+    #action {^%*: Taken.$} {
+        .dc_try_end;
+        .dc_back_next;
+    } {1};
+    #class {dc_try} {close};
+    get $dc_bw;
+    #delay {dc_try} {.dc_back_get_fail} {4};
+};
+
+#alias {.dc_back_get_fail} {
+    #class {dc_try} {kill};
+    .dc_echo {get $dc_bw didn't answer, $dc_bname may be on the ground here.};
+    .dc_back_next;
+};
+
+#NOP -- .dc_back_check: every cached item has to be on you and kept. One that is there but not kept is;
+#NOP -- kept by its full name. One that isn't there at all stops the bot.;
+#alias {.dc_back_check} {
+    #list dc_missing create {};
+    #foreach {$dc[items][%*]} {dc_it} {
+        #var dc_found 0;
+        #foreach {$dc_kept[%*]} {dc_n} {
+            #if {"$dc_n" == "$dc_it[name]"} {
+                #var dc_found 1;
+            };
+        };
+        #if {!$dc_found} {
+            #foreach {$dc_loose[%*]} {dc_n} {
+                #if {"$dc_n" == "$dc_it[name]"} {
+                    #var dc_found 2;
+                };
+            };
+        };
+        #if {!$dc_found} {
+            #list dc_missing add {{$dc_it[name]}};
+        };
+    };
+    #NOP -- Fewer copies kept than before: the keeps couldn't find a word for it, so say so;
+    #foreach {*dc_bneed[]} {dc_n} {
+        #var dc_have {$dc_kc[$dc_n]};
+        #if {"$dc_have" == ""} {
+            #var dc_have 0;
+        };
+        #if {$dc_have < $dc_bneed[$dc_n]} {
+            #echo {<faa>DURA CACHE: $dc_n came back but only $dc_have of $dc_bneed[$dc_n] are kept, keep the rest by hand.<088>};
+        };
+    };
+    #if {&dc_missing[] > 0} {
+        #foreach {$dc_missing[%*]} {dc_m} {
+            #echo {<faa>DURA CACHE: not back on you: $dc_m<088>};
+        };
+        .dc_stuck {&dc_missing[] items are not back on you};
+        #return;
+    };
+    #var dc[items] {};
+    #var dc[state] {};
+    #var mage_mat_hold 0;
+    .dc_echo {every item is back and kept.};
+    bagcount;
+    #NOP -- dcback by hand leaves the bot alone;
+    #if {"$dc[leave]" == ""} {
+        #return;
+    };
+    #if {"$dc[leave]" == "w"} {
+        #NOP -- The bot's next step is the w into this room, already walked, so it is skipped;
+        #delay {dc_resume} {.dc_resume_skip} {4};
+    } {
+        #delay {dc_resume} {.dc_walk {e} {$dc_mob_room} {.dc_resume}} {4};
+    };
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  BY HAND;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- dccache: in the cache room the game's own list too (cache with no item);
+#alias {dccache} {
+    #map get roomvnum dc_v;
+    .dc_rooms $dc_v;
+    #if {"$dc_v" == "$dc_room"} {
+        cache;
+    };
+    #if {&dc[items][] == 0} {
+        .dc_echo {nothing cached. State: $dc[state]};
+        #return;
+    };
+    #foreach {$dc[items][%*]} {dc_it} {
+        .dc_echo {$dc_it[name] (cache remove $dc_it[word])};
+    };
+    .dc_echo {&dc[items][] items, state $dc[state]. dcback takes them out in room $dc_room.};
+};
+
+#NOP -- dcstore: cache your items here by hand, with no bot. Fight him yourself, then dcback;
+#alias {dcstore} {
+    #map get roomvnum dc_v;
+    .dc_rooms $dc_v;
+    #if {"$dc_v" != "$dc_room"} {
+        .dc_echo {go to the cache room ($dc_room, west of Durantalist) first.};
+        #return;
+    };
+    #if {"$dc[state]" != ""} {
+        .dc_echo {already busy ($dc[state]). dccache shows what is cached, dcreset clears it.};
+        #return;
+    };
+    #var dc[from] {};
+    .dc_cache_start;
+};
+
+#alias {dcback} {
+    #map get roomvnum dc_v;
+    .dc_rooms $dc_v;
+    #if {"$dc_v" != "$dc_room"} {
+        .dc_echo {go to the cache room ($dc_room, west of Durantalist) first.};
+        #return;
+    };
+    #var dc[leave] {};
+    .dc_back_start;
+};
+
+#alias {dcreset} {
+    #class {dc_watch} {kill};
+    #class {dc_guard} {kill};
+    #var dc[pass] 0;
+    #undelay {dc_wait};
+    #class {dc_try} {kill};
+    #class {dc_inv} {kill};
+    #undelay {dc_try};
+    #undelay {dc_walk};
+    #var dc[state] {};
+    #if {&dc[items][] == 0} {
+        #var mage_mat_hold 0;
+    };
+    .dc_echo {state cleared. Items still listed: &dc[items][] (dccache).};
+};

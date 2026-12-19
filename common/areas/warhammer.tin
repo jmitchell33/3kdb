@@ -1,0 +1,62 @@
+#class {warhammer} {kill};
+#class {warhammer} {open};
+
+#NOP -- Warhammer 40,000: the vault in the Imperial gunship's cargo bay opens with a security card.;
+#NOP -- Commissar Hevok drops the card. The warhammer bot keeps it at once, so no corpse action bags it.;
+#NOP -- The bot visits the gunship last and runs .wh_vault in the cargo bay. The card is let go when the bot ends.;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the card off the commissar's corpse, only while the warhammer bot runs.;
+#alias {.wh_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "warhammer"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Commissar%*"} {
+        #return;
+    };
+    get security card from corpse;
+    keep security card;
+};
+
+#NOP -- Bot step in the cargo bay: unlock the vault, go in, take what is there and come back out.;
+#NOP -- Without a card the game says so and the bot carries on.;
+#alias {.wh_vault} {
+    .pause;
+    #class {wh_vault} {kill};
+    #class {wh_vault} {open};
+    #action {^You insert the security card into the vault's panel.} {
+        .wh_vault_in;
+    };
+    #action {^The vault is already unlocked!$} {
+        .wh_vault_in;
+    };
+    #action {^You don't have the right security card to unlock the vault.$} {
+        #echo {<faa>Warhammer:<088> no security card, the vault is skipped.};
+        .wh_vault_end;
+    };
+    #class {wh_vault} {close};
+    #delay {wh_vault_fallback} {.wh_vault_end} {8};
+    unlock vault;
+};
+
+#alias {.wh_vault_in} {
+    #class {wh_vault} {kill};
+    #undelay {wh_vault_fallback};
+    open vault;
+    vault;
+    get all;
+    out;
+    #delay {wh_vault_done} {.wh_vault_end} {4};
+};
+
+#alias {.wh_vault_end} {
+    #class {wh_vault} {kill};
+    #undelay {wh_vault_fallback};
+    ..;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the card it kept.;
+#alias {.wh_release} {
+    unkeep security card;
+};
+
+#class {warhammer} {close};

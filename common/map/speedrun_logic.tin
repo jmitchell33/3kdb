@@ -71,7 +71,7 @@
 
 #NOP -- The filters speedruns takes. A type is the second part of an .add_speedrun line.;
 #NOP -- A realm comes from the area the map has for the speedrun's room.;
-#list speedruns_types create {shop;mob;area;eq;item;misc;clan;crafting};
+#list speedruns_types create {shop;mob;area;eq;item;misc;clan;crafting;deathtrap};
 #list speedruns_realms create {chaos;fantasy;science;pinnacle;newbieland};
 
 #NOP -- .speedrun_filter <word>: leaves the type it stands for in speedrunPickType, or the realm in speedrunPickRealm.;
@@ -280,7 +280,7 @@
     {
         #echo {<ccf>  <fff>$speedrunCount<ccf> of <fff>&speedruns_name[]<ccf> speedruns shown.    <088>};
     };
-    #echo {<fff>    Types:   <ccf>shop  mob  area  eq  item  misc  clan  crafting    <088>};
+    #echo {<fff>    Types:   <ccf>shop  mob  area  eq  item  misc  clan  crafting  deathtrap    <088>};
     #echo {<fff>    Realms:  <ccf>chaos  fantasy  science  pinnacle  newbieland    <088>};
     #echo {<ccf>    A few letters are enough (<dfc>fan<ccf>, <dfc>sci<ccf>, <dfc>ch<ccf>, <dfc>sh<ccf>). Mix them and add words    <088>};
     #echo {<ccf>    from a name or description: <dfc>speedruns fan mob<ccf>, <dfc>speedruns ch smurf    <088>};
@@ -324,6 +324,36 @@
     #list speedruns_type add {%2};
     #list speedruns_vnum add {%3};
     #list speedruns_desc add {%4};
+};
+
+#NOP -- .deathtrap_arrived <speedrun>: go runs this when a deathtrap speedrun reaches its room.;
+#NOP -- It only says what is here and which command would end it all. Nothing is sent to the game.;
+#alias {.deathtrap_arrived} {
+    #var dt_idx 0;
+    #var dt_place {};
+    #var dt_cmd {};
+    #list speedruns_name find {%1} dt_idx;
+    #if {!$dt_idx} {
+        #return;
+    };
+    #regex {$speedruns_desc[$dt_idx]} {{^Death trap: (.*) \((.*)\)$}} {
+        #var dt_place {&2};
+        #var dt_cmd {&3};
+    };
+    #NOP -- The map can be ahead of you or in the wrong room, so the room line has to fit the map's room by name or exits.;
+    #map get roomname dt_map_name;
+    #map get roomvnum dt_map_vnum;
+    #var dt_line {$room_short};
+    #regex {$room_short} {{^(.*?)\s*$}} {
+        #var dt_line {&2};
+    };
+    #if {"$dt_line" != "$dt_map_name" && "@swalk_exits{$room_short}" != "@mapExitList{$dt_map_vnum}"} {
+        #echo {<faa>  The map says this is the death trap room, but this room doesn't look like it. Check where you are.<088>};
+        #return;
+    };
+    #echo {<faa>  ~~~ You stand at the edge of a death trap: <fff>$dt_place<faa>. ~~~<088>};
+    #echo {<faa>  Nothing was sent. If you really wish to die, type: <fff>$dt_cmd<088>};
+    #echo {<faa>  Otherwise, back away slowly and live to bot another day.<088>};
 };
 
 

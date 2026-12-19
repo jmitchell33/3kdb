@@ -1,0 +1,129 @@
+#class {badger_keepsnap} {kill};
+#class {badger_keepsnap} {open};
+
+#NOP -- keepsnap: for mobs that unkeep what you carry without a message (thieves).;
+#NOP -- .keep_snap notes every kept item before you meet one, and .keep_restore keeps them all again afterwards.;
+#NOP -- Each place that needs it has its own lines below, under a comment with the area's name.;
+
+#NOP Askar's Manor;
+#NOP -- Padrin unkeeps everything you can drop when you walk in and steals some of it. The askarsmanor bot kills him and his;
+#NOP -- corpse gives it back, but it all stays unkept, so it could be sold or bagged. The hooks are in common/areas/askarsmanor.tin.;
+#var am_padrin_before {.keep_snap {..}};
+#var am_padrin_after {.keep_padrin_back};
+#alias {.keep_padrin_back} {
+    get all from corpse;
+    .keep_restore;
+};
+
+#NOP Chapel;
+#NOP -- A Brigand Party unkeeps everything you can drop and steals some of it, again and again while you stand there.;
+#NOP -- The only lines it shows are the ones for things that can't be dropped, so they mean everything is unkept now.;
+#NOP -- Their corpse gives back what they took. The hooks are in common/areas/chapel.tin.;
+#var chapel_before {.keep_snap {..}};
+#var chapel_after {.keep_chapel_back};
+#action {^You can't drop your party banner.$} {
+    .keep_robbed;
+};
+#NOP -- Each corpse's loot is bagged right away, so what is loose here is yours, and a plain keep all gets every item.;
+#NOP -- Some items are not kept by their full name, the game says it kept them all and keeps none.;
+#NOP -- On a shop trip loot is loose too, so nothing is kept then (bid[state], ident.tin).;
+#alias {.keep_robbed} {
+    #if {"$bot[alias]" == "chapel" && "$bid[state]" != "sell"} {
+        #delay {keep_robbed} {
+            keep all;
+        } {0.1};
+    };
+};
+#NOP -- Runs on the corpse before the corpse actions. All bags are kept by that one word, then the noted names.;
+#alias {.keep_chapel_back} {
+    get all from corpse;
+    keep all bag;
+    .keep_restore;
+};
+
+#NOP -- .keep_snap {<command>}: an inventory between two markers notes every kept item you carry, then runs the command.;
+#NOP -- Rows can be normal " 1 *Tech Ultra-Cooler.", necromancer " *Tech Ultra-Cooler", or in a shop "12 : *Tech Ultra-Cooler   keeping" or "112: *...".;
+#NOP -- Worn, wielded and held items are left out, since a thief can't take those.;
+#NOP -- Between the markers one action takes every line first (priority 1), so no other row action can take a row from it.;
+#alias {.keep_snap} {
+    #var keep_snap_then {%1};
+    #var keep_snap_list {};
+    #var keep_snap_n 0;
+    #class {keep_snap} {kill};
+    #class {keep_snap} {open};
+    #NOP -- The marker lines are hidden only while a snapshot runs. .keep_snap_done removes them with the class.;
+    #gag {^There is no keepsnapstart here.$};
+    #gag {^There is no keepsnapend here.$};
+    #action {^There is no keepsnapstart here.$} {
+        #class {keep_snap_rows} {kill};
+        #class {keep_snap_rows} {open};
+        #NOP -- Three levels deep (alias, action, action), so the line is %%%1 here.;
+        #action {%*} {
+            .keep_snap_line {%%%1};
+        } {1};
+        #class {keep_snap_rows} {close};
+    } {3};
+    #class {keep_snap} {close};
+    get keepsnapstart;
+    i;
+    get keepsnapend;
+    #delay {keep_snap} {
+        .keep_snap_done;
+    } {10};
+};
+
+#NOP -- .keep_snap_line <line>: one line of the inventory between the markers.;
+#alias {.keep_snap_line} {
+    #var keep_snap_row {%1};
+    #regex {$keep_snap_row} {{^There is no keepsnapend here\.$}} {
+        .keep_snap_done;
+    } {
+        #regex {$keep_snap_row} {{^\s*(?:\d+\s*(?::\s*)?)?\*(.+?)(?:\s+keeping)?\s*$}} {
+            #var keep_snap_row {&2};
+            #if {"$keep_snap_row" != "%*(worn%*" && "$keep_snap_row" != "%*(wielded%*" && "$keep_snap_row" != "%*(held%*"} {
+                .keep_snap_add;
+            };
+        };
+    };
+};
+
+#NOP -- .keep_snap_done: the end marker came (or the 10 second wait ran out), so the command given to .keep_snap runs.;
+#alias {.keep_snap_done} {
+    #class {keep_snap_rows} {kill};
+    #class {keep_snap} {kill};
+    #undelay {keep_snap};
+    #echo {<cfb>keepsnap:<088> noted &keep_snap_list[] kept items.};
+    $keep_snap_then;
+};
+
+#NOP -- .keep_snap_add: adds keep_snap_row to the kept list as a name keep can use, without its article, counts or tags.;
+#alias {.keep_snap_add} {
+    #regex {$keep_snap_row} {{^(.*?)[.]?\s*(\(.*|\x7B.*|\[.*)?$}} {
+        #var keep_snap_row {&2};
+    };
+    #regex {$keep_snap_row} {{^(?i:a|an|the) (.+)$}} {
+        #var keep_snap_row {&2};
+    };
+    #format keep_snap_row {%l} {$keep_snap_row};
+    #if {"$keep_snap_row" != "" && @keep_snap_has{$keep_snap_row} == 0} {
+        #list keep_snap_list add {{$keep_snap_row}};
+    };
+};
+
+#function {keep_snap_has} {
+    #list keep_snap_list find {%1} keep_snap_at;
+    #if {$keep_snap_at > 0} {
+        #return 1;
+    };
+    #return 0;
+};
+
+#NOP -- .keep_restore: keeps every item .keep_snap noted again, all copies of each.;
+#alias {.keep_restore} {
+    #foreach {*keep_snap_list[]} {keep_snap_i} {
+        keep all $keep_snap_list[$keep_snap_i];
+    };
+    #echo {<cfb>keepsnap:<088> kept &keep_snap_list[] items again.};
+};
+
+#class {badger_keepsnap} {close};

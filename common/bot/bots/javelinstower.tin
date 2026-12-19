@@ -1,0 +1,43 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Javelin's Tower};
+#var check_room 0;
+
+#var bot_message_1 '----  JAVELIN'S TOWER STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts outside the tower and ends there. ignore illusion leads in.;
+#NOP -- The button on the staircase takes you to the top. Rubbing the statue there opens the library to the east.;
+#NOP -- Javelin's chambers to the west are sealed by a pattern nobody has worked out yet, so they are left out.;
+#var {bot[path]} {.jvIn;climb;.jvButton;.jvLibrary;w;descend;descend;w};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Flame Giant} {target} {giant}}};
+
+#NOP -- .jvIn: stepping through the illusion shows no room, so the bot looks.;
+#alias {.jvIn}
+{
+    ignore illusion;
+    glance;
+};
+
+#NOP -- .jvButton: the button moves you to the top of the tower without showing the room, so the map is put there and the bot looks.;
+#alias {.jvButton}
+{
+    push button;
+    #map goto 37868;
+    glance;
+};
+
+#NOP -- .jvLibrary: rubbing the statue opens the library door.;
+#alias {.jvLibrary}
+{
+    rub statue;
+    e;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

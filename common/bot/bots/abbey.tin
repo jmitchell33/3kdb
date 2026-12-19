@@ -1,0 +1,105 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Abbey};
+#var check_room 0;
+
+#var bot_message_1 '----  ABBEY OF TYR STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the misty forest at the Abbey's entrance and ends there.;
+#NOP -- Walks the forest, the temple and the clearings, then the bell chamber, the grave and the crypt under the altar.;
+#NOP -- Sir Marcus guards the altar, so he is killed before the stairs down.;
+#NOP -- The ghost of Sarnloc and Sir Ostford only show up after a command, and Sir Saren is in the grave once it is dug up.;
+#NOP -- The bone throne past the crypt can only be entered while carrying the platinum medallion from the bell chamber.;
+#var {bot[path]} {e;e;se;e;e;enter;n;e;s;s;w;e;n;e;w;n;w;s;out;w;n;nw;nw;nw;w;e;se;se;se;ne;e;e;se;climb vines;.abWrench;.abWrench;d;s;s;sw;w;e;ne;.abShovel;ne;.abGrave;u;n;n;nw;w;w;sw;s;s;se;nw;n;w;nw;w;w;e;e;se;e;e;enter;e;e;.abAltar;d;.abLid;s;e;n;.abThrone;.abBack;n;w;e;s;s;w;n;u;u;w;w;out;w;w;nw;w;w};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Sir Marcus} {target} {marcus}}};
+#list botmobs add {{{long} {Sir Gareth} {target} {gareth}}};
+#list botmobs add {{{long} {Sir Saren} {target} {saren}}};
+#list botmobs add {{{long} {Ostford} {target} {ostford}}};
+#list botmobs add {{{long} {The ghost of Sarnloc} {target} {ghost}}};
+#list botmobs add {{{long} {Lord Dakath} {target} {dakath}}};
+#list botmobs add {{{long} {Sir Fenick the skeletal knight} {target} {fenick}}};
+
+#NOP -- .abWrench: the first wrench in the bell chamber brings out the ghost of Sarnloc, the second takes the medallion.;
+#NOP -- The glance after shows the room again, so the bot sees the ghost and fights it.;
+#alias {.abWrench}
+{
+    wrench symbol;
+    glance;
+};
+
+#NOP -- The medallion is kept while the bot runs, so the kills before the throne don't bag it.;
+#action {^As you wrench the medallion from the neck of the skeleton} {
+    keep medallion;
+    #var ab_medal 1;
+} {2};
+
+#NOP -- .abShovel: the gravedigger's shovel lies in the clearing southwest of the grave, and the grave can't be dug without it.;
+#NOP -- It is kept so a kill on the way there doesn't bag it, and let go once the grave is dug.;
+#NOP -- The first get only pulls it out of the grass, the second one picks it up.;
+#alias {.abShovel}
+{
+    sw;
+    get shovel;
+    get shovel;
+    keep shovel;
+};
+
+#NOP -- .abGrave: digging up the grave opens the way down to Sir Saren.;
+#NOP -- The map's own way down fetches the shovel first and passes extra rooms, which made the bot walk on too early.;
+#NOP -- So the map is put in the chamber before the plain d goes out, since a d from the clearing would run that long way.;
+#alias {.abGrave}
+{
+    desecrate grave;
+    unkeep shovel;
+    #map goto {4370};
+    #send {d};
+};
+
+#NOP -- .abAltar: pushing the altar opens the stairs down to the crypt.;
+#alias {.abAltar}
+{
+    push altar;
+    d;
+};
+
+#NOP -- .abLid: pushing the sarcophagus lid in the crypt wakes Sir Ostford.;
+#alias {.abLid}
+{
+    push lid;
+    glance;
+};
+
+#NOP -- .abThrone goes east to Lord Dakath's throne only with the medallion, and .abBack comes back out.;
+#NOP -- Without it both steps only glance, so the bot stays in the crypt and carries on.;
+#alias {.abThrone}
+{
+    #if {"$ab_medal" == "1"} {
+        #var ab_throne 1;
+        e;
+    } {
+        #var ab_throne 0;
+        glance;
+    };
+};
+#alias {.abBack}
+{
+    #if {"$ab_throne" == "1"} {
+        #var ab_throne 0;
+        #var ab_medal 0;
+        unkeep medallion;
+        w;
+    } {
+        glance;
+    };
+};
+#var ab_medal 0;
+#var ab_throne 0;
+
+#class {bot} {close}
+#read common/bot/generic.tin;

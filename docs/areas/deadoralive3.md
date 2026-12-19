@@ -1,0 +1,14 @@
+# Dead or Alive 3
+
+**Chaos**, mob class 6k to 81k
+
+- **Creator:** Kendric
+- **Rewards:** Quest - #1 Marbles. Ein's trench coat, Leifang's heels, a gourd (Brad Wong), a grenade (Leon), Bass's Glasses, Tina's Gloves, Hitomi's Jacket, Energy Staff (enchanted) from Omega Coins - none, the mobs carry no gold Items - Ein's trench coat (Ein), Leifang's heels (Leifang), A gourd (Brad Wong), A grenade (Leon), Bass's Glasses (Bass), Tina's Gloves (Tina), Average essence of ascension (Tina), Hitomi's Jacket (Hitomi), Energy Staff (enchanted) (Omega)
+- **Rooms:** 23
+- **Getting there:** From Chaos: enter, 4w, e, s, w, s, 2e, grab joystick, w, s, play dead or alive 3
+- **Getting back:** gameover, n, e, out, 2w, n, e, n, 2w, 3e, vortex
+- **Note:** A fighting game: pick a stage at character selection, beat its fighters, then each stage has its own way back. Snow: e, s, kill Ein, search snow, open trapdoor. Building: w, jump through window, Jan Lee then Leifang, open grate. Cliff: kill Brad Wong, jump three times. Cage: Bayman then Leon, open door from the southwest corner. Aquarium: Bass then Tina, climb ladder, swim out. Forest: e, Hitomi, cave, search leaves. Final: Omega attacks, end game. The map has a secret area from jump over cave in the forest, but the game says it probably wouldn't work, not solved yet.
+- **Bot mobs:** Ein, Jan Lee, Leifang, Brad Wong, Bayman, Leon, Bass, Tina, Hitomi, Omega
+- **Bots:** deadoralive3
+
+[All areas](../areas.md)

@@ -3,19 +3,68 @@
 
 #NOP -- Mystic Seal entry, used by the seal_enter and seal_matrix rides (common/map/rides.tin).;
 #NOP -- A shield guards the matrix in the seal room. Once it is down it stays down for a while, and touch matrix;
-#NOP -- takes you in. To take it down, say zinfandel in Lally's Pub so Marcus walks to Arlane at the seal,;
-#NOP -- then say incantation at the seal. They open the matrix, touch it and vanish.;
+#NOP -- takes you in. While it is up the ride walks to Lally's Pub (room 4100) and says zinfandel to Marcus.;
+#NOP -- He goes to Arlane at the seal, the ride walks back too and says incantation there.;
+#NOP -- The two of them open the matrix, touch it and vanish.;
 #NOP -- The rides arrive when touch matrix takes you in, and the walk goes on from there.;
 #NOP -- The matrix can also know you and let you through the shield, which counts as arriving too.;
 #var seal_marcus_wait 0;
+#var seal_fetched 0;
 
 #NOP -- The seal_matrix ride boards with this when the walk starts in the seal room itself.;
 #alias {.seal_matrix} {
     #var seal_marcus_wait 0;
+    #var seal_fetched 0;
     .seal_open;
 };
 
-#NOP -- Tries the matrix first. While the shield is up it waits for Marcus, retrying the matrix now and then.;
+#NOP -- Goes to the pub for Marcus, at most once in a ride.;
+#alias {.seal_fetch} {
+    #var seal_fetched 1;
+    #echo {<138>Seal: the matrix shield is up, going to Lally's Pub for Marcus.<088>};
+    .run_then {4100} {.seal_pub};
+};
+
+#NOP -- In the pub a fresh glance shows if Marcus is there.;
+#alias {.seal_pub} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #send {glance};
+    #delay {seal_enter} {.seal_pub_ask} {1.5};
+};
+
+#NOP -- Marcus shows in the pub only as Apprentice mage. Without him the matrix can't be opened, so the ride ends,;
+#NOP -- and in a bot cycle the next bot starts.;
+#alias {.seal_pub_ask} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #var seal_marcus 0;
+    #foreach {$room[mobs][%*]} {seal_it} {
+        #regexp {$seal_it[name]} {{(?i)Apprentice mage}} {
+            #var seal_marcus 1;
+        };
+    };
+    #if {$seal_marcus == 0} {
+        #echo {<138>Seal: Marcus isn't in Lally's Pub, so the matrix can't be opened right now.<088>};
+        ridestop;
+        #return;
+    };
+    #send {say zinfandel};
+    #var seal_marcus_wait 0;
+    #var seal_glanced 0;
+    #delay {seal_enter} {.run_then {30782} {.seal_return}} {2};
+};
+
+#NOP -- Back in the crevice fissure, elementals may have come back, so it goes in like a fresh start.;
+#alias {.seal_return} {
+    #if {@ride_waiting{}} {
+        .seal_go_in;
+    };
+};
+
+#NOP -- Tries the matrix first. While the shield is up it fetches Marcus, then waits for him at the seal.;
 #alias {.seal_open} {
     #NOP -- A walk sends its moves before they arrive, so this waits until the seal room is really here.;
     #if {!@ride_waiting{}} {
@@ -29,6 +78,8 @@
         #delay {seal_enter} {.seal_open} {0.5};
         #return;
     };
+    #NOP -- The ride's exit already moved the map to the far side of the matrix, so it is put back here first.;
+    #map goto 30783;
     #var seal_marcus 0;
     #foreach {$room[mobs][%*]} {seal_it} {
         #regexp {$seal_it[name]} {Marcus} {
@@ -50,15 +101,16 @@
     };
     #math seal_marcus_wait {$seal_marcus_wait + 1};
     #if {$seal_marcus_wait > 100} {
-        #echo {<138>Seal: the matrix shield is up and Marcus never came. Go seal1 and say zinfandel in Lally's Pub when he is there, then go again.<088>};
+        #echo {<138>Seal: Marcus never came to the seal, so the matrix stays shut.<088>};
         ridestop;
         #return;
     };
     #if {$seal_marcus_wait == 1 || $seal_marcus_wait % 10 == 0} {
         #send {touch matrix};
     };
-    #if {$seal_marcus_wait == 2} {
-        #echo {<138>Seal: the matrix shield seems to be up, waiting for Marcus (say zinfandel in Lally's Pub).<088>};
+    #if {$seal_marcus_wait == 2 && $seal_fetched == 0} {
+        .seal_fetch;
+        #return;
     };
     #delay {seal_enter} {
         #send {glance};
@@ -69,6 +121,11 @@
 #NOP -- The seal_enter ride boards with this in the crevice fissure. Earth elementals there block the way;
 #NOP -- north, so they are killed first, then it goes north and opens the matrix.;
 #alias {.seal_enter} {
+    #var seal_fetched 0;
+    .seal_go_in;
+};
+
+#alias {.seal_go_in} {
     #class {seal_enter_wait} {kill};
     #var seal_marcus_wait 0;
     #if {"$seal_glanced" == ""} {
@@ -84,14 +141,15 @@
     };
     #if {$seal_here == 0} {
         #var seal_glanced 0;
-        #delay {seal_enter} {.seal_enter} {0.5};
+        #delay {seal_enter} {.seal_go_in} {0.5};
         #return;
     };
+    #map goto 30782;
     #NOP -- The room name shows before the mobs in it, so glance once and look at the mobs after that.;
     #if {$seal_glanced == 0} {
         #var seal_glanced 1;
         #send {glance};
-        #delay {seal_enter} {.seal_enter} {1};
+        #delay {seal_enter} {.seal_go_in} {1};
         #return;
     };
     #var seal_elemental 0;
@@ -109,16 +167,53 @@
             };
             #delay {seal_enter} {
                 #send {glance};
-                #delay {seal_enter} {.seal_enter} {1};
+                #delay {seal_enter} {.seal_go_in} {1};
             } {1};
         } {4};
         #class {seal_enter_wait} {close};
-        #send {kill elemental};
+        #NOP -- Numbered past a mage's own elemental summons that show before it;
+        #send {kill @botKillTarget{elemental}};
         #return;
     };
     #var seal_glanced 0;
     #send {n};
     .seal_open;
+};
+
+#NOP -- Two ruined buildings in the Titan ruins (west of 32238, east of 32244) stand on giant steps you can only fly up.;
+#NOP -- The bot flies before the first one and lands after the second.;
+#alias {.seal_up} {
+    .pause;
+    .fly;
+    #delay {seal_step} {..} {3};
+};
+#alias {.seal_down} {
+    .pause;
+    .land;
+    #delay {seal_step} {..} {3};
+};
+
+#NOP -- The steps refused the move, so you aren't flying. The bot leaves that building out and goes on with the move after it.;
+#NOP -- The west building is two rooms deep, so three more moves are skipped there. The east one is a single room, so one is.;
+#alias {.seal_steps} {
+    #if {"$bot[active]" != "1" || "$bot[paused]" == "1" || "$bot[alias]" != "seal"} {
+        mapUndo;
+        #return;
+    };
+    #map undo;
+    #echo {<faa>You can't get up the giant steps without flying, the bot skips the building there.<088>};
+    .pause;
+    #var bot[await] 0;
+    #var bot[move_sent] 0;
+    #var bot[walk] 0;
+    #map get roomvnum seal_steps_at;
+    #if {"$seal_steps_at" == "32238"} {
+        #math bot[step] {$bot[step] + 3};
+    };
+    #else {
+        #math bot[step] {$bot[step] + 1};
+    };
+    #delay {seal_step} {..} {2};
 };
 
 #class {area_seal} {close};

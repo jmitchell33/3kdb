@@ -41,8 +41,9 @@
 #NOP -- We don't want to track a KB on certain killers, like the mob we're fighting;
 #alias _killerCheckIgnore {
     #format tmpName {%l} $deathReport[mob_killer];
-    #NOP -- The target is often cleared by the time the killing blow line arrives, and an empty pattern matches everything;
-    #if {"$enemy[target]" != ""} {
+    #NOP -- The target is often cleared by the time the killing blow line arrives, and an empty pattern matches everything.;
+    #NOP -- Right after a polymorph other (the polymorph strategy) the mobs kill each other on purpose, so those count;
+    #if {"$enemy[target]" != "" && "$pmo[on]" != "1"} {
         #regex {$tmpName} {$enemy[target]} {#var fakeKill 1};
     };
 };
@@ -65,12 +66,20 @@
     #var deathReport[mob_killed] %1;
     #if {&acidrain[]} {.acidrain_died {%1}};
     _cleanMobKilled;
+    #NOP -- When the last mob died.;
+    #format {last_kill_time} {%T};
     #NOP -- For the damage tracker's late lines (modules/dmgtracker/dmgtracker.tin);
     #if {&{dmgtracker}} {.dmg_mob_died {$deathReport[mob_killed]}};
     #var kbIgnore 0;
     #var fakeKill 0;
     _kbCheckIgnore;
     #if !$kbIgnore {
+        #NOP -- The death line was known, so the bot's CORPSETRIG FAILED fallback (common/bot/generic.tin) has nothing to do.;
+        #NOP -- That holds with corpsetrigKB too, when someone else's killing blow means no corpse actions on purpose.;
+        #if {"$bot[active]" == "1"} {
+            #var bot[corpsetrigfailed] 0;
+            #var bot[kb_seen] 0;
+        };
         #NOP -- Types any rep gained around now as Combat Based - see common/reps.tin;
         .reps_combat_mark;
         #line oneshot #action {^%* dealt the killing blow to %*.} {
@@ -134,7 +143,8 @@
     };
 };
     #if $bot[active] {
-        #delay {bot_registered_kill} {#showme {----- BOT REGISTERED KILL -----}} {0.1};
+        #NOP -- Nothing is printed here. A line printed while the hpbar is still coming in splits it and the hpbar gag misses it.;
+        #delay {bot_registered_kill} {.botRegisteredKill} {0.1};
         #NOP #local lastItem &deathSummary[];
         #NOP #foreach *deathSummary[$lastItem][] key {
         #NOP     #if {"$deathSummary[$lastItem][$key]" > 0} {
@@ -148,6 +158,13 @@
     #NOP -- Using last round + 1 tends to be more accurate than mip[round] since it captures blicks and;
     #NOP -- instances that the mip data comes through with an update upon death to set the round to 0;
     #math deathReport[mob_rounds_to_kill] {$mip[last_round] + 1}; 
+    #NOP -- Rounds from before the mob broke off the fight and came back (.roundCarry, modules/mip/stats.tin);
+    #if {"$deathReport[mob_killed]" != "" && "$round_carry[name]" != ""} {
+        #regex {$round_carry[name]} {^$deathReport[mob_killed]} {
+            #math deathReport[mob_rounds_to_kill] {$deathReport[mob_rounds_to_kill] + $round_carry[base]};
+            #var round_carry {};
+        };
+    };
     #var deathReport[damage_dealt] 0;
     #var deathReport[corpses_used] $mob[corpses_used];
     #var deathReport[summons_killed] $mob[summons_killed];
@@ -229,6 +246,8 @@
             #list deathSummary_sp_spent add {$deathReport[sp_spent]};
         };
         #if {"$guild" == "bard"} {#list deathSummary_songs_lost add {$deathReport[songs_lost]};};
+        #NOP -- Clear the kill report when it reaches its cap (common/3kReport.tin);
+        .report_cap_check;
         _mob_status_clear;
     };
 };
@@ -481,7 +500,23 @@
 #list corpseList add {{{name} {spoon} {guild} {all} {action} {eat corpse} {active} {0} {description} {Spoon: Eat Corpse}}};
 #list corpseList add {{{name} {cocoon} {guild} {all} {action} {fuse 100} {active} {0} {description} {Cocoon: Fuse 100hps}}};
 #list corpseList add {{{name} {cocoon500} {guild} {all} {action} {fuse 500} {active} {0} {description} {Cocoon: Fuse 500hps}}};
-#list corpseList add {{{name} {zsatchel} {guild} {all} {action} {put soul in satchel} {active} {0} {description} {Zodiac Satchel: Puts orbs and souls into satchel}}};
+#list corpseList add {{{name} {zsatchel} {guild} {all} {action} {.zsatchel_put} {active} {0} {description} {Zodiac Satchel: Puts orbs and souls into satchel}}};
+
+#NOP -- .zsatchel_put: the zsatchel corpse action. Puts the Glowing and Blackened Souls of the Zodiac and the Orbs;
+#NOP -- of Energy in the Celestial Satchel of Balance, each by its own name, since a plain soul can pick another item.;
+#NOP -- The answers for the ones you don't carry are hidden for a few seconds.;
+#NOP -- The satchel goes by its full name, since another satchel (like a Satchel of Holding) can answer to satchel too.;
+#alias {.zsatchel_put} {
+    #class {zsatchel_gag} {kill};
+    #class {zsatchel_gag} {open};
+    #gag {^You have no {glowing soul|blackened soul|orb of energy}.$};
+    #gag {^You do not have a {glowing soul|blackened soul|orb of energy} to put into %*.$};
+    #class {zsatchel_gag} {close};
+    #delay {zsatchel_ungag} {#class {zsatchel_gag} {kill}} {4};
+    put glowing soul in celestial satchel of balance;
+    put blackened soul in celestial satchel of balance;
+    put orb of energy in celestial satchel of balance;
+};
 
 #NOP -- bard;
 #list corpseList add {{{name} {dirge} {guild} {bard} {action} {perform dirge}  {active} {0} {description} {Bard: Perform Dirge}}};
@@ -570,6 +605,36 @@
         .lw_crystal_hold;
         #NOP -- Halo: the halo-belt bot keeps a gun to throw through the window (common/areas/halo.tin);
         .halo_gun_hold;
+        #NOP -- Serinth 2.0: get and keep a Lucanus piece before any action bags it (common/areas/lucanus.tin);
+        .luc_hold;
+        #NOP -- Serinth 2.0: the Runesword's runes and the Rune sword, with ser_rune_keep on (common/areas/serinth.tin);
+        .ser_rune_hold;
+        #NOP -- Mount Knivur: the door keys and a digging pick for the mountknivur bot (common/areas/knivur.tin);
+        .knivur_hold;
+        #NOP -- Elemental Planes: the jars for the altars, while the elementalplanes bot runs (common/areas/elementalplanes.tin);
+        .ep_hold;
+        #NOP -- Warhammer 40,000: the security card from Commissar Hevok, for the gunship vault (common/areas/warhammer.tin);
+        .wh_hold;
+        #NOP -- Death Taco: each ingredient off its corpse, while the deathtaco bot runs (common/areas/deathtaco.tin);
+        .dt_hold;
+        #NOP -- Otyugh Cave: a Phish head, eaten to bounce up into the hole on the way out (common/areas/otyughcave.tin);
+        .oty_hold;
+        #NOP -- Pirate Ship: the Ghostly Captain's iron key, for the cargo hold, while the pirateship bot runs (common/areas/pirateship.tin);
+        .ps_hold;
+        #NOP -- Askar's Manor: the Precious Stone off the Death Beast, and Padrin's corpse, while the askarsmanor bot runs (common/areas/askarsmanor.tin);
+        .am_hold;
+        #NOP -- Alpha Team and Alien Ship 2.0: the Mutant Alien's exo-skeleton, for Amy, while the alphateam2 bot runs (common/areas/alpha_team.tin);
+        .alpha_hold;
+        #NOP -- Tower of the Moon: each golem's key, for the coffin on the roof, while the towerofthemoon bot runs (common/areas/towerofthemoon.tin);
+        .tm_hold;
+        #NOP -- Mantle Corps: the gang members' shivs, for the Immunity Bin, while the mantlecorps bot runs (common/areas/mantlecorps.tin);
+        .mc_hold;
+        #NOP -- House of Trix: the Teenager's bowl of cereal for the Trix rabbit, while the houseoftrix bot runs (common/areas/houseoftrix.tin);
+        .ht_hold;
+        #NOP -- Antimammonist Vault: the door warden's datapad with the door code, while the antimammonist bot runs (common/areas/antimammonist.tin);
+        .av_hold;
+        #NOP -- Chapel: what a Brigand Party stole is kept again before any action bags it, while the chapel bot runs (common/areas/chapel.tin);
+        .chapel_hold;
         #if {&corpseActions[] > 0} {
             #undelay {corpse_trig_delay};
             #var corpseTrigDelayed 0;
@@ -581,12 +646,8 @@
 #NOP -- .corpse_trig_from <n>: run the list from action n, stopping at the next delay;
 #alias {.corpse_trig_from} {
     #var corpseTrigNext 0;
-    #NOP -- The thief's own corpse: your things come back now, bagging comes back 20 seconds later (actions.tin);
-    #if {&{thief_hold} && &{thief_full} && %1 == 1} {
-        #if {"$deathReport[mob_killed]" == "$thief_full"} {
-            #delay {thief_hold} {.thief_done} {20};
-        };
-    };
+    #NOP -- corpseTrigRunning is 1 while the list's actions run, so an alias can tell it wasn't typed by hand;
+    #var corpseTrigRunning 1;
     #if {%1 <= &corpseActions[]} {
         #loop %1 &corpseActions[] item {
             #var corpseTrigName {$corpseActions[$item][name]};
@@ -601,15 +662,10 @@
                 #var corpseTrigWait $corpseDelaySecs[$corpseTrigName];
                 #break;
             };
-            #NOP -- A thief took the keeps off your things (thief_hold, actions.tin), so nothing gets bagged until it is dead;
-            #if {&{thief_hold}} {
-                #regex {$corpseTrigName} {{bag|pocket}} {
-                    #continue;
-                };
-            };
             $corpseActions[$item][action];
         };
     };
+    #var corpseTrigRunning 0;
     #if {$corpseTrigNext} {
         #delay {corpse_trig_delay} {.corpse_trig_from $corpseTrigNext} {$corpseTrigWait};
     };

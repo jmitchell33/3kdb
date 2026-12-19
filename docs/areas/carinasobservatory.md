@@ -1,0 +1,28 @@
+# Carina's Observatory
+
+**Chaos**, mob class 13k to 120k
+
+- **Creator:** Talismon
+- **Rooms:** 22
+- **Getting there:** enter, 2s, w
+- **Getting back:** e, 2n, vortex
+- **Bot mobs:** Observatory scientist, Observatory specialist, Observatory technician, Observatory Tour Guide, A belligerent tourist (mean), A wandering tourist, A rude tourist, A tourist that looks confused, Cepheus the Stargazer
+- **Bots:** `observatory`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,312 coins (with 7/7 fleecing) and 18 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Cepheus the Stargazer | 48,372 | 26 | 26 | 1 | Pyrite ring |
+| Observatory technician | 36,954 to 46,719 | 87 | 165 | 1 |  |
+| Observatory scientist | 40,477 to 43,542 | 129 | 160 | 1 | A notebook, Lab coat |
+| A belligerent tourist (mean) | 36,634 to 40,420 | 34 | 40 | 1 | A polaroid camera, A vivitar elite |
+| Observatory specialist | 33,293 to 39,392 | 54 | 127 | 0 | A small clipboard |
+| A tourist that looks confused | 38,496 | 31 | 31 | 1 | A camera with someone's initials on it |
+| An agitated Tour Guide | 33,321 | 168 | 168 | 0 | A silver whistle, Observatory brochure |
+| A tourist who forgot to shower | 19,782 | 98 | 98 | 1 | A 35mm super camera |
+| A rude tourist | 17,919 to 18,516 | 56 | 108 | 1 | A camera with someone's initials on it, A canon super lens |

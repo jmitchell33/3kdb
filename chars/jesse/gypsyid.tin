@@ -114,6 +114,7 @@
     #var gid[mismatch] 0;
     #var gid[tries] 0;
     #var gid[refind] 0;
+    #var gid[find_ticks] 0;
     #map get roomname gid[target_name] {%1};
     #delay {gid_wait} {.gid_walk_wait} {0.5};
 };
@@ -121,6 +122,18 @@
 #alias {.gid_walk_wait} {
     #if {"$gid[state]" == "idle"} {
         #return;
+    };
+    #NOP -- A findhere that ended with more than one room stays on until the player narrows it down. One left like that;
+    #NOP -- would hold the trip for good, so after 30 seconds it is ended. The room checks below find a wrong map.;
+    #if {"$finding_here" == "on"} {
+        #math gid[find_ticks] {$gid[find_ticks] + 1};
+        #if {$gid[find_ticks] > 60} {
+            #undelay {findhere_auto};
+            #var gid[find_ticks] 0;
+            #var findauto off;
+            #var finding_here off;
+            .findhere_brief_restore;
+        };
     };
     #if {"$finding_here" == "on" || "$gid[out]" == "1"} {
         #delay {gid_wait} {.gid_walk_wait} {0.5};
@@ -151,8 +164,8 @@
             findhere;
         };
     };
-    #NOP -- a step walk (common/areas/stepwalk.tin) can take long, fights included, and gives up by itself;
-    #if {&{swalk} && "$swalk[state]" != "idle"} {
+    #NOP -- a step walk (common/areas/stepwalk.tin) or a ride (common/map/rides.tin) can take long, fights included, and both give up by themselves;
+    #if {(&{swalk} && "$swalk[state]" != "idle") || "$ride[state]" != ""} {
         #var gid[ticks] 0;
     };
     #math gid[ticks] {$gid[ticks] + 1};

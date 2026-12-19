@@ -1,0 +1,72 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Last Chance Truck Stop};
+#var check_room 0;
+
+#var bot_message_1 '----  LAST CHANCE TRUCK STOP STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends at the gatehouse. The gate guard blocks the way in until he is killed.;
+#NOP -- Walks the courtyard, then the garage, the recharging station and the bar.;
+#var {bot[path]} {.lctsGate lcts_gate_in;ne;sw;nw;se;n;s;.lctsOut};
+
+#NOP -- The bot holds after its last step (.lctsOut) until it is back at the gatehouse, see .botFinishWait.;
+#var bot_finish_vnum 32419;
+
+#list botmobs clear;
+#list botmobs add {{{long} {A well armed guard} {target} {guard}}};
+#list botmobs add {{{long} {A grimy mechanic} {target} {mechanic}}};
+#list botmobs add {{{long} {A recharging attendant} {target} {attendant}}};
+
+#NOP -- .lctsGate <ride>: the gates take a few seconds to open (common/map/rides.tin).;
+#NOP -- The bot is paused until they let you in, and a gate already opening is left alone.;
+#alias {.lctsGate}
+{
+    #if {@ride_waiting{}}
+    {
+        #return;
+    };
+    .pause;
+    .ride %1;
+    #delay {lcts_gate} {.lctsGateWait} {2};
+};
+
+#alias {.lctsGateWait}
+{
+    #if {@ride_waiting{}}
+    {
+        #delay {lcts_gate} {.lctsGateWait} {1};
+    };
+    #else
+    {
+        .unpause;
+        ..;
+    };
+};
+
+#NOP -- .lctsOut: out boards the lcts_gate_out ride by its map exit. The bot finishes once that ride is over.;
+#NOP -- bot_finish_on can't use the gate line, since tt++ fires one action per line and the ride needs it.;
+#NOP -- The bot_finish_vnum room check never runs either, since the gatehouse comes with no prompt after it.;
+#alias {.lctsOut}
+{
+    out;
+    #delay {lcts_gate} {.lctsOutWait} {2};
+};
+
+#alias {.lctsOutWait}
+{
+    #if {@ride_waiting{}}
+    {
+        #delay {lcts_gate} {.lctsOutWait} {1};
+    };
+    #else
+    {
+        .botFinishArrived;
+    };
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

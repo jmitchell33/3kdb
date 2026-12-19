@@ -1,0 +1,90 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Tomb of King Alaren};
+#var check_room 0;
+
+#var bot_message_1 '----  TOMB OF KING ALAREN STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the silent mausoleum and ends there. Smashes through the wall at the bottom of the stairs.;
+#NOP -- Then walks the tombs, the silent chambers, the stairway under the ring and the passages past the gates to the Hall of the King.;
+#NOP -- The Champion, the High Priestess and the Vizier lie behind walls that only break with a crowbar or a pickaxe.;
+#NOP -- Without one the bot skips those three chambers. The antechamber jars and the treasure chamber are left out.;
+#var {bot[path]} {d;.taSmash;e;n;s;e;s;n;e;e;n;s;s;n;e;e;e;n;e;n;.taWall n;.taLid;.taBack s;s;s;e;n;s;s;w;w;e;s;.taWall s;.taLid;.taBack n;n;e;n;e;.taWall e;.taLid;.taBack w;w;w;.taRing;d;d;.taGates;e;e;n;s;e;e;n;s;e;e;se;ne;nw;n;s;s;n;se;e;w;sw;s;n;nw;w;w;s;n;w;w;s;n;w;w;w;u;u;u;n;w;s;w;w;w;w;w;w;w;w;u};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Captain of the Arovian Honor Guard} {target} {captain}}};
+#list botmobs add {{{long} {An Arovian honor guard} {target} {guard}}};
+#list botmobs add {{{long} {Sumaren} {target} {sumaren}}};
+#list botmobs add {{{long} {Harakir} {target} {harakir}}};
+#list botmobs add {{{long} {High Priestess} {target} {priestess}}};
+
+#NOP -- .taSmash: the wall at the bottom of the stairs crumbles after a few blows.;
+#alias {.taSmash}
+{
+    #loop 1 6 tmpN
+    {
+        smash east wall;
+    };
+    e;
+};
+
+#NOP -- .taWall <dir>, .taLid and .taBack <dir> visit one walled burial chamber.;
+#NOP -- Pushing the coffin lid wakes the one buried there, and the glance after lets the bot see and fight it.;
+#NOP -- With no crowbar or pickaxe the wall won't break, so all three steps only glance and the bot stays in the corridor.;
+#var ta_nobar 0;
+#var ta_skip 0;
+#NOP -- The first wall finds that out, so it counts as skipped too, and the glance brings the room the bot is waiting for.;
+#action {^What do you plan to break down the wall with ?$} {
+    #if {!$ta_nobar} {
+        #var ta_nobar 1;
+        #var ta_skip 1;
+        glance;
+    };
+} {2};
+#alias {.taWall}
+{
+    #if {$ta_nobar} {
+        #var ta_skip 1;
+        glance;
+    } {
+        break down wall;
+        %1;
+    };
+};
+#alias {.taLid}
+{
+    #if {!$ta_skip} {
+        push lid;
+    };
+    glance;
+};
+#alias {.taBack}
+{
+    #if {$ta_skip} {
+        #var ta_skip 0;
+        glance;
+    } {
+        %1;
+    };
+};
+
+#NOP -- .taRing: pulling the ring in the silent chamber opens the stairway down.;
+#alias {.taRing}
+{
+    pull ring;
+    d;
+};
+
+#NOP -- .taGates: the gates at the bottom of the stairway open with a push.;
+#alias {.taGates}
+{
+    push gates;
+    e;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

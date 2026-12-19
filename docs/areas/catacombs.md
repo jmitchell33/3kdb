@@ -1,0 +1,30 @@
+# Catacombs
+
+**Fantasy**, mob class 96 to 42k
+
+- **Creator:** Nanook
+- **Rooms:** 116
+- **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 2nw, d
+- **Getting back:** u, e, 4s, 3w, 11s, enter, 12s, portal
+- **Bot mobs:** A Ghoul Militia, A ghoul, A statue of a dwarf, A vampire soldier, A Vampire, Duke of Vampires, A wandering vampire, A large Rat, A rotting corpse, A small skeleton, An ancient skeleton
+- **Bots:** `catacombs`, `catacombs2`, `catacombs2-easy`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 25,128 coins (with 7/7 fleecing) and 45 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Duke of Vampires | 25,202 | 0 | 0 | 1 | Golden Platemail, Double Attacker Blade (enchanted), A Black Cape |
+| a statue of a dwarf | 5,655 to 15,301 | 0 | 0 | 0 |  |
+| A rotting corpse | 7,971 to 14,744 | 0 | 0 | 0 | a chalky white shield, a bone sword |
+| a vampire soldier | 11,469 | 780 | 780 | 0 | A suit of battered chainmail |
+| A Ghoul Militia | 8,929 | 0 | 0 | 0 | An Anti-Vampire Flail (enchanted) |
+| A ghoul | 2,981 to 7,119 | 656 | 1,338 | 0 | A Ragged Cloak |
+| A Vampire | 5,158 to 7,099 | 693 | 1,008 | 0 | A suit of battered chainmail, a battered suit of platemail, Silver Slicer (enchanted), Silver Platemail |
+| A huge rotting corpse | 4,575 to 6,283 | 593 | 842 | 0 | A suit of battered chainmail |
+| An ancient skeleton | 1,475 to 3,761 | 121 | 847 | 0 | a chalky white shield, a bone sword |
+| A large Rat | 150 to 157 | 188 | 252 | 0 |  |
+| A Huge Zombie | 0 | 520 | 520 | 0 |  |

@@ -26,6 +26,7 @@
     #list room[players] clear;
     #list room[botmobs] clear;
     #list room[nouns] clear;
+    #list room[order] clear;
     #unvar room[name];
     #var room[updated] 0;
     #var room_coins 0;
@@ -122,8 +123,18 @@
     #var room_short %1;
     #NOP -- room[long] still holds the last room's text until this room's description is read;
     #var room_long_fresh 0;
+    #NOP -- A room with nothing to examine sends no HAB lines.;
+    #NOP -- So its item list (modules/mip/room.tin) is cleared here unless HAB lines came in just before this line.;
+    #format room_hab_now {%U};
+    #if {"$mipHabLast" == "" || $room_hab_now - $mipHabLast > 1500000} {
+        #list room[mipnouns] clear;
+    };
     #NOP -- The Rejected Game turns its map from the exits in this line, see common/map/rej_rotate.tin;
     #if {&{rej_area_name}} {.rej_room_short {%2}};
+    #NOP -- Rooms whose map position comes from the room line, see .mapRoomLine in modules/map/maphelper.tin;
+    #if {&{map_room_line}} {.mapRoomLine {%2}};
+    #NOP -- The deathtaco bot walks back when knocked out of the room it is grabbing in, see common/areas/deathtaco.tin;
+    #if {&{dt_grabbing}} {.dt_room_line};
 
     #line oneshot #action {^>$} {
 
@@ -195,7 +206,10 @@
     #var room_long_i &room_long_buf[];
     #while {$room_long_i > 0 && $room_long_at == 0} {
         #var room_long_line {$room_long_buf[$room_long_i]};
-        #replace room_long_line {{\e\[[0-9;]*m}} {};
+        #NOP -- The color codes need a plus in the pattern, a star never matches in a #replace here.;
+        #NOP -- The second replace takes the bare reset code, which has no digits;
+        #replace room_long_line {{\e\[[0-9;]+m}} {};
+        #replace room_long_line {{\e\[m}} {};
         #format {room_long_line} {%p} {$room_long_line};
         #format {room_long_line} {%H} {$room_long_line};
         #if {"$room_long_line" == "$room_long_hash"} {
@@ -211,7 +225,8 @@
     #math room_long_i {$room_long_at + 1};
     #while {$room_long_i <= &room_long_buf[]} {
         #var room_long_line {$room_long_buf[$room_long_i]};
-        #replace room_long_line {{\e\[[0-9;]*m}} {};
+        #replace room_long_line {{\e\[[0-9;]+m}} {};
+        #replace room_long_line {{\e\[m}} {};
         #var room_long_rest {$room_long_rest $room_long_line};
         #math room_long_i {$room_long_i + 1};
     };
@@ -257,6 +272,85 @@
     } {.1};
 } {2};
 
+#NOP -- @botKillTarget{<word>}: the word to attack a room monster by without hitting your own summons, golem or familiar.;
+#NOP -- A summon listed before the monster with the same word in its name would be hit first.;
+#NOP -- An example is kill giant next to An Enormous Stone Giant [summons].;
+#NOP -- So the monster's number among the ones with that word is added (giant 2). A word that already has a number is left as it is.;
+#NOP -- With another player in the room, a line named like a mage summon (A Giant Spider) is taken as theirs and skipped the same way.;
+#NOP -- The summon names are the look_name entries in common/guilds/mage/summon_data.tin.;
+#function botKillTarget {
+    #var bkt_n 0;
+    #var bkt_hit 0;
+    #var bkt_own 0;
+    #var bkt_ownn 0;
+    #var bkt_others 0;
+    #if {&room[players][] > 0} {
+        #var bkt_others 1;
+    };
+    #NOP -- With bkt_num 1 nothing is counted, so the word comes back as it is. A #return here would give back nothing;
+    #var bkt_num 0;
+    #if {"%1" == "%* {[0-9]+}"} {
+        #var bkt_num 1;
+    };
+    #foreach {$room[order][%*]} {bkt_line} {
+        #if {$bkt_hit || $bkt_num} {
+            #continue;
+        };
+        #NOP -- A stacked line (a number in braces at the end, like two hawks on one line) counts as that many monsters.;
+        #NOP -- It is read here, outside the name match, because that match would turn the &1 below into its own word.;
+        #var bkt_cnt 1;
+        #regex {$bkt_line} {7B{[0-9]+}} {#var bkt_cnt &1};
+        #NOP -- Whole words only, or the al in Celestial Hawk would count as a monster called Al.;
+        #regexp {$bkt_line} {{(?i)\b%1\b}} {
+            #math bkt_first {$bkt_n + 1};
+            #math bkt_n {$bkt_n + $bkt_cnt};
+            #var bkt_mine 0;
+            #regexp {$bkt_line} {{\[summons\]|\[familiar\]}} {
+                #var bkt_mine 1;
+            };
+            #if {"$my[golem][name]" != "" && "$bkt_line" == "$my[golem][name] %*"} {
+                #var bkt_mine 1;
+            };
+            #NOP -- Any golem made by a mage shows its kind in brackets, Name (stone Golem), yours or another player's;
+            #regexp {$bkt_line} {(%w Golem)} {
+                #var bkt_mine 1;
+            };
+            #if {$bkt_others && !$bkt_mine && &{summon_types}} {
+                #foreach {$summon_types[%*]} {bkt_sum} {
+                    #if {"$bkt_sum[look_name]" != "" && "$bkt_line" == "$bkt_sum[look_name]%*"} {
+                        #var bkt_mine 1;
+                    };
+                };
+            };
+            #if {$bkt_mine} {
+                #var bkt_own 1;
+                #math bkt_ownn {$bkt_ownn + $bkt_cnt};
+            } {
+                #var bkt_hit $bkt_first;
+            };
+        };
+    };
+    #NOP -- Summons that follow you into a room are listed before its monsters, but the room is read before they arrive.;
+    #NOP -- So your summons with the word (from summonList, the status line) are counted too, when more than the room showed.;
+    #var bkt_listn 0;
+    #if {&{summonList}} {
+        #foreach {$summonList[%*]} {bkt_s} {
+            #regexp {$bkt_s} {{(?i)\b%1\b}} {
+                #math bkt_listn {$bkt_listn + 1};
+            };
+        };
+    };
+    #if {$bkt_hit && $bkt_listn > $bkt_ownn} {
+        #math bkt_hit {$bkt_hit + $bkt_listn - $bkt_ownn};
+        #var bkt_own 1;
+    };
+    #if {$bkt_own && $bkt_hit > 1} {
+        #var result {%1 $bkt_hit};
+    } {
+        #var result {%1};
+    };
+};
+
 #function checkPeriod {
     #var result 0;
     #local tmpWord %0;
@@ -292,6 +386,10 @@
 
     #replace mob[long] { [scratched]%*} {};
     #replace mob[long] { [wounded]%*} {};
+    #NOP -- A mob stuck half dead gets fixmob from a running bot (.botUnkillSeen, common/bot/generic.tin).;
+    #if {"$mob[long]" == "%*[Dead(unkillable)]%*" && &{bot_unkill_sent}} {
+        .botUnkillSeen {$mob[long]};
+    };
     #replace mob[long] { [dying]%*} {};
     #replace mob[long] { <%*>} {};
 
@@ -315,6 +413,8 @@
 
 #act {^-M-_%*} {
     .mobNameClean %1;
+    #NOP -- Every monster line in room order, summons and familiars too, for @botKillTarget;
+    #list room[order] add {{%1}};
     #var mobIndex 1;
     #var botTarget 0;
     #var mobFamiliar 0;
@@ -354,7 +454,8 @@
                 #if {$debug[fremen][ready]} {#echo {<ffa>debug fremen: aggro mob - enfeeblement ready set to 1:<088> $fremen_ready[enfeeblement]}};
             };
         };
-        #NOP -- reset corpsetrigfailed variable to 1 if aggro mob;
+        #NOP -- reset corpsetrigfailed variable to 1 if aggro mob, and no killing blow seen yet in this fight;
+        #var bot[kb_seen] 0;
         #if {"$bot[corpsetrigfailed]" == "0"} {
             #var bot[corpsetrigfailed] 1;
             #if {$debug[corpsetrig][toggle]} {#echo {<ffa>debug toggles: corpsetrig failed - resetting corpsetrigfailed to 1:<088> $bot[corpsetrigfailed]}};
@@ -447,6 +548,8 @@
                 #NOP -- A slain mob's ghost (Ghost of <name>) can't be fought, so it never matches a bot mob;
                 #var bot_ghost 0;
                 #regex {%1} {^Ghost of } {#var bot_ghost 1};
+                #NOP -- Another mage's golem shows as Name (clay Golem). It is never a bot mob, even in an area full of golems;
+                #regex {%1} {(%w Golem)} {#var bot_ghost 1};
                 #foreach $bot[mobs][%*] botmob {
                     #if {!$bot[foundmob] && !$tickler_low && !$bot_ghost} {
                         #regexp {$mob[long]} {%i$botmob[long]} {

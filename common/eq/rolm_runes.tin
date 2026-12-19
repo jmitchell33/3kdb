@@ -9,40 +9,8 @@
 #NOP -- toggle rolm_runes turns the touching on or off, toggle rolm_runes_echo the line saying what it did.;
 #NOP ---------------------------------------------------------------------------;
 
-#NOP -- The side each bot wants. A bot that isn't listed uses the alignment of its area;
-#NOP -- from common/areas/area_data.tin, but only when that says just Good or Evil.;
-#var rolmBotSide {
-    {aegis-14} {angel}
-    {aegis-15} {angel}
-    {aegis5-7} {angel}
-    {aegis7} {angel}
-    {aegis_all} {angel}
-    {aegis} {angel}
-    {carebears_all} {demon}
-    {carebears} {demon}
-    {carebears_most} {demon}
-    {crack} {angel}
-    {czodiacs2} {angel}
-    {czodiacs2-easy} {angel}
-    {czodiacs2_noboss} {angel}
-    {czodiacs} {demon}
-    {czodiacs-easy} {demon}
-    {czodiacs_noboss} {demon}
-    {czodiacs_spitering} {angel}
-    {inductor} {angel}
-    {mahjong} {demon}
-    {mahjong-easy} {demon}
-    {sectionz-20} {angel}
-    {sectionz-40} {angel}
-    {sectionz} {angel}
-    {sectionz-arcade} {angel}
-    {sectionz-fast} {angel}
-    {serinth-castle} {demon}
-    {serinth-castle-easy} {demon}
-    {serinth-wex} {demon}
-    {stonemaze} {demon}
-    {troopers} {angel}
-};
+#NOP -- The side each bot wants comes from the alignment of its mobs (common/areas/mob_align.tin).;
+#NOP -- Evil mobs get the angel rune, good mobs the demon rune.;
 
 #NOP -- rolm_grace is 1 when the rune is attuned, 0 when it isn't, and empty until known.;
 #NOP -- rolm_side is the side the rod is on now (angel or demon), empty until known.;
@@ -70,19 +38,13 @@
 #NOP -- Leaves the side this bot wants in rolm_want, empty for none;
 #alias {.rolm_want_side} {
     #var rolm_want {};
-    #var rolm_key {$bot[file]};
-    #if {"$rolm_key" == ""} {#var rolm_key {$bot[alias]}};
-    #if {"$rolm_key" != "" && "$rolmBotSide[$rolm_key]" != ""} {
-        #var rolm_want {$rolmBotSide[$rolm_key]};
-        #return;
+    .mob_align_bot;
+    #if {"$mob_align" == "evil"} {
+        #var rolm_want {angel};
     };
-    #map get roomarea rolm_area;
-    #if {"$rolm_area" == ""} {#return};
-    .ad_map_key {$rolm_area};
-    #if {"$adKey" == ""} {#return};
-    .ad_get {$adKey};
-    #if {"$adCur[align]" == "Evil"} {#var rolm_want {angel}};
-    #if {"$adCur[align]" == "Good"} {#var rolm_want {demon}};
+    #if {"$mob_align" == "good"} {
+        #var rolm_want {demon};
+    };
 } {2};
 
 #NOP -- Run when a bot file loads. The runes are examined once when it isn't known yet if this one is attuned;

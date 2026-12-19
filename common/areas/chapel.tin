@@ -1,0 +1,30 @@
+#NOP Chapel;
+
+#class {chapel_area} {kill};
+#class {chapel_area} {open};
+
+#NOP -- The brigands are robbers. Standing in a room with a Brigand Party or Scout, it unkeeps everything you can drop,;
+#NOP -- without a message, and steals some of it. Its corpse gives that back, unkept.;
+#NOP -- chapel_before and chapel_after: aliases a player can set to note what is kept and to keep it again.;
+
+#NOP -- First bot step. chapel_before has to send the bot on with .. when it is done.;
+#alias {.chapel_start} {
+    .pause;
+    #if {&{chapel_before}} {
+        $chapel_before;
+    } {
+        ..;
+    };
+};
+
+#NOP -- Runs on a Brigand's corpse before the corpse actions (common/corpsetrig.tin), while the chapel bot runs.;
+#alias {.chapel_hold} {
+    #if {"$bot[alias]" != "chapel" || !&{chapel_after}} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" == "%*Brigand%*"} {
+        $chapel_after;
+    };
+};
+
+#class {chapel_area} {close};

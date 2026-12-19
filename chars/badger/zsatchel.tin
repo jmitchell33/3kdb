@@ -1,0 +1,62 @@
+#class {zsatchel} {kill};
+#class {zsatchel} {open};
+
+#NOP -- Zodiac satchel guard: the Celestial Satchel of Balance holds the Glowing and Blackened Souls of the Zodiac;
+#NOP -- and the Orbs of Energy that zodiac_balance sells. The deep pocket and bag corpse actions put all away, so;
+#NOP -- they go into the pocket or a bag instead, by hand or with a bot, with any corpse set.;
+#NOP -- When one is put into the pocket or a bag while the last i showed the satchel, it is taken back out and put;
+#NOP -- in the satchel. The puts of one burst are counted, then fetched together a second later.;
+
+#var zsat_ids {
+    {Glowing Soul of the Zodiac} {glowing soul}
+    {Blackened Soul of the Zodiac} {blackened soul}
+    {Orb of Energy} {orb of energy}
+};
+
+#action {^You put {Glowing Soul of the Zodiac|Blackened Soul of the Zodiac|Orb of Energy} in *{A very very very deep pocket|a Chaos Mall shopping bag|Bag of Honey Nut Clusters|Satchel of Holding|[^ ]+'s Cloud}%*.$} {
+    #if {"$inventory[satchel]" != "1"} {
+        #return;
+    };
+    #var zsat_where bag;
+    #regex {%2} {{pocket}} {
+        #var zsat_where pocket;
+    };
+    #if {&zsat_queue[$zsat_where][%1]} {
+        #math {zsat_queue[$zsat_where][%1]} {$zsat_queue[$zsat_where][%1] + 1};
+    } {
+        #var {zsat_queue[$zsat_where][%1]} {1};
+    };
+    #delay {zsat_fetch} {.zsat_fetch} {1};
+};
+
+#NOP -- .zsat_fetch: from the pocket by name. From the bags one bag at a time, since the put line does not say which;
+#NOP -- bag it went in, each get followed by a put into the satchel. A bag without one says so, and those;
+#NOP -- answers are hidden for a few seconds.;
+#alias {.zsat_fetch} {
+    #class {zsat_gag} {kill};
+    #class {zsat_gag} {open};
+    #gag {^There is no {glowing soul|blackened soul|orb of energy} in %*.$};
+    #gag {^You do not have a {glowing soul|blackened soul|orb of energy} to put into %*.$};
+    #class {zsat_gag} {close};
+    #delay {zsat_ungag} {#class {zsat_gag} {kill}} {6};
+    #foreach {*zsat_queue[pocket][]} {zsat_k} {
+        #var zsat_id {$zsat_ids[$zsat_k]};
+        #loop 1 $zsat_queue[pocket][$zsat_k] zsat_i {
+            #send {get $zsat_id from deep pocket};
+            #send {put $zsat_id in celestial satchel of balance};
+        };
+    };
+    #format zsat_bags {%d} {$bagcount};
+    #if {$zsat_bags >= @bag_first{}} {
+        #foreach {*zsat_queue[bag][]} {zsat_k} {
+            #var zsat_id {$zsat_ids[$zsat_k]};
+            #loop @bag_first{} $zsat_bags zsat_bag {
+                #send {get $zsat_id from @bagId{$zsat_bag}};
+                #send {put $zsat_id in celestial satchel of balance};
+            };
+        };
+    };
+    #unvar zsat_queue;
+};
+
+#class {zsatchel} {close};

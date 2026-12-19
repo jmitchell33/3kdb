@@ -130,6 +130,7 @@ Anything in a grey box is something to type or paste. `byron` is an example, so 
   - [More git problems](#more-git-problems)
 - [Errors and problems](#errors-and-problems)
   - [Something's broken that works for everyone else](#somethings-broken-that-works-for-everyone-else)
+  - [TinTin++ closed by itself (a crash)](#tintin-closed-by-itself-a-crash)
   - [How do I update TinTin++?](#how-do-i-update-tintin)
   - [tt++: command not found](#tt-command-not-found)
   - [#NO SESSION ACTIVE](#no-session-active)
@@ -868,6 +869,20 @@ tt++ -V
 ```
 
 3kdb is tested on **2.02.61**. Anything older, especially the 2.02.20 that `apt-get` installs, can show errors, draw the screen wrong, or quietly skip some 3kdb code. [Update TinTin++](#how-do-i-update-tintin) and try again before anything else.
+
+### TinTin++ closed by itself (a crash)
+
+TinTin++ 2.02 crashes (the whole program closes) when a variable bigger than about 51 KB is copied as text, for example `#var x $big` or `$big` handed to an alias. 3kdb saves some tables (like `my`) every 10 minutes by copying them that way, so one oversized entry crashes the client for everyone running it.
+
+3kdb keeps its own data small for this reason. Area, quest and item data (`adata`, `qdata`, `idata`) and the bots keep one small variable per area, quest or item, and their lists are split up, so nothing gets near the limit.
+
+If you write your own scripts:
+
+- Never let data that keeps growing (per kill, per room, per mob) collect in `my` or any other table that 3kdb saves. Give it its own variable with a size cap, and save it to its own file.
+- Keep any variable that might get copied whole under about 25 KB, and its list of keys too.
+- Large fixed data goes one variable per record, read one at a time, never one table holding it all.
+
+If the crash started after you added something of your own, that's the first place to look.
 
 ### How do I update TinTin++?
 

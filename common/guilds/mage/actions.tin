@@ -78,6 +78,31 @@
 #ACTION {^You will cast spell tap every round in combat.$} {#var spelltap 1} {1};
 #ACTION {^You will not cast spell tap every round in combat.$} {#var spelltap 0} {1};
 
+#NOP -- The right number of ST on the hpbar counts corpses you just tapped. The game's own status comes only every few seconds;
+#NOP -- and by then the tap is already in the left number, so it nearly always says 0. Each tap is counted here instead,;
+#NOP -- shown at once and taken off again after 2.5 seconds.;
+#var st_tap_n 0;
+#var my[spelltap][corpses] 0;
+#alias {.st_tap} {
+    #math my[spelltap][corpses] {$my[spelltap][corpses] + 1};
+    #math st_tap_n {($st_tap_n + 1) % 100};
+    #delay {st_tap_$st_tap_n} {.st_tap_done} {2.5};
+    .st_tap_draw;
+};
+#alias {.st_tap_done} {
+    #if {$my[spelltap][corpses] > 0} {
+        #math my[spelltap][corpses] {$my[spelltap][corpses] - 1};
+    };
+    .st_tap_draw;
+};
+#alias {.st_tap_draw} {
+    #if {$guild_miphp && !$idle_flag} {
+        _guild_miphp;
+        #if {$draw[initiated] && "$draw[hpbar][active]" == "on"} {draw_hpbar};
+    };
+};
+#ACTION {^You weave a magical tendril into %*} {.st_tap} {5};
+
 #ACTION {^%* darts out of the room.$} {#var go_fetch 1} {1};
 #ACTION {^%* darts into the room.$} {
     #NOP -- When your familiar comes back, give it 2 rounds to update your stat lines before sending it out again if necessary;
@@ -147,6 +172,17 @@
         } {$_mfam_delay};
     };
 };
+
+#NOP -- The familiar couldn't pay, so the coins the scripts know of are wrong (a thief took them).;
+#NOP -- Set them to 0 and the heartbeat sends no gem or materials fetch. The coins check after the next kill;
+#NOP -- (update_coins, common/3kReport.tin) reads the real number back and the fetches go again.;
+#ACTION {^%* says: I did not have enough coins.$} {
+    #if {$my[score][coins] > 0} {
+        #echo {<ceb>Familiar fetch:<088> not enough coins, no gem or materials fetch until a kill shows you have some.};
+    };
+    .set_coins 0;
+    #var ffetch_coins 0;
+} {1};
 
 #NOP -- The familiar is back, so a fetch held back after a failed one can go again;
 #ACTION {^%* says: Woa, wtf?!  Where'd you go?$} {
@@ -222,6 +258,13 @@
     };
 } {5};
 
+#NOP -- mage_mat_hold: a player's own script sets it to 1 while the golem materials are put away on purpose (left in;
+#NOP -- a cache or a room). The summon config's golem tries every round then, so its answers are hidden and no;
+#NOP -- materials fetch or shop trip goes out. Back to 0 and it all works as before.;
+#if {&{mage_mat_hold} == 0} {
+    #var mage_mat_hold 0;
+};
+
 #NOP -- With no familiar to fetch them, the golem materials are noted for toggle shop_fetch (shopfetch.tin);
 #alias {_mage_mat_need} {
     #if {!$_mfam_ok || "$_mfam_away" == "1"} {
@@ -230,6 +273,10 @@
 };
 
 #action {^You don't have any basic construction materials!$} {
+    #if {"$mage_mat_hold" == "1"} {
+        #line gag;
+        #return;
+    };
     _mage_mat_need;
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
         ffetch materials;
@@ -248,6 +295,10 @@
 } {2};
 
 #action {You need some basic construction materials to create a golem.} {
+    #if {"$mage_mat_hold" == "1"} {
+        #line gag;
+        #return;
+    };
     _mage_mat_need;
     #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {ffetch materials};
 } {2};

@@ -84,52 +84,6 @@
         give orange to $lower;
     };
 } {6};
-#NOP -- toggle thief_attack: a thief scans your inventory and takes your coins and what you don't wear or wield.;
-#NOP -- It all comes back on its corpse, so attack it at once, whatever else you are fighting.;
-#NOP -- Its scan can also take the keeps off what you carry. thief_hold stops the bag and pocket corpse actions;
-#NOP -- (corpsetrig.tin) until a little after its corpse, so what you get back stays out of your bags.;
-#action {^%1's eyes glimmer as %2 scans your inventory.$} {
-    #format thief_name {%l} {%1};
-    #regex {$thief_name} {{\w+}$} {
-        #var thief_name &1;
-    };
-    #var thief_full {%1};
-    .thief_seen;
-} {6};
-
-#NOP -- The same thief taking something. The line doesn't name it, so the name from its last scan is used.;
-#action {^You notice something missing from your inventory!$} {
-    .thief_seen;
-} {6};
-
-#alias {.thief_seen} {
-    #if {"$toggles[thief_attack]" == "0"} {
-        #return;
-    };
-    #var thief_hold 1;
-    #NOP -- Ends by itself after 10 minutes if its corpse never comes.;
-    #delay {thief_hold} {.thief_done} {600};
-    #NOP -- It scans every round of the fight, so attack it once and stay quiet for 30 seconds.;
-    #if {&{thief_quiet}} {
-        #return;
-    };
-    #var thief_quiet 1;
-    #delay {thief_quiet} {#unvar thief_quiet} {30};
-    #if {&{thief_name}} {
-        #echo {<faa>Thief:<088> $thief_full is robbing you, attacking it. Bagging waits until it is dead.};
-        kill $thief_name;
-    } {
-        #echo {<faa>Thief:<088> something is robbing you. Bagging waits until it is dead.};
-        kill thief;
-    };
-};
-
-#NOP -- After the thief's corpse (corpsetrig.tin) or 10 minutes. The i shows what lost its keep.;
-#alias {.thief_done} {
-    #unvar thief_hold;
-    #echo {<faa>Thief:<088> bagging is back on. Keep again anything that lost its keep.};
-    i;
-};
 #NOP -- toggle graft_yes: say yes when the daemon offers you a graft;
 #action {^The daemon hisses: Dost thou choose to graft with me %w?} {
     #format {graft} {%l} {%1};
@@ -466,15 +420,16 @@
 #action {^The last of the oil leaks from your body.$} {
     #if {"$toggles[eat_pride]" != "0"} {
         #if {!$idle_flag && "$inventory[satchel]" == "1"} {
-            get pride from satchel;
+            get pride from celestial satchel of balance;
         };
         eat pride;
     };
 } {2};
 
 #NOP -- inventory[satchel] is 1 while your last i listed a Celestial Satchel of Balance (the i alias sets it back to 0).;
-#NOP -- Inventory line: normal is " 1 *Celestial Satchel of Balance." and necro is " *Celestial Satchel of Balance";
-#action {^{\s*(?:\d+\s+)?\*?}Celestial Satchel of Balance{\.?}$} {#var inventory[satchel] 1} {2};
+#NOP -- Inventory line: normal is " 1 *Celestial Satchel of Balance." and necro is " *Celestial Satchel of Balance".;
+#NOP -- In a shop i is the shop's price list, "12 : *Celestial Satchel of Balance   keeping", which counts too.;
+#action {^{\s*(?:\d+\s+)?\*?|\d+ +: \*?}Celestial Satchel of Balance{\.?(?: +(?:keeping|\d+))? *}$} {#var inventory[satchel] 1} {2};
 
 #NOP --- Play Cult;
 #action {Gargoyle <cgame>: The remaining roles were:} {#if {$toggles[cult] && !$idle_flag} {#delay 6 {cult join}}} {2};

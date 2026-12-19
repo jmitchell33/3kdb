@@ -1,0 +1,24 @@
+# Antimammonist Vault
+
+**Science**, mob class 43k to 328k
+
+- **Creator:** Solo
+- **Align:** Neutral
+- **Rewards:** Medals - This is the droid you're looking for
+- **Rooms:** 38
+- **Getting there:** enter, u, 4n, d, 6n, path
+- **Getting back:** path, 6s, u, 4s, d, out
+- **Bots:** `antimammonist`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A cybernetically enhanced door warden | 73,761 | 0 | 0 | 1 | A small datapad |
+| A tough looking cybernetically enhanced guard | 69,451 to 71,177 | 0 | 0 | 2 | A small electronic datapad |
+| A cybernetically enhanced guard | 57,770 to 61,692 | 0 | 0 | 1 |  |
+| A cybersurgeon | 46,170 | 0 | 0 | 0 |  |

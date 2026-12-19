@@ -1,0 +1,43 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Desert Palace};
+#var check_room 0;
+
+#var bot_message_1 '----  DESERT PALACE STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts before the walls and ends there. Walks the gates, guard room, stable, kitchen, hall and throne room.;
+#NOP -- The harem is behind the east tapestry of the throne room, the left button on the throne opens it.;
+#var {bot[path]} {s;w;e;s;e;w;w;e;s;s;.dpHarem;e;w;n;n;n;n};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Hold Guard} {target} {guard}}};
+#list botmobs add {{{long} {groom} {target} {groom}}};
+#list botmobs add {{{long} {cook} {target} {cook}}};
+#list botmobs add {{{long} {Bodyguard} {target} {bodyguard}}};
+#list botmobs add {{{long} {Sheikh} {target} {sheikh}}};
+#list botmobs add {{{long} {Sherasbe} {target} {sherasbe}}};
+#list botmobs add {{{long} {Corimene} {target} {corimene}}};
+
+#NOP -- .dpHarem: sit on the throne, press the button in the left lion's mouth, and get up again.;
+#NOP -- The right button only opens a trap in front of the dais, so it is left alone.;
+#NOP -- The left button opens and closes the way in turn. If the push closed it, it is pushed once more.;
+#alias {.dpHarem}
+{
+    sit on throne;
+    push left button;
+    #delay {dp_harem} {stand;..} {2};
+};
+#action {^You hear a low rumbling sound coming from the east behind the tapestry.$}
+{
+    #if {$bot[active]}
+    {
+        push left button;
+    };
+} {2};
+
+#class {bot} {close}
+#read common/bot/generic.tin;
