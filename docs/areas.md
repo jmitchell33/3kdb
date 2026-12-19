@@ -65,7 +65,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Chess Board](areas/chessboard.md) | 92 to 7.3M | White - Good Animals - Neutral Red - Evil | yes | chessboard |
 | [Chicago Zoo](areas/chicagozoo.md) | 7k to 163k |  |  | chicagozoo |
 | [Chinese Checkers](areas/chinesecheckers.md) | 373 to 9k |  |  | checkers |
-| [Cloud City](areas/cloudcity.md) | 34 to 277k |  |  |  |
+| [Cloud City](areas/cloudcity.md) | 34 to 277k |  |  | cloudcity |
 | [Club Chaos](areas/clubchaos.md) | 460 to 43k | Neutral Good Evil |  |  |
 | [CowVille](areas/cowville.md) | 7k to 375k | Neutral Good Evil |  | cowville, cowville-arena |
 | [CowVille Moofia](areas/cowvillemoofia.md) | 17k to 74k | Evil |  |  |
@@ -91,7 +91,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Enchanted Jungle](areas/enchantedjungle.md) | 16k to 51k | Good - 1 Neutral - 16 Evil - 2 |  |  |
 | [Epcot](areas/epcot.md) | 92 to 2k |  |  | epcot |
 | [Erratio Forest](areas/erratioforest.md) |  |  |  |  |
-| [Evil Squirrel Tree](areas/evilsquirreltree.md) | 1k to 4k |  |  |  |
+| [Evil Squirrel Tree](areas/evilsquirreltree.md) | 1k to 4k |  |  | evilsquirreltree |
 | [Fidohell](areas/fidohell.md) | 11k to 33k |  |  | fidohell |
 | [Forest of Charms](areas/forestofcharms.md) |  | All squirrels are evil |  | lucky-charms |
 | [Forest of Wolves](areas/forestofwolves.md) | 71 to 2k |  |  | forestofwolves |
@@ -117,7 +117,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Hockey Arena](areas/hockeyarena.md) | 13k to 40k |  |  | hockeyarena |
 | [Hockey Hall of Fame](areas/hockeyhalloffame.md) | 36k to 121k |  |  |  |
 | [Hotel Transylvania](areas/hoteltransylvania.md) | 34 to 616M | Neutral | yes | hoteltrans, hoteltrans2, hoteltrans3 |
-| [House of Trix](areas/houseoftrix.md) | 10k to 19k |  |  |  |
+| [House of Trix](areas/houseoftrix.md) | 10k to 19k |  |  | houseoftrix |
 | [Humpty Dumpty](areas/humptydumpty.md) | 34 to 51k |  |  | humpty |
 | [Hyperfunkzone](areas/hyperfunkzone.md) | 373 to 10k |  |  | hyperfunk |
 | [Hyperfunkzone 2.0](areas/hyperfunkzone20.md) | 58k to 182k |  |  | hyperfunk2 |
@@ -150,7 +150,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Monkeytown!](areas/monkeytown.md) | 4k to 7k | Neutral |  | monkeytown |
 | [Mortal Kombat](areas/mortalkombat.md) | 352 to 512k |  |  |  |
 | [Mouse House](areas/mousehouse.md) | 92 to 418 |  |  |  |
-| [Mouse Trails Cottage](areas/mousetrailscottage.md) | 11k to 28k |  |  |  |
+| [Mouse Trails Cottage](areas/mousetrailscottage.md) | 11k to 28k |  |  | mousetrailscottage |
 | [MP3 CD](areas/mp3cd.md) | 90k to 903k |  |  |  |
 | [Mud Puddle](areas/mudpuddle.md) |  |  |  |  |
 | [Murky Swamps](areas/murkyswamps.md) | 27k to 116k |  |  |  |
@@ -279,7 +279,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Aunt May's Cottage](areas/auntmayscottage.md) | 373 to 4k |  |  | auntmay |
 | [Azra's Tunnel](areas/azrastunnel.md) | 13k to 68k |  |  |  |
 | [Azral's Tower](areas/azralstower.md) | 30k to 32k |  |  | azralstower |
-| [Azziruth's Lair](areas/azziruthslair.md) | 574k to 599k |  |  |  |
+| [Azziruth's Lair](areas/azziruthslair.md) | 574k to 599k |  |  | azziruthslair |
 | [Balooga Falls](areas/baloogafalls.md) | 43 to 3.5M |  |  |  |
 | [Balur's Cave](areas/balurscave.md) | 8k to 33k |  |  | balur |
 | [Bandit Hut](areas/bandithut.md) | 280 to 26k |  |  |  |
@@ -292,7 +292,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Black Pyramid](areas/blackpyramid.md) | 57k to 244k |  |  | blackpyramid |
 | [Blingdenwood Village](areas/blingdenwoodvillage.md) | 15k to 22k |  |  | blingdenwood |
 | [Boggart Vale](areas/boggartvale.md) | 104 to 12k |  |  |  |
-| [Bukken Tunnels](areas/bukkentunnels.md) | 2k to 28k |  |  |  |
+| [Bukken Tunnels](areas/bukkentunnels.md) | 2k to 28k |  |  | bukkentunnels |
 | [Carnelian's Lair](areas/carnelianslair.md) | 37k to 41k |  |  |  |
 | [Casaria](areas/casaria.md) | 9k to 800k |  |  |  |
 | [Catacombs](areas/catacombs.md) | 96 to 42k |  |  | catacombs, catacombs2, catacombs2-easy |
@@ -350,7 +350,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Fire Giant Lair](areas/firegiantlair.md) | 4k to 130k |  |  | fire-giants |
 | [Forest Cottage](areas/forestcottage.md) | 14k to 41k |  |  |  |
 | [Forest of Types](areas/forestoftypes.md) | 176 to 58k |  |  |  |
-| [Fort in the Woods](areas/fortinthewoods.md) | 6k to 27k | Good |  |  |
+| [Fort in the Woods](areas/fortinthewoods.md) | 6k to 27k | Good |  | fortinthewoods |
 | [Frost Giant Lair](areas/frostgiantlair.md) | 3k to 12k |  |  | frostgiantlair |
 | [Fwiffo's Cottage](areas/fwiffoscottage.md) | 19k to 45k |  |  |  |
 | [Gamal Island](areas/gamalisland.md) | 3k to 43k |  |  | gamalisland |
@@ -372,7 +372,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Hacketoff's Bridge](areas/hacketoffsbridge.md) | 184 to 192 |  |  |  |
 | [Hall of Kings](areas/hallofkings.md) | 51k to 230k |  |  |  |
 | [Harfain](areas/harfain.md) | 34 to 76k |  |  | harfain |
-| [Harpy Forest](areas/harpyforest.md) | 373 to 2M |  |  |  |
+| [Harpy Forest](areas/harpyforest.md) | 373 to 2M |  |  | harpyforest |
 | [Haunted Manor](areas/hauntedmanor.md) | 7k to 71k |  |  |  |
 | [Heaven](areas/heaven.md) | 4k to 175k |  |  | heaven |
 | [Hell](areas/hell.md) | 47 to 32M |  |  | hell, hell2 |
@@ -391,7 +391,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Isle of Bones](areas/isleofbones.md) | 3k to 16k |  |  | isleofbones |
 | [Isle of Equinity](areas/isleofequinity.md) | 846 to 64k |  |  |  |
 | [Isle of Kimlark](areas/isleofkimlark.md) | 156 to 427k\* |  |  |  |
-| [Isle of Vilanthia](areas/isleofvilanthia.md) | 92 to 44k |  |  |  |
+| [Isle of Vilanthia](areas/isleofvilanthia.md) | 92 to 44k |  |  | isleofvilanthia |
 | [Jaffa's Lair](areas/jaffaslair.md) | 11k to 28k |  |  | jaffa |
 | [Javelin's Tower](areas/javelinstower.md) | 29k to 91k |  |  | javelinstower |
 | [Jigokudani](areas/jigokudani.md) | 996 to 2k |  |  |  |
@@ -432,7 +432,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Murus Faralain](areas/murusfaralain.md) | 101 to 68k |  |  | murus1 |
 | [Murus Faralain 2.0](areas/murusfaralain20.md) | 12.2M to 57.8M |  |  | murus2 |
 | [Naiad Lair](areas/naiadlair.md) | 6k to 12k |  |  |  |
-| [Necromancer's Lair](areas/necromancerslair.md) | 10k to 204k | Evil Neutral Repulsive and loathsome |  |  |
+| [Necromancer's Lair](areas/necromancerslair.md) | 10k to 204k | Evil Neutral Repulsive and loathsome |  | necromancerslair |
 | [Necropolis](areas/necropolis.md) | 1M to 339M |  |  |  |
 | [Neutral Dragon Realms](areas/neutraldragonrealms.md) | 641k to 34M |  |  |  |
 | [New Arovian Graveyard](areas/newaroviangraveyard.md) | 391 to 27k |  |  | newaroviangraveyard |
@@ -488,8 +488,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Silversmith](areas/silversmith.md) |  |  |  |  |
 | [Sin'Jun's Cave](areas/sinjunscave.md) | 15k to 150k |  |  |  |
 | [Snake Pit](areas/snakepit.md) | 9k to 647k |  |  |  |
-| [Snowbeast](areas/snowbeast.md) | 43k to 43k |  |  |  |
-| [Snowbeast Lair](areas/snowbeastlair.md) | 34k to 41k |  |  |  |
+| [Snowbeast](areas/snowbeast.md) | 43k to 43k |  |  | snowbeast |
+| [Snowbeast Lair](areas/snowbeastlair.md) | 34k to 41k |  |  | snowbeastlair |
 | [Solarpeak](areas/solarpeak.md) |  |  |  |  |
 | [Sphinx](areas/sphinx.md) | 220 to 48k |  |  |  |
 | [Spire](areas/spire.md) | 121 to 144k |  |  |  |
@@ -540,7 +540,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Tower of Frost](areas/toweroffrost.md) | 46k to 46k | 1 Good |  |  |
 | [Tower of Miritar](areas/towerofmiritar.md) |  |  |  |  |
 | [Tower of Pak-Tor](areas/towerofpaktor.md) | 3k to 39k | 1 : Neutral |  | towerofpaktor |
-| [Tower of the Moon](areas/towerofthemoon.md) | 26k to 71k |  |  |  |
+| [Tower of the Moon](areas/towerofthemoon.md) | 26k to 71k |  |  | towerofthemoon |
 | [Tower of Vindaes](areas/towerofvindaes.md) | 3k to 35k |  |  |  |
 | [Treant Forest](areas/treantforest.md) | 106 to 545k |  |  | treants |
 | [Troll Alliance](areas/trollalliance.md) | 16k to 79k | Evil - 7 |  |  |
@@ -649,9 +649,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Luddite Commune](areas/ludditecommune.md) | 19k to 26k |  |  |  |
 | [Mantis Swamp](areas/mantisswamp.md) | 47k to 62k |  |  |  |
 | [Mantis Swamp 2.0](areas/mantisswamp20.md) | 47k to 62k |  |  | mantis2 |
-| [Mantle Corps](areas/mantlecorps.md) | 14k to 37k |  |  |  |
+| [Mantle Corps](areas/mantlecorps.md) | 14k to 37k |  |  | mantlecorps |
 | [Mars](areas/mars.md) | 8k to 57k |  |  |  |
-| [Mega-Tokyo](areas/megatokyo.md) | 17k to 69k |  |  |  |
+| [Mega-Tokyo](areas/megatokyo.md) | 17k to 69k |  |  | megatokyo |
 | [mega-tokyo-bike-shop](areas/megatokyobikeshop.md) | 25k to 30k |  |  |  |
 | [Mercenary Tent](areas/mercenarytent.md) | 2k to 3k |  |  |  |
 | [MicroTech](areas/microtech.md) | 6k to 40k |  |  |  |

@@ -1,0 +1,69 @@
+#class {megatokyo} {kill};
+#class {megatokyo} {open};
+
+#NOP -- Mega-Tokyo (Science): the Yakuza Mansion door in the Samurai Road alley opens only for someone carrying a security key.;
+#NOP -- A key now and then lies under the drawers in the Judge's Chambers of the courthouse, and x drawers shows it.;
+
+#NOP -- .mt_key: bot step in the Judge's Chambers. A security key you carry is kept and used, the key stays kept after the run.;
+#NOP -- Without one it looks under the drawers. That key is not always there, and without any key the mansion is skipped.;
+#alias {.mt_key} {
+    .pause;
+    #var bot[move_sent] 0;
+    #var mt_key_ok 0;
+    #class {mt_wait} {kill};
+    #class {mt_wait} {open};
+    #action {^You keep %*Security key.$} {
+        #var mt_key_ok 1;
+        .mt_done;
+    } {3};
+    #action {^You have no security key.$} {
+        x drawers;
+        get security key;
+    } {3};
+    #action {^You reach under the desk and pick up the lost security key.$} {
+        #var mt_key_ok 1;
+        keep security key;
+    } {3};
+    #NOP -- A key someone dropped in the room is picked up with this line.;
+    #action {^security key: Taken.$} {
+        #var mt_key_ok 1;
+        keep security key;
+    } {3};
+    #class {mt_wait} {close};
+    #delay {mt_wait} {.mt_done} {8};
+    keep security key;
+};
+
+#alias {.mt_done} {
+    #class {mt_wait} {kill};
+    #undelay {mt_wait};
+    #delay {mt_step} {..} {2};
+};
+
+#NOP -- .mt_door: bot step in the alley outside the mansion. With the key it goes in, without it the bot goes on past the mansion (.mt_out).;
+#alias {.mt_door} {
+    #if {"$mt_key_ok" == "1"} {
+        door;
+        #return;
+    };
+    #echo {<fca>Mega-Tokyo: no security key, the Yakuza Mansion is skipped.<088>};
+    #list bot[steps] find {.mt_out} mt_out_i;
+    #if {$mt_out_i > 0} {
+        #var bot[step] $mt_out_i;
+    };
+    glance;
+};
+
+#NOP -- .mt_out: the step out of the mansion to the alley.;
+#alias {.mt_out} {
+    out;
+};
+
+#NOP -- .mt_gate: bot step in the docks guard shack. The green button opens the docks gate for a moment, so it steps out and the next step goes south through it.;
+#NOP -- Walks use the gate exit at the docks, which sends all of it at once.;
+#alias {.mt_gate} {
+    push green button;
+    out;
+};
+
+#class {megatokyo} {close};

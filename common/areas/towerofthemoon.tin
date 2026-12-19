@@ -1,0 +1,90 @@
+#class {towerofthemoon} {kill};
+#class {towerofthemoon} {open};
+
+#NOP -- Tower of the Moon (Fantasy): search underbrush and hack bushes open the trail north to the tower.;
+#NOP -- A golem on each floor (flesh, clay, stone, iron) drops a key. All four keys unlock the coffin on the roof,;
+#NOP -- and Akul the Moon Mage inside gives the Amulet of the Moon. The keys turn to ash in the lock.;
+
+#NOP -- .tm_hold: on a tower golem's death, while the towerofthemoon bot runs, get its key and keep it before the corpse actions.;
+#NOP -- get and keep go out together, as an answer to the get line would come after bag1 has already bagged the key.;
+#alias {.tm_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "towerofthemoon"} {
+        #return;
+    };
+    #var tm_kind {};
+    #switch {"$deathReport[mob_killed]"} {
+        #case {"Flesh Golem"} {#var tm_kind bone};
+        #case {"Clay Golem"} {#var tm_kind clay};
+        #case {"Stone Golem"} {#var tm_kind stone};
+        #case {"Iron Golem"} {#var tm_kind iron};
+    };
+    #if {"$tm_kind" == ""} {
+        #return;
+    };
+    #class {tm_hold} {kill};
+    #class {tm_hold} {open};
+    #action {^You keep {A|An} {bone|clay|stone|iron} key.$} {
+        #var {tm_keys[%%2]} 1;
+    } {3};
+    #class {tm_hold} {close};
+    #delay {tm_hold} {#class {tm_hold} {kill}} {10};
+    get $tm_kind key from corpse;
+    keep $tm_kind key;
+};
+
+#NOP -- .tm_trail: bot step at the bushes. search underbrush and hack bushes print no room, so the bot glances after.;
+#alias {.tm_trail} {
+    .pause;
+    search underbrush;
+    hack bushes;
+    #delay {tm_step} {..} {3};
+};
+
+#NOP -- .tm_coffin: bot step on the roof. With all four keys, unlock and open the coffin and keep the amulet Akul gives.;
+#NOP -- Without them the coffin is skipped and the bot carries on.;
+#alias {.tm_coffin} {
+    .pause;
+    #if {&tm_keys[] < 4} {
+        #echo {<faa>Tower of the Moon:<088> only &tm_keys[] of the 4 golem keys, the coffin is skipped.};
+        ..;
+        #return;
+    };
+    #class {tm_amulet} {kill};
+    #class {tm_amulet} {open};
+    #action {^Akul gives you an amulet.$} {
+        #class {tm_amulet} {kill};
+        keep amulet of the moon;
+        #echo {<cfb>Tower of the Moon:<088> Akul gave the Amulet of the Moon, it is kept.};
+    } {3};
+    #NOP -- The keys turn to ash only when the unlock works, so only then are there none left to let go of.;
+    #action {^You slide all four keys into the coffin, unlocking it.} {
+        #var tm_keys {};
+    } {3};
+    #action {^You do not possess all four keys to the coffin.$} {
+        #echo {<faa>Tower of the Moon:<088> the game says not all four keys are here, the coffin is skipped.};
+    } {3};
+    #class {tm_amulet} {close};
+    unlock coffin;
+    open coffin;
+    #delay {tm_step} {
+        #class {tm_amulet} {kill};
+        ..;
+    } {8};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of keys it still holds.;
+#alias {.tm_release} {
+    #foreach {*tm_keys[]} {tm_k} {
+        unkeep $tm_k key;
+    };
+    #var tm_keys {};
+    #undelay {tm_step};
+    #class {tm_hold} {kill};
+    #class {tm_amulet} {kill};
+};
+
+#if {!&{tm_keys}} {
+    #var tm_keys {};
+};
+
+#class {towerofthemoon} {close};

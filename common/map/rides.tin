@@ -20,6 +20,7 @@
 #NOP -- For example #map at 605 {#map exit {enter truck} command {.ride alpha_jeep}}.;
 #NOP -- The ferry_ rides are the Wayhaven Dock ferries, out with charter <place> and back with board ferry.;
 #NOP -- The taslen_ship rides are the old sailing ship between the forest dock and the Taslen desert dock.;
+#NOP -- The vilanthia_swim rides are the swim between the Cape beach and the Isle of Vilanthia, out and back.;
 #NOP -- taslen_hay is getting out of the hay storage room on that ship. out often fails there and is sent again (maphelper.tin) until you reach the hold.;
 #NOP -- Its arrive is the first line of the hold's description, which the game starts with the -D-_ marker.;
 #NOP -- taslen_plank_w and taslen_plank_e are walking off that ship. It stops at both docks, so from on board there is no telling which side you get off at.;
@@ -29,6 +30,9 @@
 #NOP -- sandpit_up is climbing out of the Sand Pit. u often slips you back in, so it is sent again (maphelper.tin) until you scramble out.;
 #NOP -- A ride that only comes now and then has dock, a word in the name of the craft when it is in the room.;
 #NOP -- The walk then glances every few seconds and boards once it is docked.;
+#NOP -- A ride with docked boards when the game sends that line (the craft pulling in), with no glancing.;
+#NOP -- It suits a train that only waits a few seconds, which a glance every few seconds can miss.;
+#NOP -- Its dock word is checked once on a fresh glance, so a craft already in is boarded too.;
 #NOP -- A ride with out sends that command when it arrives, before the rest of the walk.;
 #NOP -- A ride with find lets you out in a different room each time, like the Alpha Team escape pod.;
 #NOP -- findhere-auto works out where you landed, then the walk goes on to where it was headed (.map_run keeps it).;
@@ -59,6 +63,16 @@
 #NOP -- twelve_book is the Twelve Princesses book: you recline in the chair, read and daydream, and wake up on the road to the castle.;
 #NOP -- dune_<planet> are the Dune shuttles from the Spacing Guild: board one and sit, and it flies to the planet in about 8 seconds. The _back ones fly home.;
 #NOP -- dune_board_<planet> waits for that shuttle to dock before boarding, since it is not always there.;
+#NOP -- larissa_button is the doorbell on Larissa's porch, a trap door and a long slide down to the laundry room (the only way into her house).;
+#NOP -- larissa_trampoline is the laundry room trampoline, a few seconds up the chute and into the attic.;
+#NOP -- mt_ultravator calls the Mega-Tokyo ultravator with its button and steps in once it dings.;
+#NOP -- The mt_ultra rides say a floor inside it and step out when it says Welcome to that floor.;
+#NOP -- yoshiko_up and yoshiko_down are the Yoshiko Military Supply teleport pads, which flash you across a few seconds after the button.;
+#NOP -- No room line comes with the flash, so out glances.;
+#NOP -- megatokyo_train and megatokyo_train_back are the Trans-Pacific Bullet Train between the Houston platform in Science and Mega-Tokyo.;
+#NOP -- It is in for only a few seconds now and then, so the walk boards when it pulls in. leave is sent once it stops at the far end, the next stop is back.;
+#NOP -- mouse_hole is the Mouse Trails Cottage hole: the old woman turns you into a mouse and the hole pulls you inside the walls.;
+#NOP -- The room line comes before the arrive line there, so out glances to give a bot the room it moves on with.;
 #var ride_info {
     {rloft_mist}{{board}{enter mist}{arrive}{You find yourself }{room}{4315}{wait}{120}{appear}{Something shimmers into view.}{kill}{nightmare}{dead}{dealt the killing blow to Nightmare.}{after}{in}}
     {glacier_climb}{{board}{climb glacier}{arrive}{You finally reach the top}{room}{37224}{wait}{60}}
@@ -165,6 +179,8 @@
     {alpha2_shuttle}{{board}{enter shuttle}{arrive}{The Computer displays a message from Alpha HQ: Good Luck!}{room}{7762}{out}{out}{wait}{90}}
     {alpha_pod}{{board}{operate controls}{arrive}{Luckily you safely land here}{room}{823}{wait}{60}{find}{1}}
     {unicorn_swim}{{board}{swim}{arrive}{{washed up on a shore|and unusual place}}{room}{43474}{wait}{30}{find}{1}{again}{1}}
+    {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}}
+    {vilanthia_swim_back}{{board}{swim}{arrive}{You struggle onto the sandy beach of the mainland}{room}{14086}{wait}{60}}
     {dream_trapdoor}{{board}{.dream_trap_board}{arrive}{Suddenly, the rear wall of the palace opens up}{room}{37146}{out}{d}{wait}{60}}
     {megatech_call_16226}{{board}{#send {s};#send {look}}{arrive}{You are in the elevator.}{room}{16226}{wait}{300}}
     {megatech_call_32683}{{board}{#send {s};#send {look}}{arrive}{You are in the elevator.}{room}{32683}{wait}{300}}
@@ -197,6 +213,17 @@
     {dune_board_arrakis_back}{{board}{board}{dock}{Arrakis-Bound Shuttle}{arrive}{You board the shuttle.}{room}{29179}{wait}{300}}
     {dune_board_caladan}{{board}{board}{dock}{Caladan-Bound Shuttle}{arrive}{You board the shuttle.}{room}{29176}{wait}{300}}
     {dune_board_caladan_back}{{board}{board}{dock}{Caladan-Bound Shuttle}{arrive}{You board the shuttle.}{room}{29182}{wait}{300}}
+    {larissa_button}{{board}{push button}{arrive}{You land safe and sound in a pile of dirty laundry.}{room}{48572}{wait}{60}}
+    {megatokyo_train}{{board}{enter}{dock}{Bullet Train}{docked}{A speeding bullet train pulls into the station.}{arrive}{The train comes to a halt at the Mega-Tokyo station.}{room}{35784}{out}{leave}{wait}{600}}
+    {megatokyo_train_back}{{board}{enter}{dock}{Bullet Train}{docked}{A speeding bullet train pulls into the station.}{arrive}{The train comes to a halt at the Houston station.}{room}{360}{out}{leave}{wait}{600}}
+    {mt_ultravator}{{board}{push button}{arrive}{With an audible 'ding' the elevator arrives.}{room}{35956}{out}{elevator}{wait}{60}}
+    {mt_ultra_lobby}{{board}{say lobby}{arrive}{Welcome to Shintaro Lobby.}{room}{35945}{out}{exit}{wait}{60}}
+    {mt_ultra_cityhall}{{board}{say city hall}{arrive}{Welcome to Mega-Tokyo City Hall.}{room}{49620}{out}{exit}{wait}{60}}
+    {mt_ultra_mayfair}{{board}{say mayfair}{arrive}{Welcome to Mayfair & Mayfair.}{room}{35957}{out}{exit}{wait}{60}}
+    {yoshiko_up}{{board}{push button}{arrive}{With a blinding flash of light, you find yourself in another place.}{room}{35887}{out}{glance}{wait}{30}}
+    {yoshiko_down}{{board}{push button}{arrive}{With a blinding flash of light, you find yourself in another place.}{room}{35843}{out}{glance}{wait}{30}}
+    {mouse_hole}{{board}{look at hole}{arrive}{You are trapped!}{room}{18140}{out}{glance}{wait}{30}}
+    {larissa_trampoline}{{board}{jump trampoline}{arrive}{Crashing through the floorboards of the house attic}{room}{48573}{wait}{60}}
 };
 
 #var ride[state] {};
@@ -272,9 +299,18 @@
         #var ride_dead {$ride_info[%1][dead]};
         #line substitute {variables} {#action {$ride_dead} {.ride_guard_dead} {3}};
     };
+    #if {"$ride_info[%1][docked]" != ""} {
+        #var ride_docked_line {$ride_info[%1][docked]};
+        #line substitute {variables} {#action {^$ride_docked_line} {.ride_dock_board} {3}};
+    };
     #class {map_ride_wait} {close};
     .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
-    #if {"$ride_info[%1][dock]" != ""} {
+    #if {"$ride_info[%1][docked]" != ""} {
+        .ride_echo {waiting for it to come in.};
+        #send {glance};
+        #delay {ride_dock} {.ride_dock_once} {2};
+    };
+    #elseif {"$ride_info[%1][dock]" != ""} {
         .ride_echo {waiting for it to dock.};
         .ride_dock_check;
     };
@@ -303,6 +339,30 @@
     };
     #send {glance};
     #delay {ride_dock} {.ride_dock_check} {5};
+};
+
+#NOP -- For a ride with docked, boards at once if the fresh glance shows its craft is already in.;
+#alias {.ride_dock_once} {
+    #if {"$ride[state]" != "wait"} {
+        #return;
+    };
+    #var ride_docked 0;
+    #foreach {$room[items][%*]} {ride_it} {
+        #regexp {$ride_it} {$ride_info[$ride[name]][dock]} {
+            #var ride_docked 1;
+        };
+    };
+    #if {$ride_docked} {
+        #send {$ride_info[$ride[name]][board]};
+    };
+};
+
+#NOP -- Boards a ride with docked the moment the game says it has come in.;
+#alias {.ride_dock_board} {
+    #if {"$ride[state]" != "wait"} {
+        #return;
+    };
+    #send {$ride_info[$ride[name]][board]};
 };
 
 #alias {.ride_hold_bot} {

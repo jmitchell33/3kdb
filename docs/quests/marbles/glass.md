@@ -2,7 +2,7 @@
 
 #### Marble Instructions
 
-This marble is randomly dropped when you kill magical creatures. Try fighting in the Catacomb,s as the Powerful Sorceress will often times have a Crystal Ball that could be ID'd to a glass marble.
+This marble is randomly dropped when you kill magical creatures. Try fighting in the Catacombs, as the Powerful Sorceress will often times have a Crystal Ball that could be ID'd to a glass marble.
 
 Crystal ball
 
@@ -14,5 +14,6 @@ This translucent, crystal-colored ball radiates with a peculiar inner light. A s
 2. Fantasy, Catacombs
 3. Fantasy, Deep Mountain (Beloch arena)
 4. Fantasy, Mount Knivur (and Expansion)
+5. Fantasy, Necromancer's Lair (open and search the sarcophagi in the burial chambers)
 
 [All marbles](../marbles.md) · [All quests](../../quests.md)

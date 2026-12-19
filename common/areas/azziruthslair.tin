@@ -1,0 +1,63 @@
+#class {azziruthslair} {kill};
+#class {azziruthslair} {open};
+
+#NOP -- Azziruth's Lair (Fantasy, above the Icelands): a stone sphere in the clouds, entered with enter cave.;
+#NOP -- Getting up to the clouds takes levitate or flight, but entering the sphere takes real flight.;
+#NOP -- A lit silver lantern (west of the first cavern) parts the mist at the bottom of the shaft.;
+#NOP -- DEATH TRAP: 60 seconds after Azziruth dies the sphere crashes and kills everyone inside.;
+#NOP -- At 40 seconds the tunnel west of the shaft fills with rubble, so the bot leaves right after the kill.;
+
+#NOP -- .az_fly: flight for entering or leaving the sphere, then the bot carries on.;
+#NOP -- The Amulet of Flying is worn if you carry one (.fly_amulet_on in common/aliases.tin), or else the guild's .fly.;
+#alias {.az_fly} {
+    .pause;
+    .fly_amulet_on {#delay {az_step} {..} {2}};
+};
+
+#NOP -- .az_unfly: the flying amulet comes off and your own neck item goes back on, then the bot carries on.;
+#alias {.az_unfly} {
+    .pause;
+    .fly_amulet_off;
+    #delay {az_step} {..} {3};
+};
+
+#NOP -- .az_lift: levitate or fly for the way up the shaft (going up needs elevation).;
+#alias {.az_lift} {
+    .pause;
+    .fly;
+    #delay {az_step} {..} {3};
+};
+
+#NOP -- Bot step in the small cave west of the first cavern: the silver lantern lies on the floor.;
+#NOP -- It is kept once the game says you took it. Carrying one already, the get finds nothing.;
+#alias {.az_lantern} {
+    .pause;
+    #class {az_get} {kill};
+    #class {az_get} {open};
+    #action {^You bend down and lift the lantern from its moist bedding.$} {
+        keep lantern;
+        #class {az_get} {kill};
+    } {3};
+    #class {az_get} {close};
+    get lantern;
+    #delay {az_step} {
+        #class {az_get} {kill};
+        ..;
+    } {3};
+};
+
+#NOP -- Bot step in the mist filled cave: a lit lantern lets you through the mist to the east.;
+#alias {.az_light} {
+    .pause;
+    light lantern;
+    #delay {az_step} {..} {2};
+};
+
+#NOP -- The bot ended or was stopped: the flying amulet comes off if the bot put it on.;
+#alias {.az_release} {
+    #undelay {az_step};
+    #class {az_get} {kill};
+    .fly_amulet_off;
+};
+
+#class {azziruthslair} {close};
