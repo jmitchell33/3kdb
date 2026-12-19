@@ -2314,12 +2314,29 @@
         #var swalk[hold] 1;
     };
 } {2};
+#NOP -- While blind, looking only gets You are blind. back, so the bot's stuck check (common/bot/generic.tin) waits until sight returns.;
+#NOP -- If the line that ends it never comes, the stuck check starts again after 2 minutes.;
+#NOP -- Priority 9 so a bot's own action on one of these lines still runs instead.;
+#var bot_blind 0;
+#alias {.bot_blinded} {
+    #if {"$bot_blind" != "1" && "$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        #echo {<ffa>The bot is blind, it goes on when sight returns.<088>};
+    };
+    #var bot_blind 1;
+    #undelay {bot_kick};
+    #undelay {bot_restart};
+    #delay {bot_blind_end} {#var bot_blind 0} {120};
+};
+#action {^You are blind.$} {.bot_blinded} {9};
+#action {^You are blinded by %*!$} {.bot_blinded} {9};
 #NOP -- This one action also carries a bot on, since only one action fires for a line.;
 #NOP -- Blinded at the kill (the hockey Cup's skeleton blinds), the corpse actions and the glance only get You are blind. back.;
 #NOP -- Blinded on the way, the move went out but no room line came. Either way the bot waited for the stuck kick or for ever.;
 #NOP -- So the bot carries on as soon as sight returns, unless bloodarc holds it, and a move made blind gets a glance.;
 #NOP -- Priority 9 so a bot's own action on this line (the zodiac bots unpause and glance) still runs instead.;
 #action {^Sight returns to your eyes, darkness becomes light again.$} {
+    #var bot_blind 0;
+    #undelay {bot_blind_end};
     #var sight_glance 0;
     #if {&{swalk}} {
         #var swalk[hold] 0;
