@@ -12,3 +12,18 @@
 - **Bots:** `stonemaze`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 9 items, and 500 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Spectral Guardian | 8,985,804 to 9,932,707 | 0 | 0 | 117 | Elysian effervescence - maintenance |
+| Lurking Boulderfiend | 8,239,361 to 9,127,432 | 0 | 0 | 143 | Celestial spark serum - critical hit |
+| Crystalline Skulker | 8,711,624 | 0 | 0 | 136 |  |
+| Quartz Specter | 7,951,565 to 8,709,902 | 0 | 0 | 116 | Ephemeral echoes elixir - lore |
+| Obsidian Serpent | 7,838,018 to 8,692,242 | 0 | 0 | 142 | Venomous serpent serum - penetration |
+| Gargoyle Sentinel | 8,366,469 | 0 | 0 | 138 | Earthbound elixir - shield block |
+| Molten Shardling | 8,187,184 | 0 | 0 | 115 |  |
+| Stonebound Enchantress | 7,968,435 to 7,976,420 | 0 | 0 | 155 |  |
