@@ -13,3 +13,13 @@
 - **Bots:** ruinsofanoldcity
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,500 coins (with 7/7 fleecing) and 13 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A very old mummy | 27,542 to 29,170 | 750 | 1,000 | 1 | A large stone, A dusty old bottle of Lapin Kulta, An ancient scroll, Nickel flask (cerulean liquid), An ancient silver bracelet, A dark shield-handle, A Hilt (enchanted) |
+| A sandspider | 338 to 339 | 0 | 0 | 0 |  |
+| A small sandspider | 180 to 181 | 0 | 0 | 0 |  |

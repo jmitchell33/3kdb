@@ -3,9 +3,11 @@
 **Fantasy**, mob class 46k to 969k
 
 - **Creator:** Keeble
+- **Rewards:** Drops seen: Adamantite Dual Staff from Queen's Elite Guardswoman, Shadow Staff and Good heart of knowledge from Shadow Guard, Wyvern Talons from Wyvern, Faerie Lizard Wings (spritely) and Sylvan Sword from Faerie Lizard, Stag Antlers (15 point) from Wild Stag, Baby Dragon Talons (envenomed) from Baby Dragon
 - **Rooms:** 301
 - **Getting there:** portal, 15e, leave, 4e, ne, 3e, climb left tree
 - **Getting back:** portal, 3w, sw, 4w, enter, 15w, portal
+- **Note:** The left tree leads here, the right tree to Portal of Life v3.0
 - **Bot mobs:** Wild Stag, Faerie Lizard, Baby Dragon, Rabid Wolf, Ragged Peasant, Sylvan Elf, Wyvern, Shadow Guard, Black Patrol Leader, Black Patrol Captain, Black Patrol Guard, Queen's Elite Guardswoman
 - **Bots:** `pol2`, `pol2-easy`
 

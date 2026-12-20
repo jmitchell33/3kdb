@@ -6,6 +6,7 @@
 - **Align:** Neutral
 - **Reset:** Natural, mobs will respawn approximately every 30-45 minutes.
 - **Rewards:** Coins - None
+- **Rooms:** 45
 - **Timer:** 6 hours
 - **Scaling:** Yes
 - **Getting there:** enter, 3e, 2s, 2e, 2n, flick switch

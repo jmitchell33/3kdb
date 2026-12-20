@@ -12,3 +12,20 @@
 - **Bots:** deadoralive3
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 8 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Omega | 71,421 | 0 | 0 | 1 | Energy Staff (enchanted) |
+| Hitomi | 56,409 | 0 | 0 | 1 | Hitomi's Jacket |
+| Brad Wong | 47,878 | 0 | 0 | 1 | A gourd |
+| Bayman | 47,413 | 0 | 0 | 1 |  |
+| Jan Lee | 38,936 | 0 | 0 | 1 |  |
+| Bass | 37,793 | 0 | 0 | 1 | Bass's Glasses |
+| Ein | 37,091 | 0 | 0 | 1 | Ein's trench coat |
+| Tina | 35,101 | 0 | 0 | 1 | Tina's Gloves |
+| Leon | 27,950 | 0 | 0 | 1 | A grenade |
+| Leifang | 20,090 | 0 | 0 | 1 | Leifang's heels |

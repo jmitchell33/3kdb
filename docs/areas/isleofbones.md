@@ -7,6 +7,7 @@
 - **Rewards:** Coins - none, the mobs carry no gold Items - A Rusty Saber (Sailor)
 - **Getting there:** portal, 12n, leave, 7n, 8e, shore, n, row boat
 - **Getting back:** row boat, s, plains, 3n, 18w, portal
+- **Note:** The row boat lands on the beach. A crack in the cliff top leads down into the caves, where skeletal guards stand before a locked treasure room
 - **Bot mobs:** A Skeletal Guard, An Insane Skeleton
 - **Bots:** `isleofbones`
 

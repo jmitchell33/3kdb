@@ -12,3 +12,11 @@
 - **Bots:** hut
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,699 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A hermit | 354,806 | 1,699 | 1,699 | 2 | A Rusty old dagger, Opal Staff (sparkling) |

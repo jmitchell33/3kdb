@@ -13,3 +13,14 @@
 - **Bots:** towerofthemoon (keeps each golem's key, opens the coffin for the Amulet of the Moon when it has all four)
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 4 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Iron Golem | 68,027 | 0 | 0 | 1 | An iron key |
+| Stone Golem | 67,123 | 0 | 0 | 1 | A stone key |
+| Clay Golem | 49,283 | 0 | 0 | 1 | A clay key |
+| Flesh Golem | 26,159 | 0 | 0 | 1 | A bone key |

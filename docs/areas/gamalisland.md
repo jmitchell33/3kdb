@@ -12,3 +12,16 @@
 - **Bots:** gamalisland
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 23 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Giant Lizard | 27,641 | 0 | 0 | 1 |  |
+| Giant Sea Turtle | 24,634 to 24,654 | 0 | 0 | 1 | Giant turtle shell |
+| Native of the Gamal Islands | 18,310 to 19,545 | 0 | 0 | 2 | A Native's spear, A lizard hide skirt |
+| Tropical Bird | 14,779 to 17,511 | 0 | 0 | 1 |  |
+| Native of the Gamal Islands (female) | 14,544 to 14,848 | 0 | 0 | 0 | A Native's spear, A small decorative necklace, A Tome of 'Forge and Hammer', Volume II, A Tome of 'Forge and Hammer', Volume I |
+| A Native Child | 5,909 to 6,105 | 0 | 0 | 0 | A small decorative necklace |

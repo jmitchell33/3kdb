@@ -12,3 +12,19 @@
 - **Bots:** xanthswamp
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 14,748 coins (with 7/7 fleecing) and 48 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An ogre Mage | 39,625 | 1,116 | 1,116 | 1 | Staff of the Ogre Mage |
+| An Ogress | 21,619 | 192 | 192 | 1 |  |
+| A young adult ogre | 7,666 to 13,981 | 720 | 720 | 0 | Leather Armour, A club, A Large Spoon |
+| A large ogre | 9,939 to 10,398 | 1,080 | 1,080 | 0 | Leather Armour, A club |
+| A medium-sized ogre | 7,083 to 10,087 | 600 | 600 | 0 | Leather Armour, A club |
+| A Huge Ogre | 9,312 to 9,689 | 480 | 480 | 0 | Leather Armour, A club |
+| A small ogre | 3,164 to 6,740 | 480 | 480 | 0 | Leather Armour, A club |
+| A young ogre | 1,391 to 3,252 | 240 | 240 | 0 | Leather Armour, A club |
+| A baby ogre | 2,132 | 120 | 120 | 0 | Leather Armour, A club |

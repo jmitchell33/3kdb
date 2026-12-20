@@ -11,3 +11,28 @@
 - **Bots:** dune
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 13,728 coins (with 7/7 fleecing) and 60 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Baron Vladimir Harkonnen | 35,867 | 0 | 0 | 1 | an anti-gravity module, Combat Boots, Polymer Plates, Heavy Coat |
+| The Slorr | 28,868 | 4,926 | 4,926 | 1 |  |
+| Piter DeVries | 15,931 | 324 | 324 | 0 | Mantle |
+| Harkonnen Captain | 15,798 | 590 | 590 | 0 | Opticon Hellfire 9002 |
+| A wild Zontar | 9,025 to 11,094 | 0 | 0 | 0 | Hard Shell |
+| Harkonnen Lieutenant | 7,398 | 943 | 943 | 0 | Opticon Hades 6000 |
+| Guard of House Atreides | 6,449 to 6,588 | 464 | 530 | 0 | Polymer Armour |
+| Guard of House Harkonnen | 1,977 to 3,985 | 279 | 1,064 | 1 | Heavy Polymer Armour, Opticon P91, Poor fragment of rejuvenation |
+| Head Cook | 2,993 | 710 | 710 | 0 |  |
+| Doctor Tlexin | 1,882 | 0 | 0 | 0 | Laser Scalpel |
+| A prisoner | 327 to 356 | 0 | 0 | 0 |  |
+| Steelbug | 146 to 147 | 0 | 0 | 0 | Hard Shell, Force Shield Module |
+| A Servant | 92 | 0 | 0 | 0 | Heavy Black Robe |
+| A kitchen worker | 92 | 0 | 0 | 0 |  |
+| A Small Girl | 92 | 38 | 38 | 0 | Toy Boat |
+| Small Boy | 92 | 67 | 67 | 0 | Toy Pail, Toy Shovel |
+| Hermit Crab | 87 | 0 | 0 | 0 |  |
+| Seagull | 80 | 0 | 0 | 0 |  |

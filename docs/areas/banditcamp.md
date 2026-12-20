@@ -14,3 +14,13 @@
 - **Bots:** `banditcamp`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 7 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Onan | 7,811 | 0 | 0 | 0 | Grenade, Metal case |
+| Benny | 5,987 | 0 | 0 | 0 | Rifle |
+| Eugene | 4,745 | 0 | 0 | 0 | Pipe wrench |

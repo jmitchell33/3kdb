@@ -3,6 +3,7 @@
 **Chaos**, mob class 3k to 866k
 
 - **Creator:** Distortion
+- **Rewards:** None seen: the small sheep carry no coins or items
 - **Reset:** Natural
 - **Rooms:** 16
 - **Getting there:** Locate 'An Old Man' enter, 3e, 2s, 2e, n, 3e, n, 2w, 2n, 2e, study book

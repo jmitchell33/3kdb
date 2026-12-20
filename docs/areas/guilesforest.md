@@ -7,6 +7,7 @@
 - **Rooms:** 25
 - **Getting there:** portal, 12n, leave, 11n, 3e, 5n, 9w, nw
 - **Getting back:** se, e, 2s, portal
+- **Note:** Two platforms and a hole are part of the forest
 - **Bot mobs:** Orcish guard
 - **Bots:** `guilesforest`
 

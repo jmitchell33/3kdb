@@ -7,6 +7,7 @@
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
 - **Hit around:** No
 - **Rewards:** Mission - Dwayne Hates... Quest - 32. Alphabet Coins - 6,332
+- **Rooms:** 27
 - **Timer:** 6 hours
 - **Scaling:** Yes
 - **Getting there:** enter, 2e, d

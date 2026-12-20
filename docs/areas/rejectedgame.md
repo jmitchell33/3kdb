@@ -3,6 +3,7 @@
 **Science**, mob class 363M to 2B
 
 - **Creator:** Kikipopo
+- **Align:** Evil
 - **Rooms:** 90
 - **Getting there:** enter, u, 3n, 2w
 - **Getting back:** Directions change based on the color/rotation of the area.

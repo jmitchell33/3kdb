@@ -3,6 +3,7 @@
 **Fantasy**, mob class 14k to 2.6M*
 
 - **Creator:** Tramane, Thyros, Kend
+- **Align:** Evil - 1 (titan legionnaire)
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 49
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, nw, 12w, 2n, climb

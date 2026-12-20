@@ -3,6 +3,7 @@
 **Fantasy**, mob class 101 to 68k
 
 - **Creator:** Bran
+- **Rewards:** Drops seen: A jaguar pelt from Black panther hunting in the dark, A jaguarundi pelt from Dark jaguarundi hunting in the dark, A huge shrubbery and A park bench from Osyluth, Fern tendril and A stone pillar and A sundial from A tropical fern, Myril Cloak from Black Abishai
 - **Rooms:** 319
 - **Getting there:** portal, 12n, leave, 9nw, w
 - **Getting back:** e, n, w, portal

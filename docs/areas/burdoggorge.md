@@ -12,3 +12,13 @@
 - **Bots:** burdoggorge
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 3 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An extremely calm looking Indian squaw | 94,280 | 0 | 0 | 1 | An Indian Spirit Amulet |
+| A wild eyed Indian brave | 22,456 | 0 | 0 | 1 | A scalps necklace |
+| A huge gallows guard | 8,583 | 0 | 0 | 0 | A sawed-off shotgun |

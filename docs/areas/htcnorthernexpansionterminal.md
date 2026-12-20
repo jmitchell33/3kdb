@@ -13,8 +13,8 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 8,350 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Mugger | 8,041 | 0 | 0 | 0 |  |
+| A Mugger | 7,059 to 8,342 | 2,088 | 8,350 | 1 |  |

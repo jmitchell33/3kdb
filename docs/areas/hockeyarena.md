@@ -12,3 +12,14 @@
 - **Bots:** `hockeyarena`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 91 coins (with 7/7 fleecing) and 3 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Hockey Goalie | 24,523 to 26,486 | 0 | 0 | 1 | Worn Goalie Leg Pads |
+| Angry Referee | 17,607 | 0 | 0 | 0 | Referee Whistle |
+| Arena Official | 15,095 to 15,444 | 0 | 0 | 0 |  |
+| Excited Fan | 15,260 | 91 | 91 | 0 |  |

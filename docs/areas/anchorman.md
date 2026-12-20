@@ -6,6 +6,7 @@
 - **Align:** Good
 - **Reset:** Natural, mobs will respawn approximately every 30-45 minutes.
 - **Rewards:** Coins - 25,500
+- **Rooms:** 23
 - **Timer:** 2 hours
 - **Scaling:** No
 - **Getting there:** enter, 3e, 2s, 2e, s, 2w, buy 4, theatre, 2w, watch

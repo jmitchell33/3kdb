@@ -12,3 +12,19 @@
 - **Bots:** `elementalplanes`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 9 items, and 700 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Conglomeration of Energies | 639,977 to 106,493,439 | 0 | 0 | 118 | Armour of the Elements |
+| An Air Elemental | 104,347 to 29,454,931 | 0 | 0 | 221 | jar |
+| A Water Elemental | 119,794 to 29,294,930 | 0 | 0 | 32 | jar |
+| A Fire Elemental | 99,122 to 17,262,870 | 0 | 0 | 127 | jar |
+| An Earth Elemental | 107,229 to 14,883,500 | 0 | 0 | 59 | jar |
+| A Mud Elemental | 32,920 to 6,470,013 | 0 | 0 | 111 | armour of the elements |
+| A Smoke Elemental | 42,873 to 6,188,844 | 0 | 0 | 111 |  |
+| A Steam Elemental | 42,992 to 5,983,640 | 0 | 0 | 112 | A Tome of 'A Farmer's Journey', Volume II |
+| A Dust Elemental | 44,671 to 5,925,328 | 0 | 0 | 111 |  |

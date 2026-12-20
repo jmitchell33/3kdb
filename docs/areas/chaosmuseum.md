@@ -7,6 +7,7 @@
 - **Rewards:** Coins - none, the mobs carry no gold Items - The Pure Essence of Fear (Lesser Fear)
 - **Getting there:** enter, 3e, 2n, w
 - **Getting back:** e, 2s, 3w, vortex
+- **Note:** The wheel of death in the back room lands you in one of four rooms at random. Some spins hand out money or take a bite of your soul and leave you there. It only has so many spins until the area resets
 - **Wheel of death:** spin wheel in the back room throws you into Fear, Death, The Black Lodge or the Grey Walled Prison Cell at random, reality comes back. Some spins give money or take a bite of your soul instead, and after a few spins the wheel is spent until the area resets.
 - **Bot mobs:** Lesser Fear, Minor Death, A lost, scared, insane, and hungry adventurer
 - **Bots:** `museum`

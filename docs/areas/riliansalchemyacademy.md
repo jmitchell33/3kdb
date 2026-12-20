@@ -13,3 +13,15 @@
 - **Bots:** rilians
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 16 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Rilian, the Master Alchemist | 28,533 | 0 | 0 | 1 | A small silver key, A curved cane, A master alchemist pendant, A master alchemist ring |
+| A Journeyman | 14,891 | 0 | 0 | 0 | A belt knife, A journeyman alchemist pendant, A journeyman alchemist ring |
+| The Cook | 14,403 | 0 | 0 | 0 | A wooden spoon |
+| The Maid | 7,688 | 0 | 0 | 0 |  |
+| An Apprentice | 2,881 to 3,094 | 0 | 0 | 0 | A small knife, An apprentice alchemist ring |

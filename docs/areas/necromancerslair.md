@@ -15,3 +15,18 @@
 - **Bots:** necromancerslair (finds where the pool drops you, sweeps levels 1 to 3, opens and searches every coffin and sarcophagus, leaves through the mist)
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 24 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Greater Mummy | 65,538 | 0 | 0 | 1 | Sapphire Amulet |
+| A Vampire Lord | 59,344 | 0 | 0 | 1 | Cloak of the Vampire |
+| A Blood Golem | 53,300 | 0 | 0 | 1 |  |
+| A large mummy | 41,306 to 52,880 | 0 | 0 | 2 | Robes of Kalas, Golden amulet |
+| A Vampire | 41,871 to 48,779 | 0 | 0 | 2 | A heavy, silver machete (enchanted), Steel Shield, A nasty, mithril cudgel (enchanted), Cloak of the Vampire, A strong wooden staff, Helmet, An extremely sharp trident, A jagged, sardonyx khopesh, A nicked, maple staff (enchanted), Leather Girdle |
+| Rotting Zombie | 21,171 to 23,559 | 0 | 0 | 0 | A Rusty Handaxe, A golden chalice, An Old Shortsword, A Rusted Longsword, A Sharp Spear |
+| A spirit naga | 16,604 | 0 | 0 | 1 |  |
+| Skeletal warrior | 11,526 to 14,328 | 0 | 0 | 1 | A Rusted Longsword, A Rusty Handaxe, A Sharp Spear |

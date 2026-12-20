@@ -12,3 +12,18 @@
 - **Bots:** `truck`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1 coins (with 7/7 fleecing) and 8 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Creamsicle Bar | 25,767 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Spider-Man Bar | 25,643 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Rainbow Sherbet Pop-Up | 21,579 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Screw Ball | 20,431 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Chocolate Eclair Bar | 20,169 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Giant Neapolitan Sandwich | 20,045 | 0 | 0 | 1 | Ice Cream Wrapper |
+| King Cone Bar | 19,691 | 1 | 1 | 1 | Ice Cream Wrapper |
+| Strawberry Shortcake Bar | 18,921 | 0 | 0 | 1 | Ice Cream Wrapper |

@@ -4,6 +4,7 @@
 
 - **Creator:** Mimic
 - **Align:** Neutral
+- **Rewards:** Drops seen: Elysian effervescence - maintenance from Spectral Guardian, Ephemeral echoes elixir - lore from Quartz Specter, Earthbound elixir - shield block from Gargoyle Sentinel, Celestial spark serum - critical hit from Lurking Boulderfiend, Venomous serpent serum - penetration from Obsidian Serpent
 - **Rooms:** 25
 - **Getting there:** enter, 2w, 3s, grasp stick
 - **Getting back:** leave, 3n, 2e

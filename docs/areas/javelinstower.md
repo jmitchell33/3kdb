@@ -3,6 +3,7 @@
 **Fantasy**, mob class 29k to 91k
 
 - **Creator:** Distortion
+- **Rewards:** None seen: no coins or items from the Flame Giant
 - **Rooms:** 6
 - **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, sw, study field, study shimmer, ignore illusion
 - **Getting back:** w, ne, n, ne, nw, portal ...wait 3s, portal

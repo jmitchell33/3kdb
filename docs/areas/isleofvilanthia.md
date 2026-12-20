@@ -13,3 +13,16 @@
 - **Bots:** isleofvilanthia
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 16 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Vilanthia, the witch | 44,311 | 0 | 0 | 1 | The Blood Crystal (pulsing), Ebony flask (red liquid), Copper flask (blue liquid) |
+| A large brown bear | 7,025 to 7,415 | 0 | 0 | 0 |  |
+| A small firenewt | 3,354 to 3,838 | 0 | 0 | 0 |  |
+| A tree viper | 438 to 853 | 0 | 0 | 0 |  |
+| A large crab | 159 to 169 | 0 | 0 | 0 | Crab claws |
+| A seagull | 92 | 0 | 0 | 0 | A seagull's beak |

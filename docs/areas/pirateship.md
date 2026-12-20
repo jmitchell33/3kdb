@@ -12,3 +12,14 @@
 - **Bots:** pirateship
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 15 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The spectral form of the first mate | 10,637 | 0 | 0 | 0 | Leather Armour, A shining blade (enchanted) |
+| The ghostly form of the captain | 9,607 | 0 | 0 | 0 | A heavy, stone sword (enchanted) |
+| A zombie pirate | 6,927 to 7,123 | 0 | 0 | 0 | rusty longsword, rusty helmet, rusty shield |
+| A skeletal pirate | 3,452 to 4,767 | 0 | 0 | 0 | rusty shield, rusty longsword |

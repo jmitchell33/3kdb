@@ -8,6 +8,7 @@
 - **Rooms:** 38
 - **Getting there:** enter, u, 4n, d, 6n, path
 - **Getting back:** path, 6s, u, 4s, d, out
+- **Note:** The blast doors take a code that changes every hour. The Inner Sanctum is behind the vault door, whose keypad code is not known
 - **Bots:** `antimammonist`
 
 [All areas](../areas.md)

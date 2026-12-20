@@ -14,3 +14,12 @@
 - **Bots:** fortinthewoods
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 5,884 coins (with 7/7 fleecing) and 24 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Fort Guard | 14,365 to 15,708 | 490 | 837 | 0 | Knight's Sword, Knight Platemail |
+| Horse | 5,840 to 5,871 | 0 | 0 | 0 |  |

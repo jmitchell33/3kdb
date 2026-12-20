@@ -13,3 +13,13 @@
 - **Bots:** lastchancetruckstop
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 10 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A well armed guard | 21,901 to 57,007 | 0 | 0 | 1 | A high capacity ammo clip, Body Armour, A Submachine Gun (enhanced), Modified Body Armour |
+| A recharging attendant | 16,885 | 0 | 0 | 0 | A homemade flamethrower (enhanced), A steel fuel pod |
+| A grimy mechanic | 14,679 | 0 | 0 | 0 | A Greasy Wrench |

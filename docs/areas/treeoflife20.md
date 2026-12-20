@@ -7,6 +7,7 @@
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
 - **Hit around:** Yes
 - **Rewards:** Stat Boost items Coins - None
+- **Rooms:** 21
 - **Timer:** 3 hours
 - **Scaling:** No
 - **Getting there:** enter, 4w, embrace void

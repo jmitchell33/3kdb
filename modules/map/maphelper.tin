@@ -581,6 +581,21 @@
 #NOP -- Sleeping there also needs Zarkof's map from the quest (order beer, sit, give beer to zarkof), or you stay in the room.;
 #action {^You feel like there's something important that you lack and that you'd$} {.map_block sarkathmap} {2};
 
+#NOP Ultimate Tournament;
+#NOP -- A player's corpse can hold the game disc, and nobody may walk while holding it, so it goes back on the ground.;
+#NOP -- The refused move is taken back once the disc is down. The retry count starts over, so a walking bot goes on at once.;
+#action {^You may not move while holding the game disc} {
+    #var disc_stopped 1;
+    drop game disc;
+} {2};
+#action {^You drop Game Disc.$} {
+    #if {"$disc_stopped" == "1"} {
+        #var disc_stopped 0;
+        #var bot[retry][step] 0;
+        mapUndo;
+    };
+} {2};
+
 #NOP Unicorns;
 #NOP -- Vines block the Silent Forest going south until cut with a wielded blade (cut vines), then moved (move vines).;
 #action {^A tangle of vines blocks your way to the south.$} {.map_block vines} {2};
@@ -677,16 +692,8 @@
 #action {^You jump over the dam easily and land with a soft squish in some new$} {
     #delay {oty_dam} {glance} {1};
 } {2};
-#NOP -- Climbing into the hole at the small waterfall shows no room either, so a glance is sent for it too.;
-#action {you succeed in climbing into the hole.$} {
-    #delay {oty_hole} {glance} {1};
-} {2};
 
 #NOP R'lyeh;
-#NOP -- Pod 3 from the Otyugh Cave pod chamber drops you on the isle with no room shown, so a glance is sent.;
-#action {^THUMP! You land with a boom onto some strange island.} {
-    #delay {rlyeh_land} {glance} {1};
-} {2};
 #NOP -- The deep ones at the temple doors and in the temples keep you out until they are killed.;
 #action {^The deep one will not let you enter the temple.$} {.map_block deepone} {2};
 #action {^The deep ones will not let you enter the inner sanctum.$} {.map_block deepone} {2};
@@ -2337,7 +2344,8 @@
 #NOP -- Blinded on the way, the move went out but no room line came. Either way the bot waited for the stuck kick or for ever.;
 #NOP -- So the bot carries on as soon as sight returns, unless bloodarc holds it, and a move made blind gets a glance.;
 #NOP -- Priority 9 so a bot's own action on this line (the zodiac bots unpause and glance) still runs instead.;
-#action {^Sight returns to your eyes, darkness becomes light again.$} {
+#action {^Sight returns to your eyes, darkness becomes light again.$} {.bot_sight_back} {9};
+#alias {.bot_sight_back} {
     #var bot_blind 0;
     #undelay {bot_blind_end};
     #var sight_glance 0;
@@ -2369,11 +2377,79 @@
     #if {$sight_glance} {
         glance;
     };
+};
+#NOP -- The Taslen sandman throws sand in your eyes and you fall asleep for up to a minute. No line says that you woke up.;
+#NOP -- Asleep, the game refuses every command, so the bot, the step walk and the heartbeat send nothing.;
+#NOP -- A glance goes out every 5 seconds instead. When the game doesn't refuse it within 2 seconds, you are awake and all goes on.;
+#var bot_asleep 0;
+#alias {.bot_slept} {
+    #undelay {bot_awake};
+    #if {"$bot_asleep" != "1"} {
+        #var bot_asleep 1;
+        #undelay {bot_kick};
+        #undelay {bot_restart};
+        #map get roomarea _tsl_sleep_area;
+        #if {"$_tsl_sleep_area" == "Taslen"} {
+            #var taslen_lost 1;
+        };
+        #if {&{swalk}} {
+            #var swalk[hold] 1;
+        };
+        #echo {<ffa>You are asleep, nothing is sent until you wake up.<088>};
+    };
+    #delay {bot_sleep_look} {
+        glance;
+        #delay {bot_awake} {.bot_woke} {2};
+    } {5};
+};
+#alias {.bot_woke} {
+    #var bot_asleep 0;
+    #undelay {bot_sleep_look};
+    #echo {<ffa>You are awake again.<088>};
+    .bot_sight_back;
+};
+#action {^You succumb to the sand in your eyes and fall asleep.$} {.bot_slept} {9};
+#action {^You cannot do that while you are sleeping.$} {
+    #if {"$bot_asleep" == "1"} {
+        #line gag;
+    };
+    .bot_slept;
 } {9};
 #var taslen_lost 0;
+#NOP -- The sea refuses a move, so the map is not where you stand. In the Taslen desert the wind did that, and a glance;
+#NOP -- finds the room again by its exits. The bot and the step walk then go on from there.;
+#alias {.sea_refused}
+{
+    mapUndo;
+    #map get roomarea _sea_area;
+    #if {"$_sea_area" == "Taslen"} {
+        #var taslen_lost 1;
+        #undelay {bot_kick};
+        #var bot[await] 0;
+        #var bot[move_sent] 0;
+        #if {&{swalk}} {
+            .swalk_slipped;
+        };
+        #delay {sea_glance} {glance} {1};
+    };
+};
+#action {^You would surely drown in the sea if you went %*.$} {.sea_refused} {2};
 #NOP -- Some desert rooms have an exit the room line leaves out (in at the stone entranceway, ride turtle), so only compass exits are compared.;
+#NOP -- A walk to Taslen has the map at the desert already while the rooms on the way still come in, so any room;
+#NOP -- that is not desert by its name is left alone.;
 #alias {.taslenRoomLine}
 {
+    #var tsl_desert 0;
+    #regex {%1} {^{Desert|Desertlands|Wastelands|A hot, hot desert|Odd Stone in the Desert} \(} {
+        #var tsl_desert 1;
+    };
+    #if {"%1" == "Dock (e)"} {
+        #var tsl_desert 1;
+    };
+    #if {!$tsl_desert} {
+        #var taslen_cands {};
+        #return;
+    };
     #var tsl_want {@compassExits{@swalk_exits{%1}}};
     #if {"$tsl_want" == ""} {
         #return;

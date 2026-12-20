@@ -12,3 +12,21 @@
 - **Bots:** `rotc`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 5,408 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Captain Truebenbach | 80,104 | 960 | 960 | 2 |  |
+| Captain Pope | 71,183 | 480 | 480 | 1 |  |
+| Admiral Rogers (deadly) | 70,621 | 480 | 480 | 1 | A Navy SEAL pin |
+| Captain Meyer | 41,519 | 720 | 720 | 1 |  |
+| Sergeant Stark | 17,688 | 480 | 480 | 1 |  |
+| Cadet Tolzmann | 9,195 | 480 | 480 | 0 |  |
+| Cadet Godfrey | 9,187 | 480 | 480 | 0 |  |
+| Cadet Piccolo | 8,931 | 331 | 331 | 0 |  |
+| Cadet Smith | 8,768 | 60 | 60 | 0 |  |
+| Cadet Daniels | 8,633 | 897 | 897 | 0 |  |
+| Cadet Jones | 8,416 | 40 | 40 | 0 |  |

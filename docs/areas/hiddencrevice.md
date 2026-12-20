@@ -12,3 +12,12 @@
 - **Bots:** hiddencrevice
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Philatarius | 11,766 | 0 | 0 | 2 | A hand-carved staff |
+| A small, agile bat | 1,191 to 2,645 | 0 | 0 | 0 |  |

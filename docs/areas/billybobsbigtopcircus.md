@@ -12,3 +12,24 @@
 - **Bots:** bigtop
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 5,452 coins (with 7/7 fleecing) and 16 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An albino tiger | 100,353 | 0 | 0 | 1 | Tiger Whip (enchanted) |
+| A Ring Master | 47,204 | 0 | 0 | 1 | A ring master's top hat |
+| An Elephant Leader | 27,592 | 960 | 960 | 1 | An elephant tusk |
+| The Human Cannonball | 19,254 | 180 | 180 | 0 |  |
+| A Prancing Horse | 14,129 to 18,461 | 0 | 0 | 1 | A sequined horse saddle |
+| A Tightrope Walker | 18,361 | 720 | 720 | 1 | A balancing pole |
+| A Dancing Poodle | 10,136 to 15,852 | 0 | 0 | 1 | A puffy poodle tail |
+| A Happy Clown | 14,200 to 15,326 | 326 | 402 | 1 | A red nose |
+| A Midget Clown | 14,198 | 1,159 | 1,159 | 0 |  |
+| A Hobo Clown | 13,567 | 0 | 0 | 0 | A sack on a stick |
+| The Horse trainer | 13,236 | 0 | 0 | 0 |  |
+| The Motorcycle Daredevil | 12,506 | 16 | 16 | 0 | Stuntman's Helmet |
+| A Juggler | 8,622 | 960 | 960 | 0 | A Chainsaw |
+| An Elephant Follower | 8,228 to 8,502 | 240 | 240 | 1 | An elephant trunk |

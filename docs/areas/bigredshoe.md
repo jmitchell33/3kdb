@@ -12,3 +12,13 @@
 - **Bots:** `bigredshoe`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 437 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The big toe | 1,366 | 182 | 182 | 0 |  |
+| A toe | 338 to 339 | 49 | 55 | 0 |  |
+| Toe lint (angry) | 163 to 164 | 20 | 21 | 0 |  |

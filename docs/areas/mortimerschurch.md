@@ -7,6 +7,8 @@
 - **Getting back:** nw, 5w, 9s, path, w, u, 3w, d, out
 - **Secret room:** pull cross at the altar, then enter gap.
 - **Rewards:** Items - H&K USP9 Handgun (Lizard Man), 9mm Hollow Point Clip (Lizard Man)
+- **Rooms:** 8
+- **Note:** The mutated lizard men push you back until they are dead
 - **Bot mobs:** Lizard Man (mutated)
 - **Bots:** `mortimer`
 

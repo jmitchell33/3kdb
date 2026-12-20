@@ -6,6 +6,7 @@
 - **Align:** Neutral
 - **Reset:** Natural, mobs will respawn approximately every 30-45 minutes.
 - **Rewards:** Mission - Disarm! Coins - none, the mobs carry no gold Items - A metallic plasma pistol (enhanced) (Grunt), A blue plasma rifle (enhanced) (Elite), A M6D pistol (enhanced) (Marine, Captain Keyes), A M6D clip (Marine, Captain Keyes), a comfortable-looking office chair (Marine)
+- **Rooms:** 43
 - **Timer:** 2 hours
 - **Scaling:** Yes
 - **Getting there:** enter, 4w, e, s, w, s, 2e, grab joystick, w, s, play halo

@@ -16,12 +16,18 @@
     #TICKER {heartbeat} {
 		#if !$idle_flag {
 			_player_miphp;
-			_player_heartbeat;
-			_guild_heartbeat;
-			_common_heartbeat;
+			#NOP -- In the middle of a swim the game refuses every command, so these wait until you are out of the water.;
+			#NOP -- Asleep it does the same (bot_asleep in modules/map/maphelper.tin).;
+			#if {!@ride_busy{} && "$bot_asleep" != "1"} {
+				_player_heartbeat;
+				_guild_heartbeat;
+				_common_heartbeat;
+			};
 			_update_corpse_string;
 			_update_fight_status;
-			_strategy_heartbeat;
+			#if {!@ride_busy{} && "$bot_asleep" != "1"} {
+				_strategy_heartbeat;
+			};
 			#if {$eternal} {_update_eternal_status};
 			#if {$guild_miphp} {_guild_miphp};
 		};

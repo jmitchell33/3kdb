@@ -4,6 +4,7 @@
 
 - **Creator:** Slister
 - **Align:** Evil
+- **Rewards:** Drops seen: A small dark crystal from Keeper of Souls, Celestian's Amulet of Magic from Celestian the Arch-Mage of Death
 - **Rooms:** 22
 - **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, 3e, 3ne, e, grove
 - **Getting back:** leave, 2n, 2w, portal

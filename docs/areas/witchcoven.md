@@ -12,3 +12,12 @@
 - **Bots:** witchcoven
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 444 coins (with 7/7 fleecing) and 3 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The coven Muintire Glastine | 57,973 | 0 | 0 | 1 |  |
+| Bandit | 470 | 444 | 444 | 0 | A piece of blackrock, An old, titanium knife, A small, jade kynac |

@@ -366,12 +366,10 @@
     #elseif {"$swalk[here_zone]" != "$swalk[zone]" && "$swalk[here]" != "$swalk_zone[$swalk[zone]][start]"} {
         #NOP -- The start room is only on the way when the target is further than it. A target that is nearer;
         #NOP -- is reached another way (like out of the Hell mists onto the Portal of Evil), so it is a plain speedwalk.;
-        #map find {%1};
-        #path get length swb_to_len;
-        #path destroy;
-        #map find {$swalk_zone[$swalk[zone]][start]};
-        #path get length swb_start_len;
-        #path destroy;
+        .map_path_len {%1};
+        #var swb_to_len {$map_path_len};
+        .map_path_len {$swalk_zone[$swalk[zone]][start]};
+        #var swb_start_len {$map_path_len};
         #if {$swb_to_len > 0 && $swb_to_len <= $swb_start_len} {
             .run_to {%1};
             .swalk_release_run;
@@ -398,7 +396,8 @@
         #var swalk[state] walk;
     } {
         #var swalk[state] to_start;
-        #map run $swalk[start];
+        #NOP -- Not a plain map run, since the only way to some start rooms crosses an avoid room (map_pass_avoid).;
+        .map_run {$swalk[start]};
     };
     #delay {swalk} {.swalk_tick} {0.2};
 };

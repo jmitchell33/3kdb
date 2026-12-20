@@ -12,3 +12,18 @@
 - **Bots:** taslen
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 720 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A vicious seeker | 44,766 to 68,247 | 0 | 0 | 2 |  |
+| A jackal pack leader | 45,661 to 50,406 | 0 | 0 | 1 |  |
+| A large worm | 19,950 to 47,700 | 0 | 0 | 2 |  |
+| A changeling | 20,119 to 37,102 | 60 | 60 | 2 |  |
+| A sleek fire asp | 18,686 to 31,785 | 0 | 0 | 1 |  |
+| A Giant Scorpion | 10,721 to 24,386 | 0 | 0 | 2 |  |
+| A sandman | 1,341 to 2,015 | 0 | 0 | 2 |  |
+| A impossibly huge whirling dust devil | 14 to 16 | 0 | 0 | 2 |  |

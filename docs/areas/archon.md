@@ -3,6 +3,7 @@
 **Chaos**, mob class 209 to 4k
 
 - **Creator:** Aneki
+- **Rewards:** Drops seen: a unicorn's horn from A unicorn, a big frickin' boulder from A troll, a longbow from An archer, a rusty dagger and a set of leathers from A goblin, a shiny sword and a heavy bronze buckler from A knight
 - **Rooms:** 72
 - **Getting there:** enter, e, climb pipe, u
 - **Getting back:** d, slide, w, vortex

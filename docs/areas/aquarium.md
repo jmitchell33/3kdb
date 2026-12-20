@@ -3,6 +3,7 @@
 **Chaos**, mob class 7k to 20k
 
 - **Creator:** Blizzard
+- **Rewards:** Drops seen: Glass ring from A Bull Shark, scuba from French Angelfish
 - **Rooms:** 19
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, 2w, 3n, e
 - **Getting back:** out, 3s, 2e, s, 3w, s, 2w, 2n, 3w

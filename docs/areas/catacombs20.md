@@ -3,6 +3,9 @@
 **Fantasy**, mob class 64k to 707k
 
 - **Creator:** Nanook
+- **Align:** Evil - 1 (a vampire)
+- **Rewards:** Drops seen: An Anti-Vampire Flail (enchanted) from A Ghoul Militia, a bone sword (enchanted) and a suit of studded leather armor and Silver Platemail from a vampire soldier, A Ragged Cloak from A ghoul, Silver Slicer (enchanted) and Golden Platemail and a battered suit of platemail from A Vampire
+- **Rooms:** 116
 - **Getting there:** portal, 12n, leave, 11n, 3e, 4n, w, down hard
 - **Getting back:** u, e, 4s, 3w, 11s, enter, 12s, portal
 

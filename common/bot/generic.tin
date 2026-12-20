@@ -72,6 +72,10 @@
         #list botmobs add {{{long} {An undead wrack} {target} {wrack}}};
     };
     #var bot[mobs] $botmobs;
+    #var ride[bot_took] 0;
+    #var bot[ride_held] 0;
+    #var bot[miss_long] {};
+    #var bot[miss_n] 0;
 };
 
 
@@ -187,8 +191,26 @@
     #if {"$draw[status][active]" == "on"} {#delay 2 {_caption_data_bot}};
 };
 
+#NOP -- .botRideGo: a ride the bot took has landed. Normally its room sends the next step, else the bot looks once.;
+#alias {.botRideGo} {
+    #if {$bot[active] && !$bot[paused] && !$incombat && !@ride_waiting{} && "$bot[ride_held]" == "$bot[step]"} {
+        glance;
+    };
+    #var bot[ride_held] 0;
+};
+
 #alias .botStep {
+    #NOP -- Asleep, the game refuses every move. The bot goes on from .bot_woke in modules/map/maphelper.tin.;
+    #if {"$bot_asleep" == "1"} {
+        #return;
+    };
     #if !$bot[paused] {
+        #NOP -- The bot boarded a ride that has not landed yet (common/map/rides.tin). A glance while waiting for it;
+        #NOP -- is not an arrival, so the next step stays here until it lands.;
+        #if {"$ride[bot_took]" == "1" && @ride_waiting{}} {
+            #var bot[ride_held] {$bot[step]};
+            #return;
+        };
         #NOP -- The last step is sent and the bot waits for bot_finish_on, so there is nothing to send;
         #if {"$bot[finish_wait]" == "1"} {
             #return;
@@ -419,14 +441,84 @@
 #NOP -- The mob the bot went for left the room before the kill reached it (There is no horse herd here.),;
 #NOP -- so nothing starts a fight and the bot waited for the stuck kick. Carry on now instead, unless bloodarc;
 #NOP -- holds it. Priority 9 so any other action on a There is no line still runs;
+#NOP -- Right after a kill the client still counts as in combat for a moment, so it looks again each half second,;
+#NOP -- for up to 5 seconds, until that is over. A new fight sets bot[foundmob] and ends the wait.;
 #action {^There is no %* here.$} {
-    #if {$bot[active] && !$bot[paused] && !$incombat && !$bloodarc_active && "%1" == "$mob[target]"} {
+    #if {$bot[active] && !$bot[paused] && !$bloodarc_active && $bot[foundmob] && ("%1" == "$mob[target]" || "%1" == "$bot_kill_target")} {
         #var bot[foundmob] 0;
         #undelay {bot_kick};
         #undelay {bot_restart};
-        #delay {bot_resume} {#if {!$bot[walk] && !$incombat} {.bot}} {.5};
+        #var bot_gone_tries 0;
+        #delay {bot_resume} {.botTargetGone} {.5};
     };
 } {9};
+
+#var bot_gone_tries 0;
+#alias {.botTargetGone} {
+    #if {!$bot[active] || $bot[paused] || $bot[walk] || $bot[foundmob] || $bloodarc_active} {
+        #return;
+    };
+    #if {$incombat} {
+        #math bot_gone_tries {$bot_gone_tries + 1};
+        #if {$bot_gone_tries < 10} {
+            #delay {bot_resume} {.botTargetGone} {.5};
+        };
+        #return;
+    };
+    .botTargetMissed;
+    #undelay {bot_kick};
+    #undelay {bot_restart};
+    .bot;
+};
+
+#NOP -- A mob that is still in the room but doesn't answer to its target word gives the same line on every try.;
+#NOP -- After three of those in a row the other words of its name are tried, from the last one back, three tries each.;
+#NOP -- When no word works the mob is left out for the rest of the run, so the bot walks on.;
+#alias {.botTargetMissed} {
+    #if {"$bot[found_long]" == ""} {
+        #return;
+    };
+    #if {"$bot[miss_long]" != "$bot[found_long]"} {
+        #var bot[miss_long] {$bot[found_long]};
+        #var bot[miss_n] 0;
+        #var bot[miss_tried] { $mob[target] };
+    };
+    #math bot[miss_n] {$bot[miss_n] + 1};
+    #if {$bot[miss_n] < 3} {
+        #return;
+    };
+    #var bot[miss_n] 0;
+    #format btm_text {%l} {$bot[found_long]};
+    #replace btm_text {'s} {};
+    #replace btm_text {{[^a-z -]}} {};
+    #replace btm_text { } {;};
+    #list btm_words create {$btm_text};
+    #var btm_new {};
+    #loop &btm_words[] 1 btm_i {
+        #var btm_word {$btm_words[$btm_i]};
+        #format btm_len {%L} {$btm_word};
+        #if {"$btm_new" == "" && $btm_len > 2 && "$btm_word" != "the" && "$bot[miss_tried]" != "%* $btm_word %*"} {
+            #var btm_new {$btm_word};
+        };
+    };
+    #loop &bot[mobs][] 1 btm_i {
+        #if {"$bot[mobs][$btm_i][long]" == "$bot[found_long]"} {
+            #if {"$btm_new" == ""} {
+                #list bot[mobs] delete $btm_i;
+            } {
+                #var bot[mobs][$btm_i][target] {$btm_new};
+            };
+        };
+    };
+    #if {"$btm_new" == ""} {
+        #echo {<fbb> -+- <088> <fdc>No word of its name works on $bot[found_long], leaving it out for this run. <fbb> -+- <088>};
+    } {
+        #cat bot[miss_tried] {$btm_new };
+        #echo {<fbb> -+- <088> <fdc>$bot[found_long] does not answer to $mob[target], trying $btm_new. <fbb> -+- <088>};
+    };
+    #unvar btm_text;
+    #unvar btm_words;
+};
 
 #NOP -- Some mobs stay in the room in death convulsions and still answer to their name.;
 #NOP -- A kill that hits such a body gets "Trooper is not a living thing." and no fight starts.;
@@ -464,8 +556,10 @@
 #NOP -- A mob shown as [dying] [Dead(unkillable)] is stuck half dead, a bug in the game. Some blow up by themselves a moment later.;
 #NOP -- If the fight is still on after 8 seconds, fixmob (the game's command for it) is sent once.;
 #NOP -- If the fight is still on 8 seconds after that, a party tell says a wizard is needed and in which room, and the bot moves on.;
+#NOP -- Once the bot has taken another step the body is gone or left behind, and a fight going on then is with another mob.;
 #NOP -- Called by the mob line action in common/room.tin with the mob's line. Toggle fixmob turns it off.;
 #alias {.botUnkillSeen} {
+    #var bot_unkill_seen 1;
     #if {!$bot[active] || "$toggles[fixmob]" == "0"} {
         #return;
     };
@@ -474,14 +568,18 @@
     #regex {$bot_unkill_name} {{([A-Za-z]+)$}} {
         #format {bot_unkill_word} {%l} {&2};
     };
-    #if {"$bot_unkill_sent" != "1"} {
+    #if {"$bot_unkill_sent" != "1" || "$bot_unkill_step" != "$bot[step]"} {
+        #var bot_unkill_sent 0;
+        #var bot_unkill_step {$bot[step]};
         #delay {bot_unkill} {.botUnkillCheck} {8};
     };
 };
 #var bot_unkill_sent 0;
+#var bot_unkill_step {};
+#var bot_unkill_seen 0;
 
 #alias {.botUnkillCheck} {
-    #if {!$bot[active] || !$incombat} {
+    #if {!$bot[active] || !$incombat || "$bot_unkill_step" != "$bot[step]"} {
         #var bot_unkill_sent 0;
         #return;
     };
@@ -526,7 +624,7 @@
 
 #NOP -- If you're not in combat and not walking, then begin walking;
 #ticker {bot_ticker} {
-    #if {!$bot[paused] && "$bot_blind" != "1"} {
+    #if {!$bot[paused] && "$bot_blind" != "1" && "$bot_asleep" != "1"} {
         #if {$bot[active] && !$idle_flag && $bot[walk] && !$incombat && !$bot[holding]} {
             .bot_unread;
         };

@@ -16,8 +16,21 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 0 coins (with 7/7 fleecing) and 10 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
+| Black Widow | 24,558 to 26,935 | 0 | 0 | 1 |  |
+| Calico Cat | 24,110 to 25,556 | 0 | 0 | 1 | Kitty teeth, Kitty pelt |
+| Tarantula | 21,886 to 25,178 | 0 | 0 | 2 |  |
+| Praying Mantis | 22,808 to 24,249 | 0 | 0 | 1 |  |
+| Persian Cat | 22,659 to 24,198 | 0 | 0 | 1 |  |
+| Manx Kitty | 21,943 to 23,907 | 0 | 0 | 1 | Kitty teeth |
+| Hissing Rat | 19,302 to 19,997 | 0 | 0 | 0 |  |
+| Spider | 17,747 to 18,603 | 0 | 0 | 0 |  |
+| Blue jay | 16,998 to 18,090 | 0 | 0 | 2 | Jay claws |
+| Ferret | 17,747 | 0 | 0 | 0 |  |
 | Slug | 14,726 to 15,572 | 0 | 0 | 0 |  |
+| Garden Snake | 15,178 to 15,189 | 0 | 0 | 0 |  |
+| Cockroach | 13,320 to 14,906 | 0 | 0 | 0 |  |
+| Beetle | 11,504 to 14,315 | 0 | 0 | 0 | Beetle mandibles |

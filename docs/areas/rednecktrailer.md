@@ -12,3 +12,15 @@
 - **Bots:** rednecktrailer
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Tom Hudson | 20,033 | 0 | 0 | 2 | Cybernetic 12ga shotgun shell clip, Shotgun cybernetic implant, A bunch of tobacco |
+| Tracy Hudson | 13,351 | 0 | 0 | 0 | Hudson family frying pan |
+| Billy Bob Hudson | 5,997 | 0 | 0 | 0 |  |
+| Jaws Hudson the Cybernetic Pit Bull | 5,788 | 0 | 0 | 0 |  |
+| Sam Hudson | 2,076 | 0 | 0 | 0 | A metal bone |

@@ -1,0 +1,100 @@
+#class {align_learn} {kill};
+#class {align_learn} {open};
+
+#NOP -- Collects which mobs are good or evil for adata. A block by protection from good or evil proves the attacker's side.;
+#NOP -- The block line has no name, the line after it does (X struck, but did no damage to you).;
+#NOP -- It is saved to logs/<character>/mob_align.tin, one small variable per area.;
+
+#NOP -- These two run in place of the shared actions on the same lines, so they also do what those do;
+#NOP -- (common/guilds/mage/track_defense.tin and modules/defense_tracker/defense_tracker.tin).;
+#action {^Your Protection from {Good|Evil} has blocked the assault} {
+    #format mob_align_word {%l} {%1};
+    defense_update_block prot-$mob_align_word;
+    .mob_align_block $mob_align_word;
+} {1};
+#action {^%* struck, but did no damage to you.$} {
+    .pmoSeen {%1};
+    .mob_align_seen {%1};
+    mobAttackTrack melee;
+} {4};
+
+#NOP -- Caps that keep every variable small. A very large variable crashes tt++ when it is copied.;
+#var mob_align_cfg {{max_mobs}{40}{max_areas}{300}{save_secs}{60}};
+#var mob_align_pending {};
+
+#alias {.mob_align_key} {
+    #format mob_align_k {%l} {%1};
+    #replace mob_align_k {{[^a-z0-9]}} {};
+} {2};
+
+#alias {.mob_align_block} {
+    #var mob_align_pending {%1};
+    #delay {mob_align_pend} {#var mob_align_pending {}} {1};
+} {2};
+
+#alias {.mob_align_seen} {
+    #if {"$mob_align_pending" == ""} {
+        #return;
+    };
+    #var mob_align_side {$mob_align_pending};
+    #var mob_align_pending {};
+    #undelay {mob_align_pend};
+    .mob_align_learn {%1} {$mob_align_side};
+} {2};
+
+#alias {.mob_align_learn} {
+    #var mob_align_area_now {};
+    #map get roomarea mob_align_area_now;
+    #if {"$mob_align_area_now" == ""} {
+        #var mob_align_area_now {$area};
+    };
+    .mob_align_key {$mob_align_area_now};
+    #format mob_align_mob {%l} {%1};
+    #if {"$mob_align_k" == "" || "$mob_align_mob" == ""} {
+        #return;
+    };
+    #if {&{mobAlign_$mob_align_k}} {
+        #var mob_align_t {${mobAlign_$mob_align_k}};
+    } {
+        #if {&mobAlignAreas[] >= $mob_align_cfg[max_areas]} {
+            #return;
+        };
+        #var mob_align_t {};
+    };
+    #if {"$mob_align_t[$mob_align_mob]" == "%2"} {
+        #return;
+    };
+    #if {"$mob_align_t[$mob_align_mob]" == "" && &mob_align_t[] >= $mob_align_cfg[max_mobs]} {
+        #return;
+    };
+    #var mob_align_t[$mob_align_mob] {%2};
+    #class {mob_align_data} {open};
+    #var {mobAlign_$mob_align_k} {$mob_align_t};
+    #var {mobAlignAreas[$mob_align_k]} {$mob_align_area_now};
+    #class {mob_align_data} {close};
+    #echo {<dea>  Learned: <fff>%1<dea> is %2 (protection from %2 blocked it, $mob_align_area_now).<088>};
+    #delay {mob_align_save} {.mob_align_save} {$mob_align_cfg[save_secs]};
+} {2};
+
+#alias {.mob_align_save} {
+    #if {"$user" == ""} {
+        #return;
+    };
+    #system {mkdir -p 'logs/$user'};
+    #class {mob_align_data} {write} {logs/$user/mob_align.tin};
+} {2};
+
+#class {align_learn} {close};
+
+#NOP -- Load what was learned once. A reread of this file keeps what is in memory.;
+#if {!&{mobAlignAreas} && "$user" != ""} {
+    #script {mob_align_file} {test -f 'logs/$user/mob_align.tin' && echo 1 || echo 0};
+    #if {"$mob_align_file[1]" == "1"} {
+        #read {logs/$user/mob_align.tin};
+    };
+};
+#class {mob_align_data} {open};
+#if {!&{mobAlignAreas}} {
+    #var mobAlignAreas {};
+};
+#class {mob_align_data} {close};

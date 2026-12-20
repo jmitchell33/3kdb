@@ -3,6 +3,8 @@
 **Chaos**, mob class 100k to 110k
 
 - **Creator:** Nanook
+- **Rewards:** Drops seen: a Black Lotus from A Nightmare, a mana vault from A shivan dragon, a richly embroidered vest from A mahamoti djinn, Gauntlets of Might from A force of nature, Zelyon Sword from A northern paladin, A judge's robe from The hand of justice, a suit of white platemail from A white knight, Shortsword from A serra angel
+- **Rooms:** 83
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, 2e, (sit)
 - **Getting back:** (stand up), 6w, n, e, n, 2e, 2w, 3e, vortex
 - **Note:** Go 'e' from main room, 'sit', and you'll be transported to The Arena for Magic The Gathering (which has more than the specified 4 rooms listed in rating.)

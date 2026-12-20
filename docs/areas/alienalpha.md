@@ -12,3 +12,21 @@
 - **Bots:** alphateam
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Queen of all the Aliens (deadly) | 91,941 | 0 | 0 | 2 | Alien Queen's skin (acidic) |
+| A nasty alien | 24,860 to 53,090 | 0 | 0 | 1 |  |
+| A repulsive alien | 24,512 to 53,033 | 0 | 0 | 2 |  |
+| A flesh-eating alien | 40,217 to 50,177 | 0 | 0 | 2 |  |
+| A bloodthirsty alien | 22,472 to 47,026 | 0 | 0 | 2 | Alien talon |
+| A disgusting alien | 23,770 to 42,651 | 0 | 0 | 2 |  |
+| A wicked alien | 24,460 to 42,322 | 0 | 0 | 2 | Alien talon |
+| A hideous alien | 24,012 to 42,245 | 0 | 0 | 1 |  |
+| A vicious alien | 22,583 to 40,837 | 0 | 0 | 1 | Alien talon |
+| A vile alien | 26,400 to 35,525 | 0 | 0 | 1 |  |
+| A very evil alien | 24,577 to 25,633 | 0 | 0 | 2 |  |

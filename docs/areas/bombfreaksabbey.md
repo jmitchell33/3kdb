@@ -4,6 +4,7 @@
 
 - **Creator:** Syd
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt Coins - 15,568
+- **Rooms:** 35
 - **Reputation:** Neutral - 1 (god)
 - **Timer:** 2 hours
 - **Scaling:** No

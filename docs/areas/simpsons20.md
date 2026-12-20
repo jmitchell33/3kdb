@@ -3,6 +3,9 @@
 **Chaos**, mob class 39k to 1.7B
 
 - **Creator:** Frank
+- **Align:** Good - 4 (fallout boy, mutant dog, ned flanders, willie)
+- **Rewards:** Drops seen: A dirty dog collar from Santa's Little Helper, U238 from The Reactor Core, A Monkey's Claw from A Burns Laboratories Winged Monkey (experiment #14B), A transparent camisole and Dominatrix Gloves and Dominatrix Boots from A half-naked actress, A VERY Un-Ladylike Novel from Mrs. Krabbappel, Haggis from Groundskeeper Willie
+- **Rooms:** 126
 - **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 4 enter screen
 - **Getting back:** n, enter, stairs, w, enter screen and you'll be dropped off somewhere random inside Chaos
 - **Bot mobs:** A BurnsTech(tm) Robotic Guard (95% loyal), A BurnsTech(tm) Deluxe Robotic Guard (100% loyal), A Burns Laboratories Winged Monkey (experiment #11D), A Burns Laboratories Winged Monkey (experiment #14B), A Burns Laboratories Winged Monkey (experiment #9A), A floating hand, The Ghost of Jebediah Springfield (arisen), A Gigantic Electric Bumblebee (buzzing), Radioactive Man (superhero), Fallout Boy, Waylon Smithers, Mr. Burns, The Reactor Core

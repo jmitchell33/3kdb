@@ -8,6 +8,7 @@
 - **Rooms:** 4
 - **Getting there:** enter, u, 4n, d, 4n, 5w, se
 - **Getting back:** nw, 5e, 4s, u, 4s, d, out
+- **Note:** An office and a garage off the road
 - **Bot mobs:** A wandering shroomhead, A gas-station attendant, A mechanic-shaped mound of grease
 - **Bots:** `gasstation`
 

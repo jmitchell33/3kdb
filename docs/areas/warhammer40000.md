@@ -12,3 +12,41 @@
 - **Bots:** `warhammer`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 77 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Powerful Psyker | 18,788 | 0 | 0 | 1 | Flak armor |
+| Commissar Hevok | 9,622 | 0 | 0 | 0 | Imperial Laspistol, Conversion field |
+| The Orken Warboss | 8,839 | 0 | 0 | 0 | \*HUGE\* Axe |
+| Adeptus Mechanicus | 6,665 | 0 | 0 | 0 | Powered Armour |
+| Ork Nob | 5,577 to 5,876 | 0 | 0 | 0 | Power Axe, Pillaged gear, Boltgun, \*HUGE\* Axe |
+| Weirdboy Ork | 4,670 | 0 | 0 | 0 | Pillaged gear, Boltgun |
+| Eldar Dire Avenger | 2,726 to 3,984 | 0 | 0 | 0 | Shuriken Catapult |
+| Imperial Lieutenant | 3,770 | 0 | 0 | 0 | Chainsword |
+| Exarch Swooping Hawk | 2,992 | 0 | 0 | 0 | Biting Sword, Hawk Wings |
+| Ork Painboy | 2,724 | 0 | 0 | 0 | Power Axe, Warboss's Combi Weapon, Bone Scroll Case |
+| One of the Minderz | 2,616 | 0 | 0 | 0 | Copper Staff |
+| Plasma Guardsman | 1,908 | 0 | 0 | 0 |  |
+| A crazed Madboy | 1,636 to 1,877 | 0 | 0 | 0 | Boltgun |
+| Stormboy | 1,229 to 1,731 | 0 | 0 | 0 | Bucket Helmet, Stormboy Jumppack, Boltgun |
+| Imperial Sergeant | 1,687 | 0 | 0 | 0 | Chainsword |
+| Big Mob Ork | 950 to 1,582 | 0 | 0 | 0 | Boltgun, Pillaged gear, Power Axe |
+| Imperial Medic | 1,363 | 0 | 0 | 0 | Flak armor, Imperial Medikit |
+| Orken Runtherd | 784 | 0 | 0 | 0 | Runtherd Banner |
+| Eldar Swooping Hawk | 386 to 733 | 0 | 0 | 0 |  |
+| Imperial Guardsman | 389 to 416 | 0 | 0 | 0 | Imperial Laspistol |
+| Whiteshield fighter | 388 to 403 | 0 | 0 | 0 | Flak armor |
+| Hvy Weap Whiteshield | 389 | 0 | 0 | 0 | Flak armor, Imperial Lascannon \[broken\] |
+| Imperial Navigator | 389 | 0 | 0 | 0 | An ancient coin, 'The Horus Heresy'-a novel, A cluster of grenades |
+| Close Combat Eldar Guardian | 326 to 339 | 0 | 0 | 0 | Mesh Armor |
+| An Eldar Guardian | 176 to 183 | 0 | 0 | 0 |  |
+| A Servitor | 156 | 0 | 0 | 0 |  |
+| Gretchin | 92 | 0 | 0 | 0 | Gretchin Blunderbuss |
+| A Snotling | 71 | 0 | 0 | 0 | Collected teef |
+| Grakka | 0 | 0 | 0 | 0 |  |
+| Painboy | 0 | 0 | 0 | 0 | Squig Attack Arm |
+| Ork | 0 | 0 | 0 | 0 | Pillaged gear, Boltgun |

@@ -12,3 +12,11 @@
 - **Bots:** sandpit
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 316 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Ganeshan the Sand Demon | 32,818 | 316 | 316 | 1 | A hook and chain |

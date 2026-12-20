@@ -12,3 +12,11 @@
 - **Bots:** dunecave
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A vicious Cave Beast | 22,702 | 0 | 0 | 1 | Fire ring |

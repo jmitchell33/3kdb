@@ -14,3 +14,13 @@
 - **Bots:** evilsquirreltree
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 348 coins (with 7/7 fleecing) and 3 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The squirrel king | 3,550 | 0 | 0 | 0 | Sword of the Squirrel King, A piece of paper |
+| An insane squirrel | 1,882 | 168 | 168 | 0 | A pair of pliers |
+| An evil squirrel | 1,227 | 180 | 180 | 0 |  |

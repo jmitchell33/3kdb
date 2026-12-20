@@ -21,6 +21,7 @@
 #NOP -- The ferry_ rides are the Wayhaven Dock ferries, out with charter <place> and back with board ferry.;
 #NOP -- The taslen_ship rides are the old sailing ship between the forest dock and the Taslen desert dock.;
 #NOP -- The vilanthia_swim rides are the swim between the Cape beach and the Isle of Vilanthia, out and back.;
+#NOP -- A ride with busy is one where the game refuses every command until it lands, so the heartbeat sends nothing (@ride_busy).;
 #NOP -- taslen_hay is getting out of the hay storage room on that ship. out often fails there and is sent again (maphelper.tin) until you reach the hold.;
 #NOP -- Its arrive is the first line of the hold's description, which the game starts with the -D-_ marker.;
 #NOP -- taslen_plank_w and taslen_plank_e are walking off that ship. It stops at both docks, so from on board there is no telling which side you get off at.;
@@ -64,6 +65,31 @@
     };
 };
 
+#NOP -- phish_hole is the hole at the Otyugh Cave waterfall. Only someone who ate a Phish head can bounce up into it.;
+#NOP -- A head lying there or in the inventory is eaten first. With none, a Phish is killed for one (.oty_hold takes it off the corpse) and the hole is tried again.;
+#NOP -- The tunnel above shows no room when you get there, so a glance is sent.;
+#alias {.phish_board} {
+    #send {get phish head};
+    #send {eat phish head};
+    #send {enter hole};
+};
+#action {^You cannot reach the hole. Drat.$} {
+    #if {@ride_waiting{} && "$ride[name]" == "phish_hole"} {
+        #if {!$incombat} {
+            kill @botKillTarget{phish};
+        };
+        #delay {phish_hole} {
+            #if {@ride_waiting{} && "$ride[name]" == "phish_hole"} {
+                .phish_board;
+            };
+        } {3};
+    } {
+        .mapStayed;
+    };
+};
+
+#NOP -- pod_rlyeh is pod 3 in the Otyugh Cave pod chamber. It lands on the isle with no room shown, so a glance is sent.;
+#NOP -- rlyeh_dropoff is the jump off the R'lyeh shore. The Chaosea takes about 17 seconds to wash you into the pod chamber.;
 #NOP -- freezer_socket is the light socket in the Wandering Refrigerator, the way up to Da Freezer!.;
 #NOP -- Its lightbulb has to die first, so it is killed and the socket is tried again until you are in.;
 #alias {.freezer_board} {
@@ -136,6 +162,12 @@
     {midway}{{board}{board shuttle}{dock}{Shuttlecraft}{arrive}{The captain announces: Welcome to Midway Space Station.}{room}{8053}{out}{exit}{wait}{360}}
     {houston}{{board}{board shuttle}{dock}{Shuttlecraft}{arrive}{The captain announces: Welcome to Houston Transport Center.}{room}{381}{out}{exit}{wait}{360}}
     {starcraft_pod}{{board}{enter}{arrive}{You feel a slight lurch as the shuttle slows down}{room}{8208}{wait}{60}}
+    {calvin_comic}{{board}{read page}{arrive}{Your world is transformed! No more are you simply reading Calvin}{room}{23800}{wait}{60}}
+    {phish_hole}{{board}{.phish_board}{arrive}{With the aid of your magic you succeed in climbing into the hole.}{room}{19967}{out}{glance}{wait}{90}}
+    {pod_rlyeh}{{board}{pod 3}{arrive}{THUMP! You land with a boom onto some strange island.}{room}{19981}{out}{glance}{wait}{90}}
+    {rlyeh_dropoff}{{board}{dropoff}{arrive}{You are about to give up your hold on this life when you feel yourself}{room}{19978}{out}{glance}{wait}{90}}
+    {calvin_paper}{{board}{read newspaper}{arrive}{Your feet take hold of the ground, you take a deep breath, your}{room}{21398}{wait}{60}}
+    {pod_warhammer}{{board}{enter pod}{arrive}{but instead you open your eyes to find yourself elsewhere.}{room}{42522}{wait}{60}}
     {pod_kodiak}{{board}{enter}{arrive}{You gaze about as the image solidifies}{room}{29418}{wait}{60}}
     {pod_aliens}{{board}{enter}{arrive}{You gaze about as the image solidifies}{room}{29375}{wait}{60}}
     {pod_galactica}{{board}{enter}{arrive}{You step to the center of the docking bay}{room}{29502}{wait}{60}}
@@ -219,8 +251,8 @@
     {alpha2_shuttle}{{board}{enter shuttle}{arrive}{The Computer displays a message from Alpha HQ: Good Luck!}{room}{7762}{out}{out}{wait}{90}}
     {alpha_pod}{{board}{operate controls}{arrive}{Luckily you safely land here}{room}{823}{wait}{60}{find}{1}}
     {unicorn_swim}{{board}{swim}{arrive}{{washed up on a shore|and unusual place}}{room}{43474}{wait}{30}{find}{1}{again}{1}}
-    {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}}
-    {vilanthia_swim_back}{{board}{swim}{arrive}{You struggle onto the sandy beach of the mainland}{room}{14086}{wait}{60}}
+    {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}{busy}{1}}
+    {vilanthia_swim_back}{{board}{swim}{arrive}{You struggle onto the sandy beach of the mainland}{room}{14086}{wait}{60}{busy}{1}}
     {dream_trapdoor}{{board}{.dream_trap_board}{arrive}{Suddenly, the rear wall of the palace opens up}{room}{37146}{out}{d}{wait}{60}}
     {megatech_call_16226}{{board}{#send {s};#send {look}}{arrive}{{An elevator|You are in the elevator.}}{room}{16226}{wait}{300}}
     {megatech_call_32683}{{board}{#send {s};#send {look}}{arrive}{{An elevator|You are in the elevator.}}{room}{32683}{wait}{300}}
@@ -284,6 +316,14 @@
     #echo {<ceb>Ride:<088> %1};
 };
 
+#NOP -- @ride_busy{}: 1 while a ride with busy is on its way, see common/miphp.tin;
+#function {ride_busy} {
+    #if {"$ride[state]" == "wait" && "$ride_info[$ride[name]][busy]" == "1"} {
+        #return 1;
+    };
+    #return 0;
+};
+
 #NOP -- @ride_waiting{}: 1 while a ride is on its way, so walkers can hold their next move;
 #function {ride_waiting} {
     #if {"$ride[state]" == "wait"} {
@@ -305,6 +345,11 @@
     };
     #var ride[name] {%1};
     #var ride[rest] {};
+    #NOP -- A running bot took it, so it holds its next step until the ride lands (.botStep, common/bot/generic.tin).;
+    #var ride[bot_took] 0;
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        #var ride[bot_took] 1;
+    };
     #NOP -- keep every move after this one and stop the walk here;
     #line quiet {#path get position ride_pos};
     #line quiet {#path get length ride_len};
@@ -434,6 +479,9 @@
     #undelay {ride_timeout};
     #class {map_ride_wait} {kill};
     #var ride[state] {};
+    #if {"$ride[bot_took]" == "1" && "$bot[active]" == "1"} {
+        #delay {bot_ride_go} {.botRideGo} {3};
+    };
     #undelay {ride_dock};
     #if {"$ride_info[$ride[name]][find]" != ""} {
         .ride_find;

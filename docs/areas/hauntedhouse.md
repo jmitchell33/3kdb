@@ -12,3 +12,18 @@
 - **Bots:** hauntedhouse
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| lich | 42,416 | 0 | 0 | 1 |  |
+| necromancer | 30,024 | 0 | 0 | 2 |  |
+| banshee | 15,069 | 0 | 0 | 1 |  |
+| zombie | 9,124 | 0 | 0 | 0 |  |
+| bat | 8,497 | 0 | 0 | 0 | A note |
+| ghoul | 7,050 | 0 | 0 | 0 |  |
+| ghost | 4,797 | 0 | 0 | 0 |  |
+| skeleton | 2,144 to 2,838 | 0 | 0 | 0 |  |

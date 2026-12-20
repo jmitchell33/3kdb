@@ -14,3 +14,11 @@
 - **Bots:** otyughcave
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Phish | 92 | 0 | 0 | 0 |  |

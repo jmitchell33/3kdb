@@ -12,3 +12,19 @@
 - **Bots:** lookingglassland
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,600 coins (with 7/7 fleecing) and 23 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| a huge Willow Tree | 26,472 | 0 | 0 | 1 | Willow Cloak |
+| Violet | 13,944 to 16,364 | 180 | 180 | 0 | a flower petal |
+| Tiger-lily | 12,862 to 16,108 | 180 | 180 | 1 | a flower petal |
+| Rose | 12,638 to 14,615 | 180 | 180 | 0 | a flower petal |
+| Daisy | 11,389 to 12,961 | 180 | 180 | 0 | a flower petal |
+| Charles Dodgson | 5,752 | 360 | 360 | 0 |  |
+| a tabby Cat | 3,855 | 0 | 0 | 0 | a pair of whiskers |
+| a black Kitten | 3,789 | 0 | 0 | 0 | a pair of whiskers, ball of worsted |
+| a white Kitten | 2,485 | 0 | 0 | 0 | a pair of whiskers |

@@ -7,6 +7,8 @@
 - **Getting back:** u, 2n, 10w, portal
 - **Lower cave:** search table, move lever, d.
 - **Rewards:** Coins - none, the mobs carry no gold Items - Balur's hammer (enchanted) (Balur)
+- **Rooms:** 2
+- **Note:** The lower cave is under the stone table, a lever opens the way down
 - **Bot mobs:** The ghost of Balur, Master of Stone
 - **Bots:** `balur`
 

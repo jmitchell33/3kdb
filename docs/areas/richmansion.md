@@ -12,3 +12,14 @@
 - **Bots:** richmansion
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 7,205 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The huge scarred mercenary, Brutus | 32,034 | 0 | 0 | 1 |  |
+| The frightened looking servant named Walter | 27,804 | 0 | 0 | 1 | Cooking Knife |
+| A Blue Caped Guard | 12,606 to 13,593 | 1,281 | 1,855 | 1 |  |
+| A Red Caped Guard | 12,189 to 12,613 | 1,040 | 1,106 | 1 |  |

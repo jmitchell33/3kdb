@@ -14,3 +14,14 @@
 - **Bots:** houseoftrix (trades the bowl with the rabbit and eats the cereal)
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 4,860 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Lemon | 16,721 | 720 | 720 | 0 | Lemon Wand |
+| A teenager | 16,250 | 1,260 | 1,260 | 0 |  |
+| Little kid | 10,434 | 1,440 | 1,440 | 1 |  |
+| Messy kid | 10,236 | 1,440 | 1,440 | 0 |  |

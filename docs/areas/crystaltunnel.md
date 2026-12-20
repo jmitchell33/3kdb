@@ -12,3 +12,15 @@
 - **Bots:** crystaltunnel
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,360 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Quartz, the Crystalline Warleader | 119,468 | 0 | 0 | 2 | Blood Red Quartz |
+| Onyxx, the Crystalline Overseer | 70,708 | 0 | 0 | 2 | Rod of the Overseer (enchanted) |
+| A Crystalline Warrior | 31,479 to 49,670 | 224 | 240 | 2 | Crystalline Blob |
+| A Crystalline Lady | 39,055 | 0 | 0 | 1 | Emerald ring, bag |
+| A Crystalline Worker | 12,932 to 14,992 | 0 | 0 | 2 |  |

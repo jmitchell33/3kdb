@@ -12,3 +12,14 @@
 - **Bots:** magicfungus
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Krotok the Guardian Insect Captain | 8,555 | 0 | 0 | 0 | An insect's shell |
+| Queen Verloc | 7,671 | 0 | 0 | 0 | Queen Verloc's crown |
+| A Guardian Insect | 7,130 | 0 | 0 | 0 | An insect's shell |
+| A Fungusect | 2,723 to 3,065 | 0 | 0 | 0 | A fungusect antenna |

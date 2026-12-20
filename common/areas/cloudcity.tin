@@ -61,6 +61,34 @@
     %1;
 };
 
+#NOP -- .cc_answer {<say ...>}: bot step that answers a Problem. Solved, it attacks and bars the way up until it is dead.;
+#NOP -- With no Problem there (killed a short while ago) nothing answers, and the bot goes on after 6 seconds.;
+#alias {.cc_answer} {
+    .pause;
+    #class {cc_wait} {kill};
+    #class {cc_wait} {open};
+    #action {^Problem {One|Two|Three} screams loudly: I have been solved!} {
+        #undelay {cc_wait};
+        #delay {cc_step} {kill @botKillTarget{problem}} {1};
+        #delay {cc_wait} {
+            #class {cc_wait} {kill};
+            ..;
+        } {60};
+    } {3};
+    #action {^%* dealt the killing blow to Problem {One|Two|Three}.$} {
+        #class {cc_wait} {kill};
+        #undelay {cc_wait};
+        #undelay {cc_step};
+        #delay {cc_step} {..} {3};
+    } {3};
+    #class {cc_wait} {close};
+    #delay {cc_wait} {
+        #class {cc_wait} {kill};
+        ..;
+    } {6};
+    %1;
+};
+
 #NOP -- .cc_panel: bot step in the Control Center. The red button opens the container and the left brain attacks.;
 #alias {.cc_panel} {
     open panel;

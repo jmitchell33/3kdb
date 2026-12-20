@@ -12,3 +12,41 @@
 - **Bots:** chaosmall
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,512 coins (with 7/7 fleecing) and 22 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Joe Namath | 6,699 | 0 | 0 | 0 | Joe Namath's football |
+| An undercover cop | 5,229 | 0 | 0 | 0 | A 1970s light brown jacket (long) |
+| A vile stench | 2,428 to 3,690 | 0 | 0 | 0 |  |
+| Frederique Vanderwaal | 2,877 | 0 | 0 | 0 | A pair of panties, A Wonderbra (tm) |
+| A blushing boyfriend | 1,966 | 0 | 0 | 0 | A bright red face |
+| A crunchy liberal | 1,905 | 0 | 0 | 0 | A CRUNCHY granola bar |
+| Egghead salesman | 1,878 | 0 | 0 | 0 | Cue card |
+| a frazzled clearance clerk | 1,582 | 115 | 115 | 0 |  |
+| a cracked mannequin | 1,545 | 0 | 0 | 0 |  |
+| an overenthusiastic gadget salesman | 1,497 | 60 | 60 | 0 | a demo battery |
+| overzealous mall security guard | 1,497 | 117 | 117 | 0 |  |
+| Early Christmas shopper | 1,495 | 4 | 4 | 0 |  |
+| A Wiz salesman | 1,494 | 0 | 0 | 0 | A bright red starched Wiz shirt |
+| A killer clothing rack | 1,431 | 0 | 0 | 0 | A clothes-hanger |
+| gap gremlin | 1,298 | 360 | 360 | 0 | an invisible hoodie |
+| a creepy talking doll | 951 | 0 | 0 | 0 |  |
+| very enthusiastic patriot | 951 | 91 | 91 | 0 | a Chaos Mall shopping bag |
+| Dressing room attendant | 785 | 91 | 91 | 0 |  |
+| A computer geek (like you) | 758 | 74 | 74 | 0 | A Magic the Gathering(tm) booster pack |
+| A perfume lady | 734 | 0 | 0 | 0 | A pharmacist's handbook |
+| nearly blind shopper | 402 | 297 | 297 | 0 | a pair of smudged prescription glasses |
+| an avid reader | 400 | 48 | 48 | 0 | a paperback book |
+| A crippled man with a cane, trying to go poo | 400 | 0 | 0 | 0 | Walking cane |
+| A giggling girlfriend | 386 | 122 | 122 | 0 |  |
+| A cashier | 385 | 81 | 81 | 0 |  |
+| A red-faced teenager | 338 | 0 | 0 | 0 | A box of Trojans |
+| A pizza-faced teenager | 326 | 0 | 0 | 0 | An OXY 10 canister |
+| A mall chick | 175 to 183 | 48 | 48 | 0 | lipstick |
+| A lost boy | 175 | 4 | 4 | 0 |  |
+| A mall chick, looking into the mirror | 149 to 163 | 0 | 0 | 0 |  |
+| Lady | 0 | 0 | 0 | 0 | A 2 oz. bottle of Venezia perfume |

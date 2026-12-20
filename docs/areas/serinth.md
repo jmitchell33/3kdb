@@ -3,6 +3,7 @@
 **Fantasy**, mob class 71 to 40k
 
 - **Creator:** Bran
+- **Align:** Evil - 1 (skeletal warrior)
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl
 - **Rooms:** 32
 - **Getting there:** portal, 7w, 8s, e, charter serinth

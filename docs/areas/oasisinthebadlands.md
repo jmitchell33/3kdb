@@ -12,3 +12,17 @@
 - **Bots:** oasisinthebadlands
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,556 coins (with 7/7 fleecing) and 48 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Private Tylor | 19,184 | 331 | 331 | 1 | Rifle ammo, Borderguard Special, A large hunting knife |
+| Lieutenant Briggs | 17,822 | 432 | 432 | 1 | A large hunting knife, Plasma gun (enchanted) |
+| Shorty the cook | 17,184 | 0 | 0 | 0 |  |
+| Bandit | 3,144 to 9,304 | 52 | 60 | 0 | Rifle ammo, Borderguard Special, A large hunting knife |
+| Female bandit | 8,628 to 9,265 | 84 | 84 | 0 | Rifle ammo, Borderguard Special, A large hunting knife |
+| Sludge monster | 8,232 | 127 | 127 | 0 | Radioactive sludge |
+| Child | 384 to 410 | 0 | 0 | 0 |  |

@@ -167,7 +167,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Old Woman in the Shoe](areas/oldwomanintheshoe.md) | 155 to 2k |  |  | oldwomanintheshoe |
 | [Otyugh Cave](areas/otyughcave.md) | 92 to 28k | Neutral : 12+ |  | otyughcave |
 | [Pandaemonium](areas/pandaemonium.md) | 7.9k to 88k |  |  | panda1 |
-| [Pandaemonium 2.0](areas/pandaemonium20.md) | 2.3M to 216M |  |  | panda2 |
+| [Pandaemonium 2.0](areas/pandaemonium20.md) | 2.3M to 216M | Evil - 5 (baal, daemon guard, guard, isis, lucifer) |  | panda2 |
 | [Paris: Eiffel Tower](areas/pariseiffeltower.md) | 356 to 22k |  |  |  |
 | [Paris: Theatre Des Vampires](areas/paristheatredesvampires.md) | 9k to 213k |  |  |  |
 | [Petting Zoo](areas/pettingzoo.md) | 1k to 6k |  |  |  |
@@ -189,7 +189,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Sesame Street](areas/sesamestreet.md) | 80 to 786 |  |  |  |
 | [Shady Oaks Asylum](areas/shadyoaksasylum.md) | 92 to 786 |  |  |  |
 | [Silicon Caverns](areas/siliconcaverns.md) | 11k to 73k |  |  |  |
-| [Simpsons 2.0](areas/simpsons20.md) | 39k to 1.7B |  |  | simpsons2, simpsons-plant, simpsons-plant-short |
+| [Simpsons 2.0](areas/simpsons20.md) | 39k to 1.7B | Good - 4 (fallout boy, mutant dog, ned flanders, willie) |  | simpsons2, simpsons-plant, simpsons-plant-short |
 | [Sin City](areas/sincity.md) | 149 to 18k |  |  |  |
 | [Smileyland](areas/smileyland.md) | 615 to 22k | Primarily good |  | smileyland |
 | [Smurfland](areas/smurfland.md) | 3k to 40M | Smurfs - Good Castle - Evil | yes | smurfs, smurfcastle |
@@ -296,7 +296,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Carnelian's Lair](areas/carnelianslair.md) | 37k to 41k |  |  |  |
 | [Casaria](areas/casaria.md) | 9k to 800k |  |  |  |
 | [Catacombs](areas/catacombs.md) | 96 to 42k |  |  | catacombs, catacombs2, catacombs2-easy |
-| [Catacombs 2.0](areas/catacombs20.md) | 64k to 707k |  |  |  |
+| [Catacombs 2.0](areas/catacombs20.md) | 64k to 707k | Evil - 1 (a vampire) |  |  |
 | [Catapult](areas/catapult.md) | 59 to 59 |  |  |  |
 | [Cathedral](areas/cathedral.md) | 48k to 51k |  |  |  |
 | [Cave](areas/cave.md) | 37k to 37k |  |  |  |
@@ -408,7 +408,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Larem Cemetery](areas/laremcemetery.md) | 177k to 536k | Evil - 8 Repulsive and Loathsome - 1 |  | larem-cemetery |
 | [Lemuria Dream](areas/lemuriadream.md) | 8k to 30k |  |  |  |
 | [Lleera's Tree](areas/lleerastree.md) | 9.9k to 11k |  |  |  |
-| [Longshadow Battleground](areas/longshadowbattleground.md) | 68k to ? |  |  | longshadow, longshadow-elf, longshadow-orc |
+| [Longshadow Battleground](areas/longshadowbattleground.md) | 68k to 16.3M\* |  |  | longshadow, longshadow-elf, longshadow-orc |
 | [Longshadow Camp](areas/longshadowcamp.md) | 375k to 4M |  |  |  |
 | [Lost Woods](areas/lostwoods.md) | 10k to 107k | Evil |  | lost-woods |
 | [Lovers](areas/lovers.md) |  |  |  |  |
@@ -477,9 +477,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Sea of Suffering](areas/seaofsuffering.md) | 16k to 144k | Good |  |  |
 | [Seacave](areas/seacave.md) | 8.6k to 71k |  |  | seacave |
 | [Seahaven](areas/seahaven.md) | 9k to 104k |  |  |  |
-| [Seal](areas/seal.md) | 14k to 2.6M\* |  |  | banshees3, seal |
-| [Serinth](areas/serinth.md) | 71 to 40k |  |  | serinth |
-| [Serinth: The 2nd Dimension](areas/serinththe2nddimension.md) | 2k to 568M |  |  | serinth2, lucanus, serinth-castle, serinth-castle-easy, serinth-wex |
+| [Seal](areas/seal.md) | 14k to 2.6M\* | Evil - 1 (titan legionnaire) |  | banshees3, seal |
+| [Serinth](areas/serinth.md) | 71 to 40k | Evil - 1 (skeletal warrior) |  | serinth |
+| [Serinth: The 2nd Dimension](areas/serinththe2nddimension.md) | 2k to 568M | Good - 3 (castle guard, salinsha, tanary treeheart) |  | serinth2, lucanus, serinth-castle, serinth-castle-easy, serinth-wex |
 | [Shadow Dragon Lair](areas/shadowdragonlair.md) | 311k to 327k |  |  |  |
 | [Shadow Tree](areas/shadowtree.md) | 28k to 35k |  |  | shadowtree |
 | [Shansabyk's Castle](areas/shansabykscastle.md) | 43k to 1.4M |  |  |  |
@@ -697,7 +697,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Amazon Research Center](areas/amazonresearchcenter.md) | 14k to 106k |  |  |  |
 | [The Fern Man](areas/fernman.md) | 7k to 7k |  |  |  |
 | [The Lost Submarine](areas/lostsubmarine.md) | 106k to 136k | Evil |  | lostsubmarine |
-| [The Rejected Game](areas/rejectedgame.md) | 363M to 2B |  |  | inductor, crack |
+| [The Rejected Game](areas/rejectedgame.md) | 363M to 2B | Evil |  | inductor, crack |
 | [Toxic Dump](areas/toxicdump.md) | 15k to 15k |  |  |  |
 | [Toxic Waste Dump](areas/toxicwastedump.md) | 3k to 12k |  |  |  |
 | [Toy Store](areas/toystore2.md) | 75 to 3k |  |  |  |

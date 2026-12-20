@@ -3,6 +3,7 @@
 **Fantasy**, mob class 2k to 568M
 
 - **Creator:** Revelation
+- **Align:** Good - 3 (castle guard, salinsha, tanary treeheart)
 - **Rewards:** Gear
 - **Getting there:** portal, 7w, 8s, e, charter serinth, enter tear
 - **Getting back:** enter tear, board ferry, w, 8n, 7e, portal

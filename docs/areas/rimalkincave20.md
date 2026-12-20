@@ -4,6 +4,7 @@
 
 - **Creator:** Tharog and Turnhold
 - **Align:** Neutral
+- **Rooms:** 18
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
 - **Timer:** 2 hours
 - **Scaling:** No

@@ -13,3 +13,20 @@
 - **Bots:** cloudcity
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 5,657 coins (with 7/7 fleecing) and 5 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Left Brain | 269,281 | 0 | 0 | 3 | Ring of Left Brain Control |
+| Right Brain | 58,188 | 2,558 | 2,558 | 1 | Ring of Right Brain Control |
+| Stress | 34,101 | 0 | 0 | 1 |  |
+| Problem Three | 27,071 | 0 | 0 | 1 |  |
+| An Angry Baby | 26,889 | 1,987 | 1,987 | 1 | Baby Rattle (enchanted) |
+| Problem Two | 25,707 | 0 | 0 | 1 |  |
+| Problem One | 25,536 | 0 | 0 | 1 |  |
+| Beautiful Young Woman | 24,417 to 24,871 | 250 | 256 | 1 | Fake Boobs |
+| Jealousy | 17,966 | 0 | 0 | 1 |  |
+| Large Bully | 8,431 | 612 | 612 | 0 |  |

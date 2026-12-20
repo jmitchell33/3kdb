@@ -4,6 +4,7 @@
 
 - **Creator:** Garet
 - **Align:** 1 : Neutral
+- **Rewards:** Coins only so far: 60 to 180 a kill, the most from Dan the Man
 - **Rooms:** 6
 - **Getting there:** enter, u, 4n, d, n, 2w, ne
 - **Getting back:** sw, 2e, s, u, 4s, d, out

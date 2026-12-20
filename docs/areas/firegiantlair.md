@@ -3,6 +3,8 @@
 **Fantasy**, mob class 4k to 130k
 
 - **Creator:** Shadow
+- **Rewards:** Drops seen: Amulet of Fire from Huge fire elemental, Sardonyx ring from Large fire elemental, Ruby Bracers and Ruby Cloak from Fire Dragon, Blackened Sword from Efreet, Snake Platemail and Flaming Spear (enchanted) from Salamander Leader, Spear from Salamander Guard
+- **Rooms:** 40
 - **Getting there:** portal, 12n, leave, 10n, 9e, 2n, enter
 - **Getting back:** leave, 2n, 14w, portal
 - **Note:** For a chance at a random ring, travel 'n, nw, kill giant' 19k : Female fire giant ≪search bones, identify ring

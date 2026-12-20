@@ -13,3 +13,13 @@
 - **Bots:** bukkentunnels
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 17 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Bukken pack | 23,505 to 25,949 | 0 | 0 | 1 |  |
+| An amphibious Bukken | 12,784 to 23,255 | 0 | 0 | 1 |  |
+| A Bukken | 2,167 to 4,366 | 0 | 0 | 1 | A jagged dagger |
