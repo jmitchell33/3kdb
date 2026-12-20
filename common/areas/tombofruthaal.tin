@@ -1,0 +1,148 @@
+#class {tombofruthaal} {kill};
+#class {tombofruthaal} {open};
+
+#NOP -- Tomb of Rutha-Al (Fantasy): the stone in the desert pulls you into the pyramid, and then won't turn again for about 40 minutes.;
+#NOP -- In the maze at the bottom one of the four corners has a portal to the crypt. Which corner, and the word that opens it,;
+#NOP -- differ for each player. The Book of the Dead tells you, but a wrong corner or word does no harm, so the bot tries them all.;
+
+#var ra_done 0;
+#var ra_shock 0;
+
+#NOP -- The exit from the pharaoh's tomb down the hole (its command on the map). Without the blessing of your own god you drop into a pit.;
+#NOP -- Every player has one of these five gods, so all of them are honoured first.;
+#alias {.ra_hole} {
+    #foreach {Beshet;Khal;Mahkesh;Ptendu;Ummothis} {ra_god} {
+        #send {kneel down and pay homage to $ra_god};
+    };
+    #send {enter hole};
+};
+
+#NOP -- The first try only warns you, so it is sent once more.;
+#action {^to ponder if this is what you really want to do before trying again.$} {
+    #send {enter hole};
+} {3};
+
+#NOP -- .ra_step <command>: bot step that wakes something up (a sarcophagus, the thing in the ooze or in the wardrobe).;
+#NOP -- The look after it finds what came out, and the bot goes on once that is dead.;
+#alias {.ra_step} {
+    .pause;
+    #send {%0};
+    #delay {ra_step} {..} {1.5};
+};
+
+#NOP -- .ra_through <vnum>: go through an open portal and put the map in that room. Both ends have a portal exit on the map that is a ride,;
+#NOP -- and it would start if the word was sent from there, so the map stands in a maze room without one for that moment.;
+#alias {.ra_through} {
+    #map goto 30063;
+    #send {portal};
+    #map goto %1;
+};
+
+#NOP -- .ra_try <steps>: bot step in a corner of the maze, tries the four words that can open the portal there.;
+#NOP -- No portal after five seconds, or the crypt already done, leaves out that many steps, the crypt.;
+#alias {.ra_try} {
+    .pause;
+    #if {"$ra_done" == "1"} {
+        #math bot[step] {$bot[step] + %1};
+        #delay {ra_step} {..} {0.5};
+        #return;
+    };
+    #map get roomvnum ra_corner;
+    #var ra_skip {%1};
+    #class {ra_portal} {kill};
+    #class {ra_portal} {open};
+    #action {^The rumbling continues, and a large portal opens!$} {
+        #undelay {ra_step};
+        #delay {ra_portal} {#class {ra_portal} {kill}} {0};
+        #var ra_done 1;
+        .unpause;
+        .ra_through 38172;
+    } {3};
+    #class {ra_portal} {close};
+    #foreach {pray;dig;spin;burrow} {ra_word} {
+        #send {$ra_word};
+    };
+    #delay {ra_step} {
+        #class {ra_portal} {kill};
+        #math bot[step] {$bot[step] + $ra_skip};
+        ..;
+    } {5};
+};
+
+#NOP -- .ra_out: bot step back from the crypt. The lever opens a portal to the corner you came from.;
+#alias {.ra_out} {
+    .pause;
+    #class {ra_portal} {kill};
+    #class {ra_portal} {open};
+    #action {^A portal suddenly appears allowing escape from this wretched place!$} {
+        #delay {ra_portal} {#class {ra_portal} {kill}} {0};
+        .unpause;
+        .ra_through $ra_corner;
+    } {3};
+    #class {ra_portal} {close};
+    #send {pull lever};
+};
+
+#NOP -- The stone won't turn, so someone went in not long ago and the bot has nothing to do yet.;
+#NOP -- The bot holds (finish_wait) before the map goes back, or it would try the stone again right away.;
+#alias {.ra_closed} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "tombofruthaal"} {
+        mapUndo;
+        #return;
+    };
+    #if {"$bot[finish_wait]" == "1"} {
+        #return;
+    };
+    #echo {<faa>Tomb of Rutha-Al:<088> the stone won't turn yet, it needs about 40 minutes after someone went in. The bot ends here.};
+    #var bot[finish_wait] 1;
+    #var bot[finish_note] { The stone would not turn yet.};
+    #var bot[loop] 0;
+    mapUndo;
+    #delay {ra_step} {.botComplete} {0.5};
+};
+#action {^You try with all your might to twist the tip of the pyramid, but it doesn't$} {.ra_closed} {3};
+
+#NOP -- Both keys are kept the moment they are found while the bot runs, or a bag action takes them. One opens the way out of the drain, one the crypt.;
+#action {^You reach down and grab the object, and discover it to be a key!$} {
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "tombofruthaal"} {
+        #send {keep ooze key};
+    };
+} {3};
+#action {^You reach out and snag the key from the dusty old pocket.$} {
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "tombofruthaal"} {
+        #send {keep silver key};
+    };
+} {3};
+
+#NOP -- Rutha-Al floods his crypt. An electrical spell in that water shocks your own summons too, and then everyone keeps fighting them.;
+#NOP -- So once he is dead the bot waits a moment and a mage sends them away if that happened (.checksummons, common/guilds/mage/aliases.tin).;
+#action {^You set off an electrical spell in water!$} {
+    #var ra_shock 1;
+    #delay {ra_shock} {#var ra_shock 0} {60};
+} {3};
+#action {^The evil pharaoh Rutha-Al is dead!  Again!$} {
+    #if {"$ra_shock" == "1" && "$guild" == "mage"} {
+        #var ra_shock 0;
+        #delay {ra_shoo} {.checksummons} {2.5};
+        #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+            .pause;
+            #delay {ra_step} {..} {6};
+        };
+    };
+} {3};
+
+#NOP -- The bot starts a round (its first step) with the crypt still to do.;
+#alias {.ra_begin} {
+    #var ra_done 0;
+    turn stone;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin). Both keys stay kept on purpose.;
+#NOP -- The stone lets you in on its own timer, and when the ooze has not come back yet there is no new key to get out of the drain with.;
+#alias {.ra_release} {
+    #undelay {ra_step};
+    #class {ra_portal} {kill};
+    #var ra_done 0;
+};
+
+#class {tombofruthaal} {close};

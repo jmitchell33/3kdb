@@ -59,6 +59,46 @@
 #NOP -- roomline is the name of the room a ride ends in. The room reader takes the room line before any action here can see it,;
 #NOP -- so .rideRoomLine (modules/map/maphelper.tin) ends the ride on it. arrive can't, it only sees the lines below that one.;
 #NOP -- The tv rides find the roaming Chaos TV, the fridge rides the HUGE refrigerator, the erratio rides the Erratio Forest, the truck rides the Ice Cream Truck the pgs rides the greasy hamburger to PG's the hat rides the velvet witch hat to the Witch's Hat and the monkey rides the monkey doll to Monkeytown and the spooky rides the eighteenth hole flag to Spooky Pines and the kyoto rides the strange boy to Kyoto and the puddle rides the mud puddle to the Mud Puddle and the shoe rides the big red shoe to the Big Red Shoe and the sincity rides the chocolate cake to Sin City and the pyramid rides the Illuminati pyramid and the glass rides the magnifying glass to The Magic Fungus, see common/areas/chaos_tv.tin.;
+#NOP -- The rutha rides are the hidden stairwell in the Tomb of Rutha-Al. The statue opens it and the stones need a second to move.;
+#NOP -- It closes again after a while, and an open one shows stairs in the room line, so then you go through at once.;
+#alias {.rutha_board} {
+    #if {"$room_short" == "%*(%*stairs%*)%*"} {
+        #delay {ride_arrived} {.ride_arrived} {0};
+    } {
+        #send {%0};
+    };
+};
+
+#NOP -- rutha_portal is the portal in one of the four corners of the maze. The corner and the word that opens it differ for each player,;
+#NOP -- and a wrong word does nothing, so all four are sent. In the wrong corner no portal comes and the ride gives up.;
+#NOP -- The portal is gone through with .ra_through (common/areas/tombofruthaal.tin), or the word would start the ride of the other end.;
+#alias {.rutha_words} {
+    #class {rutha_portal} {kill};
+    #class {rutha_portal} {open};
+    #action {^The rumbling continues, and a large portal opens!$} {
+        #delay {rutha_portal} {#class {rutha_portal} {kill}} {0};
+        .ra_through 38172;
+    } {3};
+    #class {rutha_portal} {close};
+    #delay {rutha_portal_off} {#class {rutha_portal} {kill}} {15};
+    #foreach {pray;dig;spin;burrow} {ra_word} {
+        #send {$ra_word};
+    };
+};
+
+#NOP -- rutha_lever leads back out to the corner you came from, so it is a find ride.;
+#alias {.rutha_lever} {
+    #send {pull lever};
+    .ra_through 30071;
+};
+
+#NOP -- The stairwell was open already, so the statue does nothing.;
+#action {^You pull with all your might but nothing happens.$} {
+    #if {"$ride[name]" == "rutha_down" && "$ride[state]" != ""} {
+        #delay {ride_arrived} {.ride_arrived} {0};
+    };
+} {3};
+
 #NOP -- dream_trapdoor: the button is only there once you have searched the knothole.;
 #NOP -- dream_trapdoor: the trapdoor stays open for a while, and then the button does nothing, so an open one is gone through at once.;
 #NOP -- That waits until .ride is done, since .ride sets its timeout after boarding.;
@@ -280,6 +320,10 @@
     {unicorn_swim}{{board}{swim}{arrive}{{washed up on a shore|and unusual place}}{room}{43474}{wait}{30}{find}{1}{again}{1}}
     {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}{busy}{1}}
     {vilanthia_swim_back}{{board}{swim}{arrive}{You struggle onto the sandy beach of the mainland}{room}{14086}{wait}{60}{busy}{1}}
+    {rutha_down}{{board}{.rutha_board pull arm}{arrive}{The stones of the floor somehow reform}{out}{stairs}{room}{30058}{wait}{20}}
+    {rutha_up}{{board}{.rutha_board turn statue}{arrive}{The stones along the ceiling somehow reform}{out}{stairs}{room}{30053}{wait}{20}}
+    {rutha_portal}{{board}{.rutha_words}{arrive}{-D-_This round shaped chamber is dark and musky}{room}{38172}{wait}{15}}
+    {rutha_lever}{{board}{.rutha_lever}{arrive}{{-D-_A nasal assaulting stench emanates|-D-_Bits of dirt seep through the creases|-D-_An awful stench seemingly seeps|-D-_The dark tunnels within the base}}{room}{30071}{wait}{20}{find}{1}}
     {dream_trapdoor}{{board}{.dream_trap_board}{arrive}{Suddenly, the rear wall of the palace opens up}{room}{37146}{out}{d}{wait}{60}}
     {perplexus_shaft}{{board}{.mp_board}{arrive}{-D-_A continual stream of dirt and rocks is carried}{room}{14783}{wait}{20}}
     {perplexus_drop}{{board}{.mp_drop}{arrive}{The relentless wind catches you and smashes you into}{room}{35605}{wait}{20}}
@@ -888,7 +932,11 @@
     #var ride[rest] {};
     #var ride[dest] {};
     #var ride[bot] {};
-    .ride_echo {you got off before it left, the $ride[name] ride is called off.};
+    #if {"%1" == ""} {
+        .ride_echo {you got off before it left, the $ride[name] ride is called off.};
+    } {
+        .ride_echo {%1, the $ride[name] ride is called off.};
+    };
 };
 
 #NOP -- A bot start held by the ride is dropped, so the bot never starts away from its start room.;

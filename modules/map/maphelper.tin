@@ -2202,9 +2202,59 @@
 #NOP -- The first step east in the Hall of Farewells sets off a fire trap and you stay there too, the second one gets through.;
 #action {^Standing out in the open, you feel your flesh bubble and melt as your} {mapUndo} {2};
 
+#NOP Tomb of Rutha-Al;
+#NOP -- The grate over the drain. Removing it a second time puts it back, so it is only removed after a refusal, once.;
+#action {^The protecive grate covering the drain ensures that nobody can fall} {
+	#if {&{ra_grate}} {
+		#unvar ra_grate;
+		mapUndo;
+	} {
+		#var ra_grate 1;
+		#delay {ra_grate} {#unvar ra_grate} {3};
+		#send {remove grate};
+		#send {enter drain};
+	};
+} {2};
+
 #NOP Dan's Garage;
 #NOP -- Bunj the Road Warrior keeps you out of the back room until he is killed.;
 #action {^Bunj grabs you by the arm and says I don't think so pal.$} {.map_block bunj} {2};
+
+#NOP Monte's Well;
+#NOP -- The walls of the well can't be climbed. Without flying the try to go up fails after the map moved to the top.;
+#action {^You jump as high as you can. Nope, that didn't work.$} {
+	#map get roomvnum mwell_room;
+	#if {"$mwell_room" != "4724"} {
+		#return;
+	};
+	mapUndo;
+	#echo {<faa>Monte's Well:<088> the way up needs flying (.fly) or a friend at the top who turns the crank.};
+} {2};
+
+#NOP Swede Research Center;
+#NOP -- Three boards seal the bunker door and only come off with a crowbar. The refusal comes after the map moved in,;
+#NOP -- so the boards are pulled off once and enter sent again. Refused a second time (no crowbar) the map goes back.;
+#action {^There is no reason to 'enter' here.$} {
+	#map get roomvnum src_room;
+	#if {"$src_room" != "42495"} {
+		#return;
+	};
+	#if {&{src_boards}} {
+		#unvar src_boards;
+		mapUndo;
+		#echo {<faa>Swede Research Center:<088> the door is boarded up, it takes a crowbar (Dozer in Jag's Bar has one).};
+	} {
+		#var src_boards 1;
+		#delay {src_boards} {#unvar src_boards} {4};
+		mapUndo;
+		#send {remove board with crowbar};
+		#send {remove board with crowbar};
+		#send {remove board with crowbar};
+		#send {enter};
+	};
+} {2};
+#NOP -- The guard dogs in the laboratory keep you standing still until they are killed.;
+#action {^The dog eyes you closely and forces you to stand still.$} {.map_block dog} {2};
 
 #NOP Chicago Zoo;
 #NOP -- A zoo guard asks for a ticket and keeps you out of the Dinosaur's Den until he is killed.;

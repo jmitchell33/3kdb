@@ -45,7 +45,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Big Red Shoe](#bigredshoe) | 156 to 2k |  |  | bigredshoe |
 | [Billy Bob's Big Top Circus](#billybobsbigtopcircus) | 8k to 103k |  |  | bigtop |
 | [Black Case](#blackcase) | 23k to 37k |  |  |  |
-| [Body Mansion](#bodymansion) | 2k to 6k |  |  |  |
+| [Body Mansion](#bodymansion) | 2k to 6k | Good - 3 (col. mustard, mrs. white, prof. plum) Evil - 1 (sgt. gray) Neutral - 7 (butler, didit, m. brunette, madame rose, miss peach, miss scarlett, mr. green, ...) |  | bodymansion |
 | [Book Nook](#booknook) | 61k to 67k |  |  |  |
 | [Bowling City](#bowlingcity) | 118 to 4k |  |  |  |
 | [Brewery Swamp](#breweryswamp) | 80 to 2.6M |  |  |  |
@@ -73,7 +73,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [CowVille Moofia](#cowvillemoofia) | 17k to 74k | Evil |  |  |
 | [Crydee](#crydee) | 78 to 14k |  |  | crydee |
 | [Da Freezer!](#dafreezer) | 23k to 39k |  |  | freezer |
-| [Darkmoore](#darkmoore) | 34 to 188k |  |  | darkmoore, darkmoore-midian |
+| [Darkmoore](#darkmoore) | 34 to 188k | Evil - 1 (graveyard caretaker) |  | darkmoore, darkmoore-midian |
 | [Darkmoore Mansion](#darkmooremansion) | 502 to 49k |  |  |  |
 | [Dayln's Mind](#daylnsmind) | 9k to 96k | 1 - Repulsive and loathsome 1 - Honorable 12 - Evil |  | daylnsmind |
 | [Dead or Alive 3](#deadoralive3) | 6k to 81k |  |  | deadoralive3 |
@@ -127,7 +127,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Inn of the Last Home](#innofthelasthome) | 2.8k to 34k |  |  |  |
 | [Innerspace](#innerspace) | 401 to 73k | Neutral Good - 2 |  |  |
 | [Jack's House](#jackshouse) | 24k to 54k | 1 : Evil |  |  |
-| [Jag's Bar](#jagsbar) | 17k to 90k |  |  | jagsbar |
+| [Jag's Bar](#jagsbar) | 17k to 90k | Neutral - 1 (dozer the doorman) |  | jagsbar |
 | [JJJ Enterprises](#jjjenterprises) | 8k to 9k | 1 - Good |  |  |
 | [Kandy Mountain](#kandymountain) | 92 to 29k | Honorable : 1 Good : 15 Evil : 1 |  |  |
 | [Kareless Kanga's](#karelesskangas) | 12k to 19k |  |  |  |
@@ -200,8 +200,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Stonemaze Pass](#stonemazepass) | 7M to 10M | Neutral |  | stonemaze |
 | [Stranger's Treehouse](#strangerstreehouse) | 153 to 2k |  |  |  |
 | [Struggling Realities](#strugglingrealities) | 326 to 339 |  |  |  |
-| [Summerset Warrens](#summersetwarrens) | 4k to 62k |  |  | summerset |
-| [Summerset Warrens 2.0](#summersetwarrens20) | 12M to 42M |  |  | summerset2 |
+| [Summerset Warrens](#summersetwarrens) | 4k to 62k | Neutral - 10 (centany, chestnut, cow, duckling, hainthinnang, hlessinen, ...) |  | summerset |
+| [Summerset Warrens 2.0](#summersetwarrens20) | 12M to 42M | Neutral - 14 (centany, chestnut, cow, duckling, elven mercenary, hainthinnang, ...) |  | summerset2 |
 | [Sweetboots' House](#sweetbootshouse) | 92 to 41k |  |  |  |
 | [Tao Te Cheng](#taotecheng) | 15k to 222M |  |  | tao |
 | [Teenage Mutant Turtles](#teenagemutantturtles) | 2k to 32k |  |  |  |
@@ -225,7 +225,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [The Zodiac](#zodiac) | 13k to 143k |  |  |  |
 | [Toddler House](#toddlerhouse) | 15k to 22k |  |  | toddlerhouse |
 | [Tornado](#tornado) | 71 to 13k |  |  |  |
-| [Toy Factory](#toyfactory) | 2k to 23k |  |  |  |
+| [Toy Factory](#toyfactory) | 2k to 23k | Good - 3 (rudolph the red nosed reindeer, santa claus, toy soldier) Neutral - 1 (santa claus's little elf) |  | toyfactory |
 | [Toy Store](#toystore) | 92 to 9k |  |  |  |
 | [Tree of Life](#treeoflife) | 19k to 61k |  |  | angels |
 | [Tree of Life 2.0](#treeoflife20) | 7M to 16M | Good |  | angels2 |
@@ -562,9 +562,13 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Mischief
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #53 Whodunit
+- **Rewards:** About 1.1k coins from the butler, the suspects and the rooms only give the quest clues. Quest - #53 Whodunit
+- **Rooms:** 84
 - **Getting there:** enter, 3e, 5s, out2, s
 - **Getting back:** n, e, vortex
+- **Note:** The front door key is under the doormat (search doormat). Ten suspects stand in the rooms and the butler behind the front door, each suspect carries a clue and each room hides one or two more (search bench, gazebo, pipes, chair, couch, table, cabinet, cabinets, dishes, plants, loveseat, artwork). The library (ne) and the kitchen (sw) are joined by a secret passage. The Ghost of Mr. Body in the cloak room has the quest, leave him alone.
+- **Bot mobs:** M. Brunette, Sgt. Gray, The butler, Didit, Col. Mustard, Miss Peach, Miss Scarlett, Mrs. Peacock, Mr. Green, Prof. Plum, Mrs. White, Madame Rose
+- **Bots:** `bodymansion`
 
 <a id="booknook"></a>
 ### Book Nook
@@ -1852,13 +1856,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 12k to 24k
 
 - **Creator:** Miyuki
-- **Align:** Good : 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #61 Pub Crawl
 - **Rooms:** 3
 - **Getting there:** enter, 3w, 3n, d, cave, squeeze between stalagmites, n, ne, nw, n, ne, kill phish, eat head, enter hole, n, pod 5
 - **Getting back:** s, pull cord, 3s, 3e, vortex
-- **Note:** Seemingly a very small area, with only three rooms, it's perfect for the Linux lover and anyone looking for The Linux Cafe.
+- **Note:** Seemingly a very small area, with only three rooms, it's perfect for the Linux lover and anyone looking for The Linux Cafe. Meladel in the cafe sells the Pub Crawl drink. Bogo the penguin gives a Linux T-shirt (a cloak) for a quiz: say hi, say yes, then answer linux, linus torvalds, a Linux distribution like debian, and say cheese. No bot, both mobs are quest hosts.
 
 <a id="littlepeopletown"></a>
 ### Little People Town
@@ -2601,7 +2604,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 20
 - **Getting there:** enter, 2s, ride comet
 - **Getting back:** comet, 2n, vortex
-- **Note:** This area is designed for the quest, you are unable to return once the quest is complete.
+- **Note:** This area is designed for the quest, you are unable to return once the quest is complete. Then the Flying Winnebago at Space Port Alpha closes its door when you try to enter it. Leave the Winnebago alive, it is the way in for the quest.
 
 <a id="spookypines"></a>
 ### Spooky Pines
@@ -2676,12 +2679,11 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Miyurachi
 - **Reset:** Natural, usually 30-50 minutes
-- **Hit around:** Mobs can hit around, NOT SAFE for pet dogs or small party members
 - **Rewards:** Quest - #1 Marbles
-- **Rooms:** 141
+- **Rooms:** 137
 - **Getting there:** enter, 4w, e, n, w, push fence
 - **Getting back:** push fence, e, s, 2w, 3e, vortex
-- **Note:** You'll find many animals on this enclosed piece of land, presumably created to breed game, especially rabbits.
+- **Note:** You'll find many animals on this enclosed piece of land, presumably created to breed game, especially rabbits. The river crossing is search reeds, sit board, then swim river. The barn opens with lift bar, then enter barn, and its puzzle gives the apple marble (see qdata).
 - **Bot mobs:** Cow, Sheep, Duck, Duckling, Chestnut, Hainthinnang, Silfthan, Puffball, Nyreem, Centany, Hlessinen
 - **Bots:** `summerset`
 
@@ -2692,11 +2694,10 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Turnhold
 - **Rewards:** Quest - 1. Marbles
-- **Timer:** 2 hours
-- **Scaling:** No
+- **Rooms:** 142
 - **Getting there:** enter, 4w, e, n, w, pull fence
 - **Getting back:** pull fence, e, s, 2w, 3e, vortex
-- **Note:** Note titled 'A strange tale... (Someone, Sat May 20 16:47:58 2023): An adventurer has returned from the Realms of Chaos, with tales of a magical place where the cows and rabbits are life-threatening.
+- **Note:** Note titled 'A strange tale... (Someone, Sat May 20 16:47:58 2023): An adventurer has returned from the Realms of Chaos, with tales of a magical place where the cows and rabbits are life-threatening. Hidden ways: search brambles in the meadow with the cherry tree and a hole leads down to three tiny burrows. The barn on the farm opens with lift bar, then pull door, then barn. The barn puzzle works like the apple marble in Summerset 1.0: reposition hay and a horse steps out, beat blankets in the south part of the barn for a horse brush, then brush horse and it drops a saddle bag. The bag was empty for a player who already had the apple marble. The river crossing to the east is search reeds, then swim. The hill to the east is reached through the pasture to the northeast.
 - **Bot mobs:** Rabbit, Cow, Sheep, Duck, Duckling, Chestnut, Hainthinnang, Silfthan, Puffball, Nyreem, Centany, Hlessinen
 - **Bots:** `summerset2`
 
@@ -3002,8 +3003,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Mithrandir
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 11
 - **Getting there:** enter, 4w, e, s, w, s, 2e, 2n, e, s, enter sleigh
 - **Getting back:** back, 2n, w, s, 2w, n, e, n, 2w, 3e, vortex
+- **Note:** Pull handle at the doll machine in the first chamber and a toy teddybear drops out, once for each pull. Santa Claus drops a magical bag and his red cloak. The chocolate marble is in the Christmas tree (qdata marbles chocolate).
+- **Bot mobs:** Santa Claus's little elf, A toy soldier, Rudolph the red nosed reindeer, Santa Claus
+- **Bots:** `toyfactory`
 
 <a id="toystore"></a>
 ### Toy Store
@@ -3327,7 +3332,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Desert Tomb](#deserttomb) | 72k to 154k |  |  | deserttomb |
 | [Desert Tomb](#deserttomb2) |  |  |  |  |
 | [Devourer Cavern](#devourercavern) | 13k to 72k |  |  | devourercavern |
-| [Djinni](#djinni) | 34 to 27k |  |  |  |
+| [Djinni](#djinni) | 34 to 27k | Evil - 1 (aboleth) |  | djinni |
 | [Dragon](#dragon) | 51k to 102k |  |  |  |
 | [Dragon Isle](#dragonisle) | 184 to 996k |  |  |  |
 | [Dragon Isle](#dragonisle2) | 7k to 922k |  |  |  |
@@ -3360,7 +3365,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Gamal Island](#gamalisland) | 3k to 43k |  |  | gamalisland |
 | [Gargoyle Den](#gargoyleden) | 4k to 26k |  |  |  |
 | [Gargoyle Lair](#gargoylelair) |  |  |  |  |
-| [Garou Cave](#garoucave) | 360 to 4k |  |  |  |
+| [Garou Cave](#garoucave) | 360 to 4k | Good - 2 (shirokane, the guardian, silver wolf) |  | garoucave |
 | [Garrison](#garrison) | 73 to 9k |  |  |  |
 | [Geloe's Cottage](#geloescottage) | 73 to 9k |  |  |  |
 | [Giant Camp](#giantcamp) | 3k to 47k |  |  |  |
@@ -3427,7 +3432,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Menhirs](#menhirs) | 34 to 175 |  |  | menhirs |
 | [Mine](#mine) | 34k to 119k |  |  |  |
 | [Momentory Keep](#momentorykeep) | 73 to 7k | Good Evil |  |  |
-| [Monte's Well](#monteswell) | 24k to 27k |  |  |  |
+| [Monte's Well](#monteswell) | 24k to 27k | neutral |  | monteswell |
 | [Mordenheim's Manor](#mordenheimsmanor) | 14k to 3.1M |  |  |  |
 | [Mount Knivur](#mountknivur) | 373 to 70k |  |  | mountknivur |
 | [Mount Knivur Expansion](#mountknivurexpansion) | 32k to 126k |  |  | mountknivurexpansion |
@@ -3536,7 +3541,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Thistlebeard's Galleon](#thistlebeardsgalleon) | 3k to 15k |  |  |  |
 | [Tomb of Almoni Ploni](#tombofalmoniploni) | 2.9k to 42k |  |  |  |
 | [Tomb of King Alaren](#tombofkingalaren) | 55k to 1.6M |  |  | tombofkingalaren |
-| [Tomb of Rutha-Al](#tombofruthaal) | 8k to 438k | Good Neutral Evil |  |  |
+| [Tomb of Rutha-Al](#tombofruthaal) | 8k to 438k | Good Neutral Evil |  | tombofruthaal |
 | [Tookwich](#tookwich) | 8k to 46k |  |  |  |
 | [Tor](#tor) | 38k to 41k |  |  |  |
 | [Tower](#tower) | 9k to 81k |  |  | grandsummoner |
@@ -4513,9 +4518,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mischief and Zix
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #18 Djinni
+- **Rewards:** Tan Marble on the Deserted Isle, Stone ring and Ancient Steel Breastplate from the Aboleth. Quest - #18 Djinni
 - **Getting there:** portal, 15e, leave, 4e, 2ne, n, 2ne, 6e, se, 4e, swim in the ocean, swim, ocean
 - **Getting back:** nw, cove, beach, 4w, nw, 3w, portal
+- **Note:** The sea, the Rocky Beach, the Deserted Isle and the Undersea Cave (dive in from the rocks) are safe to walk. The key in the palm tree and a shovel get you a Tan Marble out of the sand (qdata marbles tan). Do not remove the cork from the ivory bottle unless you are doing the quest, inside it you lose nearly all your gear and your guild object. The map never walks in there by itself.
+- **Bot mobs:** A Tiburon, Aboleth
+- **Bots:** `djinni`
 
 <a id="dragon"></a>
 ### Dragon
@@ -4946,6 +4954,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 10
 - **Getting there:** portal, 15e, leave, 6e, 5n, 2ne, enter
 - **Getting back:** leave, 3e, 2s, portal
+- **Note:** Sit on the pillows in the Cave Entrance and you wake up in the caverns. Search the fur bundle in the room of purple and green pillows to wake the Silver Wolf. Shirokane guards the mirrors in the Werebeast Caern, search mirror there and sidestep mirror to get back out. Gaze at the paintings and play the flute, drums, horn or guitar for some flavor.
+- **Bot mobs:** Silver Wolf, Shirokane, the Guardian
+- **Bots:** `garoucave`
 
 <a id="garrison"></a>
 ### Garrison
@@ -5787,9 +5798,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Monte
 - **Reset:** Natural, usually 30-50 minutes
-- **Rooms:** 5
+- **Rooms:** 4
 - **Getting there:** portal, 12n, leave, 5n, 15w, nw, w, nw, w, sw, 8s, w, enter well
 - **Getting back:** Option 1 - levitate or fly, and then u, e, 8n, ne, e, se, e, se, 6e, 5n, w, portal. Option 2 - get a friend to come by the well and turn crank then e, 8n, ne, e, se, e, se, 6e, 5n, w, portal
+- **Note:** The well is in the town of Angelo, room 4724. enter well (or d) drops you through the middle of the well to the bottom, where the Well Monster (neutral) carries a Well sword. A huge bucket at the bottom can be entered, and well leaves it again. The walls are too high to climb and the rope is too wet, so the only ways up are flying (flying started before the fall still works) or a friend at the top who turns the crank. The monteswell bot skips the well for a guild with no flying.
+- **Bot mobs:** Well Monster
+- **Bots:** `monteswell`
 
 <a id="mordenheimsmanor"></a>
 ### Mordenheim's Manor
@@ -7203,13 +7217,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 8k to 438k
 
 - **Creator:** Mischief and Kintax
-- **Align:** Good Neutral Evil
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #84 Rutha-Al
-- **Rooms:** 34
+- **Rewards:** Sceptre of Might from Rutha-Al, snake fangs, ivory bars from the treasure room (a one time pickup of about 2.4k coins with it), about 1.2k coins from the treasure chest mimic. Quest - #84 Rutha-Al
+- **Rooms:** 35
 - **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 8e, s, dunes. HM Directions: portal eforest, 7e, s, 2e ...wait for ship board ship ...wait gangplank, 8e, s, dunes
 - **Getting back:** desert, 7w, n, w, board ship ...wait gangplank, 5w, nw, 3w, portal
-- **Note:** This area can be found within Taslen.
+- **Note:** In the Taslen desert, turn stone pulls you into the pyramid. It then won't turn again for about 40 minutes, on a timer of its own. Remove the grate (a second remove grate puts it back) and jump in the drain. The key in the ooze opens the wall there for a few seconds. Keep it, the stone can let you in again before the ooze is back and then it is the only way on. Every sarcophagus has a spectre in it. Pull arm on the statue by the altar and turn statue below it work the hidden stairs. The silver key in a pocket of the wardrobe opens the crypt. Do not open the chest in the treasure room, it only shocks you, and leave the sword and the polearm in the rack, they can not be dropped or sold. Before you jump in the hole, kneel to the god the plaque names once you have read the Book of the Dead, or to all five, or you land in a pit. The portal to the crypt is in one corner of the maze (two rooms past the chest, snake, dog or naga) and opens with pray, dig, spin or burrow, which differs for each player. A wrong one does nothing. Rutha-Al floods his crypt, and an electrical spell in that water also hits you and your own summons. The lever in the crypt leads back, the rope under the hole leads out.
+- **Bot mobs:** Osquip, A large treasure chest, A very, very, very big snake, Undead dog, Spirit Naga, A MASSIVE Beholder, Rutha-Al, Crystal Ooze, Spectre, Cloaker
+- **Bots:** `tombofruthaal`
 
 <a id="tookwich"></a>
 ### Tookwich
@@ -7719,7 +7734,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Collapsed Subway](#collapsedsubway) | 14k to 17k |  |  |  |
 | [Contention Training Grounds](#contentiontraininggrounds) | 14k to 23k |  |  | contention |
 | [Crashed Plane](#crashedplane) | 326 to 13k | 4 : Evil 3 : Good |  |  |
-| [Crashed Satellite](#crashedsatellite) | 2k to 2k |  |  |  |
+| [Crashed Satellite](#crashedsatellite) | 2k to 2k | Evil - 1 (man from the corporation of n.s.s) |  | crashedsatellite |
 | [CybDom Inc.](#cybdominc) | 7k to 35k |  |  |  |
 | [Cybers Insurance](#cybersinsurance) | 184 to 4k |  |  |  |
 | [D.C. Megatech](#dcmegatech) | 19 to 52k |  |  | dcmegatech, dcmegatech100, dcmegatech150, dcmegatech200, dcmegatech250, dcmegatech300, dcmegatech-all |
@@ -7770,7 +7785,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mars](#mars) | 8k to 57k |  |  |  |
 | [Mega-Tokyo](#megatokyo) | 17k to 69k |  |  | megatokyo |
 | [mega-tokyo-bike-shop](#megatokyobikeshop) | 25k to 30k |  |  |  |
-| [Mercenary Tent](#mercenarytent) | 2k to 3k |  |  |  |
+| [Mercenary Tent](#mercenarytent) | 2k to 3k | Evil - 1 (huge mercenary soldier) |  | mercenarytent |
 | [MicroTech](#microtech) | 6k to 40k |  |  |  |
 | [Midways Space Station](#midwaysspacestation) |  |  |  |  |
 | [Military Bunker](#militarybunker) | 827 to 90k | Neutral Evil |  | bunker |
@@ -7795,7 +7810,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ruined Bunker](#ruinedbunker) | 3k to 75k |  |  | ruinedbunker |
 | [Ruined Reactor](#ruinedreactor) | 7k to 10k |  |  |  |
 | [Samurai Showdown](#samuraishowdown) | 84 to 9k |  |  |  |
-| [Sandman's Oasis](#sandmansoasis) | 12k to 18k |  |  |  |
+| [Sandman's Oasis](#sandmansoasis) | 12k to 18k |  |  | sandmansoasis |
 | [Satellite Tracking Station](#satellitetrackingstation) | 329 to 64k | Good Neutral |  |  |
 | [Schroedinger's Lab](#schroedingerslab) | 43k to 45k |  |  |  |
 | [Science Wastelands](#sciencewastelands) |  |  |  |  |
@@ -7807,16 +7822,16 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Stonemaze Pass](#stonemazepass3) |  |  |  |  |
 | [Subway Sandwich Shop](#subwaysandwichshop) | 71 to 163 |  |  |  |
 | [Supply Shuttle](#supplyshuttle) | 189k to 189k |  |  |  |
-| [Swamp Lake](#swamplake) | 11k to 20k | 2 - Evil |  |  |
+| [Swamp Lake](#swamplake) | 11k to 20k | 2 - Evil |  | swamplake |
 | [Swamp Tunnel](#swamptunnel) | 4k to 5k |  |  |  |
-| [Swede Research Center](#swederesearchcenter) | 92 to 59k |  |  |  |
+| [Swede Research Center](#swederesearchcenter) | 92 to 59k | Evil - 1 (cybergenic robot) Neutral - 9 (berra svensson, a swedish scientist, big guardian dog, borje karlsson the computer scientist, gwiiis the research project, lars olsson the master scientist, old crow flying around, ...) |  | swederesearchcenter |
 | [Temple of Syrinx](#templeofsyrinx) | 502 to 39k |  |  | templeofsyrinx |
 | [The Amazon Research Center](#amazonresearchcenter) | 14k to 106k |  |  |  |
 | [The Fern Man](#fernman) | 7k to 7k |  |  |  |
 | [The Lost Submarine](#lostsubmarine) | 106k to 136k | Evil |  | lostsubmarine |
 | [The Rejected Game](#rejectedgame) | 363M to 2B | Evil |  | inductor, crack |
 | [Toxic Dump](#toxicdump) | 15k to 15k |  |  |  |
-| [Toxic Waste Dump](#toxicwastedump) | 3k to 12k |  |  |  |
+| [Toxic Waste Dump](#toxicwastedump) | 3k to 12k | Good - 1 (glowing fly) Evil - 2 (green coloured dog, monstrous rat) Neutral - 1 (slimy bug) |  | toxicwastedump |
 | [Toy Store](#toystore2) | 75 to 3k |  |  |  |
 | [UED Installation](#uedinstallation) | 180 to 3.2k |  |  | uedinstallation |
 | [Underground Bunker](#undergroundbunker) | 11k to 11k | Neutral : 1 |  |  |
@@ -8199,8 +8214,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mithrandir
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 3
 - **Getting there:** enter, u, 4n, d, 13n, 9w, buried-trailer
 - **Getting back:** trail, 9e, 13s, u, 4s, d, out
+- **Note:** One man from N.S.S. looks over the wreck in the middle of the crater. He drops nothing and carries no coins.
+- **Bot mobs:** A man from the corporation of N.S.S
+- **Bots:** `crashedsatellite`
 
 <a id="cybdominc"></a>
 ### CybDom Inc.
@@ -8840,8 +8859,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mithrandir
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 2
 - **Getting there:** enter, u, 4n, d, 18n, 12w, enter
 - **Getting back:** leave, 12e, 18s, u, 4s, d, out
+- **Note:** One mercenary guards the tent. The papers on the table (read papers) are the Alien Termination Plan B. The binoculars cannot be taken.
+- **Bot mobs:** A Huge Mercenary Soldier
+- **Bots:** `mercenarytent`
 
 <a id="microtech"></a>
 ### MicroTech
@@ -9154,8 +9177,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mithrandir
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 4
 - **Getting there:** enter, u, 4n, d, n, 4w, 3s, se
 - **Getting back:** nw, 3n, 4e, s, u, 4s, d, out
+- **Note:** Taighan the Sandman rests at the waterhole in the oasis and drops a small crystal. The lizard south of the oasis can't be caught.
+- **Bot mobs:** A Sandman riding a Furry Animal
+- **Bots:** `sandmansoasis`
 
 <a id="satellitetrackingstation"></a>
 ### Satellite Tracking Station
@@ -9301,11 +9328,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 11k to 20k
 
 - **Creator:** Mithrandir
-- **Align:** 2 - Evil
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 5
 - **Getting there:** enter, u, 3e, d, e, path, 5e, se
 - **Getting back:** nw, 5w, path, w, u, 3w, d, out
+- **Note:** Swim across the lake to the old house on the island. A crocodile swims in the lake and a strange creature (Swamp Thing) waits inside the house.
+- **Bot mobs:** A crocodile, A very strange looking creature
+- **Bots:** `swamplake`
 
 <a id="swamptunnel"></a>
 ### Swamp Tunnel
@@ -9324,8 +9353,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mithrandir
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 24
 - **Getting there:** enter, u, 3e, d, e, path, 13e, 2s, ne
 - **Getting back:** sw, 2n, 13w, path, w, u, 3w, d, out
+- **Note:** Squeeze through the damaged fence north of the bunker (s from the fence, 691). The bunker door is sealed with three boards: remove board with crowbar, three times. A crowbar drops from Dozer in Jag's Bar. Down in the tunnel, open door lets out a guard dog. Guard dogs hold you in place until they die. The red button on the control panel (push button) opens the northeast door to Gwiiis the research project. The button under the monitor plays a message about WAPA's failed experiment.
+- **Bot mobs:** An old crow flying around, An ugly looking swampfrog sits here, A small surveillance robot, A big guardian dog, Ulf Kenta the swedish scientist, Berra Svensson, a Swedish scientist, Borje Karlsson the computer scientist, Lars olsson the master scientist, A cybergenic robot, Gwiiis the research project
+- **Bots:** `swederesearchcenter`
 
 <a id="templeofsyrinx"></a>
 ### Temple of Syrinx
@@ -9411,8 +9444,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mithrandir
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 9
 - **Getting there:** enter, u, 4n, d, 5n, 4e, path
 - **Getting back:** path, 4w, 5s, u, 4s, d, out
+- **Note:** Nine rooms of trash inside the fence. The slimy bugs drop a beautiful bugshell. The iron pipe under the tires is stuck fast.
+- **Bot mobs:** Slimy Bug, A monstrous rat, Green coloured Dog, Glowing Fly
+- **Bots:** `toxicwastedump`
 
 <a id="toystore2"></a>
 ### Toy Store
@@ -9603,7 +9640,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Bodyshop](#bodyshop) | 5.4M to 5.5M | 1 : Good |  |  |
 | [Brian's House of Marvels](#brianshouseofmarvels) |  | 1 : Neutral |  |  |
 | [Bridge Club \[Telcontar\]](#bridgeclubtelcontar) |  |  |  |  |
-| [Candy Store \[Monte\]](#candystoremonte) | 188k to 197k |  |  |  |
+| [Candy Store \[Monte\]](#candystoremonte) | 188k to 197k | neutral |  |  |
 | [Cemetery](#cemetery) |  |  |  |  |
 | [Center of Town](#centeroftown2) |  |  |  |  |
 | [Central Council Chamber](#centralcouncilchamber) |  |  |  |  |
@@ -9794,8 +9831,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Monte
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 2
 - **Getting there:** n, w, 2n, nw
 - **Getting back:** se, 2s, e, s
+- **Note:** Ho-San the shopkeeper (neutral) carries one of each candy and won't let you north into the backroom until he is killed. The sign is a candy menu with nothing on it. In the backroom, search boxes gives A giant piece of candy, a small heal (it is not a marble, Peeron's Lena turns it down).
+- **Bot mobs:** Ho-San the shopkeeper
 
 <a id="cemetery"></a>
 ### Cemetery

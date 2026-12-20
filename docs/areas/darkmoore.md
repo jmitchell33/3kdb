@@ -28,8 +28,8 @@ One bot round gave 0 coins (with 7/7 fleecing) and 64 items.
 | A wild, swirling chaotic | 982 to 6,027 | 0 | 0 | 0 |  |
 | A burly dockworker | 374 to 2,958 | 0 | 0 | 0 | A large crate, A heavy pair of work gloves |
 | A peacekeeper | 1,296 to 1,968 | 0 | 0 | 0 | Leather Armour, A small, oak club, A shining, pine club, A lightly glowing, ash club, A small, ash club, A long, birch club, A light, aspen club, A jagged, cedar club, A glowing, oak club, A light, birch club, A long, ash club, A short, elm club |
+| The graveyard caretaker | 1,432 to 1,636 | 0 | 0 | 0 | A bag, A new shovel |
 | A priest | 950 to 1,581 | 0 | 0 | 0 | A multicolored robe, A staff with a strange holy symbol |
-| The graveyard caretaker | 1,432 | 0 | 0 | 0 | A bag, A new shovel |
 | A grave ghoul | 373 to 785 | 0 | 0 | 0 |  |
 | An evil-looking boggoblin | 394 to 438 | 0 | 0 | 0 | The bloated, half eaten remains of an adventurer |
 | A shape shifter | 327 to 339 | 0 | 0 | 0 | An amulet of the moon |

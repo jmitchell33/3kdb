@@ -387,6 +387,29 @@
 	};
 };
 
+#NOP -- The explorer channel (Exp) comes as a plain game line, not through MIP,;
+#NOP -- so it is put in the chat window, the chat log and Discord general here like the other channel lines.;
+#action {^%w (Exp): %*$} {
+	#var discordChannel $webhook[url][general];
+	#var chatCategory general;
+	#var mip[comm][source] {%1 (Exp)};
+	#var mip[comm][data] {%2};
+	#format {datestamp} {%t} {%Y-%m-%d.log};
+	#format {timestamp} {%t} {<108>[<268>%H<108>:<268>%M<108>]<088> };
+	#line log {$chatlogDir/$datestamp} {$timestamp\};
+	#line log {$chatlogDir/$datestamp} {<178>%1 (Exp):<099> %2};
+	.sound chat;
+	.chatOutgoing {%1};
+	_mip_chat_sender_blacklisted;
+	#if {$_mip_blacklist_hit == 1} {
+		#var discordText ${mip[comm][source]}: ${mip[comm][data]};
+		#if {$discordPost && !$mipgag} {postDiscord ${discordText}};
+	} {
+		update_chat {<178>%1 (Exp):<099> %2};
+	};
+	#var chat[outgoing] 0;
+} {2};
+
 #NOP ***** 2 Way Communication (Tell/Emote) *****;
 
 #NOP -- This toggle will allow you to log just tells or emotes + tells;
