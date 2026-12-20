@@ -15,6 +15,9 @@ LISTS = {"area": ("gags_area.tin", "Area"), "guild": ("gags_combat_guild.tin", "
 READ = re.compile(r"^\s*#read\s+(\S+?);?\s*$", re.I)
 KEEP = re.compile(r"^\s*(#gag\s*\{.*\}\s*;|#nop\s*--\s*.+;)\s*$", re.I)
 
+# A long message that wraps: an #action on its own line that gags the line it matched first thing
+WRAP = re.compile(r"^\s*#action\s*(\{.*\})\s*\n\s*\{\s*\n\s*#line gag;", re.I | re.M)
+
 
 def build(folder, title):
     """Return the text of one big list."""
@@ -28,6 +31,7 @@ def build(folder, title):
             continue
         out.append("")
         text = (ROOT / found.group(1)).read_text()
+        text = WRAP.sub(r"#gag \1;", text)
         out += [row.strip() for row in text.splitlines() if KEEP.match(row)]
     return "\n".join(out) + "\n"
 
