@@ -11,6 +11,7 @@
 #NOP -- Each weapon it strips is noted by the unwield action in common/eq/general.tin, and when it evaporates each one is wielded again.;
 #var dt_cheese 0;
 #var dt_sauce 0;
+#var dt_guac 0;
 #action {^The melting cheese sizzles on your flesh and makes your fingers sticky} {
     #var dt_cheese 1;
 } {2};
@@ -42,11 +43,14 @@
         .rewield;
         #return;
     };
-    #if {&{eq_data}} {
+    #if {&{eq_data[]} > 0} {
         #list eq_data indexate long;
     };
     #foreach {*dt_unwielded[]} {dt_w} {
-        #list eq_data find {$dt_w} dt_ix;
+        #var dt_ix 0;
+        #if {&{eq_data[]} > 0} {
+            #list eq_data find {$dt_w} dt_ix;
+        };
         #if {$dt_ix > 0} {
             #var dt_wid {$eq_data[$dt_ix][alias]};
         };
@@ -58,21 +62,43 @@
     #unvar dt_unwielded;
 };
 
-#NOP -- Guacamole on you makes your armour slip off until it oozes away, then you wear it all again.;
-#action {^The taco squirts guacamole all over you, coating you with a slick} {
-    #var dt_guac 1;
-} {2};
-#NOP -- Frozen by the cold guacamole your armour falls off at once, so wear it all again right away.;
-#action {^You FREEZE from the cold guacamole coating you} {
-    #var dt_guac 1;
-    #if {!$idle_flag} {
-        wear all;
+#NOP -- Guacamole on you makes your armour slip off, and nothing can be put on until it oozes away.;
+#NOP -- The pieces it takes off are noted and worn again first. A plain wear all starts with whatever comes first in the bags.;
+#alias {.dt_guac_on} {
+    #if {$dt_guac} {
+        #return;
     };
+    #var dt_guac 1;
+    #undelay {dt_worn};
+    #class {dt_strip} {kill};
+    #class {dt_strip} {open};
+    #action {You remove your %%1.$} {
+        #list dt_stripped add {%%1};
+    } {6};
+    #NOP -- The coating that just went was on someone else, so wait for your own.;
+    #action {^You're too slippery to put anything on!$} {
+        #undelay {dt_worn};
+        #var dt_guac 1;
+    } {2};
+    #class {dt_strip} {close};
+};
+#action {^The taco squirts guacamole all over you, coating you with a slick} {
+    .dt_guac_on;
+} {2};
+#action {^You FREEZE from the cold guacamole coating you} {
+    .dt_guac_on;
 } {2};
 #action {^The guacamole coating %w finally oozes off.$} {
     #if {$dt_guac && !$idle_flag} {
         #var dt_guac 0;
+        #foreach {$dt_stripped[%*]} {dt_w} {
+            wear $dt_w;
+        };
         wear all;
+        #delay {dt_worn} {
+            #class {dt_strip} {kill};
+            #unvar dt_stripped;
+        } {3};
     };
 } {2};
 

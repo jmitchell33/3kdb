@@ -19,4 +19,5 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
+| A Strange Goat | 33,362 | 0 | 0 | 1 |  |
 | A Small Sheep | 2,723 to 4,136 | 0 | 0 | 0 |  |

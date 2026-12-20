@@ -5,6 +5,7 @@
 - **Creator:** Mithrandir
 - **Align:** 2 - Evil
 - **Rooms:** 5
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 5e, se
 - **Getting back:** nw, 5w, path, w, u, 3w, d, out
 

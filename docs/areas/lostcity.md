@@ -6,6 +6,7 @@
 - **Align:** 4 - Good 10 - Neutral 13 - Evil
 - **Rewards:** Stat Boost item Coins - about 414 from 14 kills (5/5 fleecing) Items - Black Belt (Gangmember, Lee), Spiked Pipe (Gangmember), Belt of Wisdom (Sung)
 - **Rooms:** 46
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, n, 3w, 5n, w, 12n, ne
 - **Getting back:** sw, 9e, 17s, u, 4s, d, out
 - **Note:** The enemies in this area roam, even while you're fighting them (which can make combat a bit tricky), and they also may steal your items. In Zed's room, you can find: Cleaning List: J. Binter. Fred Melamud. Eddie Vogle. The rest looks unintelligible. Information missing or incorrect for this area?

@@ -3,6 +3,7 @@
 **Chaos**, mob class 44 to 51M
 
 - **Creator:** Lime
+- **Align:** Evil - 1 (lettuce)
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
 - **Hit around:** Yes (Hot Sauce, Works, and DEATH Taco hits around)
 - **Timer:** 8 hours
@@ -15,3 +16,18 @@
 - **Bots:** deathtaco
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Packet of Hot Sauce | 4,884,107 | 0 | 0 | 6 |  |
+| Smelly Sour Cream | 3,849,923 to 3,903,054 | 0 | 0 | 6 |  |
+| Gigantic Guacamole | 3,719,009 to 3,729,869 | 0 | 0 | 5 |  |
+| Grated Cheese | 1,741,505 to 1,855,488 | 0 | 0 | 5 |  |
+| Menacing Mystery Meat | 1,647,393 to 1,689,276 | 0 | 0 | 4 |  |
+| Soggy Diced Tomatoes | 1,247,977 to 1,305,919 | 0 | 0 | 5 |  |
+| Crispy Taco Shell | 1,018,902 to 1,073,222 | 0 | 0 | 4 |  |
+| Shredded Lettuce | 789,267 to 835,735 | 0 | 0 | 3 |  |

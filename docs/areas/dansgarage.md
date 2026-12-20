@@ -6,6 +6,7 @@
 - **Align:** 1 : Neutral
 - **Rewards:** Coins only so far: 60 to 180 a kill, the most from Dan the Man
 - **Rooms:** 6
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, n, 2w, ne
 - **Getting back:** sw, 2e, s, u, 4s, d, out
 - **Note:** Open door to enter the garage. Bunj the Road Warrior keeps you out of the back room until he is killed. Dan the Man and Lisa attack on sight.

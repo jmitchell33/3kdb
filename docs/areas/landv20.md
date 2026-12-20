@@ -5,6 +5,7 @@
 - **Creator:** Tiro
 - **Rewards:** Drops seen: Unfettered Staff (augmented) (enchanted) from Binas, The Unfettered One, Translucent Cloak (augmented) and Translucent Armor (augmented) and Translucent Bracelet (augmented) from Westron Wind, Translucent Boots (augmented) from Eastron Wind, Translucent Amulet (augmented) from Southron Wind, A Sheet of Music from Vortex of Dread, Stonedown Staff (augmented) (enchanted) from Trell
 - **Rooms:** 28
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, 4n, break arch, say land2
 - **Getting back:** portal, 4s, 2w, 2n, 3w, vortex
 - **Note:** Say land2 at the arch for this version, land for the first one

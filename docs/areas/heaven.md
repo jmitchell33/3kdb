@@ -5,6 +5,7 @@
 - **Creator:** Polanna
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 66
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 5n, 7e, 10n, enter, u, s, closet, u, out, 2w, s, portal, pray
 - **Getting back:** out, sin, s, 12w, portal
 - **Note:** 'mount pegasus' (or 'ride pegasus' if you have a guild-side 'mount' command) to gain access to the upper level. Warning: once you 'mount pegasus' and you're on the "upper level" of Heaven, you will consistently fall through the clouds if you're carrying a significant amount of weight/items.

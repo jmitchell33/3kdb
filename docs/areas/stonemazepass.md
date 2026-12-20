@@ -6,6 +6,7 @@
 - **Align:** Neutral
 - **Rewards:** Drops seen: Elysian effervescence - maintenance from Spectral Guardian, Ephemeral echoes elixir - lore from Quartz Specter, Earthbound elixir - shield block from Gargoyle Sentinel, Celestial spark serum - critical hit from Lurking Boulderfiend, Venomous serpent serum - penetration from Obsidian Serpent
 - **Rooms:** 25
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2w, 3s, grasp stick
 - **Getting back:** leave, 3n, 2e
 - **Note:** Write-up kindly provided by Guru, added to by Kirwan: Stonemaze Pass (arealist stonemaze) is an earthy, crystalline, partially subterranean area that is accessible from all three realms. Once there the tranquility will only be broken by a series of local denizens that frequently roam around.

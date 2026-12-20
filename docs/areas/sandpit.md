@@ -4,6 +4,7 @@
 
 - **Creator:** Loomer
 - **Rooms:** 2
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 13w, 2s, d
 - **Getting back:** u, 5e, s, portal
 - **Rewards:** 225 coins (with 7/7 fleecing) and A hook and chain (mace, 33 edged, level 17) from Ganeshan

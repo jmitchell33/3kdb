@@ -5,6 +5,7 @@
 - **Creator:** Jux
 - **Rewards:** Cloak from Karak Coins - none, the mobs carry no gold Items - Cloak (Karak)
 - **Rooms:** 1
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 14e, 2n, enter
 - **Getting back:** leave, 3n, 3w, portal
 - **Note:** One room with Karak, an old man (caster, crushing melee). Smell rust here goes down to the Haywood Annex (go haywood3).

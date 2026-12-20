@@ -4,6 +4,7 @@
 
 - **Creator:** Jaxom
 - **Rooms:** 22
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'An Illuminati Pyramid' - enter pyramid
 - **Getting back:** out - you'll be dropped off somewhere randomly inside Chaos
 - **Rewards:** Heavy Automatic Machine Gun (illuminated), Sniper Rifle (illuminated), Turquoise ring, Illuminati Conspiracy Theory Coins - about 5,240 from 16 kills (5/5 fleecing)

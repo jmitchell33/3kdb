@@ -5,6 +5,7 @@
 - **Creator:** Bran
 - **Rewards:** Drops seen: A jaguar pelt from Black panther hunting in the dark, A jaguarundi pelt from Dark jaguarundi hunting in the dark, A huge shrubbery and A park bench from Osyluth, Fern tendril and A stone pillar and A sundial from A tropical fern, Myril Cloak from Black Abishai
 - **Rooms:** 319
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 9nw, w
 - **Getting back:** e, n, w, portal
 - **Note:** While exploring the area, a Myril Aura (an other item) was found when the Osyluth was killed \[class 21k\]. This item provides an Indefinite +3 Dexterity when the item is worn.

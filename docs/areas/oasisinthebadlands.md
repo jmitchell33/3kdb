@@ -4,6 +4,7 @@
 
 - **Creator:** Lipscom
 - **Rooms:** 59
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 9n, 8e, se
 - **Getting back:** nw, 8w, 9s, u, 4s, d, out
 - **Rewards:** About 2.2k coins for a full clear with 7/7 fleecing (Lieutenant Briggs 360, the Sludge 312, bandits 60 to 150 each), rifle ammo, Borderguard Specials and large hunting knives from the bandits, an enchanted plasma gun from Briggs, radioactive sludge from the Sludge. Quest: Nuke

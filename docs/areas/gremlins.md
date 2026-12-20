@@ -5,6 +5,7 @@
 - **Creator:** Joker
 - **Rewards:** About 700 coins a run, A Wiltshire Kitchen Knife (engremlined) from the kitchen gremlin
 - **Rooms:** 14
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, w, s, w
 - **Getting back:** e, n, e, vortex
 - **Note:** A house full of gremlins. Most attack on sight. The attic is up from the upstairs hallway through a trapdoor (pull trapdoor, u), the hallway does not list it. The stairs go both ways with the word stairs.

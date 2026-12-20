@@ -20,8 +20,8 @@ One bot round gave 21,600 coins (with 7/7 fleecing) and 36 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Deuces Wild Captain | 53,519 | 1,200 | 1,200 | 1 | Tobergo(TM) "No Sweat" Jersey, Tobergo(TM) On-the-Go Cleats |
-| Skittlebrau Captain | 49,586 | 1,200 | 1,200 | 1 | Tobergo(TM) "No Sweat" Jersey, Tobergo(TM) On-the-Go Cleats |
-| Skittlebrau Player | 38,144 to 42,200 | 1,200 | 1,200 | 2 | Tobergo(TM) "No Sweat" Jersey, Tobergo(TM) On-the-Go Cleats, Game Disc |
-| A spectator (drunk) | 41,842 to 42,196 | 1,200 | 1,200 | 1 | Bottle of Tobergo(TM) Pale Lager |
+| Deuces Wild Captain | 52,141 to 53,519 | 1,200 | 1,200 | 1 | Tobergo(TM) "No Sweat" Jersey, Tobergo(TM) On-the-Go Cleats |
+| Skittlebrau Captain | 47,846 to 49,586 | 1,200 | 1,200 | 1 | Tobergo(TM) "No Sweat" Jersey, Tobergo(TM) On-the-Go Cleats |
+| A spectator (drunk) | 41,842 to 42,489 | 1,200 | 1,200 | 1 | Bottle of Tobergo(TM) Pale Lager |
+| Skittlebrau Player | 37,884 to 42,200 | 1,200 | 1,200 | 2 | Tobergo(TM) "No Sweat" Jersey, Tobergo(TM) On-the-Go Cleats, Game Disc |
 | Deuces Wild Player | 27,264 to 29,681 | 1,200 | 1,200 | 1 | Tobergo(TM) "No Sweat" Jersey, Tobergo(TM) On-the-Go Cleats |

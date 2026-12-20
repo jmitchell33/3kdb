@@ -5,6 +5,7 @@
 - **Creator:** Ink
 - **Rewards:** Drops seen: Poison tipped spear from Champion of the western hill, Wooden shield and Iron axe from A supreme combatant, Wooden club from A powerful fighter, Iron sword from A warrior in training
 - **Rooms:** 112
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 5n, 15w, nw, w, nw, w, sw, s, clear log, nw, n, nw, clear path, 2w, sw, 2w, sw, 2w
 - **Getting back:** 2e, ne, 2e, ne, 2e, se, s, se, n, ne, e, se, e, se, 15e, 5s, enter, 12s, portal
 - **Note:** Logs and brush block the path on the way, clear log and clear path open it

@@ -5,6 +5,7 @@
 - **Creator:** Nanook
 - **Rewards:** Drops seen: Golden Platemail and Double Attacker Blade (enchanted) and A Black Cape from Duke of Vampires, a chalky white shield and a bone sword from A rotting corpse, A suit of battered chainmail from a vampire soldier, An Anti-Vampire Flail (enchanted) from A Ghoul Militia, A Ragged Cloak from A ghoul
 - **Rooms:** 116
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 2nw, d
 - **Getting back:** u, e, 4s, 3w, 11s, enter, 12s, portal
 - **Note:** A dwarven statue in an archway blocks the way down

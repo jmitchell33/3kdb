@@ -16,25 +16,25 @@
 
 ## Counted kills
 
-One bot round gave 4,502 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 7,103 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Giant Mack Truck | 12,176 to 12,520 | 720 | 720 | 0 |  |
-| Porsche 944 turbo, driven by a psychotic maniac | 8,526 to 8,730 | 240 | 240 | 0 |  |
-| A BMW Poleis | 1,600 to 1,750 | 72 | 72 | 0 |  |
-| A Volkswagon Emperor | 1,629 to 1,723 | 63 | 84 | 0 |  |
-| A typical fat driver | 1,031 to 1,717 | 14 | 48 | 0 |  |
-| A typical teenage driver | 997 to 1,717 | 18 | 36 | 0 |  |
-| A typical male driver | 998 to 1,717 | 0 | 0 | 0 |  |
-| Truck driver | 1,624 to 1,717 | 0 | 0 | 0 |  |
-| An Aztech Uno | 1,631 to 1,688 | 40 | 60 | 0 |  |
-| A typical commuter | 1,001 to 1,657 | 0 | 0 | 0 |  |
-| A rich bastard driver | 997 to 1,624 | 0 | 0 | 0 |  |
-| A typical female driver | 998 to 1,568 | 21 | 84 | 0 |  |
-| Ares Roadster, trying to kill you | 198 to 215 | 34 | 48 | 0 |  |
-| A 1973 Plymouth Duster, back from the dead | 198 to 214 | 72 | 72 | 0 |  |
-| Toyota-Chrysler Jackrabbit 2050, driven by your Dean of Students | 104 to 105 | 18 | 36 | 0 |  |
+| Giant Mack Truck | 11,929 to 12,920 | 273 | 720 | 0 |  |
+| Porsche 944 turbo, driven by a psychotic maniac | 8,220 to 8,730 | 180 | 240 | 0 |  |
+| A BMW Poleis | 1,573 to 1,750 | 57 | 72 | 0 |  |
+| A Volkswagon Emperor | 1,574 to 1,750 | 56 | 84 | 0 |  |
+| A typical fat driver | 1,000 to 1,717 | 18 | 48 | 0 |  |
+| A typical teenage driver | 997 to 1,717 | 13 | 36 | 0 |  |
+| A typical male driver | 998 to 1,717 | 15 | 72 | 0 |  |
+| Truck driver | 998 to 1,717 | 480 | 720 | 0 |  |
+| A rich bastard driver | 997 to 1,714 | 6 | 28 | 0 | coins (300) |
+| An Aztech Uno | 1,599 to 1,688 | 27 | 60 | 0 |  |
+| A typical commuter | 1,001 to 1,659 | 10 | 72 | 0 |  |
+| A typical female driver | 998 to 1,659 | 28 | 84 | 0 |  |
+| Ares Roadster, trying to kill you | 198 to 215 | 30 | 48 | 0 |  |
+| A 1973 Plymouth Duster, back from the dead | 198 to 214 | 62 | 72 | 0 |  |
+| Toyota-Chrysler Jackrabbit 2050, driven by your Dean of Students | 104 to 105 | 20 | 36 | 0 |  |
 | Mitsubishi Nightliner driven by a couple of five-year-olds | 104 to 105 | 0 | 0 | 0 |  |
 | A five-year-old delinquent | 92 | 0 | 0 | 0 |  |
-| A vile scum of a politician | 79 | 0 | 0 | 0 |  |
+| A vile scum of a politician | 79 | 60 | 240 | 0 |  |

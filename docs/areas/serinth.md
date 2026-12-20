@@ -6,6 +6,7 @@
 - **Align:** Evil - 1 (skeletal warrior)
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl
 - **Rooms:** 32
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, charter serinth
 - **Getting back:** board ferry, w, 8n, 7e, portal
 - **Bots:** `serinth`

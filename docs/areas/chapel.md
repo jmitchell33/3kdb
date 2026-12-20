@@ -3,6 +3,7 @@
 **Fantasy**, mob class 60k to 426k
 
 - **Creator:** Crossbone
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 10n, 10w, nw, ne, 2w
 - **Getting back:** 2e, sw, se, portal
 - **Rewards:** Items - Longbow and a leather thigh quiver with arrows (Brigand Scout)

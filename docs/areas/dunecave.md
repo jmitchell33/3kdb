@@ -4,6 +4,7 @@
 
 - **Creator:** Lockheed
 - **Rooms:** 8
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 3e, 6n, w, cavern
 - **Getting back:** desert, e, 6s, 3w, board ship ...wait gangplank, 5w, nw, 3w, portal
 - **Rewards:** A fire ring from the Cave Beast, an enchanted ice dagger from Theresa. No coins

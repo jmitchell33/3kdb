@@ -896,9 +896,86 @@
     #if {"$dungeonInfo[%1][note]" != ""} {
         #echo {  <ceb>note  <def>$dungeonInfo[%1][note]<088>};
     };
+    #local ddHeadKey {$dungeonInfo[%1][key]};
+    #if {"$ddAreaKey[$ddHeadKey]" != ""} {
+        #echo {  <ceb>area  <def>directions, mobs, coins and notes: <fff>adata $ddAreaKey[$ddHeadKey]<088>};
+    };
     .dd_rule;
 } {2};
 
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -------------------------- Link with adata ------------------------------;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- The adata key of each dungeon here. A new dungeon gets a line too, so both cards point at each other.;
+#var {ddAreaKey}
+{
+    {aegis}{aegisglobal}
+    {alphabet}{alphabetland}
+    {android}{androidshowroom}
+    {banshee}{bansheeslair}
+    {carebears}{carebears}
+    {carnegie}{carnegiehall20}
+    {zodiacs}{celestialzodiacs}
+    {chess}{chessboard}
+    {deathtaco}{deathtaco}
+    {halo}{halo}
+    {hotel}{hoteltransylvania}
+    {kayos}{kayoswars}
+    {mahjongg}{mahjongg}
+    {plinths}{marbleplinths}
+    {puppymill}{puppymill}
+    {sectionz}{sectionz}
+    {smurfland}{smurfland}
+    {terras}{terrasterrifictreehouse}
+    {zelligar}{zelligarscastle}
+    {bombfreaks}{bombfreaksabbey}
+    {fachan}{fachanvillage}
+    {rimalkins}{rimalkincave20}
+    {icepeople}{landoftheicepeople}
+    {knightarena}{orderofthelostknightsknighttrainingarena}
+    {treeoflife}{treeoflife20}
+    {summerset}{summersetwarrens20}
+    {anchorman}{anchorman}
+};
+
+#NOP -- .dd_link <adata area key>: the ddata row on an area card. Shows the class at the scaler you are set to.;
+#alias .dd_link {
+    #var ddLinkKey {};
+    #foreach {*ddAreaKey[]} {ddK} {
+        #if {"$ddAreaKey[$ddK]" == "%1"} {#var ddLinkKey {$ddK}};
+    };
+    #if {"$ddLinkKey" == ""} {
+        #return;
+    };
+    #var ddIx 0;
+    #loop 1 &dungeonInfo[] {ddI} {
+        #if {"$dungeonInfo[$ddI][key]" == "$ddLinkKey"} {#var ddIx {$ddI}};
+    };
+    #if {!$ddIx} {
+        #return;
+    };
+    #if {!$dungeonInfo[$ddIx][scaling]} {
+        .ad_row {ddata} {The scaler does not change the mobs here, see ddata $ddLinkKey};
+        #return;
+    };
+    #var ddMine 0;
+    #if {&{currentScaler} && "$currentScaler" == "{[0-9]+}"} {
+        #var ddMine {$currentScaler};
+    };
+    #var ddBest 0;
+    #loop 1 &dungeonScaler[] {ddJ} {
+        #if {"$dungeonScaler[$ddJ][key]" == "$ddLinkKey" && "$dungeonScaler[$ddJ][cls]" != ""} {
+            #if {$dungeonScaler[$ddJ][scn] <= $ddMine} {#var ddBest {$ddJ}};
+        };
+    };
+    #if {$ddBest} {
+        .ad_row {ddata} {You are set to scaler $ddMine: mobs about $dungeonScaler[$ddBest][cls] (from scaler $dungeonScaler[$ddBest][sc]). Every scaler: ddata $ddLinkKey};
+    } {
+        .ad_row {ddata} {The mobs scale, see ddata $ddLinkKey for the class at each scaler};
+    };
+} {2};
 
 #NOP ---------------------------------------------------------------------------;
 #NOP -------------------------- Reports -------------------------------------;

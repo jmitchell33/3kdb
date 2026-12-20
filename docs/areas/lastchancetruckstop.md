@@ -5,6 +5,7 @@
 - **Creator:** Jeffo
 - **Align:** 3 : Evil 1 : Neutral 1 : Good
 - **Rooms:** 5
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 5n, 7w, road
 - **Getting back:** road, 7e, 5s, u, 4s, d, out
 - **Rewards:** Submachine Gun (enhanced), Body Armour and high capacity ammo clips (guards), Modified Body Armour (bar guard), Greasy Wrench (mechanic), homemade flamethrower (enhanced) and steel fuel pod (attendant) Coins - none, the mobs carry no gold

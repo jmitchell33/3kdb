@@ -4,6 +4,7 @@
 
 - **Creator:** It
 - **Rooms:** 13
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, e, carve pumpkin
 - **Getting back:** s, vortex
 - **Rewards:** Staff of Smiting (pulsating) from the safe Coins - none, the mobs carry no gold

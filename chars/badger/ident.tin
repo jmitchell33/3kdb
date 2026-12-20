@@ -487,7 +487,8 @@
                     #var bid_target {&2};
                 };
                 #var ix_src {$bid_todo[$bid[i]][name]};
-                .ix_examine {$bid_target} {.bid_ident_next};
+                #var bid[ew_then] {.bid_ident_next};
+                .ix_examine {$bid_target} {.bid_exam_words {$bid_todo[$bid[i]][name]}};
                 #return;
             };
         };
@@ -539,10 +540,74 @@
     #if {!$ix_saved && "$bid[ex_try]" == "target"} {
         #var bid[ex_try] fallback;
         #var ix_src {$bid_exam[$bid[ex]][name]};
-        .ix_examine {$bid_exam[$bid[ex]][fallback]} {.bid_exam_after};
+        #var bid[ew_then] {.bid_exam_next};
+        .ix_examine {$bid_exam[$bid[ex]][fallback]} {.bid_exam_words {$bid_exam[$bid[ex]][name]}};
         #return;
     };
     .bid_exam_next;
+};
+
+#NOP -- .bid_exam_words <name>: the examine before this one found nothing, so the single words of the name are tried, the last one first.;
+#NOP -- The game only knows a pair of boots as boots, and a flashlight. with a dot at the end as flashlight.;
+#NOP -- A word can belong to another item you carry. That answer is saved under its own name, and the next word is tried.;
+#NOP -- bid[ew_then] runs when the item was found or no word is left.;
+#alias {.bid_exam_words} {
+    #var bid[ew_name] {%1};
+    #if {$ix_saved} {
+        $bid[ew_then];
+        #return;
+    };
+    #format bid_ew_text {%l} {%1};
+    #replace bid_ew_text {{[^a-z0-9 -]}} {};
+    #replace bid_ew_text {{ +}} {;};
+    #list bid_ew create {$bid_ew_text};
+    #var bid[ew_i] {&bid_ew[]};
+    .bid_exam_word;
+};
+
+#alias {.bid_exam_word} {
+    #if {"$bid[state]" == "idle"} {
+        #return;
+    };
+    #var bid_ew_w {};
+    #while {$bid[ew_i] > 0 && "$bid_ew_w" == ""} {
+        #var bid_ew_w {$bid_ew[$bid[ew_i]]};
+        #format bid_ew_len {%L} {$bid_ew_w};
+        #if {$bid_ew_len < 3 || "$bid_ew_w" == "{the|and|with|from|for|pair|some}"} {
+            #var bid_ew_w {};
+        };
+        #math bid[ew_i] {$bid[ew_i] - 1};
+    };
+    #if {"$bid_ew_w" == ""} {
+        $bid[ew_then];
+        #return;
+    };
+    #var ix_src {};
+    .ix_examine {$bid_ew_w} {.bid_exam_word_after};
+};
+
+#alias {.bid_exam_word_after} {
+    #if {"$bid[state]" == "idle"} {
+        #return;
+    };
+    #var bid_ew_hit 0;
+    #if {$ix_saved} {
+        .ix_key {$ix_name};
+        #var bid_ew_got {$ixKey};
+        .ix_key {$bid[ew_name]};
+        #if {"$bid_ew_got" == "%*$ixKey%*"} {
+            #var bid_ew_hit 1;
+            #class {idata_learned} {open};
+            #var {ixDone_$ixKey} {1};
+            #class {idata_learned} {close};
+            .ix_save_soon;
+        };
+    };
+    #if {$bid_ew_hit} {
+        $bid[ew_then];
+    } {
+        .bid_exam_word;
+    };
 };
 
 #NOP -- .bid_dispose_cursed <alias>: dispose of what identify said was cursed (the mage box won't take it), last;

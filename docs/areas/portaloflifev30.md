@@ -5,6 +5,7 @@
 - **Creator:** Keeble
 - **Rewards:** Drops seen: Giant wolf claws from Rabid Wolf, Sylvan Sword (jagged) and Baby Dragon Talons (venomous) and Stag Antlers (22 point) from Sylvan Elf
 - **Rooms:** 309
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 4e, ne, 3e, climb right tree
 - **Getting back:** portal, 3w, sw, 4w, enter, 15w, portal
 - **Note:** The right tree leads here, the left tree to Portal of Life v2.0

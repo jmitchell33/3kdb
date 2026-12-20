@@ -4,6 +4,7 @@
 
 - **Creator:** Tuesdai
 - **Rooms:** 26
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4s, w
 - **Getting back:** out, 4n, vortex
 

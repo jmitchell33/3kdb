@@ -4,6 +4,7 @@
 
 - **Creator:** Koronin
 - **Rooms:** 30
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4e
 - **Getting back:** 4w, vortex
 - **Rewards:** Quest - #1 Marbles, coins, Biker gloves, boots, hat, jacket and sunglasses, Dozer's Crowbar, Amber ring, a set of keys, D'jeep lighter, switchblade, pool cue, metallic bowl, vial of weed Items - A set of keys (Jag), A D'jeep lighter (Richie the Stoned Biker), A vial of weed (Sharon the Stoned Hussie), A pair of Biker sunglasses (Clarissa the Dancing Hussie), A small metallic bowl (Tony the Pot Dealer), Biker hat (Tony the Pot Dealer), An eight inch switchblade (Russel the Skinhead Biker), A wooden pool cue (Larry the Drunk Biker), Biker boots (Larry the Drunk Biker), Biker jacket (Owen the Redneck Biker)

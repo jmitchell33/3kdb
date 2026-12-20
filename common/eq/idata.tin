@@ -368,9 +368,6 @@
     .id_rule_wide;
     #var idShown 0;
     #loop {&idKRows[]} {1} {idI} {
-        #if {$idShown >= 60} {
-            #break;
-        };
         #regex {$idKRows[$idI]} {^1{[0-9]+}~{[^~]*}~{[^~]*}~{.*}$} {
             #var idKClass {&1};
             #var idKMob {&2};
@@ -389,11 +386,7 @@
         #echo {$idOut};
     };
     .id_rule_wide;
-    #if {&idKRows[] > 60} {
-        #echo {<ccf>  The 60 from the biggest mobs, out of &idKRows[] drops. A bigger class or an area name narrows it.<088>};
-    } {
-        #echo {<ccf>  &idKRows[] drops.<088>};
-    };
+    #echo {<ccf>  &idKRows[] drops.<088>};
     #var idKRows {};
     .id_foot;
 } {2};
@@ -474,22 +467,17 @@
     #echo {$idOut};
     .id_rule_wide;
     #var idShown 0;
-    #foreach {$idHits[%*]} {idK} {
+    #NOP -- One at a time by number, the whole list at once could be too big to copy.;
+    #loop {1} {&idHits[]} {idI} {
         #math idShown {$idShown + 1};
-        #if {$idShown > 60} {
-            #break;
-        };
+        #var idK {$idHits[$idI]};
         .id_get {$idK};
         .id_power;
         #format {idOut} {  <fff>%-4s<cff>%-44.44s <eaf>%-11.11s <fff>%+7s  <ccc>%-.29s<088>} {$idShown} {$idCur[name]} {$idCur[slot]} {$idPower} {$idCur[area]};
         #echo {$idOut};
     };
     .id_rule_wide;
-    #if {&idHits[] > 60} {
-        #echo {<ccf>  60 of &idHits[] items shown, add a word to narrow it (idata %1 <word>).<088>};
-    } {
-        #echo {<ccf>  &idHits[] items.<088>};
-    };
+    #echo {<ccf>  &idHits[] items.<088>};
     .id_foot;
 } {2};
 

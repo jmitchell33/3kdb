@@ -4,6 +4,7 @@
 
 - **Creator:** Ulme
 - **Rewards:** Skillquest - #19 The Shattered Mirror
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** 4s, u, n, enter mirror 4
 - **Getting back:** return, s, d, 4n
 

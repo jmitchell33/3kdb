@@ -3,6 +3,7 @@
 **Science**, mob class 276 to 3428
 
 - **Creator:** Dayln
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 17e, 6n, enter
 - **Getting back:** leave, 6s, 17w, 15s, path, w, u, 3w, d, out
 - **Rewards:** Coins - none, the mobs carry no gold
@@ -18,5 +19,6 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Polar Bear | 3,257 to 3,419 | 0 | 0 | 0 |  |
-| Timber Wolf | 263 to 277 | 0 | 0 | 0 |  |
+| Polar Bear | 3,073 to 3,419 | 0 | 0 | 0 |  |
+| A Global Merc Private (Recruit) | 431 to 824 | 0 | 0 | 0 |  |
+| Timber Wolf | 262 to 277 | 0 | 0 | 0 |  |

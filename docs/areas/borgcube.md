@@ -4,6 +4,7 @@
 
 - **Creator:** Cirrus
 - **Rewards:** Coins - none Items - A Square
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, n, e, enter pod
 - **Getting back:** portal, w, s, 2u, 4e, board shuttle ...wait exit, 2d, out
 - **Bot mobs:** Small Borg, Strange Borg

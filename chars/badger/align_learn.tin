@@ -84,6 +84,47 @@
     #class {mob_align_data} {write} {logs/$user/mob_align.tin};
 } {2};
 
+#NOP -- .align_try: a bot starts and nobody knows the side of its mobs. Only the protection that matches a mob can prove its side,;
+#NOP -- so each run of that bot uses the other one than the run before. alignTried remembers the last side per bot.;
+#NOP -- Nothing is switched for an area known as neutral or mixed, for the big bosses (badger_epower_bots), or with btoggle aligntry off.;
+#NOP -- An area with one side proven by a few mobs is a known side, and .mage_align_auto picks for it.;
+#if {!&{align_try}} {
+    #var align_try 1;
+};
+#alias {.align_try} {
+    #if {"$align_try" != "1" || "$bot[alias]" == "" || "$toggles[maint_align]" == "0" || "$maint_active" != "1"} {
+        #return;
+    };
+    #if {"$maint_sel[pfe]" != "1" && "$maint_sel[pfg]" != "1"} {
+        #return;
+    };
+    #if {"$bot[alias]" == "{$badger_epower_bots}"} {
+        #return;
+    };
+    #var mob_align_text {};
+    .mob_align_bot;
+    #if {"$mob_align" != "" || "$mob_align_text" != ""} {
+        #return;
+    };
+    #var align_side {evil};
+    #if {"$alignTried[$bot[alias]]" == "evil"} {
+        #var align_side {good};
+    };
+    #class {mob_align_data} {open};
+    #var {alignTried[$bot[alias]]} {$align_side};
+    #class {mob_align_data} {close};
+    #delay {mob_align_save} {.mob_align_save} {$mob_align_cfg[save_secs]};
+    #var align_pick {pfe};
+    #if {"$align_side" == "good"} {
+        #var align_pick {pfg};
+    };
+    #if {"$maint_sel[$align_pick]" == "1"} {
+        #return;
+    };
+    #echo {<dea>  Side of the $bot[alias] mobs not known yet, trying protection from $align_side.<088>};
+    _align_swap $align_side prots;
+} {2};
+
 #class {align_learn} {close};
 
 #NOP -- Load what was learned once. A reread of this file keeps what is in memory.;

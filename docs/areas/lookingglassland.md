@@ -4,6 +4,7 @@
 
 - **Creator:** Lime
 - **Rooms:** 30
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 4s, touch card, nw, w, touch mirror
 - **Getting back:** 2nw, n, ne, e, sit bench, 4n, 3w, vortex
 - **Rewards:** about 3k coins, Willow Armour, flower petals, a pair of whiskers, ball of worsted

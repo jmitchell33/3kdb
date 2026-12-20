@@ -4,6 +4,7 @@
 
 - **Creator:** Koronin
 - **Rooms:** 36
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, enter
 - **Getting back:** leave, s, 2w, 2n, 3w, vortex
 - **Rewards:** about 7.5k coins, Crab Bisque, bottle of Lithium, Kramer's Kool Jacket, Newman's Mailbag, Yankees Cap, Baseball Bat, High-Jumps sneakers, Marble Rye

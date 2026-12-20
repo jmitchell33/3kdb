@@ -5,6 +5,7 @@
 - **Creator:** Pfunk
 - **Rewards:** Drops seen: An expensive suitcoat from An angry audience member
 - **Rooms:** 90
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, 2e, n, enter. Return to Pinnacle (Chaos): out, s, 2e, enter
 - **Getting back:** out, s, 2e, enter (to Pinnacle, Chaos)
 - **Note:** Carnegie Hall is a concert venue in Midtown Manhattan in New York City. The ushers within this area are determined for you to show your ticket before they let you pass onto the next room while the members of the audience yell at you to get out of their way.

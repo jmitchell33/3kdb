@@ -5,6 +5,7 @@
 - **Creator:** Tensor
 - **Rewards:** Quest - #62 Scavenger Hunt
 - **Rooms:** 2893
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 9e, 7n, 5e, 2n, e, d
 - **Getting back:** u, w, 2s, 16w, 4s, 3w, portal
 - **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675.

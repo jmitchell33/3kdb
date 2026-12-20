@@ -1,5 +1,7 @@
 # Scavenger Hunt: A Tricorder (Science, USS Enterprise (TNG))
 
+Shortcut: `go ussenterprisetng`
+
 From Science: `enter, 2u, board shuttle` ...wait `exit, 4w, 2d, e, s, enter pod` ...wait just a moment `beam`
 
 Return to Science: `beam, door, n, w, 2u, 4e, board shuttle` ...wait `exit, 2d, out`
@@ -33,6 +35,6 @@ Area/Rating: Science, USS Enterprise (TNG) \[Tensor\], Monster class: 34 to 8k
 4. `out, kill bitch`
     > **412 : A Bitch**
 5. `get tricorder`
-6. Return to Science: `press plate, out, enter shuttle, push pad` ...wait `out, beam, door, n, w, 2u, 4e, board shuttle` ...wait `exit, 2d, out`
+6. Return to Science: `press plate, enter shuttle, push pad` ...wait `out, beam, door, n, w, 2u, 4e, board shuttle` ...wait `exit, 2d, out`
 
 [All scavenger hunt](../scavengerhunt.md) · [All quests](../../quests.md)

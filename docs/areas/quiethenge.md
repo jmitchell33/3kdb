@@ -5,6 +5,7 @@
 - **Creator:** Glorfindel
 - **Rooms:** 12
 - **Rewards:** Coins - about 2,970 from 6 kills (5/5 fleecing) Items - Staff of the Winter Herald (Silvana Sidhe), Gold Amulet (Fae), Dagger of the Summer Herald (Aurelan Sidhe)
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 9n, 3e, ne
 - **Getting back:** sw, 3w, 9s, enter, 12s, portal
 - **Note:** A circle of menhirs in the hills. Fae and the two Sidhe heralds, Aurelan (Summer) and Silvana (Winter), wander the henge.

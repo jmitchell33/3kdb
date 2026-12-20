@@ -5,6 +5,7 @@
 - **Creator:** Fubger
 - **Rooms:** 11
 - **Rewards:** Coins - about 2,514 from 5 kills (5/5 fleecing)
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 4n, 9w, sw
 - **Getting back:** ne, 6n, w, portal
 - **Note:** A quiet library with exhibit rooms and study rooms. The scholars, students, professors and the instructor studying here are the mobs.

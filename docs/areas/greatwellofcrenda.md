@@ -3,6 +3,7 @@
 **Fantasy**, mob class 18k to 24M
 
 - **Creator:** Koronin
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 11n, 9w, n, climb well
 - **Getting back:** u, s, 9e, 11s, portal
 - **Rewards:** Crimson Shield, colorful sash, Blood red cloak Coins - none, the mobs carry no gold

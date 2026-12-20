@@ -5,6 +5,7 @@
 - **Creator:** Talismon
 - **Rewards:** Drops seen: Pyrite ring from Cepheus the Stargazer, A notebook and Lab coat from Observatory scientist, A polaroid camera and A vivitar elite from A belligerent tourist (mean), A small clipboard from Observatory specialist, A camera with someone's initials on it from A tourist that looks confused, A silver whistle from An agitated Tour Guide
 - **Rooms:** 22
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2s, w
 - **Getting back:** e, 2n, vortex
 - **Bot mobs:** Observatory scientist, Observatory specialist, Observatory technician, Observatory Tour Guide, A belligerent tourist (mean), A wandering tourist, A rude tourist, A tourist that looks confused, Cepheus the Stargazer

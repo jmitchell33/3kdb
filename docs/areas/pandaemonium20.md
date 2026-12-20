@@ -6,6 +6,7 @@
 - **Align:** Evil - 5 (baal, daemon guard, guard, isis, lucifer)
 - **Rewards:** Coins - about 500 a clear Items - Mulcifer's Hammer, Mask of Isis, Fire Ring, Black Chain, Black Gauntlets, Blood Plate, Daemon plate, Beating heart, Hellhound Claws
 - **Rooms:** 28
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 2e, 2n, dive whirlpool
 - **Getting back:** climb up, u, w, s, 2w, n, e, n, 2w, 3e, vortex
 - **Note:** Lucifer has three lives and heals to full twice. The way out of the sanctum drops you in a random Inner Circle room

@@ -3,6 +3,7 @@
 **Science**, mob class 26k to 49k
 
 - **Creator:** Kwuteg
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 28n, 12w, nw
 - **Getting back:** se, 12e, 28s, u, 4s, d, out
 - **Rewards:** about 6k coins, Assegai, Parang, Platigue Jacket, Gaur horn, Hog's tusk, Rhino Horn, Tusk

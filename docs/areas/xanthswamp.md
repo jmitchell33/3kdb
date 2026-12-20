@@ -4,6 +4,7 @@
 
 - **Creator:** Lipscom
 - **Rooms:** 38
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, w, s
 - **Getting back:** n, e, n, 3w, s, 2w, 2n, 3w, vortex
 - **Rewards:** About 14k coins for a full clear (with 7/7 fleecing), clubs and leather armour from the ogres, a large spoon from the Ogress, the Staff of the Ogre Mage from the ogre Mage

@@ -6,6 +6,7 @@
 - **Align:** 3 : Evil
 - **Rooms:** 10
 - **Rewards:** Coins - none, the mobs carry no gold Items - A crimson coloured sash (Scout, Thief), An extremely sharp, onyx kynac (enchanted) (Scout), A spiked, platinum stiletto (enchanted) (Thief), An old, onyx stiletto (Scout)
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, e, ne, enter
 - **Getting back:** leave, sw, w, enter, 15w, portal
 - **Note:** Two graveyards and the vaults of the mausoleum, behind a gated entrance

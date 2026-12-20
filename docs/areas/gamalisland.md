@@ -4,6 +4,7 @@
 
 - **Creator:** Lipscom
 - **Rooms:** 62
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay gamal
 - **Getting back:** board ferry, w, 8n, 7e, portal
 - **Rewards:** lizard hide skirts, Native spears, small decorative necklaces, giant turtle shells Coins - none, the mobs carry no gold

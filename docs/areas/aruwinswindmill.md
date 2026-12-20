@@ -5,6 +5,7 @@
 - **Creator:** Asheratyluk
 - **Rewards:** A few coins, 67 from a journeyman apprentice miller. No items seen
 - **Rooms:** 16
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 9n, path
 - **Getting back:** path, n, 10w, portal
 - **Note:** A trapdoor in the barn leads down and the way out is the oak door from the Milling Room. The Master's Chamber at the top is locked
@@ -16,9 +17,9 @@
 
 ## Counted kills
 
-One bot round gave 67 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 72 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A journeyman apprentice miller | 183 | 67 | 67 | 0 |  |
+| A journeyman apprentice miller | 176 to 183 | 70 | 72 | 0 |  |
 | An apprentice miller | 92 | 0 | 0 | 0 |  |

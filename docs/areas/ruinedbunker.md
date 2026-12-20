@@ -3,6 +3,7 @@
 **Science**, mob class 3k to 75k
 
 - **Creator:** Druss
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, n, 9w, n, ne
 - **Getting back:** sw, s, 9e, s, u, 4s, d, out
 - **Rewards:** Items - A large coil of nylon rope (Scavenger)

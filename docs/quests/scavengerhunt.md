@@ -49,7 +49,7 @@ Known Items: will be updated more as item locations have been verified.
 
 Item \| Location
 
-**Not found yet:** Baggie of Heroin, A black cube (pulsing), Bouquet of flowers, Broken compass, A deer's musk glands, Der'Thalasian armbands, Dragontooth pipe, A dusty bottle of vintage wine, Edible Panties, A fang, A giant pearl, A golden chalice, A golden egg, A large black dragon tooth, A large glowing pearl, A meat pie, Mole Fur, A mug of ale, A 'Personal' Massager, A Red Brick, Rusted platemail, A rutabaga, Silver Dishware, Spider Mandibles, A thin shiny staff, Wolf pelt
+**Not found yet:** Baggie of Heroin, A black cube (pulsing), Bouquet of flowers, Broken compass, Delta Clip, Der'Thalasian armbands, Dragontooth pipe, A dusty bottle of vintage wine, Edible Panties, A fang, A giant pearl, A golden egg, A large black dragon tooth, A large glowing pearl, A meat pie, Mole Fur, A mug of ale, A 'Personal' Massager, A Red Brick, Rusted platemail, A rutabaga, A Shiny Pearl, Silver Dishware, Spider Mandibles, A thin shiny staff, Wolf pelt
 
 ## Scavenger Hunt
 
@@ -60,14 +60,17 @@ Item \| Location
 - [Blade of Blood (Fantasy, Temple of Drackonus)](scavengerhunt/bladeofblood.md)
 - [A Box of Trix Cereal (Chaos, Grocery Store)](scavengerhunt/boxoftrixcereal.md)
 - [A Capsule Corp Notepad (Chaos, Dragonball Z)](scavengerhunt/capsulecorpnotepad.md)
+- [Chinchilla Fur (Chaos, Happy Ed's Chinchilla Farm)](scavengerhunt/chinchillafur.md)
 - [A Computer Disk (Science, Genlab)](scavengerhunt/computerdisk.md)
 - [Cowskin Boots (Chaos, CowVille)](scavengerhunt/cowskinboots.md)
 - [A Crab Leg (Fantasy, Isle of Kimlark)](scavengerhunt/crableg.md)
 - [A Crap (Chaos, The Outhouse)](scavengerhunt/crap.md)
 - [A dead moth (Fantasy, Everlynd Park Maze)](scavengerhunt/deadmoth.md)
+- [A deer's musk glands (Fantasy, Menhirs)](scavengerhunt/deermuskglands.md)
 - [A Fused Cyber Saber (Pinnacle, Pinnacle Sewers)](scavengerhunt/fusedcybersaber.md)
 - [Glowing Apple (Chaos, Ladder)](scavengerhunt/glowingapple.md)
 - [A goblyn spear (Fantasy, Ravenloft)](scavengerhunt/goblinspear.md)
+- [A golden chalice (Fantasy, Enchanted Spring)](scavengerhunt/goldenchalice.md)
 - [Good Humor T-Shirt (Chaos, Good Humor Truck)](scavengerhunt/goodhumortshirt.md)
 - [A Medkit (Chaos, Chess Board)](scavengerhunt/medkit.md)
 - [Metal Gauntlets (Fantasy, Abbey)](scavengerhunt/metalgauntlets.md)
@@ -90,6 +93,7 @@ Item \| Location
 - [Statue of sleipnir (Chaos, Midgard and Valhalla)](scavengerhunt/statueofsleipnir.md)
 - [A Student Toga (Fantasy)](scavengerhunt/studenttoga.md)
 - [A Tricorder (Science, USS Enterprise (TNG))](scavengerhunt/tricorder.md)
+- [A very valuable comic (Chaos, The Simpsons)](scavengerhunt/valuablecomic.md)
 - [A Visor (Science, USS Enterprise (TNG))](scavengerhunt/visor.md)
 - [A white feather (Fantasy, Winter Wonderland)](scavengerhunt/whitefeather.md)
 - [A Yellow Hardhat (Science, Genlab)](scavengerhunt/yellowhardhat.md)

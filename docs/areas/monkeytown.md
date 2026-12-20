@@ -6,6 +6,7 @@
 - **Align:** Neutral
 - **Rewards:** Coins - none Items - A monkey's wrench, The monkey king's treasure
 - **Rooms:** 18
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'A little brown monkey doll' - squeeze doll
 - **Getting back:** s (lands where the doll is in Chaos)
 - **Note:** Reached through the little brown monkey doll that roams Chaos: `go monkeytown` finds it from the Center of Chaos and squeezes it, `go chaos` (south from the Monkey Jungle) lands where the doll is and walks back to 196. The Monkey King's gate opens with `open gate`. The treetops up the giant tree are left out, every way across says you can't make the jump. The monkeytown bot ends at the Center of Chaos.

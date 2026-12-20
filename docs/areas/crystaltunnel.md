@@ -4,6 +4,7 @@
 
 - **Creator:** Kohl
 - **Rooms:** 43
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 4n, 4ne, n, 11ne, d, in, 3n, w, n, 2w, s, w, 3n, 2e, n, e, s, e, d, 4s, 3e, 2n, e, s, e, 2s, e, s, e, s, w, 2s, e, s, 3e, n, d
 - **Getting back:** Step 1 - u, s, 3w, n, w, s, w. Step 2 - n, 2w, s, 4w, n, e, 3n. Step 3 - e, n, w, 5n, u, w, n. Step 4 - w, s, 2w, 3s, e, n, 2e, s, e, 4s. Step 5 - u, w, 2s, 16w, 4s, 3w, portal
 - **Rewards:** Blood Red Quartz

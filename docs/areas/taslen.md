@@ -4,6 +4,7 @@
 
 - **Creator:** Tensor
 - **Rooms:** 404
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 17e, 4n, 3e (...wait for ship board ship ...wait gangplank) HM Directions: portal eforest, 7e, s, 2e (...wait for ship board ship ...wait gangplank)
 - **Getting back:** board ship ...wait gangplank, 5w, nw, 3w, portal
 - **Rewards:** About 60 coins a desert kill and about 2.6k from the undead scarecrow (with 7/7 fleecing), a sparkling ring from the undead scarecrow, the Ebony marble in the hay storage room

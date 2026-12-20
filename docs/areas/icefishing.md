@@ -5,6 +5,7 @@
 - **Creator:** Igor
 - **Rewards:** Quest - #1 Marbles Stat Boost Items - A fillet knife (Packers Fan Fisherman), A fishing pole (Vikings Fan Fisherman)
 - **Rooms:** 10
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 2e, s
 - **Getting back:** n, 2w, s, 2w, 2n, 3w, vortex
 - **Note:** The banks are too steep to climb, so the pond is the only way around. A fisherman sits in each of the two shacks on the ice.

@@ -642,9 +642,52 @@
 
 #NOP -- A death line corpsetrig.tin doesn't know never runs corpse_trig, but the game still sends its killing blow line.;
 #NOP -- Priority 9, so it only fires when no other action takes the line (a known death's oneshot, a bot's own).;
+#NOP -- The death line can also come in two halves, and no action knows half a line. So a second later the corpse actions;
+#NOP -- run from here, instead of waiting for the bot to count as stuck.;
 #action {^%* dealt the killing blow to %*.$} {
     #var bot[kb_seen] 1;
+    #if {"$bot[active]" == "1" && "$bot[corpsetrigfailed]" == "1"} {
+        #var bot[kb_mob] {%2};
+        #delay {bot_kb_late} {.bot_kb_late} {1};
+    };
 } {9};
+
+#NOP -- .bot_kb_late: nothing has taken that kill yet. A kill corpsetrig ignores on purpose (_kbCheckIgnore, bot[kb_ignored]) stays ignored.;
+#alias {.bot_kb_late} {
+    #if {"$bot[active]" != "1" || "$bot[kb_seen]" != "1" || "$bot[corpsetrigfailed]" != "1"} {
+        #return;
+    };
+    #format bot_kb_now {%T};
+    #if {&{bot[kb_ignored]} && $bot_kb_now - $bot[kb_ignored] < 3} {
+        #return;
+    };
+    #if {"$bot[kb_mob]" == "{Undead|.*Jugger Support Mech}"} {
+        #return;
+    };
+    #var deathReport[mob_killed] {$bot[kb_mob]};
+    #showme {----- CORPSETRIG FAILED -----};
+    #if {"$bot[paused]" != "1"} {
+        #var bot_gone_tries 0;
+        #delay {bot_resume} {.bot_kb_go} {1.5};
+    };
+};
+
+#NOP -- The bot goes on once the client no longer counts as in combat, for up to 5 seconds.;
+#alias {.bot_kb_go} {
+    #if {!$bot[active] || $bot[paused] || $bot[walk]} {
+        #return;
+    };
+    #if {$incombat} {
+        #math bot_gone_tries {$bot_gone_tries + 1};
+        #if {$bot_gone_tries < 10} {
+            #delay {bot_resume} {.bot_kb_go} {.5};
+        };
+        #return;
+    };
+    #undelay {bot_kick};
+    #undelay {bot_restart};
+    .bot;
+};
 
 #NOP -- if corpsetrig failed to fire then we will call most of the killing blow logic only once when bot_ticker fires.;
 #NOP -- Only after a killing blow nothing else took (bot[kb_seen]). A mob that vanished or fled died nowhere, so nothing is sent.;

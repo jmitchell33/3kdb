@@ -4,6 +4,7 @@
 
 - **Creator:** Hobbes
 - **Rooms:** 17
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 6w, 3n, enter
 - **Getting back:** leave, 5s, 2w, s, portal
 

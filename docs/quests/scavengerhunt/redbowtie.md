@@ -1,5 +1,7 @@
 # Scavenger Hunt: A red bow tie (Fantasy, Everlynd Park Maze)
 
+Shortcut: `go everlyndparkmaze`
+
 From Fantasy (to southwest entrance): `portal, 7w, 3n, w, 2n`
 
 Return to Fantasy: `2s, e, 3s, 7e, portal`

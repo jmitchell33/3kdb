@@ -6,6 +6,7 @@
 - **Rewards:** Bitch Blade, Bitch Boots, Bitch Hide, Bitch Plate, Megabitch Plate, Midget Bitchmail, CyberBitch Dermal Plating, Pimp Shells, Purple and gold ceramic armour, Staff of Elemental Fury, Whips and Chains, digital plasticard voucher Coins - about 80,252 from 135 kills (5/5 fleecing)
 - **Align:** Evil Good
 - **Rooms:** 88
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 13e, 18n, 7e, bridge, 5e, n, w
 - **Getting back:** out, e, s, 3e, enter (to Pinnacle, Chaos)
 - **Bot mobs:** A midget whore, A male midget whore, A mentally disturbed homeless man, A bitter homeless man, An expensive-looking whore, Guardian Whore, An awfully tough whore, A big fat whore, A cheap-looking whore, An old, wrinkled whore, A skinny whore, A naked female customer, A rich customer, An undressed male customer, Netta the CyberWhore, Candi the PleasureMaster, Bertolo the Master Pimp, A New York pigeon, Nigel Grant, Zachary Sheen, Savon the Adept

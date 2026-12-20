@@ -5,6 +5,7 @@
 - **Creator:** Darrkin
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
 - **Rooms:** 82
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 4w, 11n, 5w, nw, sw, se, sw, n, recite teleuteiu ...wait recite teleisthai ...wait e, n, ne, s. HM Directions: portal wforest, nw, sw, se, sw, n, recite teleuteiu ...wait recite teleisthai ...wait e, n, ne, s
 - **Getting back:** n, sw, s, w, search rugs ...wait ne, nw, ne, se, portal
 

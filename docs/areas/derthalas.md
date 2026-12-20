@@ -5,6 +5,7 @@
 - **Creator:** Tensor
 - **Rewards:** Quest - #62 Scavenger Hunt
 - **Rooms:** 765
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist, n, nw, n, ne, n, nw, n, ne, n, 10w, s, 4sw, 6w, sw, s, sw
 - **Getting back:** ne, n, ne, 6e, 4ne, n, 10e, s, sw, s, se, s, sw, s, se, s, enter mist, e, n, portal
 - **Note:** A popular area to acquire the Mask of Gemino Mortis, after the first mask is acquired, it has a 10 pct drop rate. Xenocles (commonly referred to as Xeno - and has 5 lives) can be dealt with in ~30 rounds using the Eternals (energy well spell. Prior to its death, you can also (duplicate creature.

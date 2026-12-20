@@ -12,7 +12,7 @@ Area/Rating: Fantasy, Temple of Drackonus \[Rampage and Vraal\], Monster class: 
 
 #### Item Instructions
 
-1. Once inside the area, travel `n, nw, sw, e, ne, n, nw, w, sw, se, dive into pool`
+1. Start from the Road side entrance (the circle of black stones). `go templeofdrackonus` ends on the Desert side, which does not lead to the pool. Travel `n, nw, sw, e, ne, n, nw, w, sw, se, dive into pool`
 2. There will be sharks blocking your path in each room, you must kill them all to continue. `swim n, swim e, swim s, swim s (again), swim w, swim s, swim s (again), 2s`
 3. `enter, n, ne, w, n, 2w, 2n, w, sw, se, e`
 4. `enter, 3n`

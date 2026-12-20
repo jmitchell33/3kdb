@@ -257,3 +257,28 @@
 };
 
 #class {player_actions} {close};
+
+#NOP -- Loot that can't be dropped, bagged or sold, so every bag complains about it after every kill.;
+#NOP -- badger_leftovers holds each item's name with the word that throws it away. It goes 10 seconds after the first;
+#NOP -- complaint while a bot runs, so idata has its examine first. A kept copy never complains, so it stays.;
+#class {badger_leftovers} {kill};
+#class {badger_leftovers} {open};
+#NOP -- The scroll is the one from the Ralintaro tower. Its bot keeps it while the door needs it and unkeeps it at the end.;
+#var badger_leftovers {{Special Order 191}{order}{A scroll}{scroll}};
+#var leftover_wait 0;
+#action {^You cannot drop the {Special Order 191|A scroll}!$} {.leftover_seen {%1}} {2};
+#alias {.leftover_seen} {
+    #if {"$bot[active]" != "1" || "$leftover_wait" == "1" || !&{badger_leftovers[%1]}} {
+        #return;
+    };
+    #var leftover_wait 1;
+    #delay {leftover_gone} {.leftover_toss {$badger_leftovers[%1]}} {10};
+};
+#alias {.leftover_toss} {
+    #var leftover_wait 0;
+    #send {dispose %1};
+};
+#NOP -- The gills for the Epcot fish tank can't be dropped while you wear them, and the bot takes them off after, so those lines are only hidden.;
+#gag {^You cannot drop your gills!  They have been surgically implanted!$};
+#gag {^You cannot drop the A pair of gills!$};
+#class {badger_leftovers} {close};

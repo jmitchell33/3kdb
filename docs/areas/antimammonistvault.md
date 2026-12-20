@@ -6,6 +6,7 @@
 - **Align:** Neutral
 - **Rewards:** Medals - This is the droid you're looking for
 - **Rooms:** 38
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 6n, path
 - **Getting back:** path, 6s, u, 4s, d, out
 - **Note:** The blast doors take a code that changes every hour. The Inner Sanctum is behind the vault door, whose keypad code is not known

@@ -5,6 +5,7 @@
 - **Creator:** Cletus
 - **Rewards:** Items - The CyberPope's papal ring, The CyberPope's Holy Robes of Power
 - **Rooms:** 13
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road, then `go firstchurch`
 - **Getting back:** `go atlanta`, n, 12w, 3s, path, w, u, 3w, d, out
 - **Note:** The church is inside Atlanta (the game says Atlanta there): from Elm Street go n into the alley, e, then n into the burnt-out church. Ushers, FCCCP Bible-beaters and a cyberpriest fill the sanctuary, church police guard the back hall, and The CyberPope sits in the waiting room (u from there is his office). He drops The CyberPope's papal ring and The CyberPope's Holy Robes of Power. The atlanta bot walks it all.

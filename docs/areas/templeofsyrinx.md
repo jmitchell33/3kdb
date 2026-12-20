@@ -5,6 +5,7 @@
 - **Creator:** Igor
 - **Rewards:** About 2.3k coins for a full clear, Amulet of Syrinx (Dictator)
 - **Rooms:** 11
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 5n, path
 - **Getting back:** path, 5s, 19w, 15s, path, w, u, 3w, d, out
 - **Note:** The way west from the inner chapel to the office is behind the west tapestry, it shows no exit but works.

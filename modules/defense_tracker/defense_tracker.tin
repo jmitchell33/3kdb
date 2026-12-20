@@ -62,8 +62,9 @@
     };
 };
 
+#NOP -- A special is hidden by the combat_generic group or by combat_area, the group for spammy mobs.;
 #alias mobAttackTrack {
-    #if $gags[combat_generic] {#line gag};
+    #if {"$gags[combat_generic]" == "1" || ("$gags[combat_area]" == "1" && "%1" == "special")} {#line gag};
     #local mobAttackType %1;
     #local mobAttackDmgType %2;
     #if {$defense[mob_attempts][$mobAttackType] > 0} {
@@ -99,6 +100,22 @@
         } {
             #var defense[current_mob_attempts][$mobAttackDmgType] 1;
         };
+    };
+};
+
+#NOP -- mobAttackTail <second line> <third line>: hides the lines a long special wraps onto, when the special itself is hidden.;
+#NOP -- They last 2 seconds at most and go at once on the next special when the gags are off, so none stays behind.;
+#alias {mobAttackTail} {
+    #if {"$gags[combat_generic]" == "1" || "$gags[combat_area]" == "1"} {
+        #class {mob_attack_tail} {open};
+        #gag {%1};
+        #if {"%2" != ""} {
+            #gag {%2};
+        };
+        #class {mob_attack_tail} {close};
+        #delay {mob_attack_tail} {#class {mob_attack_tail} {kill}} {2};
+    } {
+        #class {mob_attack_tail} {kill};
     };
 };
 
@@ -330,5 +347,7 @@
 #action {^You react quickly and avoid the attack.$} {blockSelfTrack guild weirding} {2};
 
 
+
+#read modules/defense_tracker/specials/index.tin;
 
 #class defense_tracker close;

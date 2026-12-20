@@ -554,7 +554,7 @@ Areas and mobs whose bot round was counted also have what they gave. Coins are w
 - `adata items` lists the areas whose mobs drop items to donate or sell, and how many.
 - `adata mob coins` lists mobs by coins per kill. `adata mob coins 1k` shows 1k and up.
 - `adata kills` lists the mobs of the area you're in with their class, coins and bonus eternal gxp. `adata kills <area or mob>` looks one up, and `adata kills 100k+`, `adata kills 50k-120k` or `adata kills 100k` (a tenth either way) go by class.
-- `adata bonus` lists the mobs that gave bonus eternal gxp, with the total. The bonus is about 100 gxp on the first kill of some mobs over 100k class, not of all of them, and the next kills of that mob give the usual few.
+- `adata bonus` lists the mobs that gave bonus eternal gxp, with the total. The bonus is about 100 extra gxp on some kills of mobs over 100k class, not on every kill. The Bonus column adds up every kill counted so far, so 500 means five kills of that mob paid it, not 500 from one.
 
 Filters can be mixed, and an area has to match them all. A filter's text runs until the next filter word:
 
@@ -1350,6 +1350,12 @@ That lists the groups you can hide, such as combat spam and blank lines.
 - `gag- <group>` shows it again.
 - `gag-all` hides them all.
 - `gag-clear` shows them all.
+
+A hidden line still does its work: actions, bots and trackers read it as before, it just isn't shown. `gag-` and `gag-clear` take every gag of the group away again.
+
+Special attacks of mobs in 130 areas are counted for `defStats`, with their damage type where the text gives it away. `combat_area` and `combat_generic` both hide them.
+
+The gags are in `common/gags/`. There's a small file for each area (`common/gags/area/`) and guild (`common/gags/guild/`), and the specials are in `modules/defense_tracker/specials/`, also one file for each area. A new file needs a `#read` line in the `index.tin` next to it. `gags_area.tin` and `gags_combat_guild.tin` are copies for clients like dankclient, which look for those names. After changing an area or guild file, run `python3 scripts/gag_lists.py` to update them.
 
 `gag+ hpbar` hides your guild's hpbar line. For mages it also hides the summon status under it (`  --> Chain devil:mf100%, ...`), however many lines it wraps onto, while 3kdb still reads your summons from it.
 

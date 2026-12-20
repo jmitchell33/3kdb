@@ -6,6 +6,7 @@
 - **Align:** Neutral Evil
 - **Rewards:** Coins - none Items - Mein Kampf, Elvis' Guitar, A pink key, Spatulas
 - **Rooms:** 9
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** go pgs - finds the roaming 'A very greasy hamburger' around Chaos and eats it
 - **Getting back:** exit - drops you wherever the hamburger is by then, go chaos walks back to the Center of Chaos
 - **Mobs:** Adolf Hitler, Elvis, Gerthrud the 8-armed octopus

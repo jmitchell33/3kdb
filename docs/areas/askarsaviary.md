@@ -5,6 +5,7 @@
 - **Creator:** Cailet
 - **Rewards:** Coins - about 1,400 a full clear (Gesten and the Mintak guard) Items - A serving tray
 - **Rooms:** 16
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 3n, 2e, enter, s, e, enter
 - **Getting back:** out, w, n, leave, 2w, 3s, 7e, portal
 - **Note:** Located within Askar's Manor, you can explore the beautiful scenery, and smell the flowers decorating the aviary. The cost is 50 coins to enter (optionally, kill the guard and proceed south).

@@ -3,6 +3,7 @@
 **Fantasy**, mob class 8k to 33k
 
 - **Creator:** Askye
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 5e, n, push pillar, d
 - **Getting back:** u, 2n, 10w, portal
 - **Lower cave:** search table, move lever, d.

@@ -5,6 +5,7 @@
 - **Creator:** Halcyon
 - **Align:** Evil - 8 Repulsive and Loathsome - 1
 - **Rooms:** 26
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 7n, 4w, path
 - **Getting back:** path, 3n, 6w, portal
 - **Note:** Library entry here. There are various mausoleums to visit within this area, only the extra large mausoleum will require you to 'say shalandra' to enter it. (The clue of what to say is gained by searching the area and finding hidden letters.) Under its coffin (push lid, search coffin) are tunnels full of vampires that jump out of the coffins as you leave a dead end. A steel key in the roots of the west dead end (search roots) opens the steel door north to an antechamber, push the altar and go down to Korondir the Anti-Paladin. The coffin lid closes again at reset, push lid to get back up.

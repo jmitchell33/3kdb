@@ -4,6 +4,7 @@
 
 - **Creator:** Koronin
 - **Rooms:** 16
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, w
 - **Getting back:** e, 2n, 3w, vortex
 - **Rewards:** about 1k coins, coin piles, Tiger Whip, diamond studded tiger collar, red noses, sack on a stick, balancing pole

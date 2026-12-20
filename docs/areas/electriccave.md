@@ -6,6 +6,7 @@
 - **Align:** Evil
 - **Rewards:** Quest - #1 Marbles Coins - none, the mobs carry no gold Items - Sparkling Diamond Shield (Shindrak), Star Helmet (Shindrak)
 - **Rooms:** 5
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3w, 3n
 - **Getting back:** d, cave, 3s, 3e, vortex
 - **Note:** A relatively small area that mudders frequently travel into, simply by accident. You'll encounter one mob in the area, Shindrak the Barbarian. Upon his defeat, you can acquire a helmet, shield, or sword. This area is also an entry point for Otyugh Cave and Linux Fair if you 'squeeze through stalagmites'.
