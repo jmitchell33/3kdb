@@ -469,8 +469,10 @@
         };
         #NOP -- A move that failed in the game (a slip or a fall) still moved the map, so the map is a room ahead.;
         #NOP -- Going back the way the bot's last step came puts the step back too, so it is sent again on resume.;
+        #NOP -- That is only right when you still stand in the room that step was sent from (bot[from_vnum], set in common/bot/generic.tin).;
+        #NOP -- Two equal moves in a row look the same otherwise, and a step that did land was sent twice.;
         #math jdonate_mc_prev {$bot[step] - 1};
-        #if {$jdonate_mc_prev > 0 && "@oppositeDir{$bot[steps][$jdonate_mc_prev]}" == "$jdonate_mc_found"} {
+        #if {$jdonate_mc_prev > 0 && "$bot[from_step]" == "$jdonate_mc_prev" && "$bot[from_vnum]" == "$jdonate_mc_exits[$jdonate_mc_found]" && "@oppositeDir{$bot[steps][$jdonate_mc_prev]}" == "$jdonate_mc_found"} {
             #var bot[step] $jdonate_mc_prev;
             .jdonate_echo {the map was a room ahead, moved it back $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
             #return;

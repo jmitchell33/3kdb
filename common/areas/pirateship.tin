@@ -5,7 +5,7 @@
 #NOP -- The pirateship bot keeps the key at once, so no corpse action bags it, and lets go of it when the bot ends.;
 
 #NOP -- Corpse step (common/corpsetrig.tin): take the key off the captain's corpse, only while the pirateship bot runs.;
-#NOP -- It is kept only once the game says the get worked.;
+#NOP -- It counts as held only once the game says it is kept.;
 #alias {.ps_hold} {
     #if {"$bot[active]" != "1" || "$bot[alias]" != "pirateship"} {
         #return;
@@ -15,15 +15,16 @@
     };
     #class {ps_hold} {kill};
     #class {ps_hold} {open};
-    #action {^{A|An} iron key: Ok.$} {
+    #NOP -- The get and the keep go out together, or a corpse action bags the item in between. The keep line proves it is yours.;
+    #action {^You keep %*{A|An} iron key.$} {
         #class {ps_hold} {kill};
         #undelay {ps_hold};
-        keep iron key;
         #var ps_kept 1;
     } {3};
     #class {ps_hold} {close};
     #delay {ps_hold} {#class {ps_hold} {kill}} {5};
     get iron key from corpse;
+    keep iron key;
 };
 
 #NOP -- Bot step in the hallway: go north into the hold, the map's exit unlocks and opens the door with the key.;

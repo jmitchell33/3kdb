@@ -102,6 +102,8 @@
         #if {"$bot[active]" == "1"} {#var bot[autopause] 0};
         #NOP -- another go ends a step walk back (common/areas/stepwalk.tin);
         #if {&{swalk}} {.swalk_stop};
+        #NOP -- and gives up a ride still waiting for its craft, so the map is back where you stand (common/map/rides.tin);
+        .ride_unboard;
         #map get roomarea go_area;
         #map get roomvnum go_vnum;
         #if {"$go_area" == "Section Z" && "$go_vnum" != "24785" && "$go_vnum" != "24786" && "$incombat" == "1"} {
@@ -197,7 +199,12 @@
 
 #alias {.run_then_check} {
     #map get roomvnum run_then_here;
-    #if {"$run_then_here" == "$run_then_vnum"} {
+    #NOP -- A step walk can pass through the room, or only think it is there (Taslen wind), so wait until that walk has ended.;
+    #var run_then_walking 0;
+    #if {&{swalk} && "$swalk[state]" != "idle" && "$swalk[target]" == "$run_then_vnum"} {
+        #var run_then_walking 1;
+    };
+    #if {"$run_then_here" == "$run_then_vnum" && !$run_then_walking} {
         #unticker {run_then_check};
         #var run_then_vnum {};
         #NOP -- A short wait lets the last steps of the walk reach the game first.;
@@ -254,6 +261,7 @@
 #NOP -- .map_run <vnum>: a map run, and when the map finds no path, one more try with the map_pass_avoid rooms;
 #NOP -- let through. The path is worked out at once, so their avoid flags go back on straight after;
 #NOP -- map_run_dest keeps where the walk is headed, so a ride with find can walk on (common/map/rides.tin).;
+#NOP -- map_run_on is 1 only while the walk sends its steps, so a ride knows it was not taken by hand.;
 #alias {.map_run} {
     #var map_run_dest {%1};
     #line quiet {#path destroy};
@@ -262,11 +270,15 @@
     #line quiet {#path destroy};
     #map get roomvnum map_run_here;
     #if {$map_run_len > 0 || "$map_run_here" == "%1"} {
+        #var map_run_on 1;
         #map run {%1};
+        #var map_run_on 0;
         #return;
     };
     .map_pass_lift;
+    #var map_run_on 1;
     #map run {%1};
+    #var map_run_on 0;
     .map_pass_back;
 };
 
@@ -410,6 +422,27 @@
 #action {BING! The button light goes off and the elevator doors open.} {enter elevator}
 #action {The elevator jerks to a halt and the doors open.} {out}
 #action {The elevator is already here. How about you enter it?} {enter elevator}
+
+#NOP Angelo;
+#NOP -- The town wall and the broken inn staircase need a rope and grappling hook, sold at Roland's shop in town.;
+#action {^The wall is too tall to climb.  You'll have to find another way.$} {
+	mapUndo;
+	#echo {<fca>You need a rope and grappling hook for the wall: go shop11, then buy rope.<088>};
+} {2};
+#action {^Whom do you wish to climb?$} {
+	#map get roomvnum angelo_climb_v;
+	#if {"$angelo_climb_v" == "35576"} {
+		mapUndo;
+		#echo {<fca>You need a rope and grappling hook for the inn: go shop11, then buy rope.<088>};
+	};
+} {2};
+#NOP -- Castle Perplexus: a pool cue from an off-duty guard in town raises the gate (insert cue in slot).;
+#action {^The gate is down, you must raise it first.$} {
+	mapUndo;
+	.an_gate_shut;
+} {2};
+#NOP -- The elf guards at the gate of the elven castle in the forest let nobody past while they live.;
+#action {^Guard says: I thought I told you to get out of here!$} {.map_block elf guard} {2};
 
 #NOP Antimammonist Vault;
 #action {^A guard blocks your way.$} {mapUndo} {2};
@@ -859,6 +892,8 @@
 {
     #if {@ride_waiting{} && "$ride[name]" == "megatech_call_%*"}
     {
+        #NOP -- The map goes into the car first. From the hallway the step would follow the map exit and start the ride over, without the steps after it.;
+        #map goto {$ride_info[$ride[name]][room]};
         $ride_info[$ride[name]][board];
     };
 };
@@ -870,7 +905,19 @@
 {
     #if {@ride_waiting{} && "$ride[name]" == "megatech_call_%*"}
     {
-        #send {push button};
+        #NOP -- Two tries at the door can come back together. A second press sends the car away, so it is pressed once.;
+        #if {!&{megatech_pressed} || "$megatech_pressed" != "1"}
+        {
+            #var megatech_pressed 1;
+            #delay {megatech_pressed} {#var megatech_pressed 0} {2};
+            #send {push button};
+        };
+        #NOP -- The map went into the car with the move, but you are still in the hallway. Arriving puts it in the car again.;
+        #map get roomvnum megatech_doors_room;
+        #if {"$megatech_doors_room" == "$ride_info[$ride[name]][room]" && &{map_room_left} && "$map_room_left" != "{|0}"}
+        {
+            #map goto {$map_room_left};
+        };
         #return;
     };
     #map get roomarea megatech_doors_area;
@@ -892,6 +939,8 @@
     };
 };
 #action {^Nothing happens.$} {.megatech_lift_idle} {2};
+#NOP -- With the doors still open, a floor button in 2.0 gives this answer.;
+#action {^The door is already open.$} {.megatech_lift_idle} {2};
 #alias {.megatech_lift_refused}
 {
     #if {@ride_waiting{} && "$ride[name]" == "megatech_lift_%*"}
@@ -939,6 +988,9 @@
 #NOP Atlanta;
 #NOP -- The door up in the Green Lightning gang house needs a tool to remove it.;
 #action {^You need something to remove the door with.$} {.mapStayed} {2};
+#action {^The remover is not activated.$} {.mapStayed} {2};
+#NOP -- The basement past the garage hallway turned away a character who had finished the Shadowrun quest.;
+#action {^Cheaaw, like really!$} {mapUndo} {2};
 
 #NOP Seahaven;
 #NOP -- Digging out of the crevice under the glacier needs the shovel gathered on the Seacave rocks.;
@@ -949,6 +1001,10 @@
 #action {^appropriately dressed to go swimming right now.$} {.mapStayed} {2};
 #NOP -- Pushing the boulder only gets you into the fissure when your feet slip, which is up to chance.;
 #action {^You heave on the boulder, it starts to go but settles back into place.$} {.mapSlip 100} {2};
+
+#NOP Camazots;
+#NOP -- The one armed old man keeps you out of his tent (the distillery) until he is dead.;
+#action {^The old man says: Where the hell you think you're going?$} {.map_block man} {2};
 
 #NOP SolChem;
 #NOP -- Gang members on the production floor keep you back until they are killed.;
@@ -1008,7 +1064,10 @@
 #NOP Death;
 #action {^You die.$} {
 	#map get roomvnum bot_go_back;
-	.notify You died in $roomvnum;
+	.death_place {$bot_go_back};
+	.notify You died in $death_own_place (room $bot_go_back);
+	#NOP -- a NOTE for the chat window when nothing names a killer (common/deaths.tin);
+	.death_own {$bot_go_back};
 	#var my[dead] 1;
 	.pause;
 	#NOP -- go_back leads back to the bot: where you died, or where it was already paused before that;
@@ -1061,7 +1120,14 @@
 #action {^The intense gravity of the sun pulls the coaster to its surface where you} {#map goto 17497}
 
 #NOP Gamal;
-#action {^The ninjas prevent you from entering!$} {mapUndo};
+#NOP -- Ninja guards ambush you all over the temple in the volcano. The move that set one off never happens, so the map goes back a room each time.;
+#action {^It is very dangerious to enter the pit, are you sure?$} {mapUndo} {2};
+#action {^The ninjas prevent you from entering!$} {mapUndo;.swalk_blocked {ninja guard}};
+#action {^As you try to walk %w, dark figures} {mapUndo;.swalk_blocked {ninja guard}} {2};
+#action {^As you try to enter the %*, two figures step out} {mapUndo;.swalk_blocked {ninja guard}} {2};
+#action {^As you leave to walk out, you bump into someone walking in!$} {mapUndo;.swalk_blocked {ninja guard}} {2};
+#action {^As you walk past one of the doorways, several$} {mapUndo;.swalk_blocked {ninja guard}} {2};
+#action {^The guards block your path!$} {mapUndo;.swalk_blocked {ninja guard}} {2};
 
 
 #NOP Global Merc Training Theatre;
@@ -1096,6 +1162,39 @@
 #NOP -- Ant Hole centipedes: a Guardinal Mantid's barrier hides the room's diagonal up exits while it stands.;
 #NOP -- A move through one gets no room back, so the map steps back. Only the Ant Hole has these exit names;
 #action {^There is no reason to '{upnorthwest|upnortheast|upsouthwest|upsoutheast}' here.$} {mapUndo} {2};
+#NOP -- The game gives this answer to a word that does nothing in the room, like board with no train there.;
+#NOP -- The map steps back when that word is the last command of the exit it just followed. A lone word earlier in the command,;
+#NOP -- like the open in open door and north, changes nothing, the move after it still counts.;
+#action {^There is no reason to '%*' here.$} {.mapNoReason {%1}} {7};
+#alias {.mapNoReason} {
+    #NOP -- The stepper in Rastafan's Hell keeps its own list of moves.;
+    #if {&{hell[active]} && "$hell[active]" == "1"} {
+        .hell_refused;
+        #return;
+    };
+    #map get roomvnum map_nr_here;
+    #if {!&{map_room_left} || "$map_room_left" == "{|0|$map_nr_here}"} {
+        #return;
+    };
+    #var map_nr_hit 0;
+    #map at {$map_room_left} {.mapNoReasonExit {%1}};
+    #if {$map_nr_hit} {
+        .mapStayed;
+    };
+};
+#NOP -- Run in the room the map just left: was the refused word the one that should have moved you on?;
+#alias {.mapNoReasonExit} {
+    #map get roomexit map_nr_ex;
+    #foreach {*map_nr_ex[]} {map_nr_x} {
+        #if {"$map_nr_ex[$map_nr_x]" == "$map_nr_here"} {
+            #map exit {$map_nr_x} save {map_nr_e};
+            #list map_nr_cmd create {$map_nr_e[command]};
+            #if {"$map_nr_cmd[-1]" == "{%1|%1 .*}"} {
+                #var map_nr_hit 1;
+            };
+        };
+    };
+};
 #NOP -- The centipede hub's ways up and down are barred by threads (or filaments), one for each primal centipede;
 #NOP -- still in its room. A move gets no room back while any is left, so the map steps back;
 #action {^The %* {is|are} blocking your path {up|down}.$} {mapUndo} {2};
@@ -1378,6 +1477,8 @@
 #NOP Darkmoore;
 #NOP -- The shape shifter in the clearing keeps you out of Midian until it is killed.;
 #action {^A shifter says, 'Sorry, you're not allowed inside.'$} {.map_block shifter} {2};
+#NOP -- Cabal keeps you out of the tabernacle in Midian until he is killed.;
+#action {^Cabal pushes you back and says, 'You cannot enter.  You are not Nightbreed.'$} {.map_block cabal} {2};
 
 #NOP Darkmoore Mansion: the butler won't let you in without an invitation (Evil God quest);
 #action {^The butler says:  I'm sorry.  You cannot enter without an invitation.} {mapUndo} {2};
@@ -1672,15 +1773,6 @@
 		#map goto 26022;
 		#var overlands_raft no
 	}
-}
-
-#NOP PG;
-#action {^You eat the hamburger and your environment changes!} {
-	#map get {roomvnum} {pg_room};
-	#map goto 22330
-}
-#action {^As you exit the joint you seem to reappear back in CHAOS!} {
-	#map goto $pg_room
 }
 
 #NOP Phantom Ship;
@@ -2282,6 +2374,54 @@
 #NOP -- A speedwalk has the map at its end already, so moving it to each Inner Circle room passed would leave it behind.;
 #var map_room_line 1;
 #var map_rl_sanctum 0;
+#NOP -- .rideEndLine <room line>: with the map at one stop of a ride and the room line naming another stop of it, the map goes to that one.;
+#NOP -- That happens when you step off before it leaves (ride_ends, common/map/rides.tin).;
+#alias {.rideEndLine}
+{
+    #map get roomvnum rel_here;
+    #if {!&{ride_ends[$rel_here]}} {
+        #return;
+    };
+    #var rel_line {%1};
+    #map get roomname rel_name;
+    #replace rel_line {{\s*\([^()]*\)\s*$}} {};
+    #replace rel_name {{\s*\([^()]*\)\s*$}} {};
+    #if {"$rel_line" === "$rel_name"} {
+        #return;
+    };
+    #list rel_list create {$ride_ends[$rel_here]};
+    #foreach {$rel_list[%*]} {rel_v} {
+        #map get roomname rel_name $rel_v;
+        #replace rel_name {{\s*\([^()]*\)\s*$}} {};
+        #if {"$rel_line" === "$rel_name"} {
+            #map goto $rel_v;
+            .ride_left;
+            #break;
+        };
+    };
+};
+
+#NOP -- .rideRoomLine <room line>: a ride with a roomline has arrived once the room line starts with it.;
+#NOP -- The ride is ended just after the room is read. By then its long description can have ended it already, so the name is checked again.;
+#alias {.rideRoomLine}
+{
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #if {"$ride_info[$ride[name]][roomline]" == ""} {
+        #return;
+    };
+    #if {"%1" == "$ride_info[$ride[name]][roomline]%*"} {
+        #delay {ride_roomline} {.rideRoomArrived {$ride[name]}} {0.1};
+    };
+};
+#alias {.rideRoomArrived}
+{
+    #if {@ride_waiting{} && "$ride[name]" == "%1"} {
+        .ride_arrived;
+    };
+};
+
 #NOP -- Other rooms the map can lose its place in are put back by their room line here too.;
 #alias {.mapRoomLine}
 {
@@ -2292,6 +2432,8 @@
         #var taslen_cands {};
         #var taslen_lost 0;
     };
+    .rideEndLine {%1};
+    .rideRoomLine {%1};
     #switch {"%1"}
     {
         #case {"Abyssmal Portal (s,portal)"} {#map goto 5159};
@@ -2443,7 +2585,7 @@
     };
 };
 #action {^You would surely drown in the sea if you went %*.$} {.sea_refused} {2};
-#NOP -- Some desert rooms have an exit the room line leaves out (in at the stone entranceway, ride turtle), so only compass exits are compared.;
+#NOP -- Some desert rooms have an exit the room line leaves out (ride turtle), so only compass exits are compared.;
 #NOP -- A walk to Taslen has the map at the desert already while the rooms on the way still come in, so any room;
 #NOP -- that is not desert by its name is left alone.;
 #alias {.taslenRoomLine}
@@ -2790,17 +2932,22 @@
 #NOP -- The doors on the upper level close again at a reset, and walking into one doesn't open it.;
 #action {^You run into the closed %w door.  %*Ouch} {.mapStayed} {2};
 
+#NOP Mount Perplexus;
+#action {^Guard says: Oh no you don't scum!$} {.map_block guard} {2};
+#action {^The golem steps before you as you approach.$} {.map_block ice golem} {2};
+#NOP -- The blue field opens for good once you have said penetrate there. The map exit says it.;
+#action {^The blue field is solid and unyielding, and hinders any progress towards$} {mapUndo} {2};
+
 #action {You fight against the current but are unable to move!} {mapUndo};
 #action {The weeds tangle up your legs and you are stuck!} {mapUndo};
 #action {You bounce off the energy field. The field shimmers.} {mapUndo};
 #action {You try to go back stage, but the actors keep getting in your way.}  {mapUndo};
-#action {Enforcer says: Where do you think you're going?}  {mapUndo};
+#action {^Enforcer says: Where do you think you're going?} {.map_block enforcer} {2};
 #action {The rabbit is blocking the hole}  {mapUndo};
 #action {^The drow prevents you from going that way} {mapUndo};
 #action {^Azrael gives you a small scratch, reminding you of her guard duty$} {mapUndo};
 #action {^The guard blocks your passage.$} {mapUndo};
 #action {^The blue security field repels your attempts to enter the hall.} {mapUndo};
-#action {^The gate is down, you must raise it first.$} {mapUndo};
 #action {^The guard pushes you back.$} {mapUndo};
 #action {^The guard shoves you back.$} {mapUndo};
 #action {Two gnolls rush out of the cave and block your path!} {mapUndo};;
@@ -2811,7 +2958,6 @@
 #action {^The knight bars your way west.$} {mapUndo};
 #action {^The tank won't let you.$} {mapUndo};
 #action {^The Trooper blocks your way %w.} {mapUndo};
-#action {^Bunj grabs you by the arm and says I don't think so pal.$} {mapUndo};
 #action {^These animals are so starved for attention, they're not going to} {mapUndo};
 #action {^The patient pushes you out of the way and shouts: Me first!!$} {mapUndo};
 #action {^The Librarian blocks your way! $} {mapUndo};

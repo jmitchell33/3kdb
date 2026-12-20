@@ -1,0 +1,66 @@
+#class {solchem} {kill};
+#class {solchem} {open};
+
+#NOP -- SolChem (Science): two floors are behind card doors, and the solchem bot gets both cards on its way.;
+#NOP -- The rager leader in the mixing tank drops the Level Alpha entry card, for the administrative floor at the top of the stairs.;
+#NOP -- The DMR leader in the president's office up there drops the Level Beta entry card, for the R&D floor at the bottom.;
+#NOP -- The map's e exits at both doors put the card in the slot and go in at once, since the door shuts again within seconds.;
+
+#var sc_alpha 0;
+#var sc_beta 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the card off a leader's corpse, only while the solchem bot runs.;
+#alias {.sc_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "solchem"} {
+        #return;
+    };
+    #var sc_card {};
+    #if {"$deathReport[mob_killed]" == "%*Rager Leader%*"} {
+        #var sc_card {level alpha entry card};
+    };
+    #elseif {"$deathReport[mob_killed]" == "%*Dmr Leader%*"} {
+        #var sc_card {level beta entry card};
+    };
+    #if {"$sc_card" == ""} {
+        #return;
+    };
+    #class {sc_hold} {kill};
+    #class {sc_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the card in between. The keep line proves it is yours.;
+    #action {^You keep Level Alpha entry card.$} {
+        #var sc_alpha 1;
+    } {3};
+    #action {^You keep Level Beta entry card.$} {
+        #var sc_beta 1;
+    } {3};
+    #class {sc_hold} {close};
+    #delay {sc_hold} {#class {sc_hold} {kill}} {5};
+    get $sc_card from corpse;
+    keep $sc_card;
+};
+
+#NOP -- .sc_door <alpha or beta> <steps>: bot step in front of a card door. With the card the bot goes in.;
+#NOP -- Without it the bot leaves out that many steps, the whole floor behind the door, and carries on.;
+#alias {.sc_door} {
+    .pause;
+    #if {"$sc_%1" != "1"} {
+        #echo {<faa>SolChem:<088> no level %1 card, the floor behind this door is skipped.};
+        #math bot[step] {$bot[step] + %2};
+    };
+    #delay {sc_door} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the cards it kept.;
+#alias {.sc_release} {
+    #undelay {sc_door};
+    #if {"$sc_alpha" == "1"} {
+        unkeep level alpha entry card;
+    };
+    #if {"$sc_beta" == "1"} {
+        unkeep level beta entry card;
+    };
+    #var sc_alpha 0;
+    #var sc_beta 0;
+};
+
+#class {solchem} {close};

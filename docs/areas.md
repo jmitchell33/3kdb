@@ -73,11 +73,11 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [CowVille Moofia](#cowvillemoofia) | 17k to 74k | Evil |  |  |
 | [Crydee](#crydee) | 78 to 14k |  |  | crydee |
 | [Da Freezer!](#dafreezer) | 23k to 39k |  |  | freezer |
-| [Darkmoore](#darkmoore) | 34 to 188k |  |  | darkmoore |
+| [Darkmoore](#darkmoore) | 34 to 188k |  |  | darkmoore, darkmoore-midian |
 | [Darkmoore Mansion](#darkmooremansion) | 502 to 49k |  |  |  |
 | [Dayln's Mind](#daylnsmind) | 9k to 96k | 1 - Repulsive and loathsome 1 - Honorable 12 - Evil |  | daylnsmind |
 | [Dead or Alive 3](#deadoralive3) | 6k to 81k |  |  | deadoralive3 |
-| [Death Taco](#deathtaco) | 44 to 51M | Evil - 1 (lettuce) | yes | deathtaco |
+| [Death Taco](#deathtaco) | 44 to 51M | Evil - 1 (lettuce) |  | deathtaco |
 | [Dexter's Laboratory](#dexterslaboratory) | 763 to 177k |  |  | dexter_lab |
 | [Dexter's Laboratory - Spacestation](#dexterslaboratoryspacestation) | 373k to 1.5M |  |  |  |
 | [Diablo II](#diabloii) | 34 to 1.6M | Evil |  |  |
@@ -168,7 +168,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Old Woman in the Shoe](#oldwomanintheshoe) | 155 to 2k |  |  | oldwomanintheshoe |
 | [Otyugh Cave](#otyughcave) | 92 to 28k | Neutral : 12+ |  | otyughcave |
 | [Pandaemonium](#pandaemonium) | 7.9k to 88k |  |  | panda1 |
-| [Pandaemonium 2.0](#pandaemonium20) | 2.3M to 216M | Evil - 5 (baal, daemon guard, guard, isis, lucifer) |  | panda2 |
+| [Pandaemonium 2.0](#pandaemonium20) | 2.3M to 216M | Evil - 4 (baal, daemon guard, isis, lucifer) |  | panda2 |
 | [Paris: Eiffel Tower](#pariseiffeltower) | 356 to 22k |  |  |  |
 | [Paris: Theatre Des Vampires](#paristheatredesvampires) | 9k to 213k |  |  |  |
 | [Petting Zoo](#pettingzoo) | 1k to 6k |  |  |  |
@@ -921,7 +921,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 143
 - **Getting there:** enter, 4w, e, s, w, s, 2e, u
 - **Getting back:** u, 2w, n, e, n, 2w, 3e, vortex
-- **Note:** The horses at the stables ride to the island town (ride isle) and back (ride crydee), and pull rope at the Island Dock crosses to the Isle of Magicians. Guards block the guards' quarters (Royal Crydee Guard) and the east dungeon cells (Dungeon Guard) until killed. The west cells are locked, and the trapdoor in the east cell down to the secret vault needs a key that the cell key doesn't fit. The maidservants' showers are for female characters only. The training quarters have a Haywood Annex grate (speedrun haywood2).
+- **Note:** The horses at the stables ride to the island town (ride isle) and back (ride crydee), and pull rope at the Island Dock crosses to the Isle of Magicians. Guards block the guards' quarters (Royal Crydee Guard) and the east dungeon cells (Dungeon Guard) until killed. The west cells are locked: kill the Dungeon Guard at the east cells, get the cell key from his corpse and just walk in. In the north one, search stuff gives a grey key. With that, unlock trapdoor and open trapdoor in the cell north of the Dungeon Guard, and the way down leads to the secret vault. No mobs live there and the money in the vault has no value. The maidservants' showers are for female characters only. The training quarters have a Haywood Annex grate (speedrun haywood2).
 - **Bot mobs:** Crydee Guard, Royal House Guard, Royal Crydee Guard, A strong Guard, A very strong Guard, Guard, Dungeon Guard, City Guard, A prisoner, A large rat, A cook, Servant (sleeping), Servant (working), An Elven merchant, A tall merchant, A merchant, A mage (practicing), A mage (meditating), A mage (reading), A boy, A girl
 - **Bots:** `crydee`
 
@@ -951,9 +951,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 161
 - **Getting there:** enter, 3e, 2s, 2e, n, 4e
 - **Getting back:** 4w, s, 2w, 2n, 3w, vortex
-- **Note:** A rather unfriendly and unkept town that was previously under martial law, feel free to visit the area now though. Darkmoore is also home to the underground city, Midian. Additionally, if you go digging in the graveyard, you'll likely fall into Gug City. Midian is under the huge tree north of the swamp clearing: the shape shifter there keeps you out until it is killed. Its second level is a maze that wraps around, so the map of Midian is incomplete. The Sleep Inn rents a room whose bed leads into a dream (wake to come back).
-- **Bot mobs:** peacekeeper, grave ghoul, swirling chaotic, madman, Entry guard, priest, tired wife, small child, burly dockworker, ABarker, shape shifter, old hag, evil spirit, beautiful vampiress, cottonmouth snake, huge swamp bat, evil-looking boggoblin, The graveyard caretaker, The Sheriff of Darkmoore
-- **Bots:** `darkmoore`
+- **Note:** A rather unfriendly and unkept town that was previously under martial law, feel free to visit the area now though. Darkmoore is also home to the underground city, Midian. Additionally, if you go digging in the graveyard, you'll likely fall into Gug City. Midian is under the huge tree north of the swamp clearing: the shape shifter there keeps you out until it is killed. All four levels are on the map now (go midian). The child Babette is shielded by Rachel until Rachel is dead. Cabal keeps you out of the tabernacle until he is dead, and Baphomet is in the sanctum behind him. The alley well (d) leads to the Cthulhu cult's chamber, and the stairs under the statue there open only with the artifact of the Evil God quest (qdata evil god). The berserk caverns behind Narcisse carry a last warning that you may not come out alive. The Sleep Inn rents a room whose bed leads into a dream (wake to come back).
+- **Bot mobs:** Minion of Cthulhu, The Almighty Cthulhu, Baphomet, the Baptiser, A spider, The wraith-form of Cabal, A monster, Drummer, Flyer, A lady without any skin, Spectre, Dog-faced painter, A climber, A blob of living flesh, A man who's just skin and bones, A man sculpting, Arachnomaniac, A strange herbalist, Lori, Lylesburg, Narcisse, Alchemist, Devil, Shuna Sassi, Jackie, Babette, Rachel, Cabal, peacekeeper, grave ghoul, swirling chaotic, madman, Entry guard, priest, tired wife, small child, burly dockworker, ABarker, shape shifter, old hag, evil spirit, beautiful vampiress, cottonmouth snake, huge swamp bat, evil-looking boggoblin, The graveyard caretaker, The Sheriff of Darkmoore
+- **Bots:** `darkmoore`, `darkmoore-midian`
 
 <a id="darkmooremansion"></a>
 ### Darkmoore Mansion
@@ -1005,16 +1005,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 44 to 51M
 
 - **Creator:** Lime
-- **Align:** Evil - 1 (lettuce)
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
-- **Hit around:** Yes (Hot Sauce, Works, and DEATH Taco hits around)
 - **Rewards:** taco shells, lettuce, tomatoes, cheese, meat, sour cream, guacamole and hot sauce to assemble tacos. The tacos give stat boosts and items (tacoinfo): Cervesa, Veggie Taco, foil wrapper, sour cream, cup of salsa, wet wipe, spork, codpiece, shot of tequila and more
-- **Timer:** 8 hours
-- **Scaling:** Yes
 - **Rooms:** 13
 - **Getting there:** enter, 4w, e, n, w, 2n, taco
 - **Getting back:** out, 2s, e, s, 2w, 3e, vortex. Return to Chaos if you're still in the ingredients area: d, (all) w, break grate, w, door, out. Return to Chaos if you've finished killing the taco(s): push door, out
-- **Note:** Stat Boosts available with combat against assembled tacos. In each ingredient room on the tray slide, grab \<ingredient\> (shell, lettuce, tomatoes, cheese, meat, cream, guacamole, sauce) makes one attack, a few per room until it says they are gone. Melting cheese strips your weapons and guacamole your armour for a while, the hot sauce blinds you, and a knock off the slide drops you to the floor with aggressive roaches (climb up from the east end). Assemble \<type\> taco in the Assembly Area (tacoinfo lists them). You cannot leave the Assembly Area until you have made a taco. Otherwise go down to the floor, break grate, w, kill the Rabid Chihuahua and go through the door. The deathtaco bot grabs every ingredient, keeps them and stops in the Assembly Area.
+- **Note:** Stat Boosts available with combat against assembled tacos. In each ingredient room on the tray slide, grab <ingredient> (shell, lettuce, tomatoes, cheese, meat, cream, guacamole, sauce) makes one attack, a few per room until it says they are gone. Melting cheese strips your weapons and guacamole your armour for a while, the hot sauce blinds you, and a knock off the slide drops you to the floor with aggressive roaches (climb up from the east end). Assemble <type> taco in the Assembly Area (tacoinfo lists them). You cannot leave the Assembly Area until you have made a taco. Otherwise go down to the floor, break grate, w, kill the Rabid Chihuahua and go through the door. The deathtaco bot grabs every ingredient, keeps them and stops in the Assembly Area.
 - **Bots:** `deathtaco`
 
 <a id="dexterslaboratory"></a>
@@ -2253,7 +2249,6 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 2.3M to 216M
 
 - **Creator:** Revelation
-- **Align:** Evil - 5 (baal, daemon guard, guard, isis, lucifer)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 500 a clear Items - Mulcifer's Hammer, Mask of Isis, Fire Ring, Black Chain, Black Gauntlets, Blood Plate, Daemon plate, Beating heart, Hellhound Claws
 - **Rooms:** 28
@@ -3280,7 +3275,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ancient Dolmen](#ancientdolmen) | 156 to 6k | Evil - 3 (bandits) Good - 2 (children) |  |  |
 | [Ant Hole](#anthole) | 20k to 177k |  |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
 | [Arcanarton](#arcanarton) | 204 to 49k |  |  | arcanarton |
-| [Around the Town of Angelo](#aroundthetownofangelo) |  |  |  |  |
+| [Around the Town of Angelo](#aroundthetownofangelo) | 74 to 153k | Good - 3 (off-duty guard, town guard of angelo, town peasant) Evil - 7 (goliath, kargile, off duty tower guard, tower guard of the bronze order, tower guard of the golden order, tower guard of the silver order, ...) Neutral - 1 (castle servant) |  | angelo, angelo-elves, angelo-caves, angelo-forest |
 | [Aruwin's Windmill](#aruwinswindmill) | 81 to 389 |  |  | windmill |
 | [Askar's Aviary](#askarsaviary) | 2.7k to 60k |  |  | aviary |
 | [Askar's Manor](#askarsmanor) | 43 to 150k |  |  | askarsmanor |
@@ -3436,7 +3431,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mordenheim's Manor](#mordenheimsmanor) | 14k to 3.1M |  |  |  |
 | [Mount Knivur](#mountknivur) | 373 to 70k |  |  | mountknivur |
 | [Mount Knivur Expansion](#mountknivurexpansion) | 32k to 126k |  |  | mountknivurexpansion |
-| [Mount Perplexus](#mountperplexus) | 92 to 103k |  |  |  |
+| [Mount Perplexus](#mountperplexus) | 21k to 368k |  |  | mountperplexus |
 | [Mount Silvermoon](#mountsilvermoon) | 6k to 187k |  |  |  |
 | [Mountain](#mountain) | 30k to 117k |  |  |  |
 | [Murus Faralain](#murusfaralain) | 101 to 68k |  |  | murus1 |
@@ -3531,7 +3526,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Kayos Wars](#kayoswars) | 38 to 41.6M | Neutral (with the boss being evil) | yes | kayos |
 | [The Library of Elandra](#libraryofelandra) | 7k to 9k |  |  | libraryofelandra |
 | [The Lost Village of Willothorn](#lostvillageofwillothorn) |  |  |  |  |
-| [The Mews](#mews) | 4k to 389k |  |  |  |
+| [The Mews](#mews) | 4k to 389k | Neutral - 1 (mugger) |  |  |
 | [The Old Hermit](#oldhermit) |  |  |  |  |
 | [The Overlands](#overlands) | 359 to 9k |  |  | overlands |
 | [The Plane of Fire](#planeoffire) | 26k to 569k |  |  |  |
@@ -3691,7 +3686,6 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 202k to 219k
 
 - **Creator:** Dynon
-- **Align:** Repulsive and Loathsome - 1
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quests - #1 - Marbles, The Obsidian Rapier
 - **Rooms:** 6
@@ -3836,12 +3830,17 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="aroundthetownofangelo"></a>
 ### Around the Town of Angelo
 
-**Fantasy**
+**Fantasy**, mob class 74 to 153k
 
 - **Creator:** Mischief and Keeble
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Bonus eternal gxp from Wzeliven, Kargile and Goliath, about 100 each. Drops: Goliath Sword and Armour of the Dragon (Goliath), Hammer of Death (Kargile), Staff and Black robes of Wzeliven, A triple-edged blade (Commander Wilson), Crystal Sword and Armour (Crystal Guard), golden, silver and bronze guard gear
+- **Rooms:** 501
 - **Getting there:** portal, 12n, leave, 5n, 14w
 - **Getting back:** 5e, 5n, w, portal
+- **Note:** The town is open. Castle Perplexus is past the town wall: buy rope at Roland's (go shop11, about 210 coins) and climb up in the southwest corner. The castle gate needs a pool cue from an off-duty guard in the guard shack (insert cue in slot). Inserting something while the gate is up lowers it again, and the mechanism can break what you insert, so never use your own weapon. The bot does all of this, and without a rope or cue it skips the castle. The same rope gets you up the broken staircase in the inn, to Neutran and the Perplexus board. A scroll in the rubble of that staircase tells of a blue field on the mountain that opens when you say penetrate. The rug in Kargile's tower room hides the quillions of the Ego Sword, for the Perplexus quest. The forest up the mountain (climb up at its base) belongs to the area too. Krag, a giant with an axe who wanders that forest, carries the Amulet of Perplexus. The plaque on the statue in the town square asks for the amulet and the Ego Sword to bring Perplexus back. Elven castle: go elvencastle. Huge elven tree: go hugetree, climb ladder with the rope. Underground Cave full of orcs, ogres and kobolds: go angelocave. Mamakin the great wyrm: go mamakin. DEATH TRAP: never enter the great hole in Mamakin's treasure chamber (go deathtrap6 stops outside). In the castle jail (jail key from the Elven royal guard) the thief Talor talks of a key under a loose stone by the kitchen, which is an ambush by six Dark Priests. Evil Lich in the Underground Cave drops the handle of the Ego Sword. Not open yet: the cell off the Castle Perplexus throne room (locked, an angel is inside), the tunnel under Adam's shack (he wants to see a pendant), the wizard's chambers behind the painting in the elven throne room (locked) and the elven haven
+- **Bot mobs:** Town Guard of Angelo, Off-duty Guard, Commander Wilson, Town Peasant, A large black bear, Crystal Guard, Tower Guard of the Bronze Order, Tower Guard of the Silver Order, Tower Guard of the Golden Order, Off Duty Tower Guard, Castle servant, Kargile, Goliath, Wzeliven the arch mage, Half-elf guard, Elf guard, An elven wanderer, An elven hunter, A pack of snarling wolves, A vicious badger, A fawn, Krag, A snarling wolf, Wounded Soldier, A brown squirrel, A cute little bunny rabbit, Elven servant, Elven cook, Elven royal guard, Dark priest, Drider Slave, Celeborn, elven champion, Elrond, Baron of Elves, Elistan, Prince of the Elves, A Leviathan Eagle, Elan, Duke of the Elves, Maleena, Queen of the Elves, Pack of kobolds, A kobold, Large orc, Large ogre, Berserker, Evil Lich, Dragon Guard, Blue Drake, Stone Golem, Mamakin - the great wyrm
+- **Bots:** `angelo`, `angelo-elves`, `angelo-caves`, `angelo-forest`
 
 <a id="aruwinswindmill"></a>
 ### Aruwin's Windmill
@@ -4908,12 +4907,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Lipscom
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** lizard hide skirts, Native spears, small decorative necklaces, giant turtle shells Coins - none, the mobs carry no gold
-- **Rooms:** 62
+- **Rewards:** lizard hide skirts, Native spears, small decorative necklaces, giant turtle shells, ninja gear, Sword of Tho-razin, dragon armour Coins - none, the mobs carry no gold
+- **Rooms:** 108
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay gamal
 - **Getting back:** board ferry, w, 8n, 7e, portal
-- **Note:** The ferry from Wayhaven lands on the eastern island. Natives, lizards, turtles and birds live on five islands linked by swims, and a canoe at the southern atoll paddles to the volcano path up to the caldera. The temple past the caldera (Temple of Quiet and the Temple of the Master) has a way in that was not found, the caldera walls only show drawings of people throwing something into the volcano. Going down into the lava is death. The gamalisland bot walks all five islands and the volcano path and ends back at the dock.
-- **Bot mobs:** Native of the Gamal Islands, Native of the Gamal Islands (female), A Native Child, Giant Lizard, Giant Sea Turtle, Tropical Bird
+- **Note:** The ferry from Wayhaven lands on the eastern island. Natives, lizards, turtles and birds live on five islands linked by swims, and a canoe at the southern atoll paddles to the volcano path up to the caldera. At the caldera, search south wall finds a door into a temple full of ninja guards, who ambush you and stop your moves. Grand Master Tho-razin sits in the Inner Temple. The long hallway before him is under arrow fire from two galleries until the red guards there are dead. The arch in the east wing of the living quarters leads to an Ancient Red Dragon, but it only lets you in with the Talisman of the Dragon that Tho-razin drops. The dragon's vault holds six pieces of dragon armour once it is dead. The portal there leads back. Going down into the lava of the caldera (d twice, the first one only warns you) does not kill you, it burns once and leaves you in a room with no exits. Port gets you out, without it you are stuck. The gamalisland bot walks all of it and ends back at the dock.
+- **Bot mobs:** Light Ninja Guard, Black Ninja Guard, Red Ninja Guard, Grand Master Tho-razin, An Ancient Red Dragon, Native of the Gamal Islands, Native of the Gamal Islands (female), A Native Child, Giant Lizard, Giant Sea Turtle, Tropical Bird
 - **Bots:** `gamalisland`
 
 <a id="gargoyleden"></a>
@@ -5837,14 +5836,17 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="mountperplexus"></a>
 ### Mount Perplexus
 
-**Fantasy**, mob class 92 to 103k
+**Fantasy**, mob class 21k to 368k
 
 - **Creator:** Mischief
 - **Reset:** Natural, usually 30-50 minutes
-- **Rooms:** 24+
+- **Rewards:** Drops: Scale of a white dragon (Xymethilyor), Ruby staff (Pilar Galan), Ring of armament (Susan Turvey), A bone wand (Wilhelm Muller), A well used axe (Jeroen Gutjahr), Claws of a white drake, A long leather whip (head cook), guard boots and helm. Gold from the hoard (get gold, once)
+- **Rooms:** 44
 - **Getting there:** portal, 12n, leave, 5n, 15w, nw, w, nw, w, look at forest, enter gap, climb up, climb up
 - **Getting back:** climb down, climb down, se, s, se, e, se, e, se, 6e, 5n, w, portal
-- **Note:** This area is accessible via the town of Angelo
+- **Note:** The cave is in the forest north of the town of Angelo. The blue field past the Ice Golem only opens once you have said penetrate there. Upstairs, the west corridor ends under a windy shaft that can only be flown up (fly up, 5 rooms): Xymethilyor the great white wyrm lies on the peak. The wind throws you back down if you stay in the shaft. The bot flies and lands by itself, and skips the wyrm if your guild has no flying
+- **Bot mobs:** Xymethilyor, the great white wyrm, Xymethilyor Guard, Xymethilyor fighter, Xymethilyor's head cook, White drake, Ice Golem - Guarding, Jeroen Gutjahr, Captain of the guard, Susan Turvey, apprentice mage, Wilhelm Muller, acolyte of Xaba, Pilar Galan, High Priest of Xaba
+- **Bots:** `mountperplexus`
 
 <a id="mountsilvermoon"></a>
 ### Mount Silvermoon
@@ -6807,7 +6809,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 404
 - **Getting there:** portal, 15e, leave, 17e, 4n, 3e (...wait for ship board ship ...wait gangplank) HM Directions: portal eforest, 7e, s, 2e (...wait for ship board ship ...wait gangplank)
 - **Getting back:** board ship ...wait gangplank, 5w, nw, 3w, portal
-- **Note:** A huge desert across the sea from the forest dock, reached on the old ship (board ship, then gangplank once it docks on the far side). Hot winds push you into a neighbouring room after a move and dust devils can blind you with sand, and the room names change on each visit, so go walks the desert one step at a time and the map follows the exits. On the ship, stairs go down to the hold, where rats live, and open door at the stern drops you into the hay storage room, where the undead scarecrow attacks. search hay there finds the Ebony marble once a reset, and getting out of the hay often takes a few tries. Off the desert are the Desert Psionicist Tents (tent), Dune Cave (cavern), the Tomb of Rutha-Al (dunes), the Desert Keep (stronghold), the Rock Pile (rocks), a sinkway and a giant turtle to ride. There is an area within Taslen where the rating changes quite a bit, 'A small stone entranceway, half-buried in the sand' - 'in'. It has 6 rooms, class 853k - 1.2m, and one of them is a death trap (go deathtrap1 stops outside).
+- **Note:** A huge desert across the sea from the forest dock, reached on the old ship (board ship, then gangplank once it docks on the far side). Hot winds push you into a neighbouring room after a move and dust devils can blind you with sand, and the room names change on each visit, so go walks the desert one step at a time and the map follows the exits. On the ship, stairs go down to the hold, where rats live, and open door at the stern drops you into the hay storage room, where the undead scarecrow attacks. search hay there finds the Ebony marble once a reset, and getting out of the hay often takes a few tries. Off the desert are the Desert Psionicist Tents (tent), Dune Cave (cavern), the Tomb of Rutha-Al (dunes), the Desert Keep (stronghold), the Rock Pile (rocks), a sinkway and a giant turtle to ride. The small stone entranceway, half-buried in the sand near the west coast (go taslencorridor, then in), leads to 4 rooms of ancient corridor with no way back out, so have a port or recall ready. North from the corridor with the odd ground the floor drops out and kills you (go deathtrap1 stops outside it). The other end holds a golden statue of a jackal, which does nothing found so far.
 - **Bot mobs:** A jackal pack leader, A large worm, A sandman, A sleek fire asp, A vicious seeker, A impossibly huge whirling dust devil, A changeling, A Giant Scorpion
 - **Bots:** `taslen`
 
@@ -7720,8 +7722,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Crashed Satellite](#crashedsatellite) | 2k to 2k |  |  |  |
 | [CybDom Inc.](#cybdominc) | 7k to 35k |  |  |  |
 | [Cybers Insurance](#cybersinsurance) | 184 to 4k |  |  |  |
-| [D.C. Megatech](#dcmegatech) | 19 to 52k |  |  | dcmegatech |
-| [D.C. Megatech 2.0](#dcmegatech20) | 26k to 1.5M | Neutral |  |  |
+| [D.C. Megatech](#dcmegatech) | 19 to 52k |  |  | dcmegatech, dcmegatech100, dcmegatech150, dcmegatech200, dcmegatech250, dcmegatech300, dcmegatech-all |
+| [D.C. Megatech 2.0](#dcmegatech20) | 24k to 19M | Neutral |  | dcmegatech20-50, dcmegatech20-100, dcmegatech20-150, dcmegatech20-200, dcmegatech20-250, dcmegatech20-300, dcmegatech20-all |
 | [Dan's Garage](#dansgarage) | 55 to 2k | 1 : Neutral |  | dansgarage |
 | [Dead-End Alley](#deadendalley) | 96 to 101 |  |  |  |
 | [Desert Mine](#desertmine) | 7k to 9k |  |  |  |
@@ -7778,7 +7780,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mos Eisley Cantina](#moseisleycantina) | 73 to 4k |  |  | moseisleycantina |
 | [Murdock Chicken Plant](#murdockchickenplant) | 373 to 50k |  |  | chicken |
 | [NASTAR](#nastar) | 266 to 61k | 18 : Evil 11 : Neutral 30 : Good |  |  |
-| [New York City](#newyorkcity) |  |  |  |  |
+| [New York City](#newyorkcity) |  to  |  |  |  |
 | [NYPD](#nypd) | 14k to 37k | 10 - Good |  |  |
 | [O'Hare International Airport](#ohareinternationalairport) | 16k to 50k |  |  |  |
 | [Oasis in the Badlands](#oasisinthebadlands) | 3k to 4k |  |  | oasisinthebadlands |
@@ -7976,11 +7978,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Cletus
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #59 Shadowrun Quest - #62, Scavenger Hunt Coins - about 5,700 a clear Items - A Hollings RX assault rifle, Partial security armour, A fragmentation grenade, An armoured longcoat
-- **Reputation:** Pinnacle Tower
 - **Rooms:** 176
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road
 - **Getting back:** n, 12w, 3s, path, w, u, 3w, d, out
-- **Note:** This area is full of terrible drivers that will run you over with their vehicle as soon as you enter the room. No worries through, all of the drivers are relatively small class. Atlanta is also home for the Tower of Cletus (3 rooms), which can only be accessed via the Center of Town when it's activated by a Wizard. The cars hit as soon as you walk in, killing one leaves its driver to kill too. Kills are many but small, a full clear is about 80 kills for 130K and 5,700 coins, with heaps of guns and armour (rifles, grenades, security armour, crowbars). The stairs up in the Green Lightning gang house need something to remove the door with, a crowbar carried isn't enough, the bot leaves that floor out.
+- **Note:** This area is full of terrible drivers that will run you over with their vehicle as soon as you enter the room. No worries through, all of the drivers are relatively small class. Atlanta is also home for the Tower of Cletus (3 rooms), which can only be accessed via the Center of Town when it's activated by a Wizard. The cars hit as soon as you walk in, killing one leaves its driver to kill too. Kills are many but small, a full clear is about 80 kills for 130K and 5,700 coins, with heaps of guns and armour (rifles, grenades, security armour, crowbars). The stairs up in the Green Lightning gang house are behind a steel door. Cowboy the netrunner drops a door remover for it: activate remover at the booth in the sewer (down from the long alley), then remove door, u. The gang leader up there drops a passcard: activate passcard at the booth in the F.T.S! leader's room, then insert passcard, n on sub-level 5 of the parking garage opens a hallway with a patrol drone and a skill-chipped monosword (push button, s to get out). Mixing up the two booths makes the turrets shoot. The bot does all of it by itself. The basement past the hallway turns away a character who has finished the Shadowrun quest. The subway station (board train) leads to the airport when a train is in. Bullet trains stop in the subway under the street (board train, exit at the stop, one every 2 minutes or so). The loop only runs one way: Houston Transportation Center, Atlanta Central Hub, MARTA Northwest and back to Houston. MARTA Northwest, under the airport, can only be reached by train, and the room east of it has the train to Detroit.
 - **Bot mobs:** A Volkswagon Emperor, A BMW Poleis, Giant Mack Truck, An Aztech Uno, Mitsubishi Nightliner driven by a couple of five-year-olds, Ares Roadster, trying to kill you, Toyota-Chrysler Jackrabbit 2050, driven by your Dean of Students, A 1973 Plymouth Duster, back from the dead, Porsche 944 turbo, A Typical Male Driver, A Typical Female Driver, A Typical Fat Driver, A Typical Teenage Driver, A Rich Bastard Driver, Truck Driver, A common street thug, gang member, gang leader, A sewer rat, Cowboy the netrunner, Bigger Badder Brother Earl, A 4th Reich security guard, A Huge Security Guard, An Atlanta Metro police officer, A homeless man, A homeless woman, A homeless vagrant, A city worker, A five-year-old delinquent, A low-level corporate executive, Bank teller, A newspaper vendor, news reporter, A church usher, An FCCCP Bible-beater, A cyberpriest, A church police, The CyberPope
 - **Bots:** `atlanta`
 
@@ -8095,13 +8096,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 92 to 152k
 
 - **Creator:** Mischief
-- **Align:** 2 Good, 3 Evil
 - **Reset:** Natural reset (30m - 1h)
 - **Rewards:** Quest - #61 Pub Crawl
 - **Rooms:** 19
 - **Getting there:** enter, u, 4n, d, 11n, 2e, enter
 - **Getting back:** leave, 2w, 11s, u, 4s, d, out
-- **Note:** The evil demon, Icodileies, has coerced two villagers to live in this destitude area, taking all of their riches and leaving them with nothing.
+- **Note:** The evil demon, Icodileies, has coerced two villagers to live in this destitude area, taking all of their riches and leaving them with nothing. A one armed old man keeps you out of his tent, where a distillery stands, until he is dead. In the room with the torch stands, pull left torch and go e at once to get into the White Structure. Once Icodileies is dead, sit throne there and a few seconds later you stand in his treasure chamber. Eight pedestals float around it, and the map knows the code to think for each one, so just type a direction (and the way back). Some hold jewelry to sell: get anklet, get earrings, get bracelet. portal leads back down.
 - **Bot mobs:** Demon Guard, Icodileies
 - **Bots:** `camazots`
 
@@ -8236,22 +8236,24 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 890
 - **Getting there:** enter, u, 3e, d, e, path, 13n, 15e, enter
 - **Getting back:** leave, 15w, 13s, path, w, u, 3w, d, out. From Science to Megatech: enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 2w, 3s, w. Return to Science: e, 3n, 2e, 6n, 12w, 3s, path, w, u, 3w, d, out
-- **Note:** The ground floor lobby has a guardroom and the mailroom, and the corridor of elevators is south and west of it. The elevator from the ground floor only goes up to floor 50 for a visitor (other floors say You are only cleared to travel on designated floors). Floor 50 is a maze of identical hallways full of Megatech Security Enforcers and patrol drones, and the elevator at its far end rides on up to floor 100. The elevators are slow: a call takes about a hundred seconds, and go and the bot wait for them. Enforcers bar the way until they are killed, so walks here step room by room.
-- **Bot mobs:** Megatech Security Enforcer, patrol drone
-- **Bots:** `dcmegatech`
+- **Note:** The ground floor lobby has a guardroom and the mailroom, and the corridor of elevators is south and west of it. Each elevator only joins two floors, so you go up one floor at a time: 1 to 50, then the elevator at the far end of every floor to 100, 150, 200, 250 and 300. Every floor is a maze of nearly identical hallways full of Megatech Security Enforcers and patrol drones, and has its own bot (dcmegatech is floor 50, then dcmegatech100 to dcmegatech300). dcmegatech-all does the ground floor and all six in one go, about 1,000 steps. Floor 300 has Elite Corporate Enforcers, who keep you in the room until they are dead, and motorized scouts that come hunting you. The floors from 350 up are behind wall panels that take the four passkeys of the Megatech quest. Fred, who starts it, sits behind the door in the guardroom, and that door no longer opens once you have finished the quest. The fissure in the first hallway leads to D.C. Megatech 2.0. The elevators are slow: a call takes about a hundred seconds, and go and the bot wait for them. Enforcers bar the way until they are killed, so walks here step room by room. The panel that takes yours is in a different room for each player, megapanel walks the floor and finds it. They are only for someone still on that quest: once it is done Fred's closet stays shut and all five things in Bob's trailer open the death trap. The main elevator (floors 1 to 475) at the end of the other elevator corridor answers that it is shut down until 9AM tomorrow.
+- **Bot mobs:** Megatech Security Enforcer, Megatech Elite Corporate Enforcer, motorized scout, patrol drone, A bored security guard, Barney Kitias
+- **Bots:** `dcmegatech`, `dcmegatech100`, `dcmegatech150`, `dcmegatech200`, `dcmegatech250`, `dcmegatech300`, `dcmegatech-all`
 
 <a id="dcmegatech20"></a>
 ### D.C. Megatech 2.0
 
-**Science**, mob class 26k to 1.5M
+**Science**, mob class 24k to 19M
 
 - **Creator:** Cletus
-- **Align:** Neutral
 - **Reset:** Natural, usually 30-50 minutes
-- **Rooms:** 23
+- **Rewards:** Gold Megatech Security Armour from the sergeant on floor 250, Silver Megatech Security Armour, A visored helmet and A Megatech Taser Stick (TM) (enchanted) from the enforcers
+- **Rooms:** 900
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 2w, 3s, w, fissure
 - **Getting back:** e, 3n, 2e, 6n, 12w, 3s, path, w, u, 3w, d, out
-- **Note:** Presumably it's the same map as D.C. Megatech 1.0, however, it may be impossible to reach all floors/rooms if you have completed the Megatech quest. While this area may not initially appear to have a high class of mobs to fight, there can be several mobs located in one room, and they are aggressive.
+- **Note:** The same building as D.C. Megatech 1.0, reached by the fissure in its first hallway, with the same elevators (each one joins two floors) and the mail chute on floor 300 that drops you back to the ground floor. The mobs look the same but are far stronger, they are aggressive and up to five of them share a room. Most are 1M to 1.5M class, the toughest are the plain enforcers (about 8M) and their sergeant (19M) on floor 250. Each floor has its own bot (dcmegatech20-50 to dcmegatech20-300) and dcmegatech20-all does the ground floor and all six in one go. The floors from 350 up want the passkeys of the Megatech quest. The panel that takes yours is in a different room for each player, megapanel walks the floor and finds it. They are only for someone still on that quest: once it is done Fred's closet stays shut and all five things in Bob's trailer open the death trap. The main elevator (floors 1 to 475) at the end of the other elevator corridor answers that it is shut down until 9AM tomorrow.
+- **Bot mobs:** Megatech Security Enforcer, Megatech Security Enforcer Sergeant, Megatech Corporate Enforcer Elite, Megatech Elite Corporate Enforcer, motorized scout, patrol drone, A bored security guard, Barney Kitias (postal)
+- **Bots:** `dcmegatech20-50`, `dcmegatech20-100`, `dcmegatech20-150`, `dcmegatech20-200`, `dcmegatech20-250`, `dcmegatech20-300`, `dcmegatech20-all`
 
 <a id="dansgarage"></a>
 ### Dan's Garage
@@ -8315,6 +8317,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 137
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter
 - **Getting back:** s, 2w, 12s, 13w, 9s, u, 4s, d, out
+- **Note:** A bullet train runs between the Detroit Metro Express Annex and MARTA Northwest in Atlanta (board train, exit at the stop). Another one stops at the Subway Terminal from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so).
 
 <a id="drexlernanolabs"></a>
 ### Drexler Nanolabs
@@ -8611,12 +8614,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 3k to 158k
 
 - **Creator:** Pistil
-- **Align:** Good
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 20
 - **Getting there:** enter, u, 4n, d, 19n, 3e
 - **Getting back:** 3w, 19s, u, 4s, d, out. Note: The terminal is accesible from entrances on n/w/s/e sides.
-- **Note:** Houston Transportation Center's Northern Expansion Terminal, looks like it's in the works of being built. Guards are at every station after word got out that someone is planning to attack it. Check out the underground level, as you'll be able to find an ammo shop, light shop, pub, and trade shop.
+- **Note:** Houston Transportation Center's Northern Expansion Terminal, looks like it's in the works of being built. Guards are at every station after word got out that someone is planning to attack it. Check out the underground level, as you'll be able to find an ammo shop, light shop, pub, and trade shop. A bullet train comes here from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so).
 
 <a id="icare"></a>
 ### ICARE
@@ -8965,12 +8967,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="newyorkcity"></a>
 ### New York City
 
-**Science**
+**Science**, mob class  to 
 
 - **Creator:** Sorva
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #21 NY Mugger
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e. Return to Pinnacle (Chaos): 3e, enter
+- **Note:** A bullet train comes to the Grand Central Terminal from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so).
 
 <a id="nypd"></a>
 ### NYPD
@@ -9061,13 +9064,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 34 to 73k
 
 - **Creator:** Cletus
-- **Align:** Neutral
 - **Reset:** Natural
 - **Rewards:** Mission - Pittsburgh Cleanup Coins - about 950 from 18 kills (5/5 fleecing) Items - An explosive ammo clip (Fred, Al), 6-14K2 Integrated Combat Rifle (Fred), A crumpled up piece of paper (Creature), A shredded scrap of newspaper (Slug), A fragmentation grenade (Al), A gyro-mount (Al), A Glock Excel-IV Series Minigun (Al)
 - **Rooms:** 34
 - **Getting there:** enter, u, 4n, d, 18n, 19e, (enter)
 - **Getting back:** 19w, 18s, u, 4s, d, out
-- **Note:** Pittsburgh is a flattened suburb past the valley entrance (go pittsburgh): animated plants, slugs, sludge and Antibodies in the ruins, a subway platform below and a basement under the houses to the east. Al at the camp blocks the way north and Jeffrey Walters, the blur, blocks the basement until they die. Private Barnes keeps everyone out of the army tent. The basement stairs up sometimes break and drop you back down.
+- **Note:** Pittsburgh is a flattened suburb past the valley entrance (go pittsburgh): animated plants, slugs, sludge and Antibodies in the ruins, a subway platform below and a basement under the houses to the east. Al at the camp blocks the way north and Jeffrey Walters, the blur, blocks the basement until they die. Private Barnes keeps everyone out of the army tent. The basement stairs up sometimes break and drop you back down. A bullet train comes to the train loading platform from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so).
 - **Bot mobs:** A strange animated plant, A strange furry creature, A pool of sludge, A giant slug, Antibody, Fred, A survivalist friend of Al's, Al, a survivalist who continues to survive, Jeffrey Walters, the blur
 - **Bots:** `pittsburgh`
 
@@ -9231,7 +9233,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 21
 - **Getting there:** enter, u, 4n, d, 27n, 2w, enter
 - **Getting back:** leave, 2e, 27s, u, 4s, d, out
-- **Note:** DMR and rager gang members fight over the factory, and a gang member shoves you back until killed. The doors to the administrative floor (top of the stairs) and the R&D lab (bottom) need a card in their slot, the card hasn't turned up yet. The mixing tank (enter hole on the production floor) is dark.
+- **Note:** DMR and rager gang members fight over the factory, and a gang member shoves you back until killed. The rager leader hides in the mixing tank (enter hole on the production floor, glance to see the room) and drops the Level Alpha entry card. It opens the door at the top of the stairs (insert card, then e at once, since it shuts again within seconds) to the administrative floor, where the DMR leader sits in the president's office and drops the Level Beta entry card. That one opens the door at the bottom of the stairs to the R&D lab with the DMR scientist. Going back out needs no card.
 - **Bot mobs:** A DMR member, A rager member, A quick rager member, A tough rager member, A huge rager member
 - **Bots:** `solchem`
 

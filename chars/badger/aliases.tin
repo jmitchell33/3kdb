@@ -368,6 +368,12 @@
     drop corpse;
 };
 
+#NOP -- .bag_put <n>: one bag of a paced run. A drop picked up meanwhile still counts as just bagged (smuggle.tin).;
+#alias {.bag_put} {
+    .smug_bagged;
+    put all in @bagId{%1};
+};
+
 #alias {bag1} {
     #NOP -- ident sell (ident.tin) is carrying things to the shops, a kill on the way mustn't bag them;
     #if {&{bid} && "$bid[state]" == "sell"} {
@@ -383,8 +389,15 @@
     #var bag1_active 1;
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
-    #loop $tmpBagCount @bag_first{} tmpBag {
-        put all in @bagId{$tmpBag};
+    #NOP -- After a kill the bags go out five at a time (.bag_run, common/aliases.tin), too many answers at once crash tt++.;
+    #NOP -- Typed or from a script they all go out at once, so the next command still comes after the bagging.;
+    #if {"$corpseTrigRunning" == "1"} {
+        .bag_run $tmpBagCount;
+    } {
+        .bag_run_stop;
+        #loop $tmpBagCount @bag_first{} tmpBag {
+            put all in @bagId{$tmpBag};
+        };
     };
     #NOP -- the "You put" line clears bagsFull and bag1_active in gypsyid.tin, one action per line;
     #NOP -- Typed by hand (not from the corpse actions): say so when nothing went into a bag.;
@@ -525,6 +538,7 @@
 };
 
 #alias {bag2} {
+    .bag_run_stop;
     #format tmpBagCount {%d} $bagcount;
     #if {$tmpBagCount < 1} {
         #return;
@@ -1513,7 +1527,8 @@ _mantle_cmd;
     bcy+ crydee;
     bcy+ cubes;
     bcy+ darklyndpark;
-    bcy+ dcmegatech;
+    bcy+ dcmegatech-all;
+    bcy+ dcmegatech20-all;
     bcy+ desertpalace;
     bcy+ toddlerhouse;
     bcy+ usedcarlot;
@@ -1533,6 +1548,7 @@ _mantle_cmd;
     bcy+ simpsons2;
     bcy+ kyoto;
     bcy+ darkmoore;
+    bcy+ darkmoore-midian;
     bcy+ abbey;
     bcy+ chaoscandystore;
     bcy+ leprechaunvillage;
@@ -1692,6 +1708,11 @@ _mantle_cmd;
     bcy+ snowbeast;
     bcy+ snowbeastlair;
     bcy+ megatokyo;
+    bcy+ angelo;
+    bcy+ angelo-elves;
+    bcy+ angelo-caves;
+    bcy+ angelo-forest;
+    bcy+ mountperplexus;
     bcy+ longshadow;
     amorgueon;
 };
@@ -1929,8 +1950,9 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {amorgueoff} {type} {corpses} {desc} {Full corpse storage during a bot goes to the morgue: off}}};
 #list badger3kdb add {{{name} {aszquieton} {type} {corpses} {desc} {Hide the Section Z corpsetrig cap swallow answers when a capsule is still working: on}}};
 #list badger3kdb add {{{name} {aszquietoff} {type} {corpses} {desc} {Hide the Section Z corpsetrig cap swallow answers when a capsule is still working: off}}};
-#list badger3kdb add {{{name} {aaligntryon} {type} {misc} {desc} {Protection from good and evil in turns on bots whose mob side is not known: on}}};
-#list badger3kdb add {{{name} {aaligntryoff} {type} {misc} {desc} {Protection from good and evil in turns on bots whose mob side is not known: off}}};
+#list badger3kdb add {{{name} {dalign} {type} {misc} {desc} {Cast detect evil and detect good, and list which side everyone in the room is on}}};
+#list badger3kdb add {{{name} {aaligntryon} {type} {misc} {desc} {Learn which side mobs are on (detect spells, and both protections in turns): on}}};
+#list badger3kdb add {{{name} {aaligntryoff} {type} {misc} {desc} {Learn which side mobs are on (detect spells, and both protections in turns): off}}};
 #list badger3kdb add {{{name} {aidlearnon} {type} {misc} {desc} {Item learning for idata, loot sources and examines: on}}};
 #list badger3kdb add {{{name} {aidlearnoff} {type} {misc} {desc} {Item learning for idata, loot sources and examines: off}}};
 #list badger3kdb add {{{name} {ixexamine} {type} {misc} {desc} {Examine a carried item and save it for idata. ixexamine <item> as <name> for an item whose examine has no name line}}};
@@ -1964,7 +1986,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {amy3} {type} {areas} {desc} {Freeway bear (amy): walk part 3}}};
 #list badger3kdb add {{{name} {amy4} {type} {areas} {desc} {Freeway bear (amy): smash the grate, squeeze through, pry the crack}}};
 #list badger3kdb add {{{name} {amy5} {type} {areas} {desc} {Freeway bear (amy): go through the crack and walk the last part}}};
-#list badger3kdb add {{{name} {bcycle-donates} {type} {areas} {desc} {Bot cycle add: sewers, then alizarian, alphabet, anchorman, android, angels2, antimammonist, aquarium, arcanarton, archon, atlanta, auntmay, aviary, balur, bedroom, blingdenwood, bombfreaks, bunker, camazots, carnegie1, carnegie2, catacombs, catacombs2, chapel, cowville, cowville-arena, crydee, cubes, darklyndpark, dcmegatech, desertpalace, toddlerhouse, usedcarlot, daylnsmind, merctraining, globalmercdetroit, nomadcamp, floridasinkhole, alagonshill, alienship, dukenukem, javelinstower, overlands, tencommandments, spectralwarehouse, simpsons, simpsons2, kyoto, darkmoore, abbey, chaoscandystore, leprechaunvillage, ruinedbunker, symbearncrypt, tombofkingalaren, newaroviangraveyard, aidenscrypt, codenamekodiak, gnolloutpost, fidohell, grandsummoner, mysticforest, frostgiantlair, colosseum, hellpit, bombshelter, towerofpaktor, chicagozoo, oldwomanintheshoe, ladder, libraryofelandra, clearfallsvalley, dansgarage, moseisleycantina, quiethenge, disneyworld, epcot, ralintarostower, dbz, dexter_lab, electriccave, elven-woods, encampment, enchanted-spring, fire-giants, forestofwolves, freezer, gasstation, guilesforest, halo, hell2, hippies, hobgoblin, hyperfunk, hyperfunk2, isleofbones, jaffa, kellen, kordmutual, land, land2, larem-cemetery, lost-woods, lostsubmarine, menhirs, monkeytown, mortimer, mtg, murus1, museum, nomads, observatory, orc-village, panda1, panda2, pedes, big_pedes, physicslab, pittsburgh, pol, pol2, pol3, rimalkins, seal, seacave, serinth, shadowtree, solchem, spookypines, stonemaze, truck, whores, windmill, witchhat, bigredshoe, fragglerock, banditcamp, antietam, ultimatetournament, abandonedbuilding, mountknivur, mountknivurexpansion, rotc, devourercavern, hockeyarena, uedinstallation, elementalplanes, contention, warhammer, icefishing, templeofsyrinx, calvinandhobbes, hauntedhouse, illuminatipyramid, lastchancetruckstop, ruinsofanoldcity, sarkathkhan, hut, gremlins, smileyland, magicfungus, karakshut, richmansion, hiddencrevice, deadoralive3, gamershouse, alphateam, witchcoven, burdoggorge, unicorns, chaosmall, rlyeh, rilians, azralstower, crystaltunnel, blackpyramid, bigtop, jagsbar, seinfeldstudioset, greatwellofcrenda, valleyofthetribes, dune, lookingglassland, gamalisland, oasisinthebadlands, xanthswamp, taslen, dunecave, deserttomb (one trip on the Taslen ship), sandpit, rednecktrailer, pirateship, isleofvilanthia, necromancerslair, towerofthemoon, bukkentunnels, evilsquirreltree, cloudcity, harpyforest, mantlecorps, houseoftrix, fortinthewoods, mousetrailscottage, snowbeast, snowbeastlair, megatokyo, longshadow last. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
+#list badger3kdb add {{{name} {bcycle-donates} {type} {areas} {desc} {Bot cycle add: sewers, then alizarian, alphabet, anchorman, android, angels2, antimammonist, aquarium, arcanarton, archon, atlanta, auntmay, aviary, balur, bedroom, blingdenwood, bombfreaks, bunker, camazots, carnegie1, carnegie2, catacombs, catacombs2, chapel, cowville, cowville-arena, crydee, cubes, darklyndpark, dcmegatech-all, dcmegatech20-all, desertpalace, toddlerhouse, usedcarlot, daylnsmind, merctraining, globalmercdetroit, nomadcamp, floridasinkhole, alagonshill, alienship, dukenukem, javelinstower, overlands, tencommandments, spectralwarehouse, simpsons, simpsons2, kyoto, darkmoore, abbey, chaoscandystore, leprechaunvillage, ruinedbunker, symbearncrypt, tombofkingalaren, newaroviangraveyard, aidenscrypt, codenamekodiak, gnolloutpost, fidohell, grandsummoner, mysticforest, frostgiantlair, colosseum, hellpit, bombshelter, towerofpaktor, chicagozoo, oldwomanintheshoe, ladder, libraryofelandra, clearfallsvalley, dansgarage, moseisleycantina, quiethenge, disneyworld, epcot, ralintarostower, dbz, dexter_lab, electriccave, elven-woods, encampment, enchanted-spring, fire-giants, forestofwolves, freezer, gasstation, guilesforest, halo, hell2, hippies, hobgoblin, hyperfunk, hyperfunk2, isleofbones, jaffa, kellen, kordmutual, land, land2, larem-cemetery, lost-woods, lostsubmarine, menhirs, monkeytown, mortimer, mtg, murus1, museum, nomads, observatory, orc-village, panda1, panda2, pedes, big_pedes, physicslab, pittsburgh, pol, pol2, pol3, rimalkins, seal, seacave, serinth, shadowtree, solchem, spookypines, stonemaze, truck, whores, windmill, witchhat, bigredshoe, fragglerock, banditcamp, antietam, ultimatetournament, abandonedbuilding, mountknivur, mountknivurexpansion, rotc, devourercavern, hockeyarena, uedinstallation, elementalplanes, contention, warhammer, icefishing, templeofsyrinx, calvinandhobbes, hauntedhouse, illuminatipyramid, lastchancetruckstop, ruinsofanoldcity, sarkathkhan, hut, gremlins, smileyland, magicfungus, karakshut, richmansion, hiddencrevice, deadoralive3, gamershouse, alphateam, witchcoven, burdoggorge, unicorns, chaosmall, rlyeh, rilians, azralstower, crystaltunnel, blackpyramid, bigtop, jagsbar, seinfeldstudioset, greatwellofcrenda, valleyofthetribes, dune, lookingglassland, gamalisland, oasisinthebadlands, xanthswamp, taslen, dunecave, deserttomb (one trip on the Taslen ship), sandpit, rednecktrailer, pirateship, isleofvilanthia, necromancerslair, towerofthemoon, bukkentunnels, evilsquirreltree, cloudcity, harpyforest, mantlecorps, houseoftrix, fortinthewoods, mousetrailscottage, snowbeast, snowbeastlair, megatokyo, longshadow last. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
 #list badger3kdb add {{{name} {bcycle-other} {type} {areas} {desc} {Bot cycle add: angels, ants, banshees, borg, cae, carebears-all, checkers, chessboard, chicken, chin1, chin2, colors, crystals-all, derthalas, dundee18, groceries, harfain, heaven, hoteltrans, hoteltrans2, humpty, icyblue, knights, mantis2, murus2, puppies, simpsons-plant, smurfs, summerset, summerset2, tao, treants, treehouse-blue, turkeys, wsea-sewer, wsea-slum, xaxis, zelligars. They donate like bcycle-donates but take longer to clear. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
 #list badger3kdb add {{{name} {bcycle-xp} {type} {areas} {desc} {Bot cycle add: mahjong, aegis-all, sectionz-arcade, zodiacs, zodiacs2, mahjong, aegis-all. Turns the morgue trip off once, amorgueon keeps it on after that}}};
 

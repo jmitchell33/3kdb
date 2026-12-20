@@ -1,7 +1,8 @@
 #class {align_learn} {kill};
 #class {align_learn} {open};
 
-#NOP -- Collects which mobs are good or evil for adata. A block by protection from good or evil proves the attacker's side.;
+#NOP -- Collects which mobs are good, evil or neutral for adata. A block by protection from good or evil proves the attacker's side,;
+#NOP -- and so do the detect evil and detect good spells, which name every creature in the room.;
 #NOP -- The block line has no name, the line after it does (X struck, but did no damage to you).;
 #NOP -- It is saved to logs/<character>/mob_align.tin, one small variable per area.;
 
@@ -15,11 +16,12 @@
 #action {^%* struck, but did no damage to you.$} {
     .pmoSeen {%1};
     .mob_align_seen {%1};
+    .align_want {%1};
     mobAttackTrack melee;
 } {4};
 
 #NOP -- Caps that keep every variable small. A very large variable crashes tt++ when it is copied.;
-#var mob_align_cfg {{max_mobs}{40}{max_areas}{300}{save_secs}{60}};
+#var mob_align_cfg {{max_mobs}{80}{max_areas}{300}{save_secs}{60}};
 #var mob_align_pending {};
 
 #alias {.mob_align_key} {
@@ -50,6 +52,7 @@
     };
     .mob_align_key {$mob_align_area_now};
     #format mob_align_mob {%l} {%1};
+    #replace mob_align_mob {{^(an?|the) }} {};
     #if {"$mob_align_k" == "" || "$mob_align_mob" == ""} {
         #return;
     };
@@ -72,7 +75,11 @@
     #var {mobAlign_$mob_align_k} {$mob_align_t};
     #var {mobAlignAreas[$mob_align_k]} {$mob_align_area_now};
     #class {mob_align_data} {close};
-    #echo {<dea>  Learned: <fff>%1<dea> is %2 (protection from %2 blocked it, $mob_align_area_now).<088>};
+    #if {"%3" == "spell"} {
+        #echo {<dea>  Learned: <fff>%1<dea> is %2 (detect spells, $mob_align_area_now).<088>};
+    } {
+        #echo {<dea>  Learned: <fff>%1<dea> is %2 (protection from %2 blocked it, $mob_align_area_now).<088>};
+    };
     #delay {mob_align_save} {.mob_align_save} {$mob_align_cfg[save_secs]};
 } {2};
 
@@ -124,6 +131,202 @@
     #echo {<dea>  Side of the $bot[alias] mobs not known yet, trying protection from $align_side.<088>};
     _align_swap $align_side prots;
 } {2};
+
+#NOP -- The detect spells. dalign asks about everyone in the room and shows the answers.;
+#NOP -- With btoggle aligntry on, the first fight with a kind of mob that is not known in this area asks by itself.;
+#NOP -- Only mobs you fight are saved, because the spells also name players, pets and things on the floor.;
+#var alscan_names {};
+#var alscan_want {};
+#var alscan_tries {};
+#var alscan_room 0;
+#var alscan_sides {};
+#var alscan_line {};
+#var alscan_show 0;
+
+#alias {dalign} {
+    #var alscan_show 1;
+    .align_cast;
+} {2};
+
+#alias {.align_cast} {
+    #if {"$guild" != "mage"} {
+        #return;
+    };
+    #var alscan_names {};
+    #var alscan_sides {};
+    #var alscan_room 0;
+    #map get roomvnum alscan_room;
+    cast detect evil;
+    cast detect good;
+    #delay {align_cast_wait} {.align_cast_over} {12};
+} {2};
+
+#alias {.align_cast_over} {
+    #undelay {align_cast_wait};
+    #class {align_scan_read} {kill};
+    #var alscan_want {};
+    #var alscan_show 0;
+} {2};
+
+#action {^You cast detect {evil|good} on the room.$} {
+    #var alscan_side {%1};
+    #var alscan_line {};
+    #class {align_scan_read} {open};
+    #action {^%*$} {.align_line {%%1}} {1};
+    #class {align_scan_read} {close};
+    #delay {align_scan_stop} {#class {align_scan_read} {kill}} {2};
+} {1};
+
+#NOP -- A long name wraps, so lines are joined until one name has its answer.;
+#alias {.align_line} {
+    #if {"%1" == "The room is %*"} {
+        #undelay {align_scan_stop};
+        #class {align_scan_read} {kill};
+        .align_scan_done;
+        #return;
+    };
+    #var alscan_line {$alscan_line %1};
+    #var alscan_hit {};
+    #regex {$alscan_line} {{^ *(.+?) +(does not radiate|radiates) +an +aura +of +(?:Evil|Good)\.$}} {
+        #var alscan_hit {&2};
+        #var alscan_yes {&3};
+    };
+    #format alscan_len {%L} {$alscan_line};
+    #if {"$alscan_hit" == ""} {
+        #if {$alscan_len > 300} {
+            #var alscan_line {};
+        };
+        #return;
+    };
+    #var alscan_line {};
+    .align_mark {$alscan_hit} {$alscan_yes};
+} {2};
+
+#NOP -- Your own summons and familiar are marked, and a corpse has no side any more.;
+#alias {.align_mark} {
+    #regex {%1} {{\[|corpse}} {
+        #var alscan_hit {};
+    };
+    #if {"$alscan_hit" == ""} {
+        #return;
+    };
+    .align_key {%1};
+    #if {"%2" == "radiates"} {
+        #var alscan_names[$alscan_key] {$alscan_side};
+    };
+    #elseif {"$alscan_names[$alscan_key]" == ""} {
+        #var alscan_names[$alscan_key] {neutral};
+    };
+} {2};
+
+#alias {.align_key} {
+    #format alscan_key {%l} {%1};
+    #replace alscan_key {{^(an?|the) }} {};
+    #replace alscan_key {{ +\([^)]*\)}} {};
+    #replace alscan_key {{[^a-z0-9]}} {};
+} {2};
+
+#alias {.align_scan_done} {
+    #var alscan_sides[$alscan_side] 1;
+    #if {"$alscan_sides[evil]" != "1" || "$alscan_sides[good]" != "1"} {
+        #return;
+    };
+    #if {$alscan_show} {
+        #foreach {*alscan_names[]} {alscan_n} {
+            #echo {<dea>  %-40s<fff>%s<088>} {$alscan_n} {$alscan_names[$alscan_n]};
+        };
+    };
+    #foreach {$alscan_want[]} {alscan_n} {
+        .align_take {$alscan_n};
+    };
+    .align_cast_over;
+} {2};
+
+#NOP -- .align_take <mob>: saves the mob when the last scan has its side.;
+#alias {.align_take} {
+    .align_find {%1};
+    #if {"$alscan_side_of" != ""} {
+        .mob_align_learn {%1} {$alscan_side_of} {spell};
+    };
+} {2};
+
+#NOP -- .align_find <mob>: leaves its side in alscan_side_of. A mob that attacks first only shows the short name (Enforcer),;
+#NOP -- that one counts when every full name it fits in has the same side.;
+#alias {.align_find} {
+    #var alscan_side_of {};
+    .align_key {%1};
+    #if {"$alscan_key" == ""} {
+        #return;
+    };
+    #if {"$alscan_names[$alscan_key]" != ""} {
+        #var alscan_side_of {$alscan_names[$alscan_key]};
+        #return;
+    };
+    #foreach {*alscan_names[]} {alscan_f} {
+        #if {"$alscan_f" == "%*$alscan_key%*"} {
+            #if {"$alscan_side_of" == ""} {
+                #var alscan_side_of {$alscan_names[$alscan_f]};
+            };
+            #elseif {"$alscan_side_of" != "$alscan_names[$alscan_f]"} {
+                #var alscan_side_of {mixed};
+            };
+        };
+    };
+    #if {"$alscan_side_of" == "mixed"} {
+        #var alscan_side_of {};
+    };
+} {2};
+
+#NOP -- .align_want <mob>: a mob you are fighting. A kind that died before the answer came is tried again, three times at most.;
+#alias {.align_want} {
+    #if {"$align_try" != "1" || "$guild" != "mage"} {
+        #return;
+    };
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "{$badger_epower_bots}"} {
+        #return;
+    };
+    #var alscan_area {};
+    #map get roomarea alscan_area;
+    .mob_align_key {$alscan_area};
+    #format alscan_mob {%l} {%1};
+    #replace alscan_mob {{^(an?|the) }} {};
+    #if {"$mob_align_k" == ""} {
+        #return;
+    };
+    #if {&{mobAlign_$mob_align_k}} {
+        #var alscan_t {${mobAlign_$mob_align_k}};
+        #if {"$alscan_t[$alscan_mob]" != ""} {
+            #return;
+        };
+    };
+    .align_key {%1};
+    #if {"$alscan_key" == ""} {
+        #return;
+    };
+    #var alscan_vn 0;
+    #map get roomvnum alscan_vn;
+    #if {"$alscan_vn" == "$alscan_room" && "$alscan_sides[evil]" == "1" && "$alscan_sides[good]" == "1"} {
+        .align_find {%1};
+        #if {"$alscan_side_of" != ""} {
+            .align_take {%1};
+            #return;
+        };
+    };
+    #if {"$alscan_want[$alscan_key]" != ""} {
+        #return;
+    };
+    #math alscan_n {0 + $alscan_tries[$alscan_key]};
+    #if {$alscan_n >= 3} {
+        #return;
+    };
+    #math alscan_tries[$alscan_key] {$alscan_n + 1};
+    #var alscan_busy {&alscan_want[]};
+    #var alscan_want[$alscan_key] {%1};
+    #if {$alscan_busy == 0} {
+        .align_cast;
+    };
+} {2};
+#action {^You attack %*.$} {.align_want {%1}} {3};
 
 #class {align_learn} {close};
 

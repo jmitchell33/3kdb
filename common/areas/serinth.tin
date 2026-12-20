@@ -116,7 +116,7 @@
 #NOP -- The Rune sword (enchanted) from Serinth 1.0 is a plain sword and is not taken.;
 #NOP -- With ser_rune_keep set to 1 they are taken out of the corpse and kept before any corpse action can bag them.;
 #NOP -- That only happens while the +serinth2 or +lucanus bot runs. corpse_trig (common/corpsetrig.tin) calls this first.;
-#NOP -- keep is only sent once the game says the get worked. Nothing is sent when nothing came out.;
+#NOP -- The get and the keep go out together. When nothing came out, the keep only costs a You have no line.;
 #NOP -- ser_rune_do: a command a player can set in their own files, empty by default. It runs once for each item;
 #NOP -- that came out, with its word (rune or runesword) after it.;
 #if {&{ser_rune_keep} == 0} {
@@ -154,7 +154,6 @@
     #NOP -- Its actions are gone once its own answers are in, so the next Ok. is this get's.;
     #action {^Ok[.]$} {
         .ser_rune_end;
-        keep $ser_rw;
         #if {"$ser_rune_do" != ""} {
             $ser_rune_do $ser_rw;
         };
@@ -163,7 +162,9 @@
         .ser_rune_end;
     } {2};
     #class {ser_rune_get} {close};
+    #NOP -- The get and the keep go out together, or a corpse action like a bag takes it in between.;
     get $ser_rw from corpse;
+    keep $ser_rw;
     #delay {ser_rune_get} {.ser_rune_end} {3};
 };
 

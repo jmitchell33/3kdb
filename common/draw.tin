@@ -1192,51 +1192,103 @@
     };
 };
 
-#NOP -- .map_cmds_line: the Cmds line, what you can type in the map's room that the room line doesn't show.;
-#NOP -- That is an exit the room line leaves out (touch stone), or a direction that needs a command first (e: push button, e).;
+#NOP -- .map_cmds_line: the Cmds line, every way out of the map's room and what to type for it.;
+#NOP -- Words that lead into or out of an area come first (portal, enter), then other words and directions that need a command (e: push button, e), then the plain directions (n,u).;
 #NOP -- An exit the map runs its own code for (a ride) shows by name, since typing the name runs it.;
+#NOP -- A direction the room line leaves out stands by itself, and the way into a death trap has (death trap) behind it.;
 #alias {.map_cmds_line} {
     #var roomMapCmdStr {};
     #map get roomname draw_cmd_name;
+    #map get roomvnum draw_cmd_room;
+    #map get roomarea draw_cmd_area;
+    #map get roomexit draw_cmd_ex;
     #var draw_cmd_seen {,};
     #regex {$draw_cmd_name} {{\(([^()]*)\)\s*$}} {
         #var draw_cmd_seen {,&2,};
     };
     #replace draw_cmd_seen { } {};
-    #map get roomexit draw_cmd_ex;
+    #var draw_cmd_first {};
+    #var draw_cmd_dirs {};
+    #NOP -- draw_cmd_words: the rooms a word exit leads to. A direction to the same room is only there to draw the map, so it stays off.;
+    #var draw_cmd_words {};
+    #foreach {*draw_cmd_ex[]} {draw_cmd_x} {
+        #if {"$draw_cmd_x" != "{n|s|e|w|ne|nw|se|sw|u|d}"} {
+            #var {draw_cmd_words[$draw_cmd_ex[$draw_cmd_x]]} 1;
+        };
+    };
     #foreach {*draw_cmd_ex[]} {draw_cmd_x} {
         #map exit {$draw_cmd_x} save {draw_cmd_e};
         #var draw_cmd_c {$draw_cmd_e[command]};
-        #NOP -- With no exit list in the room's name there is nothing to compare, so only commands show.;
-        #var draw_cmd_in 0;
-        #if {"$draw_cmd_seen" == "," || "$draw_cmd_seen" == "%*,$draw_cmd_x,%*"} {
-            #var draw_cmd_in 1;
-        };
-        #var draw_cmd_show {};
-        #var draw_cmd_code 0;
-        #regex {$draw_cmd_c} {{^[.#]|#}} {
-            #var draw_cmd_code 1;
-        };
-        #if {$draw_cmd_code} {
-            #if {!$draw_cmd_in} {
-                #var draw_cmd_show {$draw_cmd_x};
+        #var draw_cmd_show {$draw_cmd_x};
+        #var draw_cmd_gate 0;
+        #var draw_cmd_plain 0;
+        #if {"$draw_cmd_x" == "{n|s|e|w|ne|nw|se|sw|u|d}"} {
+            #var draw_cmd_code 0;
+            #regex {$draw_cmd_c} {{^[.#]|#}} {
+                #var draw_cmd_code 1;
+            };
+            #if {!$draw_cmd_code && "$draw_cmd_c" != "$draw_cmd_x"} {
+                #replace draw_cmd_c {;} {, };
+                #var draw_cmd_show {$draw_cmd_x: $draw_cmd_c};
+            };
+            #elseif {"$draw_cmd_seen" == "," || "$draw_cmd_seen" == "%*,$draw_cmd_x,%*"} {
+                #var draw_cmd_plain 1;
+            };
+            #if {&{draw_cmd_words[$draw_cmd_ex[$draw_cmd_x]]}} {
+                #var draw_cmd_show {};
             };
         };
-        #elseif {"$draw_cmd_c" != "$draw_cmd_x"} {
-            #replace draw_cmd_c {;} {, };
-            #var draw_cmd_show {$draw_cmd_x: $draw_cmd_c};
-        };
-        #elseif {!$draw_cmd_in} {
-            #var draw_cmd_show {$draw_cmd_x};
-        };
-        #if {"$draw_cmd_show" != ""} {
-            #if {"$roomMapCmdStr" == ""} {
-                #var roomMapCmdStr {$draw_cmd_show};
-            } {
-                #var roomMapCmdStr {$roomMapCmdStr | $draw_cmd_show};
+        #else {
+            #map get roomarea draw_cmd_to $draw_cmd_ex[$draw_cmd_x];
+            #if {"$draw_cmd_to" != "" && "$draw_cmd_area" != "" && "$draw_cmd_to" !== "$draw_cmd_area"} {
+                #var draw_cmd_gate 1;
             };
+            #NOP -- A command other than the name has to be typed itself, unless the map runs it as code.;
+            #if {"$draw_cmd_c" != "$draw_cmd_x"} {
+                #var draw_cmd_code 0;
+                #regex {$draw_cmd_c} {{^[.#]|#}} {
+                    #var draw_cmd_code 1;
+                };
+                #if {!$draw_cmd_code} {
+                    #replace draw_cmd_c {;} {, };
+                    #var draw_cmd_show {$draw_cmd_x: $draw_cmd_c};
+                };
+            };
+            #NOP -- gangplank2 and the like are the map's own name for another way out of one command, next to gangplank. tv1 to tv4 have no plain tv, so they show.;
+            #regex {$draw_cmd_x} {{^([a-z]+)[0-9]$}} {
+                #var draw_cmd_base {&2};
+                #foreach {*draw_cmd_ex[]} {draw_cmd_o} {
+                    #if {"$draw_cmd_o" == "$draw_cmd_base" || "$draw_cmd_o" == "$draw_cmd_base %*"} {
+                        #var draw_cmd_show {};
+                    };
+                };
+            };
+        };
+        #if {&{deathtrap_exit[$draw_cmd_room]}} {
+            #if {"$deathtrap_exit[$draw_cmd_room]" === "$draw_cmd_x"} {
+                #var draw_cmd_show {$draw_cmd_x (death trap)};
+                #var draw_cmd_plain 0;
+            };
+        };
+        #if {"$draw_cmd_show" == ""} {
+            #continue;
+        };
+        #if {$draw_cmd_plain} {
+            #cat draw_cmd_dirs {,$draw_cmd_show};
+        };
+        #elseif {$draw_cmd_gate} {
+            #cat draw_cmd_first { | $draw_cmd_show};
+        };
+        #else {
+            #cat roomMapCmdStr { | $draw_cmd_show};
         };
     };
+    #replace draw_cmd_dirs {{^,}} {};
+    #if {"$draw_cmd_dirs" != ""} {
+        #var draw_cmd_dirs { | $draw_cmd_dirs};
+    };
+    #var roomMapCmdStr {$draw_cmd_first$roomMapCmdStr$draw_cmd_dirs};
+    #replace roomMapCmdStr {{^ \| }} {};
     #if {"$roomMapCmdStr" == ""} {
         #var roomMapCmdStr {-};
     };

@@ -311,7 +311,13 @@
 };
 
 #NOP -- A name that's already there is updated, so re-reading a file doesn't add it twice (go runs every match);
+#NOP -- A death trap's last command goes in deathtrap_exit under its room, so the Cmds line (common/draw.tin) can mark that way out as deadly.;
 #alias .add_speedrun {
+    #if {"%2" == "deathtrap"} {
+        #regex {%4} {{^.* \((?:.*, )?(.*)\)$}} {
+            #var {deathtrap_exit[%3]} {&2};
+        };
+    };
     #local idx 0;
     #list speedruns_name find {%1} idx;
     #if {$idx} {
@@ -336,22 +342,44 @@
     #if {!$dt_idx} {
         #return;
     };
-    #regex {$speedruns_desc[$dt_idx]} {{^Death trap: (.*) \((.*)\)$}} {
+    #NOP -- Only the first sentence names the place. One after it is a hint and gets its own line.;
+    #var dt_hint {};
+    #regex {$speedruns_desc[$dt_idx]} {{^.*(?<=[a-z])\. (.*) \(.*\)$}} {
+        #var dt_hint {&2};
+    };
+    #regex {$speedruns_desc[$dt_idx]} {{^Death trap: (.*?)(?:(?<=[a-z])\. .*)? \((.*)\)$}} {
         #var dt_place {&2};
         #var dt_cmd {&3};
     };
-    #NOP -- The map can be ahead of you or in the wrong room, so the room line has to fit the map's room by name or exits.;
+    #NOP -- The map can be ahead of you or in the wrong room, so the room line has to show the same exits as the room's name on the map.;
+    #NOP -- Some Taslen desert rooms have an exit the room line leaves out, so only the compass exits count there.;
     #map get roomname dt_map_name;
     #map get roomvnum dt_map_vnum;
-    #var dt_line {$room_short};
-    #regex {$room_short} {{^(.*?)\s*$}} {
-        #var dt_line {&2};
+    #map get roomarea dt_map_area;
+    #var dt_here_exits {@swalk_exits{$room_short}};
+    #var dt_map_exits {@swalk_exits{$dt_map_name}};
+    #NOP -- The deadly exit itself doesn't count, since it can be closed until something opens it.;
+    #var dt_deadly {$deathtrap_exit[$dt_map_vnum]};
+    #if {"$dt_deadly" != "" && "$dt_map_vnum" == "$speedruns_vnum[$dt_idx]"} {
+        #replace dt_here_exits {{,$dt_deadly(?=,|$)}} {};
+        #replace dt_map_exits {{,$dt_deadly(?=,|$)}} {};
     };
-    #if {"$dt_line" != "$dt_map_name" && "@swalk_exits{$room_short}" != "@mapExitList{$dt_map_vnum}"} {
+    #if {"$dt_map_area" == "Taslen"} {
+        #var dt_here_exits {@compassExits{$dt_here_exits}};
+        #var dt_map_exits {@compassExits{$dt_map_exits}};
+        #NOP -- With more than one room still possible, this is not known to be the one.;
+        #if {&taslen_cands[] > 1} {
+            #var dt_here_exits {};
+        };
+    };
+    #if {"$dt_map_vnum" != "$speedruns_vnum[$dt_idx]" || "$dt_here_exits" == "" || "$dt_here_exits" != "$dt_map_exits"} {
         #echo {<faa>  The map says this is the death trap room, but this room doesn't look like it. Check where you are.<088>};
         #return;
     };
     #echo {<faa>  ~~~ You stand at the edge of a death trap: <fff>$dt_place<faa>. ~~~<088>};
+    #if {"$dt_hint" != ""} {
+        #echo {<faa>  $dt_hint.<088>};
+    };
     #echo {<faa>  Nothing was sent. If you really wish to die, type: <fff>$dt_cmd<088>};
     #echo {<faa>  Otherwise, back away slowly and live to bot another day.<088>};
 };

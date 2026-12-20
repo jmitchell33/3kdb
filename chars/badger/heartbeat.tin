@@ -1268,8 +1268,10 @@
         };
         #NOP -- A move that failed in the game (a slip or a fall) still moved the map, so the map is a room ahead.;
         #NOP -- Going back the way the bot's last step came puts the step back too, so it is sent again on resume.;
+        #NOP -- That is only right when you still stand in the room that step was sent from (bot[from_vnum], set in common/bot/generic.tin).;
+        #NOP -- Two equal moves in a row look the same otherwise, and a step that did land was sent twice.;
         #math bbox_mc_prev {$bbox[bot_step] - 1};
-        #if {$bbox_mc_prev > 0 && "@oppositeDir{$bot[steps][$bbox_mc_prev]}" == "$bbox_mc_found"}
+        #if {$bbox_mc_prev > 0 && "$bot[from_step]" == "$bbox_mc_prev" && "$bot[from_vnum]" == "$bbox_mc_exits[$bbox_mc_found]" && "@oppositeDir{$bot[steps][$bbox_mc_prev]}" == "$bbox_mc_found"}
         {
             #var bbox[bot_step] $bbox_mc_prev;
             #var bot[step] $bbox[bot_step];
@@ -2042,7 +2044,15 @@
     #if {$bbox[manual]}
     {
         #NOP -- magebox without a bot: the walk and the box passes run on their own, only watch for a stop;
-        #if {"$gid[state]" == "idle"}
+        #NOP -- A shop run is ident's own walk, so it is over when ident is idle;
+        #if {"$bbox[state]" == "shop"}
+        {
+            #if {"$bid[state]" == "idle"}
+            {
+                .bbox_abort {the shop run stopped};
+            };
+        };
+        #elseif {"$gid[state]" == "idle"}
         {
             .bbox_abort {the walk stopped};
         };

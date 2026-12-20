@@ -74,6 +74,7 @@
     #var bot[mobs] $botmobs;
     #var ride[bot_took] 0;
     #var bot[ride_held] 0;
+    #var bot[ride_tries] 0;
     #var bot[miss_long] {};
     #var bot[miss_n] 0;
 };
@@ -161,6 +162,10 @@
     #undelay {bot_finish};
     #NOP -- A +name typed just before would still load its bot 4 seconds after it was typed;
     #undelay {bot_start};
+    #NOP -- A ride the bot was still waiting to board (common/map/rides.tin) is given up with it;
+    #if {"$ride[bot_took]" == "1"} {
+        .ride_unboard;
+    };
     #NOP -- The walk into the Chaos Sewers (common/areas/chaos_sewers.tin) runs on its own timer;
     #if {&{sewin} && "$sewin[state]" != "idle"} {
         sewers-in stop;
@@ -191,12 +196,20 @@
     #if {"$draw[status][active]" == "on"} {#delay 2 {_caption_data_bot}};
 };
 
-#NOP -- .botRideGo: a ride the bot took has landed. Normally its room sends the next step, else the bot looks once.;
+#NOP -- .botRideGo: a ride the bot took has landed. Normally its room sends the next step, else the bot looks.;
+#NOP -- bot[ride_held] is the step it landed with. While that step is still unsent it looks again every 4 seconds, up to 10 times,;
+#NOP -- because one look can get lost and the bot would stand there for good. A fight is waited out first.;
 #alias {.botRideGo} {
-    #if {$bot[active] && !$bot[paused] && !$incombat && !@ride_waiting{} && "$bot[ride_held]" == "$bot[step]"} {
+    #if {!$bot[active] || $bot[paused] || @ride_waiting{} || "$bot[ride_held]" != "$bot[step]" || $bot[ride_tries] >= 10} {
+        #var bot[ride_held] 0;
+        #var bot[ride_tries] 0;
+        #return;
+    };
+    #math bot[ride_tries] {$bot[ride_tries] + 1};
+    #if {!$incombat} {
         glance;
     };
-    #var bot[ride_held] 0;
+    #delay {bot_ride_go} {.botRideGo} {4};
 };
 
 #alias .botStep {
@@ -246,6 +259,10 @@
             #format bot[await] {%T};
             #NOP -- A glance sets bot[await] too, this one is only for a real move (see .botPausedMoveLost);
             #format bot[move_sent] {%T};
+            #NOP -- The step that goes out now and the room it leaves from. A trip that finds the map off by a room can tell;
+            #NOP -- from these if that step failed (you still stand in that room) or landed;
+            #var bot[from_step] {$bot[step]};
+            #map get roomvnum bot[from_vnum];
             #if {$bot[reverse]} {
                 @oppositeDir{${bot[steps][${bot[step]}]}};
                 #math bot[step] {$bot[step] - 1};
@@ -450,6 +467,21 @@
         #undelay {bot_restart};
         #var bot_gone_tries 0;
         #delay {bot_resume} {.botTargetGone} {.5};
+    };
+} {9};
+
+#NOP -- The target drives or walks off in the middle of a fight, like the cars in Atlanta. No answer from the game follows,;
+#NOP -- so without this the bot stands there until the stuck kick.;
+#action {^%* {drives|leaves|runs|flees|walks|wanders} {north|south|east|west|northeast|northwest|southeast|southwest|up|down}.$} {
+    #if {$bot[active] && !$bot[paused] && !$bloodarc_active && $bot[foundmob] && "$mob[target]" != ""} {
+        #format bot_gone_who { %l } {%1};
+        #if {"$bot_gone_who" == "%* $mob[target] %*"} {
+            #var bot[foundmob] 0;
+            #undelay {bot_kick};
+            #undelay {bot_restart};
+            #var bot_gone_tries 0;
+            #delay {bot_resume} {.botTargetGone} {.5};
+        };
     };
 } {9};
 

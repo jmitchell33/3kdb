@@ -27,9 +27,13 @@
         };
     };
     #var {death_notify_last[%1]} {$death_now};
-    #if {"%3" == ""} {
+    #if {"%2" == ""} {
+        #var death_text {%1 died in %3};
+    };
+    #elseif {"%3" == ""} {
         #var death_text {%1 died to %2};
-    } {
+    };
+    #else {
         #var death_text {%1 died to %2 in %3};
     };
     #if {"%1" == "$death_judged"} {
@@ -118,5 +122,50 @@
 #action {{^([A-Z]\w+) screams as (.+?) tears (?:his|her|its) heart out!}} {
     .death_note {%2} {%3};
 } {4};
+
+#NOP -- A fall, a death trap or anything else without a killer gives none of the lines above for your own death.;
+#NOP -- .death_own <room number>: the You die action (maphelper.tin) calls it, and after 5 seconds with no NOTE yet it writes one with the room.;
+#alias {.death_own} {
+    #var death_own_room {%1};
+    #delay {death_own} {.death_own_note} {5};
+};
+
+#NOP -- .death_place <room number>: puts the name of the place in death_own_place, a death trap by its speedrun and any other room by its map name.;
+#alias {.death_place} {
+    #var death_own_room {%1};
+    #var death_own_place {};
+    #NOP -- The map stands in the trap room by now, so each death trap speedrun's deadly exit is checked for leading there.;
+    #NOP -- A trap with no exit of its own, like a crashing sphere, counts when you died in the speedrun's room.;
+    #loop {1} {&speedruns_type[]} {death_own_i} {
+        #if {"$speedruns_type[$death_own_i]" != "deathtrap"} {
+            #continue;
+        };
+        #var death_own_exits {};
+        #map at {$speedruns_vnum[$death_own_i]} {#map get roomexit death_own_exits};
+        #regex {$speedruns_desc[$death_own_i]} {{^Death trap: (.*?)(?:(?<=[a-z])\. .*)? \((?:.*, )?(.*)\)$}} {
+            #var death_own_trap {&2};
+            #var death_own_cmd {&3};
+        };
+        #if {"$death_own_exits[$death_own_cmd]" == "$death_own_room" || ("$death_own_exits[$death_own_cmd]" == "" && "$speedruns_vnum[$death_own_i]" == "$death_own_room")} {
+            #var death_own_place {a death trap: $death_own_trap};
+            #break;
+        };
+    };
+    #if {"$death_own_place" == ""} {
+        #map at {$death_own_room} {#map get roomname death_own_place};
+        #regex {$death_own_place} {{^(.*?)\s*\([a-z, ]*\)\s*$}} {
+            #var death_own_place {&2};
+        };
+        #if {"$death_own_place" == ""} {
+            #var death_own_place {room $death_own_room};
+        };
+    };
+};
+
+#alias {.death_own_note} {
+    #format death_own_name {%n} {$user};
+    .death_place {$death_own_room};
+    .death_note {$death_own_name} {} {$death_own_place};
+};
 
 #class {common_deaths} {close};

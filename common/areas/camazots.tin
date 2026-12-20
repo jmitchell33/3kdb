@@ -1,0 +1,50 @@
+#class {camazots} {kill};
+#class {camazots} {open};
+
+#NOP -- Camazots (Science): the throne in the White Structure lifts you to the treasure chamber of Icodileies.;
+#NOP -- Eight pedestals float around it. Each is reached by thinking its own code, which the map has under a plain direction.;
+#NOP -- Some hold a treasure (an anklet, earrings, a bracelet), and the line about it ends in the word to get it with.;
+
+#NOP -- Bot step in the White Structure: sit on the throne and go on once it has set you down in the chamber.;
+#NOP -- If it never does, the bot leaves out the chamber (the next 17 steps) and carries on.;
+#alias {.cz_throne} {
+    .pause;
+    #class {cz_throne} {kill};
+    #class {cz_throne} {open};
+    #action {^the room, then sinks back down into the floor.$} {
+        .cz_chamber;
+    } {3};
+    #class {cz_throne} {close};
+    #delay {cz_throne} {.cz_no_throne} {15};
+    #send {sit throne};
+};
+
+#alias {.cz_chamber} {
+    #undelay {cz_throne};
+    #class {cz_throne} {kill};
+    #map goto 42829;
+    #class {cz_treasure} {kill};
+    #class {cz_treasure} {open};
+    #action {{\bsits an? .*?(\w+)\.$}} {
+        #send {get %%2};
+    } {3};
+    #class {cz_treasure} {close};
+    #delay {cz_step} {..} {1};
+};
+
+#alias {.cz_no_throne} {
+    #class {cz_throne} {kill};
+    #echo {<faa>Camazots:<088> the throne did not move, the treasure chamber is skipped.};
+    #math bot[step] {$bot[step] + 17};
+    ..;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin).;
+#alias {.cz_release} {
+    #undelay {cz_throne};
+    #undelay {cz_step};
+    #class {cz_throne} {kill};
+    #class {cz_treasure} {kill};
+};
+
+#class {camazots} {close};

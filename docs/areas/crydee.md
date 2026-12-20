@@ -8,9 +8,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 2e, u
 - **Getting back:** u, 2w, n, e, n, 2w, 3e, vortex
-- **Note:** The horses at the stables ride to the island town (ride isle) and back (ride crydee), and pull rope at the Island Dock crosses to the Isle of Magicians. Guards block the guards' quarters (Royal Crydee Guard) and the east dungeon cells (Dungeon Guard) until killed. The west cells are locked, and the trapdoor in the east cell down to the secret vault needs a key that the cell key doesn't fit. The maidservants' showers are for female characters only. The training quarters have a Haywood Annex grate (speedrun haywood2).
-- **Bot mobs:** Crydee, Royal House, Royal Crydee, strong, very strong, Dungeon and City guards, merchants, servants, cooks, rats, a prisoner, the mages on the isle
-- **Bots:** `crydee`
+- **Note:** The horses at the stables ride to the island town (ride isle) and back (ride crydee), and pull rope at the Island Dock crosses to the Isle of Magicians. Guards block the guards' quarters (Royal Crydee Guard) and the east dungeon cells (Dungeon Guard) until killed. The west cells are locked: kill the Dungeon Guard at the east cells, get the cell key from his corpse and just walk in. In the north one, search stuff gives a grey key. With that, unlock trapdoor and open trapdoor in the cell north of the Dungeon Guard, and the way down leads to the secret vault. No mobs live there and the money in the vault has no value. The maidservants' showers are for female characters only. The training quarters have a Haywood Annex grate (speedrun haywood2).
+- **Mobs:** Crydee Guard, Royal House Guard, Royal Crydee Guard, A strong Guard, A very strong Guard, Guard, Dungeon Guard, City Guard, A prisoner, A large rat, A cook, Servant (sleeping), Servant (working), An Elven merchant, A tall merchant, A merchant, A mage (practicing), A mage (meditating), A mage (reading), A boy, A girl
+- **Bots:** crydee
 
 [All areas](../areas.md)
 
@@ -20,7 +20,7 @@ One bot round gave 8,594 coins (with 7/7 fleecing) and 73 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Royal Crydee Guard | 9,839 to 11,700 | 96 | 96 | 0 | Blade of Crydee, A very important paper |
+| Royal Crydee Guard | 9,839 to 13,687 | 96 | 96 | 0 | Blade of Crydee, A very important paper |
 | Royal House Guard | 9,446 to 11,571 | 180 | 180 | 0 | A bright colored cloak, Blade of Crydee, Royal House Armour |
 | Dungeon Guard | 6,978 to 7,341 | 480 | 480 | 0 | A sharp scimitar, cell key |
 | Crydee Guard | 4,595 to 6,657 | 84 | 84 | 0 | Shield of Crydee |

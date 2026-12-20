@@ -137,7 +137,7 @@ A group of concerned citizens has evidence that the president of D.C.Megatech ha
     > **37k : A Megatech Security Enforcer**\
     > **38k : A Megatech Security Enforcer**
 28. `push button, s` ...wait for the elevator doors slide shut. `push button 300` ...wait
-29. It has been said that the correct panel moves per player. Below are the locations it's been found for floor 300.
+29. It has been said that the correct panel moves per player. Below are the locations it's been found for floor 300. The 3kdb command `megapanel` walks every room of the floor you are on and stops at your panel.
     1. `2n, 2w, 3s, search, look at panel` (Alternatively, you can also skip searching and simply `look at panel` in every room for the remainder of the quest and still obtain the same result.)
         > You search all around you and notice a small dull smooth looking panel on the east wall.\
         > Correct Panel: This is a smooth black plastic panel. The little light that is here reflects off of it's surface as if it has been polished. A small green display behind the panel flashes the word \[Ready\] at you. There is also a small slot to one side of the panel. It looks as if something could be inserted into it.\

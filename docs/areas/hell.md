@@ -15,11 +15,11 @@
 
 ## Counted kills
 
-One bot round gave 14,680 coins (with 7/7 fleecing) and 45 items, and 100 bonus eternal gxp was seen.
+One bot round gave 14,680 coins (with 7/7 fleecing) and 45 items, and 200 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Blood Beast | 309,827 | 98 | 98 | 3 | Emerald ring |
+| Blood Beast | 309,827 | 98 | 98 | 103 | Emerald ring |
 | Glarinor, Devil Lord | 148,487 | 0 | 0 | 101 | Sapphire Studded Sceptre, An ornate, obsidian bastardsword (enchanted), Ebony ring |
 | Vilairz, Devil Prince | 78,051 | 508 | 508 | 1 | Jeweled Sceptre, A short, silver shortsword |
 | Gliern, Devil Prince | 55,465 to 70,932 | 1,630 | 1,776 | 1 | Jeweled Sceptre, A glowing white wand, A straight black wand |

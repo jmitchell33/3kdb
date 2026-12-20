@@ -1,0 +1,183 @@
+#class {mountperplexus} {kill};
+#class {mountperplexus} {open};
+
+#NOP -- Mount Perplexus (Fantasy): the great white wyrm lies on the peak, five rooms up a windy shaft you can only fly up.;
+#NOP -- Anyone who stays in the shaft for more than a moment is thrown back down by the wind, so the five moves up go out at once.;
+#NOP -- Going down needs no flying. Every flight here ends with .land, also when it failed.;
+#var mp_flying 0;
+#var mp_tries 0;
+#var mp_bot_up 0;
+#var mp_drop 0;
+#var mp_bot_down 0;
+
+#alias {.mp_fly} {
+    #var mp_flying 1;
+    .fly;
+};
+#alias {.mp_land} {
+    #undelay {mp_board};
+    #undelay {mp_check};
+    #if {"$mp_flying" == "1"} {
+        #var mp_flying 0;
+        .land;
+    };
+};
+
+#NOP -- The first move up is the perplexus_shaft ride (common/map/rides.tin), so go takes off before it walks on up.;
+#alias {.mp_board} {
+    .mp_fly;
+    #delay {mp_board} {#send {fly up}} {2};
+    #delay {mp_check} {.mp_check} {6};
+};
+
+#NOP -- A moment after the moves up went out, the room name tells if you made it to the peak. Either way the flight is over.;
+#NOP -- A bot goes on from the peak, or tries again if it isn't there.;
+#alias {.mp_check} {
+    #if {"$mp_bot_up" != "1"} {
+        #if {"$room_short" == "%*Great Wyrm treasure hoard%*"} {
+            #map goto 14789;
+        };
+        .mp_land;
+        #return;
+    };
+    #if {"$room_short" == "%*Great Wyrm treasure hoard%*"} {
+        #var mp_bot_up 0;
+        #map goto 14789;
+        .mp_land;
+        .mp_go;
+    };
+    #else {
+        .mp_try;
+    };
+};
+
+#NOP -- The wind threw you down to the alcove. The bot tries again, up to three times (.mp_check).;
+#NOP -- Moves up that are still under way can undo a map step, so the map is set after them.;
+#action {^The relentless wind catches you and smashes you into the ground below.$} {
+    #if {$mp_drop > 0} {
+        .mp_dropped;
+    };
+    #else {
+        #delay {mp_fell} {#map goto 35605} {1};
+        #if {"$mp_bot_up" != "1"} {
+            .mp_land;
+        };
+    };
+} {2};
+
+#NOP -- Down from the peak, one move at a time. The wind often throws you all the way down after the first one.;
+#NOP -- So the next move is only sent once the game says you floated down a room, and none after a fall.;
+#alias {.mp_drop} {
+    #var mp_drop 5;
+    .mp_drop_next;
+};
+#alias {.mp_drop_next} {
+    #send {d};
+    #delay {mp_drop} {.mp_drop_next} {6};
+};
+#action {^Riding the artic wind, you float down the cave.$} {
+    #if {$mp_drop > 0} {
+        #math mp_drop {$mp_drop - 1};
+        #if {$mp_drop == 0} {
+            .mp_dropped;
+        };
+        #else {
+            .mp_drop_next;
+        };
+    };
+} {2};
+#alias {.mp_dropped} {
+    #undelay {mp_drop};
+    #var mp_drop 0;
+    #if {"$mp_bot_down" == "1"} {
+        #var mp_bot_down 0;
+        #map goto 35605;
+        .mp_go;
+    };
+    #elseif {"$ride[name]" == "perplexus_drop" && "$ride[state]" == "wait"} {
+        #delay {mp_fell} {.ride_arrived} {1};
+    };
+};
+
+#NOP -- You aren't flying: no flight spell in this guild, or the cast failed.;
+#action {^Whom do you wish to fly?$} {
+    #if {"$mp_flying" == "1"} {
+        #if {"$mp_bot_up" != "1" && "$ride[name]" == "perplexus_shaft" && "$ride[state]" == "wait"} {
+            .mp_land;
+            .ride_giveup;
+        };
+    };
+    #else {
+        #map get roomvnum mp_at;
+        #if {"$mp_at" == "{14784|14785|14788|14789}"} {
+            mapUndo;
+        };
+    };
+} {4};
+
+#NOP -- Bot steps: up to the wyrm, take some of the gold once the wyrm is dead, and back down.;
+#alias {.mp_go} {
+    #var bot[await] 0;
+    #delay {mp_go} {..} {1};
+};
+#alias {.mp_up} {
+    .pause;
+    #var bot[move_sent] 0;
+    #var mp_tries 0;
+    #var mp_bot_up 1;
+    .mp_try;
+};
+#alias {.mp_try} {
+    #if {"$bot[active]" != "1" || "$mp_bot_up" != "1"} {
+        #var mp_bot_up 0;
+        .mp_land;
+        #return;
+    };
+    #math mp_tries {$mp_tries + 1};
+    #if {$mp_tries > 3} {
+        .mp_skip;
+        #return;
+    };
+    .mp_fly;
+    #delay {mp_board} {
+        #loop {1} {5} {mp_i} {
+            #send {fly up};
+        };
+    } {2};
+    #delay {mp_check} {.mp_check} {5};
+};
+#alias {.mp_skip} {
+    #echo {<fca>Mount Perplexus: you can't fly up the shaft, the wyrm on the peak is skipped.<088>};
+    #var mp_bot_up 0;
+    .mp_land;
+    #list bot[steps] find {.mp_down} mp_i;
+    #if {$mp_i > 0} {
+        #var bot[step] $mp_i;
+    };
+    #map goto 35605;
+    .mp_go;
+};
+#alias {.mp_gold} {
+    .pause;
+    #var bot[move_sent] 0;
+    #send {get gold};
+    .mp_go;
+};
+#alias {.mp_down} {
+    .pause;
+    #var bot[move_sent] 0;
+    #var mp_bot_down 1;
+    #NOP -- The map goes to the bottom first, or the d here would start the perplexus_drop ride as well.;
+    #map goto 35605;
+    .mp_drop;
+};
+#alias {.mp_release} {
+    #undelay {mp_go};
+    #undelay {mp_drop};
+    #var mp_drop 0;
+    #var mp_bot_up 0;
+    #var mp_bot_down 0;
+    .mp_land;
+};
+
+#class {mountperplexus} {close};

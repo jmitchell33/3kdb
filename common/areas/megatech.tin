@@ -1,0 +1,190 @@
+#class {megatech} {kill};
+#class {megatech} {open};
+
+#NOP -- D.C. Megatech 1.0 and 2.0: the floors from 350 up open at a wall panel that takes a passkey of the Megatech quest.;
+#NOP -- The panel that works is in a different room for each player. It shows [Ready], every other one shows the security lockout.;
+#NOP -- megapanel walks every room of the floor you are on, looks at the panel there and stops at the one that works.;
+#NOP -- It steps with the walk of common/areas/stepwalk.tin, so whatever attacks or blocks the way is fought first.;
+
+#NOP -- mega_rooms[<building> floor <n>]: the rooms of each floor that has a panel, in walking order.;
+#unvar mega_rooms;
+#var {mega_rooms[1.0 floor 300]} {33226;33227;33229;33230;33232;33247;33248;33249;33251;33252;33253;33254;33255;33256;33257;33258;33259;33297;33295;33294;33293;33292;33291;33290;33289;33288;33287;33285;33286;33305;33302;33300;33299;33298;33296;33303;33304;33265;33263;33262;33261;33260;33264;33267;33250;33266;33268;33238;33235;33234;33233;33231;33236;33312;33309;33308;33307;33306;33301;33310;33313;33281;33280;33282;33283;33284;33279;33278;33277;33276;33275;33274;33272;33271;33273;33314;33311;33270;33269;33243;33241;33240;33239;33237;33242;33244;33245;33246;33228};
+#var {mega_rooms[1.0 floor 350]} {39537;39538;39539;39554;39555;39557;39566;39568;39569;39570;39577;39575;39573;39574;39579;39581;39582;39583;39584;39585;39587;39589;39590;39591;39588;39586;39580;39593;39594;39595;39597;39592;39598;39599;39600;39602;39596;39604;39605;39606;39607;39608;39611;39603;39612;39614;39601;39615;39616;39617;39618;39613;39619;39620;39609;39621;39622;39623;39624;39610;39552;39551;39553;39544;39543;39542;39540;39541;39558;39562;39563;39565;39572;39571;39564;39561;39545;39546;39547;39548;39550;39549;39567;39576;39578;39556};
+#var {mega_rooms[1.0 floor 400]} {39628;39629;39630;39632;39634;39635;39636;39637;39639;39633;39641;39642;39643;39631;39645;39646;39647;39650;39651;39652;39654;39655;39656;39657;39658;39660;39653;39649;39661;39662;39663;39666;39648;39665;39667;39659;39664;39668;39669;39684;39685;39686;39687;39693;39695;39709;39710;39711;39713;39715;39640;39716;39718;39638;39717;39719;39644;39712;39714;39706;39705;39707;39702;39708;39694;39701;39699;39700;39703;39704;39698;39697;39696;39683;39682;39670;39675;39674;39673;39672;39671;39676;39677;39678;39679;39681;39680;39690;39688};
+#var {mega_rooms[1.0 floor 450]} {39722;39723;39724;39726;39727;39728;39777;39775;39773;39772;39771;39770;39768;39759;39757;39758;39760;39761;39767;39766;39765;39764;39763;39762;39746;39745;39747;39748;39749;39750;39751;39755;39756;39753;39779;39778;39752;39754;39735;39733;39734;39736;39738;39739;39740;39741;39742;39743;39744;39737;39732;39725;39731;39730;39729;39769;39776;39774};
+#var {mega_rooms[2.0 floor 300]} {33875;33876;33877;33879;33880;33896;33897;33898;33899;33901;33902;33903;33904;33905;33906;33907;33909;33910;33911;33912;33914;33915;33916;33917;33918;33919;33920;33921;33923;33963;33952;33949;33950;33953;33913;33948;33947;33943;33941;33942;33945;33908;33944;33946;33900;33940;33939;33885;33884;33883;33882;33881;33887;33961;33959;33956;33955;33954;33951;33958;33962;33928;33926;33925;33924;33922;33927;33929;33930;33931;33932;33933;33934;33935;33936;33960;33957;33937;33938;33891;33890;33889;33888;33886;33892;33893;33894;33895;33878};
+#var {mega_rooms[2.0 floor 350]} {52710;52711;52713;52721;52719;52720;52786;52787;52791;52790;52789;52782;52781;52779;52777;52778;52780;52771;52769;52768;52767;52765;52764;52766;52772;52770;52774;52773;52775;52763;52761;52762;52756;52755;52757;52758;52759;52760;52776;52740;52739;52742;52748;52749;52750;52751;52752;52753;52754;52747;52745;52746;52744;52743;52741;52736;52734;52735;52737;52738;52727;52724;52723;52726;52728;52715;52712;52714;52716;52717;52793;52794;52795;52792;52788;52718;52729;52730;52731;52732;52725;52733;52784;52783;52785;52722};
+#var {mega_rooms[2.0 floor 400]} {52799;52800;52802;52804;52805;52806;52807;52808;52810;52803;52812;52813;52814;52801;52816;52817;52818;52821;52822;52823;52825;52829;52830;52831;52828;52826;52824;52820;52827;52835;52837;52838;52819;52834;52833;52832;52836;52875;52874;52873;52868;52867;52865;52863;52862;52861;52847;52845;52842;52841;52811;52843;52844;52809;52840;52839;52815;52848;52849;52850;52851;52852;52859;52846;52860;52857;52856;52855;52854;52853;52858;52866;52864;52889;52870;52884;52876;52882;52881;52880;52879;52877;52883;52888;52887;52886;52885;52872;52871;52869};
+#var {mega_rooms[2.0 floor 450]} {52893;52894;52895;52903;52901;52902;52904;52905;52907;52908;52910;52911;52912;52914;52916;52918;52943;52945;52950;52951;52949;52948;52947;52946;52944;52940;52939;52941;52942;52924;52921;52920;52919;52917;52923;52925;52906;52922;52926;52927;52928;52929;52930;52931;52938;52937;52935;52936;52934;52933;52932;52898;52896;52897;52899;52900;52913;52915;52909};
+
+#var mega_state idle;
+
+#alias {.mega_echo} {
+    #echo {<ceb>Megatech panel:<088> %1};
+} {2};
+
+#NOP -- megapanel: start the search. megapanel stop ends it.;
+#alias {^megapanel{| stop}$} {
+    #if {"%1" == "{ stop}"} {
+        #if {"$mega_state" == "idle"} {
+            .mega_echo {no search is running.};
+        } {
+            .swalk_stop;
+            .mega_end {stopped.};
+        };
+        #return;
+    };
+    #if {"$mega_state" != "idle"} {
+        .mega_echo {already searching, megapanel stop ends it.};
+        #return;
+    };
+    #if {@swalk_bot{} && "$bot[paused]" != "1"} {
+        .mega_echo {a bot is running, stop or pause it first.};
+        #return;
+    };
+    #map get roomvnum mega_here;
+    #var mega_floor {};
+    #foreach {*mega_rooms[]} {mega_one} {
+        #list mega_left create {$mega_rooms[$mega_one]};
+        #list mega_left find {$mega_here} mega_at;
+        #if {$mega_at > 0} {
+            #var mega_floor {$mega_one};
+            #break;
+        };
+    };
+    #if {"$mega_floor" == ""} {
+        .mega_echo {<faa>you have to be on floor 300, 350, 400 or 450, in a room the map knows.<088>};
+        #return;
+    };
+    #NOP -- The search begins in the room you are in and goes on around the floor from there.;
+    #list mega_left create {};
+    #list mega_all create {$mega_rooms[$mega_floor]};
+    #loop {$mega_at} {&mega_all[]} {mega_i} {
+        #list mega_left add {$mega_all[$mega_i]};
+    };
+    #loop {1} {$mega_at - 1} {mega_i} {
+        #if {$mega_i < $mega_at} {
+            #list mega_left add {$mega_all[$mega_i]};
+        };
+    };
+    #var mega_total &mega_left[];
+    #var mega_locked 0;
+    #var mega_none 0;
+    #var mega_missed {};
+    .mega_echo {looking in all $mega_total rooms of $mega_floor. megapanel stop ends it.};
+    #class {mega_watch} {kill};
+    #class {mega_watch} {open};
+    #NOP -- The text wraps at the screen width, so each answer is told by one short piece of it.;
+    #action {{\[Ready\]}} {
+        .mega_answer ready;
+    } {2};
+    #action {^This is a smooth black plastic panel. Large words in bold} {
+        .mega_answer locked;
+    } {2};
+    #action {^That is not here or it is uninteresting. (panel?)$} {
+        .mega_answer none;
+    } {2};
+    #NOP -- The elevator's call button and the cover of the mail chute are called a panel too.;
+    #action {^A panel with a button on it.$} {
+        .mega_answer none;
+    } {2};
+    #action {^A mid-sized panel which looks like the entrance to a large$} {
+        .mega_answer none;
+    } {2};
+    #class {mega_watch} {close};
+    .mega_next;
+};
+
+#alias {.mega_end} {
+    #undelay {mega_tick};
+    #class {mega_watch} {kill};
+    #var mega_state idle;
+    .mega_echo {%1};
+} {2};
+
+#NOP -- .mega_next: on to the next room, or the report when every room was looked at.;
+#alias {.mega_next} {
+    #if {&mega_left[] == 0} {
+        #if {"$mega_missed" == ""} {
+            .mega_end {<faa>no panel on this floor shows [Ready].<088> $mega_locked locked, $mega_none rooms without one.};
+        } {
+            .mega_end {<faa>no working panel found.<088> $mega_locked locked, $mega_none rooms without one, not looked at: $mega_missed};
+        };
+        #return;
+    };
+    #var mega_target {$mega_left[1]};
+    #list mega_left delete {1};
+    #var mega_tries 0;
+    #var mega_wait 0;
+    #var mega_state walk;
+    #map get roomvnum mega_here;
+    #if {"$mega_here" != "$mega_target"} {
+        .swalk_back {$mega_target};
+    };
+    #delay {mega_tick} {.mega_tick} {0.5};
+} {2};
+
+#NOP -- .mega_tick: the panel is looked at once the walk is there and the fight is over. A walk that fails is tried 3 times.;
+#alias {.mega_tick} {
+    #if {"$mega_state" == "idle"} {
+        #return;
+    };
+    #delay {mega_tick} {.mega_tick} {0.5};
+    #if {"$swalk[state]" != "idle" || "$incombat" == "1"} {
+        #return;
+    };
+    #map get roomvnum mega_here;
+    #math mega_wait {$mega_wait + 1};
+    #if {"$mega_state" == "walk"} {
+        #if {"$mega_here" == "$mega_target"} {
+            #var mega_state look;
+            #var mega_tries 0;
+            #var mega_wait 0;
+            look at panel;
+        };
+        #elseif {$mega_wait > 4} {
+            #var mega_wait 0;
+            #math mega_tries {$mega_tries + 1};
+            #if {$mega_tries >= 3} {
+                .mega_skip;
+                #return;
+            };
+            .swalk_back {$mega_target};
+        };
+        #return;
+    };
+    #NOP -- No answer within 5 seconds, so the look is sent again.;
+    #if {$mega_wait > 10} {
+        #var mega_wait 0;
+        #math mega_tries {$mega_tries + 1};
+        #if {$mega_tries >= 3} {
+            .mega_skip;
+            #return;
+        };
+        look at panel;
+    };
+} {2};
+
+#alias {.mega_skip} {
+    #var mega_missed {$mega_missed $mega_target};
+    .mega_next;
+} {2};
+
+#NOP -- .mega_answer <ready|locked|none>: what the panel in this room showed.;
+#alias {.mega_answer} {
+    #if {"$mega_state" != "look"} {
+        #return;
+    };
+    #if {"%1" == "ready"} {
+        .mega_end {<afa>this is your panel<088> (room $mega_target). Put the right passkey in with: insert passkey};
+        #return;
+    };
+    #if {"%1" == "locked"} {
+        #math mega_locked {$mega_locked + 1};
+    } {
+        #math mega_none {$mega_none + 1};
+    };
+    .mega_next;
+} {2};
+
+#class {megatech} {close};

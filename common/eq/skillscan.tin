@@ -1,0 +1,147 @@
+#class {skillscan} {kill};
+#class {skillscan} {open};
+
+#NOP -- skillscan: reads the mskills screen (the mudwide skills, skills shows the same) without showing it, and lists;
+#NOP -- the skills you have points in. skillscan help explains it.;
+#NOP -- rohscan (common/eq/rohscan.tin) uses the same reader to see what a Ring of Hearts does.;
+
+#NOP -- mskills_names: every mudwide skill, in the order the game lists them.;
+#var mskills_names {auction;cartography;evasion;fleecing;gemology;lore;mysticism;caching;carrying;smuggling;perception;sharpness;spirituality;streetsmarts;survival;swimming;appraisal;boots;breastplate;cloak;gloves;greaves;helm;light;medium;heavy;main;maintenance;penetration;shield;block;proficiency;attack speed;critical hit;elemental;metaphysical;natural;power;dodge;evaluation;free cast;magic resistance;axe;bare hands;bow;dagger;other;physical;two-handed;exotic;gun;lance;mace;polearm;sword;blacksmith;chaos wrangler;chef;enchanter;farmer;miner;counterpoise;focus;fortitude;metabolism;reflex;regeneration;spirit;vigor};
+
+#var mskills_on 0;
+
+#NOP -- .mskills_read {<alias>}: sends mskills and fills mskills[<skill in lower case>][cur] and [max], then runs the alias.;
+#NOP -- mskills_ok is 1 when the whole screen came in. The made up command after it gets a There is no reason to line,;
+#NOP -- which marks the end of the screen whatever is on it.;
+#NOP -- The class with the actions only lives while the screen is read, so nothing is hidden at any other time.;
+#alias {.mskills_read} {
+    #var mskills_done {%1};
+    #var mskills_on 1;
+    #var mskills_ok 0;
+    #unvar mskills;
+    #class {mskills_read} {kill};
+    #class {mskills_read} {open};
+    #action {{^ +\*\*.*$}} {#line gag} {1};
+    #action {{^ +You have (\d+) of (\d+) points left to spend\.$}} {
+        #var mskills_left {%%2};
+        #var mskills_total {%%3};
+        #line gag;
+    } {1};
+    #action {^You have skills for the following subcategories as well:$} {#line gag} {1};
+    #action {{^  [A-Z][A-Za-z' -]+(, [A-Z][A-Za-z' -]+)*$}} {#line gag} {2};
+    #action {{^ +[A-Z][A-Za-z -]*[a-z] *: *$}} {#line gag} {1};
+    #action {{^ +([A-Z][A-Za-z -]*[a-z]) *: (\d+)/(\d+)$}} {
+        #line gag;
+        #format mskills_name {%l} {%%2};
+        #var {mskills[$mskills_name]} {{cur}{%%3}{max}{%%4}};
+    } {1};
+    #action {^There is no reason to 'mskills_end' here.$} {
+        #line gag;
+        #if {&mskills[] > 0} {
+            #var mskills_ok 1;
+        };
+        .mskills_close;
+    } {1};
+    #class {mskills_read} {close};
+    #send {mskills};
+    #send {mskills_end};
+    #delay {mskills_timeout} {.mskills_close} {10};
+};
+
+#alias {.mskills_close} {
+    #if {$mskills_on} {
+        #undelay {mskills_timeout};
+        #class {mskills_read} {kill};
+        #var mskills_on 0;
+        $mskills_done;
+    };
+};
+
+#NOP -- .mskills_find <text>: the skill a player means, in mskills_found. A whole name counts first, then a name that;
+#NOP -- starts with the text, then one that has it anywhere. With no match or more than one it is empty,;
+#NOP -- and mskills_many holds the names that fit.;
+#alias {.mskills_find} {
+    #var mskills_found {};
+    #var mskills_many {};
+    #var mskills_start {};
+    #format mskills_ask {%l} {%0};
+    #format mskills_ask {%p} {$mskills_ask};
+    #if {"$mskills_ask" == ""} {
+        #return;
+    };
+    #foreach {$mskills_names} {mskills_n} {
+        #if {"$mskills_n" == "$mskills_ask"} {
+            #var mskills_found {$mskills_n};
+            #break;
+        };
+        #if {"$mskills_n" == "$mskills_ask%*"} {
+            #list mskills_start add {{$mskills_n}};
+        };
+        #elseif {"$mskills_n" == "%*$mskills_ask%*"} {
+            #list mskills_many add {{$mskills_n}};
+        };
+    };
+    #if {"$mskills_found" != ""} {
+        #return;
+    };
+    #if {&mskills_start[] > 0} {
+        #var mskills_many {$mskills_start};
+    };
+    #if {&mskills_many[] == 1} {
+        #var mskills_found {$mskills_many[1]};
+    };
+};
+
+#alias {.skillscan_echo} {
+    #echo {<ffa>skillscan: <ccc>%1<088>};
+};
+
+#NOP -- Prints the skills that fit: those with points, every one with all, or those with the word in the name.;
+#alias {.skillscan_show} {
+    #if {!$mskills_ok} {
+        .skillscan_echo {the mskills screen did not come in, try again in a moment.};
+        #return;
+    };
+    #var skillscan_hits 0;
+    #foreach {*mskills[%*]} {skillscan_n} {
+        #var skillscan_row 0;
+        #if {"$skillscan_word" == "all"} {
+            #var skillscan_row 1;
+        };
+        #elseif {"$skillscan_word" != ""} {
+            #if {"$skillscan_n" == "%*$skillscan_word%*"} {
+                #var skillscan_row 1;
+            };
+        };
+        #elseif {$mskills[$skillscan_n][cur] > 0} {
+            #var skillscan_row 1;
+        };
+        #if {$skillscan_row} {
+            #math skillscan_hits {$skillscan_hits + 1};
+            #var skillscan_color {<ccc>};
+            #if {$mskills[$skillscan_n][cur] >= $mskills[$skillscan_n][max]} {
+                #var skillscan_color {<afa>};
+            };
+            #echo {  $skillscan_color%-18s %+2s of %s<088>} {$skillscan_n} {$mskills[$skillscan_n][cur]} {$mskills[$skillscan_n][max]};
+        };
+    };
+    .skillscan_echo {$skillscan_hits shown, green is full. $mskills_left of $mskills_total points left to spend.};
+    .skillscan_echo {skillscan all, skillscan <word> or skillscan help for more.};
+};
+
+#alias {skillscan} {
+    #format skillscan_word {%l} {%0};
+    #if {"$skillscan_word" == "help"} {
+        #echo {<ccf>  skillscan         the mudwide skills (mskills) you have points in<088>};
+        #echo {<ccf>  skillscan all     every mudwide skill<088>};
+        #echo {<ccf>  skillscan <word>  skills with that word in the name (skillscan crit)<088>};
+        #return;
+    };
+    #if {$mskills_on} {
+        .skillscan_echo {already reading your skills.};
+        #return;
+    };
+    .mskills_read {.skillscan_show};
+} {2};
+
+#class {skillscan} {close};

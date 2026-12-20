@@ -42,6 +42,8 @@
 #NOP --   Dragonball Z Snake Way: a street sweeper pushes you off if you walk on past it, so it is killed first.;
 #NOP --   If you fall anyway, into the fountain in HFIL, the walk holds until you land, then goes on from there.;
 #NOP --   Bukken Tunnels river: the climb back up the hole fails now and then, so it is tried again.;
+#NOP --   Gamal Island temple: ninja guards ambush you all over it, and the move that sets one off never happens.;
+#NOP --   Crydee: a Royal Crydee Guard in the guards' quarters and the Dungeon Guard at the east cells keep you out until they are dead.;
 #NOP --   Taslen desert: the wind pushes you into another room after a move, and the room names change, so the exits are compared.;
 #NOP -- A bot start (+bot, a bot cycle) whose start room is in a zone walks there the same way, see .swalk_hold_bot.;
 #NOP -- go (maphelper.tin) uses it too.;
@@ -98,7 +100,10 @@
     {Pandaemonium}{{area}{Pandaemonium|Hellpit}{start}{29851}{names}{}{out}{1}{kill}{orus}}
     {Pandaemonium 2.0}{{area}{Pandaemonium 2.0}{start}{49569}{names}{}{out}{1}{kill}{orus}}
     {D.C. Megatech}{{area}{D.C. Megatech}{start}{1485}{names}{}{out}{1}{wait}{1}{noline}{An elevator}}
+    {D.C. Megatech 2.0}{{area}{D.C. Megatech 2.0}{start}{16212}{names}{}{out}{1}{wait}{1}{noline}{An elevator}}
     {Bukken River}{{area}{Bukken Tunnels}{start}{25717}{names}{An underground river}{out}{1}}
+    {Gamal Temple}{{area}{Gamal Island}{start}{44793}{names}{Temple of|Inner Temple|A grotto|A Training Room|Garden of Quiet|Treasure Vault of the Temple}{out}{1}{wait}{1}}
+    {Crydee}{{area}{Crydee}{start}{21339}{names}{Crydee Castle.* guards'? (quarters|storage)|Crydee Castle.* training quarters|Crydee's Dungeon|A Crydee dungeon|Cell of Crydee|Secret}{out}{1}}
     {Taslen Desert}{{area}{Taslen|Dune Cave}{start}{26740}{names}{Desert|Wastelands}{all}{Dune Cave}{out}{1}{settle}{3}{compass}{1}}
 };
 #var swalk[zone] {};
@@ -111,7 +116,7 @@
 #NOP -- ticks (0.2 seconds each) for the speedwalk to the start room, then for the walk. Fights don't count;
 #var swalk[start_max] 450;
 #var swalk[walk_max] 3000;
-#NOP -- blocks to fight before giving up;
+#NOP -- blocks to fight in one room before giving up, since each mob there can block once;
 #var swalk[block_max] 10;
 #NOP -- ticks to stand in each new room of a wait zone before the next step (0 steps on at once);
 #var swalk[settle_max] 0;
@@ -383,6 +388,7 @@
     #var swalk[stepping] 0;
     #var swalk[blocked] 0;
     #var swalk[blocks] 0;
+    #var swalk[block_room] {};
     #var swalk[calm] 0;
     #var swalk[settle] 0;
     #var swalk[wait] 0;
@@ -505,6 +511,10 @@
         #return;
     };
     #map get roomvnum swalk[vnum];
+    #if {"$swalk[vnum]" != "$swalk[block_room]"} {
+        #var swalk[block_room] {$swalk[vnum]};
+        #var swalk[blocks] 0;
+    };
     #if {"$swalk[mode]" == "out" && "@swalk_zone{$swalk[vnum]}" != "$swalk[zone]"} {
         #NOP -- out of the zone, start again from here: a speedwalk, or a step walk into the target's zone;
         #var swalk[state] idle;

@@ -45,24 +45,104 @@
     #return 1;
 };
 
-#NOP -- .bagloop <bags>: put all in bag <bags>;
+#NOP -- .bagloop <bags>: put all in bag <bags>, for the collector and hoarder corpse actions;
+#NOP -- After a kill the bags go out in small groups (.bag_run). Typed by hand they all go out at once.;
 #alias {.bagloop} {
+    #if {"$corpseTrigRunning" == "1"} {
+        .bag_run %1;
+    } {
+        .bag_run_stop;
+        .bag_gag;
+        #loop %1 @bag_first{} bagloop_i {put all in bag $bagloop_i};
+    };
+};
+
+#NOP -- .bag_run <bags>: bags your loot after a kill, five bags at a time, from the last bag down to the first.;
+#NOP -- Every item that can't go in a bag answers one line per bag. A few kills at once with many bags made over 1600 lines;
+#NOP -- in one burst, and tt++ 2.02 crashes when more than about 50 KB of text comes in as one piece.;
+#NOP -- So the next group only goes out once the answers to the last one are in (get bagrunmark marks their end).;
+#NOP -- Another kill while it runs doesn't start a second one. It goes through all the bags once more at the end.;
+#var bagrun[on] 0;
+#var bagrun[again] 0;
+#var bagrun[next] 0;
+#var bagrun[max] 0;
+
+#alias {.bag_run} {
+    #format bagrun[max] {%d} {%1};
+    #if {"$bagrun[on]" == "1"} {
+        #var bagrun[again] 1;
+        #return;
+    };
+    #var bagrun[on] 1;
+    #var bagrun[again] 0;
+    #var bagrun[next] $bagrun[max];
+    #class {bag_run} {kill};
+    #class {bag_run} {open};
+    #action {^There is no bagrunmark here.$} {
+        #line gag;
+        .bag_run_next;
+    } {1};
+    #class {bag_run} {close};
+    .bag_run_next;
+};
+
+#NOP -- The delay sends the next group anyway when no answer to the marker came in 3 seconds.;
+#alias {.bag_run_next} {
+    #undelay {bag_run_wait};
+    #if {"$bagrun[on]" != "1"} {
+        #return;
+    };
+    #if {$bagrun[next] < @bag_first{}} {
+        #if {"$bagrun[again]" != "1"} {
+            .bag_run_stop;
+            #return;
+        };
+        #var bagrun[again] 0;
+        #var bagrun[next] $bagrun[max];
+    };
     .bag_gag;
-    #loop %1 @bag_first{} bagloop_i {put all in bag $bagloop_i};
+    #math bagrun[to] {$bagrun[next] - 4};
+    #if {$bagrun[to] < @bag_first{}} {
+        #var bagrun[to] @bag_first{};
+    };
+    #loop $bagrun[next] $bagrun[to] bagrun_i {
+        .bag_put $bagrun_i;
+    };
+    #math bagrun[next] {$bagrun[to] - 1};
+    get bagrunmark;
+    #delay {bag_run_wait} {.bag_run_next} {3};
+};
+
+#alias {.bag_run_stop} {
+    #undelay {bag_run_wait};
+    #class {bag_run} {kill};
+    #var bagrun[on] 0;
+    #var bagrun[again] 0;
+};
+
+#NOP -- .bag_put <n>: puts everything in bag n. Character files can have their own.;
+#alias {.bag_put} {
+    put all in bag %1;
 };
 
 #alias {bagall} {
     .bag_gag;
     #var bagsFull 1;
     #format tmpBagCount {%d} %0;
-    #loop $tmpBagCount @bag_first{} tmpBag {
-        put all in bag $tmpBag
+    #if {"$corpseTrigRunning" == "1"} {
+        .bag_run $tmpBagCount;
+    } {
+        .bag_run_stop;
+        #loop $tmpBagCount @bag_first{} tmpBag {
+            put all in bag $tmpBag
+        };
     };
     #line oneshot #action {You put %* in %*.} {#var bagsFull 0};
     #delay 4 {#if {$collector[items] && $bagsFull} {autocollect}};
 };
 
 #alias {unbagall} {
+    .bag_run_stop;
     #format tmpBagCount {%d} %0;
     drop all;
     #loop @bag_first{} $tmpBagCount tmpBag {
@@ -161,7 +241,7 @@
 };
 
 #NOP -- .inv_quiet: hide the next inventory listing, however much you carry. Run it just before the i, like;
-#NOP -- the login one in defaults_on (common/config.tin). The listing starts at its " # Item" header, or for;
+#NOP -- the login one in defaults_on (common/config.tin). The listing starts at its " # Item" header (Items and Sell Value in a shop), or for;
 #NOP -- necros at the phylactery or wielded weapon line, and ends at the first blank line after it. The;
 #NOP -- burdened line under it goes too. These are #gag, so the inventory actions still see every line.;
 #NOP -- .inv_quiet show hides nothing and only notes when the listing came (inv_quiet_seen).;
@@ -175,6 +255,7 @@
     };
     #class {inv_quiet} {open};
     #action {{^ # Item$}} {.inv_quiet_on} {1};
+    #action {{^# +Items +Sell Value *$}} {.inv_quiet_on} {1};
     #action {{(?i)^$user's .*Phylactery}} {.inv_quiet_on} {1};
     #action {{^Wielded Weapon: }} {.inv_quiet_on} {1};
     #if {"$inv_quiet_mode" == "hide"} {

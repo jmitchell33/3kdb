@@ -8,8 +8,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 4e
 - **Getting back:** 4w, s, 2w, 2n, 3w, vortex
-- **Note:** A rather unfriendly and unkept town that was previously under martial law, feel free to visit the area now though. Darkmoore is also home to the underground city, Midian. Additionally, if you go digging in the graveyard, you'll likely fall into Gug City. Midian is under the huge tree north of the swamp clearing: the shape shifter there keeps you out until it is killed. Its second level is a maze that wraps around, so the map of Midian is incomplete. The Sleep Inn rents a room whose bed leads into a dream (wake to come back).
-- **Bots:** `darkmoore`
+- **Note:** A rather unfriendly and unkept town that was previously under martial law, feel free to visit the area now though. Darkmoore is also home to the underground city, Midian. Additionally, if you go digging in the graveyard, you'll likely fall into Gug City. Midian is under the huge tree north of the swamp clearing: the shape shifter there keeps you out until it is killed. All four levels are on the map now (go midian). The child Babette is shielded by Rachel until Rachel is dead. Cabal keeps you out of the tabernacle until he is dead, and Baphomet is in the sanctum behind him. The alley well (d) leads to the Cthulhu cult's chamber, and the stairs under the statue there open only with the artifact of the Evil God quest (qdata evil god). The berserk caverns behind Narcisse carry a last warning that you may not come out alive. The Sleep Inn rents a room whose bed leads into a dream (wake to come back).
+- **Mobs:** Minion of Cthulhu, The Almighty Cthulhu, Baphomet, the Baptiser, A spider, The wraith-form of Cabal, A monster, Drummer, Flyer, A lady without any skin, Spectre, Dog-faced painter, A climber, A blob of living flesh, A man who's just skin and bones, A man sculpting, Arachnomaniac, A strange herbalist, Lori, Lylesburg, Narcisse, Alchemist, Devil, Shuna Sassi, Jackie, Babette, Rachel, Cabal, peacekeeper, grave ghoul, swirling chaotic, madman, Entry guard, priest, tired wife, small child, burly dockworker, ABarker, shape shifter, old hag, evil spirit, beautiful vampiress, cottonmouth snake, huge swamp bat, evil-looking boggoblin, The graveyard caretaker, The Sheriff of Darkmoore
+- **Bots:** darkmoore, darkmoore-midian
 
 [All areas](../areas.md)
 
@@ -32,9 +33,10 @@ One bot round gave 0 coins (with 7/7 fleecing) and 64 items.
 | A grave ghoul | 373 to 785 | 0 | 0 | 0 |  |
 | An evil-looking boggoblin | 394 to 438 | 0 | 0 | 0 | The bloated, half eaten remains of an adventurer |
 | A shape shifter | 327 to 339 | 0 | 0 | 0 | An amulet of the moon |
-| A cottonmouth snake | 84 to 85 | 0 | 0 | 0 | A rattlesnake rattle |
+| A cottonmouth snake | 84 to 85 | 0 | 0 | 0 | A rattlesnake rattle, An acorn |
 | A madman | 71 | 0 | 0 | 0 | A strange dagger |
 | A small child | 34 to 71 | 0 | 0 | 0 |  |
 | A huge swamp bat | 46 | 0 | 0 | 0 |  |
 | A tired wife | 43 | 0 | 0 | 0 | A frying pan |
 | Bat | 0 | 0 | 0 | 0 |  |
+| Boggoblin | 0 | 0 | 0 | 0 |  |

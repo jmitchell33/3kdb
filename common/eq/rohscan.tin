@@ -1,0 +1,919 @@
+#class {rohscan} {kill};
+#class {rohscan} {open};
+
+#NOP -- rohscan: what each Ring of Hearts you carry does for your mudwide skills. rohscan help explains it.;
+#NOP -- A ring names its three skills when you examine it, but not how much it gives. So every ring is looked at first,;
+#NOP -- then each is worn for a moment to compare mskills with and without it.;
+#NOP -- rohscan box takes the rings out of the box in the room, scans them with your own and puts them back.;
+#NOP -- The box gives back what went in last, and takes no number. The rings go back so that they come out in the same;
+#NOP -- order as before, box 1 first. rohget takes one out by that number.;
+#NOP -- rohwant picks the skills you are after and rohavoid the ones you never want. They are saved with your character.;
+#NOP -- Only one Ring of Hearts can be worn at a time, and your other rings are never touched.;
+#NOP -- The ring you wore goes back on at the end, and a spare the game kept because it was worn is unkept again.;
+#NOP -- Lines are only hidden by the class rohscan_read, which lives while a scan runs.;
+#NOP -- In roh[ring] the box rings come first, roh[box] of them, and then the ones you carry.;
+
+#var roh_state {idle};
+#var roh_marks 0;
+
+#alias {.roh_echo} {
+    #echo {<ffa>rohscan: <ccc>%1<088>};
+};
+
+#NOP -- @rohHas{list;skill}: 1 when the skill is in your want or avoid list;
+#function {rohHas} {
+    #var result 0;
+    #foreach {$my[roh_%1]} {roh_h} {
+        #if {"$roh_h" == "%2"} {
+            #var result 1;
+        };
+    };
+};
+
+#NOP -- @rohNames{list}: the list with a comma between the names;
+#function {rohNames} {
+    #var result {$my[roh_%1]};
+    #replace {result} {;} {, };
+    #if {"$result" == ""} {
+        #var result {none};
+    };
+};
+
+#NOP -- .roh_pick <want|avoid> <what was typed>: shows or changes one of the two lists;
+#alias {.roh_pick} {
+    #var roh_list {%1};
+    #var roh_typed {%2};
+    #if {"$roh_typed" == ""} {
+        .roh_echo {roh$roh_list: @rohNames{$roh_list}};
+        .roh_echo {roh$roh_list <skills> sets it, roh$roh_list add <skills>, roh$roh_list remove <skills>, roh$roh_list clear. rohscan skills lists the names.};
+        #return;
+    };
+    #if {"$roh_state" != "idle"} {
+        .roh_echo {a scan is running, change it when it is done.};
+        #return;
+    };
+    #var roh_how {set};
+    #regex {$roh_typed} {^{add|remove|clear}{| .*}$} {
+        #var roh_how {&1};
+        #var roh_typed {&2};
+    };
+    #if {"$roh_how" == "clear"} {
+        #var my[roh_$roh_list] {};
+        .roh_echo {roh$roh_list: none};
+        #return;
+    };
+    #replace {roh_typed} {,} {;};
+    #var roh_new {};
+    #var roh_bad 0;
+    #foreach {$roh_typed} {roh_word} {
+        .mskills_find $roh_word;
+        #if {"$mskills_found" != ""} {
+            #list roh_new add {{$mskills_found}};
+        };
+        #elseif {"$mskills_ask" != ""} {
+            #var roh_bad 1;
+            #if {&mskills_many[] > 1} {
+                #var roh_many {$mskills_many};
+                #list roh_many simplify;
+                #replace {roh_many} {;} {, };
+                .roh_echo {<faa>$mskills_ask fits more than one skill: $roh_many};
+            };
+            #else {
+                .roh_echo {<faa>no skill is called $mskills_ask, rohscan skills lists them.};
+            };
+        };
+    };
+    #if {$roh_bad || &roh_new[] == 0} {
+        .roh_echo {nothing changed, roh$roh_list is still: @rohNames{$roh_list}};
+        #return;
+    };
+    #var roh_out {};
+    #if {"$roh_how" != "set"} {
+        #foreach {$my[roh_$roh_list]} {roh_word} {
+            #list roh_new find {$roh_word} roh_at;
+            #if {$roh_at == 0} {
+                #list roh_out add {{$roh_word}};
+            };
+        };
+    };
+    #if {"$roh_how" != "remove"} {
+        #foreach {$roh_new[%*]} {roh_word} {
+            #list roh_out find {$roh_word} roh_at;
+            #if {$roh_at == 0} {
+                #list roh_out add {{$roh_word}};
+            };
+        };
+    };
+    #NOP -- A skill can't be wanted and avoided at once, the newest choice counts;
+    #var roh_other {avoid};
+    #if {"$roh_list" == "avoid"} {
+        #var roh_other {want};
+    };
+    #if {"$roh_how" != "remove"} {
+        #var roh_rest {};
+        #foreach {$my[roh_$roh_other]} {roh_word} {
+            #list roh_new find {$roh_word} roh_at;
+            #if {$roh_at == 0} {
+                #list roh_rest add {{$roh_word}};
+            };
+        };
+        .roh_save {$roh_other} {roh_rest};
+    };
+    .roh_save {$roh_list} {roh_out};
+    .roh_echo {rohwant: @rohNames{want}};
+    .roh_echo {rohavoid: @rohNames{avoid}};
+    #if {&roh[ring][] > 0} {
+        .roh_echo {rohscan last shows your scanned rings with these.};
+    };
+};
+
+#alias {.roh_save} {
+    #var roh_flat {$%2};
+    #if {&roh_flat[] > 0} {
+        #list roh_flat simplify;
+    };
+    #var my[roh_%1] {$roh_flat};
+};
+
+#alias {rohwant} {
+    .roh_pick {want} {%0};
+} {2};
+
+#alias {rohavoid} {
+    .roh_pick {avoid} {%0};
+} {2};
+
+#NOP -- .roh_hide: the lines of a Ring of Hearts being looked at, worn and taken off. Each action hides its line, and the;
+#NOP -- ones with something to read keep it. The skill names wrap onto a second line.;
+#alias {.roh_hide} {
+    #class {rohscan_read} {kill};
+    #class {rohscan_read} {open};
+    #action {{^(\*?)Ring of Hearts( \(.*\))?$}} {
+        #line gag;
+        #regex {%%3} {worn on} {
+            #var roh_on 1;
+        };
+        #if {"$roh_state" == "look"} {
+            #var {roh[ring][$roh_n][kept]} 0;
+            #if {"%%2" == "\*"} {
+                #var {roh[ring][$roh_n][kept]} 1;
+            };
+            #if {$roh_on} {
+                #var roh_mine $roh_n;
+            };
+        };
+    } {1};
+    #action {^This is a lovely silver ring with a gorgeous fillagree. It is heavy$} {#line gag} {1};
+    #action {^for a ring. It also glows with power. A huge heart shaped ruby is$} {#line gag} {1};
+    #action {^mounted in the center. This ring would appear to help with your{.*}$} {
+        #line gag;
+        #var roh_text {%%1};
+        #var roh_wrap 1;
+    } {1};
+    #action {{^(.*) skills?\.$}} {
+        #if {$roh_wrap} {
+            #line gag;
+            #var roh_wrap 0;
+            #var roh_text {$roh_text %%2};
+        };
+    } {1};
+    #action {^The ring is in %* condition.$} {#line gag} {1};
+    #action {^It has a magical glow about it.$} {#line gag} {1};
+    #action {^This armor provides special defense against melee attacks.$} {#line gag} {1};
+    #action {^This armor has the following resistances:$} {#line gag} {1};
+    #action {^%d edged, %d blunt, %*$} {#line gag} {1};
+    #action {^This looks the same as when you put it on.$} {#line gag} {1};
+    #action {^It looks very light.$} {#line gag} {1};
+    #action {^That is not here or it is uninteresting. \(ring of hearts} {
+        #line gag;
+        #var roh_none 1;
+    } {1};
+    #action {^You feel your skill heighten as you wear this precious ring.$} {#line gag} {1};
+    #action {^You feel your skill diminish as you slip the Ring of Hearts off of your$} {#line gag} {1};
+    #action {^finger.$} {#line gag} {1};
+    #action {^You wear the Ring of Hearts.$} {
+        #line gag;
+        #var roh_worn 1;
+    } {1};
+    #action {^You remove your Ring of Hearts.$} {#line gag} {1};
+    #action {{^You (keep|unkeep) \*?Ring of Hearts}} {#line gag} {1};
+    #action {^You already wear armour of that type :$} {
+        #line gag;
+        #var roh_full 1;
+    } {1};
+    #action {^Worn armour: {.*}$} {
+        #line gag;
+        #var roh_slot {%%1};
+    } {1};
+    #action {^Remove what} {#line gag} {1};
+    #action {{^You get (the )?Ring of Hearts from the .*box\.$}} {
+        #line gag;
+        #var roh_got 1;
+        #math roh_out {$roh_out + 1};
+    } {1};
+    #action {{^You put (the )?Ring of Hearts in(to)? the .*box\.$}} {
+        #line gag;
+        #math roh_put {$roh_put + 1};
+    } {1};
+    #action {^No such item in the box.$} {
+        #line gag;
+        #var roh_empty 1;
+    } {1};
+    #action {^There is no reason to 'rohscan_%d' here.$} {
+        #line gag;
+        .roh_next %%1;
+    } {1};
+    #class {rohscan_read} {close};
+};
+
+#NOP -- .roh_mark: everything sent before it has been answered once its line comes back. 10 seconds without it stops the scan.;
+#NOP -- The marks are numbered, so one that was still on its way when you stopped the scan counts for nothing.;
+#alias {.roh_mark} {
+    #math roh_marks {$roh_marks + 1};
+    #send {rohscan_$roh_marks};
+    #delay {roh_timeout} {.roh_quit {the game stopped answering}} {10};
+};
+
+#alias {.roh_next} {
+    #if {"%1" != "$roh_marks"} {
+        #return;
+    };
+    #undelay {roh_timeout};
+    #switch {"$roh_state"} {
+        #case {"look"} {
+            .roh_looked;
+        };
+        #case {"check"} {
+            .roh_checked;
+        };
+        #case {"wear"} {
+            .roh_wore;
+        };
+        #case {"pull"} {
+            .roh_pulled;
+        };
+        #case {"swap"} {
+            .roh_swapped;
+        };
+        #case {"fetch"} {
+            .roh_fetched;
+        };
+        #case {"fetchlook"} {
+            .roh_fetch_looked;
+        };
+        #case {"fetchput"} {
+            .roh_fetch_done;
+        };
+        #case {"settle"} {
+            .roh_putback;
+        };
+        #case {"back"} {
+            .roh_done;
+        };
+    };
+};
+
+#NOP -- One ring out of the box, then the next, until no more come;
+#alias {.roh_pull} {
+    #var roh_got 0;
+    #var roh_empty 0;
+    #send {get ring of hearts from box};
+    .roh_mark;
+};
+
+#alias {.roh_pulled} {
+    #if {$roh_got} {
+        .roh_pull;
+        #return;
+    };
+    #if {$roh_out == 0} {
+        .roh_quit {no Ring of Hearts came out of a box here};
+        #return;
+    };
+    #if {!$roh_empty} {
+        .roh_echo {you can't carry more, so only the first $roh_out rings of the box are scanned.};
+    };
+    #var roh[box] {$roh_out};
+    #var roh_state {look};
+    .roh_look 1;
+};
+
+#alias {.roh_look} {
+    #var roh_n {%1};
+    #var roh_text {};
+    #var roh_wrap 0;
+    #var roh_none 0;
+    #var roh_on 0;
+    #send {examine ring of hearts $roh_n};
+    .roh_mark;
+};
+
+#NOP -- .roh_split <variable>: the skills of the ring just looked at, from roh_text, as a list in lower case;
+#alias {.roh_split} {
+    #format roh_text {%l} {$roh_text};
+    #replace {roh_text} {{,? and }} {;};
+    #replace {roh_text} {{, *}} {;};
+    #var %1 {};
+    #foreach {$roh_text} {roh_word} {
+        #format roh_word {%p} {$roh_word};
+        #if {"$roh_word" != ""} {
+            #list %1 add {{$roh_word}};
+        };
+    };
+};
+
+#NOP -- One ring looked at, so the next one, until the game has no ring with that number;
+#alias {.roh_looked} {
+    #if {!$roh_none && "$roh_text" != ""} {
+        .roh_split roh_skills;
+        #var {roh[ring][$roh_n][skills]} {$roh_skills};
+        #var {roh[ring][$roh_n][text]} {$roh_text};
+        #var {roh[ring][$roh_n][tested]} 0;
+        #math roh_n {$roh_n + 1};
+        .roh_look $roh_n;
+        #return;
+    };
+    #unvar {roh[ring][$roh_n]};
+    #if {&roh[ring][] == 0} {
+        .roh_quit {no Ring of Hearts on you. Rings in bags don't count, take them out first};
+        #return;
+    };
+    #if {"$roh_mode" == "look"} {
+        .roh_back;
+        #return;
+    };
+    #var roh_todo {};
+    #foreach {*roh[ring][%*]} {roh_i} {
+        #list roh_todo add {$roh_i};
+    };
+    #var roh_touched 1;
+    #if {$roh_mine > 0} {
+        #send {remove ring of hearts};
+    };
+    #var roh_state {base};
+    .mskills_read {.roh_read};
+};
+
+#NOP -- The skills came in: without a ring first, then once for each ring tried on;
+#alias {.roh_read} {
+    #if {"$roh_state" != "base" && "$roh_state" != "test"} {
+        #return;
+    };
+    #if {!$mskills_ok} {
+        .roh_quit {the mskills screen did not come in};
+        #return;
+    };
+    #if {"$roh_state" == "base"} {
+        #var roh_base {$mskills};
+        .roh_try;
+        #return;
+    };
+    #var roh_i {$roh_todo[1]};
+    #list roh_todo delete 1;
+    #foreach {$roh[ring][$roh_i][skills][%*]} {roh_word} {
+        #var roh_plus 0;
+        #if {&{mskills[$roh_word]} && &{roh_base[$roh_word]}} {
+            #math roh_plus {$mskills[$roh_word][cur] - $roh_base[$roh_word][cur]};
+        };
+        #var {roh[ring][$roh_i][plus][$roh_word]} {$roh_plus};
+    };
+    #var {roh[ring][$roh_i][tested]} 1;
+    .roh_off $roh_i;
+    .roh_try;
+};
+
+#NOP -- .roh_off <ring>: takes the ring off. The game keeps what you wear, so one that wasn't kept is unkept by its number.;
+#alias {.roh_off} {
+    #send {remove ring of hearts};
+    #if {"$roh[ring][%1][kept]" == "0"} {
+        #send {unkeep ring of hearts %1};
+    };
+};
+
+#alias {.roh_try} {
+    #if {&roh_todo[] == 0} {
+        .roh_back;
+        #return;
+    };
+    #if {$incombat} {
+        .roh_quit {a fight started};
+        #return;
+    };
+    #var roh_worn 0;
+    #var roh_full 0;
+    #var roh_slot {};
+    #var roh_state {wear};
+    #send {wear ring of hearts $roh_todo[1]};
+    .roh_mark;
+};
+
+#NOP -- @rohFull{}: what is in the way when the game says no finger is free;
+#function {rohFull} {
+    #var result {};
+    #if {$roh_full} {
+        #format result {%p} {$roh_slot};
+        #replace {result} {{\.$}} {};
+        #var result {, $result is in the way, take it off first};
+    };
+};
+
+#alias {.roh_wore} {
+    #if {!$roh_worn} {
+        #var roh_i {$roh_todo[1]};
+        #list roh_todo clear;
+        .roh_quit {ring $roh_i did not go on@rohFull{}};
+        #return;
+    };
+    #var roh_state {test};
+    .mskills_read {.roh_read};
+};
+
+#NOP -- Your own ring goes back on and the rings of the box go back in, then the results. A get may still be on its way;
+#NOP -- when you stop a scan, so with a box the answers are waited for first.;
+#alias {.roh_back} {
+    #if {$roh_out > 0 || "$roh_state" == "pull" || "$roh_state" == "fetch"} {
+        #var roh_state {settle};
+        .roh_mark;
+        #return;
+    };
+    .roh_putback;
+};
+
+#NOP -- The rings of the box are on top of what you carry, so the one on top goes in each time;
+#alias {.roh_putback} {
+    #var roh_state {back};
+    #if {$roh_touched && $roh_mine > 0} {
+        #math roh_num {$roh_mine - $roh_shift};
+        #send {wear ring of hearts $roh_num};
+    };
+    #var roh_put 0;
+    #if {$roh_out > 0} {
+        #loop {$roh_out} {1} {roh_i} {
+            #if {"$roh[ring][$roh_i][kept]" == "1"} {
+                #send {unkeep ring of hearts};
+            };
+            #send {put ring of hearts in box};
+        };
+    };
+    .roh_mark;
+};
+
+#NOP -- .roh_quit <why>: stops a scan. A ring being tried on comes off and your own goes back on. A mskills screen still;
+#NOP -- coming in stays hidden, its reader closes by itself.;
+#alias {.roh_quit} {
+    .roh_echo {<faa>%1.};
+    #undelay {roh_timeout};
+    #if {"$roh_state" == "back"} {
+        #if {$roh_touched && $roh_mine > 0} {
+            .roh_echo {<faa>check that your Ring of Hearts is back on.};
+        };
+        #if {$roh_out > 0} {
+            .roh_echo {<faa>check that the rings of the box are back in it.};
+        };
+        .roh_end;
+        #return;
+    };
+    #if {"$roh_state" == "settle"} {
+        .roh_putback;
+        #return;
+    };
+    #if {("$roh_state" == "wear" || "$roh_state" == "test") && &roh_todo[] > 0} {
+        .roh_off $roh_todo[1];
+    };
+    .roh_back;
+};
+
+#alias {.roh_end} {
+    #undelay {roh_timeout};
+    #class {rohscan_read} {kill};
+    #var roh_state {idle};
+};
+
+#alias {.roh_done} {
+    .roh_end;
+    #if {$roh_put < $roh_out} {
+        #math roh_num {$roh_out - $roh_put};
+        .roh_echo {<faa>$roh_num of the rings from the box did not go back in, they are still on you.};
+        #unvar {roh[ring]};
+        #return;
+    };
+    #if {"$roh_mode" != "wear" && "$roh_mode" != "get" && &roh[ring][] > 0} {
+        .roh_show;
+    };
+};
+
+#NOP -- .roh_rank: the best ring is the one that adds the most to the first skill you want. When two add the same, the;
+#NOP -- next skill you want decides, and so on. A ring with a skill you avoid is never the best one.;
+#NOP -- roh_untried is 1 when a ring with a skill you want was not tried on yet.;
+#alias {.roh_rank} {
+    #var roh[best] 0;
+    #var roh_top 0;
+    #var roh_untried 0;
+    #foreach {*roh[ring][%*]} {roh_i} {
+        #var roh_score 0;
+        #var roh_bad 0;
+        #var roh_good 0;
+        #foreach {$roh[ring][$roh_i][skills][%*]} {roh_word} {
+            #if {@rohHas{avoid;$roh_word}} {
+                #var roh_bad 1;
+            };
+            #if {@rohHas{want;$roh_word}} {
+                #var roh_good 1;
+            };
+        };
+        #if {!$roh_bad && $roh_good} {
+            #if {"$roh[ring][$roh_i][tested]" != "1"} {
+                #var roh_untried 1;
+            };
+            #foreach {$my[roh_want]} {roh_word} {
+                #math roh_score {$roh_score * 5};
+                #if {&{roh[ring][$roh_i][plus][$roh_word]}} {
+                    #math roh_score {$roh_score + $roh[ring][$roh_i][plus][$roh_word]};
+                };
+            };
+            #if {$roh_score > $roh_top} {
+                #var roh_top {$roh_score};
+                #var roh[best] {$roh_i};
+            };
+        };
+    };
+};
+
+#NOP -- .roh_label <ring>: what a ring is called in the list, box 2 or 2, in roh_label;
+#alias {.roh_label} {
+    #if {%1 <= $roh[box]} {
+        #var roh_label {box %1};
+    };
+    #else {
+        #math roh_label {%1 - $roh[box]};
+    };
+};
+
+#alias {.roh_show} {
+    #if {&roh[ring][] == 0} {
+        .roh_echo {nothing scanned yet. Type rohscan, or rohscan help.};
+        #return;
+    };
+    .roh_rank;
+    #foreach {*roh[ring][%*]} {roh_i} {
+        #var roh_row {};
+        #foreach {$roh[ring][$roh_i][skills][%*]} {roh_word} {
+            #var roh_color {<ccc>};
+            #if {@rohHas{want;$roh_word}} {
+                #var roh_color {<afa>};
+            };
+            #if {@rohHas{avoid;$roh_word}} {
+                #var roh_color {<faa>};
+            };
+            #var roh_plus {};
+            #if {"$roh[ring][$roh_i][tested]" == "1"} {
+                #var roh_plus { +$roh[ring][$roh_i][plus][$roh_word]};
+            };
+            #if {"$roh_row" != ""} {
+                #var roh_row {$roh_row<ccc>, };
+            };
+            #var roh_row {$roh_row$roh_color$roh_word$roh_plus};
+        };
+        #if {"$roh[ring][$roh_i][tested]" != "1"} {
+            #var roh_row {$roh_row <088>(not tried on)};
+        };
+        #if {$roh_i == $roh_mine} {
+            #var roh_row {$roh_row <aff>(worn)};
+        };
+        #if {$roh_i == $roh[best]} {
+            #var roh_row {$roh_row <ffa>(best)};
+        };
+        .roh_label $roh_i;
+        #format roh_num {%+6s} {$roh_label};
+        #echo {<fff>$roh_num  $roh_row<088>};
+    };
+    .roh_echo {want: <afa>@rohNames{want}<ccc>, avoid: <faa>@rohNames{avoid}};
+    #if {"$my[roh_want]" == ""} {
+        .roh_echo {pick the skills you are after with rohwant, like rohwant fleecing, critical hit.};
+    };
+    #elseif {$roh_untried} {
+        .roh_echo {a ring with a skill you want was not tried on yet, type rohscan.};
+    };
+    #elseif {$roh[best] == 0} {
+        .roh_echo {no ring here adds to a skill you want without one you avoid.};
+    };
+    #elseif {$roh[best] == $roh_mine} {
+        .roh_echo {you already wear the best one.};
+    };
+    #else {
+        .roh_label $roh[best];
+        .roh_echo {ring $roh_label is the best one, rohwear best puts it on.};
+    };
+    #if {$roh[box] > 0} {
+        .roh_echo {rohget <number> takes that ring out of the box, like rohget 1.};
+    };
+    .roh_echo {rohwear <number> wears one you carry, rohscan help lists the rest.};
+};
+
+#alias {.roh_help} {
+    #echo {<ccf>  rohscan           what each Ring of Hearts you carry gives, with the +1 or +2<088>};
+    #echo {<ccf>  rohscan box       the ones in the box in this room too, they go back in after<088>};
+    #echo {<ccf>  rohscan look      only names the skills, no ring is worn (rohscan look box)<088>};
+    #echo {<ccf>  rohscan last      the results again<088>};
+    #echo {<ccf>  rohscan skills    the skill names you can pick from<088>};
+    #echo {<ccf>  rohscan stop      stops a scan and puts everything back<088>};
+    #echo {<ccf>  rohwant <skills>  the skills you want, the most wanted first (rohwant fleecing, crit)<088>};
+    #echo {<ccf>  rohavoid <skills> skills you never want (rohavoid metabolism)<088>};
+    #echo {<ccf>                    both take add, remove and clear too (rohwant add reflex)<088>};
+    #echo {<ccf>  rohwear <number>  wears that ring, rohwear best the best one for you<088>};
+    #echo {<ccf>  rohget <number>   takes that ring out of the box (rohget 2, after rohscan box)<088>};
+    #echo {<ccf>  Rings in your bags don't count, take them out first.<088>};
+};
+
+#NOP -- .roh_busy: sets roh_no to the reason a ring can't be changed right now;
+#alias {.roh_busy} {
+    #var roh_no {};
+    #if {"$roh_state" != "idle"} {
+        #var roh_no {already busy, rohscan stop ends it};
+    };
+    #elseif {$mskills_on} {
+        #var roh_no {skillscan is reading your skills, try again in a moment};
+    };
+    #elseif {$incombat} {
+        #var roh_no {finish the fight first};
+    };
+    #elseif {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        #var roh_no {a bot is running, pause it first};
+    };
+};
+
+#alias {rohscan} {
+    #format roh_arg {%l} {%0};
+    #switch {"$roh_arg"} {
+        #case {"help"} {
+            .roh_help;
+            #return;
+        };
+        #case {"last"} {
+            .roh_show;
+            #return;
+        };
+        #case {"skills"} {
+            .roh_names;
+            #return;
+        };
+        #case {"stop"} {
+            #if {"$roh_state" == "idle"} {
+                .roh_echo {no scan is running.};
+            };
+            #else {
+                .roh_quit {stopped};
+            };
+            #return;
+        };
+    };
+    .roh_busy;
+    #if {"$roh_no" != ""} {
+        .roh_echo {$roh_no.};
+        #return;
+    };
+    #var roh_mode {scan};
+    #var roh_usebox 0;
+    #if {"$roh_arg" == "%*box"} {
+        #var roh_usebox 1;
+        #replace {roh_arg} {{ *box$}} {};
+    };
+    #if {"$roh_arg" == "look"} {
+        #var roh_mode {look};
+        #var roh_arg {};
+    };
+    #if {"$roh_arg" != ""} {
+        .roh_help;
+        #return;
+    };
+    #unvar roh;
+    #var roh[best] 0;
+    #var roh[box] 0;
+    #var roh_shift 0;
+    #var roh_out 0;
+    #var roh_put 0;
+    #var roh_mine 0;
+    #var roh_touched 0;
+    #var roh_todo {};
+    #var roh_state {look};
+    .roh_echo {looking at your Rings of Hearts, this takes a few seconds.};
+    .roh_hide;
+    #if {$roh_usebox} {
+        #var roh_state {pull};
+        .roh_pull;
+        #return;
+    };
+    .roh_look 1;
+} {2};
+
+#NOP -- The skill names, word wrapped;
+#alias {.roh_names} {
+    #var roh_line {};
+    #foreach {$mskills_names} {roh_word} {
+        #format roh_len {%L} {$roh_line$roh_word};
+        #if {$roh_len > 70} {
+            #echo {<ccc>  $roh_line<088>};
+            #var roh_line {};
+        };
+        #var roh_line {$roh_line$roh_word, };
+    };
+    #replace {roh_line} {, $} {};
+    #echo {<ccc>  $roh_line<088>};
+    .roh_echo {part of a name is enough, like rohwant crit.};
+};
+
+#NOP -- .roh_which <box or carry> <what was typed>: the ring meant by best, box 2 or 2, in roh_i, or 0;
+#alias {.roh_which} {
+    #var roh_i 0;
+    .roh_busy;
+    #if {"$roh_no" != ""} {
+        .roh_echo {$roh_no.};
+        #return;
+    };
+    #if {&roh[ring][] == 0} {
+        .roh_echo {rohscan first, so the rings have numbers.};
+        #return;
+    };
+    #format roh_arg {%l} {%2};
+    #if {"$roh_arg" == "best"} {
+        .roh_rank;
+        #if {$roh[best] == 0} {
+            .roh_echo {no best ring yet. Pick skills with rohwant, then rohscan.};
+        };
+        #var roh_i {$roh[best]};
+        #return;
+    };
+    #var roh_where {%1};
+    #regex {$roh_arg} {{^box *([0-9]+)$}} {
+        #var roh_where {box};
+        #var roh_arg {&2};
+    };
+    #regex {$roh_arg} {{^[1-9][0-9]*$}} {
+        #if {"$roh_where" == "box" && $roh_arg <= $roh[box]} {
+            #var roh_i {$roh_arg};
+        };
+        #if {"$roh_where" == "carry"} {
+            #math roh_i {$roh_arg + $roh[box]};
+        };
+    };
+    #if {$roh_i == 0 || !&{roh[ring][$roh_i]}} {
+        #var roh_i 0;
+        .roh_echo {no such ring, rohscan last shows the numbers.};
+    };
+};
+
+#alias {.roh_begin} {
+    #var roh_touched 0;
+    #var roh_out 0;
+    #var roh_put 0;
+    #var roh_shift {$roh[box]};
+    #var roh_todo {};
+    #list roh_todo add {$roh_i};
+    .roh_hide;
+};
+
+#NOP -- rohwear looks at the ring again first. When its skills aren't the ones of the last scan, the rings have moved.;
+#NOP -- One that is in the box is taken out first.;
+#alias {rohwear} {
+    .roh_which {carry} {%0};
+    #if {$roh_i == 0} {
+        #return;
+    };
+    #if {$roh_i <= $roh[box]} {
+        .roh_fetch 1;
+        #return;
+    };
+    .roh_begin;
+    #var roh_mode {wear};
+    #var roh_state {check};
+    #math roh_num {$roh_i - $roh_shift};
+    .roh_look $roh_num;
+} {2};
+
+#NOP -- rohget: rings come out until the right one is there, then the others go back in. Rings with the same skills are;
+#NOP -- told apart by how many of them come first.;
+#alias {rohget} {
+    .roh_which {box} {%0};
+    #if {$roh_i == 0} {
+        #return;
+    };
+    #if {$roh_i > $roh[box]} {
+        .roh_echo {you carry that one, it is not in the box.};
+        #return;
+    };
+    .roh_fetch 0;
+} {2};
+
+#NOP -- .roh_fetch <1 to wear it after>: takes ring roh_i out of the box;
+#alias {.roh_fetch} {
+    #var roh_wear {%1};
+    #var roh_target {$roh_i};
+    .roh_begin;
+    #var roh_mode {get};
+    #var roh_same 0;
+    #loop {1} {$roh_target} {roh_i} {
+        #if {"$roh[ring][$roh_i][text]" == "$roh[ring][$roh_target][text]"} {
+            #math roh_same {$roh_same + 1};
+        };
+    };
+    #var roh_state {fetch};
+    .roh_pull;
+};
+
+#alias {.roh_fetched} {
+    #if {!$roh_got} {
+        .roh_quit {that ring is not in the box here, rohscan box again};
+        #return;
+    };
+    #var roh_state {fetchlook};
+    .roh_look 1;
+};
+
+#alias {.roh_fetch_looked} {
+    .roh_split roh_skills;
+    #if {"$roh_text" == "$roh[ring][$roh_target][text]"} {
+        #math roh_same {$roh_same - 1};
+    };
+    #if {$roh_same > 0} {
+        #var roh_state {fetch};
+        .roh_pull;
+        #return;
+    };
+    #var roh_state {fetchput};
+    #var roh_put 0;
+    #math roh_others {$roh_out - 1};
+    #var roh_out 0;
+    #if {$roh_others > 0} {
+        #loop {1} {$roh_others} {roh_i} {
+            #send {put ring of hearts 2 in box};
+        };
+    };
+    .roh_mark;
+};
+
+#NOP -- The ring is the first one you carry now, so it moves from its place in the box to the front of those;
+#alias {.roh_fetch_done} {
+    .roh_end;
+    #if {$roh_put < $roh_others} {
+        .roh_echo {<faa>not every other ring went back in the box, rohscan box again to see what is where.};
+        #unvar {roh[ring]};
+        #return;
+    };
+    #var roh_moved {$roh[ring][$roh_target]};
+    #if {$roh_target < $roh[box]} {
+        #math roh_n {$roh[box] - 1};
+        #loop {$roh_target} {$roh_n} {roh_i} {
+            #math roh_num {$roh_i + 1};
+            #var {roh[ring][$roh_i]} {$roh[ring][$roh_num]};
+        };
+    };
+    #var {roh[ring][$roh[box]]} {$roh_moved};
+    #math roh[box] {$roh[box] - 1};
+    #list roh_skills simplify;
+    #replace {roh_skills} {;} {, };
+    .roh_echo {got it out of the box, it is ring 1 now: $roh_skills.};
+    #if {$roh_wear} {
+        rohwear 1;
+    };
+};
+
+#alias {.roh_checked} {
+    #var roh_i {$roh_todo[1]};
+    .roh_split roh_skills;
+    #if {$roh_none || "$roh_text" != "$roh[ring][$roh_i][text]"} {
+        .roh_end;
+        .roh_label $roh_i;
+        .roh_echo {<faa>ring $roh_label is not the one from the last scan any more, rohscan again.};
+        #return;
+    };
+    #if {$roh_on} {
+        .roh_end;
+        #var roh_mine {$roh_i};
+        .roh_echo {you already wear that one.};
+        #return;
+    };
+    #var roh_worn 0;
+    #var roh_full 0;
+    #var roh_slot {};
+    #var roh_touched 1;
+    #var roh_state {swap};
+    #math roh_num {$roh_i - $roh_shift};
+    #send {remove ring of hearts};
+    #send {wear ring of hearts $roh_num};
+    .roh_mark;
+};
+
+#alias {.roh_swapped} {
+    #if {!$roh_worn} {
+        .roh_quit {that ring did not go on@rohFull{}};
+        #return;
+    };
+    .roh_end;
+    #var roh_mine {$roh_i};
+    #list roh_skills simplify;
+    #replace {roh_skills} {;} {, };
+    .roh_label $roh_i;
+    .roh_echo {ring $roh_label is on: $roh_skills.};
+};
+
+#class {rohscan} {close};
