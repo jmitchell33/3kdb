@@ -3570,7 +3570,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Tor](#tor) | 38k to 41k |  |  |  |
 | [Tower](#tower) | 9k to 81k |  |  | grandsummoner |
 | [Tower of Fire](#toweroffire) | 69k to 69k |  |  |  |
-| [Tower of Frost](#toweroffrost) | 46k to 46k | 1 Good |  |  |
+| [Tower of Frost](#toweroffrost) | 46k to 46k | 1 Good |  | toweroffrost |
 | [Tower of Miritar](#towerofmiritar) |  |  |  |  |
 | [Tower of Pak-Tor](#towerofpaktor) | 3k to 39k | 1 : Neutral |  | towerofpaktor |
 | [Tower of the Moon](#towerofthemoon) | 26k to 71k |  |  | towerofthemoon |
@@ -7317,12 +7317,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 46k to 46k
 
 - **Creator:** Nanook
-- **Align:** 1 Good
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** The Ring of Winter from Skanateth the Frost Dragon
 - **Rooms:** 6
 - **Getting there:** portal, 12n, leave, 11n, 7e, 11n, 2e, n, 2e, ne
 - **Getting back:** sw, 3w, s, 5w, 2n, portal
-- **Note:** To gain entrance into the tower, you must first defeat the Guide in Catacombs. Once defeated, retrieve the key and travel to the Tower of Frost. Once you've reached the top of the tower, battle Scanateth the Frost Dragon. Upon completion of a successful fight, pick up The Ring of Winter.
+- **Note:** The door needs the small crystal key from the Guide of Catacombs (the catacombs bots keep it when he dies). unlock door, open door and n, and the same to leave, since it locks again behind you. In the bedchamber search closet shows its back is loose, push back opens it and closet leads to a shaft, climb goes up to the casting chamber where Skanateth the Frost Dragon (A sinewy dracoform with scales of snowy white) drops The Ring of Winter. He is the only mob. The bot walks every room and stops at the door with a message when no key is carried
+- **Bot mobs:** A sinewy dracoform with scales of snowy white
+- **Bots:** `toweroffrost`
 
 <a id="towerofmiritar"></a>
 ### Tower of Miritar

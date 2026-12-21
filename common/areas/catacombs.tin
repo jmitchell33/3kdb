@@ -1,0 +1,33 @@
+#NOP -- Catacombs: the Guide of Catacombs drops a small crystal key, the key to the Tower of Frost door.;
+#NOP -- The toweroffrost bot needs it, so the catacombs bots keep it when the Guide dies.;
+#NOP -- It stays kept after the run, and my[frost_key] notes that you have one so a second isn't kept.;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take the key off the Guide's corpse, only while a catacombs bot runs.;
+#NOP -- It counts as held only once the game says it is kept.;
+#alias {.cata_hold} {
+    #if {"$bot[active]" != "1" || "$bot[file]" != "catacombs"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Guide of Catacombs%*" || "$my[frost_key]" == "1"} {
+        #return;
+    };
+    #class {cata_hold} {kill};
+    #class {cata_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the item in between. The keep line proves it is yours.;
+    #action {^You keep %*{A|An} small crystal key.$} {
+        #class {cata_hold} {kill};
+        #undelay {cata_hold};
+        #var my[frost_key] 1;
+    } {3};
+    #class {cata_hold} {close};
+    #delay {cata_hold} {#class {cata_hold} {kill}} {5};
+    get small crystal key from corpse;
+    keep small crystal key;
+};
+
+#NOP -- Tower of Frost: the door unlocking proves you carry the key.;
+#action {^With a turn of the key, the door unlocks.$} {
+    #if {"$area" == "Tower of Frost"} {
+        #var my[frost_key] 1;
+    };
+} {5};
