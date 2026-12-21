@@ -2364,18 +2364,7 @@ A `ROLM rune:` line says what it did: which rune it touched and for which bot or
 - `eat-caps1`: swallow one blue capsule for balangool crafts.
 - `eat-caps2`: swallow blue and orange capsules.
 - `eat-caps3`: swallow blue orange and green capsules.
-- `gool green-armour`: make balangool green armour - requires 2 green capsules or stones.
-- `gool green-helmet`: make balangool green helmet - requires 2 green capsules or stones.
-- `gool green-gloves`: make balangool green gloves - requires 2 green capsules or stones.
-- `gool green-boots`: make balangool green boots - requires 2 green capsules or stones.
-- `gool orange-armour`: make balangool orange armour - requires 2 orange capsules or stones.
-- `gool orange-helmet`: make balangool orange helmet - requires 2 orange capsules or stones.
-- `gool orange-gloves`: make balangool orange gloves - requires 2 orange capsules or stones.
-- `gool orange-boots`: make balangool orange boots - requires 2 orange capsules or stones.
-- `gool blue-armour`: make balangool blue armour - requires 2 blue capsules or stones.
-- `gool blue-helmet`: make balangool blue helmet - requires 2 blue capsules or stones.
-- `gool blue-gloves`: make balangool blue gloves - requires 2 blue capsules or stones.
-- `gool blue-boots`: make balangool blue boots - requires 2 blue capsules or stones.
+- `gool`: make a balangool piece from 2 capsules or stones of one color, `gool <color>-<slot>` like `gool green-helmet` (green, orange or blue, armour, helmet, gloves or boots). Plain `gool` shows the help.
 
 ### Debugging
 
