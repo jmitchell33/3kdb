@@ -496,41 +496,26 @@
     #echo {<ccf>  <faa>+alias <fff>to auto run to start & begin bot<088>};
 };
 
-#alias _area_bots {
-	#local tmpItem {};
-    #local tmpArea {};
-	#loop 1 &botlist_start_vnum[] tmpItem {
-		#var tmpArea {};
-		#map at $botlist_start_vnum[$tmpItem] {#map get roomarea tmpArea};
-		#list botlist_area add {$tmpArea};
-	};
-};
-
-#NOP -- This alias shows the available bots based on the area you're in;
+#NOP -- This alias shows the available bots based on the area you're in. Each bot's area is looked up on the map;
+#NOP -- here, so no list of areas is kept. A kept list grew on every login and crashed tt++ once it got big;
 #alias .area_bots {
     #if {"$area" == ""} {#NOP} {
-        #if {"${botlist_area}" === ""} {
-            #echo {Bot Areas not populated...repopulating list};
-            _area_bots
-        } {
-            #list tmpKeys clear;
-            #loop 1 &botlist_area[] tmpItem {
-                #if {"$botlist_area[$tmpItem]" == "$area"} {
-                    #list tmpKeys add $tmpItem;
-                };
+        #list tmpKeys clear;
+        #loop 1 &botlist_start_vnum[] tmpItem {
+            #var tmpArea {};
+            #map get roomarea tmpArea {$botlist_start_vnum[$tmpItem]};
+            #if {"$tmpArea" == "$area"} {
+                #list tmpKeys add {$tmpItem};
             };
-            #if {"${tmpKeys}" === ""} {#NOP} {
-                #if {&tmpKeys[] > 0} {
-                    #echo {   <cfc>Bots in $area include:<088>};
-                    #loop 1 &tmpKeys[] tmpItem {
-                        format_botlist {     $botlist_alias[$tmpKeys[$tmpItem]]} {$botlist_desc[$tmpKeys[$tmpItem]]};
-                    };
-                    #echo {};
-                };
-            };
-            #unvar botlist_tmp;
-            #unvar tmpItem;
         };
+        #if {&tmpKeys[] > 0} {
+            #echo {   <cfc>Bots in $area include:<088>};
+            #loop 1 &tmpKeys[] tmpItem {
+                format_botlist {     $botlist_alias[$tmpKeys[$tmpItem]]} {$botlist_desc[$tmpKeys[$tmpItem]]};
+            };
+            #echo {};
+        };
+        #unvar tmpItem;
     };
 };
 
@@ -541,7 +526,6 @@
 #list botlist_loop clear;
 #list botlist_playercheck clear;
 #list botlist_tags clear;
-#list botlist_area clear;
 
 
 #alias .add_bot {

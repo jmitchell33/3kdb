@@ -1,0 +1,48 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Cave Hideout};
+#var check_room 0;
+
+#var bot_message_1 '----  CAVE HIDEOUT STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the hollow tree and spirals down the cave to the hoard room;
+#NOP -- Raszuk the Changeling hides as part of his hoard and never shows in the room, so the bot pauses there and attacks him by name;
+#var {bot[path]} {d;ne;se;sw;nw;ne;.cave_raszuk {se};nw;sw;se;ne;nw;sw;u};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Raszuk the Changeling} {target} {raszuk}}};
+
+#NOP -- .cave_raszuk <move>: make the move into the hoard room, pause and attack Raszuk by name.;
+#NOP -- His death or a no raszuk here answer goes on, and 60 seconds without either goes on anyway.;
+#alias {.cave_raszuk} {
+    %1;
+    .pause;
+    #var cave_busy 1;
+    #delay {cave_kill} {kill @botKillTarget{raszuk}} {2};
+    #delay {cave_stuck} {.cave_done} {60};
+};
+
+#alias {.cave_done} {
+    #undelay {cave_stuck};
+    #if {"$cave_busy" != "1"} {
+        #return;
+    };
+    #var cave_busy 0;
+    ..;
+};
+
+#action {^%* dealt the killing blow to Raszuk.} {
+    #delay {cave_done} {.cave_done} {3};
+} {4};
+#action {^There is no raszuk here.$} {
+    #delay {cave_done} {.cave_done} {1};
+} {4};
+
+#var cave_busy 0;
+
+#class {bot} {close}
+#read common/bot/generic.tin;

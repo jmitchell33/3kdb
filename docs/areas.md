@@ -39,7 +39,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Atlantis](#atlantis) | 80 to 8k |  |  |  |
 | [B Sharp Jazz Club](#bsharpjazzclub) | 23k to 72k |  |  |  |
 | [Barney's Studio](#barneysstudio) | 92 to 4k |  |  |  |
-| [BBN Planet](#bbnplanet) | 3k to 19k |  |  |  |
+| [BBN Planet](#bbnplanet) | 3k to 19k | Neutral - 6 (anal-retentive technician, dirty technician, dorky looking technician, overweight technician, short, greasy technician, troll-like technician) |  | bbnplanet |
 | [Beavis and Butthead](#beavisandbutthead) | 373 to 8k |  |  |  |
 | [Bennebroek Manor](#bennebroekmanor) | 8k to 16k |  |  |  |
 | [Big Red Shoe](#bigredshoe) | 156 to 2k |  |  | bigredshoe |
@@ -68,7 +68,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Chicago Zoo](#chicagozoo) | 7k to 163k |  |  | chicagozoo |
 | [Chinese Checkers](#chinesecheckers) | 373 to 9k |  |  | checkers |
 | [Cloud City](#cloudcity) | 34 to 277k |  |  | cloudcity |
-| [Club Chaos](#clubchaos) | 460 to 43k | Neutral Good Evil |  |  |
+| [Club Chaos](#clubchaos) | 460 to 43k | Neutral Good Evil |  | clubchaos |
 | [CowVille](#cowville) | 7k to 375k | Neutral Good Evil |  | cowville, cowville-arena |
 | [CowVille Moofia](#cowvillemoofia) | 17k to 74k | Evil |  |  |
 | [Crydee](#crydee) | 78 to 14k |  |  | crydee |
@@ -90,7 +90,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Easter Bunny Academy](#easterbunnyacademy) | 373 to 41k |  |  |  |
 | [Einstein's Cottage](#einsteinscottage) | 13k to 241k |  |  |  |
 | [Electric Cave](#electriccave) | 31k to 34k | Evil |  | electriccave |
-| [Enchanted Jungle](#enchantedjungle) | 16k to 51k | Good - 1 Neutral - 16 Evil - 2 |  |  |
+| [Enchanted Jungle](#enchantedjungle) | 16k to 51k | Good - 1 Neutral - 16 Evil - 2 |  | enchantedjungle |
 | [Epcot](#epcot) | 92 to 2k |  |  | epcot |
 | [Erratio Forest](#erratioforest) |  |  |  |  |
 | [Evil Squirrel Tree](#evilsquirreltree) | 1k to 4k |  |  | evilsquirreltree |
@@ -116,7 +116,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Hellpit](#hellpit) | 26k to 78k |  |  | hellpit |
 | [Hippie Commune](#hippiecommune) | 326 to 26k |  |  | hippies |
 | [Hockey Arena](#hockeyarena) | 13k to 40k |  |  | hockeyarena |
-| [Hockey Hall of Fame](#hockeyhalloffame) | 36k to 121k |  |  |  |
+| [Hockey Hall of Fame](#hockeyhalloffame) | 36k to 121k | Good - 4 (avalanche fan, canucks fan, gary bettman, nhl commissioner, hurricanes fan) |  | hockeyhalloffame |
 | [Hotel Transylvania](#hoteltransylvania) | 34 to 616M | Neutral | yes | hoteltrans, hoteltrans2, hoteltrans3 |
 | [House of Trix](#houseoftrix) | 10k to 19k |  |  | houseoftrix |
 | [Humpty Dumpty](#humptydumpty) | 34 to 51k |  |  | humpty |
@@ -181,7 +181,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Queen of Hearts' Garden](#queenofheartsgarden) | 150 to 2k |  |  |  |
 | [Queen of Hearts' Garden 2.0](#queenofheartsgarden20) | 20M to 71M |  |  |  |
 | [R'lyeh](#rlyeh) | 373 to 35k | Neutral - 9 Evil - 82 Repulsive and Loathsome - 1 |  | rlyeh |
-| [Radioactive Sewer](#radioactivesewer) | 92 to 417 |  |  |  |
+| [Radioactive Sewer](#radioactivesewer) | 92 to 417 | Neutral - 4 (big black fly (mutator), floating thingie (mutator), mutation (mutator), scrawler scrawling about (mutator)) |  | radioactivesewer |
 | [Rampage of the Piggies](#rampageofthepiggies) | 2k to 35k |  |  |  |
 | [Red Barchetta](#redbarchetta) | 14k to 25k |  |  | redbarchetta |
 | [Red Creek](#redcreek) | 18k to 50k |  |  |  |
@@ -199,10 +199,10 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Starbuck's Coffee](#starbuckscoffee) | 827 to 7k |  |  |  |
 | [Stonemaze Pass](#stonemazepass) | 7M to 10M | Neutral |  | stonemaze |
 | [Stranger's Treehouse](#strangerstreehouse) | 153 to 2k |  |  |  |
-| [Struggling Realities](#strugglingrealities) | 326 to 339 |  |  |  |
+| [Struggling Realities](#strugglingrealities) | 326 to 339 | Neutral - 6 (feathery gobler (mutator), feathery hobler (mutator), oily bobbler (mutator), red topler (mutator), small flashing nibbler (mutator), small squeeler (mutator)) |  | strugglingrealities |
 | [Summerset Warrens](#summersetwarrens) | 4k to 62k | Neutral - 10 (centany, chestnut, cow, duckling, hainthinnang, hlessinen, ...) |  | summerset |
 | [Summerset Warrens 2.0](#summersetwarrens20) | 12M to 42M | Neutral - 14 (centany, chestnut, cow, duckling, elven mercenary, hainthinnang, ...) |  | summerset2 |
-| [Sweetboots' House](#sweetbootshouse) | 92 to 41k |  |  |  |
+| [Sweetboots' House](#sweetbootshouse) | 92 to 41k | Good - 3 (cobra commander, elliot shoemaker, fred schneider) Evil - 3 (marilyn roast, o.j. simpson, tun-gai hirroshima) Neutral - 2 (broom, steve roast) |  | sweetbootshouse |
 | [Tao Te Cheng](#taotecheng) | 15k to 222M |  |  | tao |
 | [Teenage Mutant Turtles](#teenagemutantturtles) | 2k to 32k |  |  |  |
 | [Tencho](#tencho) |  |  |  |  |
@@ -214,7 +214,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [The Land v2.0](#landv20) | 33k to 848k |  |  | land2 |
 | [The Magic Fungus](#magicfungus) | 3k to 9k |  |  | magicfungus |
 | [The Outhouse](#outhouse) | 1k to 7k |  |  |  |
-| [The Para-Elemental Plane of Soy](#paraelementalplaneofsoy) | 446 to 57k | Evil |  |  |
+| [The Para-Elemental Plane of Soy](#paraelementalplaneofsoy) | 446 to 57k | Evil |  | soyplane |
 | [The Princess Bride](#princessbride) | 19k to 714k | Ranges from Good - unknown |  |  |
 | [The Sausage Dimensions](#sausagedimensions) | 116 to 16k |  |  |  |
 | [The Secret of Nimh](#secretofnimh) | 8k to 213k |  |  |  |
@@ -489,8 +489,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Oneiros
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marble Quest - #2 BBN Planet
+- **Rooms:** 7
 - **Getting there:** enter, 2w, lift lid
 - **Getting back:** u, 2e, vortex
+- **Note:** A sewer raceway of wiring closets, each with a technician. The corridor wall has a square stain, and search stain finds a small panel that takes you into the north closet with the main connections (the map does this on its own).
+- **Bot mobs:** A dirty technician, A dorky looking technician, An anal-retentive technician, An overweight technician, A short, greasy technician, A troll-like technician
+- **Bots:** `bbnplanet`
 
 <a id="beavisandbutthead"></a>
 ### Beavis and Butthead
@@ -886,13 +890,14 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 460 to 43k
 
 - **Creator:** Olower
-- **Align:** Neutral Good Evil
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Lights
 - **Rooms:** 22
 - **Getting there:** enter, 3e, 2s, 2e, skip rope, enter
 - **Getting back:** leave, exit, 2w, 2n, 3w, vortex
-- **Note:** Depending on when you go, a different band may be playing (and possibly even a different map layout). Additionally, while you'll need a light source to explore the area, you'll also obtain some flashlights in the process.
+- **Note:** Depending on when you go, a different band may be playing (and possibly even a different map layout). Additionally, while you'll need a light source to explore the area, you'll also obtain some flashlights in the process. The poster by the door names the band (read poster), and the floor rooms change with it. The office door backstage is shut (open door). The mosh pit in front of the stage (squeeze into pit, or s off the stage) is four rooms in a circle, and squeeze out of pit only works now and then and drops you in a random floor room, so the map has no way out of it. The bot walks the floor, backstage, the office and the stage and kills the crowd, the bouncers and the band, but leaves out the pit. It was made with the Dropkick Murphys playing
+- **Bot mobs:** A Bouncer, Eugene the Bouncer, A Bootboy, A fan wearing a flight jacket, A fan wearing an old "Ducky Boys" t-shirt, A fan with a shaved head, A fan with blue hair, A purple-haired teenager, A teenager wearing a torn t-shirt, A punk with a backwards baseball cap, A punk with a multi-colored mowhawk wearing a Business t-shirt, A punk with a red mowhawk wearing a Frogotten t-shirt, A punk with a red mowhawk wearing an Agnostic Front t-shirt, A skinhead wearing a maroon Ben Sherman shirt, A skinhead wearing a red Fred Perry shirt, A skinhead wearing a red Lonsdale shirt, A skinhead wearing a white Lonsdale shirt, Al Barr, lead singer of the Dropkick Murphys, Ken Casey, bassist of the Dropkick Murphys, Matt Kelly, drummer for the Dropkick Murphys, Rick Barton, guitarist of the Dropkick Murphys, Will Graham, Joe the Roadie
+- **Bots:** `clubchaos`
 
 <a id="cowville"></a>
 ### CowVille
@@ -1192,12 +1197,13 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 16k to 51k
 
 - **Creator:** Necrite
-- **Align:** Good - 1 Neutral - 16 Evil - 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 31
 - **Getting there:** enter, 3e, 2s, 2e, n, e, slip on banana peel
 - **Getting back:** exit, w, s, 2w, 2n, 3w, vortex
-- **Note:** Traverse the jungle, climb the mountain, and obtain the lions fur as your prize.
+- **Note:** Traverse the jungle, climb the mountain, and obtain the lions fur as your prize. climb goes up the cliff path and the plateau, slide goes back down one way. A Lion on top of the rock (climb from the plateau) drops A Lion's Fur. A large boulder on the edge of the plateau is only scenery. The bot walks every room and kills every mob
+- **Bot mobs:** Grey Elephant, Siberian Tiger, Bengal Tiger, Gorilla, Python, Monkey, Buzzard, A Lion
+- **Bots:** `enchantedjungle`
 
 <a id="epcot"></a>
 ### Epcot
@@ -1565,8 +1571,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Olower
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 10
 - **Getting there:** enter, 3w, n, wrist puck
 - **Getting back:** 2ne, nw, touch cup, s, 3e, vortex
+- **Note:** You land in the hall by wristing the puck on the road outside, and touch cup in the Stanley Cup room takes you back out to that road. Search plastic in the trophy alcove finds the way into an exhibit under construction, a Virtual Goalie screen that does nothing yet, since the puck outside cannot be taken. Hop bar crosses the theatre turnstile both ways. The bathroom and executive lounge doors are locked and no key was found (unsolved).
+- **Bot mobs:** Gary Bettman, NHL Commissioner, Avalanche Fan, Canucks Fan, Hurricanes Fan, Hockey Fan
+- **Bots:** `hockeyhalloffame`
 
 <a id="hoteltransylvania"></a>
 ### Hotel Transylvania
@@ -2446,11 +2456,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Orthas
 - **Reset:** Natural, usually 30-50 minutes
-- **Reputation:** Pinnacle Tower
 - **Rooms:** 12
 - **Getting there:** enter, 2e, s, d
 - **Getting back:** u, n, 2w, vortex
-- **Note:** Enemies in this area identify to 'mutator'.
+- **Note:** Enemies in this area identify to 'mutator'. A green-lit sewer of twelve tunnel rooms below a stairwell. Its floating thingies, maggots, flies, scrawlers and worms wander and change into each other (a large green maggot mutates into a big black fly), so the bot kills them all as mutator.
+- **Bot mobs:** A floating thingie (mutator), A large green maggot (mutator), A big black fly (mutator), A scrawler scrawling about (mutator), A fat transparent worm (mutator)
+- **Bots:** `radioactivesewer`
 
 <a id="rampageofthepiggies"></a>
 ### Rampage of the Piggies
@@ -2689,11 +2700,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Orthas
 - **Reset:** Natural, usually 30-50 minutes
-- **Reputation:** Pinnacle Tower
 - **Rooms:** 27
 - **Getting there:** enter, 2e, s, d, e, ne, e, ne, e, ne, e
 - **Getting back:** w, sw, w, sw, w, sw, w, u, n, 2w, vortex
 - **Note:** Descriptions of rooms will change slightly with each time you look in the room (the name of the room as well as the last 2 lines of the long description), and enemies will mutate into something new...this is certainly a unique area! All enemies seem to identify to 'mutator'.
+- **Bot mobs:** A feathery gobler (mutator), A feathery hobler (mutator), An oily bobbler (mutator), A red topler (mutator), A small flashing nibbler (mutator), A small squeeler (mutator)
+- **Bots:** `strugglingrealities`
 
 <a id="summersetwarrens"></a>
 ### Summerset Warrens
@@ -2732,10 +2744,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Creator:** Paradigm
 - **Reset:** Natural
 - **Rewards:** Quest - #58 Hide and Seek
-- **Reputation:** Pinnacle Tower
 - **Rooms:** 41
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, 2w, 4n
 - **Getting back:** 4s, 2e, s, 3w, s, 2w, 2n, 3w, vortex
+- **Note:** A bright pink house full of odd rooms. Knock door at the end of the hallway opens Vinnie's bedroom, and search bed finds the stairs down to a dungeon and torture chamber. Gaze into mirror in Tula's bedroom leads to a land of happy clouds, a relaxation room, a kitchen and a playground, and slide on slide brings you back. Search walls in the broom closet finds a loose panel (move panel) into Matt Sweetboots' G.I. Joe room. The wax museum behind the ticket booth needs 100 coins in the slot (deposit 100 coins in slot). Stairs up from the hallway junction lead to a stadium, and from home plate north and south are blocked while east and west trip a wire that throws you back to the front door. Search carpet at the top of the stadium stairs leads to the Alternate Laboratory. The sign out front says the devil is in the details.
+- **Bot mobs:** A block of wax, A broom, A cracker jack box, A game of monopoly, A large boulder, Elliot Shoemaker, Fred Schneider, Marilyn Roast, O.J. Simpson, Steve Roast, The Cobra Commander, Tun-gai Hirroshima, Vinnie
+- **Bots:** `sweetbootshouse`
 
 <a id="taotecheng"></a>
 ### Tao Te Cheng
@@ -2886,12 +2900,13 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 446 to 57k
 
 - **Creator:** Olfin
-- **Align:** Evil
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 25
 - **Getting there:** enter, 3n, w, s, 5w, n, enter tofu
 - **Getting back:** enter, s, 5e, n, e, 3s, vortex
-- **Note:** Most, if not all, mobs identify to "tofu". To obtain the Tofu Armour: once you enter the area, travel 3sw, 3se, sw, 2s, w, s, clear barricade, s, e, clear barricade, n, kill tofurky. Additional information is not available for this area yet. Complete the area feedback form if you'd like to add data.
+- **Note:** Most mobs answer to tofu. The tofu hills lead south to the Fortress of Soy, where three barricades of tofu blocks (clear barricade) close the way. The Tofurky of Death behind the last one, n of the east hall, drops the Tofu Armour. The bot clears the barricades, walks every room and kills the Miso Elementals, Tofudebeests, Tofu Storm Troopers and the Tofurky
+- **Bot mobs:** Miso Elemental, The Tofurky of Death, Tofu Storm Trooper, Tofudebeest
+- **Bots:** `soyplane`
 
 <a id="princessbride"></a>
 ### The Princess Bride
@@ -3290,7 +3305,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [A Missionary Camp](#missionarycamp) | 155 to 3k |  |  |  |
 | [A Quiet Henge](#quiethenge) | 2k to 32k |  |  | quiethenge |
 | [A Rastafan Area](#rastafanarea) |  |  |  |  |
-| [Abandoned Drow Temple](#abandoneddrowtemple) |  |  |  |  |
+| [Abandoned Drow Temple](#abandoneddrowtemple) |  to  |  |  |  |
 | [Abandoned Garden](#abandonedgarden) | 92 to 177 |  |  |  |
 | [Abbey](#abbey) | 57k to 1.6M |  |  | abbey |
 | [Aiden's Crypt](#aidenscrypt) | 202k to 219k | Repulsive and Loathsome - 1 |  | aidenscrypt |
@@ -3333,7 +3348,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Catapult](#catapult) | 59 to 59 |  |  |  |
 | [Cathedral](#cathedral) | 48k to 51k |  |  |  |
 | [Cave](#cave) | 37k to 37k |  |  |  |
-| [Cave Hideout](#cavehideout) | 18k to 45k |  |  |  |
+| [Cave Hideout](#cavehideout) | 18k to 45k | Evil - 1 (raszuk the changeling) |  | cavehideout |
 | [Cavemaw](#cavemaw) |  |  |  |  |
 | [Cavern](#cavern) | 6k to 31k |  |  |  |
 | [Celestial Zodiacs](#celestialzodiacs) | 68 to 1B | Mostly good (lost souls neutral, colossus evil) | yes | zodiacs, zodiacs-noboss, zodiacs2, zodiacs2-noboss, spitering, zodiacs-easy, zodiacs2-easy |
@@ -3366,7 +3381,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Druid Copse](#druidcopse) | 4k to 13k | Good |  |  |
 | [Dryad Tree](#dryadtree) | 2k to 423k | Good - 1 (a dryad stands here) |  | dryadtree |
 | [Dune Cave](#dunecave) | 21k to 63k |  |  | dunecave |
-| [Durhal's Ant Caves](#durhalsantcaves) | 15k to 24k | Evil |  |  |
+| [Durhal's Ant Caves](#durhalsantcaves) | 15k to 24k | Evil |  | durhalsantcaves |
 | [Ebonbane](#ebonbane) | 385 to 224k |  |  |  |
 | [Elemental Planes](#elementalplanes) | 31k to 642k |  |  | elementalplanes |
 | [Elven Woods](#elvenwoods) | 24k to 724k |  |  | elven-woods |
@@ -3398,7 +3413,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Grand Hall of Rohm Giddor](#grandhallofrohmgiddor) |  |  |  |  |
 | [Great Lighthouse](#greatlighthouse) | 26k to 3.5M |  |  |  |
 | [Great Well of Crenda](#greatwellofcrenda) | 18k to 24M |  |  | greatwellofcrenda |
-| [Grindur](#grindur) | 3k to 4k |  |  |  |
+| [Grindur](#grindur) | 3k to 4k | Good - 5 (boggor the shopkeeper, borin the dwarven carter, cart driver, dundur the dwarven quarry worker, gwili the master stonemason) Neutral - 1 (bajuk, a dwarven trader from knivur) |  | grindur |
 | [Grue Cave](#gruecave) | 5k to 19k |  |  |  |
 | [Guiles Forest](#guilesforest) | 33k to 44k |  |  | guilesforest |
 | [Guiles Mansion](#guilesmansion) | 32k to 376k |  |  |  |
@@ -3434,7 +3449,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Katin](#katin) | 180 to 81k |  |  |  |
 | [Kazhir's Hut](#kazhirshut) | 3k to 9k |  |  |  |
 | [Kellen Mausoleum](#kellenmausoleum) | 784 to 7k | 3 : Evil |  | kellen |
-| [Kelon](#kelon) | 326 to 909 |  |  |  |
+| [Kelon](#kelon) | 326 to 909 |  |  | kelon |
 | [Kingdom of Zanros](#kingdomofzanros) | 15k to 42k |  |  |  |
 | [Kourlyn Temple](#kourlyntemple) | 8k to 27k |  |  |  |
 | [Lair of the Matriarch](#lairofthematriarch) | 53 to 951k | Repulsive and Loathsome - 1 |  |  |
@@ -3672,7 +3687,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="abandoneddrowtemple"></a>
 ### Abandoned Drow Temple
 
-**Fantasy**
+**Fantasy**, mob class  to 
 
 - **Creator:** Peeron
 - **Reset:** Natural, usually 30-50 minutes
@@ -3680,7 +3695,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 2
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, ne, 3e, 4s, search, s. HM Directions: portal eforest, e, 8s, 1w, 6s, 2w, s, 3d, 3n, ne, 3e, 4s, search, s
 - **Getting back:** 5n, 3w, sw, 3s, 3u, out, 2e, 9n, 11w, enter, 15w, portal
-- **Note:** Unable to hmflee. It seems as though this area may have been created solely for a quest. Refer to the Spirit Marble for more detailed information on how to access the second room.
+- **Note:** Unable to hmflee. Move slabs and search altars to find a hidden cache, and get all from cache sets two flasks on the floor: an Elixir of living death and a Philtre of quickening. Drinking the elixir makes you a wraith that can enter portal to Death's Chamber, where get object takes a Ghostly Sphere from Death's desk. Careful: as a wraith EVERY carried item, kept ones too, slips to the temple floor, so leave your gear somewhere safe first. Out from Death's Chamber takes you to Pinnacle, not back to the temple.
 
 <a id="abandonedgarden"></a>
 ### Abandoned Garden
@@ -4241,8 +4256,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Olower
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 8
 - **Getting there:** portal, 12n, leave, 8n, 4w, look at trees, enter tree
 - **Getting back:** leave, 2n, 6w, portal
+- **Note:** A small cave under a hollow tree, spiralling down to a room of petty treasure. Raszuk the Changeling hides as part of his hoard and never shows in the room, but get all makes him speak up and kill raszuk finds him. He drops a spear and a Bronze Codpiece. The bot stops in the hoard room and attacks him by name
+- **Bot mobs:** Raszuk the Changeling
+- **Bots:** `cavehideout`
 
 <a id="cavemaw"></a>
 ### Cavemaw
@@ -4674,11 +4693,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 15k to 24k
 
 - **Creator:** Orthas
-- **Align:** Evil
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 53
 - **Getting there:** portal, 12n, leave, 10n, 10w, 2nw, enter
 - **Getting back:** leave, 2se, portal
+- **Note:** An ant tunnel leads down to the halls of Durhal, an exiled drow duke, behind two closed doors (open door). Drow guards and elite guards walk the halls, and each drow noble (Durhal, Telina, Trahnon, Vagramon, Wartniiflium, Tilasmana, Sulina, Jipona) sits in their own room. Large ants and a grey wolf roam the tunnels.
+- **Bot mobs:** A drow elf elite guard, A drow elf guard, A large ant, A large grey wolf, Durhal the exiled drow elf duke, Jipona the drow elf, Sulina the drow elf temptress, Telina the exiled drow elf duchess, Tilasmana the drow elf sorceress, Trahnon the drow elf wizard, Vagramon the drow elf ranger, Wartniiflium the drow elf warrior
+- **Bots:** `durhalsantcaves`
 
 <a id="ebonbane"></a>
 ### Ebonbane
@@ -5099,6 +5120,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 15
 - **Getting there:** portal, 12n, leave, 11n, 3e, 4n, 10w, enter
 - **Getting back:** leave, 2e, s, portal
+- **Note:** A dwarven quarry town. The Southern Face Tavern sells Knivur Ale and food (list). Boggor the Shopkeeper runs the Dry Goods Emporium and Bajuk, a dwarven trader from Knivur, walks the roads. The bot walks every building and kills the carters, quarry workers, Dundur and Gwili the Master Stonemason but leaves Boggor and Bajuk alone
+- **Bot mobs:** Bajuk, a dwarven trader from Knivur, Boggor the Shopkeeper, Borin the Dwarven carter, Cart Driver, Dundur the Dwarven Quarry Worker, Gwili the Master Stonemason, Quarry Worker
+- **Bots:** `grindur`
 
 <a id="gruecave"></a>
 ### Grue Cave
@@ -5549,6 +5573,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 8
 - **Getting there:** portal, 15e, leave, 17e, 2n, e, s, (swim)
 - **Getting back:** (swim), 4n, 7w, portal
+- **Note:** From the dock swim to the beach. The silver mirror in the primitive hut is a gateway: enter mirror takes you to the dirt path at the start of Attrition, and s from there goes back out through the mirror you came in by, so the map (which goes into Attrition through the Dark Cavern mirror) leaves this one out. The bot walks every room and kills the starfish, the tomcat and the shipwrecked sailor
+- **Bot mobs:** A spiny starfish, A large tomcat, A shipwrecked sailor
+- **Bots:** `kelon`
 
 <a id="kingdomofzanros"></a>
 ### Kingdom of Zanros
@@ -6750,6 +6777,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 10
 - **Getting there:** portal, 12w, leave, 14w, s, w
 - **Getting back:** 7e, 2s, portal
+- **Note:** A sphinx statue stands on a patch of windless desert. Its empty eye sockets wait for something to be placed in them, and that is likely how you get inside the Sphinx and down to the tomb under it (antechamber, side chambers with murals, a burial chamber with a sarcophagus). Nothing found so far fits the sockets and enter does nothing yet (unsolved), so there is no bot.
 
 <a id="spire"></a>
 ### Spire
@@ -7787,14 +7815,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Desert Mine](#desertmine) | 7k to 9k |  |  |  |
 | [Desert Path](#desertpath) | 14k to 15k | 1 - Evil |  |  |
 | [Detroit](#detroit) | 373 to 69k |  |  |  |
-| [Drexler Nanolabs](#drexlernanolabs) | 65k to 349k |  |  |  |
+| [Drexler Nanolabs](#drexlernanolabs) | 65k to 349k | Evil - 9 (dr. annika stenholm, dr. chaim menhoud, dr. grigoriy zhukov, dr. li zhao wong, dr. madhanraj selvaraj, dr. miroslav havel, ...) |  | drexlernanolabs |
 | [Drug Lab](#druglab) | 4k to 22k | Neutral - 3 (a hard-faced guard, a naked worker, julio ginelli) |  | druglab |
 | [Duke Nukem](#dukenukem) | 11k to 48k |  |  | dukenukem |
 | [Dune](#dune) | 92 to 39k\* |  |  | dune |
 | [Dunebuggy](#dunebuggy) |  |  |  |  |
 | [EMA Complex](#emacomplex) | 3k to 17k |  |  |  |
 | [Environmentalist Camp](#environmentalistcamp) | 6k to 24k |  |  | environmentalistcamp |
-| [European Robotics - Survey, Design and Development Office](#europeanroboticssurveydesignanddevelopmentoffice) | 1k to 12k |  |  |  |
+| [European Robotics - Survey, Design and Development Office](#europeanroboticssurveydesignanddevelopmentoffice) | 1k to 12k | Neutral - 5 (architect, hard at work, dapper-looking man, pleasant looking secretary, tall, bulky man, wiry man with a moustache) |  | robotics |
 | [Exobiology Laboratory](#exobiologylaboratory) | 305 to 8k |  |  |  |
 | [Fallout Shelter](#falloutshelter) | 384 to 6.4M | Good Evil |  |  |
 | [First Church of Christ, Computer Science](#firstchurchofchristcomputerscience) | 71 to 86k |  |  |  |
@@ -7858,7 +7886,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Schroedinger's Lab](#schroedingerslab) | 43k to 45k |  |  |  |
 | [Science Wastelands](#sciencewastelands) |  |  |  |  |
 | [Section Z](#sectionz) | 13k to 138M | Slightly Evil | yes | sectionz, sectionz-arcade, sectionz-fast, sectionz-20, sectionz-40 |
-| [Silicon Wraiths HQ](#siliconwraithshq) | 3k to 177k |  |  |  |
+| [Silicon Wraiths HQ](#siliconwraithshq) | 3k to 177k | Neutral - 6 (amazon of a female gang-member, ex-military gang-member, grungy gang-member, hyper-alert gang member, intently concentrating gang-member, quietly confident combat veteran) |  | siliconwraithshq |
 | [SolChem](#solchem) | 92 to 46k |  |  | solchem |
 | [Space Simulator](#spacesimulator) | 149 to 93k |  |  |  |
 | [Starcraft:Broodwar](#starcraftbroodwar) | 20k to 2B |  |  | starcraft2 |
@@ -8390,9 +8418,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Olfin
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 19
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 3w, enter
 - **Getting back:** out, 3e, 6n, 12w, 3s, path, w, u, 3w, d, out
-- **Note:** To get into the area, you'll need to 'kill henri' (67k : Henri Poilou, Secretary), and then 'read screen'. The text on the screen reads: Henri, Today's main door code is: 869833 Today's codes for the lab doors are: Dr. Selvaraj's Lab: 566774 Dr. Wong's Lab: 219169 Dr. Menhoud's Lab: 110986 Dr.
+- **Note:** Every door takes a code that changes each day. Kill Henri Poilou, the secretary at the entrance, and read screen for the main door code and one for each of the 8 labs (Selvaraj, Wong, Menhoud, Stenholm, Nakamura, Zhukov, Cruz Cobo, Havel). The codes are saved when you read the screen and the map doors enter them, so go and the bot walk straight in. Each door is stencilled with its doctor's name and can be opened by hand with enter <code>. Dr. Stenholm drops a small plastic passkey. Death trap: the archway north of the bend into the NanoAssembler control room scans for identification, and its nanites kill you a few seconds later without it (the passkey is not it, see deathtrap9). Unsolved: Director Drexler's office east of the last hallway sits behind an armoured panel with a sensor that wants some identification. The bot kills Henri and all 8 doctors
+- **Bot mobs:** Henri Poilou, Secretary, Dr. Madhanraj Selvaraj, Dr. Li Zhao Wong, Dr. Chaim Menhoud, Dr. Annika Stenholm, Dr. Yoshitaka Nakamura, Dr. Grigoriy Zhukov, Dr. Natalia Cruz Cobo, Dr. Miroslav Havel
+- **Bots:** `drexlernanolabs`
 
 <a id="druglab"></a>
 ### Drug Lab
@@ -8484,7 +8515,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 10
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter, 10e, 13ne, 4n, w
 - **Getting back:** e, 13sw, 10w, s, 2w, 12s, 13w, 9s, u, 4s, d, out
-- **Note:** Fun section....not sure if it continues with more since I (Locrian) failed by trying to figure it out first. Once you've arrived inside the area, travel 'w, 3n, w, say hire'. He gives you a gun to practice. 'look at target'. Depending on what section is green, 'fire gun at \[section\]'.
+- **Note:** Search the foyer desk to find a button under it. press button opens a door in the wall behind the desk for a moment, so press button and w go together, into the Security Monitor Room. Its 9 monitors (examine monitor 1 to 9) show the rooms of the office. Owen, the wiry man in the Hiring office (w, 3n, w), gives a practice gun with say hire, then look at target and fire gun at the section that is green. Not tried yet, Owen was dead. The bot walks every room and kills the staff but leaves Owen alone
+- **Bot mobs:** A pleasant looking secretary, A dapper-looking man, A wiry man with a moustache, An architect, hard at work, A tall, bulky man
+- **Bots:** `robotics`
 
 <a id="exobiologylaboratory"></a>
 ### Exobiology Laboratory
@@ -9309,7 +9342,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 39
 - **Getting there:** enter, u, 3e, d, e, path, 8e, 17n, e, enter, 10e, 10ne, w, n
 - **Getting back:** s, e, 10sw, 10w, s, 2w, 12s, 13w, 9s, u, 4s, d, out
-- **Note:** Found within Detroit, you've entered the headquarters for the Silicon Wraiths. You need at least 1 light source to explore this area. Your goal is to obtain the coveted Battleshroud, made by Sonybishi or to obtain permission to enter the Underground Bunker. To do so, follow the directions below.
+- **Note:** Found within Detroit, you've entered the headquarters for the Silicon Wraiths. You need at least 1 light source to explore this area. Your goal is to obtain the coveted Battleshroud, made by Sonybishi or to obtain permission to enter the Underground Bunker. To do so, follow the directions below. Talon, the ex-military gang-member on the first floor landing, shoves you back until he dies. Scott in the private workshop throws acid that blinds you for a while. One gang member drops a small key: unlock drawer 2 of the dresser in the second floor main bedroom opens the storage closet (enter), with plaspex armour on a rack and barrels of shotgun ammo. Wood marble: in the entrance hall look at holes in west wall, hit west wall, get wood, break wood. Unsolved: the lift behind the blank south wall of the first floor intersection (seen on a monitor) leads to the basement, no way in found (wall, panels, footlockers, the voice panel in the mission workroom and sra all tried). The bot walks every room but the closet and kills the gang
+- **Bot mobs:** An ex-military gang-member, A quietly confident combat veteran, An intently concentrating gang-member, A nervous, twitchy gang-member, A hyper-alert gang member, A grungy gang-member, A very young gang-member, A small, wiry gang-member, A serene gang-member, A quiet, pensive gang-member, An amazon of a female gang-member, An absolutely huge gang-member, A bulky, heavily muscled gang-member
+- **Bots:** `siliconwraithshq`
 
 <a id="solchem"></a>
 ### SolChem

@@ -1,0 +1,30 @@
+#NOP -- Drexler Nanolabs. The main door and every lab door take a code that changes each day.;
+#NOP -- Kill Henri Poilou, the secretary at the entrance, then read screen. The codes on it are saved here.;
+#NOP -- The map door exits run .drex_door with the door's name, so walks and the bot enter today's code.;
+#var drex {};
+
+#action {^%sToday's main door code is: %d$}
+{
+    #var drex[main] {%2};
+}
+
+#NOP -- One line per lab, like Dr. Cruz Cobo's Lab: 227458. The name is saved lowercased without spaces (cruzcobo).;
+#action {^%sDr. %*'s Lab:%s%d$}
+{
+    #format drex_key {%l} {%2};
+    #replace drex_key { } {};
+    #var drex[$drex_key] {%4};
+}
+
+#NOP -- .drex_door <name>: enter today's code for the main door (main) or a lab door (selvaraj, wong, cruzcobo ...).;
+#alias {.drex_door}
+{
+    #if {"$drex[%1]" == ""}
+    {
+        #echo {<faa>Drexler Nanolabs:<088> no code for the %1 door yet. Kill Henri Poilou at the entrance and read screen.};
+    };
+    #else
+    {
+        #send {enter $drex[%1]};
+    };
+}

@@ -287,23 +287,15 @@
     #echo {<ccf>  Use <dfc>go name<ccf> to run to that location.        <088>};
 };
 
-#NOP -- This alias updates the record with the area name;
-#alias _area_speedruns {
-	#local tmpItem {};
-    #local tmpArea {};
-	#loop 1 &speedruns_vnum[] tmpItem {
-		#var tmpArea {};
-		#map at $speedruns_vnum[$tmpItem] {#map get roomarea tmpArea};
-        #list speedruns_area add $tmpArea
-	};
-};
-
-#NOP -- This alias shows the available speed runs based on the area you're in;
+#NOP -- This alias shows the available speed runs based on the area you're in. Each speedrun's area is looked up on;
+#NOP -- the map here, so no list of areas is kept. A kept list grew on every login and crashed tt++ once it got big;
 #alias .area_speedruns {
     #if {"$area" == ""} {#NOP} {
         #echo {   <cfc>Speedruns in $area include:<088>};
-        #loop 1 &speedruns_area[] tmpItem {
-            #if {"$area" == "$speedruns_area[$tmpItem]"} {
+        #loop 1 &speedruns_vnum[] tmpItem {
+            #var tmpArea {};
+            #map get roomarea tmpArea {$speedruns_vnum[$tmpItem]};
+            #if {"$area" == "$tmpArea"} {
                 format_speedrun {$speedruns_name[$tmpItem]} {$speedruns_desc[$tmpItem]};
             };
         };

@@ -2309,26 +2309,41 @@
 	#echo {<faa>Monte's Well:<088> the way up needs flying (.fly) or a friend at the top who turns the crank.};
 } {2};
 
-#NOP Swede Research Center;
-#NOP -- Three boards seal the bunker door and only come off with a crowbar. The refusal comes after the map moved in,;
-#NOP -- so the boards are pulled off once and enter sent again. Refused a second time (no crowbar) the map goes back.;
+#NOP Swede Research Center and Silicon Wraiths HQ;
+#NOP -- Both doors refuse enter after the map moved in, so the map goes back and the door is opened once and enter sent again.;
+#NOP -- Refused a second time the map stays back with a message saying what the door needs.;
+#NOP -- Swede Research Center: three boards seal the bunker door and only come off with a crowbar.;
+#NOP -- Silicon Wraiths HQ: unlock drawer 2 in the main bedroom dresser with the small key opens the storage closet door.;
+#NOP -- Turning the key again closes it, so it is only turned when enter was refused.;
 #action {^There is no reason to 'enter' here.$} {
-	#map get roomvnum src_room;
-	#if {"$src_room" != "42495"} {
-		#return;
+	#map get roomvnum enter_fail_room;
+	#if {"$enter_fail_room" == "42495"} {
+		#if {&{src_boards}} {
+			#unvar src_boards;
+			mapUndo;
+			#echo {<faa>Swede Research Center:<088> the door is boarded up, it takes a crowbar (Dozer in Jag's Bar has one).};
+		} {
+			#var src_boards 1;
+			#delay {src_boards} {#unvar src_boards} {4};
+			mapUndo;
+			#send {remove board with crowbar};
+			#send {remove board with crowbar};
+			#send {remove board with crowbar};
+			#send {enter};
+		};
 	};
-	#if {&{src_boards}} {
-		#unvar src_boards;
-		mapUndo;
-		#echo {<faa>Swede Research Center:<088> the door is boarded up, it takes a crowbar (Dozer in Jag's Bar has one).};
-	} {
-		#var src_boards 1;
-		#delay {src_boards} {#unvar src_boards} {4};
-		mapUndo;
-		#send {remove board with crowbar};
-		#send {remove board with crowbar};
-		#send {remove board with crowbar};
-		#send {enter};
+	#if {"$enter_fail_room" == "42958"} {
+		#if {&{swhq_drawer}} {
+			#unvar swhq_drawer;
+			mapUndo;
+			#echo {<faa>Silicon Wraiths HQ:<088> the storage closet opens with unlock drawer 2, it takes the small key a gang member drops.};
+		} {
+			#var swhq_drawer 1;
+			#delay {swhq_drawer} {#unvar swhq_drawer} {4};
+			mapUndo;
+			#send {unlock drawer 2};
+			#send {enter};
+		};
 	};
 } {2};
 #NOP -- The guard dogs in the laboratory keep you standing still until they are killed.;
@@ -3132,6 +3147,30 @@
 #NOP Drug Lab;
 #NOP -- The hard-faced guard in the examination room keeps you off the stairs while he lives.;
 #action {^The guard isn't going to let you go up the stairs.} {.map_block guard} {2};
+
+#NOP Drexler Nanolabs;
+#NOP -- A lab door stays shut until today's code is entered (.drex_door in common/areas/drexler.tin), so the map goes back.;
+#action {^The lab door is closed.  You cannot go %w.$} {
+	mapUndo;
+	#echo {<faa>Drexler Nanolabs:<088> the lab door is shut. Kill Henri Poilou at the entrance and read screen for today's codes.};
+} {2};
+
+#NOP Sweetboots' House;
+#NOP -- The wax museum turnstile north of the ticket booth only turns a moment after the 100 coins go in the slot.;
+#NOP -- The map's north exit there runs this, so going north pays and walks through on its own.;
+#NOP -- The map has already gone north when the late n goes out, and that n would move it a second room, so it is put back.;
+#alias {.sb_turnstile} {
+	#send {deposit 100 coins in slot};
+	#delay {sb_turnstile} {
+		#map get roomvnum sb_turn_room;
+		#send {n};
+		#map goto {$sb_turn_room};
+	} {2};
+}
+
+#NOP Silicon Wraiths HQ;
+#NOP -- Talon, the ex-military gang-member on the first floor landing, shoves back anyone not authorized while he lives.;
+#action {^Talon shoves you hard in the chest!$} {.map_block talon} {2};
 
 #action {You fight against the current but are unable to move!} {mapUndo};
 #action {The weeds tangle up your legs and you are stuck!} {mapUndo};

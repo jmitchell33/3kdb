@@ -3,6 +3,7 @@
 **Fantasy**
 
 - **Creator:** Rastafan
+- **Align:** Evil - 3 (drider guard, elite drow warrior, hell hound)
 - **Rewards:** Quest - #1 Marbles Quest - #89 Kill Bahamut Quest - #94 Vole the Hateful
 - **Rooms:** 252
 - **Reset:** Natural, usually 30-50 minutes
