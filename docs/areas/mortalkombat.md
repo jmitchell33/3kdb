@@ -3,6 +3,7 @@
 **Chaos**, mob class 352 to 512k
 
 - **Creator:** Nanook
+- **Align:** Good - 12 (brandon lee, bruce lee, danny inosato, empress of the outworld, enormous black man, female peasant, ...) Evil - 7 (ninja warrior, ogre magi, oriental dragon, oriental vampire, riot cop, yakuza guard, ...) Neutral - 5 (ancient, bolo yeung, centaurian, master caine, sho kosugi)
 - **Rewards:** Quest - #75 Mortal Kombat
 - **Rooms:** 98
 - **Reset:** Natural, usually 30-50 minutes
@@ -13,3 +14,35 @@
 - **Bots:** mortalkombat
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 18,391 coins (with 7/7 fleecing) and 129 items, and 100 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Master Caine | 492,118 to 496,416 | 1,200 | 1,200 | 106 | a staff, Floppy Hat |
+| Bruce Lee | 42,226 | 376 | 376 | 1 | Nunchaku |
+| A ninja, bound and battered | 31,193 | 0 | 0 | 1 |  |
+| An imperial soldier | 8,525 to 24,453 | 0 | 0 | 2 |  |
+| A venerable monk | 23,795 | 0 | 0 | 1 |  |
+| A shokan warrior | 22,369 | 0 | 0 | 1 |  |
+| A riot cop | 7,394 to 12,896 | 0 | 0 | 0 |  |
+| The empress of the Outworld | 12,730 | 0 | 0 | 0 |  |
+| An enormous black man | 11,438 | 0 | 0 | 0 |  |
+| A ninja of the lin kuei | 8,267 to 9,334 | 0 | 0 | 0 | a yellow suit of cybernetic bodyarmour |
+| Oriental Vampire | 7,522 to 7,744 | 708 | 873 | 0 | a wakizashi, Robes |
+| Ninja Warrior | 2,972 to 6,764 | 360 | 691 | 0 | a ninja suit, Ninja-To, a katana |
+| Yakuza Guard | 3,053 to 6,730 | 341 | 1,837 | 1 | a tanto, a leather jacket |
+| A shaolin monk | 6,043 | 0 | 0 | 0 | a staff, Robes |
+| Ogre Magi | 5,629 to 5,992 | 108 | 175 | 0 | Naginata, O-Yori |
+| Monk | 4,413 to 5,870 | 0 | 0 | 0 | a staff, Robes |
+| Samurai Warrior | 4,444 to 5,765 | 129 | 381 | 0 | O-Yori, a katana, a wakizashi, a tanto, Naginata |
+| Danny Inosato | 5,757 | 794 | 794 | 0 | Sai, Do-Bock |
+| Brandon Lee | 5,690 | 554 | 554 | 0 | 3-Part Staff, a leather trenchcoat |
+| Bolo Yeung | 5,593 | 465 | 465 | 0 | Kombat Key, a tetsubo, Muscle Shirt |
+| Yakuza Thug | 2,018 to 5,465 | 228 | 688 | 1 | a leather jacket, a tanto, Chain |
+| Sho Kosugi | 5,454 | 1,108 | 1,108 | 0 | a katana, Ninja-To, a ninja suit |
+| Samurai Guard | 4,504 | 180 | 201 | 0 | a katana, a wakizashi, O-Yori |
+| Female Peasant | 403 to 3,349 | 203 | 417 | 0 | Straw Hat, Nunchaku, a katana, a wakizashi, O-Yori |
+| Male Peasant | 435 to 2,135 | 173 | 338 | 0 | Straw Hat, a cattle goad |

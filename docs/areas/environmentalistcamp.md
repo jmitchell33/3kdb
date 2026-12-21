@@ -3,6 +3,7 @@
 **Science**, mob class 6k to 24k
 
 - **Creator:** Nanook
+- **Align:** Good - 3 (hardened survivalist, militant environmentalist, misha the gunsmith) Evil - 3 (crazed environmentalist, desmond trent, trent's personal guard)
 - **Rooms:** 14
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 17e, 2n, nw

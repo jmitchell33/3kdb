@@ -3328,8 +3328,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Bukken Tunnels](#bukkentunnels) | 2k to 28k |  |  | bukkentunnels |
 | [Carnelian's Lair](#carnelianslair) | 37k to 41k |  |  |  |
 | [Casaria](#casaria) | 9k to 800k |  |  |  |
-| [Catacombs](#catacombs) | 96 to 42k |  |  | catacombs |
-| [Catacombs 2.0](#catacombs20) | 64k to 707k | Evil - 1 (a vampire) |  | catacombs2, catacombs2-easy |
+| [Catacombs](#catacombs) | 96 to 42k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 8 (duke of vampires, ghoul battle master, ghoul militia, goblin lord, goblin warrior, huge skeleton, ...) Neutral - 1 (statue of a dwarf) |  | catacombs |
+| [Catacombs 2.0](#catacombs20) | 64k to 707k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 10 (a vampire, duke of vampires, ghoul battle master, ghoul guard, ghoul militia, goblin lord, ...) Neutral - 1 (statue of a dwarf) |  | catacombs2, catacombs2-easy |
 | [Catapult](#catapult) | 59 to 59 |  |  |  |
 | [Cathedral](#cathedral) | 48k to 51k |  |  |  |
 | [Cave](#cave) | 37k to 37k |  |  |  |
@@ -4180,8 +4180,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 116
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 2nw, d
 - **Getting back:** u, e, 4s, 3w, 11s, enter, 12s, portal
-- **Note:** A dwarven statue in an archway blocks the way down
-- **Bot mobs:** A Ghoul Militia, A ghoul, A statue of a dwarf, A vampire soldier, A vampire runner, A Vampire, Duke of Vampires, A large Rat, A huge rotting corpse, A rotting corpse, A small skeleton, An ancient skeleton, A wandering vampire
+- **Note:** Same rooms as Catacombs 2.0, d from the tundra goes to 1.0 and down hard to 2.0. A dwarven statue in an archway blocks the way down until it dies. A Guide of Catacombs near the tavern drops a small crystal key, the key to the Tower of Frost door. The large chest in the small chamber off the eastern halls gives coins with get all from chest (2271 once). Anna, the ghostly shopkeeper is not a living thing and can not be attacked. Unsolved: the bare corridor below the archway stairs has four glowing rune seals (read rune) and a hidden south exit to an ancient study and The Lich Treasure Room. search, search walls, touch rune and break seal do nothing. The bot walks every other room and kills everything
+- **Bot mobs:** A Ghoul Militia, A ghoul, A statue of a dwarf, A vampire soldier, A vampire runner, A Vampire, Duke of Vampires, A large Rat, A huge rotting corpse, A rotting corpse, A small skeleton, An ancient skeleton, A wandering vampire, A Guide of Catacombs, A goblin warrior, A Goblin Lord, A huge skeleton, The Ghoul Battle Master, The powerful Sorceress, An old Druid, A happy Dwarf, A cloaked figure
 - **Bots:** `catacombs`
 
 <a id="catacombs20"></a>
@@ -4190,13 +4190,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 64k to 707k
 
 - **Creator:** Nanook
-- **Align:** Evil - 1 (a vampire)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: An Anti-Vampire Flail (enchanted) from A Ghoul Militia, a bone sword (enchanted) and a suit of studded leather armor and Silver Platemail from a vampire soldier, A Ragged Cloak from A ghoul, Silver Slicer (enchanted) and Golden Platemail and a battered suit of platemail from A Vampire
 - **Rooms:** 116
 - **Getting there:** portal, 12n, leave, 11n, 3e, 4n, w, down hard
 - **Getting back:** u, e, 4s, 3w, 11s, enter, 12s, portal
-- **Bot mobs:** A Ghoul Militia, A ghoul, A statue of a dwarf, A vampire soldier, A vampire runner, A Vampire, Duke of Vampires, A large Rat, A huge rotting corpse, A rotting corpse, A small skeleton, An ancient skeleton, A wandering vampire
+- **Note:** Same rooms as Catacombs 1.0, d from the tundra goes to 1.0 and down hard to 2.0. A dwarven statue in an archway blocks the way down until it dies. A Guide of Catacombs near the tavern drops a small crystal key, the key to the Tower of Frost door. The large chest in the small chamber off the eastern halls gives coins with get all from chest (2271 once). Anna, the ghostly shopkeeper is not a living thing and can not be attacked. Unsolved: the bare corridor below the archway stairs has four glowing rune seals (read rune) and a hidden south exit to an ancient study and The Lich Treasure Room. search, search walls, touch rune and break seal do nothing. The bot walks every other room and kills everything
+- **Bot mobs:** A Ghoul Militia, A ghoul, A statue of a dwarf, A vampire soldier, A vampire runner, A Vampire, Duke of Vampires, A large Rat, A huge rotting corpse, A rotting corpse, A small skeleton, An ancient skeleton, A wandering vampire, A Guide of Catacombs, A goblin warrior, A Goblin Lord, A huge skeleton, The Ghoul Battle Master, The powerful Sorceress, An old Druid, A happy Dwarf, A cloaked figure
 - **Bots:** `catacombs2`, `catacombs2-easy`
 
 <a id="catapult"></a>
@@ -7309,7 +7309,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 13
 - **Getting there:** portal, 7w, 8s, e, charter vilanthia, swim, se, 3e, ne, enter
 - **Getting back:** leave, sw, 3w, nw, 2w, 6n, 2e, enter, 12e, portal
-- **Note:** The Tower of Fire is a lighthouse located off the southern peninsula of Fantasy. When you've climbed the lighthouse, you can even see the docks of Wayhaven city. Venturing into the secret passage, you can find a key hidden inside the wax. Further adventuring will bring you to a dark priest.
+- **Note:** The Tower of Fire is a lighthouse located off the southern peninsula of Fantasy. When you've climbed the lighthouse, you can even see the docks of Wayhaven city. Venturing into the secret passage, you can find a key hidden inside the wax. Further adventuring will bring you to a dark priest. No mobs live in the lighthouse itself: the base, three turns of the stairs, the roof with its bronze lamp, the kitchen and the keeper's bedchamber. Get all from chest in the bedchamber gives an ancient tome even though the chest looks padlocked. The way into the secret passage was not found. It should start in the kitchen. Flour by the end of the shelves shows scuff marks of a heavy object being moved, the fireplace has a small cast iron oven door and the mortar is an odd smooth blue. Searching or moving the shelves, flour and crates did nothing, and the oven door would not open.
 
 <a id="toweroffrost"></a>
 ### Tower of Frost

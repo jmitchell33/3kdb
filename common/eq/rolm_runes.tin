@@ -20,6 +20,7 @@
 #var rolm_want {};
 #var rolm_wielded 0;
 #var rolm_bot {};
+#var rolm_mob_want {};
 
 #NOP -- .rolm_say {<text>}: the rune report line, shown while toggle rolm_runes_echo is on;
 #alias {.rolm_say} {
@@ -87,6 +88,22 @@
     };
     .rolm_say {touching the $rolm_want rune for $rolm_bot ($rolm_for mobs)};
     touch $rolm_want rune;
+} {2};
+
+#NOP -- .rolm_mob {<mob name>} {good|evil}: run by .mob_fight_align (common/areas/mob_align.tin) as a fight with a new mob starts.;
+#NOP -- An evil mob gets the angel rune and a good mob the demon rune. A rune already on that side is left alone.;
+#alias {.rolm_mob} {
+    #if {"$toggles[rolm_runes]" == "0" || "$rolm_grace" != "1"} {#return};
+    .rolm_check_wielded;
+    #if {!$rolm_wielded} {#return};
+    #if {"%2" == "evil"} {
+        #var rolm_mob_want {angel};
+    } {
+        #var rolm_mob_want {demon};
+    };
+    #if {"$rolm_side" == "$rolm_mob_want"} {#return};
+    .rolm_say {touching the $rolm_mob_want rune for %1 (%2)};
+    touch $rolm_mob_want rune;
 } {2};
 
 #NOP -- examine runes sets rolm_grace and rolm_side through .rolmFace in common/eq/rolm.tin.;

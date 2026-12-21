@@ -1312,7 +1312,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `login_pinnacle_map` | on | Puts your map in Pinnacle at login, and coming back from linkdeath at the Pinnacle entrance. Off: the map stays where it was, type findhere if it's lost |
 | `login_score` | on | Sends score at login for coins, guild level and the necro tier. Off: no score at login, coins show 0 until the next coins check and the necro Cr[] shows the next circle % until a score. toggle rounds can still send one score if it has no guild level. hide_login_score hides it instead |
 | `login_who` | on | Sends who2 at login to fill the list of players online. Off: no who2 at login, players in a room are still spotted by name and the dblog notice still shows. hide_login_who hides it instead |
-| `maint_align` | on | Mages with maint on and protection from good or evil picked: when a bot starts, or you walk into an area, switches to the side its mobs need (bot list in common/areas/mob_align.tin, else the area's alignment). Neutral, mixed or unknown areas keep what you have. It swaps at once, in a fight too |
+| `maint_align` | on | Mages with maint on and protection from good or evil picked: when a bot starts, or you walk into an area, switches to the side its mobs need (bot list in common/areas/mob_align.tin, else the area's alignment). As each fight starts it also follows that mob's own alignment when known (common/areas/mob_alignments.tin). Neutral, mixed or unknown mobs and areas keep what you have. It swaps at once, in a fight too |
 | `map_click_walk` | on | Clicking a room on the map walks you there. Off: clicks on the map do nothing |
 | `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
 | `map_area` | on | Shows the area's name in the room strip under the map |
@@ -1338,8 +1338,8 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `report_cap` | on | Clears the 3kReport kill report after 1000 kills and tells you why. Off: it keeps every kill until you type 3kReport-clear, and a long session can get it big enough to crash tt++ |
 | `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
 | `rewield` | on | Wields your weapon again when you're disarmed, picking it up off the floor first and keeping it again after. Bots that need it, like the zodiac ones, still rewield |
-| `rolm_runes` | on | Rod of Lordly Might: when a bot starts with the rod wielded, touches the angel rune for evil mobs or the demon rune for good ones. Does nothing without the rod or an attuned rune |
-| `rolm_runes_echo` | on | Rod of Lordly Might: says what rolm_runes did when a bot starts, like which rune it touched, that it was already set, or that no rod is wielded |
+| `rolm_runes` | on | Rod of Lordly Might: touches the angel rune for evil mobs or the demon rune for good ones, for the bot's mobs when a bot starts and again for each mob you fight whose alignment is known (common/areas/mob_alignments.tin). Off leaves the rune alone. Does nothing without the rod wielded or an attuned rune |
+| `rolm_runes_echo` | on | Rod of Lordly Might: says what rolm_runes did, like which rune it touched for a bot or a mob, that it was already set, or that no rod is wielded |
 | `rounds` | off | Counts your combat rounds and how many each guild level took, saved to logs/ every round. See rounds |
 | `shop_fetch` | off | Mages with no familiar (under guild level 8, or away and not coming back): during a bot, the gem under 90% or a golem summon with no materials pauses the bot, walks to the guild shop, buys them, walks back and resumes. With a familiar ffetch does it instead, so only one of the two ever runs. Without a bot it says what you need. At most one trip every 10 minutes, and none in the Chaos Sewers or inside Section Z |
 | `sound_bot` | off | Plays a sound (common/sounds/bot.wav) when a bot finishes and doesn't loop |
@@ -2291,7 +2291,9 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 
 When a bot starts with the rod wielded (in any of its forms, like PsiMace), it sets the angel or demon rune for you: angel for evil mobs, demon for good ones. The side each bot wants comes from the alignment of its mobs, in `common/areas/mob_align.tin`. A bot that isn't listed there uses the alignment of the area it starts in (from `adata`, even when you start it from somewhere else), but only when that names one side, like Good, Slightly Evil or Neutral Good. The first time, it checks `examine runes` to see if the rune is attuned, with that output hidden (typing `examine runes` yourself still shows it). It never touches a rune you haven't attuned, or one that is already on the right side.
 
-A `ROLM rune:` line says what it did: which rune it touched, that the rune was already on the right side, that no rod is wielded, that the bot has no side, or that the rune isn't attuned. `toggle rolm_runes` turns the rune switching on or off, and `toggle rolm_runes_echo` turns that line on or off. Both are on to start.
+It also follows each mob you fight, with or without a bot: when the mob's alignment is known (`common/areas/mob_alignments.tin`, one list per area), the rune flips to angel for an evil mob or demon for a good one as the fight starts. A mob that isn't known yet uses the side of the running bot, or of the area you are in when no bot runs. A known neutral mob leaves the rune as it is. Mages with `maint_align` on get the same choice for protection from good or evil. Touching the rune is instant and costs nothing.
+
+A `ROLM rune:` line says what it did: which rune it touched and for which bot or mob, that the rune was already on the right side, that no rod is wielded, that the bot has no side, or that the rune isn't attuned. `toggle rolm_runes` turns the rune switching on or off, and `toggle rolm_runes_echo` turns that line on or off. Both are on to start.
 
 ### Chaos areas
 

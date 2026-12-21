@@ -3,6 +3,7 @@
 **Chaos**, mob class 100k to 110k
 
 - **Creator:** Nanook
+- **Align:** Good - 11 (elf of deep shadow, flying man, hand of justice, llanowar elf, mahamoti djinn, sage looking faerie, ...) Evil - 3 (bog imp, lost soul, nightmare) Neutral - 3 (craw wurm, roc of kher ridge, thicket basilisk)
 - **Rewards:** Drops seen: a Black Lotus from A Nightmare, a mana vault from A shivan dragon, a richly embroidered vest from A mahamoti djinn, Gauntlets of Might from A force of nature, Zelyon Sword from A northern paladin, A judge's robe from The hand of justice, a suit of white platemail from A white knight, Shortsword from A serra angel
 - **Rooms:** 83
 - **Reset:** Natural, usually 30-50 minutes

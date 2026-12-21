@@ -3,6 +3,7 @@
 **Fantasy**, mob class  to 
 
 - **Creator:** Muzicchik
+- **Align:** Good - 5 (farmer working his field, little boy playing happily, willothorn citizen tending her garden, willothorn elder staring at you, willothorn guard eyeing you closely)
 - **Rooms:** 34
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 2w, 5s, 2e

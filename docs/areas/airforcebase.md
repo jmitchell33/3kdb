@@ -3,6 +3,7 @@
 **Science**, mob class 1k to 30k
 
 - **Creator:** Nanook
+- **Align:** Evil - 4 (lanky talon gang member, leader of the talons, lean member of the talons, talon gang chick) Neutral - 1 (agitated snake)
 - **Rooms:** 32
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 11n, 18e, road

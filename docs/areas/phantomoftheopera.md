@@ -3,6 +3,7 @@
 **Chaos**, mob class 73 to 26k
 
 - **Creator:** Nanook
+- **Align:** Good - 4 (actor, christine daae, mame giry, vicomte de chagny) Evil - 3 (carlotta, large brown rat, phantom of the opera) Neutral - 2 (m'sieur armand, m'sieur firmin)
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 33
 - **Reset:** Natural, usually 30-50 minutes
@@ -13,3 +14,20 @@
 - **Bots:** phantomoftheopera
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,549 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The Phantom of the Opera | 23,032 | 847 | 847 | 1 | A richly embroidered cloak, A white mask, a coiled length of rope |
+| The Vicomte de Chagny | 15,479 | 554 | 554 | 1 |  |
+| Christine Daae | 10,121 | 367 | 367 | 0 | A diamond engagement ring |
+| Carlotta | 9,198 | 112 | 112 | 0 | a jeweled hairbrush |
+| M'sieur Armand | 7,953 | 271 | 271 | 0 |  |
+| M'sieur Firmin | 7,391 | 283 | 283 | 0 | An accounts ledger |
+| Mame Giry | 4,057 | 0 | 0 | 0 |  |
+| An actor | 2,843 | 115 | 115 | 0 |  |
+| A large brown rat | 73 | 0 | 0 | 0 |  |
+| Rat | 0 | 0 | 0 | 0 |  |

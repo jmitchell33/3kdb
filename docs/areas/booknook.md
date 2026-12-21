@@ -3,6 +3,7 @@
 **Chaos**, mob class 61k to 67k
 
 - **Creator:** Nanook
+- **Align:** Good - 1 (axl the shopkeeper)
 - **Rooms:** 9
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter
@@ -12,3 +13,11 @@
 - **Bots:** booknook
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Axl the shopkeeper | 60,564 to 90,603 | 0 | 0 | 1 |  |
