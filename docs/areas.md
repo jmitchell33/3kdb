@@ -149,7 +149,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Mentos](#mentos) | 405 to 33k |  |  |  |
 | [Midgard and Valhalla](#midgardandvalhalla) | 3k to 814k |  |  |  |
 | [Monkeytown!](#monkeytown) | 4k to 7k | Neutral |  | monkeytown |
-| [Mortal Kombat](#mortalkombat) | 352 to 512k |  |  |  |
+| [Mortal Kombat](#mortalkombat) | 352 to 512k |  |  | mortalkombat |
 | [Mouse House](#mousehouse) | 92 to 418 |  |  |  |
 | [Mouse Trails Cottage](#mousetrailscottage) | 11k to 28k |  |  | mousetrailscottage |
 | [MP3 CD](#mp3cd) | 90k to 903k |  |  |  |
@@ -183,7 +183,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [R'lyeh](#rlyeh) | 373 to 35k | Neutral - 9 Evil - 82 Repulsive and Loathsome - 1 |  | rlyeh |
 | [Radioactive Sewer](#radioactivesewer) | 92 to 417 |  |  |  |
 | [Rampage of the Piggies](#rampageofthepiggies) | 2k to 35k |  |  |  |
-| [Red Barchetta](#redbarchetta) | 14k to 25k |  |  |  |
+| [Red Barchetta](#redbarchetta) | 14k to 25k |  |  | redbarchetta |
 | [Red Creek](#redcreek) | 18k to 50k |  |  |  |
 | [ROTC](#rotc) | 8.4k to 88k |  |  | rotc |
 | [Seinfeld Studio Set](#seinfeldstudioset) | 92 to 31k |  |  | seinfeldstudioset |
@@ -2021,6 +2021,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 98
 - **Getting there:** (entrance through A fortune cookie) enter, 2w, 2n, break cookie
 - **Getting back:** exit, 2s, 2e, vortex. From Chaos: (entrance through Book Nook) enter, 4w, e, s, w, s, 3e, enter, ne, press play. Return to Chaos: enter mist, sw, 4w, n, e, n, 2e, 2w, 3e, vortex
+- **Note:** Two halves, joined one way only. The Outworld is entered with press play in the Book Nook and its first red mist portal goes back there. The second red mist, at the dead end street east of the dark tower, takes you to the Tencho side outside the Shaolin temple and has no way back. Tencho is entered by breaking the fortune cookie on Wickward Path (no item needed) and left with exit on the Cart Track. Outworld street names change from boot to boot, the rooms stay the same. The dragon in Dragon Alley cannot be hurt and throws you out to End of the Road. The Ancient in the Tencho teashop (he gives the paper for the quest) cannot be killed and throws you out to SW Tencho. Nothing can be done at the top of the dark tower where Shang Tsung waits. Raiden is the venerable monk in the temple, Sheeva the shokan warrior and Kitana the empress in the tower, Jax the enormous black man and Stryker the riot cop in the Outworld, Subzero the bound ninja in an abandoned building. Bolo Yeung in the Yakuza office drops the Kombat Key, which opens the locked door east of the ninja base entrance to Sho Kosugi and the prison where Bruce Lee is held. The hole down from Samurai Alley, with a white lotus painted on its wall, is too small for a heavily loaded player, so the pit, Kano, Goro and the amulet below it were not reached. The map shows a way down from the abandoned building next to the tower, but the game has no exit there.
+- **Bot mobs:** An imperial soldier, Centaurian, A riot cop, An enormous black man, Cyrax, A ninja, bound and battered, The empress of the Outworld, A shokan warrior, Ninja Warrior, Samurai Warrior, Samurai Guard, Yakuza Guard, Yakuza Thug, Male Peasant, Female Peasant, Monk, A venerable monk, A shaolin monk, Oriental Vampire, Master Caine, Danny Inosato, Bolo Yeung, Brandon Lee, Ogre Magi
+- **Bots:** `mortalkombat`
 
 <a id="mousehouse"></a>
 ### Mouse House
@@ -2464,6 +2467,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 17
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, ne, n, press play
 - **Getting back:** 3ne, 3e, sit, s, sw, 4w, n, e, n, 2e, 2w, 3e, vortex
+- **Note:** Press play in the CD shop of the Book Nook, a short ride through the music lands you on the hill side. The red Barchetta is a mob hidden under the pile of debris in the barn, strip debris shows it. It carries a shattered headlight. After it dies the debris is back and strip debris only says the hidden thing has been moved. Your uncle sits by the fireside, an overzealous border guard is on the road and a gleaming alloy air car attacks on sight at the end of the valley. Sit in the chair by the fireside to end the song and get back to the CD shop.
+- **Bot mobs:** Your uncle, A brilliant red Barchetta, An overzealous border guard, A gleaming alloy air car
+- **Bots:** `redbarchetta`
 
 <a id="redcreek"></a>
 ### Red Creek
@@ -3006,6 +3012,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, e, s
 - **Getting back:** n, w, 3n, 3w, vortex
+- **Note:** The tornado is entered from its bottom room (Chaotic tornado, exits n and enter tornado). Inside the tornado shows no exits, but u and d work. Going up leads to Inside the torrent and the rotting fishing vessel (galley, highdeck, Lifeless sailors). The way out is vortex from the vessel, then d to the bottom room and n. The d from The apex of the tornado only works when you are light enough. Otherwise the game says you need to be lighter to be thrown out of the tornado's grasp and shoots you back up, which is why the apex floor is covered in dropped gear. Teleporting out of the apex works whatever you carry.
 
 <a id="toyfactory"></a>
 ### Toy Factory
@@ -7815,7 +7822,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [mega-tokyo-bike-shop](#megatokyobikeshop) | 25k to 30k |  |  |  |
 | [Mercenary Tent](#mercenarytent) | 2k to 3k | Evil - 1 (huge mercenary soldier) |  | mercenarytent |
 | [MicroTech](#microtech) | 6k to 40k |  |  |  |
-| [Midways Space Station](#midwaysspacestation) |  |  |  |  |
+| [Midways Space Station](#midwaysspacestation) |  to  |  |  | midwaysspacestation |
 | [Military Bunker](#militarybunker) | 827 to 90k | Neutral Evil |  | bunker |
 | [Military Camp](#militarycamp) | 3k to 31k |  |  |  |
 | [MK \]\[ Machine](#mkmachine) | 15k to 807k |  |  |  |
@@ -8925,12 +8932,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="midwaysspacestation"></a>
 ### Midways Space Station
 
-**Science**
+**Science**, mob class  to 
 
 - **Creator:** Nanook
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2u, board shuttle ...wait exit
 - **Getting back:** board shuttle ...wait exit, 2d, out
+- **Note:** The Midways is the Science realm's space station, and the game sends no AREA NAME line here, so its rooms are mapped as Science. Shuttles: Houston on Earth, Mars and Mega-Tokyo from the docking ring, COMSTAR to the Weather Station from the corporate level, and the Dirty Cargo Shuttle into the Supply Shuttle from a storage room. The VR arcade pods go to StarCraft Broodwar, the Space Simulator, Battlestar Galactica, Codename: Kodiak, Star Trek, Fuzzy Aliens of Mars, the Borg Cubes, Dune and Mos Eisley, and the silvery pod in a storeroom to Warhammer 40,000. A bulletin by the StarCraft pod warns it is extremely dangerous and gets worse later in the boot. The corridors on the corporate level change their names each boot (5 names), their exits stay the same. Space Travelers wander the ring with different descriptions (tired woman, retiree, haggard traveler, smartly dressed woman), all answer to traveler. The midwaysspacestation bot walks the whole station from the central core and leaves out Kirsten the barkeep and the boy in the arcade who begs to play.
+- **Bot mobs:** A space marine, A tired woman sorely in need of her vacation, A retiree enjoying his free time, A haggard looking traveler, A smartly dressed woman, A weary station worker, A respectable looking station worker, A drunken station worker, A Midways technician, A vr junkie, A weary wage slave, A corporate wage slave, A genetic engineer, A primly dressed secretary, Angela Myers, the Midways station exec, A rastafarian, A lynx stalking its prey, A python lying in ambush, An iguana lounging on a branch, A red-tailed squirrel, A chirping sparrow
+- **Bots:** `midwaysspacestation`
 
 <a id="militarybunker"></a>
 ### Military Bunker
