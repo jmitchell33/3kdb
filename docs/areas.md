@@ -46,7 +46,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Billy Bob's Big Top Circus](#billybobsbigtopcircus) | 8k to 103k |  |  | bigtop |
 | [Black Case](#blackcase) | 23k to 37k |  |  |  |
 | [Body Mansion](#bodymansion) | 2k to 6k | Good - 3 (col. mustard, mrs. white, prof. plum) Evil - 1 (sgt. gray) Neutral - 7 (butler, didit, m. brunette, madame rose, miss peach, miss scarlett, mr. green, ...) |  | bodymansion |
-| [Book Nook](#booknook) | 61k to 67k |  |  |  |
+| [Book Nook](#booknook) | 61k to 67k |  |  | booknook |
 | [Bowling City](#bowlingcity) | 118 to 4k | Good - 9 (an arcade freak, bill haney, evanda the desk clerk, jeff the janitor, port the mighty bowler, redneck bowler, scott the desk clerk, snack bar lady, snack bar patron) Evil - 2 (shady character, slut) Neutral - 2 (chinese sweat shop worker, kathy lee gifford) |  | bowlingcity |
 | [Brewery Swamp](#breweryswamp) | 80 to 2.6M |  |  |  |
 | [Browning Estate](#browningestate) | 43 to 17k |  |  |  |
@@ -173,7 +173,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Paris: Theatre Des Vampires](#paristheatredesvampires) | 9k to 213k |  |  |  |
 | [Petting Zoo](#pettingzoo) | 1k to 6k |  |  |  |
 | [Pg's](#pgs) | 950 to 3.2k | Neutral Evil |  |  |
-| [Phantom of the Opera](#phantomoftheopera) | 73 to 26k |  |  |  |
+| [Phantom of the Opera](#phantomoftheopera) | 73 to 26k |  |  | phantomoftheopera |
 | [Physics Lab](#physicslab) | 35 to 18k |  |  | physicslab |
 | [Prehistoric Earth](#prehistoricearth) | 17k to 39k |  |  |  |
 | [Pulp Fiction](#pulpfiction) | 3k to 94k |  |  |  |
@@ -580,6 +580,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 9
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter
 - **Getting back:** 4w, n, e, n, 2e, 2w, 3e, vortex
+- **Note:** A bookshop that is mostly a hub into other areas. Axl the shopkeeper at the service counter is the only mob, he carries a single magic card that binds on pickup and no coins. Climb stair at the counter goes up to the attic of The Princess Bride, and east of the counter is the Magic The Gathering hobby shop. Press play at the listening station in the first CD room starts Mortal Kombat, in the second CD room Red Barchetta, the third CD player is empty. In the book room with the red chair: sit at the table for the Inn of the Last Home, read tale (the defaced book) for The Enchanged Kingdom, recline in the chair for Twelve Princesses. In the middle book room: read book (the small worn book) for Tao Te Cheng, wear ring for Dragonlance Solace, browse magazine for the WWF Ring. In the book room by the ordering desk: read page (the comics page) for Calvin and Hobbes, sit for the Phantom of the Opera. The ordering desk holds the BookNook Patron Requests and Comments board.
+- **Bot mobs:** Axl the shopkeeper
+- **Bots:** `booknook`
 
 <a id="bowlingcity"></a>
 ### Bowling City
@@ -2337,6 +2340,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 33
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, 2n, sit
 - **Getting back:** out, 2s, se, 4w, n, e, n, 2e, 2w, 3e, vortex
+- **Note:** Sit in the book room by the Book Nook ordering desk to get in. Squeeze through the curtains on the stage to get backstage. Search pillar in the west private box upstairs shows a button, push button opens a stair inside the pillar that goes down into the twisting passages, one way. The large mirror in Christine's dressing room swings open with push mirror into the passages, and search wall in the passage behind it finds the concealed door back. The Phantom of the Opera waits in the cavern under the opera with 847 coins (with 7/7 fleecing), a richly embroidered cloak, a white mask and a coiled rope. Search boat in the cavern gives the ivory marble. Large brown rats wander the passages and run from you. The Vicomte de Chagny sits in the east private box, the managers Firmin and Armand stand in the grand hall, Mame Giry in the theatre, an actor backstage, Carlotta and Christine in the dressing rooms.
+- **Bot mobs:** The Vicomte de Chagny, The Phantom of the Opera, A large brown rat, Christine Daae, Carlotta, An actor, Mame Giry, M'sieur Firmin, M'sieur Armand
+- **Bots:** `phantomoftheopera`
 
 <a id="physicslab"></a>
 ### Physics Lab

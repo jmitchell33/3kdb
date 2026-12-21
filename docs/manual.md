@@ -1317,7 +1317,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `map_follow` | on | While you follow someone, moves your map with you each time they lead you to another room |
 | `map_area` | on | Shows the area's name in the room strip under the map |
 | `map_cmds` | on | Adds a Cmds line under the room name in the map panel: every way out of that room and what to type for it, like portal, touch stone, e: push button, e or n,u. The way into a death trap is marked |
-| `map_notes` | on | Shows the room's map notes (like its speedrun name) in the room strip under the map |
+| `map_notes` | on | Shows the speedruns that end in the room in the room strip under the map, or the map's own note for a room with none |
 | `map_room` | on | Shows the room's name in the room strip under the map |
 | `map_vnum` | off | Shows the room number in the bottom right corner of the map |
 | `mip_image` | off | Shows the MIP image line the game sends when you look at a monster (the AAB flag, like `~A Tiny Sparrow`). Nothing uses it |
@@ -1402,7 +1402,7 @@ Under the map are up to four lines about the room you're in:
 
 - **Area:** the area's name and how many rooms the map has for it, like `Pirate Ship (7 rooms)`.
 - **Room:** the room's name.
-- **Notes:** the map's notes for the room, like its speedrun name.
+- **Notes:** the speedruns that end in this room, or the map's own note when no speedrun does. Picking a room on the full map shows the same.
 - **Cmds:** every way out of the room and what to type for it. Words that lead into or out of an area come first, like `portal`. Then come other words (`touch stone`, `board shuttle`, or `leave` inside a ride) and directions that need a command first (`n: unlock door, open door, n`). The plain directions come last (`n,u`). The way into a death trap has `(death trap)` behind it.
 
 Each line has its own toggle, all on by default: `map_area`, `map_room`, `map_notes` and `map_cmds`. The strip shrinks with each one you turn off, and goes with all four off.

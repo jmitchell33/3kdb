@@ -321,15 +321,50 @@
     #local idx 0;
     #list speedruns_name find {%1} idx;
     #if {$idx} {
+        #NOP -- A speedrun added again with a new room leaves its old room.;
+        #format sr_old_key {speedrun_at_%s[%s]} {$speedruns_vnum[$idx]} {%1};
+        #unvar {$sr_old_key};
+        #var {speedrun_at_%3[%1]} {1};
         #var speedruns_type[$idx] {%2};
         #var speedruns_vnum[$idx] {%3};
         #var speedruns_desc[$idx] {%4};
         #return;
     };
+    #NOP -- Each room gets its own small table of the speedruns ending there, one table for all of them would grow too big.;
+    #var {speedrun_at_%3[%1]} {1};
     #list speedruns_name add {%1};
     #list speedruns_type add {%2};
     #list speedruns_vnum add {%3};
     #list speedruns_desc add {%4};
+};
+
+#NOP -- @roomNoteShown{<vnum>}: what the Notes line shows for a room.;
+#NOP -- It is the names of the speedruns that end in the room, or the map's own room note when no speedrun does.;
+#function {roomNoteShown}
+{
+    #if {&speedrun_at_%1[] > 0}
+    {
+        #var result {};
+        #foreach {*speedrun_at_%1[]} {sr_note_name}
+        {
+            #if {"$sr_note_name" == ""}
+            {
+                #continue;
+            };
+            #if {"$result" == ""}
+            {
+                #var result {$sr_note_name};
+            };
+            #else
+            {
+                #var result {$result, $sr_note_name};
+            };
+        };
+    };
+    #else
+    {
+        #map get {roomnote} {result} {%1};
+    };
 };
 
 #NOP -- .deathtrap_arrived <speedrun>: go runs this when a deathtrap speedrun reaches its room.;
