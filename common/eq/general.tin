@@ -8,7 +8,13 @@
 
 #action {^You wield %*.} {#var wielded %1} {2};
 #action {^Wielded: %*} {#format wielded {%p} {%1}} {2};
-#action {^You unwield %*.} {#var wielded  ;} {2};
+#action {^You unwield %*.} {
+    #var wielded  ;
+    #NOP -- Death Taco notes what its cheese or hot sauce strips, to wield it again (common/areas/deathtaco.tin);
+    #if {$dt_cheese || $dt_sauce} {
+        #var dt_unwielded[%1] 1;
+    };
+} {2};
 
 #NOP -- Disarmed: wield the same weapon again. A disarm prints no unwield, so $wielded still has it (rolm.tin sets rod;
 #NOP -- for the Rod of Lordly Might, whose forms show their own names). Nothing known yet: try rod, like the bots did.;
@@ -18,7 +24,7 @@
     #if {$idle_flag} {#return};
     #var rewield_id rod;
     #if {&wielded} {
-        #if {"$wielded" != ""} {
+        #if {"$wielded" != "" && &{eq_data[]} > 0} {
             #list eq_data indexate long;
             #list eq_data find {$wielded} tmpIx;
             #if {$tmpIx > 0} {

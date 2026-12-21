@@ -1,0 +1,35 @@
+#class {monteswell} {kill};
+#class {monteswell} {open};
+
+#NOP -- Monte's Well (Fantasy) is under the town of Angelo (room 4724). Going down is a fall to the bottom.;
+#NOP -- The walls can't be climbed, so the way back up is flying, or a friend at the top who turns the crank.;
+#NOP -- Flying started before the fall still works at the bottom.;
+
+#NOP -- .mwell_down <steps>: bot step at the top of the well. It flies, then drops down the well.;
+#NOP -- A guild with no flying in .fly (common/aliases.tin) would be stuck down there, so that many steps are left out.;
+#alias {.mwell_down} {
+    .pause;
+    #if {"$guild" != "{necromancer|mage|bard|juggernaut}"} {
+        #echo {<faa>Monte's Well:<088> the way back up needs flying, which .fly has none of for your guild, the well is skipped.};
+        #math bot[step] {$bot[step] + %1};
+        ..;
+        #return;
+    };
+    .fly;
+    #delay {mwell_step} {
+        #send {d};
+        #delay {mwell_step} {..} {6};
+    } {3};
+};
+
+#NOP -- .mwell_up: bot step at the bottom. It flies up out of the well and lands at the top.;
+#alias {.mwell_up} {
+    .pause;
+    #send {u};
+    #delay {mwell_step} {
+        .land;
+        ..;
+    } {3};
+};
+
+#class {monteswell} {close};

@@ -1,792 +1,933 @@
 #class {bot} {kill}
-
-#NOP -- The walk. Read here, after login, since one exit says your name. Outside the bot class so the;
-#NOP -- regions stay for luc after .stop;
-#read common/bot/bots/lucanus_paths.tin;
-.lucLoad;
-.lucBuild;
-
 #class {bot} {open}
 
-#echo {<afb>----   SERINTH 2.0: LUCANUS GEAR, EVERY ROOM   ----<088>};
+#echo {<afb>----   SERINTH 2.0: LUCANUS PIECES   ----<088>};
 
-#NOP -- Walks every room of Serinth: The 2nd Dimension from the tear (27784), killing the monsters on the;
-#NOP -- list below.  A boss with a wanted Lucanus piece is examined first: if it;
-#NOP -- carries the piece ktrig goes off so the corpse stays, the piece is taken and kept, and ktrig comes;
-#NOP -- back on. A boss without it is killed for the xp. luc (common/areas/lucanus.tin) shows and sets;
-#NOP -- the pieces and the sections, luc debug shows what the bot decides;
+#NOP -- Goes after the Lucanus pieces you still want (luc, common/areas/lucanus.tin) and nothing else.;
+#NOP -- Each wanted boss in turn, nearest first.;
+#NOP -- The walk there is worked out from the map, one room at a time, so a mob that blocks a move is seen and dealt with.;
+#NOP -- Only the bosses and the mobs that block the way are fought.;
+#NOP -- At a boss: ktrig (only if it was on, common/ktrig.tin) and corpse_trig go off for the kill so nothing touches the corpse.;
+#NOP -- Every piece it drops that you don't carry is taken and kept (never worn), the skipped and had ones too.;
+#NOP -- Then both go back on and corpse_trig runs for the rest of the corpse.;
+#NOP -- The other Serinth 2.0 mobs in the boss's room are killed after that, before the bot walks on (.lucClear).;
+#NOP -- Other players (not in your whitelist, see whitelist-party) are handled like this.;
+#NOP --   At a boss they were at first, the boss is left and tried again after the others.;
+#NOP --   At a blocker they were at first, the bot backs out and tries again later.;
+#NOP --   A blocker that keeps you in the room (the Sopem skeletal warriors) is fought, but corpse_trig stays off there.;
+#NOP --   Then the bot backs out as soon as it can.;
+#NOP --   In any room they were in first, corpse_trig is off until you leave it.;
+#NOP -- The bot never sits and waits for a boss.;
+#NOP -- It goes round the wanted bosses in turn, the one visited longest ago first, and fights each one that is back.;
+#NOP -- A whole round with none of them there ends the bot at the tear (the Serinth 2.0 entrance).;
+#NOP -- .pause works anywhere, .. carries on from wherever you are.;
 
-#var {bot[path]} {$luc_path.lucLoop};
-
-#NOP -- The monsters to fight. long is matched (any case) against the monster's name in the room, the;
-#NOP -- first entry that matches gives the word to attack. More exact names come before shorter ones;
-#NOP -- that they start with (A stone giant boss before A stone giant). Only these are fought, anything;
-#NOP -- else (a familiar like a packmule, a pet, a shopkeeper) is left alone and counted for luc mobs.;
-#NOP -- The Lucanus bosses are not here, .lucBoss sees to them. From the live runs of 2026-11-26.;
-#NOP -- Keep the names plain text, other scripts take a keyword from them (.mobKeyword in common/aliases.tin);
-#list botmobs clear;
-#list botmobs add {{{long} {A blacksmith} {target} {blacksmith}}};
-#list botmobs add {{{long} {A black dragon} {target} {dragon}}};
-#list botmobs add {{{long} {A common elf} {target} {elf}}};
-#list botmobs add {{{long} {A fighter} {target} {fighter}}};
-#list botmobs add {{{long} {A hill giant guard} {target} {guard}}};
-#list botmobs add {{{long} {A hill giant} {target} {giant}}};
-#list botmobs add {{{long} {A huge bugbear} {target} {bugbear}}};
-#list botmobs add {{{long} {A kobold} {target} {kobold}}};
-#list botmobs add {{{long} {A large gator} {target} {gator}}};
-#list botmobs add {{{long} {A ranger} {target} {ranger}}};
-#list botmobs add {{{long} {A small green dragon} {target} {dragon}}};
-#list botmobs add {{{long} {A stone giant boss} {target} {boss}}};
-#list botmobs add {{{long} {A stone giant} {target} {giant}}};
-#list botmobs add {{{long} {A very large Ogre} {target} {ogre}}};
-#list botmobs add {{{long} {A wolf} {target} {wolf}}};
-#list botmobs add {{{long} {An elven guard} {target} {guard}}};
-#list botmobs add {{{long} {An ogre guard} {target} {guard}}};
-#list botmobs add {{{long} {An ogre} {target} {ogre}}};
-#list botmobs add {{{long} {An orc} {target} {orc}}};
-#list botmobs add {{{long} {Baby blue dragon} {target} {dragon}}};
-#list botmobs add {{{long} {Black dragon} {target} {dragon}}};
-#list botmobs add {{{long} {Bogon lizard} {target} {lizard}}};
-#list botmobs add {{{long} {Brown tetrihopper} {target} {tetrihopper}}};
-#list botmobs add {{{long} {Brownleaf gnome} {target} {gnome}}};
-#list botmobs add {{{long} {Brytex the hill giant king} {target} {king}}};
-#list botmobs add {{{long} {Castle guard} {target} {guard}}};
-#list botmobs add {{{long} {Cave dragon} {target} {dragon}}};
-#list botmobs add {{{long} {Citizen of Keyloncia} {target} {citizen}}};
-#list botmobs add {{{long} {Collioke Mosquito Trap} {target} {trap}}};
-#list botmobs add {{{long} {Common lizardman} {target} {lizardman}}};
-#list botmobs add {{{long} {Cow} {target} {cow}}};
-#list botmobs add {{{long} {Crop spider} {target} {spider}}};
-#list botmobs add {{{long} {Ebony werewolf} {target} {werewolf}}};
-#list botmobs add {{{long} {Eldainian meadow butterfly} {target} {butterfly}}};
-#list botmobs add {{{long} {Electrapede} {target} {electrapede}}};
-#list botmobs add {{{long} {Elven sage} {target} {sage}}};
-#list botmobs add {{{long} {Elven scout} {target} {scout}}};
-#list botmobs add {{{long} {Farmer} {target} {farmer}}};
-#list botmobs add {{{long} {Fog rat} {target} {rat}}};
-#list botmobs add {{{long} {Forest goblin} {target} {goblin}}};
-#list botmobs add {{{long} {Forest walker} {target} {walker}}};
-#list botmobs add {{{long} {Gate guard} {target} {guard}}};
-#list botmobs add {{{long} {Giant} {target} {giant}}};
-#list botmobs add {{{long} {Gonlom worm} {target} {worm}}};
-#list botmobs add {{{long} {Gore leech} {target} {leech}}};
-#list botmobs add {{{long} {Green tetrihopper} {target} {tetrihopper}}};
-#list botmobs add {{{long} {Gruntt the Ogre guard} {target} {guard}}};
-#list botmobs add {{{long} {Herder} {target} {herder}}};
-#list botmobs add {{{long} {Howler monkey} {target} {monkey}}};
-#list botmobs add {{{long} {Hurinteon the Grand Master Mage} {target} {hurinteon}}};
-#list botmobs add {{{long} {Large green dragon} {target} {dragon}}};
-#list botmobs add {{{long} {Light keeper} {target} {keeper}}};
-#list botmobs add {{{long} {Lizardman guard} {target} {guard}}};
-#list botmobs add {{{long} {Lizardman shaman} {target} {shaman}}};
-#list botmobs add {{{long} {Lizardman Warrior} {target} {warrior}}};
-#list botmobs add {{{long} {Lomite} {target} {lomite}}};
-#list botmobs add {{{long} {Mind Flayer} {target} {flayer}}};
-#list botmobs add {{{long} {Minotaur Citizen} {target} {citizen}}};
-#list botmobs add {{{long} {Minotaur Guard} {target} {guard}}};
-#list botmobs add {{{long} {Mist snail} {target} {snail}}};
-#list botmobs add {{{long} {Mouse deer} {target} {deer}}};
-#list botmobs add {{{long} {Puma} {target} {puma}}};
-#list botmobs add {{{long} {Red tetrihopper} {target} {tetrihopper}}};
-#list botmobs add {{{long} {Red-bellied sapsucker} {target} {sapsucker}}};
-#list botmobs add {{{long} {Royal Minotaur Guard} {target} {guard}}};
-#list botmobs add {{{long} {Sabrena the Mystic Mage} {target} {sabrena}}};
-#list botmobs add {{{long} {Savage warrior} {target} {warrior}}};
-#list botmobs add {{{long} {Sedge viper} {target} {viper}}};
-#list botmobs add {{{long} {Sholitia Nothorin} {target} {sholitia}}};
-#list botmobs add {{{long} {Skeletal Warrior} {target} {warrior}}};
-#list botmobs add {{{long} {Small black bat} {target} {bat}}};
-#list botmobs add {{{long} {Small blue dragon} {target} {dragon}}};
-#list botmobs add {{{long} {Sunset Pygmy} {target} {pygmy}}};
-#list botmobs add {{{long} {Surus} {target} {surus}}};
-#list botmobs add {{{long} {Swamp troll} {target} {troll}}};
-#list botmobs add {{{long} {Torician beetle} {target} {beetle}}};
-#list botmobs add {{{long} {Umber Hulk} {target} {hulk}}};
-#list botmobs add {{{long} {Villager ghost} {target} {ghost}}};
-#list botmobs add {{{long} {Villager} {target} {villager}}};
-#list botmobs add {{{long} {Yellow tetrihopper} {target} {tetrihopper}}};
-#list botmobs add {{{long} {Young mage of the} {target} {mage}}};
-
-#NOP -- A list entry can match a boss too (Skeletal Warrior and the Skeletal Warrior Lord). room.tin sets;
-#NOP -- mob[target] when a room monster matches an entry, so a boss match is undone right there and the;
-#NOP -- boss is left for .lucBoss;
-#event {VARIABLE UPDATED mob} {
-    #if {"%2" == "mob[target]" && "%1" != "" && "$bot[foundmob]" == "1" && "$luc[watch]" == ""} {
-        #NOP -- And luc off overworld or pieces mode: between sections (luc_secstack empty) the bot only travels. A monster;
-        #NOP -- that attacks is still fought, the bot just doesn't start it;
-        #if {@lucIsBoss{$mob[long]}} {
-            .lucDbg $mob[long] is a Lucanus boss, leaving it for .lucBoss;
-            #var bot[foundmob] 0;
-            #var botTarget 0;
-        };
-        #elseif {!@lucOwFights{} && &luc_secstack[] == 0} {
-            .lucDbg $mob[long]: between sections, overworld not fought, walking past;
-            #var bot[foundmob] 0;
-            #var botTarget 0;
-        };
-    };
-};
-
-#NOP -- .check_room runs when no listed monster is here: it kicks mounds and notes unlisted monsters;
 #var check_room 1;
+#var bot[path] {.lucStart;.lucEnd};
 
-#NOP -- Steps that hold the bot (common/bot/bots/lucanus_paths.tin marks them). luc_arrive is a regex of;
-#NOP -- the line that says you are there, luc_holdtime the seconds to wait without it. Fill these in as;
-#NOP -- they are seen. After the Sopem wake up common/areas/serinth.tin searches and pushes the spike;
-#var luc_arrive {
-    {push 1}{^The traveler arrives at its destination}
-    {push 2}{^The traveler arrives at its destination}
-    {push 3}{^The traveler arrives at its destination}
-    {sleep on altar}{^You finally wake up again after drifting through time and space}
-};
-#var luc_holdtime {
-    {enter traveler}{2}
-    {push 1}{15}{push 2}{15}{push 3}{15}
-    {sleep on altar}{90}{push long spike}{6}
-    {center}{4}{dive well}{6}{vortex}{4}{relax}{4}
-    {maelstrom}{4}
-};
+#NOP -- Nothing is fought just for being there. Blockers are fought when they block (.lucBlocked);
+#list botmobs clear;
 
-#NOP -- Moves that work only by chance;
-#var luc_chance {
-    {field}{{fail}{^You bounce off the energy field}{pass}{^You somehow make it through the field}{tries}{50}}
-};
-
-#NOP -- Monsters that vanish in a fight and come back. gone and back are regexes of the lines that say so,;
-#NOP -- wait the most seconds to wait for back. Gone, the bot is paused in the room (Durantalist has what;
-#NOP -- he stole off you), back it goes on. Durantalist from the live run of 2026-11-26, 9 times in a;
-#NOP -- fight. Sholitia from chars/byron/actions.tin;
-#var luc_vanish {
-    {durantalist}{{gone}{^Durantalist throws a sand-like substance into the air}{back}{^Durantalist emerges from the shadows}{wait}{30}}
-    {sholitia}{{gone}{^Sholitia utters a word of mystical power. She vanishes from sight}{back}{^Sholitia appears out of nowhere}{wait}{30}}
-};
-#var luc_vgone {};
-
-#var luc[boss] {};
+#NOP -- lucb[state]: idle (walking or nothing), boss (fighting a boss), loot, clear (the rest of its room), ride, fling (Byrontic threw you).;
+#NOP -- Also wait (every boss resting).;
+#var lucb[state] idle;
+#var lucb[target] {};
+#var lucb[upause] 0;
 #var luc[looting] 0;
-#var luc[watch] {};
-#var luc[room] 0;
-#var luc[kicked] 0;
-
-#NOP -- Check the reboot once the bot is going: a new boot wants every piece again from the next loop;
-#delay {luc_bootq} {.lucBootQuery {#NOP}} {3};
-
-#NOP -- A move that never shows a room (a step the map doesn't know gives no room line) leaves the bot;
-#NOP -- waiting with bot[walk] 1, which generic.tin's bot_ticker leaves alone. Glance after 10 seconds;
-#ticker {luc_stall} {
-    #if {$bot[active] && !$bot[paused] && $bot[walk] && !$incombat && "$bot[await]" != "" && "$bot[await]" != "0"} {
-        #format luc_now {%T};
-        #if {$luc_now - $bot[await] >= 10} {
-            .lucDbg no room for 10 seconds after '$bot[steps][$bot[step]]', looking again;
-            #var bot[await] 0;
-            ..;
-        };
-    };
-} {5};
-
-#NOP -- .lucDo {...}: a step of several commands (open door, then s). A step in braces would do, but a walk;
-#NOP -- that started with one would be read as a table;
-#alias {.lucDo} {%1};
+#var lucb[noloot] {};
+#var lucb[blocks] 0;
+#NOP -- luc_visit[boss] is when the bot was last in that boss's room, luc_noway[boss] 1 when the map has no way there;
+#if {&{luc_visit} == 0} {
+    #var luc_visit {};
+};
+#var luc_noway {};
+#NOP -- luc_round[start] is when the round of the wanted bosses began, luc_round[found] 1 once one was there;
+#var luc_entrance 27784;
+#var luc_why {};
+#var luc_later {};
 
 #NOP -- .lucDbg <text>: shown with luc debug on;
 #alias {.lucDbg} {
-    #if {"$luc_debug" == "1"} {#echo {<cfa>LUC DBG: %0<088>}};
-};
-
-#NOP -- The lines the bot is waiting on. luc[watch] is exa (what a boss carries), loot (the pieces taken),;
-#NOP -- hold (a held step's arrival), chance (a move that works by chance) or mound (the lomites coming out),;
-#NOP -- empty when it waits on nothing;
-#NOP -- The vanish lines are read here too, not by actions: Byron's char file has actions on Sholitia's;
-#event {RECEIVED LINE} {
-    #if {"$luc[watch]" != ""} {
-        #var luc_ln {%1};
-        .lucLine;
-    };
-    #if {$incombat || "$luc_vgone" != ""} {
-        #var luc_ln {%1};
-        .lucVanishLine;
+    #if {"$luc_debug" == "1"} {
+        #echo {<cfa>LUC: %0<088>};
     };
 };
 
-#alias {.lucVanishLine} {
-    #if {"$luc_vgone" == ""} {
-        #foreach {*luc_vanish[]} {luc_vk} {
-            #regexp {$luc_ln} {$luc_vanish[$luc_vk][gone]} {.lucVanished $luc_vk};
+#alias {.lucSay} {
+    #echo {<afb>LUCANUS: %0<088>};
+};
+
+#NOP -- .lucHoldBot: pause the bot for one of its own waits.;
+#NOP -- Unlike .pause it leaves lucb[upause] alone, so the bot's own ticker carries on.;
+#alias {.lucHoldBot} {
+    #if {"$bot[paused]" != "1"} {
+        .backupBot;
+    };
+    #var bot[autopause] 0;
+    #undelay {bot_kick};
+    #var bot[paused] 1;
+};
+
+#alias {.lucState} {
+    #var lucb[state] {%1};
+    #var lucb[ticks] 0;
+};
+
+#NOP -- @lucNow{}: seconds since 1970;
+#function {lucNow} {
+    #format result {%T};
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  CHOOSING THE NEXT BOSS;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- First step of the bot: read the reboot and the inventory, then the first boss.;
+#NOP -- .lucEnd: the walk's last step.;
+#NOP -- The generic bot finishes once it runs its last step, and this bot decides its next walk itself, so this step is never the end.;
+#NOP -- It only runs when a walk ran out without a boss step, then the next boss is worked out.;
+#NOP -- luc next: leave the boss the bot is on (or walking to) until the other bosses are done, and go on.;
+#alias {.lucSkipBoss} {
+    #var luc_sk {$lucb[target]};
+    .lucRestore;
+    #undelay {luc_loot};
+    .lucHoldBot;
+    #if {"$luc_sk" != ""} {
+        #NOP -- Not rested, only put last: the bot comes back to it once the others are done;
+        .lucSay leaving $luc_boss[$luc_sk][name] for now, back to it after the other bosses.;
+        #var luc_later[$luc_sk] 1;
+    };
+    #if {$incombat} {
+        .lucSay still in a fight, the next walk starts once it is over (.. carries on sooner).;
+    };
+    #delay {luc_next} {.lucNext} {0.5};
+};
+
+#alias {.lucEnd} {
+    #list bot[steps] add {{.lucEnd}};
+    .lucHoldBot;
+    #delay {luc_next} {.lucNext} {0.5};
+};
+
+#alias {.lucStart} {
+    .lucHoldBot;
+    .lucState idle;
+    .lucLoad;
+    #format luc_runstart {%T};
+    #var luc_round {{start}{$luc_runstart}{found}{0}};
+    .lucBootQuery {.lucScan {.lucFirst}};
+};
+
+#alias {.lucFirst} {
+    #var luc_w @lucWantedList{};
+    #if {"$luc_w" == ""} {
+        .lucSay every piece is had, nothing to go after. luc reset wants them all again.;
+        .lucFinish;
+        #return;
+    };
+    .lucSay going after: $luc_w;
+    .lucNext;
+};
+
+#NOP -- .lucNext: picks the next wanted boss, builds the walk there and starts it.;
+#NOP -- Bosses not visited yet this round come first. Among those, the one visited longest ago (never visited first) wins.;
+#NOP -- Bosses put off for a player or luc next go after the others of the same kind, and the nearest wins between equals.;
+#alias {.lucNext} {
+    .lucDoorBack;
+    .lucHoldBot;
+    .lucState idle;
+    #var lucb[target] {};
+    #map get roomvnum luc_here;
+    #var luc_best {};
+    #var luc_bestlen 999999;
+    #var luc_bestlater 1;
+    #var luc_bestvisit -1;
+    #var luc_bestdone 1;
+    #var luc_any 0;
+    #var luc_alldone 1;
+    #foreach {*luc_boss[]} {luc_bk} {
+        #if {!@lucBossWanted{$luc_bk}} {
+            #continue;
         };
+        #var luc_any 1;
+        #if {"$luc_noway[$luc_bk]" == "1"} {
+            #continue;
+        };
+        #var luc_vt 0;
+        #if {"$luc_visit[$luc_bk]" != ""} {
+            #var luc_vt $luc_visit[$luc_bk];
+        };
+        #var luc_dn 1;
+        #if {$luc_vt < $luc_round[start]} {
+            #var luc_alldone 0;
+            #var luc_dn 0;
+        };
+        #var luc_lat 0;
+        #if {"$luc_later[$luc_bk]" == "1"} {
+            #var luc_lat 1;
+        };
+        .lucPathLen $luc_boss[$luc_bk][room];
+        #if {$luc_plen < 0} {
+            .lucSay no way on the map to $luc_boss[$luc_bk][name] ($luc_boss[$luc_bk][room]) from here, skipping it.;
+            #var luc_noway[$luc_bk] 1;
+            #continue;
+        };
+        #NOP -- Not visited this round beats visited, so a boss put off for later still comes up before the round ends;
+        #if {$luc_bestvisit < 0 || $luc_dn < $luc_bestdone || ($luc_dn == $luc_bestdone && ($luc_lat < $luc_bestlater || ($luc_lat == $luc_bestlater && ($luc_vt < $luc_bestvisit || ($luc_vt == $luc_bestvisit && $luc_plen < $luc_bestlen)))))} {
+            #var luc_best {$luc_bk};
+            #var luc_bestdone $luc_dn;
+            #var luc_bestlen $luc_plen;
+            #var luc_bestlater $luc_lat;
+            #var luc_bestvisit $luc_vt;
+        };
+    };
+    #if {!$luc_any} {
+        .lucSay every piece is had, back to the tear.;
+        #var luc_why {every piece is had};
+        .lucWalkOut;
+        #return;
+    };
+    #NOP -- A round is over once every wanted boss was visited.;
+    #NOP -- With none of them there all round, or out of a loop, the bot walks back to the tear and ends.;
+    #NOP -- Otherwise the next round starts.;
+    #if {$luc_alldone} {
+        #if {"$bot[loop]" != "1" || !$luc_round[found]} {
+            .lucSay a whole round and none of the wanted bosses was there, back to the tear. Still wanted: @lucWantedList{}.;
+            #var luc_why {a whole round found none of the wanted bosses};
+            .lucWalkOut;
+            #return;
+        };
+        .lucSay round done, going round the wanted bosses again.;
+        #format {luc_round[start]} {%T};
+        #var luc_round[found] 0;
+        #delay {luc_next} {.lucNext} {0.2};
+        #return;
+    };
+    #if {"$luc_best" == ""} {
+        .lucSay no wanted boss can be reached on the map, stopping. Still wanted: @lucWantedList{}.;
+        .lucFinish;
+        #return;
+    };
+    #NOP -- The only boss left is the one whose room you are in and just checked.;
+    #NOP -- There is nowhere else to go, so its room is looked at again every 30 seconds.;
+    #format luc_now {%T};
+    #math luc_since {$luc_now - $luc_bestvisit};
+    #if {$luc_bestlen == 0 && $luc_since < 30} {
+        .lucDbg only $luc_best is left and you are in its room, looking again shortly;
+        .lucState wait;
+        .lucCaption;
+        #return;
+    };
+    #var luc_later[$luc_best] 0;
+    #var lucb[target] {$luc_best};
+    .lucDbg next: $luc_best, $luc_bestlen moves;
+    .lucGo;
+};
+
+#NOP -- .lucPathLen <vnum>: luc_plen is the moves on the map from here to there, 0 here, -1 no way;
+#alias {.lucPathLen} {
+    #map get roomvnum luc_here;
+    #if {"$luc_here" == "%1"} {
+        #var luc_plen 0;
+        #return;
+    };
+    .map_path_len {%1};
+    #if {$map_path_len > 0} {
+        #var luc_plen $map_path_len;
     } {
-        #regexp {$luc_ln} {$luc_vanish[$luc_vgone][back]} {.lucVanishBack};
+        #var luc_plen -1;
     };
 };
 
-#NOP -- Gone: pause so nothing walks on while the room looks empty. A bot paused already (by you, or;
-#NOP -- .lucBoss) is left paused when it comes back;
-#alias {.lucVanished} {
-    #var luc_vgone {%1};
-    #var luc_vpaused {$bot[paused]};
-    #if {"$luc_vpaused" != "1"} {.pause};
-    .lucDbg %1 vanished, waiting up to $luc_vanish[%1][wait] seconds;
-    #delay {luc_vanish} {.lucVanishGiveUp} {$luc_vanish[%1][wait]};
+#NOP -- .lucGo: the walk to the target's room, step by step, then .lucBoss. Each map exit becomes one step.;
+#NOP -- An exit of a few commands (push brick, then w) stays one step, a ride exit becomes .lucRide.;
+#alias {.lucGo} {
+    #var luc_to {$luc_boss[$lucb[target]][room]};
+    .lucRoute {$luc_to};
+    #list bot[steps] clear;
+    #foreach {$luc_route[%*]} {luc_st} {
+        #list bot[steps] add {{$luc_st}};
+    };
+    #list bot[steps] add {{.lucBoss $lucb[target]}};
+    #list bot[steps] add {{.lucEnd}};
+    #var bot[step] 1;
+    #var bot[walk] 1;
+    #var lucb[blocks] 0;
+    .lucCaption;
+    .lucState idle;
+    #var bot[await] 0;
+    #var bot_first_in_room_check 1;
+    #if {$lucb[upause]} {
+        #NOP -- Paused (by you, the MC regen rest or a shelter): the walk starts with .. or .unpause;
+        .lucDbg walk to $luc_boss[$lucb[target]][name] ready, waiting for the pause to end;
+        #return;
+    };
+    .unpause;
+    glance;
 };
 
-#alias {.lucVanishBack} {
-    #undelay {luc_vanish};
-    .lucDbg $luc_vgone is back;
-    #var luc_vgone {};
-    #if {"$luc_vpaused" != "1"} {.unpause};
+#NOP -- .lucRoute <vnum>: luc_route is the exit commands from the map's room to there.;
+#NOP -- The map finds the path, then each exit is read where it starts (#map at), so the map itself never moves.;
+#alias {.lucRoute} {
+    #list luc_route clear;
+    #map get roomvnum luc_rv;
+    #if {"$luc_rv" == "%1"} {
+        #return;
+    };
+    #line quiet {#path destroy};
+    #line quiet {#map find {%1}};
+    #path get length luc_rlen;
+    #if {$luc_rlen == 0} {
+        .map_pass_lift;
+        #line quiet {#map find {%1}};
+        .map_pass_back;
+    };
+    #path save forward luc_rnames;
+    #line quiet {#path destroy};
+    #list luc_rn create {$luc_rnames};
+    #foreach {$luc_rn[%*]} {luc_re} {
+        #var luc_rex {};
+        #map at {$luc_rv} {#map exit {$luc_re} save luc_rex};
+        #var luc_rcmd {$luc_rex[command]};
+        #if {"$luc_rcmd" == ""} {
+            #var luc_rcmd {$luc_re};
+        };
+        #regexp {$luc_rcmd} {^.ride %S$} {
+            #var luc_rcmd {.lucRide &1};
+        };
+        #list luc_route add {{$luc_rcmd}};
+        #var luc_rv {$luc_rex[vnum]};
+    };
+    #unvar luc_rn;
 };
 
-#alias {.lucVanishGiveUp} {
-    #echo {<fab>LUCANUS: $luc_vgone vanished and isn't back after $luc_vanish[$luc_vgone][wait] seconds, walking on.<088>};
-    #var luc_vgone {};
-    #if {"$luc_vpaused" != "1"} {..};
+#NOP -- .lucCaption: a line above the Bot Cycler in the status panel (common/draw.tin).;
+#NOP -- It shows the boss the bot is on and how many pieces are still wanted.;
+#alias {.lucCaption} {
+    #var luc_cwn @lucWantedCount{};
+    #if {"$lucb[state]" == "wait"} {
+        #var luc_cboss {in the last wanted boss's room, looking again};
+    };
+    #elseif {"$lucb[target]" == ""} {
+        #var luc_cboss {choosing the next boss};
+    };
+    #else {
+        #var luc_cboss {$luc_boss[$lucb[target]][name]};
+    };
+    #var bot[cycle_caption] {<cde>Lucanus: <fdb>$luc_cboss <g13>(<bfb>$luc_cwn of 11 wanted<g13>)};
+    #if {"$draw[status][active]" == "on"} {
+        _caption_data_bot_cycle;
+    };
 };
 
-#alias {.lucLine} {
-    #if {"$luc[watch]" == "exa" || "$luc[watch]" == "loot"} {
-        #regexp {$luc_ln} {%w of Lucanus} {
-            #var luc_lp @lucPiece{&1};
-            #if {"$luc_lp" != ""} {
-                .lucDbg seen ($luc[watch]): $luc_ln;
-                #if {"$luc[watch]" == "exa"} {#var luc_seen[$luc_lp] 1} {#var luc_got[$luc_lp] 1};
-            };
-        };
-        #if {"$luc[watch]" == "loot"} {
-            #regexp {$luc_ln} {cannot carry} {#var luc[full] 1};
-            #regexp {$luc_ln} {Too heavy} {#var luc[full] 1};
-        };
-        #NOP -- lucdone is sent after the exa or the gets. The mud answers a word it doesn't know in order,;
-        #NOP -- so its answer means everything before it has been shown;
-        #regexp {$luc_ln} {There is no reason to 'lucdone' here} {
-            #if {"$luc[watch]" == "exa"} {.lucBossDecide} {.lucLootDone};
-        };
+#NOP -- The walk is over: a bot cycle goes on to its next bot.;
+#NOP -- .lucWalkOut: walk back to the tear, then end the bot there.;
+#alias {.lucWalkOut} {
+    #var lucb[target] {};
+    .lucRoute {$luc_entrance};
+    #list bot[steps] clear;
+    #foreach {$luc_route[%*]} {luc_st} {
+        #list bot[steps] add {{$luc_st}};
     };
-    #elseif {"$luc[watch]" == "hold"} {
-        #if {"$luc_arrive[$luc_hcmd]" != ""} {
-            #regexp {$luc_ln} {$luc_arrive[$luc_hcmd]} {
-                .lucDbg hold $luc_hcmd: arrival line seen;
-                .lucHoldDone;
-            };
-        };
+    #list bot[steps] add {{.lucFinishReport}};
+    #var bot[step] 1;
+    #var bot[walk] 1;
+    #var lucb[blocks] 0;
+    .lucState idle;
+    .lucCaption;
+    #var bot[await] 0;
+    .unpause;
+    glance;
+};
+
+#NOP -- luc_why, set before a walk out, says in the report why the bot ended;
+#NOP -- .lucFinishReport is the walk out's last step, and .botStep runs .botComplete after it by itself.;
+#NOP -- .lucFinish is the report plus .botComplete, for ending the bot from anywhere else.;
+#alias {.lucFinish} {
+    .lucFinishReport;
+    .botComplete;
+};
+
+#alias {.lucFinishReport} {
+    #var luc_w @lucWantedList{};
+    #if {"$luc_w" == ""} {
+        #var luc_w {none};
     };
-    #elseif {"$luc[watch]" == "chance"} {
-        #regexp {$luc_ln} {$luc_chance[$luc_ckind][fail]} {.lucChanceFail};
-        #regexp {$luc_ln} {$luc_chance[$luc_ckind][pass]} {.lucChanceDone};
+    #if {"$luc_why" != ""} {
+        #map get roomvnum luc_fv;
+        .lucSay done at the tear ($luc_fv), $luc_why.;
+        #send {ptell Lucanus bot done, $luc_why. Still wanted: $luc_w};
+        #var luc_why {};
+    } {
+        #send {ptell Lucanus bot done. Still wanted: $luc_w};
     };
-    #elseif {"$luc[watch]" == "mound"} {
-        #regexp {$luc_ln} {You kick the mound down and an army of Lomites emerge} {
-            .lucDbg mound kicked, lomites out;
-            #var luc[watch] {};
-            #delay {luc_mound} {..} {1};
-        };
-    };
+    #var bot[cycle_caption] {};
+    #var bot[loop] 0;
+    #list bot[steps] create {glance};
+    #var bot[step] 1;
+    .unpause;
 };
 
 #NOP -------------------------------------------------------------------;
-#NOP  FIGHTING EVERYTHING;
+#NOP  WALKING;
 #NOP -------------------------------------------------------------------;
 
-#NOP -- @lucIsBoss{<name>}: 1 when the name is one of the Lucanus bosses;
-#function {lucIsBoss} {
-    #var result 0;
-    #foreach {*luc_boss[]} {luc_b} {
-        #regexp {%1} {%i$luc_boss[$luc_b][long]} {#var result 1};
-    };
-};
-
-#NOP -- @lucListed{<name>}: 1 when the name matches a botmobs entry;
-#function {lucListed} {
-    #var result 0;
-    #foreach {$bot[mobs][%*]} {luc_bm} {
-        #regexp {%1} {%i$luc_bm[long]} {#var result 1};
-    };
-};
-
-#NOP -- Called by .determineBotAction when no listed monster is in the room. Kick a lomite mound once per;
-#NOP -- visit (the lomites are listed, so they are fought when the bot looks again), leave The Mystic;
-#NOP -- Dimension, count the monsters that are not listed, then take the next step;
+#NOP -- Called by .determineBotAction when the room has no listed mob: take the next step;
 #alias {.check_room} {
-    #map get roomvnum luc_v;
-    #if {"$luc_v" != "$luc[room]"} {
-        #var luc[room] {$luc_v};
-        #var luc[kicked] 0;
-    };
-    #var luc_mound 0;
-    #foreach {$room[items][%*]} {luc_i} {
-        #regexp {$luc_i} {%ilomite mound} {#var luc_mound 1};
-    };
-    .lucDbg room $luc_v (step $bot[step]/&bot[steps][]): &room[mobs][] monsters, mound $luc_mound;
-    #NOP -- Hurinteon's maelstrom takes the fight to The Mystic Dimension, which isn't on the map (the map;
-    #NOP -- stays in his workroom). Once it's clear the maelstrom is the way back;
-    #var luc_mystic 0;
-    #regexp {$room_short} {^The Mystic Dimension} {#var luc_mystic 1};
-    #if {$luc_mystic && &room[mobs][] == 0} {
-        .lucDbg in The Mystic Dimension with nothing to fight, taking the maelstrom back;
-        #var bot[walk] 0;
-        .lucHold {maelstrom};
-        #return;
-    };
-    #NOP -- No mounds kicked between sections when the overworld is not fought, the lomites would be a fight;
-    #if {!@lucOwFights{} && &luc_secstack[] == 0} {#var luc_mound 0};
-    #if {$luc_mound && !$luc[kicked]} {
-        #var luc[kicked] 1;
-        #var bot[walk] 0;
-        #var luc[watch] mound;
-        .lucDbg kicking the mound;
-        kick mound;
-        #NOP -- The lomites come with the kick's line, this is in case it never shows;
-        #delay {luc_mound} {#var luc[watch] {};..} {4};
-        #return;
-    };
-    #foreach {$room[mobs][%*]} {luc_m} {
-        #if {!@lucIsBoss{$luc_m[name]} && !@lucListed{$luc_m[name]}} {
-            #if {"$luc_unknown[$luc_m[name]]" == ""} {
-                #var luc_unknown[$luc_m[name]] 1;
-                #echo {<888>LUCANUS: not on the list, leaving it: $luc_m[name] (luc mobs)<088>};
-            } {
-                #math luc_unknown[$luc_m[name]] {$luc_unknown[$luc_m[name]] + 1};
-            };
-        };
-    };
-    .lucDbg nothing to fight, next step: $bot[steps][$bot[step]];
     #var bot[walk] 1;
     .botStep;
 };
 
-#alias {.lucAttack} {
+#NOP -- .lucRide <ride>: a ride exit on the walk (the travelers, the Sopem altar).;
+#NOP -- .ride boards it and waits for it (common/map/rides.tin), then the walk is worked out again from wherever it put you.;
+#alias {.lucRide} {
+    .lucHoldBot;
+    .lucState ride;
+    #var lucb[ride] {%1};
+    .ride %1;
+};
+
+#NOP -- .lucBlocked <mob>: mapUndo (modules/map/maphelper.tin) calls this, as bot[on_block], when a move was blocked by that mob (.map_block).;
+#NOP -- The step is already taken back.;
+#var bot[on_block] {.lucBlocked};
+#NOP -- The Keyloncia castle has two guarded doors. Each is the room outside a door, then the room inside it.;
+#NOP -- With a player at one, that inside room is avoided until the next boss (.lucDoorBack).;
+#var luc_doors {
+    {28115}{28118}
+    {28125}{28144}
+};
+#var lucb[door_avoid] {};
+
+#alias {.lucDoorBack} {
+    #if {"$lucb[door_avoid]" != ""} {
+        #map at {$lucb[door_avoid]} {#map roomflag avoid off};
+        #var lucb[door_avoid] {};
+    };
+};
+
+#alias {.lucBlocked} {
+    #math lucb[blocks] {$lucb[blocks] + 1};
+    #var luc_bn {%1};
+    #map get roomvnum luc_dv;
+    #if {$bot[foundplayer] && "$luc_doors[$luc_dv]" != "" && "$lucb[door_avoid]" == ""} {
+        #NOP -- A player at a castle door: the map leaves this door out and goes in by the other one;
+        .lucSay $luc_bn blocks the door and $room[players][1] was here first, going round to the other door.;
+        #var lucb[door_avoid] {$luc_doors[$luc_dv]};
+        #map at {$lucb[door_avoid]} {#map roomflag avoid on};
+        .lucGo;
+        #return;
+    };
+    #if {$bot[foundplayer]} {
+        #NOP -- A player was here first: help kill the blocker so the way opens sooner, with corpse actions off here;
+        .lucSay $luc_bn blocks the way and $room[players][1] was here first, helping kill it. Corpse actions stay off in this room.;
+        .lucNoLoot;
+    };
+    #if {$lucb[blocks] > 12} {
+        .lucSay blocked by $luc_bn 12 times, the bot is paused. .. to carry on.;
+        .pause;
+        #return;
+    };
+    #if {!$bot[foundplayer]} {
+        .lucSay $luc_bn blocks the way, fighting it.;
+    };
+    .lucHoldBot;
+    #var lucb[blocker] {$luc_bn};
+    .lucState block;
+    .lucKill {$luc_bn};
+};
+
+#NOP -- .lucKill <mob>: kill by its full name, so a summon or golem sharing a word is never hit;
+#alias {.lucKill} {
     .pre_fight_check;
-    #if {$pre_fight_actions} {.pre_fight_actions};
-    #if {$mob_kill_action} {mka %1} {kill %1};
-};
-
-#NOP -------------------------------------------------------------------;
-#NOP  BOSSES;
-#NOP -------------------------------------------------------------------;
-
-#NOP -- .lucBoss <boss>: a step right after the walk reaches a boss room. Look at what the boss carries;
-#NOP -- (exa), then .lucBossDecide. A boss none of whose pieces are wanted is killed for the xp in xp;
-#NOP -- mode, with no exa. In pieces mode it is only here when the walk passes its room (Durantalist),;
-#NOP -- and is walked past;
-#alias {.lucBoss} {
-    #var luc[boss] {%1};
-    #var luc[looting] 0;
-    #if {!@lucWanted{%1} && "$luc[mode_now]" != "xp"} {
-        #echo {<888>LUCANUS: %1, nothing wanted, walking on.<088>};
-        ..;
-        #return;
+    #if {$pre_fight_actions} {
+        .pre_fight_actions;
     };
-    #NOP -- Someone else here is on the boss, and you can't fight a monster another player is fighting.;
-    #NOP -- The room line set bot[foundplayer] when playercheck is on (common/room.tin), and the;
-    #NOP -- walk's step for the room ran before this one, so the flag is still this room's;
-    #if {$bot[playercheck] && $bot[foundplayer]} {
-        #echo {<fab>LUCANUS: a player is in %1's room ($room[players][%*]), skipping it this loop.<088>};
-        ..;
-        #return;
+    #map get roomvnum bot[fight_vnum];
+    #NOP -- The game takes one word of a name (hill giant guard answers to guard), the last one;
+    #var luc_kw {%1};
+    #regex {%1} {{\S+}$} {
+        #var luc_kw {&1};
     };
-    #var luc_here 0;
-    #foreach {$room[mobs][%*]} {luc_m} {
-        #regexp {$luc_m[name]} {%i$luc_boss[%1][long]} {#var luc_here 1};
-    };
-    #if {!$luc_here} {
-        #echo {<fab>LUCANUS: %1 is not here (dead, not back yet, or luc_boss has the wrong name), walking on.<088>};
-        .lucDbg monsters here: $room[mobs][%*];
-        ..;
-        #return;
-    };
-    #if {!@lucWanted{%1}} {
-        #var luc_seen {};
-        .lucBossDecide;
-        #return;
-    };
-    .pause;
-    #var luc_seen {};
-    #var luc[watch] exa;
-    .lucDbg examining %1;
-    exa $luc_boss[%1][target];
-    lucdone;
-    #delay {luc_exa} {.lucBossDecide} {8};
-};
-
-#alias {.lucBossDecide} {
-    #undelay {luc_exa};
-    #var luc[watch] {};
-    #list luc_take clear;
-    #foreach {$luc_boss[$luc[boss]][pieces]} {luc_p} {
-        #if {"$luc_seen[$luc_p]" == "1" && "$luc_state[want][$luc_p]" == "1"} {
-            #list luc_take add {$luc_p};
-        };
-    };
-    #var luc_t {$luc_boss[$luc[boss]][target]};
-    #if {&luc_take[] > 0} {
-        #var luc_tnames {};
-        #foreach {$luc_take[%*]} {luc_p} {#var luc_tnames {$luc_tnames $luc_p}};
-        #echo {<afa>LUCANUS: $luc[boss] carries$luc_tnames, ktrig off for the kill.<088>};
-        #var luc[looting] 1;
-        #var luc[idle] 0;
-        #var luc[ctrig] {$corpsetrigStatus};
-        ktrig OFF;
-        #if {$corpsetrigStatus} {corpsetrig-off};
-        #ticker {luc_watch} {.lucWatch} {5};
-        .lucAttack {$luc_t};
+    #var luc_kt @botKillTarget{$luc_kw};
+    #if {$mob_kill_action} {
+        mka $luc_kt;
     } {
-        #echo {<fbb>LUCANUS: $luc[boss] has no wanted piece this time, killing it for the xp.<088>};
-        .unpause;
-        #var bot[walk] 0;
-        #NOP -- mob[target] before bot[foundmob], or the boss guard above would undo it;
-        #var mob[target] {$luc_t};
-        #var bot[foundmob] 1;
-        .lucAttack {$luc_t};
+        kill $luc_kt;
     };
 };
 
-#NOP -- The boss died: common/corpsetrig.tin puts the dead monster in deathReport[mob_killed];
-#event {VARIABLE UPDATED deathReport} {
-    #if {"%2" == "deathReport[mob_killed]" && "$luc[looting]" == "1"} {
-        #regexp {%1} {%i$luc_boss[$luc[boss]][kb]} {
-            .lucDbg $luc[boss] died, looting;
-            #var luc[looting] 2;
-            #delay {luc_loot} {.lucLoot} {0.5};
+#NOP -- .lucKillAs <target>: kill exactly what .lucPick names (byrontic 2), boss words never belong to a summon;
+#alias {.lucKillAs} {
+    .pre_fight_check;
+    #if {$pre_fight_actions} {
+        .pre_fight_actions;
+    };
+    #map get roomvnum bot[fight_vnum];
+    #if {$mob_kill_action} {
+        mka %1;
+    } {
+        kill %1;
+    };
+};
+
+#NOP -- .lucNoLoot: corpse_trig off until you leave this room (.lucTick puts it back);
+#alias {.lucNoLoot} {
+    #map get roomvnum luc_nlv;
+    #if {"$lucb[noloot]" == ""} {
+        #var lucb[noloot] {$luc_nlv};
+        #var lucb[noloot_ct] {$corpsetrigStatus};
+        #var corpsetrigStatus 0;
+        .lucDbg corpse_trig off in $luc_nlv;
+    };
+};
+
+#alias {.lucLootBack} {
+    #if {"$lucb[noloot]" != ""} {
+        .lucDbg corpse_trig back on, left $lucb[noloot];
+        #var corpsetrigStatus {$lucb[noloot_ct]};
+        #var lucb[noloot] {};
+    };
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  THE BOSS;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- .lucBoss <boss>: the last step of a walk, in the boss's room;
+#alias {.lucBoss} {
+    .lucHoldBot;
+    #var lucb[target] {%1};
+    #map get roomvnum luc_v;
+    #if {"$luc_v" != "$luc_boss[%1][room]"} {
+        .lucSay not in $luc_boss[%1][name]'s room ($luc_v, not $luc_boss[%1][room]), working out the walk again.;
+        .lucHoldBot;
+        #delay {luc_next} {.lucGo} {0.2};
+        #return;
+    };
+    #if {$bot[foundplayer]} {
+        .lucSay $room[players][1] was at $luc_boss[%1][name] first, trying again after the others.;
+        #var luc_later[%1] 1;
+        #NOP -- It counts as visited this round, so the round can end and it comes up last in the next one;
+        .lucRestBoss %1;
+        .lucHoldBot;
+        #delay {luc_next} {.lucNext} {0.2};
+        #return;
+    };
+    #if {!@lucBossHere{%1}} {
+        .lucSay $luc_boss[%1][name] is not here (dead, or out), on to the next boss.;
+        .lucRestBoss %1;
+        .lucHoldBot;
+        #delay {luc_next} {.lucNext} {0.2};
+        #return;
+    };
+    #var luc_round[found] 1;
+    #NOP -- The boss is always killed: an examine only sometimes shows the piece, and not to everyone;
+    #var luc_take {};
+    #foreach {$luc_boss[%1][pieces]} {luc_p} {
+        #if {@lucWant{$luc_p}} {
+            #if {"$luc_take" == ""} {
+                #var luc_take {$luc_p};
+            } {
+                #var luc_take {$luc_take;$luc_p};
+            };
+        };
+    };
+    .lucSay killing $luc_boss[%1][name] for the pieces it carries.;
+    #NOP -- Nothing may touch the corpse before the pieces are out of it;
+    #var lucb[ct] {$corpsetrigStatus};
+    #if {"$lucb[noloot]" != ""} {
+        #var lucb[ct] {$lucb[noloot_ct]};
+    };
+    #var corpsetrigStatus 0;
+    .ktrig_hold;
+    #var lucb[kills0] {$bot[stats][mobs]};
+    #var lucb[boss_seen] @lucNow{};
+    .lucState boss;
+    #NOP -- More than one of the boss here: the one an examine shows carrying a wanted piece goes first;
+    .lucPick {%1} {.lucKillAs};
+};
+
+#NOP -- Durantalist vanishes in a cloud of smoke and comes back later;
+#action {^As the smoke clears, %* is nowhere to be found.$} {
+    #var lucb[vanished] 1;
+} {5};
+
+#NOP -- @lucBossHere{boss}: 1 when the last room line had the boss in it;
+#function {lucBossHere} {
+    #var result 0;
+    #foreach {$room[mobs][%*]} {luc_m} {
+        #regexp {$luc_m[name]} {^$luc_boss[%1][long]} {
+            #var result 1;
         };
     };
 };
 
-#alias {.lucLoot} {
-    #var luc_got {};
-    #var luc[full] 0;
-    #var luc[watch] loot;
-    #foreach {$luc_take[%*]} {luc_p} {
-        get $luc_pieces[$luc_p][get] from corpse;
+#NOP -- ktrig and corpse_trig as they were before the boss fight;
+#alias {.lucRestore} {
+    .ktrig_release;
+    #if {"$lucb[ct]" != ""} {
+        #var corpsetrigStatus {$lucb[ct]};
+        #var lucb[ct] {};
     };
-    lucdone;
-    #delay {luc_loot} {.lucLootDone} {8};
+    #var luc[looting] 0;
 };
 
-#NOP -- Keep only what was taken: a keep after a failed get keeps whatever else has that word (your;
-#NOP -- Green boots). A new item is first in the inventory, so keep finds it before the others.;
-#NOP -- A piece left behind because you carry too much pauses the bot by the corpse;
+#NOP -- .lucRestBoss <boss>: the boss was killed or checked now, so it goes to the back of the round;
+#alias {.lucRestBoss} {
+    #format {luc_visit[%1]} {%T};
+};
+
+#NOP -- The boss is dead (.lucTick saw it): take the pieces (.lucTake in common/areas/lucanus.tin).;
+#NOP -- All of its pieces are taken, the wanted ones (luc_take) and the others (luc_extra) you don't carry.;
+#alias {.lucLoot} {
+    .lucState loot;
+    #var luc[looting] 1;
+    #var luc_extra {};
+    #foreach {$luc_boss[$lucb[target]][pieces]} {luc_p} {
+        #if {"$luc_carry[$luc_p]" != "1" && !@lucWant{$luc_p}} {
+            #var luc_extra {$luc_extra;$luc_p};
+        };
+    };
+    #replace luc_extra {^;} {};
+    .lucTake {$luc_boss[$lucb[target]][pieces]} {.lucLootDone};
+};
+
 #alias {.lucLootDone} {
-    #undelay {luc_loot};
-    #if {"$luc[watch]" != "loot"} {#return};
-    #var luc[watch] {};
-    #var luc_left {};
-    #foreach {$luc_take[%*]} {luc_p} {
-        #if {"$luc_got[$luc_p]" == "1"} {
-            keep $luc_pieces[$luc_p][get];
-            #var luc_state[want][$luc_p] 0;
+    #foreach {$luc_take} {luc_p} {
+        #if {"$luc_carry[$luc_p]" == "1"} {
             #var luc_state[have][$luc_p] 1;
-            #echo {<afa>LUCANUS: got the $luc_pieces[$luc_p][name].<088>};
-        } {
-            #var luc_left {$luc_left $luc_p};
+            .lucSay got the $luc_pieces[$luc_p][name]!;
+        };
+        #else {
+            .lucSay no $luc_pieces[$luc_p][name] came out of the corpse.;
+        };
+    };
+    #foreach {$luc_extra} {luc_p} {
+        #if {"$luc_carry[$luc_p]" == "1"} {
+            .lucSay kept the $luc_pieces[$luc_p][name] too, it isn't on your wanted list.;
         };
     };
     .lucSave;
+    .lucCaption;
     .lucRestore;
-    #if {"$luc_left" != ""} {
-        #if {$luc[full]} {
-            #echo {<fab>LUCANUS: YOU CARRY TOO MUCH, left in the corpse:$luc_left. The bot is paused here.<088>};
-        } {
-            #echo {<fab>LUCANUS: no sign of the pieces being taken:$luc_left. The bot is paused here.<088>};
-        };
-        #echo {<fab>LUCANUS: get <piece> from corpse, keep <piece>, luc have <piece>, then .. to walk on.<088>};
-        #NOP -- No corpse_trig, its actions could take the corpse;
-        #return;
+    .lucRestBoss $lucb[target];
+    #if {$corpsetrigStatus} {
+        #NOP -- The pieces are taken already, so the pickup in corpse_trig (.luc_hold) is skipped;
+        #var luc[looting] 1;
+        corpse_trig;
+        #var luc[looting] 0;
     };
-    ..;
-    #if {$luc[ctrig]} {corpse_trig};
+    #delay {luc_next} {.lucClear} {3};
 };
 
-#NOP -- ktrig and corpsetrig back as they were;
-#alias {.lucRestore} {
-    #untick {luc_watch};
-    #var luc[looting] 0;
-    ktrig ON;
-    #if {$luc[ctrig]} {corpsetrig-on};
+#NOP -- After the boss and its loot, the other mobs in its room are killed before the bot walks on (.lucClearTick).;
+#NOP -- Only names in the Serinth 2.0 mob list (adMobs_serinththe2nddimension, common/areas/area_mobs.tin) count.;
+#NOP -- So a pet, a familiar or another player's summon is never picked.;
+#alias {.lucClear} {
+    .lucState clear;
+    #var lucb[clears] 0;
+    #send {glance};
+    #var lucb[ticks] 2;
 };
 
-#NOP -- Out of the fight for 15 seconds with no kill seen (fled, died, an odd death line): give up;
-#alias {.lucWatch} {
-    #if {"$luc[looting]" != "1"} {
-        #untick {luc_watch};
-        #return;
+#NOP -- @lucAreaMob{name}: 1 when a room line starts with a name from the Serinth 2.0 mob list;
+#NOP -- A #local set inside the #regexp would not reach the end, so luc_amr is a plain variable.;
+#NOP -- The Sunset Pygmy never counts. It never attacks, but once it is fought it takes your keeps off and steals.;
+#function {lucAreaMob} {
+    #var luc_amr 0;
+    #var luc_am_skip 0;
+    #regexp {%1} {^%iSunset Pygmy} {
+        #var luc_am_skip 1;
     };
-    #NOP -- A boss that vanished is still the fight;
-    #if {$incombat || "$luc_vgone" != ""} {
-        #var luc[idle] 0;
-        #return;
-    };
-    #math luc[idle] {$luc[idle] + 1};
-    #if {$luc[idle] >= 3} {
-        #echo {<fab>LUCANUS: the $luc[boss] fight ended without its death being seen, ktrig back on and walking on.<088>};
-        .lucRestore;
-        ..;
-    };
-};
-
-#NOP -- Byrontic throws you somewhere on the isle. common/areas/serinth.tin sets byrontic_found 0 when;
-#NOP -- he does and walks back (go byrontic), which pauses the bot;
-#event {VARIABLE UPDATED byrontic_found} {
-    #if {"%1" == "0" && "$bot[active]" == "1" && "$luc_fling" != "1"} {
-        #var luc_fling 1;
-        #map get roomvnum luc_fling_from;
-        #untick {luc_watch};
-        #undelay {luc_exa};
-        #var luc[watch] {};
-        #echo {<fab>LUCANUS: flung by Byrontic, waiting to be back in his lair.<088>};
-        #delay {luc_fling} {.lucFlingWait 1} {5};
-    };
-};
-
-#NOP -- Back in the lair. When the walk is at Byrontic's spur (n, .lucBoss byrontic, s: thrown from the;
-#NOP -- Inner cave before n, or from the lair after .lucBoss) see to him now and walk on from the s.;
-#NOP -- Thrown from anywhere else, walk back to that room and go on from there;
-#alias {.lucFlingWait} {
-    #map get roomvnum luc_v;
-    #NOP -- The map is in the lair as soon as go sends the walk, the room line only once you are there;
-    #var luc_inlair 0;
-    #regexp {$room_short} {Dragon's lair} {#var luc_inlair 1};
-    #if {"$luc_v" == "28386" && $luc_inlair} {
-        #var luc_fling 0;
-        #var luc_spur 0;
-        #math luc_i {$bot[step] - 1};
-        #while {$luc_i <= $bot[step] + 1 && !$luc_spur} {
-            #if {"$bot[steps][$luc_i]" == ".lucBoss byrontic"} {
-                #var luc_spur 1;
-                #math bot[step] {$luc_i + 1};
+    #if {!$luc_am_skip} {
+        #foreach {$adMobs_serinththe2nddimension} {luc_am} {
+            #regexp {%1} {^%i$luc_am} {
+                #var luc_amr 1;
             };
-            #math luc_i {$luc_i + 1};
         };
-        #if {$luc_spur} {
-            .lucDbg back in the lair at the spur, .lucBoss byrontic then $bot[steps][$bot[step]];
-            #delay {luc_fling} {.lucBoss byrontic} {4};
+    };
+    #var result $luc_amr;
+};
+
+#NOP -- Waits out each fight, glances, then attacks the next area mob in the room.;
+#NOP -- With none left, or after 8 tries (a mob that can't be fought), it goes on to the next boss.;
+#alias {.lucClearTick} {
+    #if {$incombat} {
+        #var lucb[ticks] 0;
+        #return;
+    };
+    #if {$lucb[ticks] == 2} {
+        #send {glance};
+        #return;
+    };
+    #if {$lucb[ticks] < 3} {
+        #return;
+    };
+    #var luc_cm {};
+    #foreach {$room[mobs][%*]} {luc_m} {
+        #if {"$luc_cm" == "" && @lucAreaMob{$luc_m[name]}} {
+            #var luc_cm {$luc_m[autoName]};
+        };
+    };
+    #if {"$luc_cm" == "" || $lucb[clears] >= 8} {
+        .lucNext;
+        #return;
+    };
+    #math lucb[clears] {$lucb[clears] + 1};
+    #var lucb[ticks] 0;
+    .lucKillAs @botKillTarget{$luc_cm};
+};
+
+#NOP -- Byrontic threw you somewhere on Dragon Isle. common/areas/serinth.tin calls this, the bot walks back;
+#alias {.lucFlung} {
+    #if {"$lucb[state]" != "boss" && "$lucb[state]" != "fling"} {
+        #NOP -- Thrown outside a boss fight, the walk is worked out again once the map knows where you are;
+        .lucHoldBot;
+    };
+    .lucState fling;
+    #if {"$bot_rest" == "1"} {
+        #NOP -- Your own rest holds the bot (bot_rest): rest where you landed, the walk back waits for it;
+        .lucSay thrown by Byrontic, walking back to his lair once the regen is done.;
+        #return;
+    };
+    #if {$lucb[upause]} {
+        #NOP -- You paused the bot: it stays where you landed until you type ..;
+        .lucSay thrown by Byrontic. The bot is paused, .. walks back to his lair.;
+        #return;
+    };
+    .lucSay thrown by Byrontic, walking back to his lair.;
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  THE TICKER: every wait of the bot;
+#NOP -------------------------------------------------------------------;
+
+#ticker {luc_tick} {.lucTick} {1};
+
+#alias {.lucTick} {
+    #NOP -- corpse_trig back on once you leave a room where it was off;
+    #map get roomvnum luc_tv;
+    #if {"$lucb[noloot]" != "" && "$luc_tv" != "$lucb[noloot]"} {
+        .lucLootBack;
+    };
+    #NOP -- A player was in this room before you: their kills aren't yours to loot;
+    #if {"$lucb[noloot]" == "" && $bot[foundplayer] && "$lucb[state]" != "boss" && "$lucb[state]" != "loot"} {
+        .lucNoLoot;
+    };
+    #if {$lucb[upause] && "$lucb[state]" != "boss" && "$lucb[state]" != "loot" && "$lucb[state]" != "clear"} {
+        #return;
+    };
+    #math lucb[ticks] {$lucb[ticks] + 1};
+    #switch {"$lucb[state]"} {
+        #case {"ride"} {
+            #if {"$ride[state]" != "wait"} {
+                .lucDbg ride $lucb[ride] over;
+                .lucState idle;
+                .lucGo;
+            };
+        };
+        #case {"block"} {
+            #NOP -- The blocker is dead or gone once the fight is over: walk on;
+            #if {$incombat} {
+                #var lucb[ticks] 0;
+                #var lucb[fought] 1;
+            };
+            #elseif {$lucb[ticks] >= 4} {
+                #NOP -- A fight won clears the count, the 12 is for a blocker that never gets fought;
+                #if {"$lucb[fought]" == "1"} {
+                    #var lucb[blocks] 0;
+                };
+                #var lucb[fought] 0;
+                .lucState idle;
+                .unpause;
+                #var bot[await] 0;
+                glance;
+            };
+        };
+        #case {"boss"} {
+            .lucBossTick;
+        };
+        #case {"clear"} {
+            .lucClearTick;
+        };
+        #case {"fling"} {
+            .lucFlingTick;
+        };
+        #case {"wait"} {
+            #if {$lucb[ticks] >= 30} {
+                .lucNext;
+            };
+        };
+    };
+};
+
+#NOP -- The boss fight: dead (the bot's kill count went up and the death line had its name).;
+#NOP -- Or gone for a while (Durantalist and Sholitia vanish and come back). Glances only between fights.;
+#alias {.lucBossTick} {
+    #if {$bot[stats][mobs] > $lucb[kills0] && "@lucBossOf{$deathReport[mob_killed]}" == "$lucb[target]"} {
+        .lucDbg $lucb[target] is dead;
+        #delay {luc_loot} {.lucLoot} {1};
+        .lucState loot;
+        #return;
+    };
+    #if {$incombat} {
+        #var lucb[ticks] 0;
+        #var lucb[boss_seen] @lucNow{};
+        #return;
+    };
+    #NOP -- Out of the fight: look every 6 seconds, fight it again if it's back;
+    #if {$lucb[ticks] % 6 == 0} {
+        #map get roomvnum luc_bv;
+        #if {"$luc_bv" != "$luc_boss[$lucb[target]][room]"} {
+            #return;
+        };
+        #NOP -- After a vanish the last room line still shows it, so look again before the next kill;
+        #if {"$lucb[vanished]" == "1"} {
+            #var lucb[vanished] 0;
+            #send {glance};
+            #return;
+        };
+        #if {@lucBossHere{$lucb[target]}} {
+            #var lucb[boss_seen] @lucNow{};
+            .lucKill {$luc_boss[$lucb[target]][target]};
         } {
-            #if {"$luc[looting]" == "1"} {.lucRestore};
-            #map get roomname luc_fling_name {$luc_fling_from};
-            #echo {<fab>LUCANUS: back in the lair, walking back to $luc_fling_name ($luc_fling_from) to go on.<088>};
-            #map run {$luc_fling_from};
-            #delay {luc_fling} {.lucFlingBack 1} {3};
+            #send {glance};
+        };
+    };
+    #math luc_gone {@lucNow{} - $lucb[boss_seen]};
+    #if {$luc_gone > 120} {
+        .lucSay $luc_boss[$lucb[target]][name] is gone for 2 minutes, on to the next boss.;
+        .lucRestore;
+        .lucRestBoss $lucb[target];
+        .lucNext;
+    };
+};
+
+#NOP -- Thrown by Byrontic: the room actions in common/areas/serinth.tin put the map where you landed (byrontic_found 1).;
+#NOP -- Walk back to the inner cave below his lair, findhere if the landing wasn't known.;
+#NOP -- Wait there a few rounds, he throws you again at once if you walk straight back in.;
+#NOP -- room_short keeps the -R-_ map markers, so the lair is matched anywhere in it.;
+#var luc_fling {{door}{28385}{in}{n}{wait}{6}};
+#alias {.lucFlingTick} {
+    #NOP -- A fight or a rest on the way back only holds the walk, it doesn't count towards giving up.;
+    #NOP -- A rest is the guild's SP or MC pause (bot_toggle) or bot_rest, set by a character's own files.;
+    #if {$incombat || "$bot_rest" == "1" || "$bot_toggle" == "1"} {
+        #math lucb[ticks] {$lucb[ticks] - 1};
+        #return;
+    };
+    #map get roomvnum luc_fv;
+    #if {"$luc_fv" == "$luc_boss[byrontic][room]" && "$room_short" == "%*Dragon's lair%*"} {
+        .lucDbg back in the lair;
+        .lucState boss;
+        #var lucb[boss_seen] @lucNow{};
+        #send {glance};
+        #return;
+    };
+    #if {"$luc_fv" == "$luc_fling[door]" && "$room_short" == "%*Inner cave%*"} {
+        #math lucb[door_wait] {$lucb[door_wait] + 1};
+        #NOP -- The 90 second give up counts from here, and the step in goes through the mapper;
+        #if {$lucb[door_wait] == 1} {
+            #var lucb[ticks] 10;
+        };
+        #if {$lucb[door_wait] == $luc_fling[wait]} {
+            $luc_fling[in];
+        };
+        #if {$lucb[door_wait] == $luc_fling[wait] + 5} {
+            #NOP -- The step in didn't take: look and try again;
+            #var lucb[door_wait] 0;
+            #send {glance};
         };
         #return;
     };
-    #if {%1 >= 60} {
-        #var luc_fling 0;
-        #echo {<fab>LUCANUS: not back in Byrontic's lair after 5 minutes. ktrig back on, the bot stays paused.<088>};
-        #if {"$luc[looting]" == "1"} {.lucRestore};
-        #return;
+    #var lucb[door_wait] 0;
+    #if {$lucb[ticks] == 6} {
+        #if {"$byrontic_found" != "1"} {
+            findhere;
+        };
     };
-    #math luc_n {%1 + 1};
-    #delay {luc_fling} {.lucFlingWait $luc_n} {5};
-};
-
-#NOP -- Walking back to the room Byrontic threw you from: once its room line is in, walk on from there;
-#alias {.lucFlingBack} {
-    #map get roomvnum luc_v;
-    #if {"$luc_v" == "$luc_fling_from" && "$room_short" == "$luc_fling_name"} {
-        .lucDbg back where Byrontic threw you, walking on;
-        ..;
-        #return;
+    #if {$lucb[ticks] == 9 || $lucb[ticks] == 40} {
+        .run_to $luc_fling[door];
     };
-    #if {%1 >= 20} {
-        #echo {<fab>LUCANUS: not back in $luc_fling_name after a minute, the bot stays paused. .. walks on once you are there.<088>};
-        #return;
+    #if {$lucb[ticks] > 90} {
+        .lucSay not back in Byrontic's lair after 90 seconds, working out the walk again.;
+        .lucRestore;
+        .lucGo;
     };
-    #math luc_n {%1 + 1};
-    #delay {luc_fling} {.lucFlingBack $luc_n} {3};
 };
 
 #NOP -------------------------------------------------------------------;
-#NOP  HOLDS AND THE LOOP;
+#NOP  PAUSE AND CARRY ON;
 #NOP -------------------------------------------------------------------;
-
-#NOP -- .lucHold <command>: a step whose move takes a while (a trip on the traveler, the Sopem sleep).;
-#NOP -- Pause, send it, and go on at its luc_arrive line or after its luc_holdtime;
-#alias {.lucHold} {
-    #var luc_hcmd {%1};
-    .pause;
-    #var luc_secs {$luc_holdtime[%1]};
-    #if {"$luc_secs" == ""} {#var luc_secs 8};
-    .lucDbg hold '%1' for up to $luc_secs seconds;
-    #var luc[watch] hold;
-    %1;
-    #delay {luc_hold} {.lucDbg hold $luc_hcmd: timed out;.lucHoldDone} {$luc_secs};
-};
-
-#alias {.lucHoldDone} {
-    #undelay {luc_hold};
-    #var luc[watch] {};
-    #NOP -- The bot was paused when the new room came, so its playercheck was lost to the glance that;
-    #NOP -- goes on. This glance counts as the arrival, so a player who was there first still skips the room;
-    #delay {luc_hold_go} {#var bot_first_in_room_check 1;..} {1};
-};
-
-#NOP -- .lucChance <kind> <dir>: a move that works only by chance (luc_chance has its lines). A failed;
-#NOP -- move is taken for a blocked exit elsewhere, and the bot pauses after 5 of those, so the bot is;
-#NOP -- paused and tries the move here, a second apart, until it is through. The map is put back in the;
-#NOP -- room after each fail. Through is the pass line, or 4 seconds with no fail (in case it lets you by;
-#NOP -- without it). After luc_chance[kind][tries] fails it gives up and skips to its .lucMark;
-#alias {.lucChance} {
-    #var luc_ckind {%1};
-    #var luc_cdir {%2};
-    #var luc_ctries 1;
-    #map get roomvnum luc_cfrom;
-    .pause;
-    #var luc[watch] chance;
-    .lucDbg $luc_ckind: trying $luc_cdir from $luc_cfrom;
-    .lucChanceTry;
-};
-
-#alias {.lucChanceTry} {
-    $luc_cdir;
-    #delay {luc_chance} {.lucChanceDone} {4};
-};
-
-#alias {.lucChanceFail} {
-    #undelay {luc_chance};
-    #map goto {$luc_cfrom};
-    #if {$luc_ctries >= $luc_chance[$luc_ckind][tries]} {
-        .lucChanceSkip;
-        #return;
-    };
-    #math luc_ctries {$luc_ctries + 1};
-    #delay {luc_chance} {.lucChanceTry} {1};
-};
-
-#alias {.lucChanceDone} {
-    #undelay {luc_chance};
-    #if {"$luc[watch]" != "chance"} {#return};
-    #var luc[watch] {};
-    .lucDbg $luc_ckind: through after $luc_ctries tries;
-    #NOP -- The glance that goes on counts as the arrival for playercheck, as after a hold;
-    #delay {luc_chance_go} {#var bot_first_in_room_check 1;..} {1};
-};
-
-#alias {.lucChanceSkip} {
-    #var luc[watch] {};
-    #var luc_mark 0;
-    #var luc_i {$bot[step]};
-    #while {$luc_i <= &bot[steps][] && !$luc_mark} {
-        #if {"$bot[steps][$luc_i]" == ".lucMark $luc_cfrom"} {#var luc_mark $luc_i};
-        #math luc_i {$luc_i + 1};
-    };
-    #if {!$luc_mark} {
-        #echo {<fab>LUCANUS: $luc_ckind still failing after $luc_ctries tries and the walk doesn't come back here, the bot is paused. Go $luc_cdir yourself, then .. once you are through.<088>};
-        #return;
-    };
-    #math bot[step] {$luc_mark + 1};
-    #echo {<fab>LUCANUS: $luc_ckind still failing after $luc_ctries tries, skipping to where the walk comes back here (step $bot[step]).<088>};
-    #delay {luc_chance_go} {..} {1};
-};
-
-#NOP -- .lucMark <room>: only a place for .lucChanceSkip to find. Reached on the walk, it takes the next step;
-#alias {.lucMark} {
-    #delay {luc_mark} {.botStep} {0.1};
-};
-
-#NOP -------------------------------------------------------------------;
-#NOP  WHERE THE WALK IS: the Bot Cycler caption;
-#NOP -------------------------------------------------------------------;
-
-#NOP -- .lucBuild (common/areas/lucanus.tin) puts .lucSec <key> before a section's walk and .lucSecEnd after;
-#NOP -- it. luc_secstack is the sections the walk is in, innermost last. The caption (bot[cycle_caption],;
-#NOP -- shown by _caption_data_bot_cycle in common/draw.tin) is that section and the next one the walk;
-#NOP -- enters: Raric (Hurinteon) -> Razorin (Satarus, Tanary, Lizardman Warrior);
-#list luc_secstack clear;
-
-#alias {.lucSec} {
-    #list luc_secstack add {%1};
-    .lucCaption 1;
-    #delay {luc_mark} {.botStep} {0.1};
-};
-
-#alias {.lucSecEnd} {
-    #if {&luc_secstack[] > 0} {#list luc_secstack delete {-1}};
-    .lucCaption 1;
-    #delay {luc_mark} {.botStep} {0.1};
-};
-
-#NOP -- @lucSecLabel{<key>}: the section's name in the place colour, its monsters after it in the monster;
-#NOP -- colour (luc_col in common/areas/lucanus.tin);
-#function {lucSecLabel} {
-    #var luc_cm @lucNotable{%1;0};
-    #if {"$luc_cm" == ""} {
-        #var result {$luc_col[place]$luc_reg[%1][name]};
-    } {
-        #var result {$luc_col[place]$luc_reg[%1][name] $luc_col[punct]($luc_col[mob]$luc_cm$luc_col[punct])};
-    };
-};
-
-#NOP -- .lucCaption <from>: the next section is looked for from bot[step] + from. A marker runs before;
-#NOP -- botStep moves bot[step] on, so it gives 1 to look past itself;
-#alias {.lucCaption} {
-    #if {&luc_secstack[] > 0} {
-        #var luc_ck {$luc_secstack[-1]};
-    } {
-        #var luc_ck {overworld};
-    };
-    #var luc_cap {@lucSecLabel{$luc_ck}};
-    #NOP -- The next section the walk enters from here on;
-    #var luc_cn {};
-    #math luc_i {$bot[step] + %1};
-    #while {$luc_i <= &bot[steps][] && "$luc_cn" == ""} {
-        #regexp {$bot[steps][$luc_i]} {^.lucSec %w$} {#var luc_cn {&1}};
-        #math luc_i {$luc_i + 1};
-    };
-    #if {"$luc_cn" != ""} {
-        #var luc_cap {$luc_cap $luc_col[punct]-> @lucSecLabel{$luc_cn}};
-    };
-    #var bot[cycle_caption] {$luc_cap<088>};
-    #if {"$draw[status][active]" == "on"} {_caption_data_bot_cycle};
-};
-
-#NOP -- Once the bot has its steps;
-#delay {luc_cap} {.lucCaption 0} {2};
-
-#NOP -- The last step: build the path again for the next loop (luc changes, a new boot);
-#alias {.lucLoop} {
-    .lucBuild;
-    #var bot[path] {$luc_path.lucLoop};
-    #list bot[steps] create {$bot[path]};
-    #list luc_secstack clear;
-    #delay {luc_cap} {.lucCaption 0} {1};
-    #var luc_wanted {};
-    #foreach {*luc_pieces[]} {luc_p} {
-        #if {"$luc_state[want][$luc_p]" == "1"} {#var luc_wanted {$luc_wanted $luc_p}};
-    };
-    #if {"$luc_wanted" == ""} {
-        #echo {<afa>LUCANUS: every piece is had or skipped, looping for the xp ($luc[rooms] rooms).<088>};
-    } {
-        #echo {<afb>LUCANUS: next loop $luc[rooms] rooms, still wanted:$luc_wanted<088>};
-    };
-};
 
 #class {bot} {close}
 #read common/bot/generic.tin;
-
-#NOP -- generic.tin's .stop, plus ktrig and corpsetrig back on when stopped during a boss, and this;
-#NOP -- bot's own waits cleared. Keep it in step with .stop in common/bot/generic.tin;
 #class {bot} {open}
+
+#NOP -- The bot's own pause, .unpause and .., read after common/bot/generic.tin so they take its place.;
+#NOP -- A pause holds the walk, but a boss fight or its loot carries on.;
+#NOP -- The MC regen rest and the shelters pause in the middle of fights, so this matters.;
+#NOP -- The kill is still seen and the pieces taken, ktrig and corpse_trig stay as the fight needs them.;
+#NOP -- The next walk is worked out but waits for .. or .unpause.;
+#alias .pause {
+    #if {"$bot[paused]" != "1"} {
+        .backupBot;
+    };
+    #var bot[autopause] 0;
+    #undelay bot_kick;
+    #var bot[paused] 1;
+    #var lucb[upause] 1;
+    #if {"$draw[status][active]" == "on"} {
+        #delay {bot_caption} {_caption_data_bot} {2};
+    };
+};
+
+#alias .unpause {
+    #var bot[paused] 0;
+    #var lucb[upause] 0;
+    #if {"$draw[status][active]" == "on"} {
+        #delay {bot_caption} {_caption_data_bot} {2};
+    };
+};
+
+#alias {..} {
+    #var lucb[upause] 0;
+    #if {"$lucb[state]" == "fling"} {
+        #NOP -- Still thrown out by Byrontic: find the room again and walk back to his lair (.lucFlingTick).;
+        #NOP -- The bot itself stays paused, the walk back is a .run_to of its own;
+        .lucSay carrying on, walking back to Byrontic's lair.;
+        .lucHoldBot;
+        #var lucb[ticks] 5;
+        #var byrontic_found 0;
+        #return;
+    };
+    #if {"$lucb[resume]" == "1"} {
+        #var lucb[resume] 0;
+        .lucSay carrying on from here.;
+        .lucNext;
+        #return;
+    };
+    .unpause;
+    glance;
+};
+
+#NOP -- generic.tin's .stop, plus ktrig and corpse_trig back as they were. Keep it in step with .stop there;
 #alias {.stop} {
-    #if {"$luc[looting]" != "0"} {.lucRestore};
-    #var luc[watch] {};
-    #untick {luc_watch};
-    #untick {luc_stall};
-    #undelay {luc_fling};
-    #undelay {luc_hold};
-    #undelay {luc_hold_go};
-    #undelay {luc_exa};
+    .lucDoorBack;
+    .lucRestore;
+    .lucLootBack;
+    #class {luc_scan} {kill};
     #undelay {luc_loot};
-    #undelay {luc_mound};
-    #undelay {luc_chance};
-    #undelay {luc_chance_go};
-    #undelay {luc_mark};
-    #undelay {luc_vanish};
-    #var luc_vgone {};
-    #undelay {luc_bootq};
-    #undelay {luc_cap};
-    #list luc_secstack clear;
-    .backupBot;
+    #undelay {luc_next};
+    #untick {luc_tick};
+    #var bot[cycle_caption] {};
+    #if {&{bot}} {
+        .backupBot;
+    };
     #undelay {bot_kick};
     #undelay {bot_restart};
     #undelay {bot_resume};
     #undelay {bot_loop};
+    #undelay {bot_finish};
     #undelay {bot_start};
     #if {&{sewin} && "$sewin[state]" != "idle"} {
         sewers-in stop;
@@ -795,7 +936,8 @@
     #unalias {..};
     #class {bot} {kill};
     #echo {Bot killed.};
-    #NOP -- bot[cycle_caption] went with bot, so the cycler line goes back to the bcy list;
-    #if {"$draw[status][active]" == "on"} {#delay 2 {_caption_data_bot;_caption_data_bot_cycle}};
+    #if {"$draw[status][active]" == "on"} {
+        #delay {bot_caption} {_caption_data_bot;_caption_data_bot_cycle} {2};
+    };
 };
 #class {bot} {close}

@@ -1,0 +1,26 @@
+# Larem Cemetery
+
+**Fantasy**, mob class 177k to 536k
+
+- **Creator:** Halcyon
+- **Align:** Evil - 8 Repulsive and Loathsome - 1
+- **Rooms:** 26
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** portal, 12n, leave, 7n, 4w, path
+- **Getting back:** path, 3n, 6w, portal
+- **Note:** Library entry here. There are various mausoleums to visit within this area, only the extra large mausoleum will require you to 'say shalandra' to enter it. (The clue of what to say is gained by searching the area and finding hidden letters.) Under its coffin (push lid, search coffin) are tunnels full of vampires that jump out of the coffins as you leave a dead end. A steel key in the roots of the west dead end (search roots) opens the steel door north to an antechamber, push the altar and go down to Korondir the Anti-Paladin. The coffin lid closes again at reset, push lid to get back up.
+- **Rewards:** A pair of chainmail boots, A large kite shield (Korondir), no coins
+- **Bot mobs:** A wandering vampire, A vampire, Korondir the Anti-Paladin
+- **Bots:** `larem-cemetery`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 3 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Korondir the Anti-Paladin | 528,129 | 0 | 0 | 3 | Aruwile the broadsword (tainted) (enchanted), A large kite shield, A pair of chainmail boots |
+| A vampire | 178,887 to 196,624 | 0 | 0 | 2 |  |
+| A wandering vampire | 188,915 to 193,768 | 0 | 0 | 2 |  |

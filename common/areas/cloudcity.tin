@@ -1,0 +1,105 @@
+#class {cloudcity} {kill};
+#class {cloudcity} {open};
+
+#NOP -- Cloud City (Chaos): type shakrali at the computer terminal gasses you into a cloud, follow instincts goes on.;
+#NOP -- Dr. Frud (east) and Dr. Fred (west) hypnotize you into dreams where each room's problem must be dealt with before you can rise.;
+#NOP -- Dr. Frud: tap bully and kill it, rejoice sibling and kill Jealousy then rejoice again, relax, lie couch and kill Stress,;
+#NOP -- disturb brain for the Ring of Right Brain Control. Dr. Fred: say your own name, say 48, say 6:12, then open panel;
+#NOP -- and push red button for the Ring of Left Brain Control. The Mouse Cage's open cage leads back to the terminal.;
+
+#NOP -- .cc_sleep {<cmd>}: bot step for a command that knocks you out (the gas, a hypnosis). The bot goes on when you wake.;
+#alias {.cc_sleep} {
+    .pause;
+    #NOP -- This step's own move ends in a long sleep, so it must not count as a lost move (.botPausedMoveLost).;
+    #var bot[move_sent] 0;
+    #class {cc_wait} {kill};
+    #class {cc_wait} {open};
+    #action {^You wake up in a new place} {
+        #class {cc_wait} {kill};
+        #undelay {cc_wait};
+        #delay {cc_step} {..} {2};
+    } {3};
+    #class {cc_wait} {close};
+    #delay {cc_wait} {
+        #class {cc_wait} {kill};
+        #echo {<faa>Cloud City:<088> no wake up line after 30 seconds, the bot goes on.};
+        ..;
+    } {30};
+    %1;
+};
+
+#NOP -- .cc_do {<cmd>}: bot step for a puzzle command (it may bring out a mob, which the bot fights after the glance).;
+#alias {.cc_do} {
+    .pause;
+    %1;
+    #delay {cc_step} {..} {3};
+};
+
+#NOP -- .cc_fight {<cmd>}: bot step for a command that starts a fight with a brain, which kill can't start.;
+#NOP -- The bot goes on once the brain is dead, or at once when it has not come back yet.;
+#alias {.cc_fight} {
+    .pause;
+    #class {cc_wait} {kill};
+    #class {cc_wait} {open};
+    #action {^%* dealt the killing blow to {Right|Left} Brain.$} {
+        #class {cc_wait} {kill};
+        #undelay {cc_wait};
+        #delay {cc_step} {..} {3};
+    } {3};
+    #NOP -- The brain was killed a short while ago and is not back yet, so there is nothing to wait for.;
+    #action {^{The brain is in deep, deep concentration right now|The red button has already been pushed recently}} {
+        #class {cc_wait} {kill};
+        #undelay {cc_wait};
+        #delay {cc_step} {..} {2};
+    } {3};
+    #class {cc_wait} {close};
+    #delay {cc_wait} {
+        #class {cc_wait} {kill};
+        #echo {<faa>Cloud City:<088> the brain was not killed in 90 seconds, the bot goes on.};
+        ..;
+    } {90};
+    %1;
+};
+
+#NOP -- .cc_answer {<say ...>}: bot step that answers a Problem. Solved, it attacks and bars the way up until it is dead.;
+#NOP -- With no Problem there (killed a short while ago) nothing answers, and the bot goes on after 6 seconds.;
+#alias {.cc_answer} {
+    .pause;
+    #class {cc_wait} {kill};
+    #class {cc_wait} {open};
+    #action {^Problem {One|Two|Three} screams loudly: I have been solved!} {
+        #undelay {cc_wait};
+        #delay {cc_step} {kill @botKillTarget{problem}} {1};
+        #delay {cc_wait} {
+            #class {cc_wait} {kill};
+            ..;
+        } {60};
+    } {3};
+    #action {^%* dealt the killing blow to Problem {One|Two|Three}.$} {
+        #class {cc_wait} {kill};
+        #undelay {cc_wait};
+        #undelay {cc_step};
+        #delay {cc_step} {..} {3};
+    } {3};
+    #class {cc_wait} {close};
+    #delay {cc_wait} {
+        #class {cc_wait} {kill};
+        ..;
+    } {6};
+    %1;
+};
+
+#NOP -- .cc_panel: bot step in the Control Center. The red button opens the container and the left brain attacks.;
+#alias {.cc_panel} {
+    open panel;
+    .cc_fight {push red button};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): stop any wait still running.;
+#alias {.cc_release} {
+    #undelay {cc_step};
+    #undelay {cc_wait};
+    #class {cc_wait} {kill};
+};
+
+#class {cloudcity} {close};

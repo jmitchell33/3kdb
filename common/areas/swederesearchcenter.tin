@@ -1,0 +1,31 @@
+#class {swederesearchcenter} {kill};
+#class {swederesearchcenter} {open};
+
+#NOP -- Swede Research Center (Science): three boards seal the bunker door. Each comes off with remove board with crowbar.;
+#NOP -- The boards are back after every reset. A crowbar drops from Dozer in Jag's Bar and from gang members in Atlanta.;
+
+#NOP -- .src_door <steps>: bot step at the bunker door. With no crowbar the bot leaves out that many steps, the whole bunker.;
+#alias {.src_door} {
+    .pause;
+    #var src_skip {%1};
+    #var src_crowbar 1;
+    #class {src_door} {kill};
+    #class {src_door} {open};
+    #action {^You don't have a crowbar.$} {
+        #var src_crowbar 0;
+    } {3};
+    #class {src_door} {close};
+    #send {remove board with crowbar};
+    #send {remove board with crowbar};
+    #send {remove board with crowbar};
+    #delay {src_door} {
+        #class {src_door} {kill};
+        #if {"$src_crowbar" != "1"} {
+            #echo {<faa>Swede Research Center:<088> the bunker door is boarded up and you have no crowbar, the bunker is skipped.};
+            #math bot[step] {$bot[step] + $src_skip};
+        };
+        ..;
+    } {1.5};
+};
+
+#class {swederesearchcenter} {close};

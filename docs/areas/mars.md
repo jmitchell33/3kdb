@@ -1,0 +1,48 @@
+# Mars
+
+**Science**, mob class 8k to 57k
+
+- **Creator:** Nanook
+- **Align:** Good - 10 (agitated looking colonist, awed tourist, bubbly hotel clerk, burly looking colonist, cytel miner, old man minding his store, ...) Evil - 4 (dr. gnolwrite, the cytel bioengineer, smiling customs agent, steroid pumped goon, tired looking man) Neutral - 12 (alluring dark haired woman, burly barkeep, cytel minebot, cytel mining guard, drunkard, lorna greever, owner of purgatory, ...)
+- **Rewards:** Quest - #82 The Project Quest - #1 Marbles
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** enter, u, 4n, d, n, 11w, n, nw
+- **Getting back:** se, s, 11e, s, u, 4s, d, out. Directions to area using the shuttle: From Science: enter, 2u, board shuttle ...wait exit, w, 3nw, n, board shuttle ...wait exit. Return to Science: board shuttle ...wait exit, s, 3se, e, board shuttle ...wait exit, 2d, out
+- **Note:** go mars takes the Midways shuttle to the Mars docking bay. The Cytel ore shuttle from the Cytel Earth base (the compound in the mid-western wasteland) lands at the same space port. The space marine at the guard post by the mine elevator wants an ID card and stops you while he lives. The mine elevator calls with its button and sends no room line when it stops. The surface needs an environmental suit, bought from Doran at Doran's Outfitters (order buy suit, he does not show in the room). The marine at the airlocks stops you without one, and martian dust storms attack out there. The lab behind the card reader in the mines needs the Cytel id card (the tired looking man in the smoke house dropped one, the desk upstairs from Deever's Tavern can have one). Dr. Gnolwrite is in the lab. The mars bot covers the colony, Venusville and the mines and leaves out the surface, the lab and the Earth base.
+- **Mobs:** A smiling customs agent, An awed tourist, A smiling tourist, A wandering shutterbug, A New York City cabbie, A space marine, An agitated looking colonist, A burly looking colonist, A weary looking colonist, Lorna Greever, owner of Purgatory, Teresa, A scantily clad woman, A well built man, An alluring dark haired woman, A drunkard, A burly barkeep, A thunderball junkie, A tired looking man, A steroid pumped goon, Nathan Hines, A bubbly hotel clerk, A cytel miner, A Cytel MineBot, A cytel mining guard
+- **Bots:** mars
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 10,885 coins (with 7/7 fleecing) and 44 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Dr. Gnolwrite, the Cytel bioengineer | 54,610 | 0 | 0 | 1 | a white lab coat |
+| Nathan Hines | 38,980 to 41,189 | 0 | 0 | 1 | A plasma pistol |
+| Lorna Greever, owner of Purgatory | 37,063 | 1,418 | 1,418 | 1 |  |
+| A burly barkeep | 28,864 to 34,623 | 0 | 0 | 1 |  |
+| A Cytel MineBot | 24,709 to 32,421 | 0 | 0 | 1 |  |
+| A steroid pumped goon | 17,851 to 31,955 | 0 | 0 | 1 |  |
+| A cytel mining guard | 24,080 to 31,505 | 0 | 0 | 2 | A Cytel security bodysuit, A plasma pistol |
+| A tired looking man | 26,620 to 28,484 | 520 | 542 | 2 | An id card |
+| A martian dust storm | 8,559 to 25,078 | 0 | 0 | 1 |  |
+| A space marine | 19,351 to 24,745 | 0 | 0 | 1 | A suit of body armour, A pair of combat boots, A plasma rifle |
+| An agitated looking colonist | 9,187 to 23,976 | 652 | 744 | 1 | An id card, A dirty jumpsuit |
+| A cytel miner | 15,285 to 22,974 | 0 | 0 | 2 | A dirty jumpsuit |
+| A weary looking colonist | 7,526 to 21,771 | 768 | 1,087 | 1 | An id card, A pair of thick gloves, A pair of heavy boots |
+| A smiling tourist | 14,466 to 21,555 | 673 | 852 | 1 | A camcorder, A passport |
+| A wandering shutterbug | 8,701 to 19,078 | 771 | 890 | 1 | A sharp business suit, A camcorder, A passport |
+| A smiling customs agent | 15,448 to 19,032 | 460 | 496 | 0 | A sharp business suit |
+| A burly looking colonist | 11,531 to 17,885 | 709 | 1,099 | 1 | A pair of thick gloves, A pair of heavy boots, An id card |
+| An awed tourist | 14,100 to 16,917 | 898 | 902 | 1 | A camcorder, A passport |
+| An old man minding his store | 16,908 | 0 | 0 | 1 |  |
+| A drunkard | 3,026 to 14,326 | 0 | 0 | 0 |  |
+| A thunderball junkie | 8,399 to 14,079 | 0 | 0 | 0 |  |
+| An alluring dark haired woman | 11,705 | 907 | 907 | 0 |  |
+| A scantily clad woman | 11,329 | 1,000 | 1,000 | 1 |  |
+| A bubbly hotel clerk | 9,484 to 11,090 | 0 | 0 | 0 |  |
+| A well built man | 10,915 | 818 | 818 | 0 |  |
+| Teresa | 9,663 | 648 | 648 | 0 |  |

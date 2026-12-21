@@ -53,9 +53,14 @@
 #alias {_explorer_rank} {
     #var explorerRankNew {%1};
     #regex {%1} {^%d} {#var explorerRankNew &1};
-    #var explorerRooms %2;
+    #var explorerRooms {%2};
     #if {"$my[explorer_rank]" != "" && $explorerRankNew < $my[explorer_rank] && "$toggles[explorer_rank]" == "1"} {
-        _rank_post {<fcb>EXPLORER<ddd> $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms} {EXPLORER: $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms};
+        #if {"$explorerRooms" == ""} {
+            _rank_post {<fcb>EXPLORER<ddd> $user_cap moved up to explorer rank $explorerRankNew} {EXPLORER: $user_cap moved up to explorer rank $explorerRankNew};
+        };
+        #else {
+            _rank_post {<fcb>EXPLORER<ddd> $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms} {EXPLORER: $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms};
+        };
     };
     #var my[explorer_rank] $explorerRankNew;
 };
@@ -98,5 +103,13 @@
         _explorer_rank {%2} {%5};
     };
 } {6};
+
+#NOP -- The game says it at once when you move up the list, like "<name> has advanced his rank to #18 in the top 20 explorers!".;
+#NOP -- That line has no room count, so the NOTE leaves it out.;
+#action {^%w has advanced %w rank to #%d in the top %d explorers!$} {
+    #if {"%1" == "$user_cap"} {
+        _explorer_rank {%3} {};
+    };
+};
 
 #class {common_ranks} {close};

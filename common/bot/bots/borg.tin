@@ -11,5 +11,26 @@
 #list botmobs add {{{long} {Strange Borg} {target} {borg}}};
 
 
+#NOP -- The Guardian at the space-time fissure turns some characters away, and the other cubes can't be reached.;
+#NOP -- Then the bot walks back to the corner it started in, the one with the portal, and finishes there.;
+#action {^to pass. A gentle but persistent force holds you back from the rift.$} {
+    #if {"$bot[active]" == "1" && "$bot[finish_wait]" != "1"} {
+        #echo {<faa>Borg: the Guardian won't let you through the fissure, walking back to the start to finish.<088>};
+        .botFinishWait;
+        #map run 29250;
+        #NOP -- Other corners share the name, so the room line has to show the portal exit too.;
+        #NOP -- A ticker checks it, since an action on the room line would take it away from room.tin and the bot.;
+        #ticker {borg_back} {
+            #if {"$bot[finish_wait]" != "1"} {
+                #unticker {borg_back};
+            };
+            #elseif {"$room_short" == "%*Corner of the Borg Cube.%*portal%*"} {
+                #unticker {borg_back};
+                .botFinishArrived;
+            };
+        } {1};
+    };
+} {2};
+
 #class {bot} {close}
 #read common/bot/generic.tin;

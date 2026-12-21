@@ -1,0 +1,100 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Black Pyramid};
+#var check_room 0;
+
+#var bot_message_1 '----  BLACK PYRAMID STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts before the pyramid (1784), kills the four Inyxx Warriors at the altars, then the four Avatars in the center, and kneels back out.;
+#NOP -- The center is behind a door of green fire just inside the entrance. Tracing the symbol on it melts the door.;
+#NOP -- The door only melts for someone who has touched all four altars, so the bot does that at each one (.bpAltar).;
+#NOP -- The map's enter exit traces the symbol. If the fire still refuses, the bot walks out and ends.;
+#NOP -- Inyxx himself only comes after the altar and pool steps of the marble quest, so the bot leaves him to getmarble.;
+#var {bot[path]} {enter;ne;ne;ne;s;sw;sw;.bpAltar rage;ne;ne;n;nw;nw;nw;e;se;se;se;.bpAltar hatred;nw;nw;nw;w;sw;sw;sw;se;se;s;nw;nw;nw;.bpAltar despair;se;se;se;n;nw;nw;n;ne;ne;ne;.bpAltar fear;sw;sw;sw;s;ne;ne;ne;se;se;se;sw;sw;sw;enter;s;n;e;w;n;s;w;e;kneel};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Isil, an Inyxx Warrior} {target} {isil}}};
+#list botmobs add {{{long} {Xtacth, the Inyxx Warrior} {target} {xtacth}}};
+#list botmobs add {{{long} {Sharii, an Inyxx Warrior} {target} {sharii}}};
+#list botmobs add {{{long} {Talon, the Inyxx Warrior} {target} {talon}}};
+#list botmobs add {{{long} {The Avatar of Rage} {target} {avatar}}};
+#list botmobs add {{{long} {The Avatar of Hatred} {target} {avatar}}};
+#list botmobs add {{{long} {The Avatar of Fear} {target} {avatar}}};
+#list botmobs add {{{long} {The Avatar of Despair} {target} {avatar}}};
+
+#NOP -- .bpAltar <name>: touch the altar and wait for the end of what it does to you, about 20 seconds.;
+#NOP -- The bot goes on by itself after 35 seconds if that end never shows.;
+#var bp_wait 0;
+#alias {.bpAltar}
+{
+    .pause;
+    #var bp_wait 1;
+    #switch {"%1"}
+    {
+        #case {"rage"}
+        {
+            dip hands into liquid;
+        };
+        #case {"hatred"}
+        {
+            grasp sword;
+        };
+        #case {"despair"}
+        {
+            place hands on altar;
+        };
+        #case {"fear"}
+        {
+            grip wand;
+        };
+    };
+    #delay {bp_altar} {.bpAltarDone} {35};
+};
+
+#alias {.bpAltarDone}
+{
+    #if {"$bp_wait" != "1"}
+    {
+        #return;
+    };
+    #var bp_wait 0;
+    #undelay {bp_altar};
+    ..;
+};
+
+#NOP -- The last line of each altar. Rage, despair and fear leave an item on the floor.;
+#action {^pull out of the liquid and drop to the floor.$}
+{
+    get potion;
+    .bpAltarDone;
+} {4};
+#action {^altar, you know that its name is HATRED.$}
+{
+    .bpAltarDone;
+} {4};
+#action {^of armour to the floor.$}
+{
+    get armour;
+    .bpAltarDone;
+} {4};
+#action {^your fear is still there, and can rise up and conquer you again whenever$}
+{
+    get wand;
+    .bpAltarDone;
+} {4};
+
+#NOP -- The door of green fire refused, so the center is left out.;
+#action {^The green fire flares, and you step back in apprehension.$}
+{
+    #echo {<ffa>Black Pyramid: the green fire did not let you in, the bot leaves without the center.<088>};
+    #map goto 23923;
+    leave;
+    .botComplete;
+} {4};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

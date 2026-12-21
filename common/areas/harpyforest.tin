@@ -1,0 +1,48 @@
+#class {harpyforest} {kill};
+#class {harpyforest} {open};
+
+#NOP -- Harpy Forest (Fantasy): kill the harpy guards to enter the fortress and the arena crevice.;
+#NOP -- In the Harpy Challenge Area, challenge brings down one harpy at a time, each stronger (Baby, Small, Teenage, Large,;
+#NOP -- Furious, Two-Headed, Demon), then the Queen Harpy, who calls more harpies and drops the Anti-Harpy Quicksword.;
+
+#NOP -- .hf_challenge: bot step in the Harpy Challenge Area. Challenge, kill the harpy, challenge again until none are left.;
+#alias {.hf_challenge} {
+    .pause;
+    #class {hf_wait} {kill};
+    #class {hf_wait} {open};
+    #action {^A harpy flutters down from above.$} {
+        kill @botKillTarget{harpy};
+    } {3};
+    #NOP -- Some challenges bring several harpies at once, and they wait to be attacked.;
+    #action {^Several harpies appear out of thin air.$} {
+        kill @botKillTarget{harpy};
+    } {3};
+    #NOP -- The Queen Harpy calls more harpies, and a harpy still alive stops the next challenge, so kill it first.;
+    #action {^You must defeat all harpies before continuing on.$} {
+        kill @botKillTarget{harpy};
+    } {3};
+    #action {^%* dealt the killing blow to {Harpy|Queen Harpy}.$} {
+        #delay {hf_next} {challenge} {3};
+    } {3};
+    #action {^There are no more harpies to be challenged.$} {
+        #class {hf_wait} {kill};
+        #undelay {hf_wait};
+        #delay {hf_next} {..} {2};
+    } {3};
+    #class {hf_wait} {close};
+    #delay {hf_wait} {
+        #class {hf_wait} {kill};
+        #echo {<faa>Harpy Forest:<088> the challenges did not finish in 10 minutes, the bot goes on.};
+        ..;
+    } {600};
+    challenge;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): stop the challenges.;
+#alias {.hf_release} {
+    #undelay {hf_next};
+    #undelay {hf_wait};
+    #class {hf_wait} {kill};
+};
+
+#class {harpyforest} {close};

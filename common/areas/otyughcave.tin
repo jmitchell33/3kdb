@@ -1,0 +1,25 @@
+#class {otyughcave} {kill};
+#class {otyughcave} {open};
+
+#NOP -- Otyugh Cave: the way out is up the hole at the small waterfall, then the cord in the pod chamber.;
+#NOP -- Only someone who ate a Phish head can bounce up into the hole. Each Phish drops heads.;
+#NOP -- The otyughcave bot keeps one head at once, so no corpse action bags it. The phish_hole ride (common/map/rides.tin) eats it.;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep a head off a Phish corpse, only while the otyughcave bot runs or a walk needs to go up the hole.;
+#alias {.oty_hold} {
+    #if {(!@ride_waiting{} || "$ride[name]" != "phish_hole") && ("$bot[active]" != "1" || "$bot[alias]" != "otyughcave")} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "Phish"} {
+        #return;
+    };
+    get head from corpse;
+    keep phish head;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of a head it never ate.;
+#alias {.oty_release} {
+    unkeep phish head;
+};
+
+#class {otyughcave} {close};

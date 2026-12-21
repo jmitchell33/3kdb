@@ -1,0 +1,70 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Calvin and Hobbes};
+#var check_room 0;
+
+#var bot_message_1 '----  CALVIN AND HOBBES STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends at the west end of the snowy street. Walks the house, Calvin's closet, the yards and the snow fort,;
+#NOP -- then takes the school bus to the school, walks it and rides the bus back.;
+#NOP -- The closet only opens after a look at the pile in Calvin's room, and Stupendous Man jumps out of the laundry in it.;
+#var {bot[path]} {e;e;s;enter;s;w;n;u;e;w;s;.chCloset;.chLaundry;w;n;d;e;out;w;s;s;igloo;out;e;e;n;n;w;n;e;n;s;e;.chBus ch_bus_school;walkway;e;n;e;w;s;s;e;w;s;n;n;w;w;.chBus ch_bus_home;w;w;w;w};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Some Kid} {target} {kid}}};
+#list botmobs add {{{long} {Stupendous Man} {target} {man}}};
+#NOP -- His mom and dad have Calvin in their names, so they come before him in the list.;
+#list botmobs add {{{long} {Calvin's dad} {target} {dad}}};
+#list botmobs add {{{long} {Calvin's mom} {target} {mom}}};
+#list botmobs add {{{long} {Calvin} {target} {calvin}}};
+#list botmobs add {{{long} {Hobbes} {target} {hobbes}}};
+#list botmobs add {{{long} {Susie Derkins} {target} {susie}}};
+#list botmobs add {{{long} {Rosalyn} {target} {rosalyn}}};
+#list botmobs add {{{long} {Miss Wormwood} {target} {wormwood}}};
+
+#NOP -- .chCloset: the closet east of Calvin's room only shows up after a look at the pile of books.;
+#alias {.chCloset}
+{
+    look at pile;
+    e;
+};
+
+#NOP -- .chLaundry: searching the laundry makes Stupendous Man spring out, the glance shows him to the bot.;
+#alias {.chLaundry}
+{
+    search laundry;
+    glance;
+};
+
+#NOP -- .chBus <ride>: the school bus ride (common/map/rides.tin). The bot is paused until the bus lets you off.;
+#NOP -- Two rooms read in one go can step the bot twice, so a bus already on its way is left alone.;
+#alias {.chBus}
+{
+    #if {@ride_waiting{}}
+    {
+        #return;
+    };
+    .pause;
+    .ride %1;
+    #delay {ch_bus} {.chBusWait} {2};
+};
+
+#alias {.chBusWait}
+{
+    #if {@ride_waiting{}}
+    {
+        #delay {ch_bus} {.chBusWait} {1};
+    };
+    #else
+    {
+        .unpause;
+        ..;
+    };
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

@@ -1,0 +1,87 @@
+#class {knivur} {kill};
+#class {knivur} {open};
+
+#NOP -- Mount Knivur: the mountknivur bot needs three things it gets from kills on the way.;
+#NOP -- The steel key from Gwain in the Command HQ opens the door east to the upper level.;
+#NOP -- A dwarven steel pick, carried by the dwarves, digs through the cave-in at the bottom of the mines.;
+#NOP -- The gold key from the legionnaire in the mining alcove behind the cave-in opens the prison.;
+#NOP -- .knivur_hold runs at the top of corpse_trig (common/corpsetrig.tin), so they are kept before any corpse action can bag them.;
+#NOP -- It only does anything while the mountknivur bot runs.;
+#NOP -- Each one is taken only when you don't carry one already, so you never end up keeping two.;
+#NOP -- kn_has is filled from the inventory the bot lists when it starts (.kn_inv_row).;
+#NOP -- They are only needed for this run, so the ones it keeps here are unkept when the bot ends (.kn_release).;
+#NOP -- Then they go to your bags like other loot. A key or pick you carried before the run is never unkept.;
+#alias {.knivur_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "mountknivur"} {
+        #return;
+    };
+    #map get roomvnum kn_hold_vnum;
+    #if {"$kn_hold_vnum" == "30521" && "$kn_has[steel]" != "1"} {
+        #var kn_hold_wait[steel] 1;
+        get steel key from corpse;
+        keep steel key;
+    };
+    #if {"$kn_hold_vnum" == "37843" && "$kn_has[gold]" != "1"} {
+        #var kn_hold_wait[gold] 1;
+        get gold key from corpse;
+        keep gold key;
+    };
+    #if {"$kn_has[pick]" != "1"} {
+        #var kn_hold_wait[pick] 1;
+        get pick from corpse;
+        keep pick;
+    };
+    #NOP -- The "You keep" line for a get that worked comes within a few seconds;
+    #delay {kn_hold_wait} {#var kn_hold_wait {}} {10};
+};
+
+#NOP -- .kn_release: the bot ended (finish or .stop, see bot_release in common/bot/generic.tin).;
+#NOP -- Unkeep what the hold kept this run, so it is free to be bagged or sold.;
+#alias {.kn_release} {
+    #if {"$kn_kept[steel]" == "1"} {
+        unkeep steel key;
+    };
+    #if {"$kn_kept[gold]" == "1"} {
+        unkeep gold key;
+    };
+    #if {"$kn_kept[pick]" == "1"} {
+        unkeep pick;
+    };
+    #var kn_kept {};
+    #var kn_hold_wait {};
+};
+
+#NOP -- .kn_inv_row <row>: one inventory row, kept or not.;
+#NOP -- A character's own inventory row action can call it, since only one action fires per line.;
+#NOP -- The action below does it for everyone else.;
+#alias {.kn_inv_row} {
+    #regex {%1} {{^\*?A steel key\.?$}} {
+        #var kn_has[steel] 1;
+        #if {"$kn_hold_wait[steel]" == "1"} {
+            #var kn_kept[steel] 1;
+        };
+    };
+    #regex {%1} {{^\*?A gold key\.?$}} {
+        #var kn_has[gold] 1;
+        #if {"$kn_hold_wait[gold]" == "1"} {
+            #var kn_kept[gold] 1;
+        };
+    };
+    #regex {%1} {{^\*?A dwarven steel pick\.?$}} {
+        #var kn_has[pick] 1;
+        #if {"$kn_hold_wait[pick]" == "1"} {
+            #var kn_kept[pick] 1;
+        };
+    };
+};
+
+#action {{^\s*\d+ (\*?A (?:steel key|gold key|dwarven steel pick)\.?)$}} {
+    .kn_inv_row {%2};
+} {9};
+
+#NOP -- The keep after a pickup says which one you now carry.;
+#action {{^You keep (\*?A (?:steel key|gold key|dwarven steel pick)\.?)$}} {
+    .kn_inv_row {%2};
+} {9};
+
+#class {knivur} {close};

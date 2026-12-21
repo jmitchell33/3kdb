@@ -1,0 +1,31 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Tower of Frost};
+#var check_room 0;
+
+#var bot_message_1 '----  TOWER OF FROST STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the base of the tower. The door needs the small crystal key from the Guide of Catacombs, unlocked going in and coming out.;
+#NOP -- The loose back of the bedroom closet is pushed open to reach the shaft, and the dragon waits in the casting chamber at the top.;
+#var {bot[path]} {glance;{unlock door;open door;n};stairs;{push back;closet};climb;d;out;d;e;w;{unlock door;open door;s}};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A sinewy dracoform with scales of snowy white} {target} {dragon}}};
+
+#NOP -- Without the key the door stays locked, so the bot stops there and says where the key comes from.;
+#NOP -- my[frost_key] is cleared too, so the next catacombs bot run keeps a key again (common/areas/catacombs.tin).;
+#action {^It's locked.$} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "toweroffrost"} {
+        #return;
+    };
+    #var my[frost_key] 0;
+    .stop;
+    #echo {<fca>Tower of Frost: the door needs the small crystal key from the Guide of Catacombs. Run +catacombs or +catacombs2 to get one.<088>};
+} {2};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

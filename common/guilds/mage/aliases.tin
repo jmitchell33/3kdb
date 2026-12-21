@@ -208,6 +208,61 @@
     };
 };
 
+#NOP -- .mage_align_auto <bot|area>: with maint on and protection from good or evil picked, swaps to the side;
+#NOP -- the mobs need (common/areas/mob_align.tin). bot = a bot file is loading, area = you walked into a new area.;
+#NOP -- While a bot runs, the areas it walks through are left alone, the bot already chose.;
+#NOP -- A side that isn't known (neutral, mixed or no data) keeps what you have. toggle maint_align turns it off.;
+#alias {.mage_align_auto} {
+    #if {"$guild" != "mage" || "$toggles[maint_align]" == "0" || "$maint_active" != "1"} {
+        #return;
+    };
+    #if {"$maint_sel[pfe]" != "1" && "$maint_sel[pfg]" != "1"} {
+        #return;
+    };
+    #if {"%1" == "bot"} {
+        .mob_align_bot;
+    } {
+        #if {"$bot[active]" == "1"} {
+            #return;
+        };
+        .mob_align_area {$area};
+    };
+    #if {"$mob_align" == ""} {
+        #return;
+    };
+    #if {"$mob_align" == "good"} {
+        #var _aauto_pick {pfg};
+    } {
+        #var _aauto_pick {pfe};
+    };
+    #if {"$maint_sel[$_aauto_pick]" == "1"} {
+        #return;
+    };
+    #echo {<dea>  maint: the mobs here are $mob_align, switching to protection from $mob_align.<088>};
+    _align_swap $mob_align prots;
+} {2};
+
+#NOP -- .mage_align_fight {<mob name>} {good|evil}: run by .mob_fight_align (common/areas/mob_align.tin) as a fight with a new mob starts.;
+#NOP -- With maint on and protection from good or evil picked, swaps to the side that mob needs. toggle maint_align turns it off.;
+#alias {.mage_align_fight} {
+    #if {"$toggles[maint_align]" == "0" || "$maint_active" != "1"} {
+        #return;
+    };
+    #if {"$maint_sel[pfe]" != "1" && "$maint_sel[pfg]" != "1"} {
+        #return;
+    };
+    #if {"%2" == "good"} {
+        #var _afight_pick {pfg};
+    } {
+        #var _afight_pick {pfe};
+    };
+    #if {"$maint_sel[$_afight_pick]" == "1"} {
+        #return;
+    };
+    #echo {<dea>  maint: %1 is %2, switching to protection from %2.<088>};
+    _align_swap %2 prots;
+} {2};
+
 #alias gc_pfg {_align_swap good gc};
 #alias gc_pfe {_align_swap evil gc};
 #alias {gc_mantle}

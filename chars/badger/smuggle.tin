@@ -79,7 +79,7 @@
 #alias {.smug_fetch} {
     #format smug_bags {%d} {$bagcount};
     #loop @bag_first{} $smug_bags smug_bag {
-        #send {get %1 from bag $smug_bag};
+        #send {get %1 from @bagId{$smug_bag}};
     };
     #if {"$deeppocket" == "1"} {
         #send {get %1 from deep pocket};
@@ -222,21 +222,110 @@
     };
 };
 
+#NOP -- The game doesn't know some artifacts by a key of two words (large cage), only by the last one (cage).;
+#NOP -- .smug_retry_arm <key>: when the smuggle finds nothing under such a key, it is fetched and smuggled again by its last word.;
+#alias {.smug_retry_arm} {
+    #class {smug_retry} {kill};
+    #var smug_retry_key {};
+    #regex {%1} {^%* %S$} {#var smug_retry_key {&2}};
+    #if {"$smug_retry_key" != ""} {
+        #class {smug_retry} {open};
+        #action {^You don't appear to be carrying that.$} {.smug_retry_go} {1};
+        #class {smug_retry} {close};
+        #delay {smug_retry} {#class {smug_retry} {kill}} {10};
+    };
+};
+#alias {.smug_retry_go} {
+    #undelay {smug_retry};
+    #class {smug_retry} {kill};
+    #echo {<ceb>Smuggle drops:<088> not found under its full name, trying $smug_retry_key.};
+    .smug_fetch {$smug_retry_key};
+};
+
 #alias {.smug_artifact} {
     #var smug_guild {};
+    #var smug_art_key {%1};
     #foreach {*artifactTable[]} {smug_ix} {
         #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$artifactTable[$smug_ix][pattern])}} {
             #format smug_guild {%l} {$artifactTable[$smug_ix][guild]};
+            #var smug_art_key {$artifactTable[$smug_ix][key]};
         };
     };
+    #NOP -- Smuggle by the table's key (matrix). The game doesn't know every artifact by its full name.;
     #if {"$smug_guild" != "$guild"} {
-        .smug_item {%1};
+        .smug_retry_arm {$smug_art_key};
+        .smug_item {$smug_art_key};
     };
     #NOP -- What artifacts_watch would have done with the Ok line. Last and on a delay, since its #return;
     #NOP -- would change how the rest of this alias looks up variables;
     #if {"%2" == "ok" && "$toggles[artifacts]" == "1"} {
         #delay {0} {.artifactSeen {%1} {0}};
     };
+};
+
+#NOP -- Lucanus pieces: the common pickup (common/areas/lucanus.tin) gets and keeps a piece as it drops.;
+#NOP -- Then luc_fresh_do runs this once for it, only for a piece just out of the boss's corpse.;
+#NOP -- A piece got back out of a bag or smuggle never comes here, and nor does a worn one or a second copy.;
+#NOP -- .smug_luc <piece> <1 on you, 0 bagged>: unkeep it and smuggle it by its full name, so another ring or amulet is never picked.;
+#NOP -- One the corpse step bagged first (the cooler's get all) is got back out of the bags and the pocket first.;
+#var luc_fresh_do {.smug_luc};
+#alias {.smug_luc} {
+    #if {"%2" == "1"} {
+        #send {unkeep %1 of lucanus};
+        #send {smuggle %1 of lucanus};
+    } {
+        #echo {<ceb>Smuggle drops:<088> the %1 of lucanus went into a bag, getting it back out.};
+        .smug_fetch {%1 of lucanus};
+    };
+};
+
+#NOP -- The Runesword and its runes are smuggled too. The common rune pickup (common/areas/serinth.tin) gets and keeps;
+#NOP -- one as it drops, then ser_rune_do runs this for it.;
+#NOP -- .smug_rune <rune|runesword>: unkeep it and smuggle it, newest first in the inventory so it is the one just picked up.;
+#var ser_rune_do {.smug_rune};
+#alias {.smug_rune} {
+    #if {"$smug[on]" != "1"} {
+        #return;
+    };
+    #send {unkeep %1};
+    #send {smuggle %1};
+};
+
+#NOP -- A rune or the Legendary Runesword picked up any other way (the cooler's get all, a get by hand).;
+#NOP -- The plain Rune sword (enchanted) from Serinth 1.0 is loot like any other and is left alone.;
+#NOP -- The word is runesword, since sword would take any other sword you carry.;
+#NOP -- "<name>: Ok." or "<name>: Taken." smuggles it. Each line is one item, so two runes are two smuggles.;
+#NOP -- Right after bag1 it is got back out of the bags first, like the world drops above.;
+#NOP -- Priority 3 so it runs before the %*: Ok. encumbrance action (common/actions.tin), and it does that job too.;
+#action {^{(?i)(an ancient rune \([^)]*\)|the legendary runesword[^:]*)}: {Ok|Taken}.$} {
+    #var inventory[encumberance] 0;
+    #if {"$smug[on]" != "1"} {
+        #return;
+    };
+    #var smug_rw runesword;
+    #regex {%1} {{(?i)^an ancient rune}} {
+        #var smug_rw rune;
+    };
+    #NOP -- bag1 or bpocket went out just now, so it may be in a bag already: get it back out first;
+    #format smug_now {%T};
+    #math smug_age {$smug_now - $smug[bag_time]};
+    #if {$smug_age <= $smug[bag_window]} {
+        #math smug_rune_n[$smug_rw] {$smug_rune_n[$smug_rw] + 1};
+        #delay {smug_rune_fetch} {.smug_rune_fetch} {2};
+    } {
+        #send {smuggle $smug_rw};
+    };
+} {3};
+
+#NOP -- Each rune or sword that may be in a bag is got back out and smuggled, one at a time.;
+#var smug_rune_n {};
+#alias {.smug_rune_fetch} {
+    #foreach {*smug_rune_n[]} {smug_rk} {
+        #loop 1 $smug_rune_n[$smug_rk] smug_ri {
+            .smug_fetch {$smug_rk};
+        };
+    };
+    #var smug_rune_n {};
 };
 
 #class {char_smuggle} {close};

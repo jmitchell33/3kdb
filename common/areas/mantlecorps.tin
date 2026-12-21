@@ -1,0 +1,77 @@
+#class {mantlecorps} {kill};
+#class {mantlecorps} {open};
+
+#NOP -- Mantle Corps (Science): apply for job at the kiosk in the parking lot, then attend new hire briefing in Human Resources.;
+#NOP -- That opens the Prison Yard, where gang members drop contraband (shivs).;
+#NOP -- Each shiv surrendered at the Immunity Bin in the Contraband Station gives rep and counts for the Surrender some contraband mission.;
+
+#NOP -- .mc_hire: first bot step, in the parking lot. Someone who already works here goes on at once.;
+#NOP -- A new hire walks in to Human Resources for the briefing, then back out to the parking lot, and the bot goes on.;
+#alias {.mc_hire} {
+    .pause;
+    #var bot[move_sent] 0;
+    #class {mc_wait} {kill};
+    #class {mc_wait} {open};
+    #action {^You don't need to apply for a job, you already work here!$} {
+        .mc_done;
+    } {3};
+    #action {^hire briefing.$} {
+        enter;
+        e;
+        attend new hire briefing;
+    } {3};
+    #action {^Congratulations! You have been granted access to the Prison} {
+        #delay {mc_next} {w;exit} {2};
+        #delay {mc_wait} {.mc_done} {6};
+    } {3};
+    #class {mc_wait} {close};
+    #delay {mc_wait} {.mc_done} {90};
+    apply for job;
+};
+
+#NOP -- .mc_hold: on a gang member's death, while the mantlecorps bot runs, get its shiv and keep it before the corpse actions.;
+#NOP -- get and keep go out together, as an answer to the get line would come after the corpse actions have bagged it.;
+#alias {.mc_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "mantlecorps"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "Gang Member"} {
+        #return;
+    };
+    get shiv from corpse;
+    keep all shiv;
+};
+
+#NOP -- .mc_surrender: bot step at the Contraband Station. Surrender every shiv, then let go of any left.;
+#alias {.mc_surrender} {
+    .pause;
+    #class {mc_wait} {kill};
+    #class {mc_wait} {open};
+    #action {^You open the bin and dispose of the shiv.$} {
+        #delay {mc_next} {surrender shiv} {1};
+    } {3};
+    #action {^That is not in your inventory.$} {
+        .mc_done;
+    } {3};
+    #class {mc_wait} {close};
+    #delay {mc_wait} {.mc_done} {60};
+    surrender shiv;
+};
+
+#alias {.mc_done} {
+    #class {mc_wait} {kill};
+    #undelay {mc_wait};
+    #undelay {mc_next};
+    #delay {mc_step} {..} {2};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of shivs still kept.;
+#alias {.mc_release} {
+    #undelay {mc_next};
+    #undelay {mc_wait};
+    #undelay {mc_step};
+    #class {mc_wait} {kill};
+    unkeep all shiv;
+};
+
+#class {mantlecorps} {close};

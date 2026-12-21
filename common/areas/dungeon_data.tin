@@ -385,6 +385,7 @@
 .dd_step {deathtaco} {75} {75} {75} {13k - 2.6M} {13000} {2600000} {4};
 .dd_step {deathtaco} {80} {80} {80} {531k - 3.4M} {531000} {3400000} {4};
 .dd_step {deathtaco} {85} {85} {85} {24k - 4.2M} {24000} {4200000} {4};
+.dd_step {deathtaco} {91} {91} {91} {10k - 4.8M} {10000} {4800000} {4};
 .dd_step {deathtaco} {95} {95} {95} {12k - 5.7M} {12000} {5700000} {4};
 .dd_step {deathtaco} {101} {101} {101} {1.6M - 6.4M} {1600000} {6400000} {4};
 .dd_step {deathtaco} {110} {110} {110} {17k - 6.8M} {17000} {6800000} {4};
@@ -806,6 +807,7 @@
 .dd_step {zelligar} {115} {115} {115} {5.3M} {5300000} {5300000} {4};
 .dd_step {zelligar} {120} {120} {120} {5.7M - 5.8M} {5700000} {5800000} {4};
 .dd_step {zelligar} {125} {125} {125} {6.1M - 6.3M} {6100000} {6300000} {4};
+.dd_step {zelligar} {130} {130} {130} {6.4M - 7.3M} {6400000} {7300000} {4};
 .dd_step {zelligar} {135} {135} {135} {6.6M - 6.7M} {6600000} {6700000} {4};
 .dd_step {zelligar} {140} {140} {140} {7M - 7.9M} {7000000} {7900000} {4};
 .dd_step {zelligar} {145} {145} {145} {8.2M - 8.4M} {8199999} {8400000} {4};
@@ -894,9 +896,86 @@
     #if {"$dungeonInfo[%1][note]" != ""} {
         #echo {  <ceb>note  <def>$dungeonInfo[%1][note]<088>};
     };
+    #local ddHeadKey {$dungeonInfo[%1][key]};
+    #if {"$ddAreaKey[$ddHeadKey]" != ""} {
+        #echo {  <ceb>area  <def>directions, mobs, coins and notes: <fff>adata $ddAreaKey[$ddHeadKey]<088>};
+    };
     .dd_rule;
 } {2};
 
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -------------------------- Link with adata ------------------------------;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- The adata key of each dungeon here. A new dungeon gets a line too, so both cards point at each other.;
+#var {ddAreaKey}
+{
+    {aegis}{aegisglobal}
+    {alphabet}{alphabetland}
+    {android}{androidshowroom}
+    {banshee}{bansheeslair}
+    {carebears}{carebears}
+    {carnegie}{carnegiehall20}
+    {zodiacs}{celestialzodiacs}
+    {chess}{chessboard}
+    {deathtaco}{deathtaco}
+    {halo}{halo}
+    {hotel}{hoteltransylvania}
+    {kayos}{kayoswars}
+    {mahjongg}{mahjongg}
+    {plinths}{marbleplinths}
+    {puppymill}{puppymill}
+    {sectionz}{sectionz}
+    {smurfland}{smurfland}
+    {terras}{terrasterrifictreehouse}
+    {zelligar}{zelligarscastle}
+    {bombfreaks}{bombfreaksabbey}
+    {fachan}{fachanvillage}
+    {rimalkins}{rimalkincave20}
+    {icepeople}{landoftheicepeople}
+    {knightarena}{orderofthelostknightsknighttrainingarena}
+    {treeoflife}{treeoflife20}
+    {summerset}{summersetwarrens20}
+    {anchorman}{anchorman}
+};
+
+#NOP -- .dd_link <adata area key>: the ddata row on an area card. Shows the class at the scaler you are set to.;
+#alias .dd_link {
+    #var ddLinkKey {};
+    #foreach {*ddAreaKey[]} {ddK} {
+        #if {"$ddAreaKey[$ddK]" == "%1"} {#var ddLinkKey {$ddK}};
+    };
+    #if {"$ddLinkKey" == ""} {
+        #return;
+    };
+    #var ddIx 0;
+    #loop 1 &dungeonInfo[] {ddI} {
+        #if {"$dungeonInfo[$ddI][key]" == "$ddLinkKey"} {#var ddIx {$ddI}};
+    };
+    #if {!$ddIx} {
+        #return;
+    };
+    #if {!$dungeonInfo[$ddIx][scaling]} {
+        .ad_row {ddata} {The scaler does not change the mobs here, see ddata $ddLinkKey};
+        #return;
+    };
+    #var ddMine 0;
+    #if {&{currentScaler} && "$currentScaler" == "{[0-9]+}"} {
+        #var ddMine {$currentScaler};
+    };
+    #var ddBest 0;
+    #loop 1 &dungeonScaler[] {ddJ} {
+        #if {"$dungeonScaler[$ddJ][key]" == "$ddLinkKey" && "$dungeonScaler[$ddJ][cls]" != ""} {
+            #if {$dungeonScaler[$ddJ][scn] <= $ddMine} {#var ddBest {$ddJ}};
+        };
+    };
+    #if {$ddBest} {
+        .ad_row {ddata} {You are set to scaler $ddMine: mobs about $dungeonScaler[$ddBest][cls] (from scaler $dungeonScaler[$ddBest][sc]). Every scaler: ddata $ddLinkKey};
+    } {
+        .ad_row {ddata} {The mobs scale, see ddata $ddLinkKey for the class at each scaler};
+    };
+} {2};
 
 #NOP ---------------------------------------------------------------------------;
 #NOP -------------------------- Reports -------------------------------------;
@@ -940,6 +1019,7 @@
     .dd_help_row {ddata town <town>} {areas that run out of that town};
     .dd_help_row {ddata jumps [dungeon]} {scalers where class at least doubles};
     .dd_help_row {ddata fixed} {areas the scaler does nothing to};
+    .dd_help_row {ddata bonus} {scalers where kills paid bonus eternal gxp};
     .dd_rule;
     .dd_help_row {dungeon} {matches key or name, so hotel and transylvania both work};
     .dd_help_row {size} {takes 5m 5.2m 620k or a bare 5200000};
@@ -992,6 +1072,7 @@
             } {
                 #echo {  <ceb>fixed <088>$dungeonInfo[$ddIx][fixed]};
             };
+            .dd_bonus_for {$dungeonInfo[$ddIx][key]};
             .dd_rule;
         };
     };
@@ -1241,6 +1322,85 @@
 
 
 #NOP ---------------------------------------------------------------------------;
+#NOP --------------------- Bonus eternal gxp by scaler -----------------------;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- A kill sometimes pays 100 eternal gxp on top of what that mob normally pays. One row per dungeon and scaler;
+#NOP -- that was counted: usual gxp of a kill, kills counted, kills that paid the bonus. A ? means it can't be told apart.;
+#NOP -- A scaler without a row was never counted, which says nothing about its bonus.;
+#list ddBonus create {};
+#list ddBonus clear;
+#alias .dd_bonus {
+    #list ddBonus add {{{key}{%1}{sc}{%2}{usual}{%3}{kills}{%4}{paid}{%5}}};
+} {2};
+
+.dd_bonus {aegis} {150} {50 to 75} {221} {19};
+.dd_bonus {alphabet} {150} {3 to 4} {26} {0};
+.dd_bonus {anchorman} {150} {3 to 4} {9} {9};
+.dd_bonus {android} {150} {4 to 21} {15} {0};
+.dd_bonus {banshee} {150} {18 to 27} {32} {6};
+.dd_bonus {carnegie} {150} {0 to 2} {52} {0};
+.dd_bonus {deathtaco} {91} {3 to 5} {32} {0};
+.dd_bonus {halo} {150} {15 to 17} {19} {0};
+.dd_bonus {mahjongg} {150} {61 to 70} {365} {99};
+.dd_bonus {sectionz} {71} {2 to 4} {973} {43};
+.dd_bonus {sectionz} {150} {41 to 47} {960} {112};
+.dd_bonus {zodiacs} {71} {3 to 5} {14473} {507};
+.dd_bonus {zodiacs} {150} {197 to 318} {146} {?};
+
+#NOP -- .dd_bonus_text <row number>: leaves what that row says about the bonus in ddBonusText.;
+#alias .dd_bonus_text {
+    #if {"$ddBonus[%1][paid]" == "{\?}"} {
+        #var ddBonusText {can't tell, every kill pays a lot};
+        #return;
+    };
+    #if {$ddBonus[%1][paid] == 0} {
+        #var ddBonusText {none seen in $ddBonus[%1][kills] kills};
+        #return;
+    };
+    #if {$ddBonus[%1][paid] == $ddBonus[%1][kills]} {
+        #var ddBonusText {yes, +100 on all $ddBonus[%1][kills] kills};
+        #return;
+    };
+    #math ddBonusIn {($ddBonus[%1][kills] + $ddBonus[%1][paid] / 2) / $ddBonus[%1][paid]};
+    #var ddBonusText {yes, +100 on $ddBonus[%1][paid] of $ddBonus[%1][kills] kills (about 1 in $ddBonusIn)};
+} {2};
+
+#NOP -- .dd_bonus_for <dungeon key>: the bonus lines on one dungeon's card.;
+#alias .dd_bonus_for {
+    #local ddBShown 0;
+    #local ddB 0;
+    #loop 1 &ddBonus[] {ddB} {
+        #if {"$ddBonus[$ddB][key]" == "%1"} {
+            #if {!$ddBShown} {
+                #local ddBShown 1;
+                .dd_rule;
+                #echo {  <ceb>bonus eternal gxp<088>};
+            };
+            .dd_bonus_text {$ddB};
+            #format {ddLine} {  <ceb>%+7s <ccc>:  <def>%s, a normal kill pays %s<088>} {$ddBonus[$ddB][sc]} {$ddBonusText} {$ddBonus[$ddB][usual]};
+            #echo {$ddLine};
+        };
+    };
+} {2};
+
+#NOP -- ddata bonus: every dungeon and scaler that was counted.;
+#alias .dd_bonus_list {
+    .dd_title {BONUS ETERNAL GXP} {by dungeon and scaler};
+    #format {ddLine} {  <cff>%-20s <ceb>%+6s  <fff>%-12s <def>%s<088>} {Dungeon} {Scaler} {Normal kill} {Bonus};
+    #echo {$ddLine};
+    #local ddB 0;
+    #loop 1 &ddBonus[] {ddB} {
+        .dd_key_name {$ddBonus[$ddB][key]};
+        .dd_bonus_text {$ddB};
+        #format {ddLine} {  <cff>%-20s <ceb>%+6s  <fff>%-12s <def>%s<088>} {$ddName} {$ddBonus[$ddB][sc]} {$ddBonus[$ddB][usual]} {$ddBonusText};
+        #echo {$ddLine};
+    };
+    .dd_rule;
+    #echo {  <cfc>A scaler that isn't listed was never counted. Mobs: <fff>adata bonus<cfc>, one dungeon: <fff>ddata <dungeon><088>};
+} {2};
+
+#NOP ---------------------------------------------------------------------------;
 #NOP -------------------------- Entry point ---------------------------------;
 #NOP ---------------------------------------------------------------------------;
 
@@ -1254,8 +1414,12 @@
         #if {"$ddArg1" == "help"} {
             .dd_help;
         } {
-            #if {"$ddArg1" == "fixed"} {
-                .dd_fixed;
+            #if {"$ddArg1" == "fixed" || "$ddArg1" == "bonus"} {
+                #if {"$ddArg1" == "bonus"} {
+                    .dd_bonus_list;
+                } {
+                    .dd_fixed;
+                };
             } {
                 #if {"$ddArg1" == "jumps"} {
                     .dd_jumps {$ddArg2};

@@ -16,12 +16,18 @@
     #TICKER {heartbeat} {
 		#if !$idle_flag {
 			_player_miphp;
-			_player_heartbeat;
-			_guild_heartbeat;
-			_common_heartbeat;
+			#NOP -- In the middle of a swim the game refuses every command, so these wait until you are out of the water.;
+			#NOP -- Asleep it does the same (bot_asleep in modules/map/maphelper.tin).;
+			#if {!@ride_busy{} && "$bot_asleep" != "1"} {
+				_player_heartbeat;
+				_guild_heartbeat;
+				_common_heartbeat;
+			};
 			_update_corpse_string;
 			_update_fight_status;
-			_strategy_heartbeat;
+			#if {!@ride_busy{} && "$bot_asleep" != "1"} {
+				_strategy_heartbeat;
+			};
 			#if {$eternal} {_update_eternal_status};
 			#if {$guild_miphp} {_guild_miphp};
 		};
@@ -43,14 +49,22 @@
     #if !$cmbt[affects][tactician] {#replace tmpProfString {TAC } {}};
 };
 
+#NOP -- @roundTotal{}: the fight's round counting rounds from before the mob broke off and came back (modules/mip/stats.tin);
+#function {roundTotal} {
+    #if {&mip[total_round] && "$round_carry[name]" == "$enemy[name]"} {
+        #return $mip[total_round];
+    };
+    #return $mip[round];
+};
+
 #alias {_update_fight_status} {
 	#var mob_string[name] $enemy[name];
-	#var mob_string[round] $mip[round];
+	#var mob_string[round] @roundTotal{};
 	#var mob_string[affects] {};
 	#if {"$mob[enrage]" == "1"} {#cat mob_string[affects] {Enraged}};
 	#if {"$mob[noxious-cloud]" == "1"} {#cat mob_string[affects] {Nox. Cloud}};
 	#if {"$incombat" == "1"} {
-		#var fight_string <ffb>Round $mip[round] vs. $enemy[name]<088>;
+		#var fight_string <ffb>Round @roundTotal{} vs. $enemy[name]<088>;
 	} {
 		#var fight_string <dfc> === NOT IN COMBAT === <edb>(Last: $enemy[last][name])<088>;
 	};	

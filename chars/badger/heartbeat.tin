@@ -204,8 +204,7 @@
 };
 
 #NOP -- SP shelter (on by default). When SPs drop under sp_danger in a fight the heals go in this order:;
-#NOP -- mystic immersion (the guild heartbeat casts it), your own hmheal, your own eternal (heal,;
-#NOP -- then other 3kdb players in sp_heal_friends via the jc (hmheal) and acp ((heal) souls.;
+#NOP -- mystic immersion (the guild heartbeat casts it), your own hmheal, then your own eternal (heal.;
 #NOP -- With nothing left, cast secure shelter, even mid fight, and stay in until SPs are full.;
 #NOP -- The sat shelter (shelter on) and this one share one shelter, it is left once both are done.;
 #NOP -- percent of max SP to reach before leaving;
@@ -216,21 +215,10 @@
 #var shelter_sat_stuck 0;
 #NOP -- secure shelter costs 150 SP, under this many it isn't tried;
 #var sp_shelter_min 300;
-#NOP -- under this many SP, stop waiting on other players and go to the shelter while it can still be cast;
-#var sp_shelter_urgent 1500;
 #NOP -- seconds to wait for a heal to land before trying the next one;
 #var sp_heal_wait_own 6;
-#var sp_heal_wait_friend 10;
-#NOP -- seconds before asking the same player again, after a heal or after nothing came (their heal is used up, or they are offline), both an hour;
-#var sp_heal_again_ok 3600;
-#var sp_heal_again_fail 3600;
-#NOP -- most players asked in one low SP spell before going to the shelter, offline ones never answer;
-#var sp_heal_friend_max 4;
-#var sp_heal_asks 0;
 #var sp_heal[type] {};
 #var sp_heal[until] 0;
-#var sp_heal[key] {};
-#var sp_heal_next {};
 #var shelter_want[sat] 0;
 #var shelter_want[sp] 0;
 #var shelter_reason[sat] 0;
@@ -269,34 +257,6 @@
     };
 };
 
-#NOP -- healfriends lists who gets asked, healfriends add <name> or healfriends del <name> changes it;
-#alias {healfriends}
-{
-    #format {sphf_name} {%l} {%2};
-    #switch {"%1"}
-    {
-        #case {"add"}
-        {
-            #if {"$sphf_name" == ""}
-            {
-                #echo {healfriends add <name>};
-                #return;
-            };
-            #var sp_heal_friends[$sphf_name] 1;
-        };
-        #case {"del"}
-        {
-            #unvar sp_heal_friends[$sphf_name];
-        };
-    };
-    #var sphf_list {};
-    #foreach {*sp_heal_friends[]} {sphf_name}
-    {
-        #var sphf_list {$sphf_list $sphf_name};
-    };
-    #echo {<ffa>Heal friends:<088>$sphf_list};
-};
-
 #NOP -- Is a heal we tried still on its way. Sets sp_heal_busy, and once it's over marks how it went;
 #alias {_sp_heal_pending}
 {
@@ -308,10 +268,6 @@
     #format {sp_heal_now} {%T};
     #if {$my[sp][current] >= $sp_danger}
     {
-        #if {"$sp_heal[type]" == "friend"}
-        {
-            #math {sp_heal_next[$sp_heal[key]]} {$sp_heal_now + $sp_heal_again_ok};
-        };
         #var sp_heal[type] {};
         #return;
     };
@@ -334,75 +290,15 @@
             #var my[eternal][heal] 0;
             _check_eternal_powers;
         };
-        #case {"friend"}
-        {
-            #math {sp_heal_next[$sp_heal[key]]} {$sp_heal_now + $sp_heal_again_fail};
-        };
     };
     #var sp_heal[type] {};
 };
-
-#NOP -- the heal friend isn't online: give up on that ask now instead of waiting sp_heal_wait_friend;
-#action {^Perform {jc|acp} at whom?$} {
-    #if {"$sp_heal[type]" == "friend"} {
-        #format {sp_heal[until]} {%T};
-    };
-} {5};
 
 #alias {_sp_heal_start}
 {
     #format {sp_heal_now} {%T};
     #var sp_heal[type] {%1};
-    #var sp_heal[key] {%2};
-    #math {sp_heal[until]} {$sp_heal_now + %3};
-};
-
-#NOP -- Ask the next heal friend who hasn't been asked lately. Sets sp_heal_asked to 1 if someone was asked;
-#alias {_sp_heal_ask_friend}
-{
-    #var sp_heal_asked 0;
-    #if {$sp_heal_asks >= $sp_heal_friend_max}
-    {
-        #return;
-    };
-    #format {sp_heal_now} {%T};
-    #foreach {*sp_heal_friends[]} {sphf_name}
-    {
-        #if {$sp_heal_asked || "$sphf_name" == "$user"}
-        {
-            #continue;
-        };
-        #foreach {hm;eternal} {sphf_type}
-        {
-            #if {$sp_heal_asked}
-            {
-                #continue;
-            };
-            #var sphf_key {${sphf_name}_$sphf_type};
-            #var sphf_next 0;
-            #if {&sp_heal_next[$sphf_key]}
-            {
-                #var sphf_next $sp_heal_next[$sphf_key];
-            };
-            #if {$sp_heal_now < $sphf_next}
-            {
-                #continue;
-            };
-            #var sp_heal_asked 1;
-            #math {sp_heal_asks} {$sp_heal_asks + 1};
-            #if {"$sphf_type" == "hm"}
-            {
-                #echo {<ffa>SP low, nothing of mine left to heal it, asking $sphf_name for a hmheal.<088>};
-                jc $sphf_name;
-            };
-            #else
-            {
-                #echo {<ffa>SP low, nothing of mine left to heal it, asking $sphf_name for an eternal heal.<088>};
-                acp $sphf_name;
-            };
-            _sp_heal_start {friend} {$sphf_key} {$sp_heal_wait_friend};
-        };
-    };
+    #math {sp_heal[until]} {$sp_heal_now + %2};
 };
 
 #NOP -- Sets shelter_want[sp] when SPs are low and every heal is used up or already being tried;
@@ -419,7 +315,7 @@
         #return;
     };
     _sp_heal_pending;
-    #NOP -- out of combat SPs just regen (the bot pauses for it), so no heals, friend asks, golem or shelter;
+    #NOP -- out of combat SPs just regen (the bot pauses for it), so no heals, golem or shelter;
     #if {"$incombat" != "1"}
     {
         #return;
@@ -427,18 +323,7 @@
     #if {$my[sp][current] >= $sp_danger}
     {
         #var sp_shelter_noted 0;
-        #var sp_heal_asks 0;
         #return;
-    };
-    #NOP -- SPs going fast: don't wait on other players any longer;
-    #var sp_urgent 0;
-    #if {$my[sp][current] < $sp_shelter_urgent}
-    {
-        #var sp_urgent 1;
-    };
-    #if {$sp_urgent && "$sp_heal[type]" == "friend"}
-    {
-        #var sp_heal_busy 0;
     };
     #if {"$my[immersion][active]" == "1" || $sp_heal_busy}
     {
@@ -454,23 +339,14 @@
     {
         #echo {<ffa>SP low and no immersions left, using hmheal.<088>};
         hmheal;
-        _sp_heal_start {hm} {} {$sp_heal_wait_own};
+        _sp_heal_start {hm} {$sp_heal_wait_own};
         #return;
     };
     #if {$my[eternal][heal]}
     {
         #echo {<ffa>SP low and no immersions left, using eternal heal.<088>};
         (heal $user;
-        _sp_heal_start {eternal} {} {$sp_heal_wait_own};
-        #return;
-    };
-    #var sp_heal_asked 0;
-    #if {!$sp_urgent}
-    {
-        _sp_heal_ask_friend;
-    };
-    #if {$sp_heal_asked}
-    {
+        _sp_heal_start {eternal} {$sp_heal_wait_own};
         #return;
     };
     #NOP -- last thing before the shelter: the golem tanks, so the prots stop being hit and SPs come back;
@@ -639,52 +515,101 @@
     };
 };
 
-#NOP -- Sets shelter_want[sat] and shelter_want[sp] for this heartbeat;
-#NOP -- Sat order: explosive release while it has charges, then a corpse (spell tap on corpse and corpse blast,;
-#NOP -- like the guild heartbeat does over 89), then the shelter. The shelter still goes when there's no corpse,;
-#NOP -- a corpse didn't bring sat down within sat_corpse_wait seconds, or sat reaches sat_corpse_max;
-#var sat_corpse_wait 30;
-#var sat_corpse_max 95;
-#var sat_corpse[at] 0;
-#var sat_corpse[sat] 0;
+#NOP -- Sets shelter_want[sat] and shelter_want[sp] for this heartbeat.;
+#NOP -- Sat order: explosive release while it has charges, then stored corpses, then the shelter.;
+#NOP -- Every corpse is spell tapped at the kill before it is stored, so a stored one is only good for corpse blast, which lowers sat.;
+#NOP -- Once sat reaches the shelter point a burst starts: one corpse is blasted at a time.;
+#NOP -- The next one goes once the prompt shows what the last did, until sat is down to sat_corpse_target.;
+#NOP -- Nothing shows a stored corpse's size, so the burst goes by how far sat really drops.;
+#NOP -- A big corpse simply needs fewer blasts than a small one.;
+#NOP -- The shelter goes only when there's no corpse left or sat still reaches sat_corpse_max.;
+#NOP -- Explosive release charges that come back during a burst are saved, the burst still finishes with corpses.;
+#var sat_corpse_target 50;
+#var sat_corpse_max 99;
+#NOP -- Seconds after a cast for the prompt to show the new sat before the next corpse is used;
+#var sat_corpse_wait 4;
+#var sat_burst {{on}{0}{at}{0}{from}{0}{before}{0}{n}{0}};
 #alias {_shelter_check_want}
 {
     #var shelter_want[sat] 0;
-    #if {"$secure_shelter_switch" == "1" && $my[gp1][current] > 78 && "$my[super][current]" == "0"}
+    #format {sat_corpse_n} {%d} {$corpses[total]};
+    #if {"$sat_burst[on]" == "1"}
     {
-        #format {sat_corpse_now} {%T};
-        #math {sat_corpse_age} {$sat_corpse_now - $sat_corpse[at]};
+        _sat_burst_tick;
+    };
+    #elseif {"$secure_shelter_switch" == "1" && $my[gp1][current] > 78 && "$my[super][current]" == "0"}
+    {
         #NOP -- unset corpses[total] (corpse manager not loaded) counts as none;
-        #format {sat_corpse_n} {%d} {$corpses[total]};
-        #NOP -- 10 seconds after a corpse sat should be lower than when it was used, or the corpse didn't work;
-        #var sat_corpse_failed 0;
-        #if {$sat_corpse_age >= 10 && $sat_corpse_age < $sat_corpse_wait && $my[gp1][current] >= $sat_corpse[sat]}
-        {
-            #var sat_corpse_failed 1;
-        };
-        #if {$my[gp1][current] >= $sat_corpse_max}
+        #if {$my[gp1][current] >= $sat_corpse_max || $sat_corpse_n == 0}
         {
             #var shelter_want[sat] 1;
         };
-        #elseif {"$corpse_toggle" == "0" || $sat_corpse_age < 10}
+        #elseif {"$corpse_toggle" != "0"}
         {
-            #NOP -- a corpse is being used or was just used, see if it lowers sat first;
+            #var sat_burst[on] 1;
+            #var sat_burst[from] $my[gp1][current];
+            #var sat_burst[n] 0;
+            #echo {<ffa>Sat $my[gp1][current]: no explosive release left, blasting corpses down to $sat_corpse_target ($sat_corpse_n stored) before any shelter.<088>};
+            _sat_burst_blast;
         };
-        #elseif {$sat_corpse_n > 0 && !$sat_corpse_failed}
-        {
-            #var sat_corpse[at] $sat_corpse_now;
-            #var sat_corpse[sat] $my[gp1][current];
-            #echo {<ffa>Sat $my[gp1][current]: no explosive release left, using a corpse before the shelter.<088>};
-            #var corpse_toggle 0;
-            corpse_select;
-            #delay {sat_corpse_use} {cast spell tap on corpse;cast corpse blast;slab all;wrap all;#var corpse_toggle 1;i} {4};
-        };
-        #elseif {$sat_corpse_n == 0 || $sat_corpse_failed}
+    };
+    _sp_shelter_check;
+};
+
+#NOP -- One corpse out of storage and blasted, the cast goes once it is on the ground;
+#alias {_sat_burst_blast}
+{
+    #format {sat_burst[at]} {%T};
+    #var sat_burst[before] $my[gp1][current];
+    #math sat_burst[n] {$sat_burst[n] + 1};
+    #var corpse_toggle 0;
+    corpse_select;
+    #delay {sat_corpse_use} {cast corpse blast;slab all;wrap all;#var corpse_toggle 1;i} {4};
+};
+
+#NOP -- Each heartbeat of a burst: wait for the cast and the prompt after it, then blast again or stop;
+#alias {_sat_burst_tick}
+{
+    #if {"$corpse_toggle" == "0"}
+    {
+        #return;
+    };
+    #format {sat_burst_now} {%T};
+    #math {sat_burst_age} {$sat_burst_now - $sat_burst[at]};
+    #if {$sat_burst_age < 4 + $sat_corpse_wait}
+    {
+        #return;
+    };
+    #var sat_burst_stop {};
+    #if {"$secure_shelter_switch" != "1"}
+    {
+        #var sat_burst_stop {shelter switched off};
+    };
+    #elseif {$my[gp1][current] <= $sat_corpse_target}
+    {
+        #var sat_burst_stop {down to target};
+    };
+
+    #elseif {$my[gp1][current] >= $sat_corpse_max}
+    {
+        #var sat_burst_stop {still rising, sheltering};
+        #var shelter_want[sat] 1;
+    };
+    #elseif {$sat_corpse_n == 0}
+    {
+        #var sat_burst_stop {no corpse left};
+        #if {$my[gp1][current] > 78}
         {
             #var shelter_want[sat] 1;
         };
     };
-    _sp_shelter_check;
+    #if {"$sat_burst_stop" != ""}
+    {
+        #var sat_burst[on] 0;
+        #echo {<ffa>Sat $sat_burst[from] -> $my[gp1][current] with $sat_burst[n] corpses ($sat_burst_stop, $sat_corpse_n left).<088>};
+        #return;
+    };
+    _sat_burst_blast;
 };
 
 #NOP -- Cast secure shelter for whatever shelter_want asks for;
@@ -1071,6 +996,11 @@
     {
         #var bbox[hold] {gypsyid is running};
     };
+    #NOP -- Items are in the Durantalist cache (duracache.tin), no trip until they are back;
+    #elseif {&{dc} && "$dc[state]" != ""}
+    {
+        #var bbox[hold] {with items in the Durantalist cache};
+    };
     #elseif {"$bbox[vnum]" == "54572" || "$bbox[vnum]" == "56138" || ("$zodiac_portalVnum" != "" && "$zodiac_portalVnum" != "0" && "$bbox[vnum]" == "$zodiac_portalVnum") || ("$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$bbox[vnum]" == "$zodiac_riftVnum")}
     {
         #var bbox[hold] {at a zodiac portal or rift};
@@ -1088,7 +1018,115 @@
     {
         #var bbox[hold] {in a centipede bot};
     };
+    #NOP -- During the Serinth bots a trip only starts in a Serinth town, where the walk out and back is easy (see @bbox_serinth_town);
+    #elseif {@bbox_serinth_bot{} && !@bbox_serinth_town{}}
+    {
+        #var bbox[hold] {the $bot[alias] bot is away from a Serinth town};
+    };
+    #NOP -- The Serinth bots mark the parts you can't walk out of (Sopem, the tower past the energy field);
+    #elseif {("$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2") && "$s2_notrip" == "1"}
+    {
+        #var bbox[hold] {in a part of Serinth you can't walk out of};
+    };
+    #NOP -- On a ride (ferry, shuttle, boat) or in a bot room marked as no way out, see @bot_notrip in common/bot/bot_logic.tin;
+    #elseif {@bot_notrip{}}
+    {
+        #var bbox[hold] {on a ride or where the bot can't be left};
+    };
 };
+
+#NOP -- @bbox_serinth_user_paused{}: 1 when you paused the Lucanus or Serinth 2.0 bot yourself (.pause), not one of its own holds;
+#function {bbox_serinth_user_paused} {
+    #var result 0;
+    #if {"$bot[alias]" == "lucanus" && "$lucb[upause]" == "1" && "$bot[autopause]" != "1"} {
+        #var result 1;
+    };
+    #if {"$bot[alias]" == "serinth2" && "$bot[paused]" == "1" && "$bot[autopause]" != "1"} {
+        #var result 1;
+    };
+    #NOP -- Walking back after a Byrontic throw: the walk back starts the bot again, not the regen;
+    #if {"$bot[alias]" == "lucanus" && "$lucb[state]" == "fling"} {
+        #var result 1;
+    };
+    #if {"$bot[alias]" == "serinth2" && ("$s2_fling_on" == "1" || "$s2_fling_wait" == "1")} {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_serinth_fling{}: 1 while a Serinth bot walks back after a Byrontic throw;
+#function {bbox_serinth_fling} {
+    #var result 0;
+    #if {"$bot[alias]" == "lucanus" && "$lucb[state]" == "fling"} {
+        #var result 1;
+    };
+    #if {"$bot[alias]" == "serinth2" && ("$s2_fling_on" == "1" || "$s2_fling_wait" == "1")} {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_big_serinth{}: 1 while the Lucanus or Serinth 2.0 bot runs. Polymorph and the MC rest treat them alike (trips: @bbox_serinth_bot);
+#function {bbox_big_serinth}
+{
+    #var result 0;
+    #regex {$bot[alias]} {^{lucanus|serinth2}$}
+    {
+        #var result 1;
+    };
+};
+
+
+#NOP -- @bbox_serinth_bot{}: 1 while the Lucanus, Serinth 1.0 or Serinth 2.0 bot runs. Their trips wait for a Serinth town;
+#function {bbox_serinth_bot}
+{
+    #var result 0;
+    #regex {$bot[alias]} {^{lucanus|serinth|serinth2}$}
+    {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_serinth_town{}: 1 in the streets of a Serinth town (Keyloncia, Raric, Zolifo, Porih, Razorin, and Pieb, Flinia, Waff and Vitaca in 1.0).;
+#NOP -- Castles, alleys, towers and the shops' back rooms don't count, only the open town rooms named here.;
+#function {bbox_serinth_town}
+{
+    #var result 0;
+    #map get roomarea bbox_town_area;
+    #if {"$bbox_town_area" != "Serinth" && "$bbox_town_area" != "Serinth: The 2nd Dimension"}
+    {
+        #return 0;
+    };
+    #map get roomname bbox_town_name;
+    #regex {$bbox_town_name} {^{Law street|Intersection of Law street|T-intersection of Law street|City of Raric|North gate of Raric|Road of Raric intersection|City of Zolifo|Zolifo road|Town of Porih|Porih road|Village of Razorin|Pieb Square|Gates of Pieb|Road of Flinia|West gate of Flinia|Town center|Vitaca village}{| \(.*\)}$}
+    {
+        #var result 1;
+    };
+};
+
+#NOP -- .bbox_town_step: run before each bot step (bot_step_hook, duracache.tin). A Serinth bot walks through a town faster;
+#NOP -- than the heartbeat, so a trip held for a town is started here, as the bot stands in a town room.;
+#alias {.bbox_town_step}
+{
+    #if {"$bbox[state]" != "idle" || "$bbox[noted]" == ""}
+    {
+        #return;
+    };
+    #if {!@bbox_serinth_bot{} || !@bbox_serinth_town{}}
+    {
+        #return;
+    };
+    .bbox_tick;
+};
+
+#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the Serinth ones and every Zodiac bot;
+#function {bbox_no_morgue}
+{
+    #var result @bbox_serinth_bot{};
+    #regex {$bot[alias]} {^czodiacs}
+    {
+        #var result 1;
+    };
+};
+
 
 #NOP -- @bbox_pedes{}: 1 while a centipede bot runs (pedes, big_pedes, swarms). Their mobs leave or come in all at once;
 #function {bbox_pedes}
@@ -1145,8 +1183,9 @@
     };
 };
 
-#NOP -- .bbox_now <kind>: magebox (box) and banknow (bank) in aliases.tin. The aboxon/aboxoff switch;
-#NOP -- doesn't matter. With a bot running, paused or not, it is the bot trip: pause, go, back, resume.;
+#NOP -- .bbox_now <kind>: the trip started by hand (magebox, banknow, shopnow, morguenow, ident bags and ident sell).;
+#NOP -- The aboxon/aboxoff switch doesn't matter for it.;
+#NOP -- With a bot running, paused or not, it is the bot trip: pause, go, back, resume.;
 #NOP -- Without one it walks there, does it and stays;
 #alias {.bbox_now}
 {
@@ -1159,7 +1198,12 @@
     #var bbox[kind] {%1};
     #var bbox[why] {};
     .bbox_hold_check;
-    #if {"$bbox[hold]" != ""}
+    #NOP -- The Serinth bots never go to the morgue, in a town or not;
+    #if {"%1" == "morgue" && @bbox_serinth_bot{}}
+    {
+        #var bbox[why] {no morgue during the $bot[alias] bot. Type morguenow again once it is over, or your next bot goes when the coffin is full};
+    };
+    #elseif {"$bbox[hold]" != ""}
     {
         #var bbox[why] {$bbox[hold], try again once that's over};
     };
@@ -1190,8 +1234,9 @@
 };
 
 #NOP -- The trip goes back to the map's room, so the map has to be in the room you're really in before it leaves.;
-#NOP -- If it isn't, the map most likely missed the bot's last move. A neighbour of the map's room that matches;
-#NOP -- the room line is used, and when that exit is the bot's next step, the step moves on too.;
+#NOP -- If it isn't, the map most likely missed the bot's last move.;
+#NOP -- A neighbour of the map's room that matches the room line is used instead.;
+#NOP -- When that exit is the bot's next step, the step moves on too.;
 #NOP -- With no single match, findhere places the map and the find_map state waits for it;
 #alias {.bbox_map_check}
 {
@@ -1218,8 +1263,22 @@
         {
             #math bbox[bot_step] {$bbox[bot_step] + 1};
             #var bot[step] $bbox[bot_step];
+            .bbox_echo {the map was a room behind, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
+            #return;
         };
-        .bbox_echo {the map was a room behind, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
+        #NOP -- A move that failed in the game (a slip or a fall) still moved the map, so the map is a room ahead.;
+        #NOP -- Going back the way the bot's last step came puts the step back too, so it is sent again on resume.;
+        #NOP -- That is only right when you still stand in the room that step was sent from (bot[from_vnum], set in common/bot/generic.tin).;
+        #NOP -- Two equal moves in a row look the same otherwise, and a step that did land was sent twice.;
+        #math bbox_mc_prev {$bbox[bot_step] - 1};
+        #if {$bbox_mc_prev > 0 && "$bot[from_step]" == "$bbox_mc_prev" && "$bot[from_vnum]" == "$bbox_mc_exits[$bbox_mc_found]" && "@oppositeDir{$bot[steps][$bbox_mc_prev]}" == "$bbox_mc_found"}
+        {
+            #var bbox[bot_step] $bbox_mc_prev;
+            #var bot[step] $bbox[bot_step];
+            .bbox_echo {the map was a room ahead, moved it back $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
+            #return;
+        };
+        .bbox_echo {the map was off by a room, moved it $bbox_mc_found to room $bbox_mc_exits[$bbox_mc_found].};
         #return;
     };
     #var bbox[map_ok] 0;
@@ -1233,6 +1292,25 @@
 #NOP -- arrival. They stop when gid[state] is idle, so it says magebox (or bank) for the whole trip;
 #alias {.bbox_go}
 {
+    #NOP -- During the Serinth bots no morgue trip goes at all, and the others only from a Serinth town;
+    #if {@bbox_serinth_bot{} && "$bbox[kind]" == "morgue"}
+    {
+        .bbox_abort {no morgue during the $bot[alias] bot};
+        #if {"$bot[active]" == "1"}
+        {
+            ..;
+        };
+        #return;
+    };
+    #if {@bbox_serinth_bot{} && !@bbox_serinth_town{}}
+    {
+        .bbox_abort {the $bot[alias] bot is away from a Serinth town, trips only go from one};
+        #if {"$bot[active]" == "1"}
+        {
+            ..;
+        };
+        #return;
+    };
     #var bbox[state] to_box;
     #map get roomvnum bbox[back];
     #if {"$bbox[kind]" == "bank"}
@@ -1382,7 +1460,20 @@
     #var bbox_rl_exits {@swalk_exits{$bbox_rl_name}};
     #if {"$bbox_rl_exits" != ""}
     {
-        #if {"@swalk_exits{$room_short}" == "$bbox_rl_exits"}
+        #var bbox_rl_got {@swalk_exits{$room_short}};
+        #if {"$bbox_rl_got" == "$bbox_rl_exits"}
+        {
+            #return 1;
+        };
+        #NOP -- An exit that opened since the room was mapped (a hidden door) is in the room's exits but not in its name.;
+        #map get roomexits bbox_rl_table {%1};
+        #var bbox_rl_list {};
+        #foreach {*bbox_rl_table[]} {bbox_rl_one}
+        {
+            #var bbox_rl_list {$bbox_rl_list,$bbox_rl_one};
+        };
+        #regex {$bbox_rl_list} {^,%*$} {#var bbox_rl_list {(&1)}};
+        #if {"$bbox_rl_got" == "@swalk_exits{$bbox_rl_list}"}
         {
             #return 1;
         };
@@ -1872,7 +1963,7 @@
             #var bbox[want_why] {$mshop[why]};
             #var bbox[want_where] {the mage shop};
         };
-        #elseif {"$bmorgue_on" == "1"}
+        #elseif {"$bmorgue_on" == "1" && !@bbox_no_morgue{}}
         {
             .bmorg_full;
             #NOP -- not while the wait after a busy morgue floor is on (morgue.tin);
@@ -1911,10 +2002,18 @@
             {
                 #var bbox[noted] {$bbox[want]};
                 #var bbox[kind] $bbox[want];
-                .bbox_echo {$bbox[want_why] but $bbox[hold], going to $bbox[want_where] once that's over.};
+                #if {@bbox_serinth_bot{}}
+                {
+                    #NOP -- The trip starts the next time the walk is in a Serinth town;
+                    .bbox_echo {$bbox[want_why], but $bbox[hold]. Going to $bbox[want_where] the next time the walk is in a town.};
+                };
+                #else
+                {
+                    .bbox_echo {$bbox[want_why] but $bbox[hold], going to $bbox[want_where] once that's over.};
+                };
                 #var bbox[kind] box;
             };
-            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1"}
+            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1" && !@bbox_no_morgue{}}
             {
                 .bmorg_full;
                 #if {$bmorg[full] && @bmorg_ready{}}
@@ -1945,7 +2044,15 @@
     #if {$bbox[manual]}
     {
         #NOP -- magebox without a bot: the walk and the box passes run on their own, only watch for a stop;
-        #if {"$gid[state]" == "idle"}
+        #NOP -- A shop run is ident's own walk, so it is over when ident is idle;
+        #if {"$bbox[state]" == "shop"}
+        {
+            #if {"$bid[state]" == "idle"}
+            {
+                .bbox_abort {the shop run stopped};
+            };
+        };
+        #elseif {"$gid[state]" == "idle"}
         {
             .bbox_abort {the walk stopped};
         };
@@ -2125,7 +2232,7 @@
                 #var go_back $bbox[back];
                 go_back;
             };
-            #elseif {"$swalk[state]" != "idle"}
+            #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""}
             {
                 #var bbox[timer] 0;
             };
@@ -2151,9 +2258,9 @@
             {
                 .bbox_back_done;
             };
-            #elseif {"$swalk[state]" != "idle"}
+            #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""}
             {
-                #NOP -- still stepping or fighting a blocker on the way (common/areas/stepwalk.tin);
+                #NOP -- still stepping, fighting a blocker on the way (common/areas/stepwalk.tin) or on a ride;
                 #var bbox[timer] 0;
             };
             #else
@@ -2248,8 +2355,8 @@
 
 #NOP -- Party mode: mycorpsetrig-party turns off both shelters, the golem tank and the bot trips (mage box, shop,;
 #NOP -- bank, morgue), bt_party_keys in btoggle.tin. They come back as btoggle has them once the party list;
-#NOP -- (party[member], common/party.tin) empties, or when another corpsetrig set is picked (a solo bot start does;
-#NOP -- that). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
+#NOP -- (party[member], common/party.tin) has no one in it but you, or when another corpsetrig set is picked;
+#NOP -- (a solo bot start does that). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
 #var party_shelter[seen] 0;
 #var party_shelter[empty] 0;
 
@@ -2289,12 +2396,23 @@
     #echo {<afa>Party over: SP shelter, sat shelter, golem tank and the bot trips back to your btoggle settings (btoggle shows them).<088>};
 };
 
+#NOP -- party_others is how many are in the party besides you. Left alone in your own party counts as no party;
+#alias {_party_others_count}
+{
+    #math {party_others} {&party[member][]};
+    #if {&party[member][$user_cap]}
+    {
+        #math {party_others} {$party_others - 1};
+    };
+};
+
 #NOP -- no #return here: it runs from the heartbeat ticker and a #return cut off the hpbar build after it;
 #alias {_party_shelter_tick}
 {
     #if {"$party_shelter_mode" == "1"}
     {
-        #if {&party[member][] > 0}
+        _party_others_count;
+        #if {$party_others > 0}
         {
             #var party_shelter[seen] 1;
             #var party_shelter[empty] 0;
@@ -2346,6 +2464,38 @@
     };
 };
 
+#NOP -- The polymorph strategy is on only while the Lucanus, Serinth 2.0, Zodiac, Section Z or Aegis bots run.;
+#NOP -- It is turned off again afterwards only when this turned it on, so turning it on by hand is left alone.;
+#alias {.bpmo_strategy_check} {
+    #list strategyActive indexate name;
+    #list {strategyActive} {find} {polymorph} {bpmo_i};
+    #var bpmo_want 0;
+    #if {@bbox_big_serinth{}} {
+        #var bpmo_want 1;
+    };
+    #elseif {"$bot[active]" == "1"} {
+        #NOP -- Any bot in the Celestial Zodiacs (zodiacs, zodiacs2, the easy and noboss ones, spitering);
+        #map get roomarea bpmo_area;
+        #if {"$bpmo_area" == "Celestial Zodiacs"} {
+            #var bpmo_want 1;
+        };
+        #NOP -- Every Section Z bot (sectionz, -fast, -20, -40, -arcade) and every Aegis bot (aegis, -14, -all and the rest);
+        #regex {$bot[alias]} {^{sectionz|aegis}} {#var bpmo_want 1};
+    };
+    #if {$bpmo_want} {
+        #if {!$bpmo_i} {
+            strategy polymorph;
+            #var bpmo_auto 1;
+        };
+    };
+    #elseif {"$bpmo_auto" == "1"} {
+        #var bpmo_auto 0;
+        #if {$bpmo_i} {
+            strategy polymorph;
+        };
+    };
+};
+
 #alias {_player_heartbeat} {
     #NOP -- mfset[focus] can change after aliases.tin set mantle_cmd, so keep it in step every tick;
     _mantle_cmd;
@@ -2357,6 +2507,7 @@
         _golem_tank_tick;
         .bbox_tick;
         .brolm_strategy_check;
+        .bpmo_strategy_check;
         #NOP -- at 100 the super reset refills the charges to full and any left over are lost, so spend them;
         #NOP -- all just before (one every heartbeat while the reset is over 95). Until then they stay for the;
         #NOP -- sat over 84 reflex;
@@ -2381,6 +2532,10 @@
                 #var regen_bot_foreign 0;
                 #NOP -- bot_toggle 1 with bot[autopause] cleared: the guild rest had it, then a death or the player paused it;
                 #if {$bot[paused] && ("$bot_toggle" != "1" || ("$bot[autopause]" != "1" && !$shelter_bot_wait)) && "$shelter_pause" == "1"} {#var regen_bot_foreign 1};
+                #NOP -- The Lucanus and Serinth 2.0 bots hold themselves paused in a boss fight: only a .pause you typed is waited on;
+                #if {@bbox_big_serinth{}} {
+                    #var regen_bot_foreign @bbox_serinth_user_paused{};
+                };
                 .pause;
                 #var pausedtoregen 0;
                 _regen_hold;
@@ -2394,10 +2549,12 @@
         #if {$my[mental_cognition] > 97 && "$pausedtoregen" == "0"} {
             #var pausedtoregen 1;
             _regen_release;
+
             #NOP -- while sheltered (or waiting after it) the shelter hands the bot back itself;
             #if {"$shelter_pause" == "1" && !$shelter_bot_wait} {
                 #var bot_toggle 0;
-                #if {$bot[active] && !$regen_bot_foreign} {
+                #NOP -- The Serinth bots' walk back after a throw starts the bot itself (@bbox_serinth_fling);
+                #if {$bot[active] && !$regen_bot_foreign && !@bbox_serinth_fling{}} {
                     _check_sp_low_unhealed;
                     #if {$sp_low_unhealed} {
                         #NOP -- SPs are low: the guild heartbeat right after this pauses and resumes the bot for SPs;
@@ -2421,12 +2578,22 @@
             #var regen_bot_foreign 0;
         };
     };
+    #NOP -- bot_rest tells shared bot code (the Serinth bots' walk back after a throw) that the regen pause or the shelter is holding the bot.;
+    #NOP -- That code then waits for them.;
+    #if {"$pausedtoregen" == "0" || "$shelter_in" == "1"}
+    {
+        #var bot_rest 1;
+    };
+    #else
+    {
+        #var bot_rest 0;
+    };
 };
 
 
 #class {player_heartbeat} {close};
 
-#NOP -- SP shelter switch and heal friends, set outside the class so a reload of this file keeps them;
+#NOP -- SP shelter switch and golem tank switch, set outside the class so a reload of this file keeps them;
 #if {!&{sp_shelter_switch}}
 {
     #var sp_shelter_switch 1;
@@ -2443,7 +2610,8 @@
         members;
         #delay {party_shelter_login2}
         {
-            #if {&party[member][] > 0}
+            _party_others_count;
+            #if {$party_others > 0}
             {
                 #var party_shelter[seen] 1;
             };
@@ -2455,13 +2623,4 @@
         {4};
     }
     {6};
-};
-#NOP -- heal friends list version 2 adds these names once, names added or removed later are kept;
-#if {"$sp_heal_friends_ver" != "2"}
-{
-    #foreach {oscar;toren;byron;spyron;antiochus;boscar;martyr;maximon;pancho;psyron;untouchable;askum;getrdone;wannabe;brianna;star;treznor} {sphf_name}
-    {
-        #var sp_heal_friends[$sphf_name] 1;
-    };
-    #var sp_heal_friends_ver 2;
 };

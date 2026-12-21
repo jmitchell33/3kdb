@@ -5,59 +5,40 @@
 
 #echo {<afb>----            Lost Woods            ----<088>};
 
-#var {bot[path]} {e;n;w;w;s;w;n;n;n;e;s;{push log;enter hole};w;{.lw_get_crystal;e};out;n;e;s;e;n;.lw_put_crystal;nw;ne;portal;portal;sw;se;out;s;w;n;w;s;w;s;s;e;n;e;e;s;w};
+#var {bot[path]} {e;n;w;w;s;w;n;n;n;e;s;hole;w;{.lw_get_crystal;e};out;n;e;s;e;n;.lw_put_crystal;nw;ne;portal;portal;sw;se;out;s;w;n;w;s;w;s;s;e;n;e;e;s;w};
 
-#NOP -- The Keeper drops a small dark crystal. Step 14 picks it up and step 21 puts it in the hole to open the tower.;
-#NOP -- A kill in the lair already gets and keeps it before any corpse action runs (common/areas/lost_woods.tin).;
-#NOP -- .lw_get_crystal gets and keeps it again in case that missed, for example with the map in the wrong room.;
-#NOP -- The first keep shows whether it's already carried. If so, no crystal on the floor is fine.;
-#NOP -- Not carried and none on the floor means a corpse action bagged it, so it is fetched back out of the bags.;
+#NOP -- The Keeper drops a small dark crystal, and the tower only opens with it.;
+#NOP -- A kill in the lair gets and keeps it before any corpse action runs (common/areas/lost_woods.tin).;
+#NOP -- The way down is the map's own hole exit, so the map is in the lair when the Keeper dies.;
+#NOP -- .lw_get_crystal gets and keeps it once more before leaving the lair, in case the kill missed it.;
+#NOP -- It is kept only while the bot runs. Without it the tower is skipped.;
+#var bot_release {.lw_release};
+
+#alias {.lw_release} {
+    unkeep crystal;
+};
+
 #alias {.lw_get_crystal} {
-    #var lw_have_crystal 0;
-    #line oneshot {#action {^You keep A small dark crystal.$} {#var lw_have_crystal 1} {1}};
-    #line oneshot {#action {^There is no crystal here.$} {
-        #if {!$lw_have_crystal} {
-            .lw_crystal_from_bags;
-        };
-    } {1}};
-    #delay {lw_crystal_look} {
-        #unaction {^You keep A small dark crystal.$};
-        #unaction {^There is no crystal here.$};
-    } {3};
-    keep crystal;
     get crystal;
     keep crystal;
 };
 
-#alias {.lw_crystal_from_bags} {
-    #format lw_bags {%d} {$bagcount};
-    #if {$lw_bags > 0} {
-        #loop @bag_first{} $lw_bags lw_i {
-            get crystal from bag $lw_i;
-        };
-    };
-    #NOP -- only mages have a deep pocket;
-    #if {"$guild" == "mage" && "$deeppocket" == "1"} {
-        get crystal from deep pocket;
-    };
-    keep crystal;
-};
-
-#NOP -- .lw_put_crystal: enter is only sent once the crystal went in. Without one, the bags are searched once more.;
-#NOP -- If that fails too, the bot pauses a step back, so the map and the bot stay in the clearing for .. to retry.;
+#NOP -- .lw_put_crystal: enter is only sent once the crystal went in.;
+#NOP -- Without it, step 29 is the first one back in the clearing after the tower.;
 #alias {.lw_put_crystal} {
-    #var lw_put_tries 0;
-    .lw_put_try;
-};
-
-#alias {.lw_put_try} {
     #line oneshot {#action {^As you insert the crystal, a small opening appears on the tower.$} {
         #unaction {^You don't have a crystal! You better go find one!$};
+        #NOP -- It is used up now, so there is nothing to let go at the end;
+        #unvar bot_release;
         enter;
     } {1}};
     #line oneshot {#action {^You don't have a crystal! You better go find one!$} {
         #unaction {^As you insert the crystal, a small opening appears on the tower.$};
-        .lw_put_failed;
+        #var bot[await] 0;
+        #var bot[move_sent] 0;
+        #var bot[step] 29;
+        #echo {<faa>Lost Woods: no small dark crystal to open the tower, so the tower is skipped.<088>};
+        glance;
     } {1}};
     #delay {lw_put_wait} {
         #unaction {^As you insert the crystal, a small opening appears on the tower.$};
@@ -66,26 +47,12 @@
     put crystal in hole;
 };
 
-#alias {.lw_put_failed} {
-    #math lw_put_tries {$lw_put_tries + 1};
-    #if {$lw_put_tries == 1} {
-        .lw_crystal_from_bags;
-        .lw_put_try;
-        #return;
-    };
-    #NOP -- no enter was sent, so the map is still in the clearing. Take the step back like mapUndo does;
-    #var bot[await] 0;
-    #var bot[move_sent] 0;
-    #math bot[step] {$bot[step] - 1};
-    #echo {<faa>Lost Woods: no small dark crystal to open the tower. Paused back at step $bot[step], .. tries the hole again.<088>};
-    .pause;
-};
-
 #list botmobs clear;
 
 #list botmobs add {{{long} {A hideous beast} {target} {beast}}};
 #list botmobs add {{{long} {Keeper of Souls} {target} {keeper}}};
 #list botmobs add {{{long} {A vile beast} {target} {beast}}};
+#list botmobs add {{{long} {A bloodthirsty beast} {target} {beast}}};
 #list botmobs add {{{long} {A flesh-devouring beast} {target} {beast}}};
 #list botmobs add {{{long} {Lost Souls} {target} {souls}}};
 #list botmobs add {{{long} {Celestian the Arch-Mage of Death} {target} {celestian}}};

@@ -1,0 +1,350 @@
+#class {item_examine} {kill};
+#class {item_examine} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- What you learn about items, for idata (common/eq/idata.tin). btoggle idlearn (aidlearnon, aidlearnoff), on by default.;
+#NOP -- It is kept here, so only this character collects. The repo's common/eq/item_data_game.tin is made from logs/idata_game.tin.;
+#NOP -- Loot: an item picked up right after a kill gets idSeen_<key> with the mob, area, room and bot it came off.;
+#NOP -- Examine: .ix_examine <target> <then> sends examine once per item name and keeps the whole answer in idGame_<key>.;
+#NOP -- The numbers are read out of the answer and kept with it. Then it runs <then>. A script that goes through loot can call it for each item.;
+#NOP -- Both are one small variable per item in class idata_learned, written to logs/idata_game.tin.;
+#NOP -- <key> comes from .ix_key (common/eq/idata.tin), the item name in lower case with only letters and digits, at most 40, like the item list in common/eq/item_data.tin.;
+#NOP ---------------------------------------------------------------------------;
+
+#if {!&{ix_on}} {
+    #var ix_on 1;
+};
+#if {!&{last_kill_time}} {
+    #var last_kill_time 0;
+};
+#var ix_src {};
+#var ix_unid {};
+#var ix_saved 0;
+#var ix_file {logs/idata_game.tin};
+
+#NOP -- Writes the learned items a little after the last change, so a big loot is one write.;
+#alias {.ix_save_soon} {
+    #delay {ix_save} {
+        #class {idata_learned} {write} {$ix_file};
+    } {20};
+};
+
+#NOP -- The get answer (<name>: Ok.) is common/actions.tin's action, made again here with .ix_loot added. Same pattern, so this one takes its place.;
+#action {^%*: Ok.$} {
+    #var inventory[encumberance] 0;
+    .ix_loot {%1};
+} {4};
+
+#NOP -- .ix_loot <name>: from the get answer. Only counts within 10 seconds of a kill (last_kill_time, common/corpsetrig.tin).;
+#alias {.ix_loot} {
+    #if {"$ix_on" == "0"} {
+        #return;
+    };
+    #format {ix_now} {%T};
+    #math {ix_age} {$ix_now - $last_kill_time};
+    #if {$ix_age > 10} {
+        #return;
+    };
+    .ix_key {%1};
+    #if {"$ixKey" == ""} {
+        #return;
+    };
+    #var ix_vnum {?};
+    #var ix_area {?};
+    #map get roomvnum ix_vnum;
+    #map get roomarea ix_area;
+    #var ix_bot {};
+    #if {"$bot[active]" == "1"} {
+        #var ix_bot {$bot[alias]};
+    };
+    #var ix_from {$deathReport[mob_killed] in $ix_area (room $ix_vnum)};
+    #if {"$ix_bot" != ""} {
+        #var ix_from {$ix_from, bot $ix_bot};
+    };
+    #var ix_rec {};
+    #if {&{idSeen_$ixKey}} {
+        #var ix_rec ${idSeen_$ixKey};
+        #math ix_rec[times] {$ix_rec[times] + 1};
+        #NOP -- Up to 4 different places are kept.;
+        #var ix_new 1;
+        #foreach {$ix_rec[from][%*]} {ix_f} {
+            #if {"$ix_f" == "$ix_from"} {
+                #var ix_new 0;
+            };
+        };
+        #if {$ix_new && &ix_rec[from][] < 4} {
+            #list ix_rec[from] add {{$ix_from}};
+        };
+    };
+    #else {
+        #var ix_rec {{name}{%1}{times}{1}{from}{{1}{$ix_from}}};
+    };
+    #NOP -- An item already in item_data_game.tin is made again here, or the change stays in that class and is never written.;
+    #class {idata_learned} {open};
+    #unvar {idSeen_$ixKey};
+    #var {idSeen_$ixKey} {$ix_rec};
+    #class {idata_learned} {close};
+    .ix_save_soon;
+};
+
+#NOP -- .ix_examine <target> <then>: examine an item you carry once per name, then run <then>.;
+#NOP -- A caller can set ix_src to the name it knows the item by, .ix_done <name> then says if it was examined.;
+#NOP -- A caller that identified the item first can set ix_unid to the name it had before, idata shows it as before identify.;
+#function {ix_done} {
+    .ix_key {%1};
+    #var result 0;
+    #if {&{idGame_$ixKey} || &{ixDone_$ixKey}} {
+        #var result 1;
+    };
+};
+#NOP -- The answer is every line between two markers, get ixexstart<n> and get ixexend<n>, numbered so a late one from an;
+#NOP -- earlier examine can't end this one. Up to the start marker other actions see every line as usual.;
+#NOP -- From there to the end marker this capture takes each line first, so a name line another action matches isn't lost.;
+#NOP -- It stops after 60 lines or 5 seconds, so it never holds the screen's actions for long.;
+#var ix_n 0;
+#gag {^There is no ixexstart%d here.$};
+#gag {^There is no ixexend%d here.$};
+#alias {.ix_examine} {
+    #var ix_then {%2};
+    #if {"$ix_on" == "0"} {
+        $ix_then;
+        #return;
+    };
+    #var ix_target {%1};
+    #var ix_saved 0;
+    #var ix_why {};
+    #math ix_n {$ix_n + 1};
+    #list ix_lines create {};
+    #class {ix_cap} {kill};
+    #class {ix_cap} {open};
+    #action {^There is no ixexstart$ix_n here.$} {
+        .ix_cap_on;
+    } {1};
+    #class {ix_cap} {close};
+    #send {get ixexstart$ix_n};
+    #send {examine $ix_target};
+    #send {get ixexend$ix_n};
+    #delay {ix_wait} {
+        #class {ix_cap} {kill};
+        #var ix_src {};
+        #var ix_unid {};
+        $ix_then;
+    } {5};
+};
+
+#alias {.ix_cap_on} {
+    #class {ix_cap} {kill};
+    #class {ix_cap} {open};
+    #action {%*} {
+        .ix_line {%%1};
+    } {1};
+    #class {ix_cap} {close};
+};
+
+#NOP -- One line of the answer. The prompt and other people's talk or emotes that come in between are left out.;
+#alias {.ix_line} {
+    #var ix_end 0;
+    #regex {%1} {^There is no ixexend$ix_n here.$} {
+        #var ix_end 1;
+    };
+    #if {$ix_end} {
+        #undelay {ix_wait};
+        .ix_parse;
+        #return;
+    };
+    #if {&ix_lines[] >= 60} {
+        #class {ix_cap} {kill};
+        #return;
+    };
+    #var ix_chat 0;
+    #regex {%1} {{^\s*>?\s*$}} {
+        #var ix_chat 1;
+    };
+    #regex {%1} {{^\[|^\S+ (says|asks|exclaims|whispers|shouts|yells|screams|tells you)|gets in your face|^\S+ (nuzzles|licks|snuggles|gives you|hugs you)|awaken within you\.$}} {
+        #var ix_chat 1;
+    };
+    #NOP -- The prompt, the hpbar lines under it and your own spell lines can land in the middle of the answer.;
+    #regex {%1} {{^#K|^-hp-|-hp-$|^\s+-->|^\s+[A-Z][a-z]+ [a-z]+:(mf)?\d|^You fight to maintain concentration|^Having absorbed all you can|^You sit down and begin to carefully}} {
+        #var ix_chat 1;
+    };
+    #regex {%1} {{^With a wave of your hands and the intonation|^your eyes momentarily and the sounds|^snuffed and even the smells are|^inner focus and your concentration|looks your way and smiles\.$|grabs some items and puts them in}} {
+        #var ix_chat 1;
+    };
+    #if {!$ix_chat} {
+        #list ix_lines add {{%1}};
+    };
+};
+
+#NOP -- Reads the examine lines into idGame_<key>.;
+#alias {.ix_parse} {
+    #class {ix_cap} {kill};
+    #if {&ix_lines[] < 2} {
+        #var ix_src {};
+        #var ix_unid {};
+        $ix_then;
+        #return;
+    };
+    #var ix_name {$ix_lines[1]};
+    #replace ix_name {{^\*}} {};
+    #replace ix_name {{\\x7B}} {(};
+    #replace ix_name {{\\x7D}} {)};
+    #NOP -- Where it is worn or held is not part of the name, like (worn on bonus hand) or (wielded in both hands).;
+    #replace ix_name {{( \((worn|wielded|kept|held)[^)]*\))+$}} {};
+    #var ix_missing 0;
+    #regex {$ix_lines[1]} {{^That is not here|^What do you want}} {
+        #var ix_missing 1;
+    };
+    #if {$ix_missing} {
+        #var ix_src {};
+        #var ix_unid {};
+        $ix_then;
+        #return;
+    };
+    #NOP -- Some items (a holy torch) answer with only the description, no name line. A first line that reads like a;
+    #NOP -- sentence is part of the description. Then the name the caller knows (ix_src) is used, or nothing is saved.;
+    #var ix_noname 0;
+    #regex {$ix_lines[1]} {{\. |\.$}} {
+        #var ix_noname 1;
+    };
+    #var ix_first 2;
+    #if {$ix_noname && "$ix_src" == ""} {
+        #var ix_why {noname};
+        #var ix_unid {};
+        $ix_then;
+        #return;
+    };
+    #if {$ix_noname} {
+        #var ix_name {$ix_src};
+        #var ix_first 1;
+    };
+    .ix_key {$ix_name};
+    #var ix_g {{name}{$ix_name}};
+    #var ix_text {};
+    #var ix_res {};
+    #var ix_inres 0;
+    #var ix_i 1;
+    #while {$ix_i <= &ix_lines[]} {
+        #var ix_l {$ix_lines[$ix_i]};
+        #if {$ix_i >= $ix_first} {
+            #var ix_text {$ix_text $ix_l};
+        };
+        #if {$ix_inres} {
+            #regex {$ix_l} {{^[0-9a-z ,]+$}} {
+                #var ix_res {$ix_res $ix_l};
+            } {
+                #var ix_inres 0;
+            };
+        };
+        #regex {$ix_l} {{^This armou?r has the following resistances:}} {
+            #var ix_inres 1;
+        };
+        #regex {$ix_l} {{^This weapon's classifications: (.+?)\s*$}} {
+            #var ix_g[wc] {&2};
+        };
+        #regex {$ix_l} {{^This weapon deals (.+) damage\.$}} {
+            #var ix_g[damage] {&2};
+        };
+        #regex {$ix_l} {{^You must be level (\d+) to}} {
+            #var ix_g[level] {&2};
+        };
+        #regex {$ix_l} {{legendary}} {
+            #var ix_g[legendary] {yes};
+        };
+        #regex {$ix_l} {{^This item is bound}} {
+            #var ix_g[bound] {yes};
+        };
+        #regex {$ix_l} {{ is in (\w+) condition\.$}} {
+            #var ix_g[condition] {&2};
+        };
+        #regex {$ix_l} {{^It looks (.+)\.$}} {
+            #var ix_g[weight] {&2};
+        };
+        #regex {$ix_l} {{^It doesn't look too (.+)\.$}} {
+            #var ix_g[weight] {not too &2};
+        };
+        #regex {$ix_l} {{^Equip Sets: (.+)$}} {
+            #var ix_g[set] {&2};
+        };
+        #regex {$ix_l} {{special defense against (.+)\.$}} {
+            #var ix_g[special] {&2};
+        };
+        #math ix_i {$ix_i + 1};
+    };
+    #if {"$ix_res" != ""} {
+        #format {ix_g[res]} {%p} {$ix_res};
+    };
+    #format {ix_text} {%p} {$ix_text};
+    #format {ix_g[text]} {%.1500s} {$ix_text};
+    #NOP -- The name it had before identify, only when that is a different name.;
+    #NOP -- A, an or the at the start doesn't make it a different name.;
+    #if {"$ix_unid" != ""} {
+        #var ix_gkey {$ixKey};
+        #var ix_a {$ix_name};
+        #replace ix_a {{^(?i)(a|an|the) }} {};
+        .ix_key {$ix_a};
+        #var ix_akey {$ixKey};
+        #var ix_a {$ix_unid};
+        #replace ix_a {{^(?i)(a|an|the) }} {};
+        .ix_key {$ix_a};
+        #if {"$ixKey" != "$ix_akey"} {
+            #var ix_g[unid] {$ix_unid};
+        };
+        #var ixKey {$ix_gkey};
+        #var ix_unid {};
+    };
+    #NOP -- Made again in idata_learned, like in .ix_loot, so it is written even when item_data_game.tin has it.;
+    #class {idata_learned} {open};
+    #unvar {idGame_$ixKey};
+    #var {idGame_$ixKey} {$ix_g};
+    #var ix_saved 1;
+    #NOP -- ix_src is the name the caller knew it by (an inventory name), marked done so it isn't examined again.;
+    #if {"$ix_src" != ""} {
+        .ix_key {$ix_src};
+        #var {ixDone_$ixKey} {1};
+        #var ix_src {};
+        #var ix_unid {};
+    };
+    #class {idata_learned} {close};
+    .ix_save_soon;
+    $ix_then;
+};
+
+#NOP -- ixexamine <item>: examine one item you carry by hand and keep what it says for idata.;
+#NOP -- ixexamine <item> as <name>: for an item whose examine has no name line on top, only the description, like a holy torch.;
+#alias {ixexamine} {
+    #if {"%0" == ""} {
+        #echo {<faa>Usage: ixexamine <item>, e.g. ixexamine cloak. ixexamine <item> as <name> names an item whose examine has no name line.<088>};
+        #return;
+    };
+    #var ix_ask {%0};
+    #var ix_src {};
+    #regex {%0} {{^(.+?) as (.+)$}} {
+        #var ix_ask {&2};
+        #var ix_src {&3};
+    };
+    #NOP -- Only what you carry can be examined, an item in a bag answers that it is not here.;
+    #NOP -- The answer is read by .ix_report once examine is done. Written here, the variables would be filled in too soon.;
+    .ix_examine {$ix_ask} {.ix_report $ix_ask};
+};
+
+#alias {.ix_report} {
+    #if {$ix_saved} {
+        #echo {<ceb>idata:<088> kept what examine says about $ix_name, see idata $ix_name.};
+    };
+    #elseif {"$ix_why" == "noname"} {
+        #echo {<faa>idata: the examine of %0 has no name line on top, only the description. Name it with ixexamine %0 as <name>.<088>};
+    };
+    #else {
+        #echo {<faa>idata: nothing to examine for %0. Only items you carry can be examined, get it out of the bag first.<088>};
+    };
+};
+
+#class {item_examine} {close};
+
+#NOP -- What was learned before, kept outside the repo.;
+#class {idata_learned} {open};
+#class {idata_learned} {close};
+#script {ix_have} {test -f logs/idata_game.tin && echo 1};
+#if {"$ix_have[1]" == "1"} {
+    #read logs/idata_game.tin;
+};

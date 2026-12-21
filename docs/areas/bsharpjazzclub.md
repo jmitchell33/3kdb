@@ -1,0 +1,11 @@
+# B Sharp Jazz Club
+
+**Chaos**, mob class 23k to 72k
+
+- **Creator:** Adalius
+- **Rooms:** 16
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** enter. Locate the roaming 'A hip doorway' enter door
+- **Getting back:** This area moves each boot, return directions unavailable.
+
+[All areas](../areas.md)

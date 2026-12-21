@@ -1,0 +1,63 @@
+#class {pirateship} {kill};
+#class {pirateship} {open};
+
+#NOP -- Pirate Ship (Fantasy, off the Icelands): the Ghostly Captain drops the iron key to the cargo hold north of the ladder.;
+#NOP -- The pirateship bot keeps the key at once, so no corpse action bags it, and lets go of it when the bot ends.;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take the key off the captain's corpse, only while the pirateship bot runs.;
+#NOP -- It counts as held only once the game says it is kept.;
+#alias {.ps_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "pirateship"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Captain%*"} {
+        #return;
+    };
+    #class {ps_hold} {kill};
+    #class {ps_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the item in between. The keep line proves it is yours.;
+    #action {^You keep %*{A|An} iron key.$} {
+        #class {ps_hold} {kill};
+        #undelay {ps_hold};
+        #var ps_kept 1;
+    } {3};
+    #class {ps_hold} {close};
+    #delay {ps_hold} {#class {ps_hold} {kill}} {5};
+    get iron key from corpse;
+    keep iron key;
+};
+
+#NOP -- Bot step in the hallway: go north into the hold, the map's exit unlocks and opens the door with the key.;
+#NOP -- Without the key the hold is skipped and the bot carries on.;
+#alias {.ps_cargo} {
+    .pause;
+    #if {"$ps_kept" != "1"} {
+        #echo {<faa>Pirate Ship:<088> no iron key, the cargo hold is skipped.};
+        ..;
+        #return;
+    };
+    n;
+    #delay {ps_cargo} {.ps_cargo_in} {2};
+};
+
+#NOP -- In the hold, take the treasure and step back out. A door that stayed shut leaves the bot in the hallway.;
+#alias {.ps_cargo_in} {
+    #map get roomvnum ps_cargo_vnum;
+    #if {"$ps_cargo_vnum" == "23961"} {
+        get all;
+        s;
+    } {
+        #echo {<faa>Pirate Ship:<088> the cargo hold door did not open, the hold is skipped.};
+    };
+    #delay {ps_cargo} {..} {2};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key it kept.;
+#alias {.ps_release} {
+    #if {"$ps_kept" == "1"} {
+        unkeep iron key;
+        #var ps_kept 0;
+    };
+};
+
+#class {pirateship} {close};

@@ -1,0 +1,84 @@
+#class {necromancerslair} {kill};
+#class {necromancerslair} {open};
+
+#NOP -- Necromancer's Lair (Fantasy): enter pool in the small cave drops you in a random room on level 1.;
+#NOP -- Level 2 crypts hold coffins with vampires, level 3 burial chambers hold sarcophagi with mummies.;
+#NOP -- The sealed coffin in the large crypt opens with push strange symbol (a statue's raised symbol).;
+#NOP -- The shimmering maze below the large burial chamber shows different exits on every visit, so the bot stays out of it.;
+
+#NOP -- .nl_enter: enter pool from the small cave, find the landing room, then walk to the natural stairway.;
+#NOP -- Already inside the lair it only walks to the stairway.;
+#alias {.nl_enter} {
+    .pause;
+    #var nl_state {};
+    #map get roomvnum nl_vnum;
+    #class {nl_wait} {kill};
+    #class {nl_wait} {open};
+    #action {YOU HAVE BEEN FOUND} {
+        #if {"$nl_state" == "find"} {
+            #var nl_state walk;
+            .nl_walk;
+        };
+    } {3};
+    #class {nl_wait} {close};
+    #if {"$nl_vnum" == "20194"} {
+        #var nl_state find;
+        enter pool;
+    } {
+        #var nl_state walk;
+        .nl_walk;
+    };
+    #delay {nl_enter} {
+        #if {"$nl_state" == "find"} {
+            #showme {<cfb>Necromancer's Lair:<088> could not tell where the pool dropped you, run findhere-auto.};
+        };
+    } {30};
+};
+
+#NOP -- .nl_walk: walk to the natural stairway (36712), checking each second for up to 40 seconds.;
+#alias {.nl_walk} {
+    #undelay {nl_enter};
+    #var nl_tries 0;
+    .run_to 36712;
+    #delay {nl_step} {.nl_walk_wait} {1};
+};
+
+#alias {.nl_walk_wait} {
+    #map get roomvnum nl_vnum;
+    #if {"$nl_vnum" == "36712"} {
+        #class {nl_wait} {kill};
+        #var nl_state {};
+        ..;
+        #return;
+    };
+    #math nl_tries {$nl_tries + 1};
+    #if {$nl_tries > 40} {
+        #class {nl_wait} {kill};
+        #showme {<cfb>Necromancer's Lair:<088> did not reach the natural stairway, walk there and type ..};
+        #return;
+    };
+    #delay {nl_step} {.nl_walk_wait} {1};
+};
+
+#NOP -- .nl_open {<command>}: open a coffin or sarcophagus (or push the symbol), then glance so the bot fights what comes out.;
+#alias {.nl_open} {
+    .pause;
+    %1;
+    #delay {nl_step} {..} {3};
+};
+
+#NOP -- .nl_search {<thing>}: search the opened coffin or sarcophagus after the fight, items found go to your inventory.;
+#alias {.nl_search} {
+    .pause;
+    search %1;
+    #delay {nl_step} {..} {2};
+};
+
+#alias {.nl_release} {
+    #undelay {nl_step};
+    #undelay {nl_enter};
+    #class {nl_wait} {kill};
+    #var nl_state {};
+};
+
+#class {necromancerslair} {close};

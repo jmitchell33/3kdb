@@ -1,0 +1,44 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Alien/Alpha};
+#var check_room 0;
+
+#var bot_message_1 '----  ALIEN SHIP 1.0 STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the Alien Ship 1.0 docking bay (go aliens1) and walks every room of the ship, the air ducts, labs and the reactor too.;
+#NOP -- It leaves by the west escape pod, which lands somewhere new each time (the alpha_pod ride in common/map/rides.tin).;
+#NOP -- The bot finishes once the ride has found the room, so a loop or bot cycle starts from the right place.;
+#var bot_finish_on {found where you landed.};
+#NOP -- The cargo bay duct is the only way to the science labs. Its down exit at the far end leads back to the cargo bay.;
+#NOP -- The aliens come in many kinds (vile, nasty, bloodthirsty and more) and hunt you from room to room, so one long (alien) matches them all.;
+#NOP -- The queen waits at the reactor console. The ALPHA Team members, Amy and her bear are left alone.;
+#var {bot[path]} {s;w;nw;n;w;e;e;u;n;n;w;n;n;n;n;n;s;s;s;s;s;s;s;n;n;w;e;e;n;d;s;n;u;s;s;s;d;w;n;w;e;e;w;n;w;e;n;w;e;n;w;e;e;w;n;e;w;w;e;n;n;n;w;e;e;w;s;s;s;s;s;s;s;s;s;se;e;s;s;s;s;s;e;sw;u;n;n;n;w;d;n;s;u;e;n;d;n;n;e;ne;e;n;w;n;e;n;w;n;e;w;n;n;w;n;e;n;w;e;n;w;e;s;s;s;s;s;s;u;e;n;nw;ne;n;n;d;n;s;s;s;n;d;s;d;s;n;u;n;u;n;u;s;s;sw;se;s;s;s;s;d;w;sw;w;w;nw;n;n;n;n;n;n;n;n;n;w;operate controls};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Queen of all the Aliens} {target} {queen}}};
+#list botmobs add {{{long} {alien} {target} {alien}}};
+
+#NOP -- A half dead alien blows up without a kill message, so the bot looks again after the blast instead of waiting to be stuck.;
+#action {^You are covered with acidic blood from the corpse.}
+{
+    #if {"$bot_unkill_seen" == "1"}
+    {
+        #var bot_unkill_seen 0;
+        #delay {alien_look} {.alienLook} {1};
+    };
+} {4};
+
+#alias {.alienLook}
+{
+    #if {$bot[active]}
+    {
+        glance;
+    };
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

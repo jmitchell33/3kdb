@@ -1,21 +1,6 @@
 #class {player_actions} {kill};
 #class {player_actions} {open};
 
-#NOP -- tacos;
-#action {The melting cheese finally evaporates from Badger.} {
-    #if {!$idle_flag} {
-        wield rod;
-        wield shard;
-    };
-} {1};
-
-#nop slippery that none of your armor seems to want to stay on!;
-#action {The guacamole coating Badger finally oozes off.} {
-    #if {!$idle_flag} {
-        wear all;
-    };
-} {1};
-
 #NOP -- Immort immediately on seeing inductor since i'm usually idle/iaw;
 #nop #act {^-M-_A Colossal Inductor} {(immortality} {1};
 
@@ -49,6 +34,11 @@
             };
         };
         #else {
+            #NOP -- A corpse burst (_sat_burst_tick, heartbeat.tin) is already lowering sat.;
+            #NOP -- Charges that came back during the burst are saved for later.;
+            #if {"$sat_burst[on]" == "1"} {
+                #return;
+            };
             #if {$tmp_explosive_release == 0} {
                 #var tmp_explosive_release 1;
                 cast explosive release;
@@ -88,4 +78,207 @@
 #ticker {pipe} {#if {$pipe && !$idle_flag} {smoke pipe}} {63};
 #ticker {pipe2} {#if {$pipe && !$idle_flag} {smoke pipe}} {75};
 
+#NOP -- The lucanus strategy (push diamond and push symbol, common/strategy.tin) goes on by itself when you put on the Amulet or the Ring of Lucanus.;
+#NOP -- The Bracelet of Lucanus is twisted to the clock icon (wisdom) each time it goes on.;
+#NOP -- It goes off again when neither is worn, if it went on this way.;
+#if {&{lucanus_worn} == 0} {
+    #var lucanus_worn {};
+};
+#NOP -- The game writes the piece in lowercase (You wear the amulet of lucanus.), %i matches either case;
+#action {%iYou {wear|put on|are now wearing} %*{amulet|ring|bracelet} of lucanus} {
+    .luc_wear_piece {%3};
+} {2};
+#NOP -- wear all answers "The Amulet of Lucanus (glowing): OK." instead of a You wear line.;
+#NOP -- Only the capital OK. is a wear, a get answers Ok. and is left to the Lucanus pickup (common/areas/lucanus.tin).;
+#NOP -- Priority 2 runs before the %*: Ok. encumbrance action (common/actions.tin), so it does that job too.;
+#action {^The {Amulet|Ring|Bracelet} of Lucanus%*: OK.$} {
+    #var inventory[encumberance] 0;
+    .luc_wear_piece {%1};
+} {2};
+
+#NOP -- .luc_wear_piece <amulet|ring|bracelet>: a piece just went on. The amulet or ring turns the lucanus strategy on.;
+#NOP -- The bracelet is twisted to the clock icon (wisdom).;
+#alias {.luc_wear_piece} {
+    #format luc_wp {%l} {%1};
+    #if {"$luc_wp" == "bracelet"} {
+        twist bracelet to clock;
+        #return;
+    };
+    #var lucanus_worn[$luc_wp] 1;
+    #var lucanus_$luc_wp 1;
+    #NOP -- Saved lists come back without their index, so it is set before the find;
+    #list strategyActive indexate name;
+    #list strategyActive find lucanus luc_si;
+    #if {!$luc_si} {
+        strategy lucanus;
+        #var lucanus_strat_auto 1;
+    };
+};
+#action {%iYou {remove|take off|stop wearing} %*{amulet|ring} of lucanus} {
+    #format luc_wp {%l} {%3};
+    #var lucanus_worn[$luc_wp] 0;
+    #if {"$lucanus_worn[amulet]" != "1" && "$lucanus_worn[ring]" != "1" && "$lucanus_strat_auto" == "1"} {
+        #var lucanus_strat_auto 0;
+        #NOP -- Saved lists come back without their index, so it is set before the find;
+        #list strategyActive indexate name;
+        #list strategyActive find lucanus luc_si;
+        #if {$luc_si} {
+            strategy lucanus;
+        };
+    };
+} {2};
+
+#NOP -- A piece already on when you log in never shows a wear line, so the inventory listing turns it on too.;
+#NOP -- Called by the inventory row action at the bottom of this file, with the line after its count;
+#alias {.luc_worn_line} {
+    #regex {%0} {%i{amulet|ring} of lucanus%*(worn} {
+        #format luc_wp {%l} {&1};
+        #var lucanus_worn[$luc_wp] 1;
+        #var lucanus_$luc_wp 1;
+        #NOP -- The strategy is checked on every worn line, not only the first one.;
+        #NOP -- After a lost connection the worn flag is still set, but the strategy can be off (saved every 10 minutes).;
+        #NOP -- A strategy that is already on counts as turned on by the piece, so it goes off once no piece is worn.;
+        #NOP -- Saved lists come back without their index, so it is set before the find;
+        #list strategyActive indexate name;
+        #list strategyActive find lucanus luc_si;
+        #if {!$luc_si} {
+            strategy lucanus;
+        };
+        #var lucanus_strat_auto 1;
+    };
+};
+
+#NOP -- Wearing Freeway, the teddy bear from Amy in the Alien ship, puts ted2 (cuddle bear) in your corpse actions.;
+#NOP -- Taking the bear off takes ted2 out again. Each mycorpsetrig set adds it back while the bear is worn.;
+#if {&{bear_worn} == 0} {
+    #var bear_worn 0;
+};
+#action {^You wear the freeway.$} {
+    #var bear_worn 1;
+    .bear_trig;
+} {2};
+#action {^You remove your freeway.$} {
+    #var bear_worn 0;
+    #list corpseActions indexate name;
+    #list corpseActions find ted2 bear_ti;
+    #if {$bear_ti} {
+        corpsetrig- ted2;
+    };
+} {2};
+
+#NOP -- .bear_trig adds ted2 when the bear is worn and ted2 is not in the corpse actions yet.;
+#alias {.bear_trig} {
+    #if {"$bear_worn" != "1"} {
+        #return;
+    };
+    #list corpseActions indexate name;
+    #list corpseActions find ted2 bear_ti;
+    #if {!$bear_ti} {
+        corpsetrig+ ted2;
+    };
+};
+
+#NOP -- A bear already worn when you log in never shows a wear line, so the inventory listing sets it too.;
+#NOP -- Called by the inventory row action at the bottom of this file, with the line after its count;
+#alias {.bear_worn_line} {
+    #regex {%0} {A little bear named Freeway%*(worn} {
+        #if {"$bear_worn" != "1"} {
+            #var bear_worn 1;
+            .bear_trig;
+        };
+    };
+};
+
+#NOP -- Every inventory row. Only one action fires per line, so this one hands each row to everything that reads it.;
+#NOP -- The ident and sell row readers (ident.tin) get them while they are reading.;
+#NOP -- The Lucanus and bear wear checks and the Mount Knivur items get them during an i.;
+#NOP -- It runs before the shared actions on the cooler line (corpsemanager.tin) and the satchel line (common actions.tin), so it sets their flags too.;
+#action {{^\s*\d+ (.+)$}} {
+    #if {"$bid[reading]" == "1"} {
+        .bid_row {%0};
+    };
+    #if {"$bsell[reading]" == "1"} {
+        .bsell_handrow {%0};
+    };
+    #if {"$inventory_check" == "1"} {
+        .luc_worn_line {%2};
+        .bear_worn_line {%2};
+        .kn_inv_row {%2};
+    };
+    #NOP -- In a shop the row is the price list's, ": *Tech Ultra-Cooler   keeping";
+    #regex {%2} {{^(?:: )?\*?Tech Ultra-Cooler\.?(?: +(?:keeping|\d+))? *$}} {
+        #var inventory[cooler] 1;
+    };
+    #regex {%2} {{^(?:: )?\*?Celestial Satchel of Balance\.?(?: +(?:keeping|\d+))? *$}} {
+        #var inventory[satchel] 1;
+    };
+    #NOP -- Same for the coffin line (corpsemanager.tin), the morgue trip only runs when it has seen a coffin.;
+    #NOP -- [FULL] on the line means the coffin holds all it can, so that count is its max.;
+    #regex {%2} {{^(?:: )?\*?An enchanted coffin \((\d+) corpses?\)(.*)$}} {
+        #NOP -- In a #regex, &1 is the whole match and the groups start at &2.;
+        #var inv_cof_n &2;
+        #var inv_cof_rest {&3};
+        #var inventory[coffin] 1;
+        #if {$corpse_check} {
+            #var corpses[coffin] $inv_cof_n;
+        };
+        #regex {$inv_cof_rest} {\[FULL\]} {
+            #var corpses[coffin] $inv_cof_n;
+            #var corpses[coffin_max] $inv_cof_n;
+        };
+    };
+} {1.5};
+
+#NOP -- spellfocus show: adds up the rounds on each spell row and prints the total under the list.;
+#NOP -- The header starts the count, each row adds to it, and a short named delay prints it after the last row.;
+#var sfs_on 0;
+#var sfs_total 0;
+#action {^You are focused as follows:$} {
+    #var sfs_on 1;
+    #var sfs_total 0;
+    #var sfs_spells 0;
+    #delay {sfs_total} {.sfs_print} {1};
+} {5};
+#action {^{[A-Z][a-z]+(?: [a-z]+)*}%s{\d+} {[A-Z][A-Za-z -]+}$} {
+    #if {!$sfs_on} {
+        #return;
+    };
+    #math sfs_total {$sfs_total + %3};
+    #math sfs_spells {$sfs_spells + 1};
+    #delay {sfs_total} {.sfs_print} {0.3};
+} {9};
+#alias {.sfs_print} {
+    #var sfs_on 0;
+    #if {$sfs_spells == 0} {
+        #return;
+    };
+    #format sfs_fmt {%g} {$sfs_total};
+    #echo {<ceb>Spell focus:<088> $sfs_fmt rounds in all, over $sfs_spells spells.};
+};
+
 #class {player_actions} {close};
+
+#NOP -- Loot that can't be dropped, bagged or sold, so every bag complains about it after every kill.;
+#NOP -- badger_leftovers holds each item's name with the word that throws it away. It goes 10 seconds after the first;
+#NOP -- complaint while a bot runs, so idata has its examine first. A kept copy never complains, so it stays.;
+#class {badger_leftovers} {kill};
+#class {badger_leftovers} {open};
+#NOP -- The scroll is the one from the Ralintaro tower. Its bot keeps it while the door needs it and unkeeps it at the end.;
+#var badger_leftovers {{Special Order 191}{order}{A scroll}{scroll}};
+#var leftover_wait 0;
+#action {^You cannot drop the {Special Order 191|A scroll}!$} {.leftover_seen {%1}} {2};
+#alias {.leftover_seen} {
+    #if {"$bot[active]" != "1" || "$leftover_wait" == "1" || !&{badger_leftovers[%1]}} {
+        #return;
+    };
+    #var leftover_wait 1;
+    #delay {leftover_gone} {.leftover_toss {$badger_leftovers[%1]}} {10};
+};
+#alias {.leftover_toss} {
+    #var leftover_wait 0;
+    #send {dispose %1};
+};
+#NOP -- The gills for the Epcot fish tank can't be dropped while you wear them, and the bot takes them off after, so those lines are only hidden.;
+#gag {^You cannot drop your gills!  They have been surgically implanted!$};
+#gag {^You cannot drop the A pair of gills!$};
+#class {badger_leftovers} {close};

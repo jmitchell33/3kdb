@@ -1,0 +1,68 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Mars};
+#var check_room 0;
+
+#var bot_message_1 '----  MARS STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends at the Mars docking bay where the Midways shuttle lands (22768). Covers the colony, Venusville and the mines. The space marine at the guard post by the mine elevator wants an ID card and blocks the way while he lives. The mine elevator is taken as a ride both ways. Left out: the surface (needs an environmental suit from Doran's Outfitters, the marine at the airlock stops you without one, martian dust storms attack out there), the lab behind the card reader in the mines (needs the Cytel id card, Dr. Gnolwrite is there) and the Cytel Earth base.;
+#var {bot[path]} {w;w;n;ne;ne;sw;sw;w;s;s;e;se;nw;w;nw;w;d;w;w;sw;nw;n;nw;n;nw;n;ne;se;s;n;enter;e;stairs;s;n;n;w;out;s;d;w;out;nw;enter;stairs;d;s;n;out;sw;s;enter;w;e;out;se;s;se;s;se;sw;s;s;w;sw;e;e;s;s;n;w;w;s;n;e;e;n;e;e;w;out;n;n;n;ne;ne;e;e;u;e;ne;nw;n;.marsRide mars_lift_in_top;.marsRide mars_lift_down;e;s;s;e;se;s;w;sw;se;sw;w;sw;nw;n;ne;ne;n;e;n;e;se;s;se;ne;ne;n;ne;n;s;sw;s;sw;sw;se;s;sw;se;s;e;ne;e;se;sw;ne;nw;w;sw;w;sw;ne;n;nw;ne;n;nw;nw;w;sw;se;s;s;se;nw;n;n;sw;w;sw;s;n;nw;n;ne;ne;n;e;n;n;n;.marsRide mars_lift_in_bottom;.marsRide mars_lift_up;e;s;se;e;s;e;e};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A smiling customs agent} {target} {agent}}};
+#list botmobs add {{{long} {An awed tourist} {target} {tourist}}};
+#list botmobs add {{{long} {A smiling tourist} {target} {tourist}}};
+#list botmobs add {{{long} {A wandering shutterbug} {target} {shutterbug}}};
+#list botmobs add {{{long} {A New York City cabbie} {target} {cabbie}}};
+#list botmobs add {{{long} {A space marine} {target} {marine}}};
+#list botmobs add {{{long} {An agitated looking colonist} {target} {colonist}}};
+#list botmobs add {{{long} {A burly looking colonist} {target} {colonist}}};
+#list botmobs add {{{long} {A weary looking colonist} {target} {colonist}}};
+#list botmobs add {{{long} {Lorna Greever, owner of Purgatory} {target} {lorna}}};
+#list botmobs add {{{long} {Teresa} {target} {teresa}}};
+#list botmobs add {{{long} {A scantily clad woman} {target} {woman}}};
+#list botmobs add {{{long} {A well built man} {target} {man}}};
+#list botmobs add {{{long} {An alluring dark haired woman} {target} {woman}}};
+#list botmobs add {{{long} {A drunkard} {target} {drunkard}}};
+#list botmobs add {{{long} {A burly barkeep} {target} {barkeep}}};
+#list botmobs add {{{long} {A thunderball junkie} {target} {junkie}}};
+#list botmobs add {{{long} {A tired looking man} {target} {man}}};
+#list botmobs add {{{long} {A steroid pumped goon} {target} {goon}}};
+#list botmobs add {{{long} {Nathan Hines} {target} {nathan}}};
+#list botmobs add {{{long} {A bubbly hotel clerk} {target} {clerk}}};
+#list botmobs add {{{long} {A cytel miner} {target} {miner}}};
+#list botmobs add {{{long} {A Cytel MineBot} {target} {minebot}}};
+#list botmobs add {{{long} {A cytel mining guard} {target} {guard}}};
+
+
+#NOP -- .marsRide <ride>: the mine elevator and its doors are rides (common/map/rides.tin), they send no room line when they stop.;
+#NOP -- The bot is paused until the ride is over, then goes on with the next step.;
+#alias {.marsRide}
+{
+    #if {@ride_waiting{}}
+    {
+        #return;
+    };
+    .pause;
+    .ride %1;
+    #delay {mars_ride} {.marsRideWait} {2};
+};
+
+#alias {.marsRideWait}
+{
+    #if {@ride_waiting{}}
+    {
+        #delay {mars_ride} {.marsRideWait} {1};
+    };
+    #else
+    {
+        .unpause;
+        ..;
+    };
+};
+#class {bot} {close}
+#read common/bot/generic.tin;

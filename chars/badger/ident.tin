@@ -103,6 +103,7 @@
 
 #alias {.bid_rows_on} {
     #var bid[reading] 1;
+    #var bid[rows] {%1};
     #class {bident_rows} {kill};
     #class {bident_rows} {open};
     #if {"%1" == "plain"} {
@@ -125,6 +126,17 @@
         .bid_inv_cont {%%1};
     } {8};
     #class {bident_rows} {close};
+};
+
+#NOP -- The inventory row action in actions.tin wins every row line, one action per line, so it hands them here.;
+#NOP -- Both readers below look for the star of a kept item themselves.;
+#alias {.bid_row} {
+    #var bid_rowline {%1};
+    #if {"$bid[rows]" == "plain"} {
+        .bid_inv_line {$bid_rowline};
+    } {
+        .bid_inv_shopline {$bid_rowline};
+    };
 };
 
 #alias {.bid_inv_kept} {
@@ -206,6 +218,8 @@
     #replace result {[%*]} {};
     #replace result {<%*>} {};
     #format result {%l} {$result};
+    #NOP -- A name that wrapped onto a second line has a run of spaces where the lines were joined;
+    #replace result {{ {2,}}} { };
     #regex {$result} {{^(?:a|an|the) (.*)$}} {
         #var result {&2};
     };
@@ -234,6 +248,7 @@
 #NOP -- items with that name, fallback the last word and its number among everything with that word in it;
 #alias {.bid_ident_plan} {
     #var bid_todo {};
+    #var bid_exam {};
     #var bid_seen_name {};
     #var bid_seen_word {};
     #var bid[skipped] 0;
@@ -242,10 +257,24 @@
         #var bid_w {@bid_word{$bid_clean}};
         #var bid_q $bid_inv[$bid_i][qty];
         #var bid_skip 0;
-        #if {$bid_inv[$bid_i][kept] || "$bid_clean" == "%*coffin%*" || "$bid_clean" == "%*coins%*"} {
+        #NOP -- Corpses and remains can't be identified, every try only fails;
+        #if {$bid_inv[$bid_i][kept] || "$bid_clean" == "%*coffin%*" || "$bid_clean" == "%*coins%*" || "$bid_clean" == "%*corpse%*" || "$bid_clean" == "%*remains%*"} {
             #var bid_skip 1;
         };
-        #if {&bid_known[$bid_clean]} {
+        #NOP -- What you wear, wield or hold is yours, kept or not, so it is never identified or examined.;
+        #if {"$bid_inv[$bid_i][name]" == "%*(worn%*" || "$bid_inv[$bid_i][name]" == "%*(wielded%*" || "$bid_inv[$bid_i][name]" == "%*(held%*"} {
+            #var bid_skip 2;
+        };
+        #NOP -- On a shop run, what you carried before the first load (bsell_own) is yours too, not loot.;
+        #if {"$bid[state]" == "sell" && &bsell_own[$bid_clean]} {
+            #var bid_skip 2;
+        };
+        #NOP -- The game doesn't find a quiver by "filled with 66 arrows", so that part is left off its name.;
+        #regex {$bid_clean} {{^(.+?) filled with \d+ .+$}} {
+            #var bid_clean {&2};
+            #var bid_w {@bid_word{$bid_clean}};
+        };
+        #if {$bid_skip == 0 && &bid_known[$bid_clean]} {
             #var bid_skip 1;
             #math bid[skipped] {$bid[skipped] + $bid_q};
         };
@@ -259,6 +288,12 @@
                     #math {bid_seen_word[$bid_w]} {$bid_seen_word[$bid_w] + 1};
                 };
             };
+            #NOP -- A name identified before is not cast on again, but it is still examined once for idata.;
+            #if {$bid_skip == 1 && &bid_known[$bid_clean] && $bid_seen_name[$bid_clean] == 1 && !$bid_inv[$bid_i][kept]} {
+                #if {"$ix_on" != "0" && !@ix_done{$bid_clean}} {
+                    #list bid_exam add {{{target} {$bid_clean} {fallback} {$bid_w $bid_seen_word[$bid_w]} {name} {$bid_clean}}};
+                };
+            };
             #if {!$bid_skip} {
                 #if {$bid_seen_name[$bid_clean] > 1} {
                     #var bid_t {$bid_clean $bid_seen_name[$bid_clean]};
@@ -270,16 +305,19 @@
         };
     };
     #var bid[total] &bid_todo[];
+    #var bid_nothing {};
+    #var bid_nofull {};
     #var bid[done] 0;
     #var bid[cursed] 0;
     #var bid_cursed {};
     #var bid[missed] 0;
+    #var bid[copies] 0;
     #var bid[sp_wait] 0;
     #NOP -- sp ran out earlier in this run and never came back, so the rest goes on unidentified;
     #if {$bid[sp_out] && $bid[total] > 0} {
         .bid_echo {<faa>out of sp, $bid[total] items left unidentified.<088>};
         #var bid[missed] $bid[total];
-        $bid[ident_next];
+        .bid_exam_start;
         #return;
     };
     #if {$bid[total] == 0} {
@@ -288,7 +326,7 @@
         } {
             .bid_echo {nothing to identify.};
         };
-        $bid[ident_next];
+        .bid_exam_start;
         #return;
     };
     #math bid[sp_need] {$bid[total] * 55};
@@ -307,11 +345,21 @@
         #return;
     };
     #math bid[i] {$bid[i] + 1};
+    #NOP -- Once the game says there is nothing to identify about a name (weapons), its other copies are skipped;
+    #while {$bid[i] <= &bid_todo[] && &bid_nothing[$bid_todo[$bid[i]][name]]} {
+        #math bid[copies] {$bid[copies] + 1};
+        #math bid[i] {$bid[i] + 1};
+    };
     #if {$bid[i] > &bid_todo[]} {
         .bid_ident_end;
         #return;
     };
-    #var bid[try] target;
+    #NOP -- A name the game didn't know for an earlier copy goes straight to the last word for the rest;
+    #if {&bid_nofull[$bid_todo[$bid[i]][name]]} {
+        #var bid[try] fallback;
+    } {
+        #var bid[try] target;
+    };
     .bid_cast;
 };
 
@@ -369,23 +417,27 @@
     };
     #var bid_target {$bid_todo[$bid[i]][$bid[try]]};
     #var bid[answer] {};
+    #var bid[unid] {};
     #class {bident_cast} {kill};
     #class {bident_cast} {open};
     #NOP -- only the new name is known now. The old one (malachite ring) is shared by rings and potions that;
     #NOP -- identify as something else, and the liquid colour is cleaned off it;
     #action {^You identify the %* as %*.$} {
         #var {bid_known[@bid_clean{%%2}]} {1};
+        #var bid[unid] {%%1};
         #var bid[answer] ok;
         #delay {bid_wait} {.bid_answer} {0.3};
     } {4};
     #NOP -- the game wraps long lines. This one and the Cannot find one below still match when the end goes on;
     #NOP -- to the next line, the full line above goes first when it fits;
     #action {^You identify the %* as %*} {
+        #var bid[unid] {%%1};
         #var bid[answer] ok;
         #delay {bid_wait} {.bid_answer} {0.3};
     } {5};
     #action {^There is nothing to identify about %*} {
         #var {bid_known[$bid_todo[$bid[i]][name]]} {1};
+        #var {bid_nothing[$bid_todo[$bid[i]][name]]} {1};
         #var bid[answer] ok;
         #delay {bid_wait} {.bid_answer} {0.3};
     } {4};
@@ -407,20 +459,39 @@
     #class {bident_cast} {kill};
     #if {"$bid[answer]" == "ok"} {
         #math bid[done] {$bid[done] + 1};
-    };
-    #elseif {"$bid[answer]" == "missing" && "$bid[try]" == "target"} {
-        #NOP -- a name with "of" in it is one identify already gave, so it is done. Others try the last word;
-        #if {"$bid_todo[$bid[i]][name]" == "%* of %*"} {
-            #var {bid_known[$bid_todo[$bid[i]][name]]} {1};
-            #math bid[done] {$bid[done] + 1};
-        } {
-            #var bid[try] fallback;
-            .bid_cast;
+        #NOP -- An item not examined before is examined for idata (item_examine.tin), then the next one.;
+        #if {"$ix_on" != "0" && !@ix_done{$bid_todo[$bid[i]][name]}} {
+            #var ix_src {$bid_todo[$bid[i]][name]};
+            #NOP -- The name it had before identify, so idata shows the item had to be identified.;
+            #var ix_unid {$bid[unid]};
+            .ix_examine {$bid_target} {.bid_ident_next};
             #return;
         };
     };
+    #elseif {"$bid[answer]" == "missing" && "$bid[try]" == "target"} {
+        #NOP -- The game didn't know the whole name, so the last word is tried (bunch of tobacco is tobacco).;
+        #var {bid_nofull[$bid_todo[$bid[i]][name]]} {1};
+        #var bid[try] fallback;
+        .bid_cast;
+        #return;
+    };
     #else {
         #math bid[missed] {$bid[missed] + 1};
+        #NOP -- Neither the name nor its last word was found, so the other copies of that name are skipped too;
+        #if {"$bid[answer]" == "missing"} {
+            #var {bid_nothing[$bid_todo[$bid[i]][name]]} {1};
+            #NOP -- It is still examined once for idata, by the part of its name before to, with or a quote.;
+            #if {"$ix_on" != "0" && !@ix_done{$bid_todo[$bid[i]][name]}} {
+                #var bid_target {$bid_todo[$bid[i]][name]};
+                #regex {$bid_target} {{^(.+?) (?:to|with|containing|for) .+$}} {
+                    #var bid_target {&2};
+                };
+                #var ix_src {$bid_todo[$bid[i]][name]};
+                #var bid[ew_then] {.bid_ident_next};
+                .ix_examine {$bid_target} {.bid_exam_words {$bid_todo[$bid[i]][name]}};
+                #return;
+            };
+        };
     };
     .bid_ident_next;
 };
@@ -431,11 +502,112 @@
     #if {$bid[cursed] > 0} {
         #var bid_note {, $bid[cursed] cursed};
     };
+    #if {$bid[copies] > 0} {
+        #var bid_note {$bid_note, $bid[copies] more copies of the same names not cast on};
+    };
     #if {$bid[missed] > 0} {
-        #var bid_note {$bid_note, $bid[missed] not identified (weapons can't be)};
+        #var bid_note {$bid_note, $bid[missed] not identified};
     };
     .bid_echo {identified $bid[done] of $bid[total]$bid_note.};
-    $bid[ident_next];
+    .bid_exam_start;
+};
+
+#NOP -- Items identified before (bid_exam, from .bid_ident_plan) that idata has no examine for yet are examined now.;
+#NOP -- The full name goes first and the last word if the game doesn't know it. Then the trip goes on.;
+#alias {.bid_exam_start} {
+    #var bid[ex] 0;
+    .bid_exam_next;
+};
+
+#alias {.bid_exam_next} {
+    #if {"$bid[state]" == "idle"} {
+        #return;
+    };
+    #math bid[ex] {$bid[ex] + 1};
+    #if {$bid[ex] > &bid_exam[]} {
+        $bid[ident_next];
+        #return;
+    };
+    #var bid[ex_try] target;
+    #var ix_src {$bid_exam[$bid[ex]][name]};
+    .ix_examine {$bid_exam[$bid[ex]][target]} {.bid_exam_after};
+};
+
+#alias {.bid_exam_after} {
+    #if {"$bid[state]" == "idle"} {
+        #return;
+    };
+    #if {!$ix_saved && "$bid[ex_try]" == "target"} {
+        #var bid[ex_try] fallback;
+        #var ix_src {$bid_exam[$bid[ex]][name]};
+        #var bid[ew_then] {.bid_exam_next};
+        .ix_examine {$bid_exam[$bid[ex]][fallback]} {.bid_exam_words {$bid_exam[$bid[ex]][name]}};
+        #return;
+    };
+    .bid_exam_next;
+};
+
+#NOP -- .bid_exam_words <name>: the examine before this one found nothing, so the single words of the name are tried, the last one first.;
+#NOP -- The game only knows a pair of boots as boots, and a flashlight. with a dot at the end as flashlight.;
+#NOP -- A word can belong to another item you carry. That answer is saved under its own name, and the next word is tried.;
+#NOP -- bid[ew_then] runs when the item was found or no word is left.;
+#alias {.bid_exam_words} {
+    #var bid[ew_name] {%1};
+    #if {$ix_saved} {
+        $bid[ew_then];
+        #return;
+    };
+    #format bid_ew_text {%l} {%1};
+    #replace bid_ew_text {{[^a-z0-9 -]}} {};
+    #replace bid_ew_text {{ +}} {;};
+    #list bid_ew create {$bid_ew_text};
+    #var bid[ew_i] {&bid_ew[]};
+    .bid_exam_word;
+};
+
+#alias {.bid_exam_word} {
+    #if {"$bid[state]" == "idle"} {
+        #return;
+    };
+    #var bid_ew_w {};
+    #while {$bid[ew_i] > 0 && "$bid_ew_w" == ""} {
+        #var bid_ew_w {$bid_ew[$bid[ew_i]]};
+        #format bid_ew_len {%L} {$bid_ew_w};
+        #if {$bid_ew_len < 3 || "$bid_ew_w" == "{the|and|with|from|for|pair|some}"} {
+            #var bid_ew_w {};
+        };
+        #math bid[ew_i] {$bid[ew_i] - 1};
+    };
+    #if {"$bid_ew_w" == ""} {
+        $bid[ew_then];
+        #return;
+    };
+    #var ix_src {};
+    .ix_examine {$bid_ew_w} {.bid_exam_word_after};
+};
+
+#alias {.bid_exam_word_after} {
+    #if {"$bid[state]" == "idle"} {
+        #return;
+    };
+    #var bid_ew_hit 0;
+    #if {$ix_saved} {
+        .ix_key {$ix_name};
+        #var bid_ew_got {$ixKey};
+        .ix_key {$bid[ew_name]};
+        #if {"$bid_ew_got" == "%*$ixKey%*"} {
+            #var bid_ew_hit 1;
+            #class {idata_learned} {open};
+            #var {ixDone_$ixKey} {1};
+            #class {idata_learned} {close};
+            .ix_save_soon;
+        };
+    };
+    #if {$bid_ew_hit} {
+        $bid[ew_then];
+    } {
+        .bid_exam_word;
+    };
 };
 
 #NOP -- .bid_dispose_cursed <alias>: dispose of what identify said was cursed (the mage box won't take it), last;
@@ -541,7 +713,7 @@
     #format bid_bags {%d} {$bagcount};
     #if {$bid_bags > 0} {
         #loop @bag_first{} $bid_bags bid_b {
-            #send {get all from bag $bid_b};
+            #send {get all from @bagId{$bid_b}};
         };
     };
     #NOP -- the deep pocket (pPocket) holds loot too. deep pocket, so the pocket watch is never the one;
@@ -1046,6 +1218,8 @@
         .bsell_row {%%0};
     } {8};
     #class {bident_shop} {close};
+    #NOP -- The inventory row action in actions.tin wins the shop rows too, and hands them to .bsell_handrow while this is set;
+    #var bsell[reading] 1;
     #NOP -- sent past the i alias. It clears the freezer and cooler flags and waits for your inventory lines to set;
     #NOP -- them back, but a shop lists them as sell rows, so after a shop run the morgue check thought you had neither;
     #send {i};
@@ -1064,8 +1238,17 @@
     };
 };
 
+#NOP -- A shop list row from the row action in actions.tin, the kept star is read by .bsell_row;
+#alias {.bsell_handrow} {
+    #var bsell_hline {%1};
+    #regex {$bsell_hline} {{^[0-9]+ +: .*? +(keeping|[0-9]+) *$}} {
+        .bsell_row {$bsell_hline};
+    };
+};
+
 #alias {.bsell_read} {
     #class {bident_shop} {kill};
+    #var bsell[reading] 0;
     #var gid[state] idle;
     #if {&bsell_rows[] == 0} {
         .bid_echo {<faa>no price list at $bsell[shop], skipping it.<088>};

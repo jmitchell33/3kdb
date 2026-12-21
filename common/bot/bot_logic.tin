@@ -30,6 +30,27 @@
 
 
 
+#NOP -- @bot_notrip{}: 1 where a walk out of the bot (a donate, sell or bank trip) can't start. That is while a map ride is;
+#NOP -- under way (common/map/rides.tin), or in a room the bot file lists in bot_notrip_rooms, like a shuttle in flight.;
+#NOP -- A bot_notrip_rooms of all holds trips for the whole run. The bot file's #class bot drops the list with the bot.;
+#function {bot_notrip} {
+    #var result 0;
+    #if {"$ride[state]" != ""} {
+        #return 1;
+    };
+    #if {&{bot_notrip_rooms} && "$bot[active]" == "1"} {
+        #if {"$bot_notrip_rooms" == "all"} {
+            #return 1;
+        };
+        #map get roomvnum bot_notrip_vnum;
+        #foreach {$bot_notrip_rooms} {bot_notrip_room} {
+            #if {"$bot_notrip_room" == "$bot_notrip_vnum"} {
+                #var result 1;
+            };
+        };
+    };
+};
+
 #NOP -- Walk to the bot's start room. The sewers bot gets there itself (common/areas/chaos_sewers.tin): the;
 #NOP -- map can't walk into the Chaos Sewers, and inside them a slip breaks a speedwalk.;
 #NOP -- The Section Z bots (but sectionz-arcade) get in themselves (common/areas/sectionz.tin): a map walk;
@@ -40,6 +61,14 @@
         #return;
     };
     #if {"$bot[alias]" == "sectionz" || "$bot[alias]" == "sectionz-fast" || "$bot[alias]" == "sectionz-20" || "$bot[alias]" == "sectionz-40"} {
+        #return;
+    };
+    #NOP -- Serinth 1.0 and 2.0 started inside the area walk back to where they stopped (common/areas/serinth.tin);
+    #if {"$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2"} {
+        .s2ResumeStart;
+    };
+    #NOP -- The Lucanus bot works out its own walk to each boss from wherever you are (common/bot/bots/lucanus.tin);
+    #if {"$bot[alias]" == "lucanus"} {
         #return;
     };
     #NOP -- The Borg Cubes are behind the Midway shuttle, which a map walk can't wait for, so go-midway (in;
@@ -114,6 +143,7 @@
             #if {"$midway[state]" != ""} {.midwayStop {bot start cancelled}};
             #unaction {^You gaze about as the room solidifies};
             #NOP -- and a step walk to the start room;
+            #undelay {swalk_refind};
             #if {"$swalk[botstart]" != ""} {.swalk_stop};
             #unalias {.stop};
             #echo {Bot start cancelled.};
@@ -522,6 +552,10 @@
     #format tmpLoop {%p} {%5};
     #format tmpPlayerCheck {%p} {%6};
     #format tmpTags {%p} {%7};
+    #NOP -- An empty item adds nothing to a list, so a bot with no tags gets none to keep its slot in botlist_tags.;
+    #if {"$tmpTags" == ""} {
+        #var tmpTags {none};
+    };
 
     #list botlist_file add {$tmpFile};
     #list botlist_alias add {$tmpAlias};

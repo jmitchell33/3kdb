@@ -1,0 +1,60 @@
+#class {gamalisland} {kill};
+#class {gamalisland} {open};
+
+#NOP -- Gamal Island (Fantasy): the arch with the glowing mist, in the east wing of the temple's living quarters, leads to the dragon.;
+#NOP -- It only lets in someone who carries the Talisman of the Dragon, which Grand Master Tho-razin drops in the Inner Temple.;
+
+#var gm_talisman 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the talisman off his corpse, only while the gamalisland bot runs.;
+#alias {.gm_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "gamalisland"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Tho-razin%*" && "$deathReport[mob_killed]" != "%*Grand Master%*"} {
+        #return;
+    };
+    #class {gm_hold} {kill};
+    #class {gm_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags it in between. The keep line proves it is yours.;
+    #action {^You keep Talisman of the Dragon.$} {
+        #var gm_talisman 1;
+    } {3};
+    #class {gm_hold} {close};
+    #delay {gm_hold} {#class {gm_hold} {kill}} {5};
+    get talisman of the dragon from corpse;
+    keep talisman of the dragon;
+};
+
+#NOP -- .gm_arch <steps>: bot step in front of the arch. Without the talisman the bot leaves out that many steps, the dragon and its vault.;
+#alias {.gm_arch} {
+    .pause;
+    #if {"$gm_talisman" != "1"} {
+        #echo {<faa>Gamal Island:<088> no Talisman of the Dragon from Tho-razin, the dragon behind the arch is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    #delay {gm_arch} {..} {1};
+};
+
+#NOP -- Bot step in the vault behind the dragon: pick up its six pieces of armour from the floor.;
+#NOP -- A piece you have no room for stays there.;
+#alias {.gm_vault} {
+    .pause;
+    #if {"$room_short" == "%*Treasure Vault of the Temple%*"} {
+        #foreach {gloves;helm;boots;shield;armour;ring} {gm_piece} {
+            #send {get dragon $gm_piece};
+        };
+    };
+    #delay {gm_arch} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the talisman it kept.;
+#alias {.gm_release} {
+    #undelay {gm_arch};
+    #if {"$gm_talisman" == "1"} {
+        unkeep talisman of the dragon;
+    };
+    #var gm_talisman 0;
+};
+
+#class {gamalisland} {close};

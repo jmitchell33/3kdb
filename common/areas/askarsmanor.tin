@@ -1,0 +1,224 @@
+#class {askarsmanor} {kill};
+#class {askarsmanor} {open};
+
+#NOP -- Askar's Manor: the askarsmanor bot does the Precious Stone quest first, then kills the rest of the manor.;
+#NOP -- Bread from the kitchen oven goes to Padrin in the maze center, who tells you the words for the Key Scroll.;
+#NOP -- A purple flower from the maze goes to Miranda in the cellar, who tells you how to reach through the ward.;
+#NOP -- The Key Scroll on the hallway wall then opens the painting at the top of the stairs, and the Death Beast;
+#NOP -- past it sometimes drops the Precious Stone, a sword. Every quest item is kept as soon as it is taken.;
+#NOP -- Padrin is a thief. When you walk in he unkeeps everything you can drop, without a message, and steals some of it.;
+#NOP -- The bot kills him after he gets the bread, and his corpse gives back what he stole.;
+#NOP -- Each step only runs while the askarsmanor bot does.;
+
+#var am_bread 0;
+#var am_flower 0;
+#var am_scroll 0;
+#var am_stone 0;
+
+#NOP -- Bot step in the kitchen: the bread is in the oven. It is kept only once the game says it was taken.;
+#alias {.am_bread} {
+    .pause;
+    #class {am_step} {kill};
+    #class {am_step} {open};
+    #action {^You take the bread from the oven.$} {
+        keep bread;
+        #var am_bread 1;
+    } {3};
+    .am_none {bread} {no bread in the oven yet, Padrin only gets killed.};
+    #class {am_step} {close};
+    get bread;
+    #delay {am_step} {
+        #class {am_step} {kill};
+        ..;
+    } {3};
+};
+
+#NOP -- .am_none <word> <echo>: inside a step's am_step class, hides the game's "There is no <word> here." once,;
+#NOP -- echoes what it means instead and lets the bot carry on at once. The class goes when the step ends.;
+#alias {.am_none} {
+    #action {^There is no %1 here.$} {
+        #line gag;
+        #echo {<cfb>Askar's Manor:<088> %2};
+        #undelay {am_step};
+        #undelay {am_wait};
+        #class {am_step} {kill};
+        ..;
+    } {3};
+};
+
+#NOP -- Bot step in the maze room with the purple flowers on the bushes.;
+#alias {.am_flower} {
+    .pause;
+    #class {am_step} {kill};
+    #class {am_step} {open};
+    #action {^You pick a flower from the hedge.$} {
+        keep flower;
+        #var am_flower 1;
+    } {3};
+    .am_none {flower} {no flower on the hedge yet, Miranda only gets killed.};
+    #class {am_step} {close};
+    get flower;
+    #delay {am_step} {
+        #class {am_step} {kill};
+        ..;
+    } {3};
+};
+
+#NOP -- Bot step at the start: the game's kill trigger (ktrig) is held off until the Death Beast's corpse is done,;
+#NOP -- so it can't bag a quest item or the Precious Stone first. .am_hold or .am_release gives it back.;
+#alias {.am_start} {
+    .pause;
+    #var am_bread 0;
+    #var am_flower 0;
+    #var am_scroll 0;
+    #var am_stone 0;
+    .ktrig_hold;
+    ..;
+};
+
+#NOP -- Bot step in the maze room before Padrin's. Padrin unkeeps what you carry and steals some of it when you walk in.;
+#NOP -- His corpse gives it back to your own corpse actions. A player can also set am_padrin_before to an alias that runs here.;
+#NOP -- It must end with .. so the bot carries on. Nothing runs when the variable doesn't exist.;
+#alias {.am_before_padrin} {
+    .pause;
+    #if {&{am_padrin_before}} {
+        $am_padrin_before;
+    } {
+        ..;
+    };
+};
+
+#NOP -- Bot step in the maze center: Padrin gets the bread, then he is killed. .am_hold takes the stolen items back.;
+#NOP -- Without the bread he is only killed. With no Padrin there the bot echoes it and carries on.;
+#alias {.am_padrin} {
+    .pause;
+    #class {am_step} {kill};
+    #class {am_step} {open};
+    .am_none {padrin} {Padrin isn't here (not back yet), moving on.};
+    #class {am_step} {close};
+    #if {$am_bread} {
+        give bread to padrin;
+        #var am_bread 0;
+    };
+    kill padrin;
+    #delay {am_wait} {..} {60};
+};
+
+#NOP -- Bot step in the cellar: Miranda gets the flower, then she is killed.;
+#alias {.am_miranda} {
+    .pause;
+    #class {am_step} {kill};
+    #class {am_step} {open};
+    .am_none {miranda} {Miranda isn't here (not back yet), moving on.};
+    #class {am_step} {close};
+    #if {$am_flower} {
+        give flower to miranda;
+        #var am_flower 0;
+    };
+    kill miranda;
+    #delay {am_wait} {..} {60};
+};
+
+#NOP -- Bot step in the long hallway: the Key Scroll is the blank scroll high on the west wall.;
+#NOP -- It only comes off the wall once Miranda has taught you how to reach through the ward.;
+#alias {.am_scroll} {
+    .pause;
+    #class {am_step} {kill};
+    #class {am_step} {open};
+    #action {^and you take the scroll.$} {
+        keep scroll;
+        #var am_scroll 1;
+    } {3};
+    .am_none {scroll} {no Key Scroll on the wall, so no painting this run.};
+    #class {am_step} {close};
+    get scroll;
+    #delay {am_step} {
+        #class {am_step} {kill};
+        ..;
+    } {3};
+};
+
+#NOP -- Bot step at the top of the stairs: with the Key Scroll the painting takes you to the misty path.;
+#NOP -- Without it the next 9 steps (the misty path and back through the portal) are skipped.;
+#alias {.am_painting} {
+    .pause;
+    #if {!$am_scroll} {
+        #echo {<faa>Askar's Manor:<088> no Key Scroll, the Death Beast is skipped.};
+        #math bot[step] {$bot[step] + 9};
+        ..;
+        #return;
+    };
+    enter painting;
+    #delay {am_step} {.am_painting_in} {3};
+};
+
+#NOP -- Carries on once the map is on the misty path, or skips it when the painting sent you back.;
+#alias {.am_painting_in} {
+    #map get roomvnum am_vnum;
+    #if {"$am_vnum" != "44561"} {
+        #echo {<faa>Askar's Manor:<088> the painting did not let you through, the Death Beast is skipped.};
+        #math bot[step] {$bot[step] + 9};
+    };
+    ..;
+};
+
+#NOP -- Corpse step (common/corpsetrig.tin), only while the askarsmanor bot runs.;
+#NOP -- Padrin: take back what he stole and keep every item noted before his room, before any corpse action bags it.;
+#NOP -- Miranda: the bot carries on. Death Beast: keep the Precious Stone if it dropped.;
+#alias {.am_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "askarsmanor"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" == "%*Padrin%*"} {
+        #undelay {am_wait};
+        #NOP -- am_padrin_after: an alias a player can set to run on his corpse before the corpse actions.;
+        #if {&{am_padrin_after}} {
+            $am_padrin_after;
+        };
+        #delay {am_wait} {..} {4};
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" == "%*Miranda%*"} {
+        #undelay {am_wait};
+        #delay {am_wait} {..} {3};
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" == "%*Death Beast%*" || "$deathReport[mob_killed]" == "%*Death beast%*"} {
+        #class {am_stone} {kill};
+        #class {am_stone} {open};
+        #action {^{A |The |}Precious Stone%*: Ok.$} {
+            #class {am_stone} {kill};
+            #undelay {am_stone};
+            #var am_stone 1;
+            #echo {<cfb>Askar's Manor:<088> the Death Beast dropped the Precious Stone, it is kept.};
+        } {3};
+        #class {am_stone} {close};
+        #delay {am_stone} {#class {am_stone} {kill}} {5};
+        #NOP -- The get and the keep go out together, or a corpse action like a bag takes it in between.;
+        get precious stone from corpse;
+        keep precious stone;
+        #NOP -- The Death Beast is the last quest kill, so the kill trigger comes back once its corpse is done.;
+        #delay {am_ktrig} {.ktrig_release} {6};
+    };
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of quest items it still holds.;
+#alias {.am_release} {
+    #if {$am_bread} {
+        unkeep bread;
+    };
+    #if {$am_flower} {
+        unkeep flower;
+    };
+    #if {$am_scroll} {
+        unkeep scroll;
+    };
+    #var am_bread 0;
+    #var am_flower 0;
+    #var am_scroll 0;
+    #undelay {am_ktrig};
+    #class {am_step} {kill};
+    .ktrig_release;
+};
+
+#class {askarsmanor} {close};

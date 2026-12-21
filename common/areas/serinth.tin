@@ -1,18 +1,60 @@
 #class {area_serinth} {kill};
 #class {area_serinth} {open};
 
-#action {You finally wake up again after drifting through time and space for what} {#15 sopem2};
+#NOP -- SOPEM (Serinth 1.0 and 2.0): sleep on the altar, wake in the dungeon, then search the east wall until the long spike shows, and push it.;
+#NOP -- The search often fails (You start to get bored of searching), so it is sent again a second apart, up to 20 times.;
+#NOP -- After the push the floor drops you into the Foul smelling room.;
+#NOP -- The map's sleep on altar exits are the sopem_altar and sopem1_altar rides (common/map/rides.tin), which wait for that fall;
+#action {^You finally wake up again after drifting through time and space for what} {
+    .sopem_search 1;
+} {2};
 
-#alias {sopem1} {enter sopem;center;center;sleep upon altar};
-#alias {sopem2} {
-    #5 {examine east wall;search east wall;examine spikes;search spikes;examine spike;search spike};
-    push long spike;
-}
+#alias {.sopem_search} {
+    #class {sopem_search} {kill};
+    #if {%1 > 20} {
+        #echo {<fab>Sopem: no long spike after 20 searches, search east wall and push spike yourself.<088>};
+        #return;
+    };
+    #class {sopem_search} {open};
+    #action {^You search the east wall very carefully and notice one of the spikes is} {
+        #undelay {sopem_search};
+        #var sopem_push 0;
+        #delay {sopem_search} {look at spike;push spike} {1};
+    } {2};
+    #NOP -- A push right after the find is not taken (Push which spike, or Push what), and one after a look at the spike is.;
+    #NOP -- So it looks and pushes again until the spike moves, up to 20 times;
+    #action {^Push {which spike\?|what, the symbol\?}} {
+        #math sopem_push {$sopem_push + 1};
+        #if {$sopem_push > 20} {
+            #class {sopem_search} {kill};
+            #echo {<fab>Sopem: the long spike won't push, try push spike yourself.<088>};
+            #return;
+        };
+        #delay {sopem_search} {look at spike;push spike} {1};
+    } {1};
+    #action {^You push the longer spike with all your strength} {
+        #class {sopem_search} {kill};
+        #undelay {sopem_search};
+    } {2};
+    #action {^You search the east wall carefully but you don't see anything strange} {
+        #class {sopem_search} {kill};
+        #math sopem_n {%1 + 1};
+        #delay {sopem_search} {.sopem_search $sopem_n} {1};
+    } {2};
+    #class {sopem_search} {close};
+    search east wall;
+    #NOP -- In case neither line comes;
+    #math sopem_n {%1 + 1};
+    #delay {sopem_search} {.sopem_search $sopem_n} {5};
+};
+
 
 #NOP -- HURINTEON 2.0;
 #action {The maelstrom of energy increases in size and power.} {#if {!$idle_flag && "$area" == "Serinth: The 2nd Dimension" && "$incombat" == "1"} {pull lever;smash orb}};
 
+#NOP -- byrontic_from is the room the throw came from, for the bots that walk back to the fight;
 #action {Byrontic grabs you in his massive claws, leaps into the air, and flings} {
+    #map get roomvnum byrontic_from;
     #var byrontic_found 0;
     #delay 2 {look};
     #class byrontic_ports open;
@@ -56,7 +98,108 @@
     #action {%*Mountain ledge (se,w)%*} {#var byrontic_found 1;#map goto 28380;} {1};
     #action {%*Mountain ledge (w,se)%*} {#var byrontic_found 1;#map goto 28380;} {1};
     #class byrontic_ports close;
-    #delay 4 {#if $byrontic_found {#class byrontic_ports kill;go byrontic;#var byrontic_found 0;}};
+    #NOP -- The Lucanus and Serinth 2.0 bots walk back themselves, so a .pause keeps you where you landed;
+    #delay {byrontic_landed} {
+        #class byrontic_ports kill;
+        #if {"$bot[alias]" == "lucanus" || "$bot[alias]" == "serinth2"} {
+            .lucFlung;
+        };
+        #elseif {$byrontic_found} {
+            go byrontic;
+            #var byrontic_found 0;
+        };
+    } {4};
+};
+
+#NOP -- RUNESWORD: Brytex and Koricu drop ancient runes (an ancient rune (glowing white)).;
+#NOP -- The runes come in black, yellow, green, white, silver, red or blue. In 2.0 Sholitia drops The Legendary Runesword.;
+#NOP -- The Rune sword (enchanted) from Serinth 1.0 is a plain sword and is not taken.;
+#NOP -- With ser_rune_keep set to 1 they are taken out of the corpse and kept before any corpse action can bag them.;
+#NOP -- That only happens while the +serinth2 or +lucanus bot runs. corpse_trig (common/corpsetrig.tin) calls this first.;
+#NOP -- The get and the keep go out together. When nothing came out, the keep only costs a You have no line.;
+#NOP -- ser_rune_do: a command a player can set in their own files, empty by default. It runs once for each item;
+#NOP -- that came out, with its word (rune or runesword) after it.;
+#if {&{ser_rune_keep} == 0} {
+    #var ser_rune_keep 0;
+};
+#if {&{ser_rune_do} == 0} {
+    #var ser_rune_do {};
+};
+#alias {.ser_rune_hold} {
+    #if {"$ser_rune_keep" != "1" || "$bot[active]" != "1"} {
+        #return;
+    };
+    #if {"$bot[alias]" != "serinth2" && "$bot[alias]" != "lucanus"} {
+        #return;
+    };
+    #var ser_rw {};
+    #regex {$deathReport[mob_killed]} {^{Brytex|Koricu}} {
+        #var ser_rw rune;
+    };
+    #regex {$deathReport[mob_killed]} {^Sholitia} {
+        #var ser_rw runesword;
+    };
+    #if {"$ser_rw" == ""} {
+        #return;
+    };
+    #map get roomarea ser_rarea;
+    #if {"$ser_rarea" != "Serinth: The 2nd Dimension"} {
+        #return;
+    };
+    #class {ser_rune_get} {kill};
+    #class {ser_rune_get} {open};
+    #NOP -- Ok[.] without braces keeps the pattern apart from other plain Ok. actions, two actions with the same pattern are one action.;
+    #NOP -- Only one action fires for a line, the lowest priority number. Priority 2 wins over a character's own Ok. action.;
+    #NOP -- The Lucanus pickup (.luc_hold, priority 1) runs first on Brytex, its gets are sent first and answered first.;
+    #NOP -- Its actions are gone once its own answers are in, so the next Ok. is this get's.;
+    #action {^Ok[.]$} {
+        .ser_rune_end;
+        #if {"$ser_rune_do" != ""} {
+            $ser_rune_do $ser_rw;
+        };
+    } {2};
+    #action {^There is no {rune|runesword} in the corpse.$} {
+        .ser_rune_end;
+    } {2};
+    #class {ser_rune_get} {close};
+    #NOP -- The get and the keep go out together, or a corpse action like a bag takes it in between.;
+    get $ser_rw from corpse;
+    keep $ser_rw;
+    #delay {ser_rune_get} {.ser_rune_end} {3};
+};
+
+#alias {.ser_rune_end} {
+    #undelay {ser_rune_get};
+    #class {ser_rune_get} {kill};
+};
+
+#NOP -- SERINTH BOT RESUME: +serinth (1.0) and +serinth2 save their step and room in my[serinth] and my[serinth2] as they walk.;
+#NOP -- The saving is done by the s2_save ticker in common/bot/bots/serinth_walk.tin.;
+#NOP -- Started inside the area, a bot walks back there and carries on, so a lost connection or a death doesn't mean starting the lap over.;
+#NOP -- Started at its start room or outside the area, it starts a new lap.;
+#NOP -- .bot_run_start (common/bot/bot_logic.tin) calls this before its walk.;
+#NOP -- s2_resume_area: the map areas each bot walks, a regex.;
+#var s2_resume_area {
+    {serinth}{Serinth|Dragon Isle}
+    {serinth2}{Serinth: The 2nd Dimension}
+};
+#alias {.s2ResumeStart} {
+    #var s2_resume_step 0;
+    #if {"$my[$bot[alias]][step]" == "" || "$my[$bot[alias]][vnum]" == ""} {
+        #return;
+    };
+    #map get roomarea s2_ra;
+    #map get roomvnum s2_rv;
+    #var s2_rin 0;
+    #regex {$s2_ra} {^{$s2_resume_area[$bot[alias]]}$} {
+        #var s2_rin 1;
+    };
+    #if {!$s2_rin || "$s2_rv" == "$bot[start_vnum]"} {
+        #return;
+    };
+    #var s2_resume_step $my[$bot[alias]][step];
+    #var bot[start_vnum] $my[$bot[alias]][vnum];
+    #echo {<afa>+$bot[alias]: picking up where it stopped, step $s2_resume_step in room $bot[start_vnum]. Start it at its start room for a new lap.<088>};
 };
 
 #class {area_serinth} {close};

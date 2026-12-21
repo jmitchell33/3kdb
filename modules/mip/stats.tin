@@ -112,6 +112,7 @@
 				#var my[dead] 0;
 			};
 			#if {$mip[round] < $mip[last_round]} {#var last_fight_rounds $mip[last_round]};
+			.roundCarry;
 
 			#NOP Combat round counter;
 			#if !$total_rounds {#var total_rounds 1} {#math total_rounds {$total_rounds + 1};};
@@ -144,6 +145,10 @@
 #ALIAS {.mipProcessFFFK} {
     #IF {"%1" != ""} {
         #var enemy[name] %1;
+        #NOP -- The rod rune and mage protection follow the alignment of the mob (common/areas/mob_align.tin).;
+        #if {"$mob_fight_ready" == "1"} {
+            .mob_fight_align {%1};
+        };
         #if $vaf[numbers] {
             #var enemy[target] {${enemy[name_numbers]}};
         } {
@@ -157,6 +162,8 @@
     } {
         #NOP Empty mob name: store last name then clear enemy state;
         #var {enemy[last][name]} {$enemy[name]};
+        #NOP -- The next fight looks its mob up again, a bot may have changed the side since.;
+        #var mob_fight_last {};
         #VAR {enemy[name]} {};
         #VAR {enemy[target]} {};
         #VAR {enemy[graph]} {};
@@ -248,8 +255,8 @@
 		#REGEX {$mip[gline][1]}	{Gem:%d\%}  		{#VAR {my[gem]}				   {&1}	}	{#VAR {my[gem]}					{0}	};
 		#REGEX {$mip[gline][1]}	{MC:%d}				{#VAR {my[mental_cognition]}   {&1}	}	{#NOP};
 		#REGEX {$mip[gline][1]}	{*I%d*}				{#VAR {my[immersion][rounds]}  {&1}	}	{#VAR {my[immersion][rounds]}	{0}	};
-		#REGEX {$mip[gline][1]} {ST:%d\/%d}			{#VAR {my[spelltap][bonus]}    {&1};
-                                                     #VAR {my[spelltap][corpses]}  {&2}};
+		#NOP The corpses tapped right now (the second ST number) are counted from the tap line, see common/guilds/mage/actions.tin;
+		#REGEX {$mip[gline][1]} {ST:%d\/%d}			{#VAR {my[spelltap][bonus]}    {&1}};
 
 		#format hpbar_prots_active {%L} {${hpbar_prots}};
 		#NOP Prots from gline disabled below - mage hpbar parses prots from hpbar line instead. Left in case MIP becomes reliable;
@@ -680,6 +687,39 @@
 	#REPLACE {result} {<v} {<859>};
 	#REPLACE {result} {<s} {<279>};
 	#REPLACE {result} {<w} {};
+};
+
+#NOP -- The game starts its round count again when a fight breaks off and the same mob comes back.;
+#NOP -- That happens when it vanishes, flees, is pulled away, or throws you out of the room.;
+#NOP -- round_carry adds the earlier rounds so mip[total_round] counts the whole fight.;
+#NOP -- A fight left for another mob is kept in round_carry_keep (the last 5), so its rounds come back with it after fights on the way.;
+#NOP -- A mob's death ends its count (.processDeathReport in common/corpsetrig.tin).;
+#if {&{round_carry_keep} == 0} {
+    #var round_carry_keep {};
+};
+#alias {.roundCarry} {
+    #if {$mip[round] < 1} {
+        #return;
+    };
+    #if {"$enemy[name]" != "$round_carry[name]"} {
+        #if {"$round_carry[name]" != ""} {
+            #math round_carry_kt {$round_carry[base] + $round_carry[peak]};
+            #var round_carry_keep[$round_carry[name]] $round_carry_kt;
+            #if {&round_carry_keep[] > 5} {
+                #unvar round_carry_keep[+1];
+            };
+        };
+        #var round_carry {{name}{$enemy[name]}{base}{0}{peak}{0}};
+        #if {&round_carry_keep[$enemy[name]]} {
+            #var round_carry[base] $round_carry_keep[$enemy[name]];
+            #unvar round_carry_keep[$enemy[name]];
+        };
+    };
+    #if {$mip[round] < $round_carry[peak]} {
+        #math round_carry[base] {$round_carry[base] + $round_carry[peak]};
+    };
+    #var round_carry[peak] $mip[round];
+    #math mip[total_round] {$round_carry[base] + $mip[round]};
 };
 
 #class {mipstats} {close};

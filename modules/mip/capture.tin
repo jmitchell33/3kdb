@@ -19,11 +19,11 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 #VAR {mip[refeed]} {0};
 
 #NOP ***** Tell MUD to send MIP *************;
-#DELAY {2} {
+#delay {mod_mip_capture_d1} {
 	#SEND 3klient $mip[id]~~Po3kdb$mip[Version];
 	#SEND 3klient LINEFEED on;
 	#SEND 3klient HAA off;
-};
+} {2};
 
 #NOP ***** Extract Raw Data *********;
 #ALIAS {.mipRefeed} {
@@ -121,6 +121,9 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 			#IF {"${mip[char2]}${mip[char1]}${i}" == "x7B"} {#MATH {mip[delta]} {$mip[delta] + 2.5}};
 			#IF {"${mip[char2]}${mip[char1]}${i}" == "x7D"} {#MATH {mip[delta]} {$mip[delta] + 2.5}};
 			#IF {!$mip[inesc] && "$i" == ";" && "$mip[char1]" === "$mip[backslash]"} {#MATH {mip[delta]} {$mip[delta] + 0.5}};
+			#NOP -- A star is stored with a backslash before it too (Drug Lab room names start with a star and a brace), so it adds 1 the same way.;
+			#NOP -- Without this the walk came out one short, the name lost its last character and that character showed as a lone line.;
+			#IF {!$mip[inesc] && "$i" === "*" && "$mip[char1]" === "$mip[backslash]"} {#MATH {mip[delta]} {$mip[delta] + 0.5}};
 			#NOP -- The game can put a colour code inside the MIP data without counting it in the length.;
 			#NOP -- Every character from the escape to the m that ends the code is skipped in the count.;
 			#NOP -- Those characters are also left out of the data, so a number never ends in a colour code.;
@@ -190,6 +193,7 @@ Built by Balthus - heavily tweaked by Byron with a few donations from Inix
 		#CASE {"CAA"} {.mipProcessCAAgag {%2}}; #NOP Chat Messages;
 		#CASE {"BAB"} {.mipProcessBABgag {%2}}; #NOP 2 Way Communications;
 		#CASE {"BAC"} {#NOP;}; #NOP Special Textstring - not aware of any "important" text;
+		#CASE {"AAB"} {#if {"$toggles[mip_image]" == "1"} {#showme <148>MIP image: %2<088>}}; #NOP Image, sent when you look at a monster. Shown only with toggle mip_image;
 
 #nop		#CASE {"AAB"} {#NOP Image};
 #nop		#CASE {"AAD"} {#NOP Music};

@@ -1,0 +1,35 @@
+# Bowling City
+
+**Chaos**, mob class 118 to 4k
+
+- **Creator:** Mors
+- **Rooms:** 11
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** enter, 2n, u, pay 500, 2n
+- **Getting back:** out, s, e, d, 2s, vortex
+- **Note:** Evanda at the Main Desk keeps you out of the backroom (Kathy Lee Gifford and the sweatshop workers) while she lives. search pile in the backroom gives a pair of bowling shoes (keep boots, keep shoes does not find them). bowl on the lanes bowls a frame, just for fun. The Hallway has a Janitor's Closet (enter), search mops there gives A Very Clean Mop, likely Mr. Clean's mop from the Evil God quest. open stall in the bathroom lets out a Guy. The rednecks drop Redneck Brew, a drink that no bag takes.
+- **Mobs:** Redneck Bowler, Port the MIGHTY Bowler, Scott the Desk Clerk, Evanda the Desk Clerk, Kathy Lee Gifford, Chinese Sweat Shop Worker, Slut, Shady character, Bill Haney, Snack Bar Lady, Snack Bar Patron, An Arcade Freak, Jeff the Janitor
+- **Bots:** bowlingcity
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,245 coins (with 7/7 fleecing) and 9 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Kathy Lee Gifford | 3,356 | 295 | 295 | 0 | Slave whip |
+| Evanda the Desk Clerk | 1,966 | 0 | 0 | 0 | A Terrible Towel |
+| Scott the Desk Clerk | 1,662 | 55 | 55 | 0 |  |
+| Snack Bar Lady | 361 to 734 | 120 | 120 | 0 |  |
+| Snack Bar Patron | 399 to 707 | 120 | 120 | 0 |  |
+| Guy taking a crap | 416 | 120 | 120 | 0 |  |
+| Bill Haney | 405 | 242 | 242 | 0 |  |
+| An Arcade Freak | 308 to 401 | 60 | 60 | 0 |  |
+| Redneck Bowler | 389 to 391 | 120 | 120 | 0 | Redneck Brew |
+| Port the MIGHTY Bowler | 328 | 120 | 120 | 0 | Bowling Ball |
+| Jeff the Janitor | 259 | 67 | 67 | 0 |  |
+| Slut | 180 to 181 | 60 | 60 | 0 |  |
+| Chinese Sweat Shop Worker | 149 to 163 | 2 | 2 | 0 |  |
+| Shady character | 149 to 156 | 480 | 480 | 0 | A cigarette |

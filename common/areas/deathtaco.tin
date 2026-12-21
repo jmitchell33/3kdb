@@ -1,0 +1,321 @@
+#class {deathtaco} {kill};
+#class {deathtaco} {open};
+
+#NOP -- Death Taco (go taco). Each ingredient room on the tray slide gives a few of its ingredient.;
+#NOP -- grab <ingredient> makes one jump out and attack. When the room is out of them the game says so.;
+#NOP -- The ingredients they drop are put together in the Assembly Area (assemble <type> taco), and each taco is a boss.;
+#NOP -- tacoinfo lists what goes in each taco and what it gives. The deathtaco bot shows it when it is done.;
+
+#NOP -- For anyone fighting here, bot or not.;
+#NOP -- Melting cheese on you strips your weapons (You unwield ...) until it evaporates.;
+#NOP -- Each weapon it strips is noted by the unwield action in common/eq/general.tin, and when it evaporates each one is wielded again.;
+#var dt_cheese 0;
+#var dt_sauce 0;
+#var dt_guac 0;
+#action {^The melting cheese sizzles on your flesh and makes your fingers sticky} {
+    #var dt_cheese 1;
+} {2};
+#NOP -- The hot sauce spray can strip a weapon too, with no line when it wears off, so wield again a moment later.;
+#action {^The taco SPRAYS vinegary hot sauce all over everybody} {
+    #var dt_sauce 1;
+    #delay {dt_sauce} {
+        #var dt_sauce 0;
+        #if {&{dt_unwielded} && !$dt_cheese} {
+            .dt_rewield;
+        };
+    } {2};
+} {2};
+#action {^The melting cheese finally evaporates from %w.$} {
+    #if {$dt_cheese} {
+        #var dt_cheese 0;
+        .dt_rewield;
+    };
+} {2};
+
+#NOP -- Wield again what the cheese stripped. A weapon in the eq list uses its alias, else the first word of its name.;
+#NOP -- If no unwield line was seen, .rewield (common/eq/general.tin) wields your main weapon.;
+#alias {.dt_rewield} {
+    #if {$idle_flag} {
+        #unvar dt_unwielded;
+        #return;
+    };
+    #if {!&{dt_unwielded}} {
+        .rewield;
+        #return;
+    };
+    #if {&{eq_data[]} > 0} {
+        #list eq_data indexate long;
+    };
+    #foreach {*dt_unwielded[]} {dt_w} {
+        #var dt_ix 0;
+        #if {&{eq_data[]} > 0} {
+            #list eq_data find {$dt_w} dt_ix;
+        };
+        #if {$dt_ix > 0} {
+            #var dt_wid {$eq_data[$dt_ix][alias]};
+        };
+        #else {
+            #regexp {$dt_w} {^%S} {#format dt_wid {%l} {&1}};
+        };
+        wield $dt_wid;
+    };
+    #unvar dt_unwielded;
+};
+
+#NOP -- Guacamole on you makes your armour slip off, and nothing can be put on until it oozes away.;
+#NOP -- The pieces it takes off are noted and worn again first. A plain wear all starts with whatever comes first in the bags.;
+#alias {.dt_guac_on} {
+    #if {$dt_guac} {
+        #return;
+    };
+    #var dt_guac 1;
+    #undelay {dt_worn};
+    #class {dt_strip} {kill};
+    #class {dt_strip} {open};
+    #action {You remove your %%1.$} {
+        #list dt_stripped add {%%1};
+    } {6};
+    #NOP -- The coating that just went was on someone else, so wait for your own.;
+    #action {^You're too slippery to put anything on!$} {
+        #undelay {dt_worn};
+        #var dt_guac 1;
+    } {2};
+    #class {dt_strip} {close};
+};
+#action {^The taco squirts guacamole all over you, coating you with a slick} {
+    .dt_guac_on;
+} {2};
+#action {^You FREEZE from the cold guacamole coating you} {
+    .dt_guac_on;
+} {2};
+#action {^The guacamole coating %w finally oozes off.$} {
+    #if {$dt_guac && !$idle_flag} {
+        #var dt_guac 0;
+        #foreach {$dt_stripped[%*]} {dt_w} {
+            wear $dt_w;
+        };
+        wear all;
+        #delay {dt_worn} {
+            #class {dt_strip} {kill};
+            #unvar dt_stripped;
+        } {3};
+    };
+} {2};
+
+#NOP -- tacoinfo: what goes in each taco and what it gives.;
+#alias {tacoinfo} {
+    #echo {};
+    #echo {<ffa>Death Taco: the tacos you can assemble here<088>};
+    #echo {<fff>  veggie taco<088>  = shell + lettuce + tomatoes};
+    #echo {      Cervesa (first use +con, then over max sp), side of rice (over max hp and sp),};
+    #echo {      Veggie Taco (first use +wis, then over max), gigantic pop};
+    #echo {<fff>  cheesy taco<088>  = veggie taco + cheese};
+    #echo {      foil wrapper (radiation and mental ac), nacho cheese (cold and acid ac),};
+    #echo {      meat paste (edged and energy ac), sour cream (flame and electricity ac),};
+    #echo {      refried beans (crushing and poison ac)};
+    #echo {<fff>  meat taco<088>    = cheesy taco + meat};
+    #echo {      cup of salsa, wet wipe (stops combat), sliced jalapenos (+hp regen),};
+    #echo {      cinnamon twists (throw them for damage)};
+    #echo {<fff>  works taco<088>   = meat taco + sour cream + guacamole};
+    #echo {      lettuce leaf, hot sauce, cup of salsa (+dex +int +wis +cha, regen)};
+    #echo {<fff>  DEATH TACO<088>   = works taco + hot sauce};
+    #echo {      spork (tier 3 and up), codpiece, guacamole skin treatment,};
+    #echo {      shot of tequila (damage to mobs)};
+    #echo {};
+    #echo {  The works and DEATH tacos and the hot sauce hit everyone in the room.};
+    #echo {  Melting cheese drops your weapon and guacamole slips your armour off for a while.};
+    #echo {<ffa>  Usage: assemble <type> taco, in the Assembly Area. Each taco is a boss you then kill.<088>};
+    #echo {};
+};
+
+#NOP -- The rest is for the deathtaco bot only (common/bot/bots/deathtaco.tin).;
+#NOP -- The ingredient rooms by the name in their room line, so a knock out of the room can be walked back.;
+#var dt_rooms {
+    {CRISPY SHELLS}{6509}
+    {SHREDDED LETTUCE}{6510}
+    {DICED TOMATOES}{6511}
+    {GRATED CHEESE}{6512}
+    {MYSTERY MEAT}{6513}
+    {SOUR CREAM}{6514}
+    {GUACAMOLE}{6515}
+    {HOT SAUCE}{6516}
+};
+
+#NOP -- Corpse step (common/corpsetrig.tin): take the ingredient off its corpse and keep it at once.;
+#NOP -- That way no corpse action bags it. Only while the deathtaco bot runs.;
+#alias {.dt_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "deathtaco"} {
+        #return;
+    };
+    #if {&{dt_grabbing}} {
+        #delay {dt_regrab} {.dt_regrab} {3};
+    };
+    #switch {"$deathReport[mob_killed]"} {
+        #case {"Taco Shell"} {
+            get taco shell from corpse;
+            keep all taco shell;
+        };
+        #case {"Lettuce"} {
+            get lettuce from corpse;
+            keep all lettuce;
+        };
+        #case {"Diced Tomatoes"} {
+            get tomatoes from corpse;
+            keep all tomatoes;
+        };
+        #case {"Grated Cheese"} {
+            get cheese from corpse;
+            keep all cheese;
+        };
+        #case {"Mystery Meat"} {
+            get meat from corpse;
+            keep all meat;
+        };
+        #case {"Sour Cream"} {
+            get cream from corpse;
+            keep all cream;
+        };
+        #case {"Guacamole"} {
+            get guacamole from corpse;
+            keep all guacamole;
+        };
+        #case {"Hot Sauce"} {
+            get sauce from corpse;
+            keep all sauce;
+        };
+    };
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin).;
+#NOP -- The ingredients are let go but stay in your inventory for assembling, and tacoinfo shows what each taco gives.;
+#alias {.dt_release} {
+    #class {dt_grab} {kill};
+    #unvar dt_grabbing;
+    #undelay {dt_regrab};
+    #undelay {dt_back};
+    #undelay {dt_fallback};
+    unkeep all taco shell;
+    unkeep all lettuce;
+    unkeep all tomatoes;
+    unkeep all cheese;
+    unkeep all meat;
+    unkeep all cream;
+    unkeep all guacamole;
+    unkeep all sauce;
+    tacoinfo;
+};
+
+#NOP -- Bot step in an ingredient room: grab one, and after each kill grab the next.;
+#NOP -- When the room says it is out the bot goes on. One grab per kill, nothing sent on a timer.;
+#alias {.dt_grab} {
+    .pause;
+    #var dt_item {%1};
+    #var dt_away 0;
+    #var dt_walking 0;
+    #var dt_grabbing 1;
+    #map get roomvnum dt_room;
+    #class {dt_grab} {kill};
+    #class {dt_grab} {open};
+    #action {^You try to grab a taco shell, but they all wriggle away from your grasp!$} {.dt_next};
+    #action {^You try to grab some lettuce, but it shrinks away from your hand!$} {.dt_next};
+    #action {^You try to grab some tomatoes but they quiver like jello and slime away} {.dt_next};
+    #action {^You try to grab a handful of cheese, but it slips away from you.$} {.dt_next};
+    #action {^You try to grab some meat, but it creeps away from your grasp!$} {.dt_next};
+    #action {^You try to grab a scoop of the sour cream, but it quivers away from you.$} {.dt_next};
+    #action {^You try to grab a scoop of the guacamole, but it quivers away from you.$} {.dt_next};
+    #action {^You try to grab a packet of hot sauce, but it crinkles away from you.$} {.dt_next};
+    #NOP -- The hot sauce blinds you. Grab again once you can see. Priority 8 so it runs before the bot's own action on this line.;
+    #action {^Sight returns to your eyes, darkness becomes light again.$} {
+        #delay {dt_regrab} {.dt_regrab} {1};
+    } {8};
+    #class {dt_grab} {close};
+    .dt_send_grab;
+};
+
+#NOP -- Each kill grabs the next one through .dt_hold (the corpse step).;
+#NOP -- A minute after the last grab a fallback grabs again once the fight is over, for a kill that skipped the corpse step.;
+#alias {.dt_send_grab} {
+    #delay {dt_fallback} {.dt_regrab} {60};
+    grab $dt_item;
+};
+
+#NOP -- A room line while grabbing comes here from the hook in common/room.tin.;
+#NOP -- Being in another slide room or on the floor below means a mob knocked you out, so walk back.;
+#alias {.dt_room_line} {
+    #regexp {$room_short} {DEATH TACO - %* >x<} {
+        .dt_moved {&1};
+    };
+    #regexp {$room_short} {DEATH TACO FLOOR} {
+        #regexp {$room_short} {\(e\)} {
+            .dt_floor 6519;
+        } {
+            .dt_floor 6518;
+        };
+    };
+};
+
+#NOP -- Grab the next one, or wait for the fight to end first.;
+#alias {.dt_regrab} {
+    #if {$dt_away} {
+        #return;
+    };
+    #if {$incombat} {
+        #delay {dt_regrab} {.dt_regrab} {3};
+        #return;
+    };
+    .dt_send_grab;
+};
+
+#NOP -- A room line on the slide. Back in the bot's room after a walk back, grab again, else walk back.;
+#alias {.dt_moved} {
+    #if {"$dt_rooms[%1]" == ""} {
+        #return;
+    };
+    #if {"$dt_rooms[%1]" == "$dt_room"} {
+        #if {$dt_away} {
+            #var dt_away 0;
+            #var dt_walking 0;
+            #map goto {$dt_room};
+            #delay {dt_regrab} {.dt_regrab} {2};
+        };
+        #return;
+    };
+    #if {$dt_walking} {
+        #return;
+    };
+    #var dt_away 1;
+    #map goto {$dt_rooms[%1]};
+    #delay {dt_back} {.dt_back} {2};
+};
+
+#NOP -- Fell off the slide (You plummet, and SLAM into the ground!) to the floor with the roaches.;
+#NOP -- The roaches attack, and once they are dead you walk back up (climb up from the east end).;
+#alias {.dt_floor} {
+    #if {$dt_walking} {
+        #return;
+    };
+    #var dt_away 1;
+    #map goto {%1};
+    #delay {dt_back} {.dt_back} {3};
+};
+
+#alias {.dt_back} {
+    #if {$incombat} {
+        #delay {dt_back} {.dt_back} {3};
+        #return;
+    };
+    #var dt_walking 1;
+    .run_to $dt_room;
+};
+
+#NOP -- This room is out of its ingredient, on to the next step.;
+#alias {.dt_next} {
+    #class {dt_grab} {kill};
+    #unvar dt_grabbing;
+    #undelay {dt_regrab};
+    #undelay {dt_back};
+    #undelay {dt_fallback};
+    ..;
+};
+
+#class {deathtaco} {close};

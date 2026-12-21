@@ -1,0 +1,180 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Mount Knivur};
+#var check_room 0;
+
+#var bot_message_1 '----  MOUNT KNIVUR STEPPER  ----';
+#var bot_message_2 '----  CITY, ARENA, MINES, UPPER LEVEL, PRISON AND CRYPT  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the Gateway of Knivur and ends there.;
+#NOP -- The city and the mines come first, the arena pit cages are freed one at a time.;
+#NOP -- Then come the parts behind something you may not have.;
+#NOP -- The cave-in needs a dwarven steel pick, the upper level needs Gwain's steel key.;
+#NOP -- The prison needs the gold key from the mining alcove, and the crypt opens with the green jewel.;
+#NOP -- .knivur_hold (common/areas/knivur.tin) keeps the keys and a pick before the corpse actions bag them.;
+#NOP -- .kn_try <part> adds that part's steps after this one and tries its way in.;
+#NOP -- If the game says no (no key, no pick), the steps come back out and the bot goes on without them.;
+#var {bot[path]} {.kn_first {n};n;n;n;w;s;w;n;s;e;n;n;e;e;s;s;e;n;n;n;e;s;n;e;n;.kn_room {d} {cages};u;s;w;w;w;n;nw;sw;s;e;n;s;w;w;nw;n;n;n;w;w;w;n;d;s;n;w;s;n;n;s;e;e;e;e;w;w;w;u;s;sw;ne;e;e;e;e;e;n;n;s;s;e;e;w;w;w;w;s;s;e;w;s;se;e;n;ne;e;e;n;s;w;w;se;s;e;s;s;e;w;s;w;n;n;w;w;w;sw;ne;w;w;e;e;e;s;e;s;s;s;w;w;n;s;w;e;e;e;e;e;n;s;e;n;s;e;w;w;w;w;s;n;n;n;n;w;n;n;w;nw;n;n;n;w;w;w;n;d;s;.kn_try {cave};n;u;s;e;e;e;s;s;s;se;e;s;s;e;e;e;e;.kn_try {hq};w;w;w;w;n;w;sw;.kn_try {crypt};ne;e;s;s;e;s;s;s};
+
+#var {kn_part[cave]} {{cmd}{dig through the cave-in}{steps}{s;scale boulders;hole;n;n}};
+#var {kn_part[hq]} {{cmd}{e}{steps}{u;w;n;n;w;s;w;s;s;n;e;w;n;n;nw;se;s;e;n;n;.kn_try {prison};s;e;s;e;e;s;n;n;s;e;w;w;w;s;e;d;w}};
+#var {kn_part[prison]} {{cmd}{unlock door;open door;e}{steps}{w}};
+#var {kn_part[crypt]} {{cmd}{.kn_room {push green jewel;w} {tombs}}{steps}{e}};
+
+#NOP -- The first step. Parts added by .kn_try stay in the step list.;
+#NOP -- So every loop starts again from the path as written, then makes its first move.;
+#alias {.kn_first} {
+    #list bot[steps] create {$bot[path]};
+    #var kn_busy 0;
+    #var kn_failed {};
+    %1;
+};
+
+#NOP -- A failed way in makes the map step back (maphelper.tin), and that sends this step again.;
+#NOP -- A part that already failed this loop then only looks, so the bot goes on with the next step.;
+#alias {.kn_try} {
+    #if {"$kn_failed[%1]" == "1"} {
+        #undelay {kn_try_glance};
+        glance;
+        #return;
+    };
+    #var kn_try_name {%1};
+    #var kn_try_at {$bot[step]};
+    #var kn_try_steps {$kn_part[%1][steps]};
+    #list kn_try_steps explode {;};
+    #var kn_try_n &kn_try_steps[];
+    #var kn_try_pos $kn_try_at;
+    #foreach {$kn_try_steps[%*]} {kn_try_step} {
+        #math kn_try_pos {$kn_try_pos + 1};
+        #list bot[steps] insert {$kn_try_pos} {$kn_try_step};
+    };
+    #var kn_try_open 1;
+    #delay {kn_try_open} {#var kn_try_open 0} {6};
+    #line substitute variables {$kn_part[%1][cmd]};
+};
+
+#NOP -- The way in said no: take the part's steps back out and look, so the bot goes on from here.;
+#alias {.kn_try_fail} {
+    #if {"$kn_try_open" != "1"} {
+        #return;
+    };
+    #var kn_try_open 0;
+    #undelay {kn_try_open};
+    #loop 1 $kn_try_n kn_try_i {
+        #math kn_try_del {$kn_try_at + 1};
+        #list bot[steps] delete {$kn_try_del};
+    };
+    #if {"$kn_busy" == "1"} {
+        #undelay {kn_next};
+        #undelay {kn_stuck};
+        #var kn_busy 0;
+        .unpause;
+    };
+    #var kn_failed[$kn_try_name] 1;
+    #echo {<faa>Mount Knivur: no way into the $kn_try_name part, going on without it.<088>};
+    #NOP -- Only when the map didn't step back and send the step again, which cancels this.;
+    #delay {kn_try_glance} {glance} {2};
+};
+
+#NOP -- Not the same patterns as the maphelper.tin lines, or these would replace them.;
+#NOP -- The map is put back here too (.mapStayed does nothing once it matches), in case the maphelper.tin line doesn't fire.;
+#action {^You do not have the proper key.$} {.kn_try_fail} {1};
+#action {^DOH!  Dig with what?} {
+    .kn_try_fail;
+    .mapStayed;
+} {1};
+#action {^There is no way you can walk through that} {
+    .kn_try_fail;
+    .mapStayed;
+} {1};
+
+#NOP -- Doors on the upper level close again when the area resets.;
+#NOP -- Open it before the map steps back and the bot sends the move again (maphelper.tin).;
+#action {^You run into the closed %w door.} {
+    #if {"$bot[active]" != "1"} {
+        #return;
+    };
+    #var kn_door {%1};
+    #replace kn_door {ern} {};
+    open $kn_door door;
+    .mapStayed;
+} {1};
+
+#NOP -- The arena pit has four caged beasts, let out and fought one at a time.;
+#NOP -- The crypt has six named tombs, each lets out a spirit. The seventh has no name yet.;
+#var {kn_list[cages]} {free goblin;free troll;free barbarian;free dragon};
+#var {kn_list[tombs]} {open gorin's tomb;open onin's tomb;open doonin's tomb;open bimur's tomb;open vorg's tomb;open morin's tomb};
+
+#NOP -- .kn_room <move> <list>: make the move and pause at once, so the bot waits in that room for the list.;
+#NOP -- The room's own lines can't start it, the room parser's actions take those lines first.;
+#alias {.kn_room} {
+    %1;
+    .pause;
+    #var kn_busy 1;
+    #var kn_queue {$kn_list[%2]};
+    #list kn_queue explode {;};
+    #delay {kn_next} {.kn_next} {3};
+};
+
+#NOP -- The next cage or tomb. A minute without a kill moves on anyway, so nothing can hold the bot here.;
+#alias {.kn_next} {
+    #undelay {kn_stuck};
+    #if {&kn_queue[] == 0} {
+        #var kn_busy 0;
+        ..;
+        #return;
+    };
+    #var kn_do {$kn_queue[1]};
+    #list kn_queue delete 1;
+    $kn_do;
+    #delay {kn_stuck} {.kn_next} {60};
+};
+
+#action {^You open the cage and the %w crawls out.} {
+    kill @botKillTarget{%1};
+} {4};
+#action {^A spirit charges up from the tomb.} {
+    kill @botKillTarget{spirit};
+} {4};
+#action {^%* dealt the killing blow to {Goblin|Troll|Barbarian|Baby Dragon|Spirit}.} {
+    #if {"$kn_busy" == "1"} {
+        #delay {kn_next} {.kn_next} {3};
+    };
+} {4};
+#action {^{This cage|This tomb} has already been {emptied|opened}.} {
+    #if {"$kn_busy" == "1"} {
+        #delay {kn_next} {.kn_next} {1};
+    };
+} {4};
+
+#var kn_busy 0;
+
+#NOP -- What you carry already. The inventory listing fills it in (.kn_inv_row in common/areas/knivur.tin).;
+#var kn_has {};
+#var kn_kept {};
+#NOP -- The keys and pick kept on the way are let go when the bot ends (.kn_release in common/areas/knivur.tin);
+#var bot_release {.kn_release};
+i;
+
+#list botmobs clear;
+#list botmobs add {{{long} {%*, Knivur Homeguard Sentry} {target} {sentry}}};
+#list botmobs add {{{long} {%*, Knivur Homeguard Legionnaire} {target} {legionnaire}}};
+#list botmobs add {{{long} {%*, Elite Knivur Peacekeeper} {target} {peacekeeper}}};
+#list botmobs add {{{long} {Tisha, Captain of the Dwarven Homeguard} {target} {tisha}}};
+#list botmobs add {{{long} {%*, Councilman of Knivur} {target} {councilman}}};
+#list botmobs add {{{long} {Gwain, The Dwarven Brigade Leader} {target} {gwain}}};
+#list botmobs add {{{long} {Kaleen, Dwarven High Elder} {target} {kaleen}}};
+#list botmobs add {{{long} {The dwarven arch wizard Brempa} {target} {brempa}}};
+#list botmobs add {{{long} {Orcish Battallion Commander} {target} {commander}}};
+#NOP -- The barkeeper Otto takes no damage, so no entry may match him and no kill may use his word, dwarf, in his tavern.;
+#list botmobs add {{{long} {A drunk dwarf} {target} {drunk}}};
+#list botmobs add {{{long} {A dwarf} {target} {dwarf}}};
+#list botmobs add {{{long} {Rich dwarf} {target} {dwarf}}};
+#list botmobs add {{{long} {%*, the %* dwarven miner} {target} {miner}}};
+#list botmobs add {{{long} {%*, a %* apprentice blacksmith} {target} {blacksmith}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

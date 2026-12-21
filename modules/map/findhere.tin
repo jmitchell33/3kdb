@@ -45,18 +45,57 @@
 	.findhere_search;
 };
 
-#NOP -- The reply to the bare brief sent by findhere, "Your brief setting is currently: [<brief>, mapping <map>]";
+#NOP -- The reply to the bare brief sent by findhere is "Your brief setting is currently: [<brief>, mapping <map>]" or ends in no mapping.;
 #var findhere_brief {};
 #var findhere_brief_ask 0;
+#NOP -- The speedwalk's brief counters (brief_walk in maphelper.tin), set here since this action reads them.;
+#var brief_walk_quiet 0;
+#var brief_walk_gag 0;
+#var brief_walk_asked 0;
+#if {!&{brief_user}} {
+    #var brief_user {};
+};
 #NOP -- mapon (mapper.tin) asks the same way and keeps the answer in map_brief;
-#action {^Your brief setting is currently: [%w, mapping %w]} {
+#NOP -- With the minimap off the game says no mapping instead of mapping no, so both are read.;
+#NOP -- Every answer that isn't one of the speedwalk's own (brief_walk_quiet, maphelper.tin) is your setting, kept in brief_user.;
+#action {^Your brief setting is currently: [%w, %*]$} {
+	#var brief_seen {%1 yes};
+	#if {"%2" == "no mapping" || "%2" == "mapping no"} {
+		#var brief_seen {%1 no};
+	};
 	#if {$findhere_brief_ask} {
 		#var findhere_brief_ask 0;
-		#var findhere_brief {%1 %2};
+		#var findhere_brief {$brief_seen};
 	};
 	#if {"$map_brief_ask" == "1"} {
 		#var map_brief_ask 0;
-		#var map_brief {%1 %2};
+		#var map_brief {$brief_seen};
+	};
+	#if {$brief_walk_quiet > 0} {
+		#math brief_walk_quiet {$brief_walk_quiet - 1};
+		#var brief_walk_gag 2;
+		#line gag;
+	} {
+		#var brief_user {$brief_seen};
+	};
+	#if {$brief_walk_asked} {
+		#var brief_walk_asked 0;
+		#var brief_walk_gag 2;
+		#line gag;
+	};
+} {2};
+
+#NOP -- The two lines after a speedwalk's own brief answer are hidden too.;
+#action {^  When traveling you will see the %w descriptions of rooms$} {
+	#if {$brief_walk_gag > 0} {
+		#math brief_walk_gag {$brief_walk_gag - 1};
+		#line gag;
+	};
+} {2};
+#action {^  and you will %*see the cardinal minimap.$} {
+	#if {$brief_walk_gag > 0} {
+		#math brief_walk_gag {$brief_walk_gag - 1};
+		#line gag;
 	};
 } {2};
 

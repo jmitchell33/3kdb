@@ -1,0 +1,116 @@
+#class {zelligar} {kill};
+#class {zelligar} {open};
+
+#NOP -- Zelligar's Castle: the zelligars and zelligars-golems bots need three things they pick up on the way.;
+#NOP -- search shelf (6588) knocks down the Gloves of Acid Protection, which let you take the brass key from the acid pool (6579).;
+#NOP -- The brass key opens the door at the end of the hidden passage east of the gloves room, into Erig's room (6620).;
+#NOP -- The small iron key from Erig's room opens the door west of 6621, to the part of the castle where Zelligar lives.;
+#NOP -- Each one is kept when it is picked up, so the corpse actions after a golem kill don't bag it.;
+#NOP -- Each is let go once its door is behind you, or when the bot stops (.zel_release), then it goes to your bags like loot.;
+#NOP -- The game only takes gloves and key for them (not brass or iron), words other things you keep share.;
+#NOP -- A word finds the newest one first, so each is kept right after it is picked up.;
+#NOP -- The brass key is let go before the iron key is picked up.;
+#NOP -- The unkeep is checked too. If the game names something else, that is kept again at once (.zel_letgo).;
+
+#NOP -- toggle zel_headband (on by default): the zelligars and zelligars-headband bots keep the headband after Zelligar dies.;
+#NOP -- It binds on pickup, so the corpse actions leave it on the floor.;
+
+#NOP -- The shelf only gives the gloves once a reset. When they aren't there, keep gloves still keeps a pair you carry.;
+#NOP -- Your bags are left alone.;
+#alias {.zel_gloves_get} {
+    search shelf;
+    get gloves;
+    #line oneshot {#action {^You keep Gloves of Acid Protection.$} {#var zel_kept[gloves] 1} {1}};
+    keep gloves;
+    #delay {zel_keep_gloves} {#unaction {^You keep Gloves of Acid Protection.$}} {5};
+};
+
+#NOP -- At the acid pool. The gloves have done their job once the brass key is out;
+#alias {.zel_brass_get} {
+    get key;
+    #line oneshot {#action {^You keep A small brass key.$} {#var zel_kept[brass] 1} {1}};
+    keep key;
+    #delay {zel_keep_brass} {#unaction {^You keep A small brass key.$}} {5};
+    #if {"$zel_kept[gloves]" == "1"} {
+        .zel_letgo {gloves} {Gloves of Acid Protection};
+        #var zel_kept[gloves] 0;
+    };
+};
+
+#NOP -- .zel_gloves_check is sent with the step into the acid pool, and the inventory rows come before the room line.;
+#NOP -- By the next step .zel_brass_checked knows whether the gloves are carried. Kept rows start with a *.;
+#alias {.zel_gloves_check} {
+    #var zel_gloves_seen 0;
+    #action {^%s%d %?Gloves of Acid Protection.$} {#var zel_gloves_seen 1};
+    i;
+    #delay {zel_gloves_check} {#unaction {^%s%d %?Gloves of Acid Protection.$}} {5};
+};
+
+#NOP -- At the acid pool: without the gloves the bot stops here. With them it gets the brass key and walks on east;
+#alias {.zel_brass_checked} {
+    #if {"$zel_gloves_seen" != "1"} {
+        #echo {<faa>Zelligar: no Gloves of Acid Protection in your inventory, the bot stops at the acid pool.<088>};
+        .stop;
+    } {
+        .zel_brass_get;
+        e;
+    };
+};
+
+#NOP -- Leaving Erig's room. The brass key opened his door and goes first, the iron key is for the door west of 6621;
+#alias {.zel_iron_get} {
+    #if {"$zel_kept[brass]" == "1"} {
+        .zel_letgo {key} {A small brass key};
+        #var zel_kept[brass] 0;
+    };
+    get key;
+    #line oneshot {#action {^You keep A small iron key.$} {#var zel_kept[iron] 1} {1}};
+    keep key;
+    #delay {zel_keep_iron} {#unaction {^You keep A small iron key.$}} {5};
+};
+
+#alias {.zel_iron_letgo} {
+    #if {"$zel_kept[iron]" == "1"} {
+        .zel_letgo {key} {A small iron key};
+        #var zel_kept[iron] 0;
+    };
+};
+
+#NOP -- .zel_letgo <word> <name>: unkeep <word>. The first item the game finds by that word may be another one you keep.;
+#NOP -- When the unkeep line names something else, keep <word> finds that same item again and keeps it.;
+#alias {.zel_letgo} {
+    #var zel_letgo_word {%1};
+    #var zel_letgo_name {%2};
+    #line oneshot {#action {^You unkeep %%1.$} {
+        #if {"%%1" != "$zel_letgo_name"} {
+            #echo {<faa>Zelligar: unkeep $zel_letgo_word hit %%1, keeping it again.<088>};
+            keep $zel_letgo_word;
+        };
+    } {1}};
+    unkeep $zel_letgo_word;
+    #delay {zel_letgo} {#unaction {^You unkeep %%1.$}} {5};
+};
+
+#NOP -- Zelligar's room, after the fight;
+#alias {.zel_headband} {
+    #if {"$toggles[zel_headband]" != "0"} {
+        get headband;
+        keep headband;
+    };
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go what it kept this run;
+#alias {.zel_release} {
+    #if {"$zel_kept[gloves]" == "1"} {
+        .zel_letgo {gloves} {Gloves of Acid Protection};
+    };
+    #if {"$zel_kept[brass]" == "1"} {
+        .zel_letgo {key} {A small brass key};
+    };
+    #if {"$zel_kept[iron]" == "1"} {
+        .zel_letgo {key} {A small iron key};
+    };
+    #var zel_kept {};
+};
+
+#class {zelligar} {close};

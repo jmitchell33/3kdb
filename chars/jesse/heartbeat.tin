@@ -155,12 +155,55 @@
     };
 };
 
+#NOP -- During the Serinth bots a trip only starts in a Serinth town, where the walk out and back is easy.;
+#NOP -- jdonate[noted] is the trip waiting for a town, so its message shows once.;
+#var jdonate[noted] {};
+
+#NOP -- @jdonate_serinth_bot{}: 1 while the Lucanus, Serinth 1.0 or Serinth 2.0 bot runs;
+#function {jdonate_serinth_bot} {
+    #var result 0;
+    #regex {$bot[alias]} {^{lucanus|serinth|serinth2}$} {
+        #var result 1;
+    };
+};
+
+#NOP -- @jdonate_serinth_town{}: 1 in the streets of a Serinth town (Keyloncia, Raric, Zolifo, Porih, Razorin, and Pieb, Flinia, Waff and Vitaca in 1.0).;
+#NOP -- Castles, alleys, towers and the shops' back rooms don't count, only the open town rooms named here.;
+#function {jdonate_serinth_town} {
+    #var result 0;
+    #map get roomarea jdonate_town_area;
+    #if {"$jdonate_town_area" != "Serinth" && "$jdonate_town_area" != "Serinth: The 2nd Dimension"} {
+        #return 0;
+    };
+    #map get roomname jdonate_town_name;
+    #regex {$jdonate_town_name} {^{Law street|Intersection of Law street|T-intersection of Law street|City of Raric|North gate of Raric|Road of Raric intersection|City of Zolifo|Zolifo road|Town of Porih|Porih road|Village of Razorin|Pieb Square|Gates of Pieb|Road of Flinia|West gate of Flinia|Town center|Vitaca village}{| \(.*\)}$} {
+        #var result 1;
+    };
+};
+
+#NOP -- .jdonate_town_step: run before each bot step (bot_step_hook in common/bot/generic.tin). A Serinth bot walks;
+#NOP -- through a town faster than the heartbeat, so a trip waiting for a town is started here, in the town room.;
+#var bot_step_hook {.jdonate_town_step};
+#alias {.jdonate_town_step} {
+    #if {"$jdonate[state]" != "idle" || "$jdonate[noted]" == ""} {
+        #return;
+    };
+    #if {!@jdonate_serinth_bot{} || !@jdonate_serinth_town{}} {
+        #return;
+    };
+    .jdonate_tick;
+};
+
 #NOP -- jdonate[want] is the next trip waiting, empty for none. One at a time in this order: black stone,;
 #NOP -- spilled coins (they lie on the floor), corpses, coins, reagents, then full bags. %1 is a kind to leave;
 #NOP -- out, the trip just done. Reforging comes last of all. All but the stone have their own on/off. None start while gypsyid runs;
 #alias {.jdonate_want} {
     #var jdonate[want] {};
     #if {"$gid[state]" != "idle"} {
+        #return;
+    };
+    #NOP -- the Serinth bots mark the parts you can't walk out of (Sopem, the tower past the energy field);
+    #if {("$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2") && "$s2_notrip" == "1"} {
         #return;
     };
     #NOP -- a trip by hand with no bot running does only that trip, the others only happen during a bot;
@@ -182,7 +225,8 @@
         #var jdonate[want] coins;
     };
     #NOP -- with the morgue on, nothing goes while the wait after a busy morgue floor is on (morgue.tin);
-    #elseif {($jdonate[on] || $jdonate[morgue_on]) && $jdonate[full] && "%1" != "corpses" && "%1" != "morgue" && (!$jdonate[morgue_on] || @jmorg_ready{})} {
+    #NOP -- The Serinth bots never go to the morgue. With the morgue off, corpses still go to Duncan from a town;
+    #elseif {($jdonate[on] || $jdonate[morgue_on]) && $jdonate[full] && "%1" != "corpses" && "%1" != "morgue" && (!$jdonate[morgue_on] || @jmorg_ready{}) && !($jdonate[morgue_on] && @jdonate_serinth_bot{})} {
         #if {$jdonate[morgue_on]} {
             #var jdonate[want] morgue;
         } {
@@ -201,6 +245,16 @@
     #NOP -- the reforge count line said 12 with jtoggle reforge on, see reforge.tin;
     #elseif {"$jref[on]" == "1" && "$jref[want]" == "1" && "%1" != "reforge"} {
         #var jdonate[want] reforge;
+    };
+    #NOP -- During the Serinth bots a trip waits for a town. It is said once, and .jdonate_town_step starts it there;
+    #if {"$jdonate[want]" != "" && @jdonate_serinth_bot{} && !@jdonate_serinth_town{}} {
+        #if {"$jdonate[noted]" != "$jdonate[want]"} {
+            #var jdonate[noted] {$jdonate[want]};
+            .jdonate_echo {a trip ($jdonate[want]) is waiting, but the $bot[alias] bot is away from a Serinth town. It goes the next time the walk is in a town.};
+        };
+        #var jdonate[want] {};
+    } {
+        #var jdonate[noted] {};
     };
 };
 
@@ -311,6 +365,17 @@
         .jdonate_echo {<faa>gypsyid is running ($gid[state]), gypsyid-stop stops it.<088>};
         #return;
     };
+    #NOP -- During the Serinth bots: no morgue at all, and the other trips only from a Serinth town;
+    #if {"$bot[active]" == "1" && @jdonate_serinth_bot{}} {
+        #if {"%1" == "morgue"} {
+            .jdonate_echo {<faa>no morgue during the $bot[alias] bot. Type it again once the bot is over, or your next bot goes when storage is full.<088>};
+            #return;
+        };
+        #if {!@jdonate_serinth_town{}} {
+            .jdonate_echo {<faa>the $bot[alias] bot is away from a Serinth town, try again when the walk is in one.<088>};
+            #return;
+        };
+    };
     #var jdonate[manual] 1;
     #if {"$bot[active]" == "1"} {
         #var jdonate[had_bot] 1;
@@ -399,8 +464,20 @@
         #map goto {$jdonate_mc_exits[$jdonate_mc_found]};
         #if {"$bot[steps][$bot[step]]" == "$jdonate_mc_found"} {
             #math bot[step] {$bot[step] + 1};
+            .jdonate_echo {the map was a room behind, moved it $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
+            #return;
         };
-        .jdonate_echo {the map was a room behind, moved it $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
+        #NOP -- A move that failed in the game (a slip or a fall) still moved the map, so the map is a room ahead.;
+        #NOP -- Going back the way the bot's last step came puts the step back too, so it is sent again on resume.;
+        #NOP -- That is only right when you still stand in the room that step was sent from (bot[from_vnum], set in common/bot/generic.tin).;
+        #NOP -- Two equal moves in a row look the same otherwise, and a step that did land was sent twice.;
+        #math jdonate_mc_prev {$bot[step] - 1};
+        #if {$jdonate_mc_prev > 0 && "$bot[from_step]" == "$jdonate_mc_prev" && "$bot[from_vnum]" == "$jdonate_mc_exits[$jdonate_mc_found]" && "@oppositeDir{$bot[steps][$jdonate_mc_prev]}" == "$jdonate_mc_found"} {
+            #var bot[step] $jdonate_mc_prev;
+            .jdonate_echo {the map was a room ahead, moved it back $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
+            #return;
+        };
+        .jdonate_echo {the map was off by a room, moved it $jdonate_mc_found to room $jdonate_mc_exits[$jdonate_mc_found].};
         #return;
     };
     #var jdonate[map_ok] 0;
@@ -419,7 +496,20 @@
     #var jdonate_rl_exits {@swalk_exits{$jdonate_rl_name}};
     #if {"$jdonate_rl_exits" != ""}
     {
-        #if {"@swalk_exits{$room_short}" == "$jdonate_rl_exits"}
+        #var jdonate_rl_got {@swalk_exits{$room_short}};
+        #if {"$jdonate_rl_got" == "$jdonate_rl_exits"}
+        {
+            #return 1;
+        };
+        #NOP -- An exit that opened since the room was mapped (a hidden door) is in the room's exits but not in its name.;
+        #map get roomexits jdonate_rl_table {%1};
+        #var jdonate_rl_list {};
+        #foreach {*jdonate_rl_table[]} {jdonate_rl_one}
+        {
+            #var jdonate_rl_list {$jdonate_rl_list,$jdonate_rl_one};
+        };
+        #regex {$jdonate_rl_list} {^,%*$} {#var jdonate_rl_list {(&1)}};
+        #if {"$jdonate_rl_got" == "@swalk_exits{$jdonate_rl_list}"}
         {
             #return 1;
         };
@@ -660,6 +750,10 @@
         #var jdonate[zroom] 1;
     };
     #if {"$zodiac_riftVnum" != "" && "$zodiac_riftVnum" != "0" && "$jdonate[vnum_now]" == "$zodiac_riftVnum"} {
+        #var jdonate[zroom] 1;
+    };
+    #NOP -- None on a ride (ferry, shuttle, boat) or in a bot room marked as no way out, see @bot_notrip in common/bot/bot_logic.tin;
+    #if {@bot_notrip{}} {
         #var jdonate[zroom] 1;
     };
 };
@@ -1119,7 +1213,7 @@
                     #var go_back $jdonate[home];
                     go_back;
                 };
-                #elseif {"$swalk[state]" != "idle"} {
+                #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""} {
                     #var jdonate[timer] 0;
                 };
                 #else {
@@ -1163,8 +1257,8 @@
                 #if {"$jdonate[vnum]" == "$go_back" && "$swalk[state]" == "idle" && @jdonate_room_line{$go_back}} {
                     .jdonate_back_done;
                 };
-                #elseif {"$swalk[state]" != "idle"} {
-                    #NOP -- still stepping or fighting a blocker on the way (common/areas/stepwalk.tin);
+                #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""} {
+                    #NOP -- still stepping, fighting a blocker on the way (common/areas/stepwalk.tin) or on a ride;
                     #var jdonate[timer] 0;
                 };
                 #else {
@@ -1288,8 +1382,8 @@
 
 #NOP -- Party mode: mycorpsetrig-party turns off the bot trips (jt_party_keys in jtoggle.tin: corpses, morgue,;
 #NOP -- shop, gypsy, coins, reagents, reforge). They come back as jtoggle has them once the party list (party[member],;
-#NOP -- common/party.tin) empties, or when another corpsetrig set is picked (a solo bot start does that). Two;
-#NOP -- empty heartbeats in a row, so a members refresh mid-read doesn't count;
+#NOP -- common/party.tin) has no one in it but you, or when another corpsetrig set is picked (a solo bot start does;
+#NOP -- that). Two empty heartbeats in a row, so a members refresh mid-read doesn't count;
 #var jparty[seen] 0;
 #var jparty[empty] 0;
 
@@ -1322,9 +1416,18 @@
     #echo {<afa>Party over: the bot trips are back to your jtoggle settings (jtoggle shows them).<088>};
 };
 
+#NOP -- jparty_others is how many are in the party besides you. Left alone in your own party counts as no party;
+#alias {_jparty_others_count} {
+    #math {jparty_others} {&party[member][]};
+    #if {&party[member][$user_cap]} {
+        #math {jparty_others} {$jparty_others - 1};
+    };
+};
+
 #alias {_jparty_tick} {
     #if {"$jparty_mode" == "1"} {
-        #if {&party[member][] > 0} {
+        _jparty_others_count;
+        #if {$jparty_others > 0} {
             #var jparty[seen] 1;
             #var jparty[empty] 0;
         };
@@ -1466,7 +1569,8 @@
     #delay {jparty_login} {
         members;
         #delay {jparty_login2} {
-            #if {&party[member][] > 0} {
+            _jparty_others_count;
+            #if {$jparty_others > 0} {
                 #var jparty[seen] 1;
             } {
                 _jparty_default;

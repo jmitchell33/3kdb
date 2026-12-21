@@ -1,0 +1,55 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Ruins of an Old City};
+#var check_room 0;
+
+#var bot_message_1 '----  RUINS OF AN OLD CITY STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends on the old brick road. Walks the city, then the tomb under its center.;
+#NOP -- The three burial chambers each hold a sarcophagus. Opening it lets out a mummy, and the treasure is taken once it is dead.;
+#NOP -- The way into each chamber is a map exit command: stones taken from the cave-in (east), or a block smashed (west and north).;
+#var {bot[path]} {s;e;n;e;s;s;w;w;e;n;d;n;e;n;n;w;w;n;e;n;n;e;e;.ocOpen;.ocLoot;w;w;w;w;.ocOpen;.ocLoot;e;e;n;n;.ocOpen;.ocLoot;s;s;s;s;s;s;s;s;u;w;n};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A small sandspider} {target} {sandspider}}};
+#list botmobs add {{{long} {A sandspider} {target} {sandspider}}};
+#NOP -- The mummy from a sarcophagus has to be listed, or the glance in .ocOpen sends the bot on while it is still fighting.;
+#list botmobs add {{{long} {A very old mummy} {target} {mummy}}};
+
+#NOP -- The stones dug out of the cave-in on the way east are junk, so they are dropped as soon as the way is open.;
+#NOP -- The game only knows them as stone, which can be your own stones too. The newest goes first,;
+#NOP -- so exactly as many are dropped as were just picked up, and none when the way was open already.;
+#var oc_stones 0;
+#action {^You pick up one of the stones from the cavein.$}
+{
+    #math oc_stones {$oc_stones + 1};
+} {4};
+#action {^Taking this last stone, you have managed to dig yourself a small tunnel}
+{
+    #if {$oc_stones > 0}
+    {
+        #$oc_stones {drop stone};
+    };
+    #var oc_stones 0;
+} {4};
+
+#NOP -- .ocOpen: pushes the lid off. The mummy inside charges at once and the bot fights it.;
+#alias {.ocOpen}
+{
+    open sarcophagus;
+    glance;
+};
+
+#NOP -- .ocLoot: the treasure (coins, a stat scroll in the west and north ones) once the mummy is dead.;
+#alias {.ocLoot}
+{
+    get all from sarcophagus;
+    glance;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

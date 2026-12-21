@@ -1,0 +1,40 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {The Ten Commandments};
+#var check_room 0;
+
+#var bot_message_1 '----  TEN COMMANDMENTS STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the large field of Jericho, reached by studying the old man's book in Da Pits, which turns you into Moses.;
+#NOP -- Climbs Mount Sinai, kneels at the bush for the tablet and studies it, which takes you to Pharaoh Ramses.;
+#NOP -- out from his chamber leads back to the field.;
+#var {bot[path]} {w;sw;sw;w;w;nw;ne;ne;e;se;sw;w;.tcPharaoh;out};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A Small Sheep} {target} {sheep}}};
+#list botmobs add {{{long} {A Strange Goat} {target} {goat}}};
+#list botmobs add {{{long} {Ramses} {target} {ramses}}};
+
+#NOP -- .tcPharaoh: the move to the chamber shows no room, so the map is put there and the bot looks.;
+#alias {.tcPharaoh}
+{
+    kneel;
+    study commandments;
+    #map goto 22645;
+    glance;
+};
+
+#NOP -- The tablet is given out once per reset. Without it you land back in the field and never see Pharaoh,;
+#NOP -- so the map goes there too and the last step is only a look.;
+#action {^The commandments have already been given out!$}
+{
+    #map goto 22632;
+    #list bot[steps] set {-1} {glance};
+} {4};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

@@ -1,0 +1,26 @@
+# Camazots
+
+**Science**, mob class 92 to 152k
+
+- **Creator:** Mischief
+- **Rewards:** Quest - #61 Pub Crawl
+- **Rooms:** 19
+- **Reset:** Natural reset (30m - 1h)
+- **Getting there:** enter, u, 4n, d, 11n, 2e, enter
+- **Getting back:** leave, 2w, 11s, u, 4s, d, out
+- **Note:** The evil demon, Icodileies, has coerced two villagers to live in this destitude area, taking all of their riches and leaving them with nothing. A one armed old man keeps you out of his tent, where a distillery stands, until he is dead. In the room with the torch stands, pull left torch and go e at once to get into the White Structure. Once Icodileies is dead, sit throne there and a few seconds later you stand in his treasure chamber. Eight pedestals float around it, and the map knows the code to think for each one, so just type a direction (and the way back). Some hold jewelry to sell: get anklet, get earrings, get bracelet. portal leads back down.
+- **Mobs:** Demon Guard, Icodileies
+- **Bots:** camazots
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 6,232 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Icodileies | 136,052 to 144,529 | 2,256 | 2,306 | 1 |  |
+| Demon Guard | 42,200 to 42,575 | 1,766 | 2,234 | 1 | Energy cell, Laser Sword, Camazot Armour |
+| One armed old man | 5,067 | 806 | 806 | 0 | Vibrobat |
+| Scared little old woman | 92 | 180 | 180 | 0 | Camazots Flyer |

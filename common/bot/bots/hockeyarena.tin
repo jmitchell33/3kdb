@@ -1,0 +1,50 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Hockey Arena};
+#var check_room 0;
+
+#var bot_message_1 '----  HOCKEY ARENA STEPPER  ----';
+#var bot_message_2 '----  FANS, PLAYERS AND OFFICIALS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the parking lot (41348) and ends there.;
+#NOP -- There is no way back off the ice, so it leaves through the hole in the southwest boards (nw runs enter hole).;
+#NOP -- An Arena Official in the penalty box and another in the security room each block the way out until killed.;
+#var {bot[path]} {e;e;e;n;s;e;e;n;nw;e;e;w;w;se;s;e;w;s;sw;e;e;w;w;nw;n;w;w};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Excited Fan} {target} {fan}}};
+#list botmobs add {{{long} {Angry Referee} {target} {referee}}};
+#list botmobs add {{{long} {Skeleton Defenseman} {target} {defenseman}}};
+#list botmobs add {{{long} {Skeleton Right winger} {target} {winger}}};
+#list botmobs add {{{long} {Hockey Goalie} {target} {goalie}}};
+#list botmobs add {{{long} {Arena Official} {target} {official}}};
+#list botmobs add {{{long} {Cyborg Center} {target} {center}}};
+
+#NOP -- .hockey_back: a goalie fight can send you to the penalty box (maphelper.tin).;
+#NOP -- The bot pauses, fights the official if it is there, then walks back to the room it was in and carries on.;
+#alias {.hockey_back} {
+    #if {!$bot[paused]} {
+        .pause;
+    };
+    kill official;
+    #delay {hockey_back} {.hockey_try} {6};
+};
+
+#alias {.hockey_try} {
+    #if {$incombat} {
+        #delay {hockey_back} {.hockey_try} {5};
+    } {
+        #map run $hockey_from;
+        #delay {hockey_go} {
+            #if {$bot[active] && $bot[paused]} {
+                ..;
+            };
+        } {6};
+    };
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

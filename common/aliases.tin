@@ -31,6 +31,8 @@
     #gag {^You can not drop that.$};
     #gag {^%* is too heavy for %*.$};
     #gag {^The food would spoil if stored too long.$};
+    #NOP -- a drink that can't go in a bag (Redneck Brew from Bowling City), once per drink per bag;
+    #gag {^You don't want to ruin %*.$};
     #gag {^There are no bag %* here!$};
     #class {bag_gag} {close};
     #delay {bag_gag} {#class {bag_gag} {kill}} {4};
@@ -45,24 +47,104 @@
     #return 1;
 };
 
-#NOP -- .bagloop <bags>: put all in bag <bags>;
+#NOP -- .bagloop <bags>: put all in bag <bags>, for the collector and hoarder corpse actions;
+#NOP -- After a kill the bags go out in small groups (.bag_run). Typed by hand they all go out at once.;
 #alias {.bagloop} {
+    #if {"$corpseTrigRunning" == "1"} {
+        .bag_run %1;
+    } {
+        .bag_run_stop;
+        .bag_gag;
+        #loop %1 @bag_first{} bagloop_i {put all in bag $bagloop_i};
+    };
+};
+
+#NOP -- .bag_run <bags>: bags your loot after a kill, five bags at a time, from the last bag down to the first.;
+#NOP -- Every item that can't go in a bag answers one line per bag. A few kills at once with many bags made over 1600 lines;
+#NOP -- in one burst, and tt++ 2.02 crashes when more than about 50 KB of text comes in as one piece.;
+#NOP -- So the next group only goes out once the answers to the last one are in (get bagrunmark marks their end).;
+#NOP -- Another kill while it runs doesn't start a second one. It goes through all the bags once more at the end.;
+#var bagrun[on] 0;
+#var bagrun[again] 0;
+#var bagrun[next] 0;
+#var bagrun[max] 0;
+
+#alias {.bag_run} {
+    #format bagrun[max] {%d} {%1};
+    #if {"$bagrun[on]" == "1"} {
+        #var bagrun[again] 1;
+        #return;
+    };
+    #var bagrun[on] 1;
+    #var bagrun[again] 0;
+    #var bagrun[next] $bagrun[max];
+    #class {bag_run} {kill};
+    #class {bag_run} {open};
+    #action {^There is no bagrunmark here.$} {
+        #line gag;
+        .bag_run_next;
+    } {1};
+    #class {bag_run} {close};
+    .bag_run_next;
+};
+
+#NOP -- The delay sends the next group anyway when no answer to the marker came in 3 seconds.;
+#alias {.bag_run_next} {
+    #undelay {bag_run_wait};
+    #if {"$bagrun[on]" != "1"} {
+        #return;
+    };
+    #if {$bagrun[next] < @bag_first{}} {
+        #if {"$bagrun[again]" != "1"} {
+            .bag_run_stop;
+            #return;
+        };
+        #var bagrun[again] 0;
+        #var bagrun[next] $bagrun[max];
+    };
     .bag_gag;
-    #loop %1 @bag_first{} bagloop_i {put all in bag $bagloop_i};
+    #math bagrun[to] {$bagrun[next] - 4};
+    #if {$bagrun[to] < @bag_first{}} {
+        #var bagrun[to] @bag_first{};
+    };
+    #loop $bagrun[next] $bagrun[to] bagrun_i {
+        .bag_put $bagrun_i;
+    };
+    #math bagrun[next] {$bagrun[to] - 1};
+    get bagrunmark;
+    #delay {bag_run_wait} {.bag_run_next} {3};
+};
+
+#alias {.bag_run_stop} {
+    #undelay {bag_run_wait};
+    #class {bag_run} {kill};
+    #var bagrun[on] 0;
+    #var bagrun[again] 0;
+};
+
+#NOP -- .bag_put <n>: puts everything in bag n. Character files can have their own.;
+#alias {.bag_put} {
+    put all in bag %1;
 };
 
 #alias {bagall} {
     .bag_gag;
     #var bagsFull 1;
     #format tmpBagCount {%d} %0;
-    #loop $tmpBagCount @bag_first{} tmpBag {
-        put all in bag $tmpBag
+    #if {"$corpseTrigRunning" == "1"} {
+        .bag_run $tmpBagCount;
+    } {
+        .bag_run_stop;
+        #loop $tmpBagCount @bag_first{} tmpBag {
+            put all in bag $tmpBag
+        };
     };
     #line oneshot #action {You put %* in %*.} {#var bagsFull 0};
     #delay 4 {#if {$collector[items] && $bagsFull} {autocollect}};
 };
 
 #alias {unbagall} {
+    .bag_run_stop;
     #format tmpBagCount {%d} %0;
     drop all;
     #loop @bag_first{} $tmpBagCount tmpBag {
@@ -161,7 +243,7 @@
 };
 
 #NOP -- .inv_quiet: hide the next inventory listing, however much you carry. Run it just before the i, like;
-#NOP -- the login one in defaults_on (common/config.tin). The listing starts at its " # Item" header, or for;
+#NOP -- the login one in defaults_on (common/config.tin). The listing starts at its " # Item" header (Items and Sell Value in a shop), or for;
 #NOP -- necros at the phylactery or wielded weapon line, and ends at the first blank line after it. The;
 #NOP -- burdened line under it goes too. These are #gag, so the inventory actions still see every line.;
 #NOP -- .inv_quiet show hides nothing and only notes when the listing came (inv_quiet_seen).;
@@ -175,6 +257,7 @@
     };
     #class {inv_quiet} {open};
     #action {{^ # Item$}} {.inv_quiet_on} {1};
+    #action {{^# +Items +Sell Value *$}} {.inv_quiet_on} {1};
     #action {{(?i)^$user's .*Phylactery}} {.inv_quiet_on} {1};
     #action {{^Wielded Weapon: }} {.inv_quiet_on} {1};
     #if {"$inv_quiet_mode" == "hide"} {
@@ -509,36 +592,163 @@
 };
 
 
-#NOP -- Guild Fly Powers;
+#NOP -- Guild Fly Powers. A guild with no flying set here gets an echo saying so.;
 #alias {.fly} {
-    #if {"$guild" == "necromancer"} {
-        shapeshift raven;
-    };
-    #if {"$guild" == "mage"} {
-        cast levitate;
-    };
-    #if {"$guild" == "bard"} {
-        cast wings of the phoenix;
-        soar;
-    };
-    #if {"$guild" == "juggernaut"} {
-        jumpjet;
+    #switch {"$guild"} {
+        #case {"necromancer"} {
+            shapeshift raven;
+        };
+        #case {"mage"} {
+            cast levitate;
+        };
+        #case {"bard"} {
+            cast wings of the phoenix;
+            soar;
+        };
+        #case {"juggernaut"} {
+            jumpjet;
+        };
+        #default {
+            #echo {<cfb>.fly:<088> no flying is set for the $guild guild, add it to .fly and .land in common/aliases.tin.};
+        };
     };
 };
 
 #alias {.land} {
-    #if {"$guild" == "necromancer"} {
-        shapeshift;
+    #switch {"$guild"} {
+        #case {"necromancer"} {
+            shapeshift;
+        };
+        #case {"mage"} {
+            deplete levitate;
+        };
+        #case {"bard"} {
+            land;
+        };
+        #case {"juggernaut"} {
+            jumpjet;
+        };
+        #default {
+            #echo {<cfb>.land:<088> no landing is set for the $guild guild, add it to .fly and .land in common/aliases.tin.};
+        };
     };
-    #if {"$guild" == "mage"} {
-        deplete levitate;
+};
+
+#NOP -- Amulet of Flying (Talbo's Forest Home, search nest): real flight where the guild's own flying is not enough.;
+#NOP -- .fly_amulet_on {<command>}: notes what you wear around your neck, takes it off and wears the Amulet of Flying,;
+#NOP -- then runs the command. Without the amulet it uses .fly instead. .fly_amulet_off puts the old neck item back.;
+#NOP -- The game only knows the flying amulet as amulet, so it is worn by its number among the amulets you carry.;
+#if {!&{fly_amulet_on}} {
+    #var fly_amulet_on 0;
+};
+#alias {.fly_amulet_on} {
+    #var fly_then {%1};
+    #var fly_neck {};
+    #var fly_amulet_n 0;
+    #var fly_amulet_at 0;
+    #class {fly_amulet} {kill};
+    #class {fly_amulet} {open};
+    #gag {^There is no flyeqend here.$};
+    #gag {^There is no flyiend here.$};
+    #action {^Around neck:%s%*$} {
+        #var fly_neck {%%2};
+    } {4};
+    #action {^There is no flyeqend here.$} {
+        #if {"$fly_neck" == "%*mulet of flying%*"} {
+            #var fly_neck {};
+            .fly_amulet_done;
+            #return;
+        };
+        #if {"$fly_neck" != ""} {
+            #var fly_neck {@fly_item_name{$fly_neck}};
+            remove $fly_neck;
+        };
+        #class {fly_amulet_rows} {kill};
+        #class {fly_amulet_rows} {open};
+        #NOP -- Three levels deep (alias, action, action), so the line is %%%1 here.;
+        #action {%*} {
+            .fly_amulet_row {%%%1};
+        } {1};
+        #class {fly_amulet_rows} {close};
+        i;
+        get flyiend;
+    } {4};
+    #class {fly_amulet} {close};
+    eq;
+    get flyeqend;
+    #delay {fly_amulet} {
+        .fly_amulet_done;
+    } {10};
+};
+
+#NOP -- .fly_amulet_row <line>: one line after the inventory starts. Each item with amulet in its name counts, and the flying one is noted.;
+#alias {.fly_amulet_row} {
+    #var fly_row {%1};
+    #if {"$fly_row" == "There is no flyiend here."} {
+        #line gag;
+        .fly_amulet_done;
+        #return;
     };
-    #if {"$guild" == "bard"} {
-        land;
+    #NOP -- Only real rows count: a numbered row (normal or shop) or a kept one starting with * (necromancer).;
+    #regex {$fly_row} {{^\s*(?:\d+\s+(?::\s+)?\*?|\*)(.+?)\.?\s*$}} {
+        #var fly_row {&2};
+        #if {"$fly_row" == "%*(worn%*"} {
+            #return;
+        };
+        #regex {$fly_row} {{(?i)amulet}} {
+            #math fly_amulet_n {$fly_amulet_n + 1};
+            #regex {$fly_row} {{(?i)amulet of flying}} {
+                #if {!$fly_amulet_at} {
+                    #var fly_amulet_at $fly_amulet_n;
+                };
+            };
+        };
     };
-    #if {"$guild" == "juggernaut"} {
-        jumpjet;
+};
+
+#NOP -- .fly_amulet_done: wear the flying amulet if one was found, or use .fly, then run the command.;
+#alias {.fly_amulet_done} {
+    #class {fly_amulet_rows} {kill};
+    #class {fly_amulet} {kill};
+    #undelay {fly_amulet};
+    #if {$fly_amulet_at} {
+        wear amulet $fly_amulet_at;
+        #var fly_amulet_on 1;
+    } {
+        .fly;
+        #var fly_amulet_on 2;
     };
+    $fly_then;
+};
+
+#NOP -- .fly_amulet_off: the flying amulet off and the neck item noted by .fly_amulet_on back on.;
+#NOP -- fly_amulet_on is 1 when the amulet was worn and 2 when .fly was used instead, which .land undoes.;
+#alias {.fly_amulet_off} {
+    #if {!$fly_amulet_on} {
+        #return;
+    };
+    #if {$fly_amulet_on == 2} {
+        #var fly_amulet_on 0;
+        .land;
+        #return;
+    };
+    #var fly_amulet_on 0;
+    remove amulet;
+    #if {"$fly_neck" != ""} {
+        wear $fly_neck;
+    };
+};
+
+#NOP -- @fly_item_name{<name>}: an item name as remove and wear take it, without its article or (...) and {...} tags.;
+#function {fly_item_name} {
+    #var result {%1};
+    #regex {$result} {{^(.*?)\s*(?:\(.*|\x7B.*)?$}} {
+        #var result {&2};
+    };
+    #regex {$result} {{^(?i)(?:the|an|a)\s+(.*)$}} {
+        #var result {&2};
+    };
+    #format result {%l} {$result};
 };
 
 #NOP -- The word you target a mob by, from its name or long, in mobKw;

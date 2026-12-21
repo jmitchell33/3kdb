@@ -1,0 +1,25 @@
+# Kellen Mausoleum
+
+**Fantasy**, mob class 784 to 7k
+
+- **Creator:** Argoth
+- **Align:** 3 : Evil
+- **Rooms:** 10
+- **Rewards:** Coins - none, the mobs carry no gold Items - A crimson coloured sash (Scout, Thief), An extremely sharp, onyx kynac (enchanted) (Scout), A spiked, platinum stiletto (enchanted) (Thief), An old, onyx stiletto (Scout)
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** portal, 15e, leave, e, ne, enter
+- **Getting back:** leave, sw, w, enter, 15w, portal
+- **Note:** Two graveyards and the vaults of the mausoleum, behind a gated entrance
+- **Bot mobs:** A Crimson Edge Scout, A Crimson Edge Thief
+- **Bots:** `kellen`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Crimson Edge Thief | 5,739 | 0 | 0 | 0 | A crimson coloured sash, A long, iron dirk |
+| A Crimson Edge Scout | 1,908 to 5,098 | 0 | 0 | 0 | A crimson coloured sash, A small, granite machete, A small, bronze main gauche |

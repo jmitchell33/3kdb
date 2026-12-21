@@ -1,0 +1,96 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Sarkath Khan};
+#var check_room 0;
+
+#var bot_message_1 '----  SARKATH KHAN STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends outside Egon's Inn. The plains stay closed until you have slept at the inn.;
+#NOP -- So it orders a room, sleeps in it (room 3, south of the third hallway room) and wakes up outside.;
+#NOP -- Sleeping needs Zarkof's Map, which you lose when you log out. Without it the bot buys Zarkof a beer and waits for the map.;
+#NOP -- Then the forests, the bridge, the tunnels and the crypt. The Ghost of Sarkath Khan in the coffin is left alone for the quest.;
+#var {bot[path]} {enter;.skRoom;u;e;e;s;.skSleep;n;w;w;s;s;e;s;e;s;w;s;e;n;n;w;w;w;w;w;w;w;enter;n;ne;n;nw;se;s;sw;s;out;e;e;e;e;e;n;n;e;e};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A Filthy Warrior} {target} {warrior}}};
+#list botmobs add {{{long} {Ugly Snottling} {target} {snottling}}};
+#list botmobs add {{{long} {Hugur Huggtand} {target} {hugur}}};
+#list botmobs add {{{long} {A Cute Chipmunk} {target} {chipmunk}}};
+#list botmobs add {{{long} {A Cute Squirrel} {target} {squirrel}}};
+
+#NOP -- .skRoom: Egon hands over the key to a room. The bot waits here until Zarkof's Map is in the inventory.;
+#NOP -- The listing is hidden up to the answer to sk_iend, a command the game doesn't know.;
+#alias {.skRoom}
+{
+    .pause;
+    order room;
+    #var sk_map 0;
+    #class {sk_scan} {kill};
+    #class {sk_scan} {open};
+    #gag {%*};
+    #action {Zarkof's Map}
+    {
+        #var sk_map 1;
+    } {1};
+    #action {^There is no reason to 'sk_iend' here.$}
+    {
+        #line gag;
+        .skScanDone;
+    } {1};
+    #class {sk_scan} {close};
+    #send {i};
+    #send {sk_iend};
+    #delay {sk_scan} {.skScanDone} {5};
+};
+
+#alias {.skScanDone}
+{
+    #undelay {sk_scan};
+    #class {sk_scan} {kill};
+    #if {$sk_map}
+    {
+        ..;
+        #return;
+    };
+    #echo {<ffa>Sarkath Khan: no map yet, buying Zarkof a beer for it. It takes about 20 seconds.<088>};
+    #var sk_wait 1;
+    order beer;
+    sit;
+    give beer to zarkof;
+    #delay {sk_nomap} {.skNoMap} {60};
+};
+
+#NOP -- The map is yours from here on, he only goes on talking.;
+#action {^He pulls a parchment out of his tunic and hands it over to you.}
+{
+    #if {"$sk_wait" == "1"}
+    {
+        #var sk_wait 0;
+        #undelay {sk_nomap};
+        #delay {sk_go} {keep map;stand;..} {3};
+    };
+} {4};
+
+#NOP -- No Zarkof, or no map from him: the plains stay closed, so the bot ends outside the inn.;
+#alias {.skNoMap}
+{
+    #var sk_wait 0;
+    #echo {<faa>Sarkath Khan: Zarkof gave no map, so the bot stops here. Try again after a reset.<088>};
+    stand;
+    out;
+    .botComplete;
+};
+
+#NOP -- .skSleep: the door is shut and you sleep. Waking up puts you outside the inn, the map's sleep exit follows that.;
+#alias {.skSleep}
+{
+    close door;
+    sleep;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

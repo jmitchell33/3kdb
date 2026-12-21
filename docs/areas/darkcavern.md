@@ -1,0 +1,12 @@
+# Dark Cavern
+
+**Fantasy**, mob class 13k to 84k
+
+- **Creator:** To
+- **Rooms:** 9
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** portal, 12n, leave, 7n, ne, 2nw, search leaves
+- **Getting back:** u, 9w, portal
+- **Note:** You'll need two light sources while traversing this area. It appears as though only 4 mobs reside in this area, and they're all aggressive. To locate the hide armor, you'll need to 'search inner wall' while you're in the northeast corner of the cavern. Information missing from this area?
+
+[All areas](../areas.md)

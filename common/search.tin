@@ -179,21 +179,21 @@
 #NOP ======================================================================;
 #NOP -- sra: search a room for hidden things, one word at a time, and show what each word turned up.;
 #NOP --;
-#NOP -- The words come from two places. The game sends the room's own items over MIP as you walk in;
-#NOP -- (room[mipnouns], kept by modules/mip/room.tin). Those are the things the room really lets you;
-#NOP -- examine, so they go first. Then the other words of the room description follow.;
-#NOP -- Each word gets examine <word> in room and search <word> in room. Whatever the game says back is;
-#NOP -- kept with that word. A word that answers with more than a miss is a hit, and the words in its;
-#NOP -- answer are searched next (up to sra[maxdepth] deep), since hidden things often hide inside;
-#NOP -- other things (a desk, then its drawer, then a note).;
+#NOP -- The words come from two places.;
+#NOP -- The game sends the room's own items over MIP as you walk in (room[mipnouns], kept by modules/mip/room.tin).;
+#NOP -- Those are the things the room really lets you examine, so they go first. Then the other words of the room description follow.;
+#NOP -- Each word gets examine <word> in room and search <word> in room. Whatever the game says back is kept with that word.;
+#NOP -- A word that answers with more than a miss is a hit, and the words in its answer are searched next (up to sra[maxdepth] deep).;
+#NOP -- That is because hidden things often hide inside other things (a desk, then its drawer, then a note).;
 #NOP -- At the end it lists every hit and the lines that hint at something to do (pull, push, enter, ...).;
+#NOP -- A big room goes in batches of sra[max] words (80) with a short pause between them, up to sra[maxall] words (400) in all.;
 #NOP --;
 #NOP --   sra              search the room you are in;
 #NOP --   sra <words>      search only those words (and what they turn up);
 #NOP --   sra items        search only the room's own items (MIP), no description words;
 #NOP --   sra last         show the last report again;
 #NOP --   sra stop         stop a search that is running;
-#NOP --   sra wait <secs>  how long to wait for a word's answer (default 0.6, raise it on a slow link);
+#NOP --   sra wait <secs>  how long a batch of words gets to answer before sra moves on (default 10);
 #NOP ======================================================================;
 
 #NOP -- Settings. Keep any value you change here, sra never resets them;
@@ -201,21 +201,27 @@
 {
     #var sra[lookdelay] 1.2;
 };
-#if {!&{sra[wait]}}
+#if {!&{sra[timeout]}}
 {
-    #var sra[wait] 0.6;
-};
-#if {!&{sra[firstwait]}}
-{
-    #var sra[firstwait] 2.5;
+    #var sra[timeout] 10;
 };
 #if {!&{sra[maxdepth]}}
 {
     #var sra[maxdepth] 3;
 };
+#NOP -- sra[max] is how many words go out in one batch. Words past it wait for the next batch, after a short pause.;
 #if {!&{sra[max]}}
 {
     #var sra[max] 80;
+};
+#NOP -- sra[maxall] is the most words one sra searches in all its batches, so a huge room cannot flood the game.;
+#if {!&{sra[maxall]}}
+{
+    #var sra[maxall] 400;
+};
+#if {!&{sra[batchwait]}}
+{
+    #var sra[batchwait] 3;
 };
 #var sra[state] idle;
 
@@ -318,6 +324,35 @@
     {
         #var result 1;
     };
+    #NOP -- The little bear you can wear cuddles now and then;
+    #regex {$sraN} {^%+ {nuzzles into your arms|snuggles up to you lovingly|licks your hand and a warm surge|gives you a warm hug|gives you a small kiss}}
+    {
+        #var result 1;
+    };
+    #NOP -- Renewing the concentration spell prints five lines;
+    #regex {$sraN} {^{With a wave of your hands and the intonation of|your eyes momentarily and the sounds around|snuffed and even the smells are whisked|inner focus and your concentration is renewed}}
+    {
+        #var result 1;
+    };
+    #NOP -- The second line of a wrapped channel line or tell comes in indented, the first is caught above;
+    #regex {$sraN} {^{\s}{6,}\S}
+    {
+        #var result 1;
+    };
+    #NOP -- A channel line anywhere in the line, like the chat history that comes with a time in front;
+    #regex {$sraN} {\[{[A-Za-z' ]+}\] %S :}
+    {
+        #var result 1;
+    };
+    #regex {$sraN} {^History of }
+    {
+        #var result 1;
+    };
+    #NOP -- The mage study lines;
+    #regex {$sraN} {{^You sit down and begin to carefully go over the spells|^Having absorbed all you can, you carefully close}}
+    {
+        #var result 1;
+    };
     #NOP -- The mage concentration message, whole or wrapped;
     #regex {$sraN} {{intonation of powerful magics|your eyes momentarily and the sounds|snuffed and even the smells|inner focus and your concentration}}
     {
@@ -372,7 +407,7 @@
     {
         #return;
     };
-    #if {&sra[queue][] + $sra[count] >= $sra[max]} {
+    #if {&sra[queue][] + $sra[count] >= $sra[maxall]} {
         #var sra[capped] 1;
         #return;
     };
@@ -380,6 +415,13 @@
     #var sra[from][%1] {%2};
     #var sra[depth][%1] %3;
     #list sra[queue] add {%1};
+    #NOP -- The game often only knows a thing in the singular (search cabinet, not cabinets), so that is tried too;
+    #format sraQLen {%L} {%1};
+    #if {$sraQLen > 4} {
+        #regex {%1} {^{[a-z -]+[^s]}s$} {
+            .sraQueue {&1} {%2} {%3};
+        };
+    };
 };
 
 #alias .sraReset {
@@ -392,6 +434,7 @@
     #var sra[leads] {};
     #var sra[misses] {};
     #var sra[count] 0;
+    #var sra[bstart] 0;
     #var sra[capped] 0;
     #var sra[mode] all;
     #map get roomvnum sra[vnum];
@@ -433,6 +476,13 @@
     #gag {^That is not here or it is uninteresting};
     #gag {^You find nothing of interest.$};
     #gag {^Can't find room.$};
+    #NOP -- the marker sent after each word (see .sraNext) only splits the answers, it is never shown.;
+    #NOP -- A gagged line never reaches the event below, so the action ends the word itself.;
+    #NOP -- The gag comes last, or it would hide the first line .sraMarker shows instead of the marker.;
+    #action {^There is no reason to 'zqsra} {
+        .sraMarker;
+        #line gag;
+    } {1};
     #event {PROCESSED LINE} {
         #format sraLine {%p} {%%1};
         .sraGot;
@@ -442,6 +492,13 @@
 
 #NOP -- One line came in while a word was out. Keep it and wait a little longer for more;
 #alias .sraGot {
+    #var sraIsMark 0;
+    #regex {$sraLine} {^There is no reason to 'zqsra} {
+        #var sraIsMark 1;
+    };
+    #if {$sraIsMark} {
+        #return;
+    };
     .sraCleanLine;
     #if {@sraNoise{$sraLine}}
     {
@@ -455,7 +512,38 @@
     #if {!@sraMiss{$sraLine}} {
         #var sra[hit] 1;
     };
-    #delay {sraWord} {.sraWordDone} {$sra[wait]};
+};
+
+#NOP -- A word's marker came back: its answer is complete. Then the next word of the batch, or the next batch;
+#alias .sraMarker {
+    .sraWordDone;
+    #if {"$sra[state]" != "run"} {
+        #return;
+    };
+    #if {$sra[bi] < &sra[batch][]} {
+        #math sra[bi] {$sra[bi] + 1};
+        #var sra[word] {$sra[batch][$sra[bi]]};
+        #var sra[answer] {};
+        #var sra[hit] 0;
+        #delay {sraWord} {.sraTimeout} {$sra[timeout]};
+        #return;
+    };
+    #undelay {sraWord};
+    #class {sraCapture} {kill};
+    #if {&sra[queue][] > 0} {
+        .sraEcho {<088>$sra[count] done, &sra[queue][] to go.};
+    };
+    .sraNext;
+};
+
+#NOP -- No marker in sra[timeout] seconds (lag, or a line the game dropped): finish the batch with what came in;
+#alias .sraTimeout {
+    #class {sraCapture} {kill};
+    #if {"$sra[state]" != "run"} {
+        #return;
+    };
+    .sraWordDone;
+    .sraNext;
 };
 
 #alias .sraNext {
@@ -475,33 +563,55 @@
         .sraDone;
         #return;
     };
-    #var sra[word] {$sra[queue][1]};
-    #list sra[queue] delete 1;
-    #math sra[count] {$sra[count] + 1};
+    #NOP -- After sra[max] words the batch ends, and the rest go out after a pause of sra[batchwait] seconds.;
+    #math sraInBatch {$sra[count] - $sra[bstart]};
+    #if {$sraInBatch >= $sra[max]} {
+        #var sra[bstart] $sra[count];
+        .sraEcho {<ffa>Batch done at $sra[count] words, the next &sra[queue][] go out in $sra[batchwait]s.<088> (sra stop to stop)};
+        #delay {sraBatch} {.sraNext} {$sra[batchwait]};
+        #return;
+    };
+    #NOP -- Up to 10 words go out at once, each followed by a made up command (zqsra<n>).;
+    #NOP -- The game answers that command with There is no reason to 'zqsra<n>' here.;
+    #NOP -- The game answers in order, so everything before a marker belongs to that word, and no time is spent waiting for answers.;
+    #list sra[batch] clear;
+    #while {&sra[queue][] > 0 && &sra[batch][] < 10} {
+        #list sra[batch] add {$sra[queue][1]};
+        #list sra[queue] delete 1;
+    };
+    #var sra[bi] 1;
+    #var sra[word] {$sra[batch][1]};
     #var sra[answer] {};
     #var sra[hit] 0;
     .sraListen;
-    #send {examine $sra[word] in room};
-    #send {search $sra[word] in room};
-    #NOP -- no answer at all in this time moves on anyway;
-    #delay {sraWord} {.sraWordDone} {$sra[firstwait]};
+    #foreach {$sra[batch][%*]} {sraBW} {
+        #math sra[count] {$sra[count] + 1};
+        #send {examine $sraBW in room};
+        #send {search $sraBW in room};
+        #send {zqsra$sra[count]};
+    };
+    #delay {sraWord} {.sraTimeout} {$sra[timeout]};
 };
 
 #NOP -- The answer for this word is in. Show it, keep it and queue the words it mentions;
 #alias .sraWordDone {
-    #class {sraCapture} {kill};
     #if {"$sra[state]" != "run"}
     {
         #return;
     };
     #local sraW {$sra[word]};
-    #local sraLeft &sra[queue][];
     #format sraTag {%-16s} {$sraW};
     #if {$sra[hit]} {
         #list sra[hits] add {$sraW};
         #var sra[said][$sraW] {$sra[answer]};
+        #NOP -- A long answer is cut at the last whole word with ... after it, the report shows all of it;
         #local sraShort {$sra[answer]};
-        #format sraShort {%.90s} {$sraShort};
+        #format sraLen {%L} {$sraShort};
+        #if {$sraLen > 90} {
+            #format sraShort {%.87s} {$sraShort};
+            #replace sraShort {{ \S*$}} {};
+            #cat sraShort {...};
+        };
         #NOP -- showme, not echo, since game text can hold a % that echo reads as a format code;
         #showme {<ceb>sra<088> <128>HIT<088>  <fff>$sraTag<088> $sraShort};
         #NOP -- the words of an answer are searched too, one level deeper;
@@ -520,6 +630,24 @@
                 #echo {<ceb>sra<088>       <088>$sraNew new words from $sraW added.};
             };
         };
+        #NOP -- A hint like "if you searched the east wall" names something of two words, so that is searched too;
+        #if {$sra[depth][$sraW] < $sra[maxdepth]} {
+            #math sraD {$sra[depth][$sraW] + 1};
+            #format sraLowA {%l} {$sra[answer]};
+            #var sraP1 {};
+            #var sraP2 {};
+            #regex {$sraLowA} {search{[a-z]*} {the |a |an |}{[a-z]+} {[a-z]+}} {
+                #var sraP1 {&3};
+                #var sraP2 {&4};
+            };
+            #if {"$sraP2" != ""} {
+                #regex {$sraP2} {^{you|and|to|for|it|with|before|again|here|there|now|then|but|or|if|of|in|on|at|that|this|more|carefully|closer|around|through|is|was}$} {
+                    #NOP;
+                } {
+                    .sraQueue {$sraP1 $sraP2} {$sraW} {$sraD};
+                };
+            };
+        };
         #NOP -- sentences that name something to do are leads;
         #local sraS {};
         #var sraSent {$sra[answer]};
@@ -529,7 +657,7 @@
         #foreach {$sraSent[%*]} {sraS} {
             #format sraLow {%l} {$sraS};
             #regex {$sraLow} {{\b}{$sra[leadwords]}{\b}} {
-                #list sra[leads] add {<ffa>$sraW:<088> $sraS};
+                #list sra[leads] add {{{word}{$sraW}{text}{$sraS}}};
             };
         };
         #unvar sraSent;
@@ -539,13 +667,10 @@
             #echo {<ceb>sra<088> <ddd>  -   $sraTag nothing<088>};
         };
     };
-    #if {$sra[count] % 10 == 0 && $sraLeft > 0} {
-        .sraEcho {<088>$sra[count] done, $sraLeft to go.};
-    };
-    .sraNext;
 };
 
-#NOP -- The report: every hit with its answer, the leads, and the words that gave nothing;
+#NOP -- The report: the words that gave nothing first, then every hit with its answer and the leads.;
+#NOP -- The room, counts and any cap note come last so they stay on screen when it scrolls.;
 #alias .sraDone {
     #class {sraCapture} {kill};
     #var sra[state] idle;
@@ -556,9 +681,17 @@
     #var sraColor {};
     #echo {};
     #echo {<ceb>=========================  sra report  =========================<088>};
-    #echo {<fff>Room:<088> $sra[room]   <fff>Searched:<088> $sra[count] words   <fff>Hits:<088> &sra[hits][]};
-    #if {$sra[capped]} {
-        #echo {<faa>Stopped adding words at $sra[max] (sra[max]), so some were left out.<088>};
+    #if {&sra[misses][] > 0} {
+        #var sraOut {};
+        #foreach {$sra[misses][%*]} {sraW} {
+            #cat sraOut { $sraW};
+        };
+        #echo {<ceb>-- Nothing there ---------------------------------------------------<088>};
+        #var sraText {$sraOut};
+        #var sraColor {<ddd>};
+        .sraWrap;
+        #var sraColor {};
+        #unvar sraOut;
     };
     #if {&sra[hits][] > 0} {
         #echo {<ceb>-- What answered ---------------------------------------------------<088>};
@@ -574,38 +707,49 @@
             .sraWrap;
         };
     } {
-        #echo {<faa>Nothing answered. Try sra wait 1.5 on a slow link, or look for exits the room names.<088>};
+        #echo {<faa>Nothing answered. Look for exits the room names, or try sra wait 20 on a slow link.<088>};
     };
     #if {&sra[leads][] > 0} {
         #echo {<ceb>-- Leads (something to try) ----------------------------------------<088>};
+        #NOP -- Each lead wraps like the answers, with its lines lined up under the text after the word;
         #foreach {$sra[leads][%*]} {sraI} {
-            #showme {    $sraI};
+            #format sraN {%L} {$sraI[word]};
+            #math sraN {$sraN + 6};
+            #format sraPad {%-${sraN}s} { };
+            #var sraFirst {    <ffa>$sraI[word]:<088> };
+            #var sraText {$sraI[text]};
+            .sraWrap;
         };
+        #unvar sraFirst;
+        #unvar sraPad;
     };
-    #if {&sra[misses][] > 0} {
-        #var sraOut {};
-        #foreach {$sra[misses][%*]} {sraW} {
-            #cat sraOut { $sraW};
-        };
-        #echo {<ceb>-- Nothing there ---------------------------------------------------<088>};
-        #var sraText {$sraOut};
-        #var sraColor {<ddd>};
-        .sraWrap;
-        #var sraColor {};
-        #unvar sraOut;
+    #echo {<fff>Room:<088> $sra[room]   <fff>Searched:<088> $sra[count] words   <fff>Hits:<088> &sra[hits][]};
+    #if {$sra[capped]} {
+        #echo {<faa>Stopped adding words at $sra[maxall] (sra[maxall]), so some were left out.<088>};
     };
     #echo {<ceb>====================================================================<088>};
 };
 
-#NOP -- Print sraText word-wrapped at 76 columns, indented 4;
+#NOP -- Print sraText word-wrapped to 80 columns, indented 4.;
+#NOP -- sraFirst, when set, starts the first line instead (like a lead's word), and sraPad indents the rest.;
 #alias .sraWrap {
+    #if {!&{sraPad}} {
+        #var sraPad {    };
+    };
+    #if {!&{sraFirst}} {
+        #var sraFirst {$sraPad};
+    };
+    #format sraWidth {%L} {$sraPad};
+    #math sraWidth {80 - $sraWidth};
+    #var sraLead {$sraFirst};
     #var sraWords {$sraText};
     #list sraWords explode { };
     #var sraLine2 {};
     #foreach {$sraWords[%*]} {sraWd} {
         #format sraLen {%L} {$sraLine2 $sraWd};
-        #if {$sraLen > 76 && "$sraLine2" != ""} {
-            #showme {    $sraColor$sraLine2<088>};
+        #if {$sraLen > $sraWidth && "$sraLine2" != ""} {
+            #showme {$sraLead$sraColor$sraLine2<088>};
+            #var sraLead {$sraPad};
             #var sraLine2 {$sraWd};
         } {
             #if {"$sraLine2" == ""} {
@@ -616,10 +760,13 @@
         };
     };
     #if {"$sraLine2" != ""} {
-        #showme {    $sraColor$sraLine2<088>};
+        #showme {$sraLead$sraColor$sraLine2<088>};
     };
     #unvar sraWords;
     #unvar sraLine2;
+    #unvar sraLead;
+    #unvar sraFirst;
+    #unvar sraPad;
 };
 
 #alias .sraStart {
@@ -641,6 +788,7 @@
         };
         #undelay {sraWord};
         #undelay {sraLookWait};
+        #undelay {sraBatch};
         #class {sraCapture} {kill};
         #var sra[state] idle;
         .sraEcho {<faa>Stopped.<088>};
@@ -653,9 +801,9 @@
     };
     #if {"%1" == "wait"} {
         #if {"%2" == "{[0-9.]+}"} {
-            #var sra[wait] %2;
+            #var sra[timeout] %2;
         };
-        .sraEcho {Waits <cfc>$sra[wait]<088>s after the last line of each answer.};
+        .sraEcho {Gives each batch of words <cfc>$sra[timeout]<088>s to answer before moving on.};
         #return;
     };
     #if {"$sra[state]" != "idle"} {

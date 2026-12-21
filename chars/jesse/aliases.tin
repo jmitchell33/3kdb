@@ -183,6 +183,8 @@
     #gag {^%* is too heavy for %*.$};
     #gag {^You can't put a lit Orb of Light in something!$};
     #gag {^The food would spoil if stored too long.$};
+    #NOP -- a drink that can't go in a bag (Redneck Brew from Bowling City), once per drink per bag;
+    #gag {^You don't want to ruin %*.$};
     #gag {^There are no bag %* here!$};
     #NOP -- a corpse you carry, once per bag, the bags never take one;
     #gag {^The corpse is too big.$};
@@ -191,6 +193,12 @@
 };
 
 #NOP -- cycle bags;
+#NOP -- .bag_put <n>: one bag of a paced run. A drop picked up meanwhile still counts as just bagged (smuggle.tin).;
+#alias {.bag_put} {
+    .smug_bagged;
+    put all in bag %1;
+};
+
 #alias {bag1} {
     #NOP -- the shop run (shopsell.tin) is carrying things to the shops, a kill on the way mustn't bag them;
     #if {&{jsl} && "$jsl[state]" == "sell"} {
@@ -206,13 +214,21 @@
     #var bag1_active 1;
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the bags;
     .smug_bagged;
-    #loop $tmpBagCount @bag_first{} tmpBag {
-        put all in bag $tmpBag;
+    #NOP -- After a kill the bags go out five at a time (.bag_run, common/aliases.tin), too many answers at once crash tt++.;
+    #NOP -- Typed or from a script they all go out at once, so the next command still comes after the bagging.;
+    #if {"$corpseTrigRunning" == "1"} {
+        .bag_run $tmpBagCount;
+    } {
+        .bag_run_stop;
+        #loop $tmpBagCount @bag_first{} tmpBag {
+            put all in bag $tmpBag;
+        };
     };
     #NOP -- the "You put" line clears bagsFull and bag1_active in gypsyid.tin, one action per line;
 };
 
 #alias {bag2} {
+    .bag_run_stop;
     #format tmpBagCount {%d} $bagcount;
     #if {$tmpBagCount < 1} {
         #return;

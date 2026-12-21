@@ -1,0 +1,63 @@
+#class {houseoftrix} {kill};
+#class {houseoftrix} {open};
+
+#NOP -- 1 while a bowl is kept for the rabbit.;
+#var ht_bowl 0;
+
+#NOP -- House of Trix (Chaos): the Teenager drops a Bowl of cereal. Given to the Trix rabbit, it hands back a piece of Trix cereal.;
+#NOP -- Eating it gives a tiny sugar rush. The rabbit then leaves until the area resets.;
+
+#NOP -- .ht_hold: on the Teenager's death, while the houseoftrix bot runs, get the bowl and keep it before the corpse actions.;
+#alias {.ht_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "houseoftrix"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "A Teenager"} {
+        #return;
+    };
+    get bowl of cereal from corpse;
+    keep bowl of cereal;
+    #var ht_bowl 1;
+};
+
+#NOP -- .ht_rabbit: bot step in the rabbit's room. Gives the bowl and eats the cereal it hands back.;
+#NOP -- With no bowl or no rabbit the game just says no, and the bot goes on after a few seconds.;
+#alias {.ht_rabbit} {
+    .pause;
+    #class {ht_wait} {kill};
+    #class {ht_wait} {open};
+    #action {^Trix rabbit hands you a piece of Trix cereal.$} {
+        eat cereal;
+    } {3};
+    #action {^You feel a tiny sugar rush!$} {
+        .ht_done;
+    } {3};
+    #NOP -- The rabbit takes one bowl per reset. A bowl it refuses is loot like any other.;
+    #action {^Trix rabbit says: I appreciate your generosity, but you've already} {
+        .ht_done;
+    } {3};
+    #class {ht_wait} {close};
+    #delay {ht_wait} {.ht_done} {8};
+    unkeep bowl of cereal;
+    #var ht_bowl 0;
+    give bowl of cereal to rabbit;
+};
+
+#alias {.ht_done} {
+    #class {ht_wait} {kill};
+    #undelay {ht_wait};
+    #delay {ht_step} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of a bowl the rabbit was never offered.;
+#alias {.ht_release} {
+    #undelay {ht_wait};
+    #undelay {ht_step};
+    #class {ht_wait} {kill};
+    #if {"$ht_bowl" == "1"} {
+        unkeep bowl of cereal;
+    };
+    #var ht_bowl 0;
+};
+
+#class {houseoftrix} {close};

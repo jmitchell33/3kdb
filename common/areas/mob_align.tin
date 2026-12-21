@@ -1,0 +1,158 @@
+#class {mob_align} {kill};
+#class {mob_align} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Which alignment the mobs of a bot or an area have, good or evil.;
+#NOP -- Anything that protects against one side uses it, like the rod's angel and demon runes;
+#NOP -- (common/eq/rolm_runes.tin) and mage protection from good or evil (common/guilds/mage/aliases.tin).;
+#NOP ---------------------------------------------------------------------------;
+
+#NOP -- The side of the mobs for each bot whose area data doesn't say it, or says it wrong.;
+#NOP -- A bot that isn't listed uses the alignment of the area it starts in (common/areas/area_data.tin).;
+#var botMobAlign {
+    {aegis-14} {evil}
+    {aegis-15} {evil}
+    {aegis5-7} {evil}
+    {aegis7} {evil}
+    {aegis_all} {evil}
+    {aegis} {evil}
+    {carebears_all} {good}
+    {carebears} {good}
+    {carebears_most} {good}
+    {catacombs} {evil}
+    {crack} {evil}
+    {czodiacs2} {evil}
+    {czodiacs2-easy} {evil}
+    {czodiacs2_noboss} {evil}
+    {czodiacs} {good}
+    {czodiacs-easy} {good}
+    {czodiacs_noboss} {good}
+    {czodiacs_spitering} {evil}
+    {inductor} {evil}
+    {longshadow-elf} {good}
+    {mahjong} {good}
+    {mahjong-easy} {good}
+    {sectionz-20} {evil}
+    {sectionz-40} {evil}
+    {sectionz} {evil}
+    {sectionz-arcade} {evil}
+    {sectionz-fast} {evil}
+    {serinth-castle} {good}
+    {serinth-castle-easy} {good}
+    {serinth-wex} {good}
+    {stonemaze} {good}
+    {troopers} {evil}
+};
+
+#NOP -- .mob_align_bot: leaves good, evil or nothing in mob_align for the bot that is loading.;
+#NOP -- A bot started from anywhere is looked up by the area of its start room, not the room you are in.;
+#alias {.mob_align_bot} {
+    #var mob_align {};
+    #var mob_align_key {$bot[file]};
+    #if {"$mob_align_key" == ""} {
+        #var mob_align_key {$bot[alias]};
+    };
+    #if {"$mob_align_key" != "" && "$botMobAlign[$mob_align_key]" != ""} {
+        #var mob_align {$botMobAlign[$mob_align_key]};
+        #return;
+    };
+    #var mob_align_area {};
+    #if {"$bot[start_vnum]" != "" && "$bot[start_vnum]" != "0"} {
+        #map at {$bot[start_vnum]} {#map get roomarea mob_align_area};
+    };
+    #if {"$mob_align_area" == ""} {
+        #map get roomarea mob_align_area;
+    };
+    .mob_align_area {$mob_align_area};
+} {2};
+
+#NOP -- .mob_align_area {<area name>}: leaves good, evil or nothing in mob_align.;
+#NOP -- The area data comes first. Only an alignment that names one side counts, like Good, Slightly Evil or Neutral Good.;
+#NOP -- One that names both (Good Evil) or neither (Neutral) leaves it empty.;
+#alias {.mob_align_area} {
+    #var mob_align {};
+    #if {"%1" == ""} {
+        #return;
+    };
+    #var mob_align_text {};
+    .ad_map_key {%1};
+    #if {"$adKey" != ""} {
+        .ad_get {$adKey};
+        #format mob_align_text {%l} {$adCur[align]};
+    };
+    #if {"$mob_align_text" == ""} {
+        #return;
+    };
+    #var mob_align_good 0;
+    #var mob_align_evil 0;
+    #regex {$mob_align_text} {good} {
+        #var mob_align_good 1;
+    };
+    #regex {$mob_align_text} {evil} {
+        #var mob_align_evil 1;
+    };
+    #if {$mob_align_good && !$mob_align_evil} {
+        #var mob_align {good};
+    };
+    #if {$mob_align_evil && !$mob_align_good} {
+        #var mob_align {evil};
+    };
+} {2};
+
+#NOP -- .mob_alignment {<mob name>}: leaves good, evil or neutral in mob_alignment for that mob of the current area.;
+#NOP -- It stays empty for a mob whose alignment isn't known yet. The data is in common/areas/mob_alignments.tin.;
+#alias {.mob_alignment} {
+    #var mob_alignment {};
+    #var mob_alignment_area {};
+    #map get roomarea mob_alignment_area;
+    #if {"$mob_alignment_area" == ""} {
+        #var mob_alignment_area {$area};
+    };
+    #format mob_alignment_key {%l} {$mob_alignment_area};
+    #replace mob_alignment_key {{[^a-z0-9]}} {};
+    #if {"$mob_alignment_key" == "" || !&{mobAlignment_$mob_alignment_key}} {
+        #return;
+    };
+    #var mob_alignment_list {${mobAlignment_$mob_alignment_key}};
+    #format mob_alignment_mob {%l} {%1};
+    #NOP -- Damage lines can end the name with a dot or start it with an article, both are tried.;
+    #replace mob_alignment_mob {{\.$}} {};
+    #if {"$mob_alignment_list[$mob_alignment_mob]" != ""} {
+        #var mob_alignment {$mob_alignment_list[$mob_alignment_mob]};
+        #return;
+    };
+    #replace mob_alignment_mob {{^(an?|the) }} {};
+    #var mob_alignment {$mob_alignment_list[$mob_alignment_mob]};
+} {2};
+
+#NOP -- .mob_fight_align {<mob name>}: run by MIP each round with the name of the mob you fight (modules/mip/stats.tin).;
+#NOP -- Each new name is looked up once. The mob's own alignment comes first (common/areas/mob_alignments.tin).;
+#NOP -- A mob that isn't known yet uses the side of the running bot, or of the area you are in when no bot runs.;
+#NOP -- A known neutral mob, or no side at all, leaves everything as it is.;
+#NOP -- The side then goes to the Rod of Lordly Might rune (common/eq/rolm_runes.tin) and to the mage protection from good or evil swap.;
+#var mob_fight_ready 1;
+#var mob_fight_last {};
+#alias {.mob_fight_align} {
+    #if {"%1" == "$mob_fight_last"} {#return};
+    #var mob_fight_last {%1};
+    .mob_alignment {%1};
+    #if {"$mob_alignment" == "neutral"} {#return};
+    #var mob_fight_side {$mob_alignment};
+    #if {"$mob_fight_side" == ""} {
+        #if {"$bot[active]" == "1"} {
+            .mob_align_bot;
+        } {
+            .mob_align_area {$area};
+        };
+        #var mob_fight_side {$mob_align};
+    };
+    #if {"$mob_fight_side" != "good" && "$mob_fight_side" != "evil"} {#return};
+    #if {"$rolm_grace" == "1"} {
+        .rolm_mob {%1} {$mob_fight_side};
+    };
+    #if {"$guild" == "mage"} {
+        .mage_align_fight {%1} {$mob_fight_side};
+    };
+} {2};
+
+#class {mob_align} {close};

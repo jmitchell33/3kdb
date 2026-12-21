@@ -1,0 +1,44 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Symbearn Crypt};
+#var check_room 0;
+
+#var bot_message_1 '----  SYMBEARN CRYPT STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts inside the crypt entrance and ends there. Walks the corridor past the spike trap and the pit.;
+#NOP -- Then the Hall of Farewells, the tombs below it and the hall of ancients behind the ancient door.;
+#NOP -- The first step east in the corridor only springs the spike trap, the map is put back and the step is sent again.;
+#var {bot[path]} {d;e;e;.scJump;e;d;e;enter;e;n;w;e;s;s;w;e;n;w;out;w;u;w;n;s;s;s;e;s;w;w;n;s;e;e;n;w;n;n;w;w;w;u};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A deadly wraith} {target} {wraith}}};
+#list botmobs add {{{long} {A foul wight} {target} {wight}}};
+#list botmobs add {{{long} {A half strength wight} {target} {wight}}};
+#list botmobs add {{{long} {A mysterious robed figure} {target} {figure}}};
+#list botmobs add {{{long} {Kathaelis, the Master Bladesinger} {target} {kathaelis}}};
+
+#NOP -- .scJump: walking up to the pit the first time drops you into it, so climb out first (a no-op otherwise), then jump across.;
+#alias {.scJump}
+{
+    climb out;
+    jump across;
+};
+
+#NOP -- The ancient door needs a blood offering with the dagger from the basin, and the map exit called enter does all of that.;
+
+#NOP -- The robed figure turns into Kathaelis when attacked and no fight starts, so the bot looks again for the new name.;
+#action {^You attack A mysterious robed figure.$} {
+    #delay {sc_figure} {
+        #if {"$bot[active]" == "1" && "$bot[paused]" != "1" && !$incombat} {
+            #var bot[await] 0;
+            ..;
+        };
+    } {2};
+} {3};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

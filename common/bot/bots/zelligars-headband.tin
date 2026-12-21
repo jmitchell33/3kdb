@@ -1,0 +1,57 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Zelligar's Castle};
+#var check_room 0;
+
+#var bot_message_1 '----  ZELLIGAR HEADBAND RUN  ----';
+#var bot_message_2 '----  SHORTEST WAY TO ZELLIGAR AND BACK  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Only the rooms needed to reach Zelligar: the gloves, the brass key in the acid pool and the hidden passage to Erig for the iron key.;
+#NOP -- Then the iron door and Zelligar. Starts and ends at the entrance (6558).;
+#NOP -- It only starts fights in the armoury (6588, the golems) and Zelligar's room (6652, everything).;
+#NOP -- The golems are aggressive, so the ones in the rooms on the way still attack you and get fought off.;
+#NOP -- Before the acid pool it checks your inventory for the gloves and stops if they aren't there.;
+#NOP -- toggle zel_headband (on) picks up and keeps his headband. The items are handled by common/areas/zelligar.tin.;
+#var {bot[path]} {n;n;w;n;nw;e;n;e;e;s;{.zel_mobs_golems;s};{.zel_mobs_none;.zel_gloves_get;n};n;w;w;w;{.zel_gloves_check;s};{.zel_brass_checked};n;e;e;s;s;e;e;e;n;e;e;e;n;n;n;n;w;w;w;w;s;s;s;s;w;{.zel_iron_get;e};n;n;n;n;e;e;e;e;s;s;s;s;w;w;w;s;w;w;w;n;n;w;w;n;w;w;s;s;sw;w;w;w;n;nw;e;e;e;e;n;ne;e;e;e;{.zel_mobs_all;n};{.zel_mobs_none;.zel_headband;s};w;w;w;sw;s;w;w;w;w;se;s;e;e;e;ne;n;n;e;{.zel_iron_letgo;e};s;w;s;se;s;e;s;s};
+
+#var zel_kept {};
+#var bot_release {.zel_release};
+
+#NOP -- Nothing is fought by choice until a step below turns it on for its room.;
+#list botmobs clear;
+
+#NOP -- bot[mobs] starts as botmobs (empty, or a necromancer's undeads), these add to it for one room;
+#alias {.zel_mobs_none} {
+    #var bot[mobs] {$botmobs};
+};
+
+#alias {.zel_mobs_golems} {
+    .zel_mobs_none;
+    #list bot[mobs] add {{{long} {Glass Golem} {target} {glass golem}}};
+    #list bot[mobs] add {{{long} {Clay Golem} {target} {clay golem}}};
+    #list bot[mobs] add {{{long} {Flesh Golem} {target} {flesh golem}}};
+    #list bot[mobs] add {{{long} {Straw Golem} {target} {straw golem}}};
+    #list bot[mobs] add {{{long} {Mud Golem} {target} {mud golem}}};
+    #list bot[mobs] add {{{long} {Stone Golem} {target} {stone golem}}};
+    #list bot[mobs] add {{{long} {Steel Golem} {target} {steel golem}}};
+};
+
+#alias {.zel_mobs_all} {
+    .zel_mobs_golems;
+    #list bot[mobs] add {{{long} {Zelligar the Supreme Golem Master} {target} {zelligar}}};
+};
+
+#NOP -- The corpse loot leaves the headband on the floor and says so, and that line picks it up at once.;
+#NOP -- It works even while golems are still fighting you, so the pickup never waits on the bot's next step.;
+#action {^Skipping: Zelligar's Headband %* will bind on pickup.$} {
+    #if {"$toggles[zel_headband]" != "0"} {
+        get headband;
+        keep headband;
+    };
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

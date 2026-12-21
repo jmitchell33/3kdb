@@ -1,0 +1,24 @@
+# Blingdenwood Village
+
+**Fantasy**, mob class 15k to 22k
+
+- **Creator:** Calaran
+- **Rewards:** Coins - about 3,600 a clear Items - mining pick, mining helmet, farming hoe
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** portal, 15e, leave, 13e, 2s, enter
+- **Getting back:** leave, 2n, 13w, enter, 15w, portal
+- **Note:** Bojek Twisttale in The Shattered Spear can't be killed, and once attacked he keeps fighting. Touch the dove rune to stop it and walk on. The bot leaves him alone.
+- **Bot mobs:** A Svirfneblin farmer, A Svirfneblin miner, Aika Highwalker
+- **Bots:** `blingdenwood`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 6,325 coins (with 7/7 fleecing) and 9 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| a Svirfneblin miner | 17,660 to 22,025 | 438 | 513 | 0 | mining helmet, mining pick |
+| Aika Highwalker | 19,196 to 20,676 | 1,779 | 1,804 | 0 |  |
+| a Svirfneblin farmer | 15,291 to 17,144 | 484 | 530 | 0 | farming hoe |

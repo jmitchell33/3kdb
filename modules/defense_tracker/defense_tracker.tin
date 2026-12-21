@@ -62,8 +62,9 @@
     };
 };
 
+#NOP -- A special is hidden by the combat_generic group or by combat_area, the group for spammy mobs.;
 #alias mobAttackTrack {
-    #if $gags[combat_generic] {#line gag};
+    #if {"$gags[combat_generic]" == "1" || ("$gags[combat_area]" == "1" && "%1" == "special")} {#line gag};
     #local mobAttackType %1;
     #local mobAttackDmgType %2;
     #if {$defense[mob_attempts][$mobAttackType] > 0} {
@@ -102,6 +103,22 @@
     };
 };
 
+#NOP -- mobAttackTail <second line> <third line>: hides the lines a long special wraps onto, when the special itself is hidden.;
+#NOP -- They last 2 seconds at most and go at once on the next special when the gags are off, so none stays behind.;
+#alias {mobAttackTail} {
+    #if {"$gags[combat_generic]" == "1" || "$gags[combat_area]" == "1"} {
+        #class {mob_attack_tail} {open};
+        #gag {%1};
+        #if {"%2" != ""} {
+            #gag {%2};
+        };
+        #class {mob_attack_tail} {close};
+        #delay {mob_attack_tail} {#class {mob_attack_tail} {kill}} {2};
+    } {
+        #class {mob_attack_tail} {kill};
+    };
+};
+
 #NOP -----------------------------------------------------;
 #NOP -- Mob attacks vs. player;
 #NOP -- Format to track is mobAttackTrack melee/special;
@@ -110,8 +127,14 @@
 #action {^%1 blow was deflected.$} {mobAttackTrack melee};
 #action {^%1 strike was ineffective.$} {mobAttackTrack melee};
 #action {^%1 bobble %* swing.$} {mobAttackTrack melee};
-#action {^%1 missed you.$} {mobAttackTrack melee};
-#action {^%1 struck, but did no damage to you.$} {mobAttackTrack melee};
+#action {^%1 missed you.$} {
+    .pmoSeen {%1};
+    mobAttackTrack melee;
+};
+#action {^%1 struck, but did no damage to you.$} {
+    .pmoSeen {%1};
+    mobAttackTrack melee;
+};
 #action {^%1 tickled you in the stomach.$} {mobAttackTrack melee};
 #action {^%1 grazed you.$} {mobAttackTrack melee};
 #action {^%1 hit you.} {mobAttackTrack melee};
@@ -274,7 +297,7 @@
 #action {^The %* preaches at you. Blood gushes from your ears!$} {mobAttackTrack special} {2};
 #action {^The A Refugee smacks you with a befouled rag!$} {mobAttackTrack special} {2};
 #action {^The %* throws a vial of burning acid at you!$} {mobAttackTrack special acid} {2};
-#action {^The %* sword bursts into flame as he %*\n%ainto you!$} {#echo {tracked};mobAttackTrack special fire;} {2};
+#action {^The %* sword bursts into flame as he %*\n%ainto you!$} {mobAttackTrack special fire} {2};
 
 #NOP -----------------------------------------------------;
 #NOP -- Guild Dodge/Block Tracking;
@@ -324,5 +347,7 @@
 #action {^You react quickly and avoid the attack.$} {blockSelfTrack guild weirding} {2};
 
 
+
+#read modules/defense_tracker/specials/index.tin;
 
 #class defense_tracker close;

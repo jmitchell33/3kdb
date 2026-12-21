@@ -1,0 +1,113 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Alpha Team and Alien Ship 2.0};
+#var check_room 0;
+
+#var bot_message_1 '----  ALIEN SHIP 2.0 STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the Alien Ship 2.0 docking bay (go aliens) and walks every room of the ship, the air ducts, labs and the reactor too.;
+#NOP -- It leaves by the west escape pod, which lands somewhere new each time (the alpha_pod ride in common/map/rides.tin).;
+#NOP -- The bot finishes once the ride has found the room, so a loop or bot cycle starts from the right place.;
+#var bot_finish_on {found where you landed.};
+#NOP -- The 2.0 ship has the same rooms as 1.0, so the path is the same.;
+#NOP -- The cargo bay duct is the only way to the science labs. Its down exit at the far end leads back to the cargo bay.;
+#NOP -- The aliens come in many kinds (vile, nasty, bloodthirsty and more) and hunt you from room to room, so one long (alien) matches them all.;
+#NOP -- The queen waits at the reactor console. The ALPHA Team members are left alone, and Amy is left to .atAmy.;
+#NOP -- After the console, .atCore opens the reactor and goes in for the Mutant Alien, then out leads back.;
+#NOP -- The button and the core burn you with radiation, and the mutant explodes when it dies, so it leaves no corpse.;
+#NOP -- Its exo-skeleton is kept (common/areas/alpha_team.tin) for Amy in the small room behind the crack.;
+#NOP -- .atAmy examines her. With Freeway, her teddy bear, still on her, she gets the exo-skeleton and gives you the bear.;
+#NOP -- Without the bear she is killed and the exo-skeleton stays kept.;
+#var bot_release {.alpha_release};
+#NOP -- amy is set in Amy's room, so each run starts without it.;
+#unvar amy;
+#var {bot[path]} {s;w;nw;n;w;e;e;u;n;n;w;n;n;n;n;n;s;s;s;s;s;s;s;n;n;w;e;e;n;d;s;n;u;s;s;s;d;w;n;w;e;e;w;n;w;e;n;w;e;n;w;e;e;w;n;e;w;w;e;n;n;n;w;e;e;w;s;s;s;s;s;s;s;s;s;se;e;s;s;s;s;s;e;sw;u;n;n;n;w;d;n;s;u;e;n;d;n;n;e;ne;e;n;w;n;e;n;w;n;e;w;n;n;w;n;e;n;w;e;n;w;e;s;s;s;s;s;s;u;e;n;nw;ne;n;n;d;n;s;s;s;n;d;s;.atCore;out;d;s;.atAmy;n;u;n;u;n;u;s;s;sw;se;s;s;s;s;d;w;sw;w;w;nw;n;n;n;n;n;n;n;n;n;w;operate controls};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Queen of all the Aliens} {target} {queen}}};
+#list botmobs add {{{long} {alien} {target} {alien}}};
+
+#NOP -- .atCore: the button by the console opens the reactor, then core goes in.;
+#alias {.atCore}
+{
+    push button;
+    core;
+};
+
+#NOP -- .atAmy: pauses the bot and examines Amy. .amyDecide runs once the examine has come in.;
+#alias {.atAmy}
+{
+    .pause;
+    #var amy {{here}{0}{carry}{0}{bear}{0}};
+    examine amy;
+    #delay {amy_decide} {.amyDecide} {2};
+};
+
+#action {^Amy, a frightened girl$}
+{
+    #if {&{amy}} {
+        #var amy[here] 1;
+    };
+} {4};
+
+#action {^%sAmy is carrying:$}
+{
+    #if {&{amy}} {
+        #var amy[carry] 1;
+    };
+} {4};
+
+#action {^A little bear named Freeway%*.$}
+{
+    #if {&{amy} && "$amy[carry]" == "1"} {
+        #var amy[bear] 1;
+    };
+} {4};
+
+#NOP -- Amy is freezing, the exo-skeleton keeps her warm and she gives you the bear.;
+#NOP -- Not here (killed this reset) means nothing to do. Without the bear she joins the bot's targets.;
+#NOP -- The glance from .. then has the bot fight her like any other mob, and it walks on after.;
+#alias {.amyDecide}
+{
+    #if {"$amy[here]" == "1" && "$amy[bear]" == "1"} {
+        give exo-skeleton to amy;
+    } {
+        #if {"$amy[here]" == "1"} {
+            #list bot[mobs] add {{{long} {Amy, a frightened girl} {target} {amy}}};
+        };
+    };
+    ..;
+};
+
+#NOP -- .alpha_release: a bot stopped before Amy's room lets the exo-skeleton go. Once she has been seen to, a kept one stays kept.;
+#alias {.alpha_release}
+{
+    #if {!&{amy}} {
+        unkeep exo-skeleton;
+    };
+};
+
+#NOP -- A half dead alien blows up without a kill message, so the bot looks again after the blast instead of waiting to be stuck.;
+#action {^You are covered with acidic blood from the corpse.}
+{
+    #if {"$bot_unkill_seen" == "1"}
+    {
+        #var bot_unkill_seen 0;
+        #delay {alien_look} {.alienLook} {1};
+    };
+} {4};
+
+#alias {.alienLook}
+{
+    #if {$bot[active]}
+    {
+        glance;
+    };
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

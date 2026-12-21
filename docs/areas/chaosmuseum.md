@@ -1,0 +1,26 @@
+# Chaos Museum
+
+**Chaos**, mob class 3k to 31k
+
+- **Creator:** Bake
+- **Rooms:** 8
+- **Rewards:** Coins - none, the mobs carry no gold Items - The Pure Essence of Fear (Lesser Fear)
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** enter, 3e, 2n, w
+- **Getting back:** e, 2s, 3w, vortex
+- **Note:** The wheel of death in the back room lands you in one of four rooms at random. Some spins hand out money or take a bite of your soul and leave you there. It only has so many spins until the area resets
+- **Wheel of death:** spin wheel in the back room throws you into Fear, Death, The Black Lodge or the Grey Walled Prison Cell at random, reality comes back. Some spins give money or take a bite of your soul instead, and after a few spins the wheel is spent until the area resets.
+- **Bot mobs:** Lesser Fear, Minor Death, A lost, scared, insane, and hungry adventurer
+- **Bots:** `museum`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A being of pure Fear darts from shadow to shadow | 29,350 to 30,935 | 0 | 0 | 0 | The Pure Essence of Fear |
+| An agent of death floats here, surveying the carnage | 9,130 | 0 | 0 | 0 | A black obsidian wand |
+| A lost, scared, insane, and hungry adventurer | 4,258 | 0 | 0 | 0 |  |

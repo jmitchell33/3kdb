@@ -1,0 +1,75 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Global Merc Training Theatre};
+#var check_room 0;
+
+#var bot_message_1 '----  GLOBAL MERC TRAINING STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the arctic training entrance. enter drops you in any room of the arctic field.;
+#NOP -- So findhere-auto finds the room first. Then the bot walks the loop below once round, starting there.;
+#NOP -- exit takes it back to the entrance from anywhere in the field.;
+#var {bot[path]} {enter;.mercStart;.mercExit};
+
+#NOP -- The loop over every field room: the room before each move and the move.;
+#list merc_loop_vnum create {15145;15146;15149;15151;15152;15161;15160;15159;15156;15148;15150;15166;15150;15167;15158;15157;15158;15167;15168;15169;15170;15171;15172;15163;15147;15164;15174;15173;15174;15162;15174;15164;15147;15163;15165;15163;15172;15171;15170;15169;15168;15167;15150;15148;15156;15159;15160;15161;15152;15151;49695;49696;49697;49696;49695;15151;15149;15146};
+#list merc_loop_go create {sw;e;ne;se;ne;n;w;nw;sw;sw;w;e;nw;e;ne;sw;w;sw;se;s;se;e;n;ne;s;s;sw;ne;ne;sw;n;n;sw;w;e;s;w;nw;n;nw;ne;se;ne;ne;se;e;s;sw;nw;enter;nw;u;d;se;w;sw;w;ne};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Timber Wolf} {target} {wolf}}};
+#list botmobs add {{{long} {Polar Bear} {target} {bear}}};
+#list botmobs add {{{long} {Global Merc Recruit} {target} {recruit}}};
+#list botmobs add {{{long} {Global Merc Private (Recruit)} {target} {recruit}}};
+
+#NOP -- .mercStart: findhere-auto works out the room, then .mercRoute adds the loop in front of the exit.;
+#alias {.mercStart}
+{
+    .pause;
+    findhere-auto;
+    #delay {merc_find} {.mercWait} {2};
+};
+
+#alias {.mercWait}
+{
+    #if {"$findauto" == "on"}
+    {
+        #delay {merc_find} {.mercWait} {1};
+        #return;
+    };
+    .mercRoute;
+};
+
+#alias {.mercRoute}
+{
+    #map get roomvnum merc_at;
+    #var merc_i 0;
+    #list merc_loop_vnum find {$merc_at} merc_i;
+    #if {$merc_i == 0}
+    {
+        #echo {<faa>Global Merc Training: findhere-auto didn't place the map on the field loop, stopping.<088>};
+        .stop;
+        #return;
+    };
+    #var merc_pos 3;
+    #var merc_k $merc_i;
+    #loop 1 &merc_loop_go[] merc_n
+    {
+        #list bot[steps] insert {$merc_pos} {$merc_loop_go[$merc_k]};
+        #math merc_pos {$merc_pos + 1};
+        #math merc_k {$merc_k % &merc_loop_go[] + 1};
+    };
+    #delay {merc_find} {..} {1};
+};
+
+#NOP -- The map has no exit command out of the field, so it is put back on the entrance by hand.;
+#alias {.mercExit}
+{
+    exit;
+    #map goto 15144;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

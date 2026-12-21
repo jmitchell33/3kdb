@@ -1,0 +1,24 @@
+# Mortimer's Church
+
+**Science**, mob class 12k to 17k
+
+- **Creator:** Assassin
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** enter, u, 3e, d, e, path, 9n, 5e, se
+- **Getting back:** nw, 5w, 9s, path, w, u, 3w, d, out
+- **Secret room:** pull cross at the altar, then enter gap.
+- **Rewards:** Items - H&K USP9 Handgun (Lizard Man), 9mm Hollow Point Clip (Lizard Man)
+- **Rooms:** 8
+- **Note:** The mutated lizard men push you back until they are dead
+- **Bot mobs:** Lizard Man (mutated)
+- **Bots:** `mortimer`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 720 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Lizard Man (mutated) | 13,050 to 14,549 | 240 | 240 | 0 | H&K USP9 Handgun, 9mm Hollow Point Clip |

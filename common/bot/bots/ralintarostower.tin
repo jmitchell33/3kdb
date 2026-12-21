@@ -1,0 +1,55 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Ralintaro's Tower};
+#var check_room 0;
+
+#var bot_message_1 '----  RALINTARO STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the vortex on the ancient battle field and ends there.;
+#NOP -- Pull thread on the right tapestry in the Aramathean library gets you in.;
+#NOP -- The tapestry with the thread is different for each player.;
+#NOP -- The tower door needs the chant word from the skeleton's scroll, saved by common/areas/ralintaro.tin.;
+#NOP -- A new scroll has a new word and has to be carried to chant it, so the bot gets and reads it in the clearing first.;
+#NOP -- It is kept while the bot runs and let go at the end. If the door still forces you back, the tower is skipped.;
+#NOP -- The spectre only shows up for the quest, so the bot leaves it out.;
+#var {bot[path]} {w;w;ne;nw;.ralScroll;se;e;e;e;sw;e;e;n;s;w;w;ne;n;.ralTower;w;nw;se;e;e;w;n;w;e;s;s;s;w;w;w;nw;se;sw;e;e};
+
+#var bot_release {unkeep scroll};
+
+#alias {.ralScroll}
+{
+    search brambles;
+    get scroll;
+    keep scroll;
+    read scroll;
+    glance;
+};
+
+#NOP -- Step 31 is the walk south from the tower door, the first one after the tower.;
+#action {^As you begin to move northward, a deafening chant sears through your$} {
+    #map undo;
+    #var bot[await] 0;
+    #var bot[move_sent] 0;
+    #var bot[step] 31;
+    glance;
+} {1};
+
+#alias {.ralTower}
+{
+    .ral_chant;
+    n;
+};
+
+#list botmobs clear;
+#list botmobs add {{{long} {owl} {target} {owl}}};
+#list botmobs add {{{long} {field mouse} {target} {mouse}}};
+#list botmobs add {{{long} {bat} {target} {bat}}};
+#list botmobs add {{{long} {wolf} {target} {wolf}}};
+#list botmobs add {{{long} {spirit guardian} {target} {guardian}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

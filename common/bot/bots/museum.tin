@@ -11,33 +11,40 @@
 
 #NOP -- Starts at the museum entrance and spins the wheel of death three times from the back room;
 #NOP -- Each spin lands in one of four rooms at random (maphelper runs findhere), and reality comes back;
-#var {bot[path]} {sw;nw;spin wheel;reality;spin wheel;reality;spin wheel;reality;ne;se};
+#var {bot[path]} {sw;nw;spin wheel;.museum_back;spin wheel;.museum_back;spin wheel;.museum_back;ne;se};
 
 #list botmobs clear;
 #list botmobs add {{{long} {A being of pure Fear} {target} {fear}}};
 #list botmobs add {{{long} {An agent of death} {target} {agent}}};
 #list botmobs add {{{long} {A lost, scared, insane, and hungry adventurer} {target} {adventurer}}};
 
-#NOP -- Some spins hand out money or take a bite of your soul and leave you at the wheel, so the bot spins again, at most five times in a row;
-#NOP -- A spin that does move you clears this retry from the wheel action in maphelper;
+#NOP -- Some spins hand out money or take a bite of your soul and leave you at the wheel. The step back then spins again,;
+#NOP -- at most five times in a row, and the bot stays on that step until a spin lands you in a room.;
+#NOP -- A spin that does move you clears the count from the wheel action in maphelper.;
 #var {museum_spins} {0};
-#action {^The wheel stops as quickly as it starts...$}
+#alias {.museum_back}
 {
-    #delay {museum_respin}
+    #if {"$room_short" != "Strange Museum%*"}
+    {
+        reality;
+    }
     {
         #if {$museum_spins < 5}
         {
             #math {museum_spins} {$museum_spins + 1};
-            #map goto 19403;
-            #send {spin wheel};
+            #math {bot[step]} {$bot[step] - 1};
+            spin wheel;
+        }
+        {
+            #var {museum_spins} {0};
+            glance;
         };
-    } {2};
-} {2};
+    };
+};
 
 #NOP -- The wheel only has so many spins in it until the area resets, so once it is spent the bot skips to the ne step (9) and walks out;
 #action {^The Wheel won't budge, its power is expended.$}
 {
-    #undelay {museum_respin};
     #map goto 19403;
     #var {bot[step]} {9};
     #var {bot[await]} {0};

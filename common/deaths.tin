@@ -27,10 +27,21 @@
         };
     };
     #var {death_notify_last[%1]} {$death_now};
-    #if {"%3" == ""} {
+    #if {"%2" == ""} {
+        #var death_text {%1 died in %3};
+    };
+    #elseif {"%3" == ""} {
         #var death_text {%1 died to %2};
-    } {
+    };
+    #else {
         #var death_text {%1 died to %2 in %3};
+    };
+    #if {"%1" == "$death_judged"} {
+        #undelay {death_judged};
+        #var death_judged {};
+        #if {"%2" != "divine judgment"} {
+            #var death_text {$death_text (divine judgment)};
+        };
     };
     .notify {<faa>DEATH<ddd> $death_text};
     #if {&webhook[url][general]} {
@@ -59,6 +70,102 @@
         #return;
     };
     #delay {death_%1} {.death_note {%1} {%2}} {3};
+};
+
+#NOP -- Without the death channel a death still shows as the Grim Reaper taking the corpse, over two or three lines:;
+#NOP --   You see the Grim Reaper drift over to the corpse of <name>.  The dark;
+#NOP --   wraith expresses gratitude to <killer> for providing it with the <guild>'s soul.;
+#NOP -- The name comes first and the killer on the next line. If the killer's line never matches (a long name wrapped), the note says something.;
+#action {{^You see the Grim Reaper drift over to the corpse of (\w+)\.}} {
+    #var death_reaper_name {%2};
+    #delay {death_reaper} {.death_note {$death_reaper_name} {something}} {2};
+} {4};
+
+#action {{^wraith expresses gratitude to (.+?) for providing}} {
+    #if {"$death_reaper_name" != ""} {
+        #undelay {death_reaper};
+        .death_note {$death_reaper_name} {%2};
+        #var death_reaper_name {};
+    };
+} {4};
+
+#NOP -- Other deaths show as buzzards eating the corpse, with the name and the killer on the second line:;
+#NOP --   You see a flock of buzzards fly over and descend upon the tattered;
+#NOP --   corpse of <name>, courtesy of <killer>.  The buzzards feed like piranhas ...;
+#NOP -- A long killer name can wrap, then the note has as much of it as that line holds.;
+#action {{^corpse of ([A-Z]\w+), courtesy of (.+?)(?:\.\s.*|\.)?$}} {
+    .death_note {%2} {%3};
+} {4};
+
+#NOP -- Divine judgment kills a player on the spot and everyone in the game sees it, with no death channel line.;
+#NOP -- It can come many times in a row, and the NOTE comes once, for the first:;
+#NOP --   Faced with divine judgment for his trespasses against the people of;
+#NOP --   3Kingdoms, <name> looks up towards the sky, searching, fearful of;
+#NOP -- The killer's own death message comes next, the Grim Reaper or buzzards lines above, and its NOTE says (divine judgment).;
+#NOP -- With no such line in 2 seconds the NOTE says the player died to divine judgment.;
+#var death_judged {};
+#action {{^3Kingdoms, (\w+) looks up towards the sky, searching, fearful of}} {
+    #var death_judged {%2};
+    #delay {death_judged} {.death_judged_end} {2};
+} {4};
+
+#alias {.death_judged_end} {
+    #var death_judged_name {$death_judged};
+    #var death_judged {};
+    #if {"$death_judged_name" != ""} {
+        .death_note {$death_judged_name} {divine judgment};
+    };
+};
+
+#NOP -- Another killer's death message, all on one line:;
+#NOP --   <name> screams as <killer> tears his heart out! (c) Castle Arg;
+#action {{^([A-Z]\w+) screams as (.+?) tears (?:his|her|its) heart out!}} {
+    .death_note {%2} {%3};
+} {4};
+
+#NOP -- A fall, a death trap or anything else without a killer gives none of the lines above for your own death.;
+#NOP -- .death_own <room number>: the You die action (maphelper.tin) calls it, and after 5 seconds with no NOTE yet it writes one with the room.;
+#alias {.death_own} {
+    #var death_own_room {%1};
+    #delay {death_own} {.death_own_note} {5};
+};
+
+#NOP -- .death_place <room number>: puts the name of the place in death_own_place, a death trap by its speedrun and any other room by its map name.;
+#alias {.death_place} {
+    #var death_own_room {%1};
+    #var death_own_place {};
+    #NOP -- The map stands in the trap room by now, so each death trap speedrun's deadly exit is checked for leading there.;
+    #NOP -- A trap with no exit of its own, like a crashing sphere, counts when you died in the speedrun's room.;
+    #loop {1} {&speedruns_type[]} {death_own_i} {
+        #if {"$speedruns_type[$death_own_i]" != "deathtrap"} {
+            #continue;
+        };
+        #var death_own_exits {};
+        #map at {$speedruns_vnum[$death_own_i]} {#map get roomexit death_own_exits};
+        #regex {$speedruns_desc[$death_own_i]} {{^Death trap: (.*?)(?:(?<=[a-z])\. .*)? \((?:.*, )?(.*)\)$}} {
+            #var death_own_trap {&2};
+            #var death_own_cmd {&3};
+        };
+        #if {"$death_own_exits[$death_own_cmd]" == "$death_own_room" || ("$death_own_exits[$death_own_cmd]" == "" && "$speedruns_vnum[$death_own_i]" == "$death_own_room")} {
+            #var death_own_place {a death trap: $death_own_trap};
+            #break;
+        };
+    };
+    #if {"$death_own_place" == ""} {
+        #map at {$death_own_room} {#map get roomname death_own_place};
+        #regex {$death_own_place} {{^(.*?)\s*\([a-z, ]*\)\s*$}} {
+            #var death_own_place {&2};
+        };
+        #if {"$death_own_place" == ""} {
+            #var death_own_place {room $death_own_room};
+        };
+    };
+};
+
+#alias {.death_own_note} {
+    #format death_own_name {%n} {$user};
+    .death_place {$death_own_room};
+    .death_note {$death_own_name} {} {$death_own_place};
 };
 
 #class {common_deaths} {close};

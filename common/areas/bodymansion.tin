@@ -1,0 +1,50 @@
+#class {bodymansion} {kill};
+#class {bodymansion} {open};
+
+#NOP -- Body Mansion (Chaos): the only key to the front door is under the doormat, once for each reset. The door locks behind you every time.;
+
+#var bm_key 0;
+
+#NOP -- .bm_door <steps>: bot step at the front door. The key is kept while the bot runs, so no bag action takes it.;
+#NOP -- If the door stays locked (someone has the key) the bot leaves out that many steps, the whole house.;
+#alias {.bm_door} {
+    .pause;
+    #var bm_skip {%1};
+    #var bm_open 0;
+    #class {bm_door} {kill};
+    #class {bm_door} {open};
+    #action {^You keep A small brass key.$} {
+        #var bm_key 1;
+    } {3};
+    #action {^You unlock the door with the key and open it.$} {
+        #var bm_open 1;
+    } {3};
+    #action {^The door is already open.$} {
+        #var bm_open 1;
+    } {3};
+    #class {bm_door} {close};
+    #send {search doormat};
+    #send {get key};
+    #send {keep brass key};
+    #send {unlock door};
+    #delay {bm_door} {
+        #class {bm_door} {kill};
+        #if {"$bm_open" != "1"} {
+            #echo {<faa>Body Mansion:<088> the front door is locked and the key is gone from under the doormat, the house is skipped.};
+            #math bot[step] {$bot[step] + $bm_skip};
+        };
+        ..;
+    } {1.5};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key it kept.;
+#alias {.bm_release} {
+    #undelay {bm_door};
+    #class {bm_door} {kill};
+    #if {"$bm_key" == "1"} {
+        unkeep brass key;
+    };
+    #var bm_key 0;
+};
+
+#class {bodymansion} {close};

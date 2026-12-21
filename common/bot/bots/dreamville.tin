@@ -1,0 +1,65 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Dreamville};
+#var check_room 0;
+
+#var bot_message_1 '----  DREAMVILLE STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#echo {<faa>Dreamville warning:<088> you can catch the Swamp Blight here. It drains your stats, then freezes you for minutes and can end in a coma.};
+
+#NOP -- Starts at the junction in the ruined village and ends there. Walks the village, the mansion and the palace.;
+#NOP -- The grainstore east of the far junction can't be entered, so the bot leaves it out.;
+#NOP -- In the palace the button in the knothole of the dais opens a trapdoor down to the Swamp Master's tunnels.;
+#var {bot[path]} {e;e;e;n;s;w;w;w;w;w;n;n;w;e;e;w;n;e;e;e;s;s;n;e;e;.dreamTrapdoor;s;se;sw;s;n;nw;ne;n;u;w;w;n;w;w;w;n;n;enter;out;s;s;s;s;s;e;e};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A Slinky Ferret} {target} {ferret}}};
+#list botmobs add {{{long} {A Swamp Fiend} {target} {fiend}}};
+#list botmobs add {{{long} {A Swamp Scum} {target} {scum}}};
+#list botmobs add {{{long} {A Swamp Shadow} {target} {shadow}}};
+#list botmobs add {{{long} {Swamp Master} {target} {master}}};
+#list botmobs add {{{long} {Dream Demon} {target} {demon}}};
+#list botmobs add {{{long} {A Rat} {target} {rat}}};
+#list botmobs add {{{long} {A Dog} {target} {dog}}};
+#list botmobs add {{{long} {\AA Cat} {target} {cat}}};
+#list botmobs add {{{long} {Aquiline Eagle} {target} {eagle}}};
+#list botmobs add {{{long} {\AA Crow} {target} {crow}}};
+
+#NOP -- .dreamTrapdoor: the trapdoor ride (common/map/rides.tin) pushes the button and goes down once it opens.;
+#NOP -- The bot is paused until the ride is over, then goes on from the passage below.;
+#alias {.dreamTrapdoor}
+{
+    .pause;
+    .ride dream_trapdoor;
+    #delay {dream_trap} {.dreamTrapWait} {2};
+};
+
+#alias {.dreamTrapWait}
+{
+    #if {@ride_waiting{}}
+    {
+        #delay {dream_trap} {.dreamTrapWait} {1};
+    };
+    #else
+    {
+        .unpause;
+        ..;
+    };
+};
+
+#NOP -- The Swamp Master's death sets free the Dream Demon, who talks for a while and leaves you too much in awe to act.;
+#NOP -- Saying begin when it falls silent starts the fight.;
+#action {^The Dream Demon lapses into silence.$}
+{
+    #if {$bot[active]}
+    {
+        say begin;
+    };
+} {2};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

@@ -1,0 +1,40 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Dead or Alive 3};
+#var check_room 0;
+
+#var bot_message_1 '----  DEAD OR ALIVE 3 STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends at character selection and plays all seven levels in order: snow, building, cliff, cage, aquarium, forest and final.;
+#NOP -- Each level ends with its own way back to the selection (search snow and open trapdoor, open grate, the third jump, open door, swim out, search leaves, end game).;
+#NOP -- Jan Lee, Bayman and Bass each bring a second fighter in right after they die.;
+#var {bot[path]} {select snow;e;s;open trapdoor;select building;e;w;w;jump through window;open grate;select cliff;jump;jump;jump;select cage;se;w;n;e;s;w;open door;select aquarium;climb ladder;swim out;select forest;e;cave;search leaves;select final;end game};
+
+#NOP -- A level can be played once a reset. Selecting a finished one is a doa3 map block (modules/map/maphelper.tin).;
+#NOP -- mapUndo calls .doaBlocked as bot[on_block] for it, and the bot finishes right there.;
+#alias {.doaBlocked} {
+    #if {"%1" == "doa3"} {
+        #var bot[finish_wait] 1;
+        .botFinishArrived;
+    };
+};
+#var bot[on_block] {.doaBlocked};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Ein} {target} {ein}}};
+#list botmobs add {{{long} {Jan Lee} {target} {lee}}};
+#list botmobs add {{{long} {Leifang} {target} {leifang}}};
+#list botmobs add {{{long} {Brad Wong} {target} {wong}}};
+#list botmobs add {{{long} {Bayman} {target} {bayman}}};
+#list botmobs add {{{long} {Leon} {target} {leon}}};
+#list botmobs add {{{long} {Bass} {target} {bass}}};
+#list botmobs add {{{long} {Tina} {target} {tina}}};
+#list botmobs add {{{long} {Hitomi} {target} {hitomi}}};
+#list botmobs add {{{long} {Omega} {target} {omega}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

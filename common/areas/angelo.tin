@@ -1,0 +1,221 @@
+#class {angelo} {kill};
+#class {angelo} {open};
+
+#NOP -- Angelo (Fantasy): Castle Perplexus lies past the town wall, and only a rope and grappling hook gets you over it.;
+#NOP -- The castle gate opens when a pool cue is put in its slot. The off-duty guards in the town guard shack carry one.;
+#NOP -- Whatever is missing or fails, the angelo bot leaves the castle out, says why, and finishes the town.;
+#var an_cue_ok 0;
+#var an_rope_ok 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take a pool cue off an off-duty guard, only while the angelo bot runs and has none.;
+#NOP -- It counts as held only once the game says it is kept.;
+#alias {.an_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "angelo" || "$an_cue_ok" == "1"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Off-duty Guard%*"} {
+        #return;
+    };
+    #class {an_hold} {kill};
+    #class {an_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the item in between. The keep line proves it is yours.;
+    #action {^You keep %*Pool cue.$} {
+        #class {an_hold} {kill};
+        #undelay {an_hold};
+        #var an_cue_ok 1;
+    } {3};
+    #class {an_hold} {close};
+    #delay {an_hold} {#class {an_hold} {kill}} {5};
+    get pool cue from corpse;
+    keep pool cue;
+};
+
+#NOP -- The steps below pause the bot and clear bot[move_sent], since a refused climb or gate must not count as a lost move of the bot.;
+
+#NOP -- Bot step in the guard shack, for a player whose corpses are not looted or who already carries a cue.;
+#NOP -- The inventory list shows a cue you carry, and only then it is kept. It goes on after 3 seconds without one.;
+#alias {.an_cue} {
+    #if {"$an_cue_ok" == "1"} {
+        glance;
+        #return;
+    };
+    .pause;
+    #var bot[move_sent] 0;
+    #class {an_wait} {kill};
+    #class {an_wait} {open};
+    #action {^You keep %*Pool cue.$} {
+        #var an_cue_ok 1;
+        .an_go;
+    } {3};
+    #NOP -- Only one action fires for a line, so priority 1 goes ahead of a character's own inventory action.;
+    #action {{^\s*\d+ \*?Pool cue\.}} {
+        keep pool cue;
+    } {1};
+    #class {an_wait} {close};
+    #delay {an_wait} {.an_go} {3};
+    #if {"$corpsetrigStatus" != "1"} {
+        get pool cue from corpse;
+    };
+    i;
+};
+
+#NOP -- Bot step in Roland's shop: buys a rope and grappling hook (about 210 coins) when you have none. Without a cue there is no use for it.;
+#NOP -- A shop that is out of them, or too few coins, only means that the castle is left out.;
+#alias {.an_rope} {
+    #var an_rope_ok 0;
+    #if {"$an_cue_ok" != "1"} {
+        glance;
+        #return;
+    };
+    .pause;
+    #var bot[move_sent] 0;
+    #class {an_wait} {kill};
+    #class {an_wait} {open};
+    #action {^You keep %*Rope and grappling hook.$} {
+        #var an_rope_ok 1;
+        .an_go;
+    } {3};
+    #action {^You have no rope} {
+        buy rope;
+    } {3};
+    #action {^You buy Rope and grappling hook.$} {
+        keep rope and grappling hook;
+    } {3};
+    #class {an_wait} {close};
+    #delay {an_wait} {.an_go} {6};
+    keep rope and grappling hook;
+};
+
+#NOP -- The wait is over, the bot goes on with its next step.;
+#alias {.an_go} {
+    #class {an_wait} {kill};
+    #undelay {an_wait};
+    #undelay {an_try};
+    #delay {an_step} {..} {1};
+};
+
+#NOP -- .an_skip <bot step> <reason>: the bot goes on with the step after that one.;
+#alias {.an_skip} {
+    #echo {<fca>Angelo: %2, the castle is skipped.<088>};
+    #list bot[steps] find {%1} an_skip_i;
+    #if {$an_skip_i > 0} {
+        #var bot[step] $an_skip_i;
+    };
+    .an_go;
+};
+
+#NOP -- Bot step at the town wall: over it with the rope, or on past .an_back when that is not possible.;
+#alias {.an_wall} {
+    .pause;
+    #var bot[move_sent] 0;
+    #if {"$an_cue_ok" != "1"} {
+        .an_skip {.an_back} {no pool cue for the castle gate};
+        #return;
+    };
+    #if {"$an_rope_ok" != "1"} {
+        .an_skip {.an_back} {no rope and grappling hook for the town wall};
+        #return;
+    };
+    #class {an_wait} {kill};
+    #class {an_wait} {open};
+    #action {^{.*}You pull yourself up and over the wall.$} {
+        .an_go;
+    } {3};
+    #class {an_wait} {close};
+    #delay {an_wait} {.an_skip {.an_back} {the climb over the town wall failed}} {8};
+    climb up;
+};
+
+#NOP -- Bot step at the castle gate. It may be open already, so it walks in first, and only a closed gate gets the cue.;
+#NOP -- The cue turns the gate up or down, so a gate that is still shut gets it once more. After three tries the castle is skipped.;
+#alias {.an_gate} {
+    .pause;
+    #var bot[move_sent] 0;
+    #var an_gate_tries 0;
+    #class {an_wait} {kill};
+    #class {an_wait} {open};
+    #action {^You walk through the tower gates.$} {
+        .an_go;
+    } {3};
+    #action {shatters it.$} {
+        #var an_cue_ok 0;
+    } {3};
+    #class {an_wait} {close};
+    #delay {an_wait} {.an_skip {.an_exit} {the castle gate stayed shut}} {20};
+    enter;
+};
+
+#NOP -- The closed gate line (modules/map/maphelper.tin) comes here, and it only does something while .an_gate waits.;
+#alias {.an_gate_shut} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "angelo" || &{an_gate_tries} == 0} {
+        #return;
+    };
+    #math an_gate_tries {$an_gate_tries + 1};
+    #if {$an_gate_tries > 3} {
+        .an_skip {.an_exit} {the castle gate stayed shut};
+        #return;
+    };
+    insert cue in slot;
+    #delay {an_try} {enter} {2};
+};
+
+#NOP -- Bot steps out of the castle and back over the wall. The skips above land right after them.;
+#alias {.an_exit} {
+    exit;
+};
+#alias {.an_back} {
+    climb up;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the cue. The rope stays kept for the next run.;
+#alias {.an_release} {
+    #class {an_wait} {kill};
+    #undelay {an_wait};
+    #undelay {an_try};
+    #undelay {an_step};
+    #if {"$an_cue_ok" == "1"} {
+        unkeep pool cue;
+    };
+    #var an_cue_ok 0;
+    #var an_rope_ok 0;
+    #unvar an_gate_tries;
+};
+
+#NOP -- Bot step of angelo-elves at the huge tree: up into it with the rope. The game throws the rope by itself when you carry one.;
+#NOP -- Without the climb line within 5 seconds the tree is skipped and the bot goes on after .ael_door.;
+#alias {.ael_ladder} {
+    .pause;
+    #var bot[move_sent] 0;
+    #class {an_wait} {kill};
+    #class {an_wait} {open};
+    #action {^Taking your trusty rope and grappling hook, you toss it up} {
+        .an_go;
+    } {3};
+    #class {an_wait} {close};
+    #delay {an_wait} {.ael_skip} {5};
+    climb ladder;
+};
+
+#NOP -- The refused climb moved nothing, so the map goes back to the foot of the tree.;
+#alias {.ael_skip} {
+    #echo {<fca>Angelo:<088> no way up into the huge tree without a rope and grappling hook, the tree is skipped.};
+    #map goto 23188;
+    #list bot[steps] find {.ael_door} ael_skip_i;
+    #if {$ael_skip_i > 0} {
+        #var bot[step] $ael_skip_i;
+    };
+    .an_go;
+};
+
+#NOP -- Bot step out of the tree by the concealed door at the bottom.;
+#alias {.ael_door} {
+    door;
+};
+
+#alias {.ael_release} {
+    #class {an_wait} {kill};
+    #undelay {an_wait};
+    #undelay {an_step};
+};
+
+#class {angelo} {close};
