@@ -47,7 +47,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Black Case](#blackcase) | 23k to 37k |  |  |  |
 | [Body Mansion](#bodymansion) | 2k to 6k | Good - 3 (col. mustard, mrs. white, prof. plum) Evil - 1 (sgt. gray) Neutral - 7 (butler, didit, m. brunette, madame rose, miss peach, miss scarlett, mr. green, ...) |  | bodymansion |
 | [Book Nook](#booknook) | 61k to 67k |  |  |  |
-| [Bowling City](#bowlingcity) | 118 to 4k |  |  |  |
+| [Bowling City](#bowlingcity) | 118 to 4k | Good - 9 (an arcade freak, bill haney, evanda the desk clerk, jeff the janitor, port the mighty bowler, redneck bowler, scott the desk clerk, snack bar lady, snack bar patron) Evil - 2 (shady character, slut) Neutral - 2 (chinese sweat shop worker, kathy lee gifford) |  | bowlingcity |
 | [Brewery Swamp](#breweryswamp) | 80 to 2.6M |  |  |  |
 | [Browning Estate](#browningestate) | 43 to 17k |  |  |  |
 | [Burdog Gorge](#burdoggorge) | 8k to 95k |  |  | burdoggorge |
@@ -57,7 +57,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Care Bears](#carebears) | 908 to 133M | 3 Honorable 24 Good 3 Neutral 4 Evil 3 Repulsive and Loathsome | yes | carebears, carebears-most, carebears-all |
 | [Carina's Observatory](#carinasobservatory) | 13k to 120k |  |  | observatory |
 | [Chaos Candy Store](#chaoscandystore) | 92 to 20k |  |  | chaoscandystore |
-| [Chaos Cinemaplex](#chaoscinemaplex) | 951 to 44k |  |  |  |
+| [Chaos Cinemaplex](#chaoscinemaplex) | 951 to 44k | Good - 30 (the victims, strippers, school girl, orderly, Spencer and the shredded wizard) Evil - 15 (Freddy Krueger and his Freds, Jason Voorhees, Michael Meyers, Leatherface, Chucky, Cujo, Dolen, a janitor, a hanging victim) Neutral - 2 (Jaws, the blob) |  | chaoscinemaplex |
 | [Chaos Laundry](#chaoslaundry) | 8k to 27k | Neutral (1) Evil (2) Repulsive and loathsome (1) |  |  |
 | [Chaos Mall](#chaosmall) | 149 to 1.9M\* |  |  | chaosmall |
 | [Chaos Museum](#chaosmuseum) | 3k to 31k |  |  | museum |
@@ -85,7 +85,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Dog Pound](#dogpound) | 373 to 7k |  |  |  |
 | [Dr. Seuss' Hunches](#drseusshunches) | 3k to 9k |  |  |  |
 | [Dragonball Z](#dragonballz) | 92 to 339 |  |  | dbz |
-| [Dragonlance Solace](#dragonlancesolace) | 92 to 6k |  |  |  |
+| [Dragonlance Solace](#dragonlancesolace) | 92 to 6k | Good - 1 (tasslehoff burfoot) Evil - 1 (a rat) |  |  |
 | [Dundee Poachers](#dundeepoachers) | 751k to 16.8M | Neutral |  | dundee8, dundee63, dundee64, dundee65, dundee73, dundee83, dundee87, dundee1, dundee2, dundee12, dundee3, dundee13, dundee4, dundee14, dundee5, dundee6, dundee7, dundee15, dundee16, dundee17, dundee18 |
 | [Easter Bunny Academy](#easterbunnyacademy) | 373 to 41k |  |  |  |
 | [Einstein's Cottage](#einsteinscottage) | 13k to 241k |  |  |  |
@@ -101,7 +101,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Freaky Fruit Orchard](#freakyfruitorchard) | 5k to 29k |  |  |  |
 | [Frosty Igloo](#frostyigloo) | 42k to 46k |  |  |  |
 | [Funky bathroom](#funkybathroom) | 74 to 2k |  |  |  |
-| [Funkytown](#funkytown) | 10k to 72k |  |  |  |
+| [Funkytown](#funkytown) | 10k to 72k | Good - 9 (a funky chinese man, a guy bustin' his groove thang, barry white, k.c. and the sunshine band, the dancing queen, the hues corporation, the village people, tony minero, wally holmes) |  | funkytown |
 | [Game Show](#gameshow) | 43 to 4k |  |  |  |
 | [Gamer's House](#gamershouse) | 1k to 13k |  |  | gamershouse |
 | [Good Humor Truck](#goodhumortruck) | 18k to 91k |  |  | truck |
@@ -588,8 +588,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 
 - **Creator:** Mors
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 11
 - **Getting there:** enter, 2n, u, pay 500, 2n
 - **Getting back:** out, s, e, d, 2s, vortex
+- **Note:** Evanda at the Main Desk keeps you out of the backroom (Kathy Lee Gifford and the sweatshop workers) while she lives. search pile in the backroom gives a pair of bowling shoes (keep boots, keep shoes does not find them). bowl on the lanes bowls a frame, just for fun. The Hallway has a Janitor's Closet (enter), search mops there gives A Very Clean Mop, likely Mr. Clean's mop from the Evil God quest. open stall in the bathroom lets out a Guy. The rednecks drop Redneck Brew, a drink that no bag takes.
+- **Bot mobs:** Redneck Bowler, Port the MIGHTY Bowler, Scott the Desk Clerk, Evanda the Desk Clerk, Kathy Lee Gifford, Chinese Sweat Shop Worker, Slut, Shady character, Bill Haney, Snack Bar Lady, Snack Bar Patron, An Arcade Freak, Jeff the Janitor
+- **Bots:** `bowlingcity`
 
 <a id="breweryswamp"></a>
 ### Brewery Swamp
@@ -726,6 +730,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 104
 - **Getting there:** enter, 3e, 2s, 2e, s
 - **Getting back:** n, 2w, 2n, 3w, vortex
+- **Note:** Buy a ticket at the booth (buy 5, 75 coins), the ushers on the 2nd floor want it. The lobby map lists Pulp Fiction (north), Anchorman (west) and Hotel Transylvania (east), each its own area, plus two theatres upstairs. North upstairs is Terror in the Aisles (watch): any move there can drop you into another movie (the small clearing, Leatherface, Chucky, Cujo, sleep in the small house leads to Freddy Krueger, touch pipe back), so it has no bot. South upstairs is Nightmare on Elm Street: watch, then dream. Elm Street wraps around, enter mirror in Nancy's Room, Freddy blocks the dead end of the boiler rooms and an orderly blocks the padded cell door until they die, wakeup in the Hat Room leads out. The chaoscinemaplex bot does Elm Street from the deep sleep room and comes back to it.
+- **Bot mobs:** A decolorized comic book victim, A drowning victim, A Female Stripper, A Hack-n-Slash Victim, A Hanging Victim, A janitor, A little girl, jumping rope, A Male Stripper, A naked high school girl, An innocent victim, A Non-Human Stripper, An orderly, Another hack and slash victim, Another slasher victim, A pool of blood, A severe burn victim, A Shredded Wizard, A spiked victim, A victim of a hit and run, A victim of a roach motel, A victim of a serious headache, Chucky, the doll from hell, Cujo, Dolen, Freddy, Freddy Krueger, Freddy's Glove, Jason Voorhees, Jaws, the deadly shark, Leatherface, Michael Meyers, Motorcycle Fred, Nurse Fred, Spencer, The blob, The victim of a brutal slashing, The victim of an eating disorder, The victim of a severe drug overdose, The victim of deflation, TV Fred, Dr. Fred, MD
+- **Bots:** `chaoscinemaplex`
 
 <a id="chaoslaundry"></a>
 ### Chaos Laundry
@@ -1119,6 +1126,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 15
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, n, wear ring
 - **Getting back:** ride dragon, s, se, 4w, n, e, n, 2e, 2w, 3e, vortex
+- **Note:** Also called Dragonlance Chronicles (its board). THIEF: Tasslehoff Burfoot wanders Main Street and robs you just for being in his room, no fight needed. His steal takes the keep off almost everything you carry, so the next corpse action can bag or pocket your own things and even put bags inside bags. His corpse gives back what he took. No bot on purpose, do not walk past him, port out instead of walking back. Flint Fireforge's house east of Main Street has three aggressive rats.
 
 <a id="dundeepoachers"></a>
 ### Dundee Poachers
@@ -1339,6 +1347,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 17
 - **Getting there:** enter, 3e, 3s, w
 - **Getting back:** e, 3n, 3w, vortex
+- **Note:** climb into boat by the river, rock the boat drops you in the river (you run out of air down there), swim under object gets into the sunken car Grease Lightning (dive under object does not work), surface lands on the street. enter rollercoaster east of the start flies to the sun in about 50 seconds, K.C. and the Sunshine Band are there and shake booty brings you back. The funkytown bot leaves the rollercoaster out.
+- **Bot mobs:** The Dancing Queen, A Funky Chinese Man, The Hues Corporation, Wally Holmes, A guy bustin' his groove thang, Tony Minero, The Village People, Barry White, K.C. and the Sunshine Band
+- **Bots:** `funkytown`
 
 <a id="gameshow"></a>
 ### Game Show
@@ -3323,7 +3334,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Dark Cavern](#darkcavern) | 13k to 84k |  |  |  |
 | [Darklynd Park](#darklyndpark) | 3k to 9k |  |  | darklyndpark |
 | [Deep Mountain](#deepmountain) | 326 to 257M |  |  |  |
-| [Demon Summoners](#demonsummoners) | 9k to 74k |  |  |  |
+| [Demon Summoners](#demonsummoners) | 9k to 74k |  |  | demonsummoners |
 | [Der'Thalas](#derthalas) | 9k to 3.7M |  |  | derthalas, derthalas-easy |
 | [Desert Keep](#desertkeep) | 11k to 42k |  |  |  |
 | [Desert Nomad Village](#desertnomadvillage) | 18k to 48k |  |  | nomads |
@@ -3441,7 +3452,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mountain](#mountain) | 30k to 117k |  |  |  |
 | [Murus Faralain](#murusfaralain) | 101 to 68k |  |  | murus1 |
 | [Murus Faralain 2.0](#murusfaralain20) | 12.2M to 57.8M |  |  | murus2 |
-| [Naiad Lair](#naiadlair) | 6k to 12k |  |  |  |
+| [Naiad Lair](#naiadlair) | 6k to 12k | Neutral - 3 (a gorgeous naiad, a large catfish, a moving water plant) |  | naiadlair |
 | [Necromancer's Lair](#necromancerslair) | 10k to 204k | Evil Neutral Repulsive and loathsome |  | necromancerslair |
 | [Necropolis](#necropolis) | 1M to 339M |  |  |  |
 | [Neutral Dragon Realms](#neutraldragonrealms) | 641k to 34M |  |  |  |
@@ -3554,7 +3565,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Treant Forest](#treantforest) | 106 to 545k |  |  | treants |
 | [Troll Alliance](#trollalliance) | 16k to 79k | Evil - 7 |  |  |
 | [Troll Bridge](#trollbridge) | 1k to 71k |  |  |  |
-| [Troll Caves](#trollcaves) | 100 to 14k |  |  |  |
+| [Troll Caves](#trollcaves) | 100 to 14k | Evil - 4 (a long cobra snake, a small ugly troll cub, an ugly big ice troll, an ugly big ice trolless) |  | trollcaves |
 | [Troll Den](#trollden) | 103 to 3k |  |  |  |
 | [Troll Forest](#trollforest) | 99 to 9k |  |  |  |
 | [Troll Hunter's Cabin](#trollhunterscabin) | 14k to 26k |  |  |  |
@@ -4402,6 +4413,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 6e, 4n, 3e, se, enter
 - **Getting back:** leave, nw, ne, e, portal. From Fantasy to northwest Demon Summoners: portal, 12n, leave, 11n, 3e, 11n, 3w, enter. Return to Fantasy: leave, 3e, 2n, portal
+- **Note:** The eastern way in is enter cave in the Mountain Forest room whose mountain face has an indentation (the plain enter one room west no longer works). An invisible barrier north of the first Hidden Mountain Passage room shocks you and keeps you out, how to pass it is not known yet. The northwest way in (enter cave from Icelands) is a lair with Rathanon, Master Summoner of the Seventh Circle, who keeps you from his books. Once he is dead, search books gives his notes, A Large Red Book (open it, read, turn page): he lost his serpent dagger to imps from the academy. The demonsummoners bot only covers the lair.
+- **Bot mobs:** Rathanon, Master Summoner of the Seventh Circle
+- **Bots:** `demonsummoners`
 
 <a id="derthalas"></a>
 ### Der'Thalas
@@ -5924,6 +5938,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 4
 - **Getting there:** portal, 12n, leave, 3n, 4e, dive
 - **Getting back:** surface, 4w, 3s, enter, 12s, portal
+- **Note:** Dive into the lake from the plains south of go naiadlair, then enter opening in the riverbed. Going upstream or downstream in the river is warned against. A large catfish waits in the first grotto, a moving water plant grows in front of the way east, and the naiad sits in her stone chair at the end. She talks about the mage Varya and will not let you search or sit in her chair while she lives, there is nothing in it. She drops her white shawl, no coins.
+- **Bot mobs:** A large catfish, A moving water plant, A gorgeous naiad
+- **Bots:** `naiadlair`
 
 <a id="necromancerslair"></a>
 ### Necromancer's Lair
@@ -7391,8 +7408,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Morkin
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 6
 - **Getting there:** portal, 12n, leave, 11n, 6e, 12n, enter
 - **Getting back:** leave, 3w, n, portal
+- **Note:** Six rooms: the entrance, a corridor and four corners of one big cave, each corner with ice trolls, trollesses and cubs. The sign over the entrance warns that the guards kill anyone not of the trollish kind. Search pit in the northwest corner uncovers a red key in the coals, what it opens is not known yet. Search garbage in the corridor says something grabs your hand, and a long cobra snake turned up there afterwards. The draft of air in the southwest corner leads nowhere that was found.
+- **Bot mobs:** An ugly BIG Ice Troll, An ugly BIG Ice Trolless, A small UGLY troll cub, A long cobra snake
+- **Bots:** `trollcaves`
 
 <a id="trollden"></a>
 ### Troll Den
@@ -7745,7 +7766,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Desert Path](#desertpath) | 14k to 15k | 1 - Evil |  |  |
 | [Detroit](#detroit) | 373 to 69k |  |  |  |
 | [Drexler Nanolabs](#drexlernanolabs) | 65k to 349k |  |  |  |
-| [Drug Lab](#druglab) | 4k to 22k |  |  |  |
+| [Drug Lab](#druglab) | 4k to 22k | Neutral - 3 (a hard-faced guard, a naked worker, julio ginelli) |  | druglab |
 | [Duke Nukem](#dukenukem) | 11k to 48k |  |  | dukenukem |
 | [Dune](#dune) | 92 to 39k\* |  |  | dune |
 | [Dunebuggy](#dunebuggy) |  |  |  |  |
@@ -8356,8 +8377,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Morin
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 3
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter, 10e, 17ne, w
 - **Getting back:** e, 17sw, 10w, s, 2w, 12s, 13w, 9s, u, 4s, d, out
+- **Note:** Three rooms off Jefferson Ave. in Detroit, by bullet train from the Houston hub. The hard-faced guard in the examination room keeps you off the stairs until he is dead, Julio Ginelli sits in the office upstairs. The cabinets and the desk drawers stay locked, none of the mobs carries a key. The guard drops a strong Kevlar vest and a wooden truncheon, Julio his white leisure suit and ugly silk tie, no coins.
+- **Bot mobs:** A hard-faced guard, A naked worker, Julio Ginelli
+- **Bots:** `druglab`
 
 <a id="dukenukem"></a>
 ### Duke Nukem
@@ -9706,7 +9731,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Great Getaway](#greatgetaway) |  |  |  |  |
 | [Tower of Cletus](#towerofcletus) |  |  |  |  |
 | [Trading Post](#tradingpost) |  |  |  |  |
-| [Trivia Room](#triviaroom) |  |  |  |  |
+| [Trivia Room](#triviaroom) |  to  |  |  |  |
 | [Turkey Farm](#turkeyfarm) | 20k to 891M |  |  | turkeys |
 | [Uno Tournament](#unotournament) |  |  |  |  |
 | [VAF Wish Room](#vafwishroom) |  |  |  |  |
@@ -10547,13 +10572,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="triviaroom"></a>
 ### Trivia Room
 
-**Pinnacle**
+**Pinnacle**, mob class  to 
 
 - **Creator:** Mos
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Mission - Who is it?
+- **Rooms:** 1
 - **Getting there:** 2s, u
 - **Getting back:** d, 2n
+- **Note:** One room in Pinnacle with the Pinnacle Trivia and Puzzle Board and a marble stairwell up. No mobs, so no bot.
 
 <a id="turkeyfarm"></a>
 ### Turkey Farm

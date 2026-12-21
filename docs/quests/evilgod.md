@@ -138,7 +138,8 @@ Summary: This quest will take you to several different areas within the Chaos re
 49. `read note`
     > I passed this wall and lived to tell it.\
     > Mr. Clean\
-    > Note: Now would begin the steps where you locate Mr. Clean, talk to him about visiting the wall, whereupon he'll ask you to find his mop. Sadly, his mop cannot be found at this time. Luckily, you can still continue to the next important step of this quest in order to complete it without having to leave the maze.
+    > Note: Now would begin the steps where you locate Mr. Clean, talk to him about visiting the wall, whereupon he'll ask you to find his mop. Sadly, his mop cannot be found at this time. Luckily, you can still continue to the next important step of this quest in order to complete it without having to leave the maze.\
+    > A Very Clean Mop turns up in Bowling City: enter from the Hallway to the Janitor's Closet and search mops. It has not been tried with Mr. Clean yet.
 50. `check belly buttons`
     > As you begin examining the navels of the images, you sense you have stumbled onto something... As you continue, you realize that every belly button you have come upon is the same...\
     > Oh, wait! There's a figure with no navel!\
