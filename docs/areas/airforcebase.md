@@ -7,6 +7,8 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 11n, 18e, road
 - **Getting back:** road, 18w, 11s, path, w, u, 3w, d, out
-- **Note:** As it stands, there seems to be more to this area than meets the eye. There are strange conduit cables located in the tower, and there is also a catwalk located in the hangar that appears to be inaccessible at the moment. If you find out the secrets of this area, please let Locrian know.
+- **Note:** The hangar side door at the end of the road is locked. Search desks in the crumbling building turns up a small brass key that opens it. The hangar leads to the old hangars, the runways, the midfield and the wrecked planes. The control tower door at the bend of the road needs another key, not found yet, so the tower with its conduit cables is not reached. The Talons gang holds the officers club and the hangars. The airforcebase bot starts and ends at the guardpost.
+- **Mobs:** A lean member of the Talons, A lanky Talon gang member, A Talon gang chick, The leader of the Talons, An agitated snake
+- **Bots:** airforcebase
 
 [All areas](../areas.md)

@@ -264,22 +264,100 @@
 #NOP -- map_run_on is 1 only while the walk sends its steps, so a ride knows it was not taken by hand.;
 #alias {.map_run} {
     #var map_run_dest {%1};
+    #var map_run_lift 0;
+    .map_run_path {%1};
+    #map get roomvnum map_run_here;
+    #if {$map_run_len == 0 && "$map_run_here" != "%1"} {
+        .map_pass_lift;
+        #var map_run_lift 1;
+        .map_run_path {%1};
+    };
+    .brief_walk_on;
+    #var map_run_on 1;
+    #if {$brief_walk_sent} {
+        #map run {$brief_walk_last};
+        .brief_walk_off;
+    };
+    #map run {%1};
+    #var map_run_on 0;
+    #if {$map_run_lift} {
+        .map_pass_back;
+    };
+};
+
+#NOP -- .map_run_path <vnum>: the length of the walk there in map_run_len and its commands in map_run_steps.;
+#alias {.map_run_path} {
     #line quiet {#path destroy};
     #line quiet {#map find {%1}};
     #path get length map_run_len;
+    #var map_run_steps {};
+    #line quiet {#path save forward map_run_steps};
     #line quiet {#path destroy};
-    #map get roomvnum map_run_here;
-    #if {$map_run_len > 0 || "$map_run_here" == "%1"} {
-        #var map_run_on 1;
-        #map run {%1};
-        #var map_run_on 0;
+};
+
+#NOP -- brief_walk: a speedwalk turns the game's brief on with no minimap, so less text comes back.;
+#NOP -- The walk goes to the room before the last one, then your own brief setting goes back, then the last step is taken.;
+#NOP -- The game runs commands in the order sent, so only the rooms on the way are brief.;
+#NOP -- The room you arrive in shows its full description, which some code reads on arrival.;
+#NOP -- brief_walk_last is the room before the last one, found while the exits are checked.;
+#NOP -- A walk with a step that runs an alias (a ride, a Kyoto move) is left as it was, since some of those wait for a description line.;
+#NOP -- It is also left alone while mapping (mapon), during findhere, for walks under 3 steps, and when you play with brief on and no minimap.;
+#NOP -- brief_user is your own setting, read from the game's answer to brief (findhere.tin). The first long walk asks for it.;
+#NOP -- Toggle brief_walk turns all of this off.;
+#var brief_walk_sent 0;
+
+#alias {.brief_walk_on} {
+    #var brief_walk_sent 0;
+    #if {"$toggles[brief_walk]" == "0" || "$mapping" == "on" || "$findhere_brief_ask" == "1" || "$findhere_brief" != "" || "$map_brief_ask" == "1"} {
         #return;
     };
-    .map_pass_lift;
-    #var map_run_on 1;
-    #map run {%1};
-    #var map_run_on 0;
-    .map_pass_back;
+    #if {$map_run_len < 3} {
+        #return;
+    };
+    #if {"$brief_user" == ""} {
+        #if {!$brief_walk_asked} {
+            #var brief_walk_asked 1;
+            #send !brief;
+        };
+        #return;
+    };
+    #if {"$brief_user" == "on no"} {
+        #return;
+    };
+    #NOP -- The saved path has the exit names, so each exit is looked up from its room for the command it runs.;
+    #var brief_walk_alias 0;
+    #map get roomvnum brief_walk_at;
+    #list brief_walk_list create {$map_run_steps};
+    #foreach {$brief_walk_list[%*]} {brief_walk_exit} {
+        #var brief_walk_x {};
+        #map at {$brief_walk_at} {#map exit {$brief_walk_exit} save brief_walk_x};
+        #if {"$brief_walk_x[vnum]" == ""} {
+            #var brief_walk_alias 1;
+        };
+        #regex {$brief_walk_x[command]} {{(^|;)\s*\.}} {
+            #var brief_walk_alias 1;
+        };
+        #if {$brief_walk_alias} {
+            #break;
+        };
+        #var brief_walk_last {$brief_walk_at};
+        #var brief_walk_at {$brief_walk_x[vnum]};
+    };
+    #if {$brief_walk_alias} {
+        #return;
+    };
+    #math brief_walk_quiet {$brief_walk_quiet + 1};
+    #var brief_walk_sent 1;
+    #send !brief on no;
+};
+
+#alias {.brief_walk_off} {
+    #if {!$brief_walk_sent} {
+        #return;
+    };
+    #var brief_walk_sent 0;
+    #math brief_walk_quiet {$brief_walk_quiet + 1};
+    #send !brief $brief_user;
 };
 
 #NOP -- A mob can block a speedwalk into the Catacombs or Doriendor Corishev, so those walks are in;
@@ -2991,10 +3069,34 @@
 #NOP Chaos Cinemaplex;
 #NOP -- Freddy in the dead end of the boiler rooms keeps you from going east while he lives.;
 #action {^Freddy blocks your way.$} {.map_block freddy} {2};
-#NOP -- In Terror in the Aisles, east from the old cafeteria now and then drops you into another movie, the small clearing, not the little house.;
+#NOP -- In Terror in the Aisles, a move now and then drops you into another movie, the small clearing, not the room you were heading for.;
 #action {^Wow! You must have fallen through into a different movie! You are$} {#map goto {18128}} {2};
 #NOP -- An orderly in the padded cell of the asylum keeps the door shut while he lives.;
 #action {^The orderly blocks the door.$} {.map_block orderly} {2};
+
+#NOP The Lost Village of Willothorn;
+#NOP -- The guard in the Huge Atrium opens the door himself once you say explore, and walks you into the Village Square.;
+#action {^The guard presses his hand on the door gently. You can see the warmth$} {#map goto {15836}} {2};
+#NOP -- Grabbing the light in the ocean blinds you and moves you into the Huge Atrium.;
+#action {^You grab the light and the intense flash that emanates from it blinds you!$} {#map goto {15835}} {2};
+#NOP -- An elder in the Council Common Room keeps you from going upstairs while he lives.;
+#action {^The elder will not let you go upstairs.$} {.map_block elder} {2};
+#NOP -- Even with the elder dead the stairs up are closed off on foot, so the map stays put.;
+#action {^Hmm, strange. You can't seem to get up there. What$} {mapUndo} {2};
+
+#NOP Mars;
+#NOP -- The marine at the airlocks keeps you inside without a space suit, so the map stays put.;
+#action {^The Marine says: Don't suicide man.  You can't go there without a suit.$} {mapUndo} {2};
+#NOP -- The space marine at the guard post by the mine elevator wants an ID card and keeps you out while he lives.;
+#action {^The marine steps in your way and asks for your ID.$} {.map_block marine} {2};
+
+#NOP Magic The Gathering;
+#NOP -- The tunnels east and west of the faerie court are too steep to climb, you slide back down into the court and the map stays put.;
+#action {^The tunnel is too steep to climb and you slide down to the floor below.$} {mapUndo} {2};
+
+#NOP Dryad Tree;
+#NOP -- A boa constrictor on the tree limb keeps you from climbing back while it lives.;
+#action {^The snake hisses at you, blocking your way.$} {.map_block snake} {2};
 
 #NOP Demon Summoners;
 #NOP -- An invisible barrier north of the first Hidden Mountain Passage room shocks you and keeps you out, how to pass it is not known yet.;

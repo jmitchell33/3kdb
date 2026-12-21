@@ -8,9 +8,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, 2e, (sit)
 - **Getting back:** (stand up), 6w, n, e, n, 2e, 2w, 3e, vortex
-- **Note:** Go 'e' from main room, 'sit', and you'll be transported to The Arena for Magic The Gathering (which has more than the specified 4 rooms listed in rating.)
-- **Bot mobs:** A thicket basilisk, A force of nature, A craw wurm, A Llanowar Elf, A white knight, A serra angel, A northern paladin, The hand of justice, A flying man, A ghost ship, A mahamoti djinn, A zephyr falcon, A Bog Wraith, A bog imp, Lost Soul, A Nightmare, A roc of Kher ridge, A shivan dragon, Ball Lightning, A goblin rock sled, A solemn looking sprite, A sage looking faerie
-- **Bots:** `mtg`
+- **Note:** Sit at the Magic tables to go to The Arena, and stand up in the Arena to come back to the tables. The Arena leads to five lands: plains north (the Cathedral of the Serra), forest northwest (Pendelhaven), island northeast, mountains southwest and swamp southeast. The solemn looking sprites in Pendelhaven turn into Scryb Sprite Guards when attacked. The tunnels east and west of the faerie court are too steep to climb and slide you back down, so you have to fly up them, and your followers mostly stay behind. They lead to a chapel with a faerie maiden, an airy patio with a sage looking faerie (a Faerie Noble, it drops a small wooden key) and a tiny library that key unlocks, which has only a desk. The magicthegathering bot leaves those tunnel rooms out.
+- **Mobs:** A thicket basilisk, A force of nature, A craw wurm, A Llanowar Elf, Elf of Deep Shadow, A white knight, A serra angel, A northern paladin, The hand of justice, A flying man, A ghost ship, A mahamoti djinn, A zephyr falcon, A Bog Wraith, A bog imp, Lost Soul, A Nightmare, A roc of Kher ridge, A shivan dragon, Ball Lightning, A goblin rock sled, A solemn looking sprite, A sage looking faerie
+- **Bots:** mtg
 
 [All areas](../areas.md)
 

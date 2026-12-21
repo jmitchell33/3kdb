@@ -1937,7 +1937,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 83
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, 2e, (sit)
 - **Getting back:** (stand up), 6w, n, e, n, 2e, 2w, 3e, vortex
-- **Note:** Go 'e' from main room, 'sit', and you'll be transported to The Arena for Magic The Gathering (which has more than the specified 4 rooms listed in rating.)
+- **Note:** Sit at the Magic tables to go to The Arena, and stand up in the Arena to come back to the tables. The Arena leads to five lands: plains north (the Cathedral of the Serra), forest northwest (Pendelhaven), island northeast, mountains southwest and swamp southeast. The solemn looking sprites in Pendelhaven turn into Scryb Sprite Guards when attacked. The tunnels east and west of the faerie court are too steep to climb and slide you back down, so you have to fly up them, and your followers mostly stay behind. They lead to a chapel with a faerie maiden, an airy patio with a sage looking faerie (a Faerie Noble, it drops a small wooden key) and a tiny library that key unlocks, which has only a desk. The magicthegathering bot leaves those tunnel rooms out.
 - **Bot mobs:** A thicket basilisk, A force of nature, A craw wurm, A Llanowar Elf, Elf of Deep Shadow, A white knight, A serra angel, A northern paladin, The hand of justice, A flying man, A ghost ship, A mahamoti djinn, A zephyr falcon, A Bog Wraith, A bog imp, Lost Soul, A Nightmare, A roc of Kher ridge, A shivan dragon, Ball Lightning, A goblin rock sled, A solemn looking sprite, A sage looking faerie
 - **Bots:** `mtg`
 
@@ -3351,7 +3351,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Dragon Lair](#dragonlair) |  |  |  |  |
 | [Dreamville](#dreamville) | 71 to 374k |  |  | dreamville |
 | [Druid Copse](#druidcopse) | 4k to 13k | Good |  |  |
-| [Dryad Tree](#dryadtree) | 2k to 423k |  |  |  |
+| [Dryad Tree](#dryadtree) | 2k to 423k | Good - 1 (a dryad stands here) |  | dryadtree |
 | [Dune Cave](#dunecave) | 21k to 63k |  |  | dunecave |
 | [Durhal's Ant Caves](#durhalsantcaves) | 15k to 24k | Evil |  |  |
 | [Ebonbane](#ebonbane) | 385 to 224k |  |  |  |
@@ -3541,7 +3541,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Holy Shrine of Tarmatin](#holyshrineoftarmatin) | 40k to ? |  |  |  |
 | [The Kayos Wars](#kayoswars) | 38 to 41.6M | Neutral (with the boss being evil) | yes | kayos |
 | [The Library of Elandra](#libraryofelandra) | 7k to 9k |  |  | libraryofelandra |
-| [The Lost Village of Willothorn](#lostvillageofwillothorn) |  |  |  |  |
+| [The Lost Village of Willothorn](#lostvillageofwillothorn) |  to  |  |  |  |
 | [The Mews](#mews) | 4k to 389k | Neutral - 1 (mugger) |  |  |
 | [The Old Hermit](#oldhermit) |  |  |  |  |
 | [The Overlands](#overlands) | 359 to 9k |  |  | overlands |
@@ -3589,7 +3589,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Xaxis](#xaxis) | 8k to 222k |  |  | xaxis |
 | [Zalasta's Tower](#zalastastower) | 167 to 27k | 5 : Good 1 : Honorable |  |  |
 | [Zelligar's Castle](#zelligarscastle) | 38 to 50M | Golems - Neutral Zelligar - Unknown | yes | zelligars, zelligars-golems, zelligars-headband |
-| [Zith-el](#zithel) | 5k to 63k |  |  |  |
+| [Zith-el](#zithel) | 5k to 63k | Evil - 4 (the elven guards, Rahshaiya, Koh, the succubus in Cell 2) |  | zithel |
 
 <a id="foresttrail"></a>
 ### A Forest Trail
@@ -4633,9 +4633,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Mosiah
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 6
 - **Getting there:** portal, 15e, leave, 16e, s, clearing
 - **Getting back:** forest, 6n, 5w, portal
-- **Note:** Obtaining the Greenstone amulet is a random chance per mob reset. From fantasy, travel 'portal, 15e, leave, 16e, s, clearing'. This is where you can find the dryad, which may or may not be carrying the amulet. Additional information is not available for this area yet.
+- **Note:** Obtaining the Greenstone amulet is a random chance per mob reset. From fantasy, travel 'portal, 15e, leave, 16e, s, clearing'. This is where you can find the dryad, which may or may not be carrying the amulet. climb tree at the bottom, then up. limb leads out onto a tree limb with a boa constrictor that blocks climb back until it dies. A bleached skull lies at the top, nothing found on it.
+- **Bot mobs:** A dryad stands here, A boa constrictor preying on small critters... or players
+- **Bots:** `dryadtree`
 
 <a id="dunecave"></a>
 ### Dune Cave
@@ -7094,13 +7097,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="lostvillageofwillothorn"></a>
 ### The Lost Village of Willothorn
 
-**Fantasy**
+**Fantasy**, mob class  to 
 
 - **Creator:** Muzicchik
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 34
 - **Getting there:** portal, 12w, leave, 2w, 5s, 2e
 - **Getting back:** 2w, 5n, 2e, enter, 12e, portal
+- **Note:** Dive at the beach and swim to the light. grab light blinds you for a while and puts you in the Huge Atrium. The guard there lets you in when you say explore: he thinks it over, then opens the door and walks you into the Village Square. If he is dead the door stays shut until he comes back, and touch orb takes you back out. In the large building, panta seere leads into the High Council Chambers. The elder in the Council Common Room keeps you off the stairs, and with him dead they still don't open, so what is upstairs is not known yet. The willothorn bot starts and ends in the Village Square.
 
 <a id="mews"></a>
 ### The Mews
@@ -7721,8 +7725,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Mosiah
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 49
-- **Getting there:** Step 1 - Locate 'The old guy, wandering aimlessly \[scratched\] \[99 pct\]' within the Wayhaven Bazaar - (Directions from Fantasy) portal, e, 2s (if he's not in this room, continue looking around the Bazaar for him). Step 2 - say scroll. Step 3 - Locate a skull (one can easily be found in the Dryad Tree, directions from The old guy) - 2n, 14e, leave, 16e, s, clearing, kill dryad 316k : A dryad stands here Step 4 - climb tree, 3u, get skull, 4d, forest, n. Step 5 - Prior to the next steps, make sure that you're standing in the realm of Fantasy (not within a wizards area), and the room does not have 'enter' as a direction - read scroll, focus on skull. Step 6 - incant Carash-melanasta!. Step 7 - incant Harkhonistrasmylikikumahli-olratohin kailistahk!. Step 8 - incant Ahlahspereojihezrahilkma beriosparath-mistokiai!. Step 9 - incant Sa-doora-na! Open portal!. Step 10 - enter portal
+- **Getting there:** Step 1 - Locate 'The old guy, wandering aimlessly [scratched] [99 pct]' within the Wayhaven Bazaar - (Directions from Fantasy) portal, e, 2s (if he's not in this room, continue looking around the Bazaar for him). Step 2 - say scroll. Step 3 - Locate a skull (one can easily be found in the Dryad Tree, directions from The old guy) - 2n, 14e, leave, 16e, s, clearing, kill dryad 316k : A dryad stands here Step 4 - climb tree, 3u, get skull, 4d, forest, n. Step 5 - Prior to the next steps, make sure that you're standing in the realm of Fantasy (not within a wizards area), and the room does not have 'enter' as a direction - read scroll, focus on skull. Step 6 - incant Carash-melanasta!. Step 7 - incant Harkhonistrasmylikikumahli-olratohin kailistahk!. Step 8 - incant Ahlahspereojihezrahilkma beriosparath-mistokiai!. Step 9 - incant Sa-doora-na! Open portal!. Step 10 - enter portal
 - **Getting back:** trace rune, forest, 6n, 5w, portal
+- **Note:** The skull comes from the top of the Dryad Tree and is used up by the ritual. The old guy wanders the Wayhaven Bazaar. The ritual fails in the Fantasy entrance room, do it in an open Fantasy room such as the forest north of the Dryad Tree. The last incant has two spaces: incant Sa-doora-na!  Open portal! You land in the Circular chamber, trace rune leads back out to the bottom of the Dryad Tree. The cell doors are open, only Cell 2 needs open door. The woman chained in Cell 2 is a succubus who attacks when you leave. The anteroom door up to Kumahl's throne room is locked and its key was not found, so Kumahl, his office and bedroom are not reached. The zithel bot starts and ends in the Circular chamber.
+- **Bot mobs:** Zith-el elvish guard, Rahshaiya, An elf practicing martial arts, A woman chained to the wall
+- **Bots:** `zithel`
 
 <a id="science"></a>
 ## Science
@@ -7733,7 +7740,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [A Refugee House](#refugeehouse) | 75 to 305 |  |  |  |
 | [Abandoned Building](#abandonedbuilding) | 71 to 13k | 2 : Evil 2 : Good |  | abandonedbuilding |
 | [Aegis Global](#aegisglobal) | 30k to 129M | Neutral / 181 mobs counted | yes | aegis, aegis-14, aegis-15, aegis-5-7, aegis-7, troopers, aegis-all |
-| [Air Force Base](#airforcebase) | 1k to 30k |  |  |  |
+| [Air Force Base](#airforcebase) | 1k to 30k |  |  | airforcebase |
 | [Airport Arcade](#airportarcade) |  |  |  |  |
 | [Alien Ship](#alienship) | 92 to 69k | 16 : Neutral 1 : Good |  | alienship |
 | [Alien/Alpha](#alienalpha) | 92 to 69k |  |  | alphateam, alphateam2 |
@@ -7771,13 +7778,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Dune](#dune) | 92 to 39k\* |  |  | dune |
 | [Dunebuggy](#dunebuggy) |  |  |  |  |
 | [EMA Complex](#emacomplex) | 3k to 17k |  |  |  |
-| [Environmentalist Camp](#environmentalistcamp) | 6k to 24k |  |  |  |
+| [Environmentalist Camp](#environmentalistcamp) | 6k to 24k |  |  | environmentalistcamp |
 | [European Robotics - Survey, Design and Development Office](#europeanroboticssurveydesignanddevelopmentoffice) | 1k to 12k |  |  |  |
 | [Exobiology Laboratory](#exobiologylaboratory) | 305 to 8k |  |  |  |
 | [Fallout Shelter](#falloutshelter) | 384 to 6.4M | Good Evil |  |  |
 | [First Church of Christ, Computer Science](#firstchurchofchristcomputerscience) | 71 to 86k |  |  |  |
 | [Florida Sinkhole](#floridasinkhole) | 435 to 2k | 1 - Good 1 - Neutral |  | floridasinkhole |
-| [Forgotten Sewers](#forgottensewers) | 24k to 2.5M |  |  |  |
+| [Forgotten Sewers](#forgottensewers) | 24k to 2.5M | Evil - radioactive blobs, Neutral - the scared survivors, crazy scientist and crazies |  | forgottensewers |
 | [Fuzzy Aliens of Mars](#fuzzyaliensofmars) | 384 to 37k | 7- Evil 1 - Good |  |  |
 | [Gas Station](#gasstation) | 92 to 18k | 2 : Evil 1 : Good |  | gasstation |
 | [GenCorps](#gencorps) | 14k to 166k | Good |  |  |
@@ -7803,7 +7810,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mantis Swamp](#mantisswamp) | 47k to 62k |  |  |  |
 | [Mantis Swamp 2.0](#mantisswamp20) | 47k to 62k |  |  | mantis2 |
 | [Mantle Corps](#mantlecorps) | 14k to 37k |  |  | mantlecorps |
-| [Mars](#mars) | 8k to 57k |  |  |  |
+| [Mars](#mars) | 8k to 57k |  |  | mars |
 | [Mega-Tokyo](#megatokyo) | 17k to 69k |  |  | megatokyo |
 | [mega-tokyo-bike-shop](#megatokyobikeshop) | 25k to 30k |  |  |  |
 | [Mercenary Tent](#mercenarytent) | 2k to 3k | Evil - 1 (huge mercenary soldier) |  | mercenarytent |
@@ -7934,7 +7941,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 32
 - **Getting there:** enter, u, 3e, d, e, path, 11n, 18e, road
 - **Getting back:** road, 18w, 11s, path, w, u, 3w, d, out
-- **Note:** As it stands, there seems to be more to this area than meets the eye. There are strange conduit cables located in the tower, and there is also a catwalk located in the hangar that appears to be inaccessible at the moment. If you find out the secrets of this area, please let Locrian know.
+- **Note:** The hangar side door at the end of the road is locked. Search desks in the crumbling building turns up a small brass key that opens it. The hangar leads to the old hangars, the runways, the midfield and the wrecked planes. The control tower door at the bend of the road needs another key, not found yet, so the tower with its conduit cables is not reached. The Talons gang holds the officers club and the hangars. The airforcebase bot starts and ends at the guardpost.
+- **Bot mobs:** A lean member of the Talons, A lanky Talon gang member, A Talon gang chick, The leader of the Talons, An agitated snake
+- **Bots:** `airforcebase`
 
 <a id="airportarcade"></a>
 ### Airport Arcade
@@ -8443,8 +8452,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Nanook
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 14
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 17e, 2n, nw
 - **Getting back:** se, 2s, 17w, 15s, path, w, u, 3w, d, out
+- **Note:** A small camp of environmentalists in the woods, with Desmond Trent and his guard, a tent you enter from the camp, and Misha the gunsmith at the shooting range up the forest path. The environmentalistcamp bot starts and ends on the wooded mountainside.
+- **Bot mobs:** A crazed environmentalist, A hardened survivalist, Militant Environmentalist, Desmond Trent, Trent's personal guard, Misha the gunsmith
+- **Bots:** `environmentalistcamp`
 
 <a id="europeanroboticssurveydesignanddevelopmentoffice"></a>
 ### European Robotics - Survey, Design and Development Office
@@ -8521,6 +8534,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 87
 - **Getting there:** enter, u, 3e, d, e, path, 6n, e, 13n, d
 - **Getting back:** climb ladder, w, 19s, path, w, u, 3w, d, out
+- **Note:** The back half, a maze of forgotten sewers, is past debris east of the tunnels: dig debris needs a shovel (the gravedigger's shovel lies in the Abbey clearing, the Darkmoore graveyard caretaker carries a new shovel), then squeeze through, and squeeze through again to come back. In the dead end south of the entrance, search wall opens the hidden room of a survivor. The Queen of the Blobs roams. The forgottensewers bot starts and ends at the entrance and needs a shovel carried.
+- **Bot mobs:** A Giant Radioactive Blob, A Radioactive Blob, Queen of the Blobs, A scared survivor, A crazy scientist, A Crazy, A mad man, A mean punk
+- **Bots:** `forgottensewers`
 
 <a id="fuzzyaliensofmars"></a>
 ### Fuzzy Aliens of Mars
@@ -8851,6 +8867,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Quest - #82 The Project Quest - #1 Marbles
 - **Getting there:** enter, u, 4n, d, n, 11w, n, nw
 - **Getting back:** se, s, 11e, s, u, 4s, d, out. Directions to area using the shuttle: From Science: enter, 2u, board shuttle ...wait exit, w, 3nw, n, board shuttle ...wait exit. Return to Science: board shuttle ...wait exit, s, 3se, e, board shuttle ...wait exit, 2d, out
+- **Note:** go mars takes the Midways shuttle to the Mars docking bay. The Cytel ore shuttle from the Cytel Earth base (the compound in the mid-western wasteland) lands at the same space port. The space marine at the guard post by the mine elevator wants an ID card and stops you while he lives. The mine elevator calls with its button and sends no room line when it stops. The surface needs an environmental suit, bought from Doran at Doran's Outfitters (order buy suit, he does not show in the room). The marine at the airlocks stops you without one, and martian dust storms attack out there. The lab behind the card reader in the mines needs the Cytel id card (the tired looking man in the smoke house dropped one, the desk upstairs from Deever's Tavern can have one). Dr. Gnolwrite is in the lab. The mars bot covers the colony, Venusville and the mines and leaves out the surface, the lab and the Earth base.
+- **Bot mobs:** A smiling customs agent, An awed tourist, A smiling tourist, A wandering shutterbug, A New York City cabbie, A space marine, An agitated looking colonist, A burly looking colonist, A weary looking colonist, Lorna Greever, owner of Purgatory, Teresa, A scantily clad woman, A well built man, An alluring dark haired woman, A drunkard, A burly barkeep, A thunderball junkie, A tired looking man, A steroid pumped goon, Nathan Hines, A bubbly hotel clerk, A cytel miner, A Cytel MineBot, A cytel mining guard
+- **Bots:** `mars`
 
 <a id="megatokyo"></a>
 ### Mega-Tokyo

@@ -156,9 +156,29 @@
     #var alscan_sides {};
     #var alscan_room 0;
     #map get roomvnum alscan_room;
+    .align_skip_list;
     cast detect evil;
     cast detect good;
     #delay {align_cast_wait} {.align_cast_over} {12};
+} {2};
+
+#NOP -- alscan_skip: you, your summons and your familiar answer the detect spells too, so dalign leaves them out.;
+#NOP -- Your own line carries your name after the title, so any name with it in is you.;
+#alias {.align_skip_list} {
+    #var alscan_skip {};
+    #format alscan_self {%l} {$user};
+    #foreach {$room[summons][%*]} {alscan_s} {
+        .align_key {$alscan_s[name]};
+        #var alscan_skip[$alscan_key] 1;
+    };
+    #foreach {$room[familiars][%*]} {alscan_s} {
+        .align_key {$alscan_s[name]};
+        #var alscan_skip[$alscan_key] 1;
+    };
+    #if {"$my[familiar]" != ""} {
+        .align_key {$my[familiar]};
+        #var alscan_skip[$alscan_key] 1;
+    };
 } {2};
 
 #alias {.align_cast_over} {
@@ -211,6 +231,19 @@
         #return;
     };
     .align_key {%1};
+    #if {"$alscan_self" != "" && "$alscan_key" == "%*$alscan_self%*"} {
+        #return;
+    };
+    #format alscan_low {%l} {%1};
+    #regex {$alscan_low} {{\b(sign|signs|signpost|plaque|placard|poster|notice|table|tables|chair|chairs|stool|stools|bench|benches|desk|bed|beds|couch|sofa|counter|shelf|shelves|crate|crates|barrel|barrels|fountain|statue|altar|pillar|board|map|painting|mirror|shuttle|machine|terminal|console|booth|cart|wagon|lamp|lamppost|bush|bushes|rock|rocks|boulder)\.?$}} {
+        #var alscan_hit {};
+    };
+    #if {"$alscan_hit" == ""} {
+        #return;
+    };
+    #if {"$alignItems[$alscan_key]" == "1" || "$alscan_skip[$alscan_key]" == "1"} {
+        #return;
+    };
     #if {"%2" == "radiates"} {
         #var alscan_names[$alscan_key] {$alscan_side};
     };
@@ -328,6 +361,38 @@
 } {2};
 #action {^You attack %*.$} {.align_want {%1}} {3};
 
+#NOP -- Names that end in a furniture word (sign, table, stools and the like) are never listed.;
+#NOP -- Room furniture answers the detect spells as well. Once kill gets the not a living thing answer, every name;
+#NOP -- from the last scan with that word in it is saved in alignItems and dalign leaves it out from then on.;
+#action {^%* is not a living thing.$} {.align_item {%1}} {5};
+
+#alias {.align_item} {
+    #format alitem_word {%l} {%1};
+    #replace alitem_word {{[^a-z0-9]}} {};
+    #if {"$alitem_word" == ""} {
+        #return;
+    };
+    #var alitem_new 0;
+    #foreach {*alscan_names[]} {alitem_n} {
+        #if {"$alitem_n" == "%*$alitem_word%*" && "$alignItems[$alitem_n]" != "1" && &alignItems[] < 400} {
+            #var alignItems[$alitem_n] 1;
+            #unvar alscan_names[$alitem_n];
+            #var alitem_new 1;
+        };
+    };
+    #if {$alitem_new} {
+        #delay {align_items_save} {.align_items_save} {5};
+    };
+} {2};
+
+#alias {.align_items_save} {
+    #if {"$user" == ""} {
+        #return;
+    };
+    #system {mkdir -p 'logs/$user'};
+    #class {align_items_data} {write} {logs/$user/align_items.tin};
+} {2};
+
 #class {align_learn} {close};
 
 #NOP -- Load what was learned once. A reread of this file keeps what is in memory.;
@@ -337,6 +402,17 @@
         #read {logs/$user/mob_align.tin};
     };
 };
+#if {!&{alignItems} && "$user" != ""} {
+    #script {align_items_file} {test -f 'logs/$user/align_items.tin' && echo 1 || echo 0};
+    #if {"$align_items_file[1]" == "1"} {
+        #read {logs/$user/align_items.tin};
+    };
+};
+#class {align_items_data} {open};
+#if {!&{alignItems}} {
+    #var alignItems {};
+};
+#class {align_items_data} {close};
 #class {mob_align_data} {open};
 #if {!&{mobAlignAreas}} {
     #var mobAlignAreas {};
