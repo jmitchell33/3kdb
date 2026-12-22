@@ -125,7 +125,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Ice Fishing](#icefishing) | 4k to 12k |  |  | icefishing |
 | [Illuminati Pyramid](#illuminatipyramid) | 15k to 97k |  |  | illuminatipyramid |
 | [Inn of the Last Home](#innofthelasthome) | 2.8k to 34k |  |  |  |
-| [Innerspace](#innerspace) | 401 to 73k | Neutral Good - 2 |  |  |
+| [Innerspace](#innerspace) | 401 to 73k | Neutral Good - 2 |  | innerspace |
 | [Jack's House](#jackshouse) | 24k to 54k | 1 : Evil |  |  |
 | [Jag's Bar](#jagsbar) | 17k to 90k | Neutral - 1 (dozer the doorman) |  | jagsbar |
 | [JJJ Enterprises](#jjjenterprises) | 8k to 9k | 1 - Good |  |  |
@@ -1707,10 +1707,11 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Align:** Neutral Good - 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
+- **Bots:** innerspace
 - **Rooms:** 26
 - **Getting there:** enter, 3e, 2s, 2e, n, 2e, enter office
 - **Getting back:** out, 2w, s, 2w, 2n, 3w, vortex
-- **Note:** A rather fun and unique area, enter the pod, push the button, and you're transformed into a fraction of the size you once were (so small, you can explore inside Mr. Plank's body). Travel your way up to the brain and kill the cancer. Bring back the nuecleus to Dr.
+- **Note:** A rather fun and unique area, enter the pod, push the button, and you're transformed into a fraction of the size you once were (so small, you can explore inside Mr. Plank's body). Travel your way up to the brain and kill the cancer. Bring back the nuecleus to Dr. Funkenstein (in the doctor's office once the tumor is dead): he gives two syringes, one a poison and one a healing, without saying which. The secretary blocks the office until she is dead. Dr. Funkenstein and Mr. Plank can't be attacked. flip switch in the pod brings you back to normal size. The bot innerspace kills the secretary and walks the whole body. The marble is not found yet, searching every body room turned up nothing.
 
 <a id="jackshouse"></a>
 ### Jack's House
@@ -2837,6 +2838,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, read tale
 - **Getting back:** leave, se, 4w, n, e, n, 2e, 2w, 3e, vortex
+- **Note:** A homophone puzzle area. Entering the public border house scares off a wizard who drops a transmogrifier: transmogrify <object> to <homonym or homophone>. transmogrify idol to idle turns the idol in the east doorway into Eric Idle, and you slip past him. The private room beyond has a comatose, insensate guard (All sense has fled) and a complicated locked door south: transmogrify lock to loch is recognised but collapses. The service closet east has bleach, a mop and a utility sink. South of the public room is blocked by a mountain of shattered goods. A Redactor wanders in and attacks. UNSOLVED past the guard and the door so far.
 
 <a id="land"></a>
 ### The Land
@@ -3345,7 +3347,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Casaria](#casaria) | 9k to 800k |  |  |  |
 | [Catacombs](#catacombs) | 96 to 42k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 8 (duke of vampires, ghoul battle master, ghoul militia, goblin lord, goblin warrior, huge skeleton, ...) Neutral - 1 (statue of a dwarf) |  | catacombs |
 | [Catacombs 2.0](#catacombs20) | 64k to 707k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 10 (a vampire, duke of vampires, ghoul battle master, ghoul guard, ghoul militia, goblin lord, ...) Neutral - 1 (statue of a dwarf) |  | catacombs2, catacombs2-easy |
-| [Catapult](#catapult) | 59 to 59 |  |  |  |
+| [Catapult](#catapult) | 59 to 59 |  |  | catapult |
 | [Cathedral](#cathedral) | 48k to 51k |  |  |  |
 | [Cave](#cave) | 37k to 37k |  |  |  |
 | [Cave Hideout](#cavehideout) | 18k to 45k | Evil - 1 (raszuk the changeling) |  | cavehideout |
@@ -3397,7 +3399,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Faunist Guild](#faunistguild) | 92 to 114k | Neutral Repulsive and Loathsome |  |  |
 | [Fire Giant Lair](#firegiantlair) | 4k to 130k |  |  | fire-giants |
 | [Forest Cottage](#forestcottage) | 14k to 41k |  |  |  |
-| [Forest of Types](#forestoftypes) | 176 to 58k |  |  |  |
+| [Forest of Types](#forestoftypes) | 176 to 58k |  |  | forestoftypes |
 | [Fort in the Woods](#fortinthewoods) | 6k to 27k | Good |  | fortinthewoods |
 | [Frost Giant Lair](#frostgiantlair) | 3k to 12k |  |  | frostgiantlair |
 | [Fwiffo's Cottage](#fwiffoscottage) | 19k to 45k |  |  |  |
@@ -3470,7 +3472,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Medlar Castle](#medlarcastle) | 175 to 877k |  |  |  |
 | [Menhirs](#menhirs) | 34 to 175 |  |  | menhirs |
 | [Mine](#mine) | 34k to 119k |  |  |  |
-| [Momentory Keep](#momentorykeep) | 73 to 7k | Good Evil |  |  |
+| [Momentory Keep](#momentorykeep) | 73 to 7k | Good Evil |  | momentorykeep |
 | [Monte's Well](#monteswell) | 24k to 27k | neutral |  | monteswell |
 | [Mordenheim's Manor](#mordenheimsmanor) | 14k to 3.1M |  |  |  |
 | [Mount Knivur](#mountknivur) | 373 to 70k |  |  | mountknivur |
@@ -3486,7 +3488,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Neutral Dragon Realms](#neutraldragonrealms) | 641k to 34M |  |  |  |
 | [New Arovian Graveyard](#newaroviangraveyard) | 391 to 27k |  |  | newaroviangraveyard |
 | [Nomad Camp](#nomadcamp) | 3k to 7k |  |  | nomadcamp |
-| [Norgrith Manor](#norgrithmanor) | 3k to 52k | Neutral Good |  |  |
+| [Norgrith Manor](#norgrithmanor) | 3k to 52k | Neutral Good |  | norgrithmanor |
 | [Orc Tunnel](#orctunnel) | 33k to 41k |  |  |  |
 | [Orc Village](#orcvillage) | 7.5k to 155k | Evil |  | orc-village |
 | [Order of the Lost Knights](#orderofthelostknights) |  |  |  | knights |
@@ -3695,7 +3697,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 2
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, ne, 3e, 4s, search, s. HM Directions: portal eforest, e, 8s, 1w, 6s, 2w, s, 3d, 3n, ne, 3e, 4s, search, s
 - **Getting back:** 5n, 3w, sw, 3s, 3u, out, 2e, 9n, 11w, enter, 15w, portal
-- **Note:** Unable to hmflee. Move slabs and search altars to find a hidden cache, and get all from cache sets two flasks on the floor: an Elixir of living death and a Philtre of quickening. Drinking the elixir makes you a wraith that can enter portal to Death's Chamber, where get object takes a Ghostly Sphere from Death's desk. Careful: as a wraith EVERY carried item, kept ones too, slips to the temple floor, so leave your gear somewhere safe first. Out from Death's Chamber takes you to Pinnacle, not back to the temple.
+- **Note:** Unable to hmflee. Move slabs and search altars to find a hidden cache, and get all from cache sets two flasks on the floor: an Elixir of living death and a Philtre of quickening. Drinking the elixir makes you a wraith that can enter portal to Death's Chamber, where get object takes a Ghostly Sphere from Death's desk. The Ghostly Sphere is Peeron's spirit marble, return marble to Lena in Marble Castle (go marbles). Careful: as a wraith EVERY carried item, kept ones too, slips to the temple floor, so leave your gear somewhere safe first. Out from Death's Chamber takes you to Pinnacle, not back to the temple.
 
 <a id="abandonedgarden"></a>
 ### Abandoned Garden
@@ -3826,7 +3828,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 1
 - **Getting there:** portal, 12n, leave, 7n, 5e (to get inside the Amethyst Tower, you need something with the name 'Amethyst' in your inventory, such as an Amethyst Ring.)
 - **Getting back:** leave, 5w, 7s, enter, 12s, portal
-- **Note:** As indicated within the directions, you need something with amethyst to gain entry into the tower. Once you've entered the tower, you will not be able to re-enter it again.
+- **Note:** As indicated within the directions, you need something with amethyst to gain entry into the tower. Once you've entered the tower, you will not be able to re-enter it again: a character who was inside before only gets You feel a gentle repulse from the tower. You may not enter again.
 
 <a id="ancientdolmen"></a>
 ### Ancient Dolmen
@@ -4223,9 +4225,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
 - **Reputation:** +Pinnacle Tower
-- **Rooms:** 6
+- **Rooms:** 12
 - **Getting there:** portal, 12n, leave, 11n, 9e, 8n
 - **Getting back:** 8s, 9w, 11s, enter, 12s, portal
+- **Note:** A cliff climb from the Canyon: eight climbs up reach the Dark Cave, where about ten aggressive Stirges attack, and the Haglar Harpy's Lair is two rooms north. search dung in the lair can turn up the maroon marble, not every reset. The catapult in the Canyon: crank, adjust 1 to 20, load catapult with me climbs into the netbasket (out leaves), and the lever can only be pulled from outside, so launching yourself needs someone else to pull lever.
+- **Mobs:** Stirge, Harpy
+- **Bots:** catapult
 
 <a id="cathedral"></a>
 ### Cathedral
@@ -4911,10 +4916,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pfunk
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #42 Accipiter
+- **Bots:** forestoftypes
 - **Rooms:** 34
 - **Getting there:** portal, 12n, leave, 6n, 8e, 11n, say father, get note, 9s, 17w, give note to grus ...wait enter opening
 - **Getting back:** out, 2n, w, portal. From Wayhaven Docks: portal, 7w, 8s, e (buy pass if you don't already have one) charter forest of types. Return to Wayhaven Docks: board ferry ...wait w, 8n, 7e, portal
-- **Note:** This area is quite certainly for the quest, Accipter, and at this time, we're not sure if it's made for anything else (but have fun exploring it).
+- **Note:** The forest is where the Accipiter quest's items come from, its quest givers are in the Spire. The bot forestoftypes walks every room from the dock and kills the trees (Amber, Iron, Kenyu, Magma, Mica, Silver, Vulca, Water) and the rodents. Cocodryllus (Good) lies past a crawl through undergrowth that moves between forest rooms each boot, so the bot leaves him out. Back to the Wayhaven dock: board ferry.
 
 <a id="fortinthewoods"></a>
 ### Fort in the Woods
@@ -5750,7 +5756,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 3
 - **Getting there:** portal, 12n, leave, 5n, 6e, enter
 - **Getting back:** leave, 6w, 5s, enter, 12s, portal
-- **Note:** Peeron's Castle is where you'll find Lena, keeper of the marbles. If you find one of Peeron's lost marbles, this is the place to return it to. Typing 'marbles' will show you how many marbles you have returned to Lena.
+- **Note:** Peeron's Castle is where you'll find Lena, keeper of the marbles. If you find one of Peeron's lost marbles, this is the place to return it to. Typing 'marbles' will show you how many marbles you have returned to Lena. Lena keeps you out of the north, east and west wings until every lost marble is returned.
 
 <a id="marbleplinths"></a>
 ### Marble Plinths
@@ -5843,10 +5849,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** Good Evil
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
-- **Rooms:** 26
+- **Rooms:** 25
 - **Getting there:** portal, 12e, 2n, 4w, n, 4e, say forgery, give 1000 coins to skillot, 4w, s, 4e, 2s, 12w, 12n, leave, 10n, 7e, show identification to guard, enter
 - **Getting back:** leave, 17w, portal
-- **Note:** Note: If you attack the Guard, the portcullis will close and you cannot get into the area. You need identification in order to gain access into the keep.
+- **Note:** If you attack the Guard, the portcullis will close and you cannot get into the area. You need identification in order to gain access into the keep: say forgery to Skillot the Forger (go shopoftheforger) and give him 1000 coins, then show identification to guard. He remembers it after that. go momentorykeep shows it at the gate and, with none carried, fetches one from Skillot first. Inside: a Servant, Tomas, Porton and Ravel the guards (the last two in the guard towers and dungeon), Lord Furthe and three Bodyguards. The bot leaves Simon outside alone.
+- **Mobs:** Servant, Tomas the Guard, Lord Furthe, Bodyguard, Porton the Guard, Ravel the Guard
+- **Bots:** momentorykeep
 
 <a id="monteswell"></a>
 ### Monte's Well
@@ -6065,10 +6073,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pfunk
 - **Align:** Neutral Good
 - **Reset:** Natural, usually 30-50 minutes
+- **Bots:** norgrithmanor
 - **Rooms:** 77
 - **Getting there:** portal, 12n, leave, 6n, 8w, enter. HM Directions: portal wforest, 2e, 4s, enter
 - **Getting back:** leave, 4n, 2w, portal
-- **Note:** If you enjoy exploring, it is certain you'll like this rea. Locked doors and secret rooms, chests and mazes, this area has so much to figure out. At this time, the nuances of the area have yet to be 100 pct completed.
+- **Note:** If you enjoy exploring, it is certain you'll like this rea. Locked doors and secret rooms, chests and mazes, this area has so much to figure out. At this time, the nuances of the area have yet to be 100 pct completed. Found so far: search rug, flip switch and swivel lamp in the hall west of the entrance open the door to the servants quarters (turning the lamp again shuts it, the switch locks the lamp). Push beam in the middle of the library opens the stairs to the wine cellar, and flip switch there shows a locked door. Search coats in the closet gives a tiny metal key, and search manure in the stable stall a small dung covered object. Not solved yet: the tiny key fits none of the three locked doors (the paladin's and grey mage's chambers upstairs, the cellar door), the dung object won't wash in the stables, and the hedge maze barricade is reinforced, a kick does nothing. The bot norgrithmanor walks every open room.
 
 <a id="orctunnel"></a>
 ### Orc Tunnel
@@ -6703,6 +6712,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 1
 - **Getting there:** portal, 12e, 2n, 2e, 6n, 2w, n, w
 - **Getting back:** out, s, 2e, 6s, 2w, 2s, 12w, portal
+- **Note:** Augar the Silversmith's shop. read sign lists his services: measure <item> (100 coins) tells an item's silver weight, screate <item name> makes an item, commission <item name> (500 coins), and give <item> to smith smelts a silver item into raw silver. For the silver marble: say marble, say yes, give him silver items, then screate marble and y (5000 coins). It took about 30 minutes: Augar tells you Your item is ready! wherever you are, and walking back into the shop gets it handed over. 14 chunks was enough. Cheap silver weapons from the Pinnacle Trading Post work, a silver dime is refused, and silver platemail is too heavy for him to take.
 
 <a id="sinjunscave"></a>
 ### Sin'Jun's Cave
@@ -6790,7 +6800,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 23
 - **Getting there:** portal, 12n, leave, 6n, 8e, 12n, look at shadow, enter spire
 - **Getting back:** out, 4s, 13w, portal
-- **Note:** What seems to be a living entity, you can traverse up the spire. As it is, it appears to only be a fruitful area for quest points and explorers rooms.
+- **Note:** What seems to be a living entity, you can traverse up the spire. As it is, it appears to only be a fruitful area for quest points and explorers rooms. The spire shows only after look at shadow on the glacier wall (the map's way in does it). There is nothing to kill, only the quest's people, so no bot. The mud door (punch door) and the southeast corner of the large branch hollow open only during the Spire quest. The brambles in the thorny room often catch you, just try again.
 
 <a id="spring"></a>
 ### Spring
@@ -7472,7 +7482,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 2
 - **Getting there:** portal, 12n, leave, 11n, 7e, 8n, enter
 - **Getting back:** leave, 4w, 5n, portal
-- **Note:** This area will provide a healing scroll. Note that this scroll is unusable by any guild that has a guild command of 'heal'.
+- **Note:** This area will provide a healing scroll. Note that this scroll is unusable by any guild that has a guild command of 'heal'. An aggressive Troll waits in the end room, and the mass of troll flesh it leaves keeps growing. search skeletons there kicks out the healing scroll, then get scroll. No bot, one weak mob.
+- **Mobs:** Troll
 
 <a id="trollforest"></a>
 ### Troll Forest
@@ -7824,13 +7835,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Environmentalist Camp](#environmentalistcamp) | 6k to 24k |  |  | environmentalistcamp |
 | [European Robotics - Survey, Design and Development Office](#europeanroboticssurveydesignanddevelopmentoffice) | 1k to 12k | Neutral - 5 (architect, hard at work, dapper-looking man, pleasant looking secretary, tall, bulky man, wiry man with a moustache) |  | robotics |
 | [Exobiology Laboratory](#exobiologylaboratory) | 305 to 8k |  |  |  |
-| [Fallout Shelter](#falloutshelter) | 384 to 6.4M | Good Evil |  |  |
+| [Fallout Shelter](#falloutshelter) | 384 to 6.4M | Good Evil |  | falloutshelter |
 | [First Church of Christ, Computer Science](#firstchurchofchristcomputerscience) | 71 to 86k |  |  |  |
 | [Florida Sinkhole](#floridasinkhole) | 435 to 2k | 1 - Good 1 - Neutral |  | floridasinkhole |
 | [Forgotten Sewers](#forgottensewers) | 24k to 2.5M | Evil - radioactive blobs, Neutral - the scared survivors, crazy scientist and crazies |  | forgottensewers |
 | [Fuzzy Aliens of Mars](#fuzzyaliensofmars) | 384 to 37k | 7- Evil 1 - Good |  |  |
 | [Gas Station](#gasstation) | 92 to 18k | 2 : Evil 1 : Good |  | gasstation |
-| [GenCorps](#gencorps) | 14k to 166k | Good |  |  |
+| [GenCorps](#gencorps) | 14k to 166k | Good |  | gencorps |
 | [Genlab](#genlab) | 290 to 60k | Good - 5 Neutral - 33 Evil - 2 |  |  |
 | [Global Merc Training Theatre](#globalmerctrainingtheatre) | 276 to 3428 |  |  | merctraining |
 | [Global Merc, Detroit](#globalmercdetroit) | 3k to 9k |  |  | globalmercdetroit |
@@ -7867,7 +7878,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Murdock Chicken Plant](#murdockchickenplant) | 373 to 50k |  |  | chicken |
 | [NASTAR](#nastar) | 266 to 61k | 18 : Evil 11 : Neutral 30 : Good |  |  |
 | [New York City](#newyorkcity) |  to  |  |  |  |
-| [NYPD](#nypd) | 14k to 37k | 10 - Good |  |  |
+| [NYPD](#nypd) | 14k to 37k | 10 - Good |  | nypd |
 | [O'Hare International Airport](#ohareinternationalairport) | 16k to 50k |  |  |  |
 | [Oasis in the Badlands](#oasisinthebadlands) | 3k to 4k |  |  | oasisinthebadlands |
 | [Oil Storage Cave](#oilstoragecave) | 12k to 13k |  |  |  |
@@ -8409,7 +8420,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 137
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter
 - **Getting back:** s, 2w, 12s, 13w, 9s, u, 4s, d, out
-- **Note:** A bullet train runs between the Detroit Metro Express Annex and MARTA Northwest in Atlanta (board train, exit at the stop). Another one stops at the Subway Terminal from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so).
+- **Note:** A bullet train runs between the Detroit Metro Express Annex and MARTA Northwest in Atlanta (board train, exit at the stop). Another one stops at the Subway Terminal from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so). E.D. 260 roams the streets and attacks on its own: it aims at you, says you have ten seconds to drop your weapon, then forces a drop: nothing leaves your hands, but every item you keep is unkept without a word, bags included, so the next bag or shop run takes them. 3kdb tries to kill it the moment it aims or warns, but it can still strip you two seconds after a warning, so stay out. The manholes have no exits, going up drops you on a random street through the sewer current. Teasel runs the shop in Detroit Merckentile and Trade. A Taser (legendary, binds on pickup) lies on a table at the end of the sewer. There is no bot for Detroit, since E.D. 260 can reach every street.
 
 <a id="drexlernanolabs"></a>
 ### Drexler Nanolabs
@@ -8537,10 +8548,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pistil
 - **Align:** Good Evil
 - **Reset:** Natural, usually 30-50 minutes
+- **Bots:** falloutshelter
 - **Rooms:** 98
 - **Getting there:** enter, u, 4n, d, 24n, 4e, d
 - **Getting back:** u, 4w, 24s, u, 4s, d, out
-- **Note:** Access code for doors: Upon guessing, if the panel shows an X you have the color in the right spot. If it's an o you have the right color but it's not in the right spot. The possible colors are: Black White Blue Red Yellow Green Cyan Brown Codes need to be 1 letter (A B C or D) and 1 color.
+- **Note:** Access code for doors: Upon guessing, if the panel shows an X you have the color in the right spot. If it's an o you have the right color but it's not in the right spot. The possible colors are: Black White Blue Red Yellow Green Cyan Brown Codes need to be 1 letter (A B C or D) and 1 color. 3kdb works the codes out on the way in, and a saved code that has changed is solved again. Core Guards block the core passages: a go speedrun stops at each one for you to kill, then go again. The ladders in the elevator shafts drop you to the bottom now and then. search vent in the upper shaft breaks a grating loose, and the vent slides you back down to the steel walled entry room, one way only. The red door south of the Reactor Core Entrance takes a Reactor Core Access Card (insert card), which the Core Guards drop, and the door keeps it. In the Reactor Core Control room below, the Reactor Core Access Override button opens the reactor core, where Zulzor Erg of Electricity, Xxixx Erg of Radiation and Uumul Erg of Fire are. The core's light is so bright that rooms show no exits there. Mike McKelly, Ultra Technician, in the Core Alcove (go cooler) can drop the Tech Ultra-Cooler. One kill gave V-32 power cells and a Halfnium Control Rod instead. The bot falloutshelter walks every room except Mike's alcove and the reactor core.
 
 <a id="firstchurchofchristcomputerscience"></a>
 ### First Church of Christ, Computer Science
@@ -8624,11 +8636,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pistil
 - **Align:** Good
 - **Reset:** Natural, usually 30-50 minutes
+- **Bots:** gencorps
 - **Rewards:** MultiComponent Armour
 - **Rooms:** 43
 - **Getting there:** enter, u, 3e, d, e, path, 12n, road
 - **Getting back:** road, 12s, path, w, u, 3w, d, out
-- **Note:** GenCorps has been working on building the MultiComponent armour. Since the attack from the Silicon Wraiths, they've moved their armour behind locked doors. Locate the sergeant with the passcard and work your way through the guards to reach the armour. Information missing or incorrect for this area?
+- **Note:** GenCorps has been working on building the MultiComponent armour. Since the attack from the Silicon Wraiths, they've moved their armour behind locked doors. Locate the sergeant with the passcard and work your way through the guards to reach the armour. Information missing or incorrect for this area? The GenCorps Sergeant in the office on the ground floor drops the passcard. The button in the tube at the east end of the ground floor hallway takes you up to the second floor, where the Strike Guards and the Strike Team Battle Master are. The passcard door is at the east end of the second floor: insert passcard, then e. The slot keeps the card, so it opens once, and you need a new card next time. Coming back out needs no card. The stairs lead down to a code door: enter 1,2,6,7,1, then w. The map does both doors for you. Behind it, Frost, Burn and Vitality attack on sight in the War Room, and the two Store Rooms hold MultiComponent Armour pieces (Leg Casing and Torso Components) and a Battle Glove.
 
 <a id="genlab"></a>
 ### Genlab
@@ -9102,9 +9115,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** 10 - Good
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
+- **Bots:** nypd
 - **Rooms:** 10
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 3se, enter. Return to Pinnacle (Chaos): out, 3n, enter
-- **Note:** A small, but decent area, offering several mobs of good alignment. Officer Mitten is weirdly waiting for a chopper on the roof though, and talking about clowns.
+- **Note:** A small, but decent area, offering several mobs of good alignment. Officer Mitten is weirdly waiting for a chopper on the roof though, and talking about clowns. Officer Jones on the second floor drops a large iron key that unlocks the jail cell south of him. Stay out of the cell: the Subway Pickpocket in it takes the keep off your items, bags included, the moment you walk in, and anything that bags loot then puts them (and your bags) away inside each other. The bot nypd walks every other room and kills the officers.
 
 <a id="ohareinternationalairport"></a>
 ### O'Hare International Airport
@@ -9676,7 +9690,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 40
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, 2e, n, e. Return to Pinnacle (Chaos): out, s, 2e, enter
-- **Note:** You will need 1k coins on you to purchase a ticket in order to gain access to the museum. This area is peculiar in that alarms will begin to go off while you're in the museum and guards will drag you to a room right outside the entrance of the museum. At this time, it is unknown why they do this.
+- **Note:** You will need 1k coins on you to purchase a ticket in order to gain access to the museum. This area is peculiar in that alarms will begin to go off while you're in the museum and guards will drag you to a room right outside the entrance of the museum. At this time, it is unknown why they do this. Henry in the office sells the ticket (buy ticket, 1000 coins), then enter. The first room, Ancient Greece, has a statue of Boethius and five paths into the fog. Boethius says to say the country's name (England, Italy, Germany, Russia, France) to go there, but saying it, in any case or form, didn't move us yet. Not solved.
 
 <a id="weatherstation"></a>
 ### Weather Station

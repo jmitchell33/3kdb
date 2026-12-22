@@ -8,6 +8,6 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 6n, 8e, 12n, look at shadow, enter spire
 - **Getting back:** out, 4s, 13w, portal
-- **Note:** What seems to be a living entity, you can traverse up the spire. As it is, it appears to only be a fruitful area for quest points and explorers rooms.
+- **Note:** What seems to be a living entity, you can traverse up the spire. As it is, it appears to only be a fruitful area for quest points and explorers rooms. The spire shows only after look at shadow on the glacier wall (the map's way in does it). There is nothing to kill, only the quest's people, so no bot. The mud door (punch door) and the southeast corner of the large branch hollow open only during the Spire quest. The brambles in the thorny room often catch you, just try again.
 
 [All areas](../areas.md)

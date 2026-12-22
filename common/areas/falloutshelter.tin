@@ -202,6 +202,14 @@
 #NOP -- The ride carries on with the walk when the panel chimes.;
 #alias {.fallout_door} {
     #var fallout_door_num %1;
+    #NOP -- The map has already moved through the door. It goes back to the room before the door while the code is worked out,;
+    #NOP -- so it still matches where you are if the door stays shut. The ride moves it on when the panel chimes.;
+    #if {"%1" == "1"} {
+        #map goto 3050;
+    };
+    #else {
+        #map goto 3092;
+    };
     #if {"$doorcombos[%1]" == "" || "$doorcombos[%1]" == "blah%1"} {
         dsolve %1;
         #return;
@@ -216,6 +224,37 @@
     } {4};
     #class {fallout_door_wait} {close};
     enter $doorcombos[%1];
+};
+
+#NOP -- The vent in the elevator shaft is behind a grating. search vent breaks it loose, then enter vent goes in.;
+#NOP -- The map's enter exit there runs this. It sends with #send, since a typed enter is the map exit and would run this again.;
+#alias {.fs_vent} {
+    #send {search vent};
+    #send {enter vent};
+};
+
+#NOP -- The ladders in the two elevator shafts drop you now and then. You lose your grip on the ladder starts the fall,;
+#NOP -- and a moment later you land at the bottom of that shaft. The map goes to that bottom and a glance shows the room,;
+#NOP -- so a walk (the shafts step, common/areas/stepwalk.tin) climbs on from there.;
+#action {^You land at the bottom of the shaft with a THUD!} {
+    .fs_shaft_bottom;
+} {2};
+#alias {.fs_shaft_bottom} {
+    #map get roomvnum fs_shaft_room;
+    #if {$fs_shaft_room >= 3051 && $fs_shaft_room <= 3056} {
+        #map goto 3056;
+    };
+    #elseif {$fs_shaft_room >= 3086 && $fs_shaft_room <= 3091} {
+        #map goto 3091;
+    };
+    #send {glance};
+};
+
+#NOP -- The red door south of the Reactor Core Entrance opens with insert card, and the map's south exit there runs this.;
+#NOP -- The door takes the Reactor Core Access Card, which comes off the Core Guards.;
+#alias {.fs_reddoor} {
+    #send {insert card};
+    #send {s};
 };
 
 #class {area_fallout_shelter} {close};

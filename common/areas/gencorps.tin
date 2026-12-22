@@ -1,0 +1,54 @@
+#class {gencorps} {kill};
+#class {gencorps} {open};
+
+#NOP -- GenCorps (Science): the armour store rooms are down the stairs behind a passcard door.;
+#NOP -- The GenCorps Sergeant in the office drops the passcard. The map's e exit at the door puts it in the slot and goes in.;
+#NOP -- The slot keeps the card, so it opens the door once. The code door at the bottom of the stairs is in the map's w exit there.;
+
+#var gc_card 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the passcard off the sergeant, only while the gencorps bot runs.;
+#alias {.gc_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "gencorps"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Gencorps Sergeant%*"} {
+        #return;
+    };
+    #class {gc_hold} {kill};
+    #class {gc_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the card in between. The keep line proves it is yours.;
+    #action {^You keep Passcard.$} {
+        #var gc_card 1;
+    } {3};
+    #class {gc_hold} {close};
+    #delay {gc_hold} {#class {gc_hold} {kill}} {5};
+    get passcard from corpse;
+    keep passcard;
+};
+
+#NOP -- .gc_door <steps>: bot step in front of the passcard door. With the card the bot goes in.;
+#NOP -- Without it the bot leaves out that many steps, the whole way down and back, and carries on.;
+#alias {.gc_door} {
+    .pause;
+    #if {"$gc_card" != "1"} {
+        #echo {<faa>GenCorps:<088> no passcard, the store rooms behind the door are skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    #else {
+        #NOP -- The door takes the card, so it is not held any more.;
+        #var gc_card 0;
+    };
+    #delay {gc_door} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of a card it did not use.;
+#alias {.gc_release} {
+    #undelay {gc_door};
+    #if {"$gc_card" == "1"} {
+        unkeep passcard;
+    };
+    #var gc_card 0;
+};
+
+#class {gencorps} {close};

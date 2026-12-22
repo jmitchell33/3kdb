@@ -982,6 +982,26 @@
     #var bbox[kind] box;
 };
 
+#NOP -- @bbox_area{}: the map area of the room you are in;
+#function {bbox_area}
+{
+    #map get roomarea result;
+};
+
+#NOP -- @bbox_has_path{<vnum>}: 1 when the map has a path from here to that room. An island reached by boat has none.;
+#function {bbox_has_path}
+{
+    #path destroy;
+    #line quiet {#map find {%1}};
+    #path get length bbox_path_len;
+    #path destroy;
+    #if {$bbox_path_len > 0}
+    {
+        #return 1;
+    };
+    #return 0;
+};
+
 #NOP -- bbox[hold] says why the trip can't start here. A walk into the sewers is already going, gypsyid is running, or shelter has the bot. The Section Z game is;
 #NOP -- left with pause game (.gid_go in gypsyid.tin) and gone back into with unpause game (.bbox_go_back);
 #alias {.bbox_hold_check}
@@ -995,6 +1015,11 @@
     #elseif {"$gid[state]" != "idle"}
     {
         #var bbox[hold] {gypsyid is running};
+    };
+    #NOP -- A trip that found no map path out of this area (an island reached by boat) waits until the bot leaves it;
+    #elseif {"$bbox[nopath_area]" != "" && "@bbox_area{}" == "$bbox[nopath_area]"}
+    {
+        #var bbox[hold] {no walk out of $bbox[nopath_area]};
     };
     #NOP -- Items are in the Durantalist cache (duracache.tin), no trip until they are back;
     #elseif {&{dc} && "$dc[state]" != ""}
@@ -1311,6 +1336,35 @@
         };
         #return;
     };
+    #NOP -- With no map path out of this area, the trip waits until the bot leaves it (see .bbox_hold_check);
+    #var bbox_target {$gid[bank]};
+    #if {"$bbox[kind]" == "morgue"}
+    {
+        #var bbox_target {$bmorg[room]};
+    };
+    #elseif {"$bbox[kind]" == "mshop"}
+    {
+        #var bbox_target {$mshop[room]};
+    };
+    #elseif {"$bbox[kind]" == "box"}
+    {
+        #var bbox_target {$bbox[room]};
+    };
+    #if {"$bbox_target" != "" && !@bbox_has_path{$bbox_target}}
+    {
+        #var bbox[nopath_area] {@bbox_area{}};
+        #if {"$bot[active]" == "1"}
+        {
+            #var bbox[manual] 1;
+            .bbox_abort {no map path out of $bbox[nopath_area]};
+            .bbox_echo {the bot goes on, the trip waits until it is out of $bbox[nopath_area].};
+            ..;
+            #return;
+        };
+        #var bbox[manual] 1;
+        .bbox_abort {no map path out of $bbox[nopath_area]};
+        #return;
+    };
     #var bbox[state] to_box;
     #map get roomvnum bbox[back];
     #if {"$bbox[kind]" == "bank"}
@@ -1428,10 +1482,16 @@
     {
         #return;
     };
-    #math bbank[amount] {$my[score][coins] - $bbank[keep] - 100};
+    #NOP -- After coins spilled you are near what you can carry, so the trip leaves only min on you, not keep.;
+    #var bbank[keep_now] $bbank[keep];
+    #if {"$coins_spilled" == "1"}
+    {
+        #var bbank[keep_now] $bbank[min];
+    };
+    #math bbank[amount] {$my[score][coins] - $bbank[keep_now] - 100};
     #if {$bbank[amount] > 0}
     {
-        .bbox_echo {depositing $bbank[amount], keeping $bbank[keep].};
+        .bbox_echo {depositing $bbank[amount], keeping $bbank[keep_now].};
         deposit $bbank[amount];
         _status_coins;
         .gid_sync .bbox_bank_done;

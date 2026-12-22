@@ -533,8 +533,13 @@
         #var ride[bot_took] 1;
     };
     #NOP -- keep every move after this one and stop the walk here;
+    #NOP -- A step walk (common/areas/stepwalk.tin) works out each step itself, so its path is only cleared.;
     #line quiet {#path get position ride_pos};
     #line quiet {#path get length ride_len};
+    #if {"$swalk[state]" == "walk"} {
+        #line quiet {#path destroy};
+        #var ride_len 0;
+    };
     #if {$ride_len > 0 && $ride_pos <= $ride_len} {
         #line quiet {#path save forward ride_path};
         #list ride_steps create {$ride_path};
@@ -778,6 +783,10 @@
             };
             #map goto {$ride_info[$ride[name]][land]};
         };
+    };
+    #NOP -- A ride with no walk after it says so too, so anything waiting on it knows it landed.;
+    #if {"$ride[rest]" == ""} {
+        .ride_echo {arrived.};
     };
     #if {"$ride[rest]" != ""} {
         .ride_echo {arrived, walking on.};
