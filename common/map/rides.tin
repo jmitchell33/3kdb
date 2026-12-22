@@ -1,6 +1,16 @@
 #class {map_rides} {kill};
 #class {map_rides} {open};
 
+#NOP -- HOW GO AND +BOT GET ANYWHERE FROM ANYWHERE;
+#NOP --   The map finds the shortest way from the room you are in to the room you asked for.;
+#NOP --   Every connection on the way has to be an exit on the map. Two things need more than an exit.;
+#NOP --   A RIDE is for a connection that takes time or has to be waited for (a shuttle, a boat, an elevator, a fall).;
+#NOP --     It is one exit on the map that runs .ride <name>, and the rides are listed in this file.;
+#NOP --     The walk holds until the ride lets you out, then goes on by itself.;
+#NOP --   A STEP ZONE is for rooms where something can stop a move (a guard, a slippery floor, wind).;
+#NOP --     It walks one room at a time, kills what is in the way and goes on. The zones are in common/areas/stepwalk.tin.;
+#NOP --   A place that can't be reached from everywhere is missing one of the three: an exit, a ride or a step zone.;
+#NOP --;
 #NOP -- Rides: trucks, shuttles, boats and the like that carry you somewhere and let you out a while later.;
 #NOP -- A speedwalk sends every move at once, so the moves after boarding would go out while you are still riding and fail.;
 #NOP -- So the map exit that boards a ride runs .ride <name> instead of the plain command.;
@@ -45,7 +55,10 @@
 #NOP -- A craft that puts you ashore by itself, like the Wayhaven ferry, has inside (its room) and aboard (the start of the line when you get in) instead.;
 #NOP -- The pegasus rides are the 10 second flight between Heaven and the clouds above it.;
 #NOP -- disney_mansion and disney_gallery are the doors of the haunted mansion and the wall of its picture gallery.;
+#NOP -- The hell_out ride is the two portals from the 6th plane out to the Portal of Evil, and it kills Cerberus when he is in the way.;
+#NOP -- The styx rides are the raft over the River Styx in Hell. The bell calls it, and the ferryman wants the Death Shroud worn (common/areas/rastafan_hell.tin).;
 #NOP -- A ride with fumble sends its board command again when the game says that line, since boarding can fail.;
+#NOP -- deep_mountain_climb is the hidden way up in Deep Mountain. It searches until the illusionary ceiling shows, then climbs through it.;
 #NOP -- A ride with out sends that command when it arrives, before the rest of the walk.;
 #NOP -- A ride with find lets you out in a different room each time, like the Alpha Team escape pod.;
 #NOP -- findhere-auto works out where you landed, then the walk goes on to where it was headed (.map_run keeps it).;
@@ -416,6 +429,11 @@
     {tng_engineering}{{board}{say engineering}{arrive}{The doors whoosh open}{room}{5801}{wait}{60}}
     {tng_forward}{{board}{say ten forward}{arrive}{The doors whoosh open}{room}{30866}{wait}{60}}
     {tng_sickbay}{{board}{say sick bay}{arrive}{The doors whoosh open}{room}{56139}{wait}{60}}
+    {styx_in}{{board}{.styx_raft}{arrive}{light you find yourself in another place}{room}{50756}{wait}{180}}
+    {styx_out}{{board}{.styx_raft}{arrive}{light you find yourself in another place}{room}{50755}{wait}{180}}
+    {hell_out}{{board}{.hell_climb_out}{arrive}{being.$}{room}{10377}{wait}{180}}
+    {hell_mists}{{board}{.hell_dive}{arrive}{The mist seems to form around something here}{room}{50502}{wait}{900}}
+    {deep_mountain_climb}{{board}{search;climb wall}{arrive}{You climb up through the ceiling}{room}{37445}{fumble}{Whom do you wish to climb}{wait}{120}}
     {alpha_pod}{{board}{operate controls}{arrive}{Luckily you safely land here}{room}{823}{fumble}{{Nervously you fumble as you try to operate the controls!|You can't operate the controls with an alien present!}}{wait}{240}{find}{1}}
     {unicorn_swim}{{board}{swim}{arrive}{{washed up on a shore|and unusual place}}{room}{43474}{wait}{30}{find}{1}{again}{1}}
     {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}{busy}{1}}
@@ -693,9 +711,10 @@
         #line substitute {variables} {#action {^There is no reason to '$ride_board_word' here.$} {.ride_dock_missed} {3}};
     };
     #NOP -- Boarding can fail by chance, like the controls of the escape pod, so it is tried again until it works.;
+    #NOP -- Only one action fires per line, so this one goes before any hint another area has for the same line.;
     #if {"$ride_info[%1][fumble]" != ""} {
         #var ride_fumble {$ride_info[%1][fumble]};
-        #line substitute {variables} {#action {^$ride_fumble} {#delay {ride_fumble} {.ride_board_again} {2}} {3}};
+        #line substitute {variables} {#action {^$ride_fumble} {#delay {ride_fumble} {.ride_board_again} {2}} {1}};
     };
     #class {map_ride_wait} {close};
     #NOP -- Every ride was set up with the game's brief off, and some wait for a line of a room's description that brief on never shows.;
@@ -760,7 +779,11 @@
 #alias {.ride_board_again} {
     #if {"$ride[state]" == "wait"} {
         .ride_echo {that did not work, trying again.};
-        #send {$ride_info[$ride[name]][board]};
+        #NOP -- A board can be more than one command, like a search and then the climb, and send would join them into one.;
+        #NOP -- The boarding mark keeps a board that is also a map exit from starting the ride over.;
+        #var ride[boarding] {$ride[name]};
+        $ride_info[$ride[name]][board];
+        #var ride[boarding] {};
     };
 };
 

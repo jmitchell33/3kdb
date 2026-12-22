@@ -1,16 +1,17 @@
 # Catacombs 2.0
 
-**Fantasy**, mob class 64k to 707k
+**Fantasy**, mob class 64k to 2.8M
 
 - **Creator:** Nanook
+- **Align:** Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 10 (a vampire, duke of vampires, ghoul battle master, ghoul guard, ghoul militia, goblin lord, ...) Neutral - 1 (statue of a dwarf)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: An Anti-Vampire Flail (enchanted) from A Ghoul Militia, a bone sword (enchanted) and a suit of studded leather armor and Silver Platemail from a vampire soldier, A Ragged Cloak from A ghoul, Silver Slicer (enchanted) and Golden Platemail and a battered suit of platemail from A Vampire
 - **Rooms:** 116
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 3e, 4n, w, down hard
 - **Getting back:** u, e, 4s, 3w, 11s, enter, 12s, portal
 - **Note:** Same rooms as Catacombs 1.0, d from the tundra goes to 1.0 and down hard to 2.0. A dwarven statue in an archway blocks the way down until it dies. A Guide of Catacombs near the tavern drops a small crystal key, the key to the Tower of Frost door. The large chest in the small chamber off the eastern halls gives coins with get all from chest (2271 once). Anna, the ghostly shopkeeper is not a living thing and can not be attacked. Unsolved: the bare corridor below the archway stairs has four glowing rune seals (read rune) and a hidden south exit to an ancient study and The Lich Treasure Room. search, search walls, touch rune and break seal do nothing. The bot walks every other room and kills everything
-- **Mobs:** A Ghoul Militia, A ghoul, A statue of a dwarf, A vampire soldier, A vampire runner, A Vampire, Duke of Vampires, A large Rat, A huge rotting corpse, A rotting corpse, A small skeleton, An ancient skeleton, A wandering vampire, A Guide of Catacombs, A goblin warrior, A Goblin Lord, A huge skeleton, The Ghoul Battle Master, The powerful Sorceress, An old Druid, A happy Dwarf, A cloaked figure
-- **Bots:** catacombs2, catacombs2-easy
+- **Bot mobs:** A Ghoul Militia, A ghoul, A statue of a dwarf, A vampire soldier, A vampire runner, A Vampire, Duke of Vampires, A large Rat, A huge rotting corpse, A rotting corpse, A small skeleton, An ancient skeleton, A wandering vampire, A Guide of Catacombs, A goblin warrior, A Goblin Lord, A huge skeleton, The Ghoul Battle Master, The powerful Sorceress, An old Druid, A happy Dwarf, A cloaked figure
+- **Bots:** `catacombs2`, `catacombs2-easy`
 
 [All areas](../areas.md)
 

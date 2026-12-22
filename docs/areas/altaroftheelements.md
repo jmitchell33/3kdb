@@ -4,6 +4,7 @@
 
 - **Creator:** Rastafan
 - **Reset:** Natural, usually 30-50 minutes
-- **Getting there:** please let us know the directions on how to get here
+- **Getting there:** go hell\_altar. It is in Hell, one room south of the Pentagraphic Ruins
+- **Getting back:** n to the Pentagraphic Ruins, then back out through Hell
 
 [All areas](../areas.md)

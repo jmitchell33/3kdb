@@ -70,6 +70,8 @@
     #format {last_kill_time} {%T};
     #NOP -- For the damage tracker's late lines (modules/dmgtracker/dmgtracker.tin);
     #if {&{dmgtracker}} {.dmg_mob_died {$deathReport[mob_killed]}};
+    #NOP -- toggle titan_challenge, see common/areas/deep_mountain.tin;
+    #if {&{dm_titan_out}} {.dm_titan_died {$deathReport[mob_killed]}};
     #var kbIgnore 0;
     #var fakeKill 0;
     _kbCheckIgnore;
@@ -599,6 +601,7 @@
 #var corpseTrigDelayed 0;
 
 #alias corpse_trig {
+    #math room[kills] {$room[kills] + 1};
     #if $corpsetrigStatus {
         #NOP -- Celestial Zodiacs: pick up the Rat's Nook door key and unlock the door before any action bags it;
         #NOP -- (common/areas/celestial_zodiacs.tin);
@@ -633,6 +636,8 @@
         .gc_hold;
         #NOP -- Medlar Castle: a Storm Giant Guard's Guard Key, for the armoury door, while the medlarcastle bot runs (common/areas/medlar.tin);
         .md_hold;
+        #NOP -- Satellite Tracking Station: a guard's keycard, for the gate on the way out, while the satellite bot runs (common/areas/satellite.tin);
+        .st_hold;
         #NOP -- Gamal Island: Tho-razin's Talisman of the Dragon, for the arch to the dragon, while the gamalisland bot runs (common/areas/gamalisland.tin);
         .gm_hold;
         #NOP -- Atlanta: the door remover and the passcard, while the atlanta bot runs (common/areas/atlanta.tin);
@@ -653,6 +658,8 @@
         .av_hold;
         #NOP -- Chapel: what a Brigand Party stole is kept again before any action bags it, while the chapel bot runs (common/areas/chapel.tin);
         .chapel_hold;
+        #NOP -- Puppy Mill: rescue the puppies once the pen is clear, while the puppies bot runs with toggle puppy_rescue on (common/areas/puppymill.tin);
+        .pm_hold;
         #if {&corpseActions[] > 0} {
             #undelay {corpse_trig_delay};
             #var corpseTrigDelayed 0;

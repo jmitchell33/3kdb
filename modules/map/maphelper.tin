@@ -675,6 +675,15 @@
 #action {^You leave the truck.$} {
 	.tv_out_back
 }
+#NOP Gargoyle Lair;
+#NOP -- The den in Tensor's Hell lets nobody out while its gargoyles live.;
+#action {^The path is blocked.$} {
+	#map get roomvnum gargoyle_lair_v;
+	#if {$gargoyle_lair_v >= 24048 && $gargoyle_lair_v <= 24063} {
+		.map_block gargoyle;
+	};
+} {2};
+
 #NOP PG's;
 #NOP -- The greasy hamburger roams the same streets. The pgs ride catches the way in, this is for eating it by hand.;
 #action {^You eat the hamburger and your environment changes!} {
@@ -1708,10 +1717,15 @@
 #action {^The butler says:  I'm sorry.  You cannot enter without an invitation.} {mapUndo} {2};
 
 #NOP Drow Temple and the Drow Kingdom shed: the temple guards at the junction and the Drider Guard over the shed stairs stop you until they are dead;
+#NOP -- The shed guard's line comes with You cannot go down. behind it. That second line is about the same move, so it doesn't put the map back again;
 #action {The guard prevents you from going that way.}
 {
     mapUndo;
     .swalk_blocked {guard};
+    #class {map_refused} {open};
+    #line oneshot #action {^You cannot go %*.$} {#NOP} {1};
+    #class {map_refused} {close};
+    #delay {map_refused} {#class {map_refused} {kill}} {0.5};
 } {2};
 
 #NOP Fallout Shelter: a Core Guard in the core passages stops you until he is dead;
@@ -1937,12 +1951,81 @@
     .swalk_blocked {titan};
 } {2};
 
+#NOP Temple of Drackonus: the bouncer in the Lazarian Tavern guards the door to the east while he lives.;
+#action {^The bouncer will not let you pass.$} {.map_block bouncer} {2};
+#NOP -- A wire hidden in the mist of the barracks calls stone harpies and a barrier that holds you in the room.;
+#action {^The forcefield prevents you from leaving!!$} {.map_block forcefield} {2};
+#NOP -- The Door of Pain has three locks in random holes, so the map tries all 16. What is left after it opens;
+#NOP -- gets the syntax of load from anyone carrying a gun, so that line is hidden for a few seconds.;
+#action {^You have opened the door of pain.$} {
+    #class {door_of_pain} {kill};
+    #class {door_of_pain} {open};
+    #action {^The syntax is: load <ammo name> into <gun name>} {
+        #line gag;
+    } {1};
+    #class {door_of_pain} {close};
+    #delay {door_of_pain} {
+        #class {door_of_pain} {kill};
+    } {5};
+} {2};
+#NOP -- The door behind the bar in the Lazarian Tavern stays shut, even with the brass key.;
+#NOP -- unlock door and open door get the same answer without a move, so it only counts when the map went through.;
+#action {^You cannot open the door.$} {
+    #map get {roomvnum} {tmpDoorRoom};
+    #if {"$tmpDoorRoom" == "22663"} {
+        .map_block door;
+    };
+} {2};
+#NOP -- The guards behind the curtain in the Grandfather Tree throw you back out without a pass to see the King.;
+#action {^Guard says: Hey! You need a pass to see the King!$} {.map_block guard} {2};
 #NOP Temple of Drackonus: sharks in the blood pool stop you leaving a room until they are dead, in a few wordings;
 #action {^The shark {swims into your path|prevents you}}
 {
-    mapUndo;
+    #NOP -- The answer can come before .swim_follow has run, so that is cancelled first. A map still in the old room has nothing to take back.;
+    #undelay {swim_follow};
+    #map get roomvnum swim_here;
+    #if {"$swim[typed]" == "1"}
+    {
+        #map goto {$swim[from]};
+        #var swim[typed] 0;
+    };
+    #elseif {"$swim_here" != "$swim[from]"}
+    {
+        mapUndo;
+    };
     .swalk_blocked {shark};
 } {2};
+
+#NOP -- swim <direction>: the map's own swim exits (Temple of Drackonus) send this too, and the map follows by itself then.;
+#NOP -- Typed by hand the map stood still, so .swim_follow moves it when it is still in the old room a moment later.;
+#var swim {{typed}{0}{from}{}{to}{}};
+#alias {swim}
+{
+    #var swim[typed] 0;
+    #var swim[to] {};
+    #map get roomvnum swim[from];
+    #map get roomexit swim_exits;
+    #if {"%1" == "{n|e|s|w}" && "%2" == "" && &{swim_exits[%1]}}
+    {
+        #map exit {%1} {save} {swim_exit};
+        #if {"$swim_exit[command]" == "swim %1"}
+        {
+            #var swim[to] {$swim_exit[vnum]};
+            #delay {swim_follow} {.swim_follow} {0};
+        };
+    };
+    #send {swim %0};
+};
+
+#alias {.swim_follow}
+{
+    #map get roomvnum swim_here;
+    #if {"$swim_here" == "$swim[from]" && "$swim[to]" != ""}
+    {
+        #map goto {$swim[to]};
+        #var swim[typed] 1;
+    };
+};
 
 
 
@@ -2572,6 +2655,10 @@
 
 #NOP Dragon Realms;
 #action {^You cannot get past the dragon guards.} {mapUndo}
+#NOP -- The Dragon Guardian at the entrance blocks the path down until he is killed.;
+#action {^The dragon is standing in the path in that direction, you cannot$} {.map_block guardian} {2};
+#NOP -- The ledge up to the alcove needs flying.;
+#action {^How do you plan to get up that high?$} {mapUndo} {2};
 
 #NOP Elven Woods;
 #action {^The elf {pushes|shoves} you back, refusing to let you pass{!|.}} {mapUndo}
@@ -2641,7 +2728,9 @@
 #action {^The drawbridge is currently upright denying you access to the castle.} {mapUndo};
 
 #NOP Mage Tower;
-#action {^The guard blocks your passage.} {mapUndo};
+#action {^The guard blocks your passage.} {.map_block guard} {2};
+#NOP -- The glass golem shares its name with a mage's own golem, the walk counts past that one before it kills.;
+#action {^The Glass Golem impedes your passage.} {.map_block golem} {2};
 
 #NOP Necropolis;
 #action {^You trip on one of the bricks as you traverse the cave.$} {mapUndo} {2};
@@ -3089,6 +3178,14 @@
 #NOP The Princess Bride;
 #action {^The guard won't allow you to pass!} {mapUndo};
 
+#NOP Faerie Glade;
+#NOP -- The oak at the entrance won't let you back in once you have killed a faerie there;
+#action {^The massive oak sentinel lowers a branch to block your$} {mapUndo} {2};
+
+#NOP The Barbarian Plains;
+#NOP -- Pulling the rope on the dock sinks it, and the way north to it is gone until the area resets;
+#action {^There will be no way to go north from here.$} {mapUndo} {2};
+
 #NOP Rabbit Fields;
 #action {^The rabbit prevents you from going that way.} {mapUndo}
 
@@ -3165,7 +3262,21 @@
 #action {^The skeletal guard steps in front of you barring your progress.} {mapUndo};
 
 #NOP Underdark;
-#action {^The {drow|guard} prevents you from going that way.} {mapUndo};
+#action {^The drow prevents you from going that way.} {.map_block drow} {2};
+#NOP -- The Drow Prison Guards in the guard station of the maze stop you both ways until they are dead, and so do the palace guards.;
+#action {^The Drow prevents your exit.$} {.map_block guard} {2};
+#action {^The Guard prevents you from leaving!$} {.map_block guard} {2};
+#NOP -- The west cell there is locked, and it holds a prisoner.;
+#action {^The door is locked and you do not seem to have the right key.$} {mapUndo} {2};
+#NOP -- The corridor under the dark throne stays shut until you say the word the voices mumble in the dusty corner (Vole the Hateful quest).;
+#action {^A mysterious force prevents you from passing.$} {mapUndo} {2};
+#NOP -- The Ghost of a Titan in the cavern holds you in the room until he is dead.;
+#action {^The Titan prevents you from going that way.$} {.map_block titan} {2};
+#NOP -- The High Priestess Guardian in the dark hallway of the drow temple keeps you out of the evil chambers, and off the stairs up, until she is dead.;
+#action {^The guardian stands in your way!$} {.map_block guardian} {2};
+#action {^The guardian grabs you and pulls you back!$} {.map_block guardian} {2};
+#NOP -- The passage behind the altar there (move altar) is too narrow for anyone with a lot in their bags.;
+#action {^You are carrying far too much to get through.$} {mapUndo} {2};
 #action {^The troll will not let you pass.} {mapUndo};
 #NOP -- The Hell Hound in the drow maze keeps you from going down to the princess until it dies.;
 #action {^The hell hound is blocking your way...} {mapUndo};
@@ -3286,11 +3397,27 @@
 #NOP -- The Brown Turds let nobody search the monolith, the way back to Chaos, while they live.;
 #action {^If you don't pay attention, you're going to have your hands full.  And$} {.map_block turd} {2};
 
+#NOP CybDom Inc.;
+#NOP -- The cyberized guard at the camp gateway keeps you out of the building while he lives.;
+#action {^The guard stands in front of you, blocking your way east.} {.map_block guard} {2};
+
+#NOP Satellite Tracking Station;
+#NOP -- Lieutenant Johnson turns you back at the gate of the base while he lives.;
+#action {^The guard stands resolutely before you.$} {.map_block johnson} {2};
+#NOP -- Leaving the hangar to the north wakes the Apache. You stay in the hangar and have to fight it.;
+#action {^You step back into the hangar and watch in horror as} {.map_block apache} {2};
+#NOP -- The gate shuts again by itself. The map's exits push the button outside and swipe a guard's keycard inside.;
+#action {^The gate is firmly shut!$} {.map_block gate} {2};
+
 #NOP Island of Tapan;
 #NOP -- The Temple guard on the Island of Tapan lets nobody into the temple without a tooth necklace. You stay where you are.;
 #action {^The Temple Guard glances at your neck as if checking for something, then$} {.map_block guard} {2};
 #NOP -- The crocodiles in the Tapan swamp hide in the water and pull you under when you walk in. The move is lost and you stay where you were.;
 #action {^You can't go anywhere!!!$} {.map_block crocodile} {2};
+
+#NOP Marble Plinths;
+#NOP -- The burly guard at the top of the stairwell lets nobody onto the platform without the Queen's favor.;
+#action {^The burly guard refuses to let you pass.$} {.map_block guard} {2};
 
 #NOP Heaven;
 #NOP -- Three ghostly mages guard the portal to Heaven in the Mage Tower. Each one attacks when you try it, and you stay put until all are dead.;
@@ -3303,6 +3430,89 @@
 #action {^Your weight pulls you down through the thin cloud!$} {
     #delay {heaven_fall} {#map goto 21202} {1};
 } {2};
+
+#NOP -- The golden gates to the Garden of Eden need the golden key of the Saint, who stands ten steps away (room 21201).;
+#NOP -- A walk that has no key goes there, kills the Saint, takes the key and then carries on to where it was going.;
+#action {^You don't have the right key!$} {
+    #map get roomvnum heaven_v;
+    #if {$heaven_v == 21187 || $heaven_v == 34327} {
+        .heaven_key;
+    };
+} {2};
+
+#action {^You unlock the gates.$} {
+    #var heaven_key_tried 0;
+} {4};
+
+#alias {.heaven_key} {
+    #var heaven_key_target {};
+    #if {"$swalk[state]" == "walk"} {
+        #var heaven_key_target {$swalk[target]};
+        #var heaven_key_bot {$swalk[botstart]};
+    };
+    .swalk_stop;
+    #delay {heaven_key} {
+        #map goto 21187;
+        #if {"$heaven_key_target" == ""} {
+            #return;
+        };
+        #if {"$heaven_key_tried" == "1"} {
+            #var heaven_key_tried 0;
+            #echo {<faa>Heaven: stopped at the golden gates, the Saint had no key. Kill him when he is back and go again.<088>};
+            #return;
+        };
+        #var heaven_key_tried 1;
+        #var heaven_key_stage 0;
+        #var heaven_key_ticks 0;
+        #echo {<ffa>Heaven: no key for the golden gates, getting it from the Saint first.<088>};
+        .swalk_back 21201;
+        .heaven_key_tick;
+    } {1};
+};
+
+#alias {.heaven_key_tick} {
+    #math heaven_key_ticks {$heaven_key_ticks + 1};
+    #if {$heaven_key_ticks > 60} {
+        #echo {<faa>Heaven: getting the key took too long, stopped.<088>};
+        #return;
+    };
+    #delay {heaven_key} {
+        .heaven_key_tick;
+    } {2};
+    #if {"$swalk[state]" != "idle" || "$incombat" == "1"} {
+        #return;
+    };
+    #if {$heaven_key_stage == 0} {
+        #map get roomvnum heaven_v;
+        #if {$heaven_v != 21201} {
+            #undelay {heaven_key};
+            #return;
+        };
+        #var heaven_key_stage 1;
+        #NOP -- Keep the key as it is looted, or the loot cleanup bags it before the gates.;
+        #class {heaven_key_loot} {kill};
+        #class {heaven_key_loot} {open};
+        #action {^A golden key: Ok.$} {
+            #send {keep golden key};
+        } {1};
+        #class {heaven_key_loot} {close};
+        kill @botKillTarget{saint};
+        #return;
+    };
+    #if {$heaven_key_stage == 1} {
+        #var heaven_key_stage 2;
+        #send {get golden key from corpse};
+        #send {get golden key};
+        #send {keep golden key};
+        #return;
+    };
+    #undelay {heaven_key};
+    #class {heaven_key_loot} {kill};
+    .swalk_back $heaven_key_target;
+    #if {"$heaven_key_bot" != ""} {
+        #var swalk[botstart] {$heaven_key_bot};
+    };
+};
 
 #NOP Dryad Tree;
 #NOP -- The dryad at the bottom of the tree lets nobody climb it while she lives.;
@@ -3353,7 +3563,6 @@
 #action {You try to go back stage, but the actors keep getting in your way.}  {mapUndo};
 #action {^Enforcer says: Where do you think you're going?} {.map_block enforcer} {2};
 #action {The rabbit is blocking the hole}  {mapUndo};
-#action {^The drow prevents you from going that way} {mapUndo};
 #action {^Azrael gives you a small scratch, reminding you of her guard duty$} {mapUndo};
 #action {^The guard blocks your passage.$} {mapUndo};
 #action {^The blue security field repels your attempts to enter the hall.} {mapUndo};

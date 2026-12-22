@@ -1,17 +1,17 @@
 # CowVille
 
-**Chaos**, mob class 7k to 375k
+**Chaos**, mob class 7k to 425k
 
 - **Creator:** Stelari
 - **Align:** Neutral Good Evil
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marble Quest - #62 Scavenger Hunt
 - **Reputation:** Cow Haters Anonymous Cowville
 - **Rooms:** 113
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, ride cow
 - **Getting back:** path, 2n, 3w, vortex
 - **Note:** At least 2 rooms have not been located yet. Evantine the Chef Cow throws small knives that stick in you, they are pulled out by themselves.
-- **Bot mobs:** Private Wallace, Private Denis, Private Benjamin, Rascal the Student Cow, Lily the Teaching Cow, Jasmine the Moo-viegoing Cow, Honeydew the Usherette Cow, Francis the Hippie Cow, Boris the Red Cow, Carnation the Arty Cow, Mosely the Police Cow, Frederick the Ice-Cream Vendor, Julio the Spanish Cow, Herbert the Police Cow, Murdoc the Mad Cow, Angus the Farming Cow, Clover the Receptionist Cow, Tangerine the Calf, Sweetpea the Calf, Harvey the Wondercow, Cowptain Pritchard, Flowerpot the Technical Cow, Roland the Busking Cow, Aristotle the Wise Cow, Marigold the Cheerleading Cow, A shiny new Moo-Cedes, Buttercup the Mother Cow, Tully the Sick Cow, Spiro the Branding Cow, Mooleone, Don Mooleone, Mickey the steak, Johnny the snitchzel, Bobby the fillet, Billy the calf, DJ Moo, Mario the mince
+- **Bot mobs:** Private Wallace, Private Denis, Private Benjamin, Rascal the Student Cow, Lily the Teaching Cow, Jasmine the Moo-viegoing Cow, Honeydew the Usherette Cow, Francis the Hippie Cow, Boris the Red Cow, Carnation the Arty Cow, Mosely the Police Cow, Frederick the Ice-Cream Vendor, Julio the Spanish Cow, Herbert the Police Cow, Murdoc the Mad Cow, Angus the Farming Cow, Clover the Receptionist Cow, Tangerine the Calf, Sweetpea the Calf, Harvey the Wondercow, Cowptain Pritchard, Flowerpot the Technical Cow, Roland the Busking Cow, Aristotle the Wise Cow, Marigold the Cheerleading Cow, A shiny new Moo-Cedes, Buttercup the Mother Cow, Tully the Sick Cow, Spiro the Branding Cow, Mooleone, Don Mooleone, Mickey the steak, Johnny the snitchzel, Bobby the fillet, Billy the calf, DJ Moo, Mario the mince, Biscuit the Altar Calf, Evantine the Chef Cow, Private Marshal, Jerome the Holy Cow, Ferdinand the Minister Cow, Tinkerbell the Calf, Bruce the Drill Sergeant Cow, Horatio the Doctor Cow, Poppy the Praying Cow, Granville the Priestly Cow
 - **Bots:** `cowville`, `cowville-arena`
 
 [All areas](../areas.md)
@@ -24,7 +24,7 @@ One bot round gave 1,680 coins (with 7/7 fleecing) and 65 items, and 200 bonus e
 |---|---|---|---|---|---|
 | casey the newly retrained C.R.A.P. Cow | 10,148,602 | 350 | 350 | 15 | A Black BalaCowva, A Black Pair of HoofGloves, Copper ring |
 | flash the newly retrained C.R.A.P. Cow | 9,620,091 | 141 | 141 | 16 | A Black BalaCowva, A Black Pair of HoofGloves, Helmet |
-| mike the newly retrained C.R.A.P. Cow | 9,191,829 | 12 | 12 | 30 | A Black BalaCowva, A Black Pair of HoofGloves, celestial satchel of balance |
+| mike the newly retrained C.R.A.P. Cow | 9,191,829 | 12 | 12 | 30 | A Black BalaCowva, A Black Pair of HoofGloves |
 | chip the newly retrained C.R.A.P. Cow | 6,928,431 | 448 | 448 | 14 | A Black BalaCowva, A Black Pair of HoofGloves, Gunpowder flask (dark liquid) |
 | butch the newly retrained C.R.A.P. Cow | 6,038,553 | 220 | 220 | 15 | A Black BalaCowva, A Black Pair of HoofGloves, A spiked club |
 | chad the newly retrained C.R.A.P. Cow | 5,891,122 | 441 | 441 | 16 | A Black BalaCowva, A Black Pair of HoofGloves, bag |

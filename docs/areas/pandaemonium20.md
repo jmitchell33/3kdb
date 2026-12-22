@@ -3,14 +3,15 @@
 **Chaos**, mob class 2.3M to 216M
 
 - **Creator:** Revelation
+- **Align:** Evil - 4 (baal, daemon guard, isis, lucifer)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 500 a clear Items - Mulcifer's Hammer, Mask of Isis, Fire Ring, Black Chain, Black Gauntlets, Blood Plate, Daemon plate, Beating heart, Hellhound Claws
 - **Rooms:** 28
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 2e, 2n, dive whirlpool
 - **Getting back:** climb up, u, w, s, 2w, n, e, n, 2w, 3e, vortex
 - **Note:** Lucifer has three lives and heals to full twice. The way out of the sanctum drops you in a random Inner Circle room
-- **Mobs:** A huge demon, Daemon guard, Dagon, Kardaak, A Hellhound, Orus, Black Guard, Lucifer, Peor, Baal, Isis, Thammuz, Rimmon, Mulcifer
-- **Bots:** panda2
+- **Bot mobs:** A huge demon, Daemon guard, Dagon, Kardaak, A Hellhound, Orus, Black Guard, Lucifer, Peor, Baal, Isis, Thammuz, Rimmon, Mulcifer
+- **Bots:** `panda2`
 
 [All areas](../areas.md)
 
@@ -20,7 +21,7 @@ One bot round gave 592 coins (with 7/7 fleecing) and 23 items, and 400 bonus ete
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Lucifer (empowered) (hellfire) | 208,130,528 | 0 | 0 | 362 | Blood Plate {very lightly stained} |
+| Lucifer (empowered) (hellfire) | 208,130,528 | ? | ? | 362 | Blood Plate {very lightly stained} |
 | Baal (hellfire) | 37,255,199 to 37,282,376 | 0 | 0 | 33 | Fire Ring empowered |
 | Thammuz (blood-soaked) | 25,023,567 | 0 | 0 | 20 | Mist Shield empowered, Beating heart empowered |
 | Isis (empowered) | 19,753,077 | 0 | 0 | 25 | Mask of Isis empowered |

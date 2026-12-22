@@ -14,7 +14,7 @@ Area/Rating: Fantasy, Land of the Ice People \[Rastafan\], (aka Icy Blue Portal)
     > Though this ring resembles nearly all other adornment rings, it possesses a unique characteristic. It appears as though the peridot stone in the setting is removeable. The ring is in perfect condition. It has a magical glow about it.\
     > It looks light.
     NOTE: The Gypsy, inside Pinnacle, can identify items for you. Bards can also identify items for you.
-3. `remove stone` - you should now have the peridot marble in your inventory.
+3. `remove peridot stone` - you should now have the peridot marble in your inventory.
 4. To return to Fantasy from the entrance of the dungeon, travel - `4n, portal`
 
 [All marbles](../marbles.md) · [All quests](../../quests.md)

@@ -117,6 +117,28 @@
     };
 };
 
+#NOP -- Another killer's death message, over several lines. The name ends the first line and the killer is on the fourth:;
+#NOP --   Dark tendrils burst from the chest cavity of <name>,;
+#NOP --   laughter envelops the realms. <killer> turns towards the;
+#NOP -- If the killer's line never matches, the note says something.;
+#action {{^Dark tendrils burst from the chest cavity of (\w+),\s*$}} {
+    #var death_tendrils_name {%2};
+    #delay {death_tendrils} {.death_tendrils_end {something}} {2};
+} {4};
+
+#action {{^laughter envelops the realms\. (.+?) turns towards the\s*$}} {
+    #undelay {death_tendrils};
+    .death_tendrils_end {%2};
+} {4};
+
+#alias {.death_tendrils_end} {
+    #var death_tendrils_by {$death_tendrils_name};
+    #var death_tendrils_name {};
+    #if {"$death_tendrils_by" != ""} {
+        .death_note {$death_tendrils_by} {%1};
+    };
+};
+
 #NOP -- Another killer's death message, all on one line:;
 #NOP --   <name> screams as <killer> tears his heart out! (c) Castle Arg;
 #action {{^([A-Z]\w+) screams as (.+?) tears (?:his|her|its) heart out!}} {

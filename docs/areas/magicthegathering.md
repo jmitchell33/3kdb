@@ -1,17 +1,17 @@
 # Magic The Gathering
 
-**Chaos**, mob class 100k to 110k
+**Chaos**, mob class 100k to 679k
 
 - **Creator:** Nanook
 - **Align:** Good - 11 (elf of deep shadow, flying man, hand of justice, llanowar elf, mahamoti djinn, sage looking faerie, ...) Evil - 3 (bog imp, lost soul, nightmare) Neutral - 3 (craw wurm, roc of kher ridge, thicket basilisk)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: a Black Lotus from A Nightmare, a mana vault from A shivan dragon, a richly embroidered vest from A mahamoti djinn, Gauntlets of Might from A force of nature, Zelyon Sword from A northern paladin, A judge's robe from The hand of justice, a suit of white platemail from A white knight, Shortsword from A serra angel
 - **Rooms:** 83
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, 2e, (sit)
 - **Getting back:** (stand up), 6w, n, e, n, 2e, 2w, 3e, vortex
 - **Note:** Sit at the Magic tables to go to The Arena, and stand up in the Arena to come back to the tables. The Arena leads to five lands: plains north (the Cathedral of the Serra), forest northwest (Pendelhaven), island northeast, mountains southwest and swamp southeast. The solemn looking sprites in Pendelhaven turn into Scryb Sprite Guards when attacked. The tunnels east and west of the faerie court are too steep to climb and slide you back down, so you have to fly up them, and your followers mostly stay behind. They lead to a chapel with a faerie maiden, an airy patio with a sage looking faerie (a Faerie Noble, it drops a small wooden key) and a tiny library that key unlocks, which has only a desk. The magicthegathering bot leaves those tunnel rooms out.
-- **Mobs:** A thicket basilisk, A force of nature, A craw wurm, A Llanowar Elf, Elf of Deep Shadow, A white knight, A serra angel, A northern paladin, The hand of justice, A flying man, A ghost ship, A mahamoti djinn, A zephyr falcon, A Bog Wraith, A bog imp, Lost Soul, A Nightmare, A roc of Kher ridge, A shivan dragon, Ball Lightning, A goblin rock sled, A solemn looking sprite, A sage looking faerie
-- **Bots:** mtg
+- **Bot mobs:** A thicket basilisk, A force of nature, A craw wurm, A Llanowar Elf, Elf of Deep Shadow, A white knight, A serra angel, A northern paladin, The hand of justice, A flying man, A ghost ship, A mahamoti djinn, A zephyr falcon, A Bog Wraith, A bog imp, Lost Soul, A Nightmare, A roc of Kher ridge, A shivan dragon, Ball Lightning, A goblin rock sled, A solemn looking sprite, A sage looking faerie, A thoughtful looking faerie maiden
+- **Bots:** `mtg`, `magicthegathering`
 
 [All areas](../areas.md)
 

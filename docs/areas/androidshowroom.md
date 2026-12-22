@@ -6,9 +6,9 @@
 - **Align:** Neutral
 - **Reset:** Natural, mobs will respawn approximately every 30-45 minutes.
 - **Rewards:** Coins - None
-- **Rooms:** 45
 - **Timer:** 6 hours
 - **Scaling:** Yes
+- **Rooms:** 45
 - **Getting there:** enter, 3e, 2s, 2e, 2n, flick switch
 - **Getting back:** leave, 2s, 2w, 2n, 3w, vortex
 - **Note:** Mobs in this area are primarily named after many of the initial Android OS release versions. \*Note: Android mobs do NOT drop corpses in this dungeon and it is said that they must be killed in a specific order to progress.
@@ -35,6 +35,6 @@ One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 | Ice Cream Sandwich | 18,118,877 | 0 | 0 | 19 |  |
 | Lollipop | 18,083,668 | 0 | 0 | 17 |  |
 | Cupcake | 18,048,486 | 0 | 0 | 18 |  |
-| KitKat | 18,048,486 | 0 | 0 | 18 |  |
+| KitKat | 18,048,486 | ? | ? | 18 |  |
 | Jellybean | 9,578,753 | 0 | 0 | 5 |  |
 | Apple fanboy | 1,447,989 | 0 | 0 | 4 | Apple Cape |

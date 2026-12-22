@@ -1,16 +1,18 @@
 # Atlanta
 
-**Science**, mob class 71 to 13k
+**Science**, mob class 71 to 79k
 
 - **Creator:** Cletus
-- **Rewards:** Quest - #1 Marbles Quest - #59 Shadowrun Quest - #62, Scavenger Hunt Coins - about 5,700 a clear Items - A Hollings RX assault rifle, Partial security armour, A fragmentation grenade, An armoured longcoat
-- **Rooms:** 176
+- **Align:** Evil - 1 (cyberpriest)
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Quest - #1 Marbles Quest - #59 Shadowrun Quest - #62, Scavenger Hunt Coins - about 5,700 a clear Items - A Hollings RX assault rifle, Partial security armour, A fragmentation grenade, An armoured longcoat
+- **Reputation:** Pinnacle Tower
+- **Rooms:** 176
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road
 - **Getting back:** n, 12w, 3s, path, w, u, 3w, d, out
 - **Note:** This area is full of terrible drivers that will run you over with their vehicle as soon as you enter the room. No worries through, all of the drivers are relatively small class. Atlanta is also home for the Tower of Cletus (3 rooms), which can only be accessed via the Center of Town when it's activated by a Wizard. The cars hit as soon as you walk in, killing one leaves its driver to kill too. Kills are many but small, a full clear is about 80 kills for 130K and 5,700 coins, with heaps of guns and armour (rifles, grenades, security armour, crowbars). The stairs up in the Green Lightning gang house are behind a steel door. Cowboy the netrunner drops a door remover for it: activate remover at the booth in the sewer (down from the long alley), then remove door, u. The gang leader up there drops a passcard: activate passcard at the booth in the F.T.S! leader's room, then insert passcard, n on sub-level 5 of the parking garage opens a hallway with a patrol drone and a skill-chipped monosword (push button, s to get out). Mixing up the two booths makes the turrets shoot. The bot does all of it by itself. The basement past the hallway turns away a character who has finished the Shadowrun quest. The subway station (board train) leads to the airport when a train is in. Bullet trains stop in the subway under the street (board train, exit at the stop, one every 2 minutes or so). The loop only runs one way: Houston Transportation Center, Atlanta Central Hub, MARTA Northwest and back to Houston. MARTA Northwest, under the airport, can only be reached by train, and the room east of it has the train to Detroit.
-- **Mobs:** A Volkswagon Emperor, A BMW Poleis, Giant Mack Truck, An Aztech Uno, Mitsubishi Nightliner driven by a couple of five-year-olds, Ares Roadster, trying to kill you, Toyota-Chrysler Jackrabbit 2050, driven by your Dean of Students, A 1973 Plymouth Duster, back from the dead, Porsche 944 turbo, A Typical Male Driver, A Typical Female Driver, A Typical Fat Driver, A Typical Teenage Driver, A Rich Bastard Driver, Truck Driver, A common street thug, gang member, gang leader, A sewer rat, Cowboy the netrunner, Bigger Badder Brother Earl, A 4th Reich security guard, A Huge Security Guard, An Atlanta Metro police officer, A homeless man, A homeless woman, A homeless vagrant, A city worker, A five-year-old delinquent, A low-level corporate executive, Bank teller, A newspaper vendor, news reporter, A church usher, An FCCCP Bible-beater, A cyberpriest, A church police, The CyberPope
-- **Bots:** atlanta
+- **Bot mobs:** A Volkswagon Emperor, A BMW Poleis, Giant Mack Truck, An Aztech Uno, Mitsubishi Nightliner driven by a couple of five-year-olds, Ares Roadster, trying to kill you, Toyota-Chrysler Jackrabbit 2050, driven by your Dean of Students, A 1973 Plymouth Duster, back from the dead, Porsche 944 turbo, A Typical Male Driver, A Typical Female Driver, A Typical Fat Driver, A Typical Teenage Driver, A Rich Bastard Driver, Truck Driver, A common street thug, gang member, gang leader, A sewer rat, Cowboy the netrunner, Bigger Badder Brother Earl, A 4th Reich security guard, A Huge Security Guard, An Atlanta Metro police officer, A homeless man, A homeless woman, A homeless vagrant, A city worker, A five-year-old delinquent, A low-level corporate executive, Bank teller, A newspaper vendor, news reporter, A church usher, An FCCCP Bible-beater, A cyberpriest, A church police, The CyberPope, A typical commuter, A patrol drone, A vile scum of a politician
+- **Bots:** `atlanta`
 
 [All areas](../areas.md)
 
@@ -21,9 +23,9 @@ One bot round gave 19,978 coins (with 7/7 fleecing) and 171 items.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | The CyberPope | 55,893 to 78,694 | 0 | 0 | 2 | A taser-charged Papal Jeweled Rod, A pair of Holy Shoes, The Cyber-Pontif Hat, The CyberPope's Holy Robes of Power, The CyberPope's papal ring, A silver, microchip-embedded medallion, CyberPapal Armour Plating |
-| A large Green Lightning gang leader | 50,403 | 0 | 0 | 1 | A passcard, Mirrorshades, An armoured longcoat, A crowbar |
+| A large Green Lightning gang leader | 50,403 | ? | ? | 1 | A passcard, Mirrorshades, An armoured longcoat, A crowbar |
 | Bigger Badder Brother Earl | 26,226 to 28,462 | 909 | 1,005 | 1 | A Hollings RX assault rifle, Partial security armour, Riot shield |
-| A patrol drone | 20,823 | 0 | 0 | 1 |  |
+| A patrol drone | 20,823 | ? | ? | 1 |  |
 | An intimidating Green Lightning Gang Member | 14,926 to 16,961 | 84 | 127 | 0 |  |
 | A grungy Green Lightning Gang Member | 15,338 to 16,714 | 48 | 52 | 0 |  |
 | A large Green Lightning Gang Member | 14,958 to 16,709 | 86 | 132 | 0 |  |

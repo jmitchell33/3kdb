@@ -3,20 +3,21 @@
 **Chaos**, mob class 175 to 470k
 
 - **Creator:** Doh
+- **Align:** Good - 3 (floating hand, ghost of jebediah springfield (arisen), waylon smithers) Evil - 3 (burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #14b), burns laboratories winged monkey (experiment #9a)) Neutral - 4 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), gigantic electric bumblebee (buzzing), radioactive man (superhero))
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl, Mr. Burns' Wallet (about 5k coins), Radioactive Armour, Kevlar Composite Bulletproof Vest, Principal Platemail Bronx model, Willie's Kilt, Marge's Carving Knife, Kearney's Bully Knife, Metal Stinger, Ethereal Cloak, Itchy Mouse-ears hat, KrustyBrand Bible, U238, billy clubs, 20 to 1300 coins a kill
 - **Rooms:** 130
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 2 enter screen
 - **Getting back:** n, enter, stairs, w, enter screen and you'll be dropped off somewhere random inside Chaos
 - **Note:** Reached through the Chaos TV on channel two (go simpsons), the computer in Bart's bedroom leads back out to the TV. Springfield is full of the show's characters. In the power plant, robotic guards, a floating hand, the Ghost of Jebediah Springfield, winged monkeys, an electric bumblebee, Radioactive Man and Smithers each block the way on to Mr. Burns' office. Pushing his button drops you into the reactor core, move grate leads out to the parking lot. At the school, Skinner and the Lunchlady block the way. The gates and doors of Burns Manor need opening, and Mr. Burns' bedroom upstairs is locked. Mr. Burns drops a wallet holding coins, which has to be emptied before anything else can go in a bag.
-- **Mobs:** Winged Monkey, campy film director, crazed kid in the audience, Actor Troy McClure, disgruntled cameraman, floating hand, animated schoolboy, animated schoolgirl, animated Springfield citizen, Electric Bumblebee, half-naked actress, Nuclear Technician, pack of cute puppies, Sanjay, Apu's brother, AApu, Springfield Studios gatepost guard, Robotic Guard, three-eyed squirrel, two-headed dog, Barney Gumble, ACarl, Channel Ocho Bee, Dr. Julius Hibbert, Dr. Nick Riviera, Eddie the Police Officer, Grampa Simpson, Bea Simmons, AJasper, Groundskeeper Willie, bagpipe, Hans Moleman, Homer Simpson, Kearney the Bully, Kent Brockman, Krusty the Clown, ALenny, Lionel Hutz, Lisa Simpson, Lou the Police Officer, Maggie Simpson, Marge Simpson, Martin Prince, Matt Groening, Maude Flanders, McBain, Mindy Simmons, Moe the bartender, Mr. Burns, Mrs. Krabbappel, Ms. Hoover, Ned Flanders, ANelson, Patty Bouvier, Police Chief Wiggum, Principal Skinner, Radioactive Man, Fallout Boy, Ralph Wiggum, Reverend Lovejoy, Rod Flanders, Santa's Little Helper, Selma Bouvier, Sideshow Bob, Sideshow Mel, ASnake, Snowball II, Ghost of Jebediah Springfield, Reactor Core, Todd Flanders, Tracey Ullman, AUter, Waylon Smithers, Lunchlady, Cartoon Roach, Attack Hound, Mutant Dog, Jimbo Jones, Dolph the Bully, Milhouse, Bart Simpson, Bart is, Homer is, Lisa is
-- **Bots:** simpsons
+- **Bot mobs:** Winged Monkey, campy film director, crazed kid in the audience, Actor Troy McClure, disgruntled cameraman, floating hand, animated schoolboy, animated schoolgirl, animated Springfield citizen, Electric Bumblebee, half-naked actress, Nuclear Technician, pack of cute puppies, Sanjay, Apu's brother, AApu, Springfield Studios gatepost guard, Robotic Guard, three-eyed squirrel, two-headed dog, Barney Gumble, ACarl, Channel Ocho Bee, Dr. Julius Hibbert, Dr. Nick Riviera, Eddie the Police Officer, Grampa Simpson, Bea Simmons, AJasper, Groundskeeper Willie, bagpipe, Hans Moleman, Homer Simpson, Kearney the Bully, Kent Brockman, Krusty the Clown, ALenny, Lionel Hutz, Lisa Simpson, Lou the Police Officer, Maggie Simpson, Marge Simpson, Martin Prince, Matt Groening, Maude Flanders, McBain, Mindy Simmons, Moe the bartender, Mr. Burns, Mrs. Krabbappel, Ms. Hoover, Ned Flanders, ANelson, Patty Bouvier, Police Chief Wiggum, Principal Skinner, Radioactive Man, Fallout Boy, Ralph Wiggum, Reverend Lovejoy, Rod Flanders, Santa's Little Helper, Selma Bouvier, Sideshow Bob, Sideshow Mel, ASnake, Snowball II, Ghost of Jebediah Springfield, Reactor Core, Todd Flanders, Tracey Ullman, AUter, Waylon Smithers, Lunchlady, Cartoon Roach, Attack Hound, Mutant Dog, Jimbo Jones, Dolph the Bully, Milhouse, Bart Simpson, Bart is, Homer is, Lisa is
+- **Bots:** `simpsons`
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 60,134 coins (with 7/7 fleecing) and 86 items, and 100 bonus eternal gxp was seen.
+One bot round gave 60,134 coins (with 7/7 fleecing) and 85 items, and 100 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
@@ -25,17 +26,17 @@ One bot round gave 60,134 coins (with 7/7 fleecing) and 86 items, and 100 bonus 
 | The Reactor Core | 150,806 to 152,771 | 0 | 0 | 2 | U238, Radioactive Armour |
 | Waylon Smithers (Protective) | 120,402 to 131,537 | 0 | 0 | 2 |  |
 | Lunchlady Doris (large) | 115,446 to 116,439 | 934 | 1,080 | 1 | A ladle (large) |
-| Waylon Smithers | 68,938 to 69,034 | 24 | 24 | 1 | Amethyst ring |
+| Waylon Smithers | 68,938 to 70,916 | 24 | 24 | 1 | Amethyst ring |
 | Radioactive Man (superhero) | 52,868 to 54,794 | 744 | 744 | 1 | A Lightning Bolt Helmet (shining) |
-| The Ghost of Jebediah Springfield (arisen) | 42,045 to 42,881 | 532 | 532 | 1 | Ethereal Cloak, Blade of the Aether (enchanted) |
+| The Ghost of Jebediah Springfield (arisen) | 41,956 to 42,881 | 532 | 532 | 1 | Ethereal Cloak, Blade of the Aether (enchanted) |
 | Matt Groening (rich) | 33,014 to 33,990 | 720 | 720 | 1 | An authentic Simpsons animation cel |
 | A Gigantic Electric Bumblebee (buzzing) | 30,770 to 31,286 | 276 | 276 | 1 | Metal Stinger (poisonous), A Synthetic Honeycomb |
 | Homer is here being operated on | 28,078 | 0 | 0 | 1 |  |
 | Nelson | 27,948 | 180 | 180 | 1 |  |
 | McBain | 26,850 to 27,462 | 960 | 960 | 1 | A POWERFUL, IMPRESSIVE-looking flamethrower, Commando-class Camouflage Plate Armour, U.S. Military |
+| A floating hand | 24,072 to 25,790 | 0 | 0 | 1 |  |
 | A large attack hound | 24,641 to 25,334 | 0 | 0 | 1 |  |
-| A floating hand | 24,072 to 24,980 | 0 | 0 | 1 |  |
-| A BurnsTech(tm) Deluxe Robotic Guard (100% loyal) | 22,517 to 23,541 | 720 | 720 | 1 |  |
+| A BurnsTech(tm) Deluxe Robotic Guard (100% loyal) | 22,473 to 23,650 | 720 | 720 | 2 |  |
 | Barney Gumble (drunk) | 21,561 to 23,217 | 1,008 | 1,008 | 1 |  |
 | A campy film director | 23,019 to 23,217 | 1,531 | 1,531 | 1 | A campy director's hat, A Union-order megaphone |
 | Dr. Julius Hibbert | 22,782 to 22,923 | 306 | 338 | 0 | A bright red lollipop |
@@ -52,19 +53,19 @@ One bot round gave 60,134 coins (with 7/7 fleecing) and 86 items, and 100 bonus 
 | Homer Simpson | 15,834 to 16,611 | 1,430 | 1,430 | 1 |  |
 | Marge Simpson | 10,614 to 16,495 | 768 | 768 | 1 | Marge's Carving Knife, A purple bead necklace |
 | Groundskeeper Willie | 15,541 to 16,186 | 91 | 163 | 0 | Haggis, Willie's Kilt |
+| A Burns Laboratories Winged Monkey (experiment #11D) | 14,420 to 16,159 | 288 | 288 | 1 | A Monkey's Claw |
 | Police Chief Wiggum | 14,900 to 15,842 | 796 | 796 | 1 | A billy club, Chief Wiggum's Super-Special Police Cap |
 | Moe the bartender | 9,077 to 15,774 | 739 | 739 | 1 |  |
 | A Burns Laboratories Winged Monkey (experiment #14B) | 14,113 to 15,706 | 288 | 288 | 1 | A Monkey's Claw |
 | Snake (ex-con) | 15,676 | 1,742 | 1,742 | 1 | Snakeknife (sharpened) |
 | Bea Simmons | 14,791 to 15,607 | 0 | 0 | 1 |  |
 | Grampa Simpson | 15,424 to 15,491 | 508 | 508 | 2 | A KrustyBrand(tm) Medic-Alert Bracelet |
-| A Burns Laboratories Winged Monkey (experiment #9A) | 15,362 to 15,368 | 288 | 288 | 1 | A Monkey's Claw |
+| A Burns Laboratories Winged Monkey (experiment #9A) | 15,117 to 15,368 | 288 | 288 | 1 | A Monkey's Claw |
 | Actor Troy McClure | 15,174 to 15,345 | 1,478 | 1,620 | 1 | A snazzy powder blue leisure suit |
 | Dr. Nick Riviera | 14,790 to 15,014 | 290 | 326 | 1 | A stethoscope |
-| A Burns Laboratories Winged Monkey (experiment #11D) | 14,420 to 14,826 | 288 | 288 | 1 | A Monkey's Claw |
 | Carl (lazy) | 14,477 | 480 | 480 | 1 |  |
 | Jasper sits in his chair, watching the world go by | 13,880 | 1,576 | 1,576 | 1 |  |
-| A BurnsTech(tm) Robotic Guard (95% loyal) | 9,499 to 13,388 | 48 | 48 | 0 | A sharp metal piece of a robot, A Tome of 'To Serve Man', Volume I |
+| A BurnsTech(tm) Robotic Guard (95% loyal) | 8,446 to 13,388 | 48 | 48 | 0 | A sharp metal piece of a robot, A Tome of 'To Serve Man', Volume I |
 | Mindy Simmons | 11,832 to 12,701 | 672 | 672 | 0 |  |
 | Bart is playing 3K | 11,430 | 480 | 480 | 0 | Halo\_Of\_Truth Quest Info |
 | Homer is still eating dinner from last night | 11,224 | 120 | 120 | 1 | Homer's half-eaten chicken bone |
@@ -72,7 +73,7 @@ One bot round gave 60,134 coins (with 7/7 fleecing) and 86 items, and 100 bonus 
 | Homer is confessing his sins (sinfully delicious) | 10,781 | 960 | 960 | 2 |  |
 | A Springfield Studios gatepost guard | 10,373 to 10,739 | 552 | 552 | 1 | An Itchy Mouse-ears hat, Kevlar Composite Bulletproof Vest |
 | Sideshow Bob (evil) | 10,408 to 10,417 | 1,296 | 1,296 | 1 | A nasty spiked club |
-| Fallout Boy | 9,921 to 10,317 | 840 | 840 | 0 |  |
+| Fallout Boy | 9,692 to 10,317 | 840 | 840 | 1 |  |
 | Bart is reading some comics | 10,290 | 312 | 312 | 0 | A very valuable comic, Tweezers (sterilized) |
 | Channel Ocho Bee | 9,332 to 10,250 | 588 | 588 | 0 | A Bee Outfit |
 | Jimbo Jones (not nice) | 10,244 | 240 | 240 | 0 | Jimbo's dumb purple hat, Sack of Doorknobs |
@@ -113,4 +114,4 @@ One bot round gave 60,134 coins (with 7/7 fleecing) and 86 items, and 100 bonus 
 | Todd Flanders (good) | 2,539 to 2,746 | 187 | 187 | 0 | A KrustyBrand(tm) Bible |
 | A three-eyed squirrel | 401 to 824 | 0 | 0 | 0 |  |
 | A very angry puppy | 355 | 0 | 0 | 0 |  |
-| Mr. Burns | 183 | 67 | 79 | 0 | Mr. Burns' Wallet (nicely filled), celestial satchel of balance |
+| Mr. Burns | 183 | 67 | 79 | 0 | Mr. Burns' Wallet (nicely filled) |

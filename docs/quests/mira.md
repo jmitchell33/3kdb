@@ -151,7 +151,7 @@ Summary: To acquire ingredients for a potion, get bit by a snake to cross the ri
         eternal summons to bring you back to town. At this point, travel `n, 2w, s, 3w, portal, 15e, leave, 6e, 5n, enter, e`
     > Nyette says: You have brought us the flower of Arya! Good Sorceress Mira can be saved! Thank you brave adventurer!\
     > Nyette takes the flower from you and goes to the bedside. Gently she raises Mira's head towards the petals so she may smell the aroma\
-    > The good people of Fantasy rejoice as the brave bard Locrian saves sorceress Mira's life!\
+    > The good people of Fantasy rejoice as the brave bard Byron saves sorceress Mira's life!\
     > After a few moments Mira's eyes flutter open and her eyes meet Gerrik's.\
     > Realization appears in Mira's eyes and the couple embraces lovingly.\
     > Mira and Gerrik turn to face you.\

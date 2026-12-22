@@ -96,6 +96,16 @@
             #var idPower {AC $idCur[total]};
         };
     };
+    #NOP -- A bag's number is how many daggers fit, a question mark when nobody has counted.;
+    #elseif {"$idCur[type]" == "bag"} {
+        #var idPower {?};
+        #regex {$idCur[note]} {^Holds {[0-9]+( - [0-9]+)?} daggers} {
+            #var idPower {&1};
+        };
+        #regex {$idCur[note]} {Holds 20 - 30 daggers} {
+            #var idPower {20-30};
+        };
+    };
 } {2};
 
 #NOP -- .id_show <key>: the full card for one item.;
@@ -133,6 +143,75 @@
     };
     #else {
         #var idWhere {$idCur[slot]};
+    };
+} {2};
+
+#NOP -- The Rod of Lordly Might changes its name with its damage type. Each of these is the same weapon, not one of its own.;
+#var idRodForm {
+    {dragonblade} {{name}{DragonBlade}{kind}{sword}{dmg}{fire}{rune}{dragon}}
+    {holyscythe} {{name}{HolyScythe}{kind}{polearm}{dmg}{edged}{rune}{reaper}}
+    {glacialaxe} {{name}{GlacialAxe}{kind}{axe}{dmg}{ice}{rune}{frost}}
+    {acidslinger} {{name}{AcidSlinger}{kind}{gun}{dmg}{acid}{rune}{arachne}}
+    {psimace} {{name}{PsiMace}{kind}{mace}{dmg}{mind}{rune}{crown}}
+    {solarflail} {{name}{SolarFlail}{kind}{flail}{dmg}{energy}{rune}{comet}}
+    {venomclaw} {{name}{VenomClaw}{kind}{dagger}{dmg}{poison}{rune}{viper}}
+    {photonsphere} {{name}{PhotonSphere}{kind}{exotic}{dmg}{radiation}{rune}{aurora}}
+    {arclance} {{name}{ArcLance}{kind}{lance}{dmg}{electric}{rune}{lightning}}
+};
+
+#NOP -- .id_rod_rows <key>: the rows that tie the Rod of Lordly Might and its forms together.;
+#alias {.id_rod_rows} {
+    #if {&{idRodForm[%1]}} {
+        .id_row {form of} {Rod of Lordly Might, the same weapon under another name};
+        .id_row {damage} {$idRodForm[%1][dmg]};
+        .id_row {kind} {$idRodForm[%1][kind]};
+        .id_row {how} {touch $idRodForm[%1][rune] rune, or rolm $idRodForm[%1][dmg]};
+    };
+    #elseif {"%1" == "rodoflordlymight"} {
+        #var idRodText {};
+        #foreach {*idRodForm[]} {idR} {
+            #if {"$idRodText" != ""} {
+                #var idRodText {$idRodText, };
+            };
+            #var idRodText {$idRodText$idRodForm[$idR][name] ($idRodForm[$idR][dmg])};
+        };
+        .id_row {forms} {$idRodText};
+    };
+} {2};
+
+#NOP -- .id_source <key>: idSrcKey, idSrcArea, idSrcMob and idSrcGo from common/eq/item_sources.tin, empty when it isn't there.;
+#alias {.id_source} {
+    #var idSrcKey {};
+    #var idSrcArea {};
+    #var idSrcMob {};
+    #var idSrcGo {};
+    #if {!&{idSource_%1}} {
+        #return;
+    };
+    #regex {${idSource_%1}} {^{[a-z0-9]+}~{[^~]*}~{.*}$} {
+        #var idSrcKey {&1};
+        #var idSrcMob {&2};
+        #var idSrcGo {&3};
+    };
+    .ad_get {$idSrcKey};
+    #var idSrcArea {$adCur[name]};
+} {2};
+
+#NOP -- .id_source_rows <key>: the area and mob rows of a card, for an item whose list row has none.;
+#alias {.id_source_rows} {
+    .id_source {%1};
+    #if {"$idCur[area]" == ""} {
+        .id_row {area} {$idSrcArea};
+    };
+    #if {"$idCur[mob]" == ""} {
+        .id_row {mob} {$idSrcMob};
+    };
+    #if {&{idRandomKind_%1}} {
+        #if {"${idRandomKind_%1}" == "misc"} {
+            .id_row {random drop} {yes, its real name only shows once it is identified};
+        } {
+            .id_row {random drop} {yes, it shows as a plain ${idRandomKind_%1} until it is identified};
+        };
     };
 } {2};
 
@@ -200,9 +279,11 @@
     .id_row {bind} {$idCur[bind]};
     .id_row {area} {$idCur[area]};
     .id_row {mob} {$idCur[mob]};
+    .id_source_rows {%1};
     #NOP -- The list's Class column is the class of the mob that drops it.;
     .id_row {mob class} {$idCur[mclass]};
     .id_row {note} {$idCur[note]};
+    .id_rod_rows {%1};
     #NOP -- What examine said in game and where it dropped, from common/eq/item_data_game.tin.;
     .ix_key {$idCur[name]};
     .id_learned {$ixKey};
@@ -222,6 +303,14 @@
         #var idAreaName {&2};
     };
     #NOP -- The list doesn't say, so the area it was first seen dropping in is used (common/eq/item_data_game.tin).;
+    #if {"$idAreaName" == "" && "$idSrcArea" != ""} {
+        #var idAreaName {$idSrcArea};
+        #var idCur[akey] {$idSrcKey};
+    };
+    #if {"$idAreaName" == "" && &{idRandomKind_$ixKey}} {
+        .id_row {get there} {no area of its own, idata random shows where unidentified items drop most};
+        #return;
+    };
     #if {"$idAreaName" == "" && &{idSeen_$ixKey}} {
         #var idS ${idSeen_$ixKey};
         #regex {$idS[from][1]} {{ in (.+?)(?: \(room.*)?$}} {
@@ -245,6 +334,9 @@
     #list speedruns_name find {$adKey} idGoIdx;
     #if {$idGoIdx} {
         #var idGo {go $adKey};
+    };
+    #if {"$idSrcGo" != ""} {
+        #var idGo {go $idSrcGo};
     };
     .ad_get {$adKey};
     #if {"$idGo" != ""} {
@@ -276,6 +368,9 @@
         #var idS ${idSeen_%1};
         #var idLName {$idS[name]};
     };
+    #elseif {&{idRodForm[%1]}} {
+        #var idLName {$idRodForm[%1][name]};
+    };
     #else {
         #echo {<faa>  idata: nothing learned about that one yet, only that it drops.<088>};
         #return;
@@ -283,7 +378,14 @@
     .id_rule;
     #echo {  <ffa>$idLName<088>};
     .id_rule;
+    .id_rod_rows {%1};
     .id_learned {%1};
+    #unvar idCur;
+    #var idCur[akey] {};
+    .id_source_rows {%1};
+    #NOP -- An item the list doesn't have gets its way there from the area it was looted in.;
+    #var ixKey {%1};
+    .id_area_link {};
     .id_rule;
 } {2};
 
@@ -302,6 +404,7 @@
     .id_foot_row {idata bags} {one kind: weapons, armour, bags or lights};
     .id_foot_row {idata kills 100k} {what drops from mobs of 100k class and up, biggest first};
     .id_foot_row {idata kills halo} {what drops in one area, or from one mob};
+    .id_foot_row {idata random} {identified items that are random drops. Add a kind, like random swords};
     .id_foot_row {idata help} {every way to search};
 } {2};
 
@@ -344,7 +447,7 @@
                 #elseif {"$idKWant" != ""} {
                     .id_lower {$idKMob $adCur[name] $idKArea};
                     #var idOk 0;
-                    #regex {$idLow} {\Q$idKWant\E} {#var idOk 1};
+                    #regex {$idLow} {$idKWant} {#var idOk 1};
                     #if {!$idOk} {
                         #continue;
                     };
@@ -435,7 +538,8 @@
             #if {"$idTypePick" != "" && "$idCur[type]" != "$idTypePick"} {
                 #continue;
             };
-            .id_lower {$idCur[name] $idCur[area] $idCur[mob] $idCur[note]};
+            .id_source {$idK};
+            .id_lower {$idCur[name] $idCur[area] $idCur[mob] $idCur[note] $idSrcArea $idSrcMob};
             #var idOk 1;
             #foreach {$idWantList[%*]} {idW} {
                 #if {"$idW" != ""} {
@@ -455,7 +559,7 @@
     #NOP -- An item learned in game but not on the list still has a card.;
     #if {&idHits[] == 0} {
         .ix_key {%1};
-        #if {&{idSame_$ixKey} || &{idGame_$ixKey} || &{idSeen_$ixKey}} {
+        #if {&{idSame_$ixKey} || &{idGame_$ixKey} || &{idSeen_$ixKey} || &{idRodForm[$ixKey]}} {
             .id_card {$ixKey} {%1};
             #return;
         };
@@ -463,7 +567,11 @@
         #return;
     };
     .id_rule_wide;
-    #format {idOut} {  <ccf>%-4s %-44s %-11s %+7s  %s<088>} {No.} {Item} {Slot} {WC/AC} {Area};
+    #var idPowHead {WC/AC};
+    #if {"$idTypePick" == "bag"} {
+        #var idPowHead {Daggers};
+    };
+    #format {idOut} {  <ccf>%-4s %-44s %-11s %+7s  %s<088>} {No.} {Item} {Slot} {$idPowHead} {Area};
     #echo {$idOut};
     .id_rule_wide;
     #var idShown 0;
@@ -473,6 +581,10 @@
         #var idK {$idHits[$idI]};
         .id_get {$idK};
         .id_power;
+        #if {"$idCur[area]" == ""} {
+            .id_source {$idK};
+            #var idCur[area] {$idSrcArea};
+        };
         #format {idOut} {  <fff>%-4s<cff>%-44.44s <eaf>%-11.11s <fff>%+7s  <ccc>%-.29s<088>} {$idShown} {$idCur[name]} {$idCur[slot]} {$idPower} {$idCur[area]};
         #echo {$idOut};
     };
@@ -531,6 +643,81 @@
     .id_show {$idPick};
 } {2};
 
+#NOP -- .id_random <kind or words>: the identified items that are random drops. Nothing after it lists them all.;
+#alias {.id_random} {
+    #var idAllMode 0;
+    #var idHits {};
+    .id_lower {%1};
+    #var idAsk {$idLow};
+    #replace {idAsk} { } {;};
+    #list idAskList create {$idAsk};
+    #var idKindPick {};
+    #var idWant {};
+    #foreach {$idAskList[%*]} {idW} {
+        #var idSingle {$idW};
+        #regex {$idW} {{^(.+[^s])s$}} {
+            #var idSingle {&2};
+        };
+        #if {"$idKindPick" == "" && &{idRandom_$idW}} {
+            #var idKindPick {$idW};
+        };
+        #elseif {"$idKindPick" == "" && &{idRandom_$idSingle}} {
+            #var idKindPick {$idSingle};
+        };
+        #else {
+            #var idWant {$idWant;$idW};
+        };
+    };
+    #list idWantList create {$idWant};
+    #foreach {$idRandomKinds} {idS} {
+        #if {"$idKindPick" != "" && "$idS" != "$idKindPick"} {
+            #continue;
+        };
+        #foreach {${idRandom_$idS}} {idK} {
+            #if {!&{idGame_$idK}} {
+                #continue;
+            };
+            #var idG ${idGame_$idK};
+            .id_lower {$idG[name]};
+            #var idOk 1;
+            #foreach {$idWantList[%*]} {idW} {
+                #if {"$idW" != ""} {
+                    #regex {$idLow} {$idW} {#nop} {#var idOk 0};
+                };
+            };
+            #if {!$idOk} {
+                #continue;
+            };
+            #list idHits add {$idK};
+            #if {&idHits[] == 1} {
+                .id_rule_wide;
+                #format {idOut} {  <ccf>%-4s %-50s %-9s %+5s  %s<088>} {No.} {Item} {Kind} {Level} {WC in game};
+                #echo {$idOut};
+                .id_rule_wide;
+            };
+            .ad_fit {$idG[name]} {50};
+            #format {idOut} {  <fff>%-4s<cff>%-50s <eaf>%-9s <fff>%+5s  <ccc>%s<088>} {&idHits[]} {$adFit} {$idS} {$idG[level]} {$idG[wc]};
+            #echo {$idOut};
+        };
+    };
+    #if {&idHits[] == 0} {
+        #var idSlotText {$idRandomKinds};
+        #replace {idSlotText} {;} {, };
+        #echo {<faa>  idata: no random drop fits %1. Use one of these kinds, words from the name, or both, like idata random ring fire:<088>};
+        .id_row {} {$idSlotText};
+        #return;
+    };
+    .id_rule_wide;
+    #echo {<ccf>  &idHits[] random drops. Each showed as a plain sword, ring or other kind until it was identified.<088>};
+    #foreach {$idRandomAreas} {idW} {
+        #regex {$idW} {^{[a-z0-9]+}~{[0-9]+}$} {
+            .ad_get {&1};
+            #echo {<ccf>  Unidentified items drop most in <eaf>$adCur[name]<ccf>, <fff>&2<ccf> counted so far (adata &1).<088>};
+        };
+    };
+    .id_foot;
+} {2};
+
 #alias {.id_help} {
     .id_rule;
     #echo {<ffa>  idata<088> <ccc>- gear from 3kdb's item data (weapons, armour, bags, light sources)<088>};
@@ -547,6 +734,8 @@
     #echo {<ccf>  idata <slot> <word> a slot and a word (idata ring cha, idata katana vago)<088>};
     #echo {<ccf>  idata kills <class> what drops from mobs that size and up (idata kills 100k, kills 50k-120k)<088>};
     #echo {<ccf>  idata kills <name>  what drops in an area or from a mob (idata kills halo)<088>};
+    #echo {<ccf>  idata random        identified items that are random drops, and where those drop most<088>};
+    #echo {<ccf>  idata random <kind> one kind, and words work too (idata random swords, idata random ring +2)<088>};
     #echo {<ccf>  idata <number>      the card for that row of the last list<088>};
     #echo {<ccf>  The card shows resists or damage by type, value, binding, the area and mob, and how to get there.<088>};
 } {2};
@@ -564,6 +753,12 @@
         #var idKAsk {%0};
         #replace {idKAsk} {{^kills *}} {};
         .id_kills {$idKAsk};
+        #return;
+    };
+    #if {"%0" == "random" || "%0" == "random %*"} {
+        #var idKAsk {%0};
+        #replace {idKAsk} {{^random *}} {};
+        .id_random {$idKAsk};
         #return;
     };
     #NOP -- After the whole list, a number is found by counting through the slots again.;

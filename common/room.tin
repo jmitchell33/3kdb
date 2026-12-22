@@ -29,6 +29,8 @@
     #list room[order] clear;
     #unvar room[name];
     #var room[updated] 0;
+    #NOP -- Counted up by corpse_trig (common/corpsetrig.tin), what died here since the room was last shown;
+    #var room[kills] 0;
     #var room_coins 0;
     #var room_tome 0;
     #var first_in_room 1;
@@ -569,13 +571,17 @@
                 #var tickler_mobhp 100;
                 #regex {%1} {[%d%]} {#var tickler_mobhp &1};
                 #var tickler_low 0;
-                #NOP -- A slain mob's ghost (Ghost of <name>) can't be fought, so it never matches a bot mob;
+                #NOP -- A slain mob's ghost (Ghost of <name>) can't be fought, so it only matches a bot mob that is listed as Ghost of itself;
                 #var bot_ghost 0;
-                #regex {%1} {^Ghost of } {#var bot_ghost 1};
+                #regex {%1} {^Ghost of } {#var bot_ghost 2};
                 #NOP -- Another mage's golem shows as Name (clay Golem). It is never a bot mob, even in an area full of golems;
                 #regex {%1} {(%w Golem)} {#var bot_ghost 1};
                 #foreach $bot[mobs][%*] botmob {
-                    #if {!$bot[foundmob] && !$tickler_low && !$bot_ghost} {
+                    #var bot_ghost_ok 0;
+                    #if {"$bot_ghost" == "0" || ("$bot_ghost" == "2" && "$botmob[long]" == "Ghost of %*")} {
+                        #var bot_ghost_ok 1;
+                    };
+                    #if {!$bot[foundmob] && !$tickler_low && $bot_ghost_ok} {
                         #regexp {$mob[long]} {%i$botmob[long]} {
                             checkStrategy {tickler} {.ticklerRoomCheck};
                             #if {$tickler_low} {

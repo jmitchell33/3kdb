@@ -1,12 +1,12 @@
 # The City of Westersea
 
-**Fantasy**, mob class 34 to 55k
+**Fantasy**, mob class 34 to 29.4M
 
 - **Creator:** Ink
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins, XP and reputation from missions. Notable items: a sticky cocoon (armour), arachnid husk (shield).
 - **Reputation:** YES — The City of Westersea. Required to progress the main line.
 - **Rooms:** 68+
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 5n, 15w, nw, w, nw, w, sw, s, clear log, nw, n, nw, clear path, 2w, sw, 2w, sw, 9w
 - **Getting back:** 9e, ne, 2e, ne, 2e, se, s, se, n, ne, e, se, e, se, 15e, 5s, enter, 12s, portal
 - **Note:** Westersea is a walled city built around a hub of small missions rather than one long quest chain. Talk to Tinny, the guard standing at the area entrance, and 'say missions' — he hands you an old book.

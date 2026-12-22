@@ -1,11 +1,11 @@
 # Aunt May's Cottage
 
-**Fantasy**, mob class 373 to 4k
+**Fantasy**, mob class 373 to 8k
 
 - **Creator:** Casso
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #36 Macabre Collector Coins - none Items - fairy wings, a handful of fairy dust
 - **Rooms:** 28
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 5w, 8n, enter
 - **Getting back:** leave, 3n, 4w, portal
 - **Note:** Six fairies live in the gardens. Cheat in the maze room leads to a hidden spot, maze and crawl lead back. Aunt May in the parlour gives the Macabre Collector quest.

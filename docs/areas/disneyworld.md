@@ -3,14 +3,14 @@
 **Chaos**, mob class 92 to 27k
 
 - **Creator:** Glorfindel
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 2,358 from 22 kills (5/5 fleecing) Items - A ticket (Tourist)
 - **Rooms:** 44
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 5s, sideways
 - **Getting back:** d, out2, w
 - **Note:** Go up the ramp to the monorail station and board when a monorail pulls in. The monorail loops from the station to the Magic Kingdom, then Epcot, then back to the station (rides in rides.tin). At the Magic Kingdom ticket counter, deposit 100 coins in slot for a ticket, which you need to pass the turnstile. Tourists, pirates, a swedish chef, a german baker, a swiss skier, Goofy, Mickey and Minnie Mouse wander the park. In the haunted mansion a ghoul attacks in the picture gallery, then the wall opens to the banquet hall, where pull rope drops you back in Fantasyland.
-- **Mobs:** tourist, pirate, german baker, swedish chef, swiss skier, Goofy, Mickey Mouse, Minnie Mouse, english beefeater, norwegian farmer, french dancer
-- **Bots:** disneyworld
+- **Bot mobs:** tourist, pirate, german baker, swedish chef, swiss skier, Goofy, Mickey Mouse, Minnie Mouse, english beefeater, norwegian farmer, french dancer, ghoul, eating ghost, dancing ghost, sad ghost, crying ghost, happy ghost
+- **Bots:** `disneyworld`
 
 [All areas](../areas.md)
 

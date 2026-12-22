@@ -23,7 +23,8 @@
 # Everything goes in vars/dblog_data/, and the last file written is done_<job>.tsv, so
 # dblog.tin reads finished files only:
 #
-#   commits.tsv       sha, date, author, subject, body, files (one change per line, newest first)
+#   commits.tsv       sha, date, author, subject, three unused columns, the words of the body,
+#                     files (one change per line, newest first)
 #   head_<job>.tsv    the commits this checkout has, when it's a git clone (new and list)
 #   diff_<job>.tsv    the files that differ from GitHub's, when it isn't a git clone (new)
 #   match_<job>.tsv   part and sha for each change to a matching file (file)
@@ -51,6 +52,10 @@ API="https://api.github.com/repos/$REPO_PATH"
 FEED="https://github.com/$REPO_PATH/commits/master.atom"
 TARBALL="https://github.com/$REPO_PATH/archive/refs/heads/master.tar.gz"
 PAGES="1 2 3"
+COMMIT_COLUMNS='sha\tdate\tauthor\tsubject\t-\t-\t-\tbody\tfiles\n'
+BODY_MAX=12000
+FILES_MAX=15000
+LINE_MAX=4000
 FILE_TOP=20
 FILE_FETCHES=10
 SOURCE="github"
@@ -636,9 +641,13 @@ missing_files() {
 
 # commits.tsv: the history with each change's files joined on, as a|b|c, or ? when not known.
 # chars/, vars/ and logs/ don't count, and a change that only touched those is left out.
+# tt++ 2.02.61 has 50000 bytes for the SCAN TSV LINE event with a row's columns filled in, and a
+# longer one overwrites its memory (unmatched brace errors, or a crash). So the body, which is
+# only searched here, is kept as its different words in small letters, and the body and files
+# have a top size. They are columns 8 and 9 because the event uses columns 1 to 7 several times.
 build_commits() {
     {
-        printf 'sha\tdate\tauthor\tsubject\tbody\tfiles\n'
+        printf "$COMMIT_COLUMNS"
         cut -f 1 "$HISTORY" | while read -r sha; do
             if [ -f "$DATA/files/$sha" ]; then
                 printf '%s\t' "$sha"
@@ -646,7 +655,14 @@ build_commits() {
                 printf '\n'
             fi
         done > "$DATA/known_$JOB.tsv"
-        awk -F '\t' -v known_file="$DATA/known_$JOB.tsv" '
+        awk -F '\t' -v known_file="$DATA/known_$JOB.tsv" -v body_max="$BODY_MAX" \
+            -v files_max="$FILES_MAX" '
+        function add_word(list, word, sep, max) {
+            if (length(list) + length(word) + 1 > max) {
+                return list
+            }
+            return list (list == "" ? "" : sep) word
+        }
         FILENAME == known_file {
             n = split($2, all, "|")
             list = ""
@@ -657,7 +673,7 @@ build_commits() {
                 }
                 seen++
                 if (all[k] !~ /^(chars|vars|logs)\//) {
-                    list = list (list == "" ? "" : "|") all[k]
+                    list = add_word(list, all[k], "|", files_max)
                 }
             }
             files[$1] = list
@@ -671,10 +687,17 @@ build_commits() {
             body = $5
             gsub(/\{[0-9]+\}/, " ", body)
             gsub(/[{}]/, " ", body)
-            gsub(/  +/, " ", body)
-            sub(/^ /, "", body)
-            sub(/ $/, "", body)
-            print $1 "\t" $2 "\t" $3 "\t" $4 "\t" body "\t" (($1 in known) ? files[$1] : "?")
+            n = split(tolower(body), all, " ")
+            body = ""
+            split("", used)
+            for (k = 1; k <= n; k++) {
+                if (!(all[k] in used)) {
+                    used[all[k]] = 1
+                    body = add_word(body, all[k], " ", body_max)
+                }
+            }
+            print $1 "\t" $2 "\t" $3 "\t" $4 "\t-\t-\t-\t" body "\t" \
+                (($1 in known) ? files[$1] : "?")
         }' "$DATA/known_$JOB.tsv" "$HISTORY"
     } > "$DATA/commits_$JOB.part"
     rm -f "$DATA/known_$JOB.tsv"
@@ -686,11 +709,11 @@ write_show() {
     hex=$(printf '%s' "$1" | tr -cd '0-9a-fA-F' | tr 'A-F' 'a-f')
     {
         printf 'kind\ttext\n'
-        [ "${#hex}" -ge 4 ] && awk -F '\t' -v hex="$hex" '
+        [ "${#hex}" -ge 4 ] && awk -F '\t' -v hex="$hex" -v line_max="$LINE_MAX" '
         FNR > 1 && index($1, hex) == 1 {
             print "sha\t" $1
             sha = $1
-            files = $6
+            files = $9
             exit
         }
         END {
@@ -706,7 +729,20 @@ write_show() {
                 while (match(body, /^\{[0-9]+\}\{[^}]*\}/)) {
                     part = substr(body, 1, RLENGTH)
                     sub(/^\{[0-9]+\}\{/, "", part)
-                    print "body\t" substr(part, 1, length(part) - 1)
+                    part = substr(part, 1, length(part) - 1)
+                    # A very long line goes out in pieces, for the same limit as commits.tsv
+                    while (length(part) > line_max) {
+                        for (k = line_max; k > 1 && substr(part, k, 1) != " "; k--) {
+                        }
+                        if (k == 1) {
+                            k = line_max
+                        }
+                        piece = substr(part, 1, k)
+                        sub(/ $/, "", piece)
+                        print "body\t" piece
+                        part = substr(part, k + 1)
+                    }
+                    print "body\t" part
                     body = substr(body, RLENGTH + 1)
                 }
                 break
@@ -872,7 +908,7 @@ if [ "$SOURCE" = "local" ]; then
     HISTORY="$DATA/local.tsv"
 fi
 if [ "$SOURCE" = "none" ]; then
-    printf 'sha\tdate\tauthor\tsubject\tbody\tfiles\n' > "$DATA/commits.tsv"
+    printf "$COMMIT_COLUMNS" > "$DATA/commits.tsv"
     finish
 fi
 

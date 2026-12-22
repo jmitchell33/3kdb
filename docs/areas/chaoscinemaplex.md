@@ -3,14 +3,15 @@
 **Chaos**, mob class 951 to 44k
 
 - **Creator:** Mos
+- **Align:** Good - 30 (the victims, strippers, school girl, orderly, Spencer and the shredded wizard) Evil - 15 (Freddy Krueger and his Freds, Jason Voorhees, Michael Meyers, Leatherface, Chucky, Cujo, Dolen, a janitor, a hanging victim) Neutral - 2 (Jaws, the blob)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: A surgical mask from Dr. Fred, MD, A wet towel (enchanted) from A video image of Freddy
 - **Rooms:** 104
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, s
 - **Getting back:** n, 2w, 2n, 3w, vortex
 - **Note:** Buy a ticket at the booth (buy 5, 75 coins), the ushers on the 2nd floor want it. The lobby map lists Pulp Fiction (north), Anchorman (west) and Hotel Transylvania (east), each its own area, plus two theatres upstairs. North upstairs is Terror in the Aisles (watch): any move there can drop you into another movie (the small clearing, Leatherface, Chucky, Cujo, sleep in the small house leads to Freddy Krueger, touch pipe back), so it has no bot. South upstairs is Nightmare on Elm Street: watch, then dream. Elm Street wraps around, enter mirror in Nancy's Room, Freddy blocks the dead end of the boiler rooms and an orderly blocks the padded cell door until they die, wakeup in the Hat Room leads out. The chaoscinemaplex bot does Elm Street from the deep sleep room and comes back to it.
-- **Mobs:** A decolorized comic book victim, A drowning victim, A Female Stripper, A Hack-n-Slash Victim, A Hanging Victim, A janitor, A little girl, jumping rope, A Male Stripper, A naked high school girl, An innocent victim, A Non-Human Stripper, An orderly, Another hack and slash victim, Another slasher victim, A pool of blood, A severe burn victim, A Shredded Wizard, A spiked victim, A victim of a hit and run, A victim of a roach motel, A victim of a serious headache, Chucky, the doll from hell, Cujo, Dolen, Freddy, Freddy Krueger, Freddy's Glove, Jason Voorhees, Jaws, the deadly shark, Leatherface, Michael Meyers, Motorcycle Fred, Nurse Fred, Spencer, The blob, The victim of a brutal slashing, The victim of an eating disorder, The victim of a severe drug overdose, The victim of deflation, TV Fred, Dr. Fred, MD
-- **Bots:** chaoscinemaplex
+- **Bot mobs:** A decolorized comic book victim, A drowning victim, A Female Stripper, A Hack-n-Slash Victim, A Hanging Victim, A janitor, A little girl, jumping rope, A Male Stripper, A naked high school girl, An innocent victim, A Non-Human Stripper, An orderly, Another hack and slash victim, Another slasher victim, A pool of blood, A severe burn victim, A Shredded Wizard, A spiked victim, A victim of a hit and run, A victim of a roach motel, A victim of a serious headache, Chucky, the doll from hell, Cujo, Dolen, Freddy, Freddy Krueger, Freddy's Glove, Jason Voorhees, Jaws, the deadly shark, Leatherface, Michael Meyers, Motorcycle Fred, Nurse Fred, Spencer, The blob, The victim of a brutal slashing, The victim of an eating disorder, The victim of a severe drug overdose, The victim of deflation, TV Fred, Dr. Fred, MD
+- **Bots:** `chaoscinemaplex`
 
 [All areas](../areas.md)
 
@@ -36,7 +37,7 @@ One bot round gave 6,851 coins (with 7/7 fleecing) and 45 items.
 | Freddy's Glove | 3,352 | 0 | 0 | 0 |  |
 | Dolen | 2,841 | 0 | 0 | 0 | An Empty Gas Can |
 | A Male Stripper | 2,535 to 2,642 | 420 | 427 | 0 | A G-String |
-| A worm with Freddy's head | 2,534 | 0 | 0 | 0 |  |
+| A worm with Freddy's head | 2,534 | ? | ? | 0 |  |
 | A severe burn victim | 2,224 | 0 | 0 | 0 |  |
 | A victim of a hit and run | 1,905 | 0 | 0 | 0 | The hubcap of a '57 Chevy, A tire iron |
 | A puppet that looks like Freddy | 1,871 | 0 | 0 | 0 |  |
@@ -53,7 +54,7 @@ One bot round gave 6,851 coins (with 7/7 fleecing) and 45 items.
 | A decolorized comic book victim | 1,226 | 0 | 0 | 0 | A heavy longcoat, A huge fragging gun (broken) |
 | The victim of a brutal slashing | 733 | 0 | 0 | 0 |  |
 | Another hack and slash victim | 417 | 0 | 0 | 0 |  |
-| A Hanging Victim | 416 | 0 | 0 | 0 | A hangman's noose, A switchblade |
+| A Hanging Victim | 416 | ? | ? | 0 | A hangman's noose, A switchblade |
 | A victim of a roach motel | 402 | 0 | 0 | 0 | A Good-Sized Barbell |
 | The victim of a severe drug overdose | 339 | 0 | 0 | 0 | A tall mohawk, A switchblade |
 | A naked high school girl | 300 | 0 | 0 | 0 |  |
@@ -68,6 +69,6 @@ One bot round gave 6,851 coins (with 7/7 fleecing) and 45 items.
 | A Shredded Wizard | 92 | 0 | 0 | 0 | A Wizardmaster's Robe |
 | Spencer | 92 | 0 | 0 | 0 | A joint (burnt out, BUMMER) |
 | The victim of an eating disorder | 80 | 0 | 0 | 0 |  |
-| Freddy | 80 | 0 | 0 | 12 | A glove with razor fingers, A dirty red and green sweater |
+| Freddy | 80 | ? | ? | 12 | A glove with razor fingers, A dirty red and green sweater |
 | A little girl, jumping rope | 67 | 0 | 0 | 0 | Jump rope |
 | A chain | 50 | 0 | 0 | 0 | A chain link |

@@ -3,14 +3,14 @@
 **Science**, mob class 92 to 46k
 
 - **Creator:** Chrome
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Coins - about 5,000 a clear Items - A vial of dark red fluid
 - **Rooms:** 21
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 27n, 2w, enter
 - **Getting back:** leave, 2e, 27s, u, 4s, d, out
 - **Note:** DMR and rager gang members fight over the factory, and a gang member shoves you back until killed. The rager leader hides in the mixing tank (enter hole on the production floor, glance to see the room) and drops the Level Alpha entry card. It opens the door at the top of the stairs (insert card, then e at once, since it shuts again within seconds) to the administrative floor, where the DMR leader sits in the president's office and drops the Level Beta entry card. That one opens the door at the bottom of the stairs to the R&D lab with the DMR scientist. Going back out needs no card.
-- **Mobs:** A DMR member, A rager member, A quick rager member, A tough rager member, A huge rager member
-- **Bots:** solchem
+- **Bot mobs:** A DMR member, A rager member, A quick rager member, A tough rager member, A huge rager member, The rager leader, A righteous DMR member, A huge DMR member, A slick DMR member, DMR leader, DMR scientist
+- **Bots:** `solchem`
 
 [All areas](../areas.md)
 

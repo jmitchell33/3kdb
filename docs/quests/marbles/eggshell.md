@@ -52,7 +52,7 @@ Note: By completing the mission, you are given the Eggshell marble. Therefore, t
 20. `mission return`
     > You tell Egbert the Wizard that you've finished the mission.\
     > Congratulations! You have completed the mission 'Save Humpty Dumpty'.\
-    > Humpty Dumpty says: Locrian, thank you so much for assisting in my recovery.\
+    > Humpty Dumpty says: Byron, thank you so much for assisting in my recovery.\
     > Humpty Dumpty says: Please accept this gift as a token of my gratitude.\
     > Humpty Dumpty gives you an Eggshell Marble!\
     > You have been awarded 10000 xp for your efforts.\

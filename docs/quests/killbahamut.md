@@ -147,7 +147,7 @@ Second Note: You should bring at least 3 light sources with you. See the lights 
     > **8k : Shamus**
 42. `get slayer, wield slayer, kill bahamut`
     > **141k : Bahamut**\
-    > You feel the force of good in the land take a Plunge. The Lord of all Good Dragons has been slain by Locrian. The Rangers, the Paladins, and all good people weep for Bahamut's soul.\
+    > You feel the force of good in the land take a Plunge. The Lord of all Good Dragons has been slain by Byron. The Rangers, the Paladins, and all good people weep for Bahamut's soul.\
     > Your heart breaks and your soul bleeds as the epitome of all that is Good has been destroyed.
 
 Quest complete!

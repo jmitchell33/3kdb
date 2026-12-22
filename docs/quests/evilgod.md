@@ -95,7 +95,7 @@ Summary: This quest will take you to several different areas within the Chaos re
 31. Hidden exit located here - `e, say hello`
     > You say: hello\
     > The Avatar bellows:\
-    > Locrian, have you come to give yourself over to the Evil One?
+    > Byron, have you come to give yourself over to the Evil One?
 32. `kill avatar`
     > **24k : Avatar of an ancient god**\
     > A thunderous voice booms out in your mind: YOU HAVE SLAUGHTERED MY AVATAR!!! WHO DO YOU THINK YOU ARE, MORTAL?!?!\
@@ -158,7 +158,7 @@ Summary: This quest will take you to several different areas within the Chaos re
     > **48k : The Almighty Cthulhu**\
     > The walls tremble... The lightning pulsing through the room shatters your senses... With a tremendous groan, the Almighty Cthulhu falls!\
     > You have slaughtered a god and solved the quest! Party time!\
-    > Locrian has slaughtered a god!
+    > Byron has slaughtered a god!
 
 Quest complete!
 

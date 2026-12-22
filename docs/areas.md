@@ -26,7 +26,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [3Kraft](#3kraft) | 35 to 269k |  |  |  |
 | [3Kraft Castle](#3kraftcastle) | 30k to 4.5M |  |  |  |
 | [A Gigantic Bedroom](#giganticbedroom) | 392 to 27k |  |  | bedroom |
-| [A Spectral Warehouse](#spectralwarehouse) | 8k to 9k |  |  | spectralwarehouse |
+| [A Spectral Warehouse](#spectralwarehouse) | 8k to 21k |  |  | spectralwarehouse |
 | [Alfonzo's Nightmare](#alfonzosnightmare) | 22 to 2k |  |  |  |
 | [Alphabet Land](#alphabetland) | 92 to 5M | Neutral | yes | alphabet |
 | [Alternate Laboratory](#alternatelaboratory) | 48k to 51k | Evil : 4 |  |  |
@@ -46,12 +46,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Billy Bob's Big Top Circus](#billybobsbigtopcircus) | 8k to 103k |  |  | bigtop |
 | [Black Case](#blackcase) | 23k to 37k |  |  |  |
 | [Body Mansion](#bodymansion) | 2k to 6k | Good - 3 (col. mustard, mrs. white, prof. plum) Evil - 1 (sgt. gray) Neutral - 7 (butler, didit, m. brunette, madame rose, miss peach, miss scarlett, mr. green, ...) |  | bodymansion |
-| [Book Nook](#booknook) | 61k to 67k |  |  | booknook |
+| [Book Nook](#booknook) | 61k to 91k | Good - 1 (axl the shopkeeper) |  | booknook |
 | [Bowling City](#bowlingcity) | 118 to 4k | Good - 9 (an arcade freak, bill haney, evanda the desk clerk, jeff the janitor, port the mighty bowler, redneck bowler, scott the desk clerk, snack bar lady, snack bar patron) Evil - 2 (shady character, slut) Neutral - 2 (chinese sweat shop worker, kathy lee gifford) |  | bowlingcity |
 | [Brewery Swamp](#breweryswamp) | 80 to 2.6M |  |  |  |
 | [Browning Estate](#browningestate) | 43 to 17k |  |  |  |
 | [Burdog Gorge](#burdoggorge) | 8k to 95k |  |  | burdoggorge |
-| [Cafe Leo](#cafeleo) | 300 to 10k |  |  |  |
+| [Cafe Leo](#cafeleo) | 300 to 10k | Good - 2 (cute gray tabby cat, young adult (barely) who works here) |  | cafeleo |
 | [Calvin and Hobbes](#calvinandhobbes) | 8k to 25k | Good |  | calvinandhobbes |
 | [Cap'n Crunch Land](#capncrunchland) | 8k to 38k |  |  |  |
 | [Care Bears](#carebears) | 908 to 133M | 3 Honorable 24 Good 3 Neutral 4 Evil 3 Repulsive and Loathsome | yes | carebears, carebears-most, carebears-all |
@@ -69,29 +69,29 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Chinese Checkers](#chinesecheckers) | 373 to 9k |  |  | checkers |
 | [Cloud City](#cloudcity) | 34 to 277k |  |  | cloudcity |
 | [Club Chaos](#clubchaos) | 460 to 43k | Neutral Good Evil |  | clubchaos |
-| [CowVille](#cowville) | 7k to 375k | Neutral Good Evil |  | cowville, cowville-arena |
+| [CowVille](#cowville) | 7k to 425k | Neutral Good Evil |  | cowville, cowville-arena |
 | [CowVille Moofia](#cowvillemoofia) | 17k to 74k | Evil |  |  |
 | [Crydee](#crydee) | 78 to 14k |  |  | crydee |
 | [Da Freezer!](#dafreezer) | 23k to 39k |  |  | freezer |
-| [Darkmoore](#darkmoore) | 34 to 188k | Evil - 1 (graveyard caretaker) |  | darkmoore, darkmoore-midian |
+| [Darkmoore](#darkmoore) | 34 to 188k | Evil - 1 (graveyard caretaker) Neutral - 1 (barker) |  | darkmoore, darkmoore-midian |
 | [Darkmoore Mansion](#darkmooremansion) | 502 to 49k |  |  |  |
 | [Dayln's Mind](#daylnsmind) | 9k to 96k | 1 - Repulsive and loathsome 1 - Honorable 12 - Evil |  | daylnsmind |
 | [Dead or Alive 3](#deadoralive3) | 6k to 81k |  |  | deadoralive3 |
-| [Death Taco](#deathtaco) | 44 to 51M | Evil - 1 (lettuce) |  | deathtaco |
+| [Death Taco](#deathtaco) | 44 to 51M | Evil - 1 (lettuce) | yes | deathtaco |
 | [Dexter's Laboratory](#dexterslaboratory) | 763 to 177k |  |  | dexter_lab |
 | [Dexter's Laboratory - Spacestation](#dexterslaboratoryspacestation) | 373k to 1.5M |  |  |  |
 | [Diablo II](#diabloii) | 34 to 1.6M | Evil |  |  |
 | [Disney World](#disneyworld) | 92 to 27k |  |  | disneyworld |
 | [Dog Pound](#dogpound) | 373 to 7k |  |  |  |
 | [Dr. Seuss' Hunches](#drseusshunches) | 3k to 9k |  |  |  |
-| [Dragonball Z](#dragonballz) | 92 to 339 |  |  | dbz |
+| [Dragonball Z](#dragonballz) | 92 to 61k |  |  | dbz |
 | [Dragonlance Solace](#dragonlancesolace) | 92 to 6k | Good - 1 (tasslehoff burfoot) Evil - 1 (a rat) |  |  |
 | [Dundee Poachers](#dundeepoachers) | 751k to 16.8M | Neutral |  | dundee8, dundee63, dundee64, dundee65, dundee73, dundee83, dundee87, dundee1, dundee2, dundee12, dundee3, dundee13, dundee4, dundee14, dundee5, dundee6, dundee7, dundee15, dundee16, dundee17, dundee18 |
 | [Easter Bunny Academy](#easterbunnyacademy) | 373 to 41k |  |  |  |
 | [Einstein's Cottage](#einsteinscottage) | 13k to 241k |  |  |  |
 | [Electric Cave](#electriccave) | 31k to 34k | Evil |  | electriccave |
 | [Enchanted Jungle](#enchantedjungle) | 16k to 51k | Good - 1 Neutral - 16 Evil - 2 |  | enchantedjungle |
-| [Epcot](#epcot) | 92 to 2k |  |  | epcot |
+| [Epcot](#epcot) | 92 to 105k |  |  | epcot |
 | [Erratio Forest](#erratioforest) |  |  |  |  |
 | [Evil Squirrel Tree](#evilsquirreltree) | 1k to 4k |  |  | evilsquirreltree |
 | [Fidohell](#fidohell) | 11k to 33k |  |  | fidohell |
@@ -100,7 +100,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Fraggle Rock](#fragglerock) | 342 to 50k | Good Evil - 1 |  | fragglerock |
 | [Freaky Fruit Orchard](#freakyfruitorchard) | 5k to 29k |  |  |  |
 | [Frosty Igloo](#frostyigloo) | 42k to 46k |  |  |  |
-| [Funky bathroom](#funkybathroom) | 74 to 2k |  |  |  |
+| [Funky bathroom](#funkybathroom) | 74 to 2k | Neutral - 1 (weird little bug) |  | funkybathroom |
 | [Funkytown](#funkytown) | 10k to 72k | Good - 9 (a funky chinese man, a guy bustin' his groove thang, barry white, k.c. and the sunshine band, the dancing queen, the hues corporation, the village people, tony minero, wally holmes) |  | funkytown |
 | [Game Show](#gameshow) | 43 to 4k |  |  |  |
 | [Gamer's House](#gamershouse) | 1k to 13k |  |  | gamershouse |
@@ -134,7 +134,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Kyoto](#kyoto) | 17k to 43k |  |  | kyoto |
 | [Laboratory Maze](#laboratorymaze) | ? to 66k |  |  |  |
 | [Ladder](#ladder) | 76 to 7k |  |  | ladder |
-| [Land of the Dinosaurs](#landofthedinosaurs) | 3k to 30k | Good Evil |  |  |
+| [Land of the Dinosaurs](#landofthedinosaurs) | 3k to 30k | Good Evil |  | landofthedinosaurs |
 | [Larissa's Funhouse](#larissasfunhouse) | 39 to 66k |  |  |  |
 | [Lego Monster Lair](#legomonsterlair) | 9k to 9k | Evil - 1 (lego monster) |  |  |
 | [Leprechaun Village](#leprechaunvillage) | 92 to 5k |  |  | leprechaunvillage |
@@ -143,19 +143,19 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Looking-Glass Land](#lookingglassland) | 3k to 28k |  |  | lookingglassland |
 | [Lost Ship](#lostship) | 3k to 70k |  |  |  |
 | [Lostar's Bedroom](#lostarsbedroom) |  |  |  |  |
-| [Magic The Gathering](#magicthegathering) | 100k to 110k |  |  | mtg |
+| [Magic The Gathering](#magicthegathering) | 100k to 679k | Good - 11 (elf of deep shadow, flying man, hand of justice, llanowar elf, mahamoti djinn, sage looking faerie, ...) Evil - 3 (bog imp, lost soul, nightmare) Neutral - 3 (craw wurm, roc of kher ridge, thicket basilisk) |  | mtg, magicthegathering |
 | [Mahjongg](#mahjongg) | 30k to 208M | Slightly Good | yes | mahjong, mahjong-easy |
 | [Mcdonald's](#mcdonalds) | 373 to 4k |  |  |  |
-| [Mentos](#mentos) | 405 to 33k |  |  |  |
+| [Mentos](#mentos) | 405 to 33k | Good - 4 (sassy young lady, teenager, usher, waiter) Evil - 1 (businessman) Neutral - 3 (bride (blushing), man poorly disguised as a waiter, woman) |  |  |
 | [Midgard and Valhalla](#midgardandvalhalla) | 3k to 814k |  |  |  |
 | [Monkeytown!](#monkeytown) | 4k to 7k | Neutral |  | monkeytown |
-| [Mortal Kombat](#mortalkombat) | 352 to 512k |  |  | mortalkombat |
+| [Mortal Kombat](#mortalkombat) | 352 to 512k | Good - 12 (brandon lee, bruce lee, danny inosato, empress of the outworld, enormous black man, female peasant, ...) Evil - 7 (ninja warrior, ogre magi, oriental dragon, oriental vampire, riot cop, yakuza guard, ...) Neutral - 5 (ancient, bolo yeung, centaurian, master caine, sho kosugi) |  | mortalkombat |
 | [Mouse House](#mousehouse) | 92 to 418 |  |  |  |
 | [Mouse Trails Cottage](#mousetrailscottage) | 11k to 28k |  |  | mousetrailscottage |
 | [MP3 CD](#mp3cd) | 90k to 903k |  |  |  |
 | [Mud Puddle](#mudpuddle) |  |  |  |  |
 | [Murky Swamps](#murkyswamps) | 27k to 116k |  |  |  |
-| [Mystic Forest](#mysticforest) | 92 to 36k |  |  | mysticforest |
+| [Mystic Forest](#mysticforest) | 92 to 36k | Good - 4 (beautiful deer, fluffy rabbit, jumpy rabbit, majestic deer) Evil - 6 (grinning, square-faced bandit, huge wolf, large wolf, nifty, toothless bandit, old, lipless bandit, stupid, flat-nosed bandit) |  | mysticforest |
 | [Myth Area](#mytharea) | 8k to 121k |  |  |  |
 | [NetHack](#nethack) | 37 to 78k |  |  |  |
 | [New Legoland](#newlegoland) | 126 to 12k |  |  |  |
@@ -173,7 +173,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Paris: Theatre Des Vampires](#paristheatredesvampires) | 9k to 213k |  |  |  |
 | [Petting Zoo](#pettingzoo) | 1k to 6k |  |  |  |
 | [Pg's](#pgs) | 950 to 3.2k | Neutral Evil |  |  |
-| [Phantom of the Opera](#phantomoftheopera) | 73 to 26k |  |  | phantomoftheopera |
+| [Phantom of the Opera](#phantomoftheopera) | 73 to 26k | Good - 4 (actor, christine daae, mame giry, vicomte de chagny) Evil - 3 (carlotta, large brown rat, phantom of the opera) Neutral - 2 (m'sieur armand, m'sieur firmin) |  | phantomoftheopera |
 | [Physics Lab](#physicslab) | 35 to 18k |  |  | physicslab |
 | [Prehistoric Earth](#prehistoricearth) | 17k to 39k |  |  |  |
 | [Pulp Fiction](#pulpfiction) | 3k to 176k | Good - 4 (butch coolidge, donatsu masuta, fabienne, officer marvin nash) Evil - 59 (bambi, black suited bodyguard, black suited goon, black suited hitman, black suited punk, bobbi jo haggard, ...) Neutral - 11 (acura nsx, black suited homeless guy, black suited junkie, bonnie dimmick, dean martin, ed sullivan, ...) |  | pulpfiction |
@@ -210,8 +210,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [The Chronicles of Thomas Covenant](#chroniclesofthomascovenant) | 92 to 9k |  |  |  |
 | [The Dragonbone Chair](#dragonbonechair) | 2k to 113k | 5 - Good 4 - Neutral 2 - Evil |  |  |
 | [The Enchanged Kingdom](#enchangedkingdom) | 35 to 23k |  |  |  |
-| [The Land](#land) | 2k to 17k |  |  | land |
-| [The Land v2.0](#landv20) | 33k to 848k |  |  | land2 |
+| [The Land](#land) | 2k to 73k |  |  | land |
+| [The Land v2.0](#landv20) | 33k to 5.6M |  |  | land2 |
 | [The Magic Fungus](#magicfungus) | 3k to 9k |  |  | magicfungus |
 | [The Outhouse](#outhouse) | 1k to 7k | Good - 2 (al bundy, brown turd) |  |  |
 | [The Para-Elemental Plane of Soy](#paraelementalplaneofsoy) | 446 to 57k | Evil |  | soyplane |
@@ -243,7 +243,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Witch's Hat](#witchshat) | 1M to 2M | Neutral |  | witchhat |
 | [Wormhole Laboratory](#wormholelaboratory) |  |  |  |  |
 | [WWF Ring](#wwfring) | 36 to 27k |  |  |  |
-| [Xanth Swamp](#xanthswamp) | 9k to 10k |  |  | xanthswamp |
+| [Xanth Swamp](#xanthswamp) | 9k to 40k |  |  | xanthswamp |
 | [Zippo Showcase](#zipposhowcase) | 92 to 1009 |  |  |  |
 
 <a id="11melvilleterrace"></a>
@@ -301,7 +301,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 <a id="spectralwarehouse"></a>
 ### A Spectral Warehouse
 
-**Chaos**, mob class 8k to 9k
+**Chaos**, mob class 8k to 21k
 
 - **Creator:** Doh
 - **Reset:** Natural, usually 30-50 minutes
@@ -349,6 +349,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 48k to 51k
 
 - **Creator:** Tharog
+- **Align:** Evil : 4
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 8
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, enter, 2n, e, open door, push button (twice when the first press turns it off), shift lever 1 to 3, shift lever 2 to 3, shift lever 3 to 3, enter wormhole
@@ -576,9 +577,10 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 <a id="booknook"></a>
 ### Book Nook
 
-**Chaos**, mob class 61k to 67k
+**Chaos**, mob class 61k to 91k
 
 - **Creator:** Nanook
+- **Align:** Good - 1 (axl the shopkeeper)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 9
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter
@@ -593,6 +595,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 118 to 4k
 
 - **Creator:** Mors
+- **Align:** Good - 9 (an arcade freak, bill haney, evanda the desk clerk, jeff the janitor, port the mighty bowler, redneck bowler, scott the desk clerk, snack bar lady, snack bar patron) Evil - 2 (shady character, slut) Neutral - 2 (chinese sweat shop worker, kathy lee gifford)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 11
 - **Getting there:** enter, 2n, u, pay 500, 2n
@@ -644,11 +647,14 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 300 to 10k
 
 - **Creator:** Quirk
+- **Align:** Good - 2 (cute gray tabby cat, young adult (barely) who works here)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 4
-- **Getting there:** enter, 2n, u, w, pay fee, 2w, 2n, pay fee
-- **Getting back:** 2s, 3e, d, 2s, vortex
-- **Note:** Note titled 'Cafe Leo (Quirk, Thu Feb 06 22:24:52 2025): Meow about that! After years of property management searching in futility for a new tenant, the Chaos Mall finally found one: Three Kingdom's first cat cafe!
+- **Getting there:** enter, 2n, u, 3w, 2n, pay fee
+- **Getting back:** 3s, 3e, d, 2s, vortex
+- **Note:** A cat cafe off the Chaos Mall. 'pay fee' costs 10 coins every time you go in. Leo, the cafe's kitten, is a mountain lion by now: 'search boxes' in the Litter Box Room finds a scooper, then 'scoop' brings him out and he attacks. 'x play structure' in the main room finds a wand toy.
+- **Bot mobs:** Leo the (pissed off) Mountain Lion, A cute gray tabby cat, Young adult (barely) who works here
+- **Bots:** `cafeleo`
 
 <a id="calvinandhobbes"></a>
 ### Calvin and Hobbes
@@ -703,6 +709,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 13k to 120k
 
 - **Creator:** Talismon
+- **Align:** Good - 2 (carina the leading astronomer, observatory technician)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: Pyrite ring from Cepheus the Stargazer, A notebook and Lab coat from Observatory scientist, A polaroid camera and A vivitar elite from A belligerent tourist (mean), A small clipboard from Observatory specialist, A camera with someone's initials on it from A tourist that looks confused, A silver whistle from An agitated Tour Guide
 - **Rooms:** 22
@@ -732,7 +739,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 951 to 44k
 
 - **Creator:** Mos
+- **Align:** Good - 30 (the victims, strippers, school girl, orderly, Spencer and the shredded wizard) Evil - 15 (Freddy Krueger and his Freds, Jason Voorhees, Michael Meyers, Leatherface, Chucky, Cujo, Dolen, a janitor, a hanging victim) Neutral - 2 (Jaws, the blob)
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Drops seen: A surgical mask from Dr. Fred, MD, A wet towel (enchanted) from A video image of Freddy
 - **Rooms:** 104
 - **Getting there:** enter, 3e, 2s, 2e, s
 - **Getting back:** n, 2w, 2n, 3w, vortex
@@ -759,10 +768,11 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 149 to 1.9M*
 
 - **Creator:** Kintax
+- **Align:** Evil - 2 (contracted hitman, very enthusiastic patriot)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 3,016 from 78 kills (5/5 fleecing) Items - a Chaos Mall shopping bag (Patriot), A hooded parka (Hoodlum), A clothes-hanger (Rack), lipstick (Chick), A mall cop's badge (Cop), A box of Trojans (Teen), An OXY 10 canister (Teen), A pharmacist's handbook (Lady), Cue card (Salesman), A CRUNCHY granola bar (Liberal)
 - **Rooms:** 68
-- **Getting there:** enter, 2n, u. Note: *this area is intended for players between the lvl's 5-15. The rating goes up to 1.9m only because of the guard in front of the area.
+- **Getting there:** enter, 2n, u. Note: \*this area is intended for players between the lvl's 5-15. The rating goes up to 1.9m only because of the guard in front of the area.
 - **Getting back:** d, 2s, vortex
 - **Note:** Mall renovations completed February 2026 by Mimic and Quirk. West of the entrance the parking garage guard takes 500 coins from players above level 25 and ushers you two rooms west, next to the Entrance to the Mall. The garage also leads north to Bowling City. The mall has two floors: JC Penney's escalator (u) goes up, the escalator landing (d) comes back down, and ride escalator 3 from the lower escalator goes down to the Food Court. About 40 weak mobs in the shops: mall chicks, lost boys, hoodlums, shoppers, cops, teenagers, salesmen, a vile stench, a killer clothing rack, Joe Namath, Frederique and more. The Actual Gap (n from The Gap) is left by out.
 - **Bot mobs:** A mall chick, A lost boy, A hoodlum, Early Christmas shopper, A mall cop, An undercover cop, A red-faced teenager, A pizza-faced teenager, A CVS pharmacist, Egghead salesman, A Wiz salesman, An overenthusiastic gadget salesman, A crunchy liberal, A perfume lady, A cashier, A killer clothing rack, Dressing room attendant, A cracked mannequin, A creepy talking doll, Very enthusiastic patriot, A computer geek, Gap gremlin, An avid reader, A frazzled clearance clerk, Overzealous mall security guard, Nearly blind shopper, A crippled man with a cane, Frederique Vanderwaal, A giggling girlfriend, A blushing boyfriend, Joe Namath, A vile stench
@@ -901,7 +911,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 <a id="cowville"></a>
 ### CowVille
 
-**Chaos**, mob class 7k to 375k
+**Chaos**, mob class 7k to 425k
 
 - **Creator:** Stelari
 - **Align:** Neutral Good Evil
@@ -964,6 +974,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 34 to 188k
 
 - **Creator:** Drakacanus
+- **Align:** Evil - 1 (graveyard caretaker) Neutral - 1 (barker)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #96 Evil God Coins - none, the mobs carry no gold Items - A rattlesnake rattle (Snake), The bloated, half eaten remains of an adventurer (Boggoblin, Bat), A heavy pair of work gloves (Worker), A large crate (Worker), An amulet of the moon (Shifter), A staff with a strange holy symbol (Priest), A multicolored robe (Priest), A strange dagger (Man), A nasty, ash club (Peacekeeper), A lightly glowing, pine club (Peacekeeper)
 - **Rooms:** 161
@@ -1023,12 +1034,17 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 44 to 51M
 
 - **Creator:** Lime
+- **Align:** Evil - 1 (lettuce)
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
+- **Hit around:** Yes (Hot Sauce, Works, and DEATH Taco hits around)
 - **Rewards:** taco shells, lettuce, tomatoes, cheese, meat, sour cream, guacamole and hot sauce to assemble tacos. The tacos give stat boosts and items (tacoinfo): Cervesa, Veggie Taco, foil wrapper, sour cream, cup of salsa, wet wipe, spork, codpiece, shot of tequila and more
+- **Timer:** 8 hours
+- **Scaling:** Yes
 - **Rooms:** 13
 - **Getting there:** enter, 4w, e, n, w, 2n, taco
 - **Getting back:** out, 2s, e, s, 2w, 3e, vortex. Return to Chaos if you're still in the ingredients area: d, (all) w, break grate, w, door, out. Return to Chaos if you've finished killing the taco(s): push door, out
-- **Note:** Stat Boosts available with combat against assembled tacos. In each ingredient room on the tray slide, grab <ingredient> (shell, lettuce, tomatoes, cheese, meat, cream, guacamole, sauce) makes one attack, a few per room until it says they are gone. Melting cheese strips your weapons and guacamole your armour for a while, the hot sauce blinds you, and a knock off the slide drops you to the floor with aggressive roaches (climb up from the east end). Assemble <type> taco in the Assembly Area (tacoinfo lists them). You cannot leave the Assembly Area until you have made a taco. Otherwise go down to the floor, break grate, w, kill the Rabid Chihuahua and go through the door. The deathtaco bot grabs every ingredient, keeps them and stops in the Assembly Area.
+- **Note:** Stat Boosts available with combat against assembled tacos. In each ingredient room on the tray slide, grab \<ingredient\> (shell, lettuce, tomatoes, cheese, meat, cream, guacamole, sauce) makes one attack, a few per room until it says they are gone. Melting cheese strips your weapons and guacamole your armour for a while, the hot sauce blinds you, and a knock off the slide drops you to the floor with aggressive roaches (climb up from the east end). Assemble \<type\> taco in the Assembly Area (tacoinfo lists them). You cannot leave the Assembly Area until you have made a taco. Otherwise go down to the floor, break grate, w, kill the Rabid Chihuahua and go through the door. The deathtaco bot grabs every ingredient, keeps them and stops in the Assembly Area.
+- **Bot mobs:** Packet of Hot Sauce, Smelly Sour Cream, Gigantic Guacamole, Grated Cheese, Menacing Mystery Meat, Soggy Diced Tomatoes, Crispy Taco Shell, Shredded Lettuce
 - **Bots:** `deathtaco`
 
 <a id="dexterslaboratory"></a>
@@ -1084,7 +1100,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Getting there:** enter, 3e, 5s, sideways
 - **Getting back:** d, out2, w
 - **Note:** Go up the ramp to the monorail station and board when a monorail pulls in. The monorail loops from the station to the Magic Kingdom, then Epcot, then back to the station (rides in rides.tin). At the Magic Kingdom ticket counter, deposit 100 coins in slot for a ticket, which you need to pass the turnstile. Tourists, pirates, a swedish chef, a german baker, a swiss skier, Goofy, Mickey and Minnie Mouse wander the park. In the haunted mansion a ghoul attacks in the picture gallery, then the wall opens to the banquet hall, where pull rope drops you back in Fantasyland.
-- **Bot mobs:** tourist, pirate, german baker, swedish chef, swiss skier, Goofy, Mickey Mouse, Minnie Mouse, english beefeater, norwegian farmer, french dancer
+- **Bot mobs:** tourist, pirate, german baker, swedish chef, swiss skier, Goofy, Mickey Mouse, Minnie Mouse, english beefeater, norwegian farmer, french dancer, ghoul, eating ghost, dancing ghost, sad ghost, crying ghost, happy ghost
 - **Bots:** `disneyworld`
 
 <a id="dogpound"></a>
@@ -1111,7 +1127,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 <a id="dragonballz"></a>
 ### Dragonball Z
 
-**Chaos**, mob class 92 to 339
+**Chaos**, mob class 92 to 61k
 
 - **Creator:** Aneki
 - **Reset:** Natural, usually 30-50 minutes
@@ -1207,7 +1223,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 <a id="epcot"></a>
 ### Epcot
 
-**Chaos**, mob class 92 to 2k
+**Chaos**, mob class 92 to 105k
 
 - **Creator:** Glorfindel
 - **Reset:** Natural, usually 30-50 minutes
@@ -1339,11 +1355,14 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 74 to 2k
 
 - **Creator:** Razorx
+- **Align:** Neutral - 1 (weird little bug)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 8
 - **Getting there:** enter, 3e, 2s, 2e, n, e, turn faucet
 - **Getting back:** out, w, s, 2w, 2n, 3w, vortex
 - **Note:** A small but challenging area in regards to navigation. If you're in the mood for exploration by non-traditional exits and entrances, then this is the place to go.
+- **Bot mobs:** Weird Little Bug
+- **Bots:** `funkybathroom`
 
 <a id="funkytown"></a>
 ### Funkytown
@@ -1351,6 +1370,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 10k to 72k
 
 - **Creator:** Mors
+- **Align:** Good - 9 (a funky chinese man, a guy bustin' his groove thang, barry white, k.c. and the sunshine band, the dancing queen, the hues corporation, the village people, tony minero, wally holmes)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 17
 - **Getting there:** enter, 3e, 3s, w
@@ -1707,11 +1727,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Align:** Neutral Good - 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
-- **Bots:** innerspace
 - **Rooms:** 26
 - **Getting there:** enter, 3e, 2s, 2e, n, 2e, enter office
 - **Getting back:** out, 2w, s, 2w, 2n, 3w, vortex
 - **Note:** A rather fun and unique area, enter the pod, push the button, and you're transformed into a fraction of the size you once were (so small, you can explore inside Mr. Plank's body). Travel your way up to the brain and kill the cancer. Bring back the nuecleus to Dr. Funkenstein (in the doctor's office once the tumor is dead): he gives two syringes, one a poison and one a healing, without saying which. The secretary blocks the office until she is dead. Dr. Funkenstein and Mr. Plank can't be attacked. flip switch in the pod brings you back to normal size. The bot innerspace kills the secretary and walks the whole body. The marble is not found yet, searching every body room turned up nothing.
+- **Bot mobs:** A young secretary, A primly dressed secretary, A pleasant looking secretary, Red Blood Cell, The Large Intestines, The Kidneys, The Stomach, The Lungs, The Heart, A Massive Brain Tumor, The Brain
+- **Bots:** `innerspace`
 
 <a id="jackshouse"></a>
 ### Jack's House
@@ -1832,7 +1853,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 11
 - **Getting there:** enter, w, 2s, enter mist
 - **Getting back:** enter mist, 2n, e, vortex
-- **Note:** A small, but cute, area that allows you to obtain a piece of heavy body equipment as well as a pet dinosaur. Additional items can be found in the area to sell (or wield, as a newbie).
+- **Note:** A small, but cute, area that allows you to obtain a piece of heavy body equipment as well as a pet dinosaur. Additional items can be found in the area to sell (or wield, as a newbie). 'examine bushes' in the Swampland opens the way east to the Small grove, where 'examine depression' finds the dinosaur egg. The dinosaurs fight each other, and the Velociraptors attack on sight.
+- **Bot mobs:** Allosaurus, Stegosaurus, Velociraptor, Brachiosaurus, Tyrannosaurus Rex
+- **Bots:** `landofthedinosaurs`
 
 <a id="larissasfunhouse"></a>
 ### Larissa's Funhouse
@@ -1942,17 +1965,18 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 <a id="magicthegathering"></a>
 ### Magic The Gathering
 
-**Chaos**, mob class 100k to 110k
+**Chaos**, mob class 100k to 679k
 
 - **Creator:** Nanook
+- **Align:** Good - 11 (elf of deep shadow, flying man, hand of justice, llanowar elf, mahamoti djinn, sage looking faerie, ...) Evil - 3 (bog imp, lost soul, nightmare) Neutral - 3 (craw wurm, roc of kher ridge, thicket basilisk)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: a Black Lotus from A Nightmare, a mana vault from A shivan dragon, a richly embroidered vest from A mahamoti djinn, Gauntlets of Might from A force of nature, Zelyon Sword from A northern paladin, A judge's robe from The hand of justice, a suit of white platemail from A white knight, Shortsword from A serra angel
 - **Rooms:** 83
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, 2e, (sit)
 - **Getting back:** (stand up), 6w, n, e, n, 2e, 2w, 3e, vortex
 - **Note:** Sit at the Magic tables to go to The Arena, and stand up in the Arena to come back to the tables. The Arena leads to five lands: plains north (the Cathedral of the Serra), forest northwest (Pendelhaven), island northeast, mountains southwest and swamp southeast. The solemn looking sprites in Pendelhaven turn into Scryb Sprite Guards when attacked. The tunnels east and west of the faerie court are too steep to climb and slide you back down, so you have to fly up them, and your followers mostly stay behind. They lead to a chapel with a faerie maiden, an airy patio with a sage looking faerie (a Faerie Noble, it drops a small wooden key) and a tiny library that key unlocks, which has only a desk. The magicthegathering bot leaves those tunnel rooms out.
-- **Bot mobs:** A thicket basilisk, A force of nature, A craw wurm, A Llanowar Elf, Elf of Deep Shadow, A white knight, A serra angel, A northern paladin, The hand of justice, A flying man, A ghost ship, A mahamoti djinn, A zephyr falcon, A Bog Wraith, A bog imp, Lost Soul, A Nightmare, A roc of Kher ridge, A shivan dragon, Ball Lightning, A goblin rock sled, A solemn looking sprite, A sage looking faerie
-- **Bots:** `mtg`
+- **Bot mobs:** A thicket basilisk, A force of nature, A craw wurm, A Llanowar Elf, Elf of Deep Shadow, A white knight, A serra angel, A northern paladin, The hand of justice, A flying man, A ghost ship, A mahamoti djinn, A zephyr falcon, A Bog Wraith, A bog imp, Lost Soul, A Nightmare, A roc of Kher ridge, A shivan dragon, Ball Lightning, A goblin rock sled, A solemn looking sprite, A sage looking faerie, A thoughtful looking faerie maiden
+- **Bots:** `mtg`, `magicthegathering`
 
 <a id="mahjongg"></a>
 ### Mahjongg
@@ -1989,10 +2013,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 405 to 33k
 
 - **Creator:** Pyros
+- **Align:** Good - 4 (sassy young lady, teenager, usher, waiter) Evil - 1 (businessman) Neutral - 3 (bride (blushing), man poorly disguised as a waiter, woman)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 15
 - **Getting there:** enter, 3e, 3s, buy mentos
 - **Getting back:** try dementos, 3n, 3w, vortex
+- **Note:** A town out of the Mentos commercials. 'push button' in a room plays its commercial once. The people are actors: one hit and most of them storm off, with no kill, corpse or loot.
 
 <a id="midgardandvalhalla"></a>
 ### Midgard and Valhalla
@@ -2029,6 +2055,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 352 to 512k
 
 - **Creator:** Nanook
+- **Align:** Good - 12 (brandon lee, bruce lee, danny inosato, empress of the outworld, enormous black man, female peasant, ...) Evil - 7 (ninja warrior, ogre magi, oriental dragon, oriental vampire, riot cop, yakuza guard, ...) Neutral - 5 (ancient, bolo yeung, centaurian, master caine, sho kosugi)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #75 Mortal Kombat
 - **Rooms:** 98
@@ -2108,12 +2135,13 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 92 to 36k
 
 - **Creator:** Eliot
+- **Align:** Good - 4 (beautiful deer, fluffy rabbit, jumpy rabbit, majestic deer) Evil - 6 (grinning, square-faced bandit, huge wolf, large wolf, nifty, toothless bandit, old, lipless bandit, stupid, flat-nosed bandit)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Skillquest - #13 Good and Evil Coins - about 2,020 from 16 kills (5/5 fleecing) Items - Bronze flask (yellow liquid) (Short, Brown-eyed Bandit), A large wooden crate (closed) (Philosophical, Earless Bandit), A dark, mithril kynac (enchanted) (Grinning, Brown-haired Bandit), Gold Armour (Grinning, Brown-haired Bandit), A white, silver blade (enchanted) (Smiling, Bearded Bandit), A finely cut, adamantium scimitar (enchanted) (Nervous, Yellow-haired Bandit), A bloody, titanium bastardsword (Pimpled, Flat-faced Bandit), A jagged, obsidian mace (enchanted) (Elderly, Blue-eyed Bandit)
 - **Rooms:** 16
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, 2n
 - **Getting back:** 2s, 3w, s, 2w, 2n, 3w, vortex
-- **Note:** This area holds the mystical pool of water. By jumping into the pool (and killing any mob immediately after), your alignment will instantly change to positive neutral. This is particularly helpful if you're trying to complete the Good and Evil skillquest.
+- **Note:** This area holds the mystical pool of water. By typing swim at the pool (and killing a good mob like a deer immediately after), your alignment will instantly change to positive neutral. This is particularly helpful if you're trying to complete the Good and Evil skillquest.
 - **Bot mobs:** bandit, wolf, rabbit, deer, Bill the Wanderer
 - **Bots:** `mysticforest`
 
@@ -2279,6 +2307,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 2.3M to 216M
 
 - **Creator:** Revelation
+- **Align:** Evil - 4 (baal, daemon guard, isis, lucifer)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 500 a clear Items - Mulcifer's Hammer, Mask of Isis, Fire Ring, Black Chain, Black Gauntlets, Blood Plate, Daemon plate, Beating heart, Hellhound Claws
 - **Rooms:** 28
@@ -2345,6 +2374,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 73 to 26k
 
 - **Creator:** Nanook
+- **Align:** Good - 4 (actor, christine daae, mame giry, vicomte de chagny) Evil - 3 (carlotta, large brown rat, phantom of the opera) Neutral - 2 (m'sieur armand, m'sieur firmin)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 33
@@ -2405,14 +2435,14 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Align:** Evil
 - **Reset:** Natural, mobs will respawn approximately every 30-45 minutes.
 - **Hit around:** No
-- **Rewards:** Medal - Puppy Pendant Medal - Puppy Philanthropist Medal - Puppy Particulars Coins - 326
+- **Rewards:** Reputation - Pinnacle Pound, about 200 for each rescued puppy (rescue puppy, 1000 coins, up to 10 in the pen: go puppymill, climb gate, then the back yard and n) Gear - a long, curved steel crowbar, 18 blunt, mace skill (Rocko the redneck, east pen), a wooden rolling pin, 13 blunt, mace skill (Daisy-mae the harlot, on the porch), a lead pipe (Some moron with a lead pipe, both pens) Medal - Puppy Pendant Medal - Puppy Philanthropist Medal - Puppy Particulars Coins - 326
 - **Reputation:** Pinnacle Pound
 - **Timer:** Boot - Dungeon will not reset once visited until the next mud reboot
 - **Scaling:** Yes
 - **Getting there:** enter, 2w, n, follow tracks, n, climb gate
 - **Getting back:** climb gate, s, return, s, 2e, vortex
-- **Note:** See more information on puppies, the pound, and the Veternarian profession here. Note: The Puppy Mill does not reset during boot (but mobs will respawn), so whichever level you first enter at, you will be stuck at for the reboot unless you're able to have it reset with the eternal Reset Dungeon power.
-- **Bot mobs:** Some moron with a lead pipe, Rocko the redneck
+- **Note:** The puppies are in the pen behind the house. Nothing can be picked up there until every mob in the room is dead, then get puppy and rescue puppy (you must hold it, 1000 coins each). kick puppy makes it a stray instead. The puppies bot rescues them all with toggle puppy\_rescue on. The gate is locked, climb gate gets over it both ways. The front door is an unfinished area, the crowbar only says so, and the crates in the pen do not open. The Puppy Mill does not reset during boot (but mobs will respawn), so whichever level you first enter at, you will be stuck at for the reboot unless you're able to have it reset with the eternal Reset Dungeon power.
+- **Bot mobs:** Some moron with a lead pipe, Rocko the redneck, Daisy-mae the harlot
 - **Bots:** `puppies`
 
 <a id="queenofheartsgarden"></a>
@@ -2472,6 +2502,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 2k to 35k
 
 - **Creator:** Wizwise
+- **Align:** Good - 2 (gordon the guard, grundy)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 20
 - **Getting there:** enter, s, turn flag at 'A piglet'
@@ -2840,12 +2871,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, read tale
 - **Getting back:** leave, se, 4w, n, e, n, 2e, 2w, 3e, vortex
-- **Note:** A homophone puzzle area. Entering the public border house scares off a wizard who drops a transmogrifier: transmogrify <object> to <homonym or homophone>. transmogrify idol to idle turns the idol in the east doorway into Eric Idle, and you slip past him. The private room beyond has a comatose, insensate guard (All sense has fled) and a complicated locked door south: transmogrify lock to loch is recognised but collapses. The service closet east has bleach, a mop and a utility sink. South of the public room is blocked by a mountain of shattered goods. A Redactor wanders in and attacks. UNSOLVED past the guard and the door so far.
+- **Note:** A homophone puzzle area. Entering the public border house scares off a wizard who drops a transmogrifier: transmogrify \<object\> to \<homonym or homophone\>. transmogrify idol to idle turns the idol in the east doorway into Eric Idle, and you slip past him. The private room beyond has a comatose, insensate guard (All sense has fled) and a complicated locked door south: transmogrify lock to loch is recognised but collapses. The service closet east has bleach, a mop and a utility sink. South of the public room is blocked by a mountain of shattered goods. A Redactor wanders in and attacks. UNSOLVED past the guard and the door so far.
 
 <a id="land"></a>
 ### The Land
 
-**Chaos**, mob class 2k to 17k
+**Chaos**, mob class 2k to 73k
 
 - **Creator:** Tiro
 - **Reset:** Natural, usually 30-50 minutes
@@ -2860,7 +2891,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 <a id="landv20"></a>
 ### The Land v2.0
 
-**Chaos**, mob class 33k to 848k
+**Chaos**, mob class 33k to 5.6M
 
 - **Creator:** Tiro
 - **Reset:** Natural, usually 30-50 minutes
@@ -2893,6 +2924,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 1k to 7k
 
 - **Creator:** Tiro
+- **Align:** Good - 2 (al bundy, brown turd)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 2
 - **Getting there:** enter, 4w, e, s, w, s, e, enter outhouse
@@ -2954,6 +2986,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 175 to 470k
 
 - **Creator:** Doh
+- **Align:** Good - 3 (floating hand, ghost of jebediah springfield (arisen), waylon smithers) Evil - 3 (burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #14b), burns laboratories winged monkey (experiment #9a)) Neutral - 4 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), gigantic electric bumblebee (buzzing), radioactive man (superhero))
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl, Mr. Burns' Wallet (about 5k coins), Radioactive Armour, Kevlar Composite Bulletproof Vest, Principal Platemail Bronx model, Willie's Kilt, Marge's Carving Knife, Kearney's Bully Knife, Metal Stinger, Ethereal Cloak, Itchy Mouse-ears hat, KrustyBrand Bible, U238, billy clubs, 20 to 1300 coins a kill
 - **Rooms:** 130
@@ -3273,7 +3306,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 <a id="xanthswamp"></a>
 ### Xanth Swamp
 
-**Chaos**, mob class 9k to 10k
+**Chaos**, mob class 9k to 40k
 
 - **Creator:** Lipscom
 - **Reset:** Natural, usually 30-50 minutes
@@ -3313,22 +3346,22 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Abandoned Garden](#abandonedgarden) | 92 to 177 |  |  |  |
 | [Abbey](#abbey) | 57k to 1.6M |  |  | abbey |
 | [Aiden's Crypt](#aidenscrypt) | 202k to 219k | Repulsive and Loathsome - 1 |  | aidenscrypt |
-| [Alagon's Hill](#alagonshill) | 2k to 18k |  |  | alagonshill |
+| [Alagon's Hill](#alagonshill) | 2k to 20k |  |  | alagonshill |
 | [Alchemist's House](#alchemistshouse) | 14k to 196k |  |  |  |
 | [Alizarian Forest](#alizarianforest) | 123k to 160k |  |  |  |
 | [Alizarian Tower](#alizariantower) | 16k to 138k |  |  | alizarian |
-| [Alley](#alley) | 2k to 3k |  |  |  |
+| [Alley](#alley) | 2k to 3k |  |  | alley |
 | [Altar of the Elements](#altaroftheelements) |  |  |  |  |
 | [An Amethyst Tower](#anamethysttower) |  |  |  |  |
 | [Ancient Dolmen](#ancientdolmen) | 156 to 6k | Evil - 3 (bandits) Good - 2 (children) |  |  |
-| [Ant Hole](#anthole) | 20k to 177k |  |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
+| [Ant Hole](#anthole) | 20k to 1.3M |  |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
 | [Arcanarton](#arcanarton) | 204 to 49k |  |  | arcanarton |
 | [Around the Town of Angelo](#aroundthetownofangelo) | 74 to 153k | Good - 3 (off-duty guard, town guard of angelo, town peasant) Evil - 7 (goliath, kargile, off duty tower guard, tower guard of the bronze order, tower guard of the golden order, tower guard of the silver order, ...) Neutral - 1 (castle servant) |  | angelo, angelo-elves, angelo-caves, angelo-forest |
 | [Aruwin's Windmill](#aruwinswindmill) | 81 to 389 |  |  | windmill |
 | [Askar's Aviary](#askarsaviary) | 2.7k to 60k |  |  | aviary |
 | [Askar's Manor](#askarsmanor) | 43 to 150k |  |  | askarsmanor |
 | [Attrition](#attrition) | 34 to 373 |  |  |  |
-| [Aunt May's Cottage](#auntmayscottage) | 373 to 4k |  |  | auntmay |
+| [Aunt May's Cottage](#auntmayscottage) | 373 to 8k |  |  | auntmay |
 | [Azra's Tunnel](#azrastunnel) | 13k to 68k |  |  |  |
 | [Azral's Tower](#azralstower) | 30k to 32k |  |  | azralstower |
 | [Azziruth's Lair](#azziruthslair) | 574k to 599k |  |  | azziruthslair |
@@ -3342,13 +3375,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Bear Cave](#bearcave) | 92 to 28k |  |  |  |
 | [Bell Tower](#belltower) | 31k to 59k |  |  |  |
 | [Black Pyramid](#blackpyramid) | 57k to 244k |  |  | blackpyramid |
-| [Blingdenwood Village](#blingdenwoodvillage) | 15k to 22k |  |  | blingdenwood |
+| [Blingdenwood Village](#blingdenwoodvillage) | 15k to 32k |  |  | blingdenwood |
 | [Boggart Vale](#boggartvale) | 104 to 12k |  |  |  |
 | [Bukken Tunnels](#bukkentunnels) | 2k to 28k |  |  | bukkentunnels |
 | [Carnelian's Lair](#carnelianslair) | 37k to 41k |  |  |  |
 | [Casaria](#casaria) | 9k to 800k |  |  |  |
 | [Catacombs](#catacombs) | 96 to 42k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 8 (duke of vampires, ghoul battle master, ghoul militia, goblin lord, goblin warrior, huge skeleton, ...) Neutral - 1 (statue of a dwarf) |  | catacombs |
-| [Catacombs 2.0](#catacombs20) | 64k to 707k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 10 (a vampire, duke of vampires, ghoul battle master, ghoul guard, ghoul militia, goblin lord, ...) Neutral - 1 (statue of a dwarf) |  | catacombs2, catacombs2-easy |
+| [Catacombs 2.0](#catacombs20) | 64k to 2.8M | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 10 (a vampire, duke of vampires, ghoul battle master, ghoul guard, ghoul militia, goblin lord, ...) Neutral - 1 (statue of a dwarf) |  | catacombs2, catacombs2-easy |
 | [Catapult](#catapult) | 59 to 59 | Neutral - 1 (stirge) |  | catapult |
 | [Cathedral](#cathedral) | 48k to 51k |  |  |  |
 | [Cave](#cave) | 37k to 37k |  |  |  |
@@ -3365,8 +3398,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Crystal Tunnel](#crystaltunnel) | 13k to 137k |  |  | crystaltunnel |
 | [Dark Cavern](#darkcavern) | 13k to 84k |  |  |  |
 | [Darklynd Park](#darklyndpark) | 3k to 9k |  |  | darklyndpark |
-| [Deep Mountain](#deepmountain) | 326 to 257M |  |  |  |
-| [Demon Summoners](#demonsummoners) | 9k to 74k |  |  | demonsummoners |
+| [Deep Mountain](#deepmountain) | 326 to 257M | Evil - 15 (aranow, crae, delundar the emancipator, duergar bar keeper, duergar citizen (drinking), duergar citizen (shopping), ...) Neutral - 1 (enormous, vicious purple worm) |  | deepmountain |
+| [Demon Summoners](#demonsummoners) | 9k to 74k | Evil - 1 (rathanon, master summoner of the seventh circle) |  | demonsummoners |
 | [Der'Thalas](#derthalas) | 9k to 3.7M |  |  | derthalas, derthalas-easy |
 | [Desert Keep](#desertkeep) | 11k to 42k |  |  |  |
 | [Desert Nomad Village](#desertnomadvillage) | 18k to 48k |  |  | nomads |
@@ -3387,7 +3420,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Dune Cave](#dunecave) | 21k to 63k |  |  | dunecave |
 | [Durhal's Ant Caves](#durhalsantcaves) | 15k to 24k | Evil |  | durhalsantcaves |
 | [Ebonbane](#ebonbane) | 385 to 224k |  |  |  |
-| [Elemental Planes](#elementalplanes) | 31k to 642k |  |  | elementalplanes |
+| [Elemental Planes](#elementalplanes) | 31k to 106.5M |  |  | elementalplanes |
 | [Elven Woods](#elvenwoods) | 24k to 724k |  |  | elven-woods |
 | [Encampment](#encampment) |  |  |  | encampment |
 | [Enchanted Spring](#enchantedspring) | 14k to 1.5M | Honorable - 6 Good - 25 Neutral - 3 Evil - 3 Repulsive and Loathsome - 2 |  | enchanted-spring |
@@ -3405,9 +3438,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Fort in the Woods](#fortinthewoods) | 6k to 27k | Good |  | fortinthewoods |
 | [Frost Giant Lair](#frostgiantlair) | 3k to 12k |  |  | frostgiantlair |
 | [Fwiffo's Cottage](#fwiffoscottage) | 19k to 45k |  |  |  |
-| [Gamal Island](#gamalisland) | 3k to 43k |  |  | gamalisland |
+| [Gamal Island](#gamalisland) | 3k to 72k |  |  | gamalisland |
 | [Gargoyle Den](#gargoyleden) | 4k to 26k |  |  |  |
-| [Gargoyle Lair](#gargoylelair) |  |  |  |  |
+| [Gargoyle Lair](#gargoylelair) |  |  |  | gargoylelair |
 | [Garou Cave](#garoucave) | 360 to 4k | Good - 2 (shirokane, the guardian, silver wolf) |  | garoucave |
 | [Garrison](#garrison) | 73 to 9k |  |  |  |
 | [Geloe's Cottage](#geloescottage) | 73 to 9k |  |  |  |
@@ -3427,8 +3460,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Harpy Forest](#harpyforest) | 373 to 2M |  |  | harpyforest |
 | [Haunted Manor](#hauntedmanor) | 7k to 71k |  |  |  |
 | [Heaven](#heaven) | 4k to 175k | Good - 20 (angel, choir conductor, choir member, dove, finch, gentle lion, ...) Neutral - 2 (adam, eve) |  | heaven |
-| [Hell](#hell) | 47 to 32M |  |  |  |
-| [Hell](#hell2) | 538k to 10.5M |  |  |  |
+| [Hell](#hell) | 47 to 32M |  |  | hell, hell2 |
+| [Hell](#hell2) | 538k to 10.5M |  |  | helltensor |
 | [Hermit's Hut](#hermitshut) |  |  |  |  |
 | [Hobgoblin Cave](#hobgoblincave) | 34 to 6k |  |  | hobgoblin |
 | [Hole](#hole) | 80k to 83k |  |  |  |
@@ -3443,7 +3476,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Isle of Ao](#isleofao) | 29k to 181k |  |  |  |
 | [Isle of Bones](#isleofbones) | 3k to 16k |  |  | isleofbones |
 | [Isle of Equinity](#isleofequinity) | 846 to 64k |  |  |  |
-| [Isle of Kimlark](#isleofkimlark) | 156 to 427k\* |  |  |  |
+| [Isle of Kimlark](#isleofkimlark) | 156 to 427k* |  |  |  |
 | [Isle of Vilanthia](#isleofvilanthia) | 92 to 44k |  |  | isleofvilanthia |
 | [Jaffa's Lair](#jaffaslair) | 11k to 28k |  |  | jaffa |
 | [Javelin's Tower](#javelinstower) | 29k to 91k |  |  | javelinstower |
@@ -3454,25 +3487,25 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Kazhir's Hut](#kazhirshut) | 3k to 9k |  |  |  |
 | [Kellen Mausoleum](#kellenmausoleum) | 784 to 7k | 3 : Evil |  | kellen |
 | [Kelon](#kelon) | 326 to 909 |  |  | kelon |
-| [Kingdom of Zanros](#kingdomofzanros) | 15k to 42k |  |  |  |
+| [Kingdom of Zanros](#kingdomofzanros) | 15k to 42k | Good - 2 (deer, elven scout) Evil - 1 (dingy goblin) |  | kingdomofzanros |
 | [Kourlyn Temple](#kourlyntemple) | 8k to 27k |  |  |  |
-| [Lair of the Matriarch](#lairofthematriarch) | 53 to 951k | Repulsive and Loathsome - 1 |  |  |
-| [Land of the Ice People](#landoftheicepeople) | 71 to ? |  |  | icyblue |
+| [Lair of the Matriarch](#lairofthematriarch) | 53 to 951k | Repulsive and Loathsome - 1 |  | lairofthematriarch |
+| [Land of the Ice People](#landoftheicepeople) | 71 to 110k |  |  | icyblue |
 | [Larem Cemetery](#laremcemetery) | 177k to 536k | Evil - 8 Repulsive and Loathsome - 1 |  | larem-cemetery |
 | [Lemuria Dream](#lemuriadream) | 8k to 30k |  |  |  |
 | [Lleera's Tree](#lleerastree) | 9.9k to 11k |  |  |  |
-| [Longshadow Battleground](#longshadowbattleground) | 68k to 16.3M\* |  |  | longshadow, longshadow-elf, longshadow-orc |
+| [Longshadow Battleground](#longshadowbattleground) | 68k to 16.3M* |  |  | longshadow, longshadow-elf, longshadow-orc |
 | [Longshadow Camp](#longshadowcamp) | 375k to 4M |  |  |  |
 | [Lost Woods](#lostwoods) | 10k to 107k | Evil |  | lost-woods |
 | [Lovers](#lovers) |  |  |  |  |
-| [Mage Tower](#magetower) | 79 to 5.2M | Neutral : 3 Good : 15 Honorable : 7 |  |  |
+| [Mage Tower](#magetower) | 79 to 5.2M | Neutral : 3 Good : 15 Honorable : 7 |  | magetower |
 | [Marble Castle](#marblecastle) |  | Honorable |  |  |
-| [Marble Plinths](#marbleplinths) | 2M to 201M |  |  |  |
+| [Marble Plinths](#marbleplinths) | 2M to 201M | Neutral - 1 (aspirant for the queen's favor) |  |  |
 | [Marsh Goblins](#marshgoblins) | 13k to 16k |  |  |  |
 | [Masque](#masque) | 92k to 272k |  |  |  |
 | [Maze](#maze) | 6k to 29k |  |  |  |
 | [Medlar Castle](#medlarcastle) | 175 to 877k | Good - 3 (medlar guard captain (empowered), storm giant guard, wandering storm giant) Evil - 1 (celestial sorceress (darkened)) Neutral - 2 (rat, snowcat) |  | medlarcastle |
-| [Menhirs](#menhirs) | 34 to 175 |  |  | menhirs |
+| [Menhirs](#menhirs) | 34 to 78k |  |  | menhirs |
 | [Mine](#mine) | 34k to 119k |  |  |  |
 | [Momentory Keep](#momentorykeep) | 73 to 7k | Good Evil |  | momentorykeep |
 | [Monte's Well](#monteswell) | 24k to 27k | neutral |  | monteswell |
@@ -3487,7 +3520,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Naiad Lair](#naiadlair) | 6k to 12k | Neutral - 3 (a gorgeous naiad, a large catfish, a moving water plant) |  | naiadlair |
 | [Necromancer's Lair](#necromancerslair) | 10k to 204k | Evil Neutral Repulsive and loathsome |  | necromancerslair |
 | [Necropolis](#necropolis) | 1M to 339M |  |  |  |
-| [Neutral Dragon Realms](#neutraldragonrealms) | 641k to 34M |  |  |  |
+| [Neutral Dragon Realms](#neutraldragonrealms) | 641k to 34M | Good - 1 (tinranor, guardian of the future) Evil - 1 (small opal dragon) Neutral - 46 (dhulia, princess of the neutral dragons, enormous emerald dragon, felsieran, council member of the neutral dragons, gaadaan, high lord of the neutral dragons, hoofaralig, titan portal warden, huvele, council member of the neutral dragons, ...) |  | dragonrealms |
 | [New Arovian Graveyard](#newaroviangraveyard) | 391 to 27k |  |  | newaroviangraveyard |
 | [Nomad Camp](#nomadcamp) | 3k to 7k |  |  | nomadcamp |
 | [Norgrith Manor](#norgrithmanor) | 3k to 52k | Neutral Good |  | norgrithmanor |
@@ -3499,12 +3532,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Pegasus Port](#pegasusport) |  |  |  |  |
 | [Phantom Ship](#phantomship) | 8k to 35k |  |  |  |
 | [Pirate Ship](#pirateship) | 3k to 13k |  |  | pirateship |
-| [Portal of Life](#portaloflife) | 2k to 7.4M\* |  |  | pol, pol-easy |
+| [Portal of Life](#portaloflife) | 2k to 7.4M* | Neutral - 1 (demon mite) |  | pol, pol-easy |
 | [Portal of Life v2.0](#portaloflifev20) | 46k to 969k |  |  | pol2, pol2-easy |
 | [Portal of Life v3.0](#portaloflifev30) | 713k to 13M |  |  | pol3, pol3-easy |
 | [Portentous Shoppe](#portentousshoppe) |  |  |  |  |
 | [Pyron](#pyron) | 8k to 82k |  |  |  |
-| [Rabbit Fields](#rabbitfields) | 7k to 1.5M |  |  | cae |
+| [Rabbit Fields](#rabbitfields) | 7k to 1.5M | Good - 1 (shamus) Evil - 3 (big vicious rabbit, ganderei cae, the evil alchemist, sun flower guardian) |  | cae, rabbitfields |
 | [Ralintaro's Tower](#ralintarostower) | 84 to 73k |  |  | ralintarostower |
 | [Rampart](#rampart) |  |  |  |  |
 | [Ravenloft](#ravenloft) | 39 to 494k | Neutral - 1 (nightmare) |  |  |
@@ -3512,7 +3545,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ravenloft of the Past](#ravenloftofthepast) |  |  |  |  |
 | [Realm of the Verbeeg](#realmoftheverbeeg) | 3k to 262k |  |  |  |
 | [Rich Mansion](#richmansion) | 12k to 32k |  |  | richmansion |
-| [Rilian's Alchemy Academy](#riliansalchemyacademy) | 3k to ? | Neutral |  | rilians |
+| [Rilian's Alchemy Academy](#riliansalchemyacademy) | 3k to 29k | Neutral |  | rilians |
 | [Rimalkin Cave](#rimalkincave) | 2k to 5k |  |  |  |
 | [Rimalkin Cave 2.0](#rimalkincave20) | 13M to 95M | Neutral |  | rimalkins |
 | [Roc Nest](#rocnest) | 395 to 86k |  |  |  |
@@ -3527,10 +3560,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Sarkath Khan](#sarkathkhan) | 34 to 10k |  |  | sarkathkhan |
 | [Scorpion Caves](#scorpioncaves) | 2k to 3k |  |  |  |
 | [Sea of Suffering](#seaofsuffering) | 16k to 144k | Good |  |  |
-| [Seacave](#seacave) | 8.6k to 71k |  |  | seacave |
+| [Seacave](#seacave) | 8.6k to 102k |  |  | seacave |
 | [Seahaven](#seahaven) | 9k to 104k |  |  |  |
-| [Seal](#seal) | 14k to 2.6M\* | Evil - 1 (titan legionnaire) |  | seal, banshees3 |
-| [Serinth](#serinth) | 71 to 40k | Evil - 1 (skeletal warrior) |  | serinth |
+| [Seal](#seal) | 14k to 27M | Evil - 1 (titan legionnaire) |  | seal, banshees3 |
+| [Serinth](#serinth) | 71 to 6.6M | Evil - 1 (skeletal warrior) |  | serinth |
 | [Serinth: The 2nd Dimension](#serinththe2nddimension) | 2k to 568M | Good - 3 (castle guard, salinsha, tanary treeheart) |  | serinth-castle, serinth-castle-easy, serinth-wex, serinth2, lucanus |
 | [Shadow Dragon Lair](#shadowdragonlair) | 311k to 327k |  |  |  |
 | [Shadow Tree](#shadowtree) | 28k to 35k |  |  | shadowtree |
@@ -3555,32 +3588,32 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Taslen](#taslen) | 92 to 418k |  |  | taslen |
 | [Teek's Island](#teeksisland) | 26k to 57k |  |  |  |
 | [Temple of Alythra](#templeofalythra) | 19k to 40k |  |  |  |
-| [Temple of Drackonus](#templeofdrackonus) | 156 to 99k |  |  |  |
+| [Temple of Drackonus](#templeofdrackonus) | 156 to 99k | Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 2 (death guardian, sinner) Neutral - 20 (black stallion, black stone gargoyle, blood general, blood shark, bouncer, cobra, ...) |  | templeofdrackonus |
 | [Temple of Light](#templeoflight) | 255 to 7k |  |  |  |
 | [Temple of Qiao Hou](#templeofqiaohou) | 16k to 20k |  |  |  |
 | [Temple of Rauthgar](#templeofrauthgar) | 71k to 83k | Neutral - 1 |  |  |
-| [Temple of the Zombie God](#templeofthezombiegod) | 33 to  | Good - 1 (wyk - the hobbled old necromancer) Evil - 6 (huge zombie, large zombie, strong zombie, thin zombie, weak zombie, zombie (glowing)) |  | templeofthezombiegod |
+| [Temple of the Zombie God](#templeofthezombiegod) | 33 to 53k | Good - 1 (wyk - the hobbled old necromancer) Evil - 6 (huge zombie, large zombie, strong zombie, thin zombie, weak zombie, zombie (glowing)) |  | templeofthezombiegod |
 | [The Abyss](#abyss) | 24k to 95.7M |  |  | abyss |
 | [The Angel Garden](#angelgarden) | 424 to 9k |  |  |  |
-| [The Barbarian Plains](#barbarianplains) | 92 to 42k |  |  |  |
-| [The City of Westersea](#cityofwestersea) | 34 to 55k |  |  | wsea-slum, wsea-sewer, wsea-reports, cubes, jellies, wsea-box |
+| [The Barbarian Plains](#barbarianplains) | 92 to 42k | Good - 8 (dark barbarian man, fat barbarian boy, huge barbarian woman, lean barbarian woman, little barbarian boy, pesky barbarian boy, ...) Neutral - 6 (barbarian hunter, barbarian jemadar, barbarian mystical seer, groundhog, red fox, small black beetle) |  | barbarianplains |
+| [The City of Westersea](#cityofwestersea) | 34 to 29.4M |  |  | wsea-slum, wsea-sewer, wsea-reports, cubes, jellies, wsea-box |
 | [The City of Westersea (Sewer)](#cityofwesterseasewer) | 997 to ? |  |  |  |
-| [The Dragon Realms](#dragonrealms) | 26k to 759k |  |  |  |
-| [The Drow Kingdom of fe dar Shad](#drowkingdomoffedarshad) |  |  |  | hell, hell2 |
+| [The Dragon Realms](#dragonrealms) | 26k to 759k | Neutral - 1 (dragon guardian) |  |  |
+| [The Drow Kingdom of fe dar Shad](#drowkingdomoffedarshad) |  | Good - 1 (brave elven warrior) Evil - 34 (angry drow mob (about 470 members), armored demon, bandriggan predator demon, bashnadderei, big ugly, branatharus, ...) Neutral - 3 (ghost of a titan, jibbering slime, unconscious dwarf) |  | drowkingdom, drowmaze |
 | [The Graveyard](#graveyard) | 44k to 240k |  |  |  |
 | [The Great Swamp](#greatswamp) |  |  |  |  |
 | [The Green Lion](#greenlion) |  |  |  |  |
 | [The Holy Shrine of Tarmatin](#holyshrineoftarmatin) | 40k to ? |  |  |  |
 | [The Kayos Wars](#kayoswars) | 38 to 41.6M | Neutral (with the boss being evil) | yes | kayos |
 | [The Library of Elandra](#libraryofelandra) | 7k to 9k |  |  | libraryofelandra |
-| [The Lost Village of Willothorn](#lostvillageofwillothorn) |  to  |  |  |  |
+| [The Lost Village of Willothorn](#lostvillageofwillothorn) |  | Good - 5 (farmer working his field, little boy playing happily, willothorn citizen tending her garden, willothorn elder staring at you, willothorn guard eyeing you closely) |  | willothorn |
 | [The Mews](#mews) | 4k to 389k | Neutral - 1 (mugger) |  |  |
 | [The Old Hermit](#oldhermit) |  |  |  |  |
 | [The Overlands](#overlands) | 359 to 9k |  |  | overlands |
 | [The Plane of Fire](#planeoffire) | 26k to 569k |  |  |  |
 | [The Village of Erah](#villageoferah) | 113k to 341k |  |  |  |
 | [The Wayhaven Pub](#wayhavenpub) | 168k to 168k |  |  |  |
-| [Theatre of Souls](#theatreofsouls) | 38k to 60k | Repulsive and Loathsome - 1 Evil - 3 |  |  |
+| [Theatre of Souls](#theatreofsouls) | 38k to 60k | Repulsive and Loathsome - 1 Evil - 3 |  | theatreofsouls |
 | [Thistlebeard's Galleon](#thistlebeardsgalleon) | 3k to 15k |  |  |  |
 | [Tomb of Almoni Ploni](#tombofalmoniploni) | 2.9k to 42k |  |  |  |
 | [Tomb of King Alaren](#tombofkingalaren) | 55k to 1.6M |  |  | tombofkingalaren |
@@ -3595,7 +3628,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Tower of the Moon](#towerofthemoon) | 26k to 71k |  |  | towerofthemoon |
 | [Tower of Vindaes](#towerofvindaes) | 3k to 35k |  |  |  |
 | [Treant Forest](#treantforest) | 106 to 545k |  |  | treants |
-| [Troll Alliance](#trollalliance) | 16k to 79k | Evil - 7 |  |  |
+| [Troll Alliance](#trollalliance) | 16k to 79k | Evil - 7 |  | trollalliance |
 | [Troll Bridge](#trollbridge) | 1k to 71k |  |  |  |
 | [Troll Caves](#trollcaves) | 100 to 14k | Evil - 4 (a long cobra snake, a small ugly troll cub, an ugly big ice troll, an ugly big ice trolless) |  | trollcaves |
 | [Troll Den](#trollden) | 103 to 3k |  |  |  |
@@ -3746,7 +3779,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="alagonshill"></a>
 ### Alagon's Hill
 
-**Fantasy**, mob class 2k to 18k
+**Fantasy**, mob class 2k to 20k
 
 - **Creator:** Devesine
 - **Reset:** Natural, usually 30-50 minutes
@@ -3804,11 +3837,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Rakk
 - **Reset:** Natural, usually 30-50 minutes
-- **Reputation:** Brotherhood of the Blade (decreased) Wayhaven Consortium (increased)
+- **Reputation:** The Butcher: Wayhaven Consortium +10, Brotherhood of the Blade -10
 - **Rooms:** 9
 - **Getting there:** portal, 12e, 2n, 4w, 2n, e. Once inside the area, 3e, force grate, d to explore more of the area.
 - **Getting back:** w, 2s, 4e, 2s, 12w, portal
-- **Note:** A relatively small area consisting of at least 2 mobs (A giant albino alligator and The Butcher of the Sewers). Find the butcher, kill him, and you'll obtain a hunting knife.
+- **Note:** Force the grate at the end of the alley (force grate) to get into the sewer. The alligator hides in the pool to the west and only comes out when you search the water's edge (search edge). The Butcher of the Sewers is in the north and attacks on sight, he drops the Hunting Knife. The gate in the south and the collapsed tunnel in the east do not open
+- **Bot mobs:** A giant albino alligator, The Butcher of the Sewers
+- **Bots:** `alley`
 
 <a id="altaroftheelements"></a>
 ### Altar of the Elements
@@ -3817,7 +3852,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Rastafan
 - **Reset:** Natural, usually 30-50 minutes
-- **Getting there:** please let us know the directions on how to get here
+- **Getting there:** go hell\_altar. It is in Hell, one room south of the Pentagraphic Ruins
+- **Getting back:** n to the Pentagraphic Ruins, then back out through Hell
 
 <a id="anamethysttower"></a>
 ### An Amethyst Tower
@@ -3848,7 +3884,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="anthole"></a>
 ### Ant Hole
 
-**Fantasy**, mob class 20k to 177k
+**Fantasy**, mob class 20k to 1.3M
 
 - **Creator:** Tensor
 - **Reset:** Natural, usually 30-50 minutes
@@ -3857,7 +3893,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting there:** portal, 12n, leave, 11n, 9e, 7n, 5e, 2n, e, d
 - **Getting back:** u, w, 2s, 16w, 4s, 3w, portal
 - **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675.
-- **Bot mobs:** Garnet, Quartz, Sapphire, Jade, Ruby, Spinel, Aquamarine, Amber, Emerald, Amethyst, Kyanite, Diamond, Spider beast, Arachnid soldier, Arachnid warrior, Arachnid beast, Spider creature, Mandible brute, Man-spider, Guardian ant, Warrior ant, Ant guard, Ant warrior, Man-ant, , Primal Centipede of, Centipede, Mantid, Spawn of Scythius, Scorpanite, Scythius, Primordial Scorpion, Toxylia, Hellswarm, Hellwasp, Swarm
+- **Bot mobs:** Garnet, Quartz, Sapphire, Jade, Ruby, Spinel, Aquamarine, Amber, Emerald, Amethyst, Kyanite, Diamond, Spider beast, Arachnid soldier, Arachnid warrior, Arachnid beast, Spider creature, Mandible brute, Man-spider, Guardian ant, Warrior ant, Ant guard, Ant warrior, Man-ant, Primal Centipede of, Centipede, Mantid, Spawn of Scythius, Scorpanite, Scythius, Primordial Scorpion, Toxylia, Hellswarm, Hellwasp, Swarm
 - **Bots:** `crystals1`, `crystals4`, `crystals-all`, `ants`, `pedes`, `big_pedes`, `swarms`
 
 <a id="arcanarton"></a>
@@ -3949,7 +3985,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="auntmayscottage"></a>
 ### Aunt May's Cottage
 
-**Fantasy**, mob class 373 to 4k
+**Fantasy**, mob class 373 to 8k
 
 - **Creator:** Casso
 - **Reset:** Natural, usually 30-50 minutes
@@ -4126,7 +4162,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="blingdenwoodvillage"></a>
 ### Blingdenwood Village
 
-**Fantasy**, mob class 15k to 22k
+**Fantasy**, mob class 15k to 32k
 
 - **Creator:** Calaran
 - **Reset:** Natural, usually 30-50 minutes
@@ -4206,9 +4242,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="catacombs20"></a>
 ### Catacombs 2.0
 
-**Fantasy**, mob class 64k to 707k
+**Fantasy**, mob class 64k to 2.8M
 
 - **Creator:** Nanook
+- **Align:** Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 10 (a vampire, duke of vampires, ghoul battle master, ghoul guard, ghoul militia, goblin lord, ...) Neutral - 1 (statue of a dwarf)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: An Anti-Vampire Flail (enchanted) from A Ghoul Militia, a bone sword (enchanted) and a suit of studded leather armor and Silver Platemail from a vampire soldier, A Ragged Cloak from A ghoul, Silver Slicer (enchanted) and Golden Platemail and a battered suit of platemail from A Vampire
 - **Rooms:** 116
@@ -4224,8 +4261,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 59 to 59
 
 - **Creator:** Peeron
+- **Align:** Neutral - 1 (stirge)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
+- **Reputation:** +Pinnacle Tower
 - **Rooms:** 12
 - **Getting there:** portal, 12n, leave, 11n, 9e, 8n
 - **Getting back:** 8s, 9w, 11s, enter, 12s, portal
@@ -4437,10 +4476,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 326 to 257M
 
 - **Creator:** Rastafan
+- **Align:** Evil - 15 (aranow, crae, delundar the emancipator, duergar bar keeper, duergar citizen (drinking), duergar citizen (shopping), ...) Neutral - 1 (enormous, vicious purple worm)
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Drops seen: A crooked black wand from a titan throw-back, Right side of a talisman and Enormous Worm Tooth (enchanted) from An enormous, vicious purple worm
 - **Rooms:** 51
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, nw, 3w, 10s, 3e, se, ne
 - **Getting back:** e, u, portal, 5n, nw, 3n, 3e, se, 3s, 3u, out, 2e, 9n, 11w, enter, 15w, portal
+- **Note:** The way up to the dragon lair is hidden. In the room with the small dark portal, search with no word after it until you find the illusionary ceiling, then climb wall. Walks there do that by themselves. The tunnel out of the lair is 75 feet up, so you have to fly, and the same goes for stepping out at the far end. The Purple Worm in the tunnel drops the Right side of a talisman, one half of the Talisman of Power. Land before you pick anything up. The first arena (go beloch) is for challenging the names on its list, one at a time with challenge \<name\>. Beloch is far stronger than the others. The second arena (go titans) is east of the dead end alley in the west, an exit the room does not show. Type challenge there and a Titan Throw-back steps out of the portal (class 67M, takes minutes). Once he is dead you can challenge again. 17 came in a row before challenge answered Nothing happens. The titan\_challenge toggle does it for you. The soldiers at the big iron door in the east let you through to the portal but turn you back once now and then.
+- **Bot mobs:** Titan Throw-back, Duergar Citizen, Duergar Soldier, Larwon, Duergar Shop Keeper, Duergar Bar Keeper, An enormous, vicious purple worm, Strong Drow Warrior
+- **Bots:** `deepmountain`
 
 <a id="demonsummoners"></a>
 ### Demon Summoners
@@ -4448,6 +4492,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 9k to 74k
 
 - **Creator:** Mors
+- **Align:** Evil - 1 (rathanon, master summoner of the seventh circle)
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 6e, 4n, 3e, se, enter
 - **Getting back:** leave, nw, ne, e, portal. From Fantasy to northwest Demon Summoners: portal, 12n, leave, 11n, 3e, 11n, 3w, enter. Return to Fantasy: leave, 3e, 2n, portal
@@ -4569,6 +4614,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 34 to 27k
 
 - **Creator:** Mischief and Zix
+- **Align:** Evil - 1 (aboleth)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Tan Marble on the Deserted Isle, Stone ring and Ancient Steel Breastplate from the Aboleth. Quest - #18 Djinni
 - **Getting there:** portal, 15e, leave, 4e, 2ne, n, 2ne, 6e, se, 4e, swim in the ocean, swim, ocean
@@ -4722,7 +4768,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="elementalplanes"></a>
 ### Elemental Planes
 
-**Fantasy**, mob class 31k to 642k
+**Fantasy**, mob class 31k to 106.5M
 
 - **Creator:** Watson
 - **Reset:** Natural, usually 30-50 minutes
@@ -4866,7 +4912,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 12
 - **Getting there:** portal, 15e, leave, 12e, enter
 - **Getting back:** leave, 5n, w, portal
-- **Note:** Upon entering this grove, a singing faerie may offer to sing you a song. 'say sing to me', upon completion of the song, you may end up with a stat bonus (or stat penalty).
+- **Note:** Upon entering this grove, a singing faerie may offer to sing you a song. 'say sing to me', upon completion of the song, you may end up with a stat bonus (or stat penalty). Kill any faerie and the oak at the entrance calls you a murderer and won't let you back in, so there is no bot for this area.
 
 <a id="faunistguild"></a>
 ### Faunist Guild
@@ -4915,6 +4961,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 176 to 58k
 
 - **Creator:** Pfunk
+- **Align:** Good - 9 (amber tree, iron tree, kenyu tree, magma tree, mica tree, purple, three-legged rodent, ...) Neutral - 1 (cocodryllus)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #42 Accipiter
 - **Rooms:** 34
@@ -4970,7 +5017,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="gamalisland"></a>
 ### Gamal Island
 
-**Fantasy**, mob class 3k to 43k
+**Fantasy**, mob class 3k to 72k
 
 - **Creator:** Lipscom
 - **Reset:** Natural, usually 30-50 minutes
@@ -4979,7 +5026,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay gamal
 - **Getting back:** board ferry, w, 8n, 7e, portal
 - **Note:** The ferry from Wayhaven lands on the eastern island. Natives, lizards, turtles and birds live on five islands linked by swims, and a canoe at the southern atoll paddles to the volcano path up to the caldera. At the caldera, search south wall finds a door into a temple full of ninja guards, who ambush you and stop your moves. Grand Master Tho-razin sits in the Inner Temple. The long hallway before him is under arrow fire from two galleries until the red guards there are dead. The arch in the east wing of the living quarters leads to an Ancient Red Dragon, but it only lets you in with the Talisman of the Dragon that Tho-razin drops. The dragon's vault holds six pieces of dragon armour once it is dead. The portal there leads back. Going down into the lava of the caldera (d twice, the first one only warns you) does not kill you, it burns once and leaves you in a room with no exits. Port gets you out, without it you are stuck. The gamalisland bot walks all of it and ends back at the dock.
-- **Bot mobs:** Light Ninja Guard, Black Ninja Guard, Red Ninja Guard, Grand Master Tho-razin, An Ancient Red Dragon, Native of the Gamal Islands, Native of the Gamal Islands (female), A Native Child, Giant Lizard, Giant Sea Turtle, Tropical Bird
+- **Bot mobs:** Light Ninja Guard, Black Ninja Guard, Red Ninja Guard, Grand Master Tho-razin, An Ancient Red Dragon, Native of the Gamal Islands, Native of the Gamal Islands (female), A Native Child, Giant Lizard, Giant Sea Turtle, Tropical Bird, Chieftain of the Natives
 - **Bots:** `gamalisland`
 
 <a id="gargoyleden"></a>
@@ -5001,7 +5048,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Tensor
 - **Reset:** Natural, usually 30-50 minutes
-- **Getting there:** please let us know how to get here
+- **Rewards:** Drops seen: a small blue sphere from gargoyle (sharp)
+- **Rooms:** 12
+- **Getting there:** portal, 12n, leave, n, 9ne, enter, n, nw, n, ne, n, d, se
+- **Getting back:** nw, climb ...continue to climb (a lot) s, sw, s, se, s, leave, 19w, portal
+- **Note:** At the bottom of the shaft in the Hell of Tensor, down the southeast passage. The gargoyles attack on sight, up to eight at a time, and an Iron Lich sits with them in the dead end. Once you are in, the way out is blocked until all of them are dead.
+- **Bot mobs:** Gargoyle, Iron Lich
+- **Bots:** `gargoylelair`
 
 <a id="garoucave"></a>
 ### Garou Cave
@@ -5124,6 +5177,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 3k to 4k
 
 - **Creator:** Olfin
+- **Align:** Good - 5 (boggor the shopkeeper, borin the dwarven carter, cart driver, dundur the dwarven quarry worker, gwili the master stonemason) Neutral - 1 (bajuk, a dwarven trader from knivur)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 15
 - **Getting there:** portal, 12n, leave, 11n, 3e, 4n, 10w, enter
@@ -5238,13 +5292,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 4k to 175k
 
 - **Creator:** Polanna
+- **Align:** Good - 20 (angel, choir conductor, choir member, dove, finch, gentle lion, ...) Neutral - 2 (adam, eve)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 66
 - **Getting there:** portal, 12n, leave, 5n, 7e, 10n, enter, u, s, closet, u, out, 2w, s, portal, pray
 - **Getting back:** out, sin, s, 12w, portal
-- **Note:** Three ghostly mages in the Mage Tower attack when you try the portal, and all of them have to die before it lets you in. In the room west of the first crossing 'mount pegasus' (or 'ride pegasus' if you have a guild-side 'mount' command) flies you to the clouds above Heaven in 10 seconds, and the same command there flies you back. The clouds have holes and edges. Stepping off one drops you into Heaven for about 60,000 raw damage, so read which sides look thick. The thin cloud in the north drops you the same way if you carry a lot. The clouds that look thick are safe with a full load.
-- **Bot mobs:** The choir conductor, A choir member, A music note, An angel, A dove, A Saint, A priest, A thornless rose, A tame zebra, A gentle lion, Eve, A squirrel, Adam, A blue fish, A pink fish, A red fish, A golden fish, A tadpole, The holy spirit
+- **Note:** Three ghostly mages in the Mage Tower attack when you try the portal, and all of them have to die before it lets you in. In the room west of the first crossing 'mount pegasus' (or 'ride pegasus' if you have a guild-side 'mount' command) flies you to the clouds above Heaven in 10 seconds, and the same command there flies you back. The clouds have holes and edges. Stepping off one drops you into Heaven for about 60,000 raw damage, so read which sides look thick. The thin cloud in the north drops you the same way if you carry a lot. The clouds that look thick are safe with a full load. The golden gates to the Garden of Eden need the golden key the Saint drops. Adam stands by the pond at the end of the garden.
+- **Bot mobs:** The choir conductor, A choir member, A music note, An angel, A dove, A Saint, A priest, A thornless rose, A tame zebra, A gentle lion, Eve, A squirrel, Adam, A blue fish, A pink fish, A red fish, A golden fish, A tadpole, The holy spirit, God, A finch, A sparrow, A robin
 - **Bots:** `heaven`
 
 <a id="hell"></a>
@@ -5254,10 +5309,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Rastafan
 - **Reset:** Natural, usually 30-50 minutes
-- **Rooms:** 165
+- **Rewards:** Gear - Blade of the Damned, 90 fire, sword skill, level 42 (Taramin on the 9th plane: go deathshroud, kill Adam and wear the shroud, get a little silver bell from Cerberus, then go taramin), The Vampiric Blade, 95 edged (Barrakith on the 8th plane: go barrakith, needs two players), Sapphire Studded Sceptre, 14 blunt and 5 fire (the Devil Lords), Jeweled Sceptre, 16 blunt and 2 fire (the Devil Princes), Sword of Pain, 15 edged (Demon Mite) Items - The Blood Stone (Blood Beast in the cavern under the mountain), binds when picked up, heals you by itself, sometimes fully, and now and then attacks what you fight, a little silver bell (Cerberus), calls the ferry on the 9th plane, Taramin's Eye (Taramin)
+- **Rooms:** 498
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, nw, 3w, 10s, 3e, se, sw, 2w, sw, enter portal
 - **Getting back:** leave, 19w, portal
-- **Note:** Recent information has been gathered regarding entrances into Hell. Travelling to Hell when bypassing the dog (on level 2 of the maze) will transport you to a random room within Hell. Travelling to Hell using the southern point (on your way to Deep Mountain) will transport you to a specific room in Hell.
+- **Note:** Recent information has been gathered regarding entrances into Hell. Travelling to Hell when bypassing the dog (on level 2 of the maze) will transport you to a random room within Hell. Travelling to Hell using the southern point (on your way to Deep Mountain) will transport you to a specific room in Hell. Hell keeps your soul. Leave any way but on foot and you get pulled back a few seconds later into a random room of the plane you left. Two portals lead out from the 6th plane, and Cerberus can hold you between them. The planes past the mountain are dark rooms with no exits shown. The ferry over the River Styx on the 9th plane comes about 30 seconds after you ring the bell, and the ferryman only takes someone wearing the Death Shroud, which Adam in Heaven has. Taramin on the far side wields the Blade of the Damned. Barrakith on the 8th plane carries The Vampiric Blade. One player alone does no damage to him. The labyrinth under the mountain moves its walls around, and its ways out lead to other areas.
+- **Bot mobs:** Cerberus, Devil, Lesser Devil, Large Devil, Greater Devil, Devil Prince, Devil Lord, Devil Guard, Riioul, Ibnixis, Rabsitho, Blood Beast, Haggard Beast
+- **Bots:** `hell`, `hell2`
 
 <a id="hell2"></a>
 ### Hell
@@ -5269,6 +5327,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 12
 - **Getting there:** portal, 12n, leave, 10n, 9e, enter
 - **Getting back:** leave, 19w, portal
+- **Note:** The hole at the end of the caves drops you down a long shaft, and climb brings you back up after many tries. At the bottom, southeast is the Gargoyle Lair and southwest is the tomb of Pyron. Northwest, then in, are the layers of the Nine Hells, and pit goes one layer down. Dispater waits in Dis and Mammon in Minauros, and both attack on sight. A rockslide bars the way below Minauros. Careful with Pyron: he steals your gear and destroys it.
+- **Bot mobs:** Dispater (Arch-devil), Mammon (Arch-devil)
+- **Bots:** `helltensor`
 
 <a id="hermitshut"></a>
 ### Hermit's Hut
@@ -5393,6 +5454,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 6k to 462k
 
 - **Creator:** Polanna
+- **Align:** Good - 4 (iguana lizard, leader of the tapan natives, temple guard, toucan bird) Evil - 5 (anaconda snake, boa constrictor, caiman crocodile, snake demon, tarantula) Neutral - 3 (basilisk lizard, mosquito, spider monkey)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #90 Mira
 - **Rooms:** 118
@@ -5451,7 +5513,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #70 Kimlark
 - **Getting there:** portal, 15e, leave, 4e, 2ne, n, 2ne, 6e, se, 4e, n, embark, fore, bridge, tell captain kimlark ...wait deck, fore, disembark
-- **Getting back:** embark, aft, bridge, tell captain mainland ...wait deck, aft, disembark, s, 4w, nw, 6w, 2sw, s, 2sw, 4w, enter, 15w, portal \*Note: Isle of Kimlark has many different areas ranging in Monster class sizes. You can easily enter this area as a low level character, make sure you type rating often to guarantee you're not entering an area that you cannot handle.
+- **Getting back:** embark, aft, bridge, tell captain mainland ...wait deck, aft, disembark, s, 4w, nw, 6w, 2sw, s, 2sw, 4w, enter, 15w, portal *Note: Isle of Kimlark has many different areas ranging in Monster class sizes. You can easily enter this area as a low level character, make sure you type rating often to guarantee you're not entering an area that you cannot handle.
 
 <a id="isleofvilanthia"></a>
 ### Isle of Vilanthia
@@ -5595,9 +5657,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 15k to 42k
 
 - **Creator:** Rajah
+- **Align:** Good - 2 (deer, elven scout) Evil - 1 (dingy goblin)
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Drops seen: An elven longsword from An Elven Scout, Leather armour and A shortsword from A dingy goblin
+- **Rooms:** 27
 - **Getting there:** portal, 15e, leave, 15e, enter
 - **Getting back:** leave, 5n, 4w, portal
+- **Note:** Elven Scouts attack on sight, one of them drops An elven longsword. You can climb a tree in two places (climb tree). Elvish symbols glow on a tree at the north edge and in the western of the two trees, nobody has worked out what they open yet
+- **Bot mobs:** An Elven Scout, A dingy goblin, A deer
+- **Bots:** `kingdomofzanros`
 
 <a id="kourlyntemple"></a>
 ### Kourlyn Temple
@@ -5622,11 +5690,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 2
 - **Getting there:** portal, 15e, leave, 6e, 6s, enter
 - **Getting back:** leave, 6n, 6w, enter, 15w, portal
+- **Bot mobs:** Acerba, Matriarch of the Swamp
+- **Bots:** `lairofthematriarch`
 
 <a id="landoftheicepeople"></a>
 ### Land of the Ice People
 
-**Fantasy**, mob class 71 to ?
+**Fantasy**, mob class 71 to 110k
 
 - **Creator:** Rastafan
 - **Reset:** Natural, mobs will respawn approximately every 30-45 minutes.
@@ -5634,10 +5704,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reputation:** Pinnacle Tower
 - **Timer:** 2 hours
 - **Scaling:** No
+- **Rooms:** 81
 - **Getting there:** portal, 12n, leave, 11n, 3e, 9n, portal
 - **Getting back:** portal, 4n, portal
-- **Note:** Keep an eye out for the Peridot Ring of Adornment (this is a quest marble). This is a non scaling dungeon with a wide range of low scale magical items good for donations and selling. It is also a good place to often find a Ring of Pickling.
-- **Bot mobs:** Ice Man, Ice Woman, Ice Youth, Ice Child
+- **Note:** Keep an eye out for the Peridot Ring of Adornment (this is a quest marble). This is a non scaling dungeon with a wide range of low scale magical items good for donations and selling. It is also a good place to often find a Ring of Pickling. A Crystal Elder lives in the igloo on the far west side.
+- **Bot mobs:** Ice Man, Ice Woman, Ice Youth, Ice Child, Crystal Elder
 - **Bots:** `icyblue`
 
 <a id="laremcemetery"></a>
@@ -5744,11 +5815,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Rastafan
 - **Align:** Neutral : 3 Good : 15 Honorable : 7
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Gear - Silver earring with golden bands (regens 2 sp/rd)
+- **Rewards:** Gear - Silver earring with golden bands (regens 2 sp/rd) and a blue and yellow pointy hat (The Grand High Colonic Mage: go mage\_tower, u, n), a shard of glass, 62 edged, dagger skill (Transparent Glass Golem: go mage\_tower, u, s, touch lamp) Items - an ancient tome, Potion of Regeneration, The High Colonic Mages Diary (The Grand High Colonic Mage)
 - **Rooms:** 33
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 4n, 3ne
 - **Getting back:** leave, 12w, s, portal
-- **Note:** The Mage Tower is visited quite frequently with mudders seeking out the High Colonic Mage for his highly sought after silver earring with golden bands. Be warned, he may also drop a lesser version which also may drain your hit points. He'll also have an 'unknown' item, a blue and yellow pointy hat.
+- **Note:** The Mage Tower is visited quite frequently with mudders seeking out the High Colonic Mage for his highly sought after silver earring with golden bands. Be warned, he may also drop a lesser version which also may drain your hit points. He'll also have an 'unknown' item, a blue and yellow pointy hat. Two guardians at the top of the stairs keep you out of his laboratory until they are dead. Search the shelves in the library for the way down to the mages school, the closet in the bedroom leads up to the study rooms, and touch lamp in the bedroom opens the Hall of Glass, where glass golems stand in the way to the Dragon Realms. A portal in the dark study leads to Heaven.
+- **Bot mobs:** A studying mage, A wandering mage, A professor of the red school, A professor of the black school, A mage of the red school, A mage of the white school, Guardian to the Arch Mage, The Grand High Colonic Mage of the Tower, Transparent Glass Golem
+- **Bots:** `magetower`
 
 <a id="marblecastle"></a>
 ### Marble Castle
@@ -5770,10 +5843,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 2M to 201M
 
 - **Creator:** Quirk
+- **Align:** Neutral - 1 (aspirant for the queen's favor)
 - **Reputation:** Marble Plinths
 - **Getting there:** portal, 12w, leave, sw, 2s, sw, se, n
 - **Getting back:** s, nw, ne, 2n, ne, enter, 12e, portal
-- **Note:** Aread: 20 December 2025 Within the marble plinths is a strange, decadent ceremonial pit where contenders vie for the Crab Queen's favor. Do you have what it takes to compete in the ultimate contest of skill and self-effacement? Seek along the sandy shores of Fantasy for a grand marble archway.
+- **Note:** Aread: 20 December 2025 Within the marble plinths is a strange, decadent ceremonial pit where contenders vie for the Crab Queen's favor. Do you have what it takes to compete in the ultimate contest of skill and self-effacement? Seek along the sandy shores of Fantasy for a grand marble archway. How it works: get a Ceremonial Crab Shell from the aspirant in the west room and wear it (it shares its slot with some other armour). In the pit, crabwalk against contestant and crabwalk against champion, two contests each per visit, and winning raises your reputation. Don't kill them. The champion attacks when he loses 2 to 0, and the ROLM dove rune calms him. After you beat him the burly guard upstairs lets you by. Say favor to the vizier, search east wall and search wine rack in the cellar down the corridor, give wine to vizier, approach queen, then offer pendant at the crab statue in the courtyard. That makes the shell pristine: 10 edged, 10 blunt and 6 of all the rest. The crabpit alias does all of it.
 
 <a id="marshgoblins"></a>
 ### Marsh Goblins
@@ -5824,7 +5898,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="menhirs"></a>
 ### Menhirs
 
-**Fantasy**, mob class 34 to 175
+**Fantasy**, mob class 34 to 78k
 
 - **Creator:** Bran
 - **Reset:** Natural, usually 30-50 minutes
@@ -5861,8 +5935,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting there:** portal, 12e, 2n, 4w, n, 4e, say forgery, give 1000 coins to skillot, 4w, s, 4e, 2s, 12w, 12n, leave, 10n, 7e, show identification to guard, enter
 - **Getting back:** leave, 17w, portal
 - **Note:** If you attack the Guard, the portcullis will close and you cannot get into the area. You need identification in order to gain access into the keep: say forgery to Skillot the Forger (go shopoftheforger) and give him 1000 coins, then show identification to guard. He remembers it after that. go momentorykeep shows it at the gate and, with none carried, fetches one from Skillot first. Inside: a Servant, Tomas, Porton and Ravel the guards (the last two in the guard towers and dungeon), Lord Furthe and three Bodyguards. The bot leaves Simon outside alone.
-- **Mobs:** Servant, Tomas the Guard, Lord Furthe, Bodyguard, Porton the Guard, Ravel the Guard
-- **Bots:** momentorykeep
+- **Bot mobs:** Servant, Tomas the Guard, Lord Furthe, Bodyguard, Porton the Guard, Ravel the Guard
+- **Bots:** `momentorykeep`
 
 <a id="monteswell"></a>
 ### Monte's Well
@@ -5993,6 +6067,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 6k to 12k
 
 - **Creator:** Morin
+- **Align:** Neutral - 3 (a gorgeous naiad, a large catfish, a moving water plant)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 4
 - **Getting there:** portal, 12n, leave, 3n, 4e, dive
@@ -6036,12 +6111,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 641k to 34M
 
 - **Creator:** Rastafan
+- **Align:** Good - 1 (tinranor, guardian of the future) Evil - 1 (small opal dragon) Neutral - 46 (dhulia, princess of the neutral dragons, enormous emerald dragon, felsieran, council member of the neutral dragons, gaadaan, high lord of the neutral dragons, hoofaralig, titan portal warden, huvele, council member of the neutral dragons, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #1 Marbles Quest - #74 Dragon Shell
+- **Rewards:** Items - A scale from the hide of a dragon, one kind for each gem, for the Dragon Shell quest (knocked loose now and then while you fight that dragon), a piece of dragon bone (any dragon) Quest - #1 Marbles Quest - #74 Dragon Shell
 - **Rooms:** 218
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, ne, d, 4e, s, e, s, e, s, 2e, 3s, search, vortex, kill dragon
 - **Getting back:** climb, ne, vortex, 3n, 2w, n, w, n, w, n, 4w, u, sw, 3s, 3u, out, 2e, 9n, 11w, enter, 15w, portal
-- **Note:** This area is attached to Dragon Realms. You can acquire the following items from these mobs: Dhulia - Emerald Felsieran - Opal Gaadaan - Ruby Huvele - Pearl Keudyv - Amethyst Nemoulu - Topaz Osidei - Jade Praedye - Sapphire Ueheuh - Quartz Ziafen - Diamond Note: when fighting the Aurothon Guardian, this enemy is ...
+- **Note:** Kill the Dragon Guardian first (go dragonrealms), then sw, w. The bot dragonrealms starts there and walks every room but the challenge arena and the reef. This area is attached to Dragon Realms. You can acquire the following items from these mobs: Dhulia - Emerald Felsieran - Opal Gaadaan - Ruby Huvele - Pearl Keudyv - Amethyst Nemoulu - Topaz Osidei - Jade Praedye - Sapphire Ueheuh - Quartz Ziafen - Diamond Tinranor, Guardian of the Future (egg cavern) has Deacern's Amulet. Hoofaralig, Titan Portal Warden guards a portal that closes when you walk up to it. The Aurothon Guardian is on the reef (go aurothon) and has the Aurothon Shield and Shard. The Dragon Egg quest egg is in Tinranor's cavern (climb pile, search pile).
+- **Bot mobs:** Nemoulu, King of the Neutral Dragons, Dhulia, Princess of the Neutral Dragons, Ziafen, Prince of the Neutral Dragons, Gaadaan, High Lord of the Neutral Dragons, Praedye, High Lord of the Neutral Dragons, Keudyv, High Lady of the Neutral Dragons, Felsieran, Council Member of the Neutral Dragons, Huvele, Council Member of the Neutral Dragons, Osidei, Council Member of the Neutral Dragons, Ueheuh, Council Member of the Neutral Dragons, Tinranor, Guardian of the Future, Hoofaralig, Titan Portal Warden, dragon
+- **Bots:** `dragonrealms`
 
 <a id="newaroviangraveyard"></a>
 ### New Arovian Graveyard
@@ -6081,11 +6159,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pfunk
 - **Align:** Neutral Good
 - **Reset:** Natural, usually 30-50 minutes
-- **Bots:** norgrithmanor
 - **Rooms:** 77
 - **Getting there:** portal, 12n, leave, 6n, 8w, enter. HM Directions: portal wforest, 2e, 4s, enter
 - **Getting back:** leave, 4n, 2w, portal
 - **Note:** If you enjoy exploring, it is certain you'll like this rea. Locked doors and secret rooms, chests and mazes, this area has so much to figure out. At this time, the nuances of the area have yet to be 100 pct completed. Found so far: search rug, flip switch and swivel lamp in the hall west of the entrance open the door to the servants quarters (turning the lamp again shuts it, the switch locks the lamp). Push beam in the middle of the library opens the stairs to the wine cellar, and flip switch there shows a locked door. Search coats in the closet gives a tiny metal key, and search manure in the stable stall a small dung covered object. Not solved yet: the tiny key fits none of the three locked doors (the paladin's and grey mage's chambers upstairs, the cellar door), the dung object won't wash in the stables, and the hedge maze barricade is reinforced, a kick does nothing. The bot norgrithmanor walks every open room.
+- **Bot mobs:** Dagwood the Butler of Norgrith Manor, The Cook of Norgrith Manor, Garth the Squire, Silvia the Maid, An ebony pony, A black rat
+- **Bots:** `norgrithmanor`
 
 <a id="orctunnel"></a>
 ### Orc Tunnel
@@ -6199,6 +6278,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 2k to 7.4M*
 
 - **Creator:** Keeble
+- **Align:** Neutral - 1 (demon mite)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #93 Dragon Knight
 - **Rooms:** 374
@@ -6261,7 +6341,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 135
 - **Getting there:** portal, 12n, leave, n, 9ne, enter, n, nw, n, ne, n, d, sw
 - **Getting back:** ne, climb ...continue to climb (a lot) s, sw, s, se, s, leave, 19w, portal
-- **Note:** Hidden within Tensor's Hell, you'll find Pyron, a fire lich that is determined to have you fail at solving his puzzles.
+- **Note:** Hidden within Tensor's Hell, you'll find Pyron, a fire lich that is determined to have you fail at solving his puzzles. Careful: Pyron steals your gear and destroys it, and dying in his puzzle rooms can cost you what you wear, so only take things you can lose.
 
 <a id="rabbitfields"></a>
 ### Rabbit Fields
@@ -6269,13 +6349,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 7k to 1.5M
 
 - **Creator:** Rastafan
+- **Align:** Good - 1 (shamus) Evil - 3 (big vicious rabbit, ganderei cae, the evil alchemist, sun flower guardian)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #89 Kill Bahamut
-- **Rooms:** 97
+- **Rewards:** Quest - #96 Kill Bahamut (Shamus, in the shack: go rabbitfields, then 4w, s, w) Gear - Rabbit's Foot, 5 to every resistance (found lying in the field and the throne room), Long Green Vine (Sun Flower Guardian, at the center of the field) Items - Dark Black Potion with Yellow Floaties, more strength (Ganderei Cae: go cae2), Badger Fur (Vicious Badger)
+- **Rooms:** 101
 - **Getting there:** portal, 15e, leave, 11e, 3s
 - **Getting back:** 3n, 11w, enter, 15w, portal
-- **Bot mobs:** Vicious Rabbit, King of All Rabbits, Ganderei Cae, the Evil Alchemist
-- **Bots:** `cae`
+- **Note:** An open field with a rabbit hole in it (go cae, then d), with the King (go cae1) and the Alchemist's Lab under his throne (go cae2). Vicious Badgers and Vicious Rabbits roam the field and attack. Shamus in the shack can't be hurt until the Kill Bahamut quest is ready. The bot rabbitfields walks the whole field and the hole, cae only the hole. The deep holes and the Dark Cell under room 10240 open only when you dig with the Maul of the Titans. The far southwest corner leads down to Shansabyk's Castle.
+- **Bot mobs:** Vicious Rabbit, King of All Rabbits, Ganderei Cae, the Evil Alchemist, Vicious Badger, Sun Flower Guardian
+- **Bots:** `cae`, `rabbitfields`
 
 <a id="ralintarostower"></a>
 ### Ralintaro's Tower
@@ -6368,7 +6450,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="riliansalchemyacademy"></a>
 ### Rilian's Alchemy Academy
 
-**Fantasy**, mob class 3k to ?
+**Fantasy**, mob class 3k to 29k
 
 - **Creator:** Kohl
 - **Align:** Neutral
@@ -6570,7 +6652,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="seacave"></a>
 ### Seacave
 
-**Fantasy**, mob class 8.6k to 71k
+**Fantasy**, mob class 8.6k to 102k
 
 - **Creator:** Cirrus
 - **Reset:** Natural, usually 30-50 minutes
@@ -6598,7 +6680,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="seal"></a>
 ### Seal
 
-**Fantasy**, mob class 14k to 2.6M*
+**Fantasy**, mob class 14k to 27M
 
 - **Creator:** Tramane, Thyros, Kend
 - **Align:** Evil - 1 (titan legionnaire)
@@ -6608,13 +6690,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, nw, 12w, 2n, climb
 - **Getting back:** leave, 2s, 4e, portal
 - **Note:** Note titled 'Mystic Seal Expansion (Thyros, Tue Oct 10 20:07:42 2006): Arlane the Sorceress has been devoting her considerable intellectual faculties toward the study of a crystal matrix hidden in the hills of the Realm of Fantasy. It would seem she's finally close to cracking the enchantments protecting it.
-- **Bot mobs:** Targothia, Lord of the Shadow Demons, Titan Legionnaire, Rocont the Scorpion, Apprentice Magician, fire hydra, Earth elemental, Leyopan, Apprentice Prestidigitator, Shadow Demon, Earth Elemental (Short), Earth Elemental (Huge), Grey Earth Elemental, Velar the Bear, Guardian of the Order, Abrevis the White, Guardian of the Order, Piee Enat, Imp Apprentice, Air elemental, A jumbler, Water elemental, Water Weird, , the Water Nymph, Bazna'ad, Apprentice Mage, Zqylyfzzit, Apprentice Sorceress, Mind flayer, Adamantine Hulk (Bloody), Elder Brain, Illithid merchant, Zakain the Uncertain, Guardian of the Order, Kelianna, Apprentice Thaumaturge, Krastella the Feathered, Guardian of the Order, Aris the Luminant, Guardian of the Order, Calian, Apprentice Conjurer, Hablaes the Arcane, Guardian of the Order, Zombie Hulk, Skeleton Warrior, Heliosponte the Arch-Lich, Zombie (stinking), Shadow lord of the, A shadow serpent, Dostavel the Wolf, Guardian of the Order, Jaraa, Apprentice Illusionist, Incubus, Doom lord, Giant horned demon, Spined demon, fiend, Haddxlar, the Infernal Prince (demonic), Fire elemental, Oceshal the Mad, Guardian of the Order, Catlen the Morose, Guardian of the Order, Destaul the Venerable, Guardian of the Order, Marcus, Apprentice mage, Arlane, Supreme Sorceress of The Shining Star, Titan Gladiator, Giant stone warrior, Anaxcleos the Mad, Fallen Titan Lord of Ambragon, Titan Myrmidon, March the Uncanny, Guardian of the Order, Grabble the Content, Apprentice Enchantress, A huge elven skeleton, A nimble elven archer (undead)
+- **Bot mobs:** Targothia, Lord of the Shadow Demons, Titan Legionnaire, Rocont the Scorpion, Apprentice Magician, fire hydra, Earth elemental, Leyopan, Apprentice Prestidigitator, Shadow Demon, Earth Elemental (Short), Earth Elemental (Huge), Grey Earth Elemental, Velar the Bear, Guardian of the Order, Abrevis the White, Guardian of the Order, Piee Enat, Imp Apprentice, Air elemental, A jumbler, Water elemental, Water Weird, the Water Nymph, Bazna'ad, Apprentice Mage, Zqylyfzzit, Apprentice Sorceress, Mind flayer, Adamantine Hulk (Bloody), Elder Brain, Illithid merchant, Zakain the Uncertain, Guardian of the Order, Kelianna, Apprentice Thaumaturge, Krastella the Feathered, Guardian of the Order, Aris the Luminant, Guardian of the Order, Calian, Apprentice Conjurer, Hablaes the Arcane, Guardian of the Order, Zombie Hulk, Skeleton Warrior, Heliosponte the Arch-Lich, Zombie (stinking), Shadow lord of the, A shadow serpent, Dostavel the Wolf, Guardian of the Order, Jaraa, Apprentice Illusionist, Incubus, Doom lord, Giant horned demon, Spined demon, fiend, Haddxlar, the Infernal Prince (demonic), Fire elemental, Oceshal the Mad, Guardian of the Order, Catlen the Morose, Guardian of the Order, Destaul the Venerable, Guardian of the Order, Marcus, Apprentice mage, Arlane, Supreme Sorceress of The Shining Star, Titan Gladiator, Giant stone warrior, Anaxcleos the Mad, Fallen Titan Lord of Ambragon, Titan Myrmidon, March the Uncanny, Guardian of the Order, Grabble the Content, Apprentice Enchantress, A huge elven skeleton, A nimble elven archer (undead)
 - **Bots:** `seal`, `banshees3`
 
 <a id="serinth"></a>
 ### Serinth
 
-**Fantasy**, mob class 71 to 40k
+**Fantasy**, mob class 71 to 6.6M
 
 - **Creator:** Bran
 - **Align:** Evil - 1 (skeletal warrior)
@@ -6933,12 +7015,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 156 to 99k
 
 - **Creator:** Rampage and Vraal
+- **Align:** Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 2 (death guardian, sinner) Neutral - 20 (black stallion, black stone gargoyle, blood general, blood shark, bouncer, cobra, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt Gear - Sword of Lazarus
 - **Rooms:** 139
 - **Getting there:** portal, 12w, leave, 3w, nw, sw, 4w, sw, trail
 - **Getting back:** trail, 2e, 2s, portal. From Fantasy to entrance near Road portal: portal, 12n, leave, 11n, 3e, 3n, 7w, 2n, path, e. Return to Fantasy: w, path, 2s, w, portal
-- **Note:** Further exploration of the Temple (through the blood pool) is as follows: n, nw, sw, e, ne, n, nw, w, sw, se, dive into pool swim n, swim e, swim s, swim s (again), swim w, swim s, swim s (again), 2s To return to Fantasy from this point, travel: n, swim n, swim e, swim n, swim n (again), swim w, swim s, surface, nw, ...
+- **Note:** go drackonus: the road side with the blood pool, dive pool to get in. Sharks in the pool block the way until they are killed. The west corridor has a hole: leap across hole, then disarm trap before enter, or the dart gets you. leap back returns. End of the barracks: search stones, then insert 1 to 16 until the Door of Pain opens (the three right holes are random, the rest are poisoned). The six Matrix rooms behind it each have a gargoyle that wakes when you examine the chest. A tripwire in the barracks sometimes calls stone harpies and a forcefield that holds you for about a minute and a half. go icefortress: the plain above the ice fortress, ice drops you in. Its robots build a twin of you to fight, push surface gets you out. Grandfather Tree: search walls at the Dead End (2nd floor) leads to the treasure room and its ogre, search wall gets you out. The guard in the muddy catacomb has the First half of amulet. The guards on the 2nd floor want a pass to see the King
+- **Bot mobs:** Blood Soldier, Shaitain Soldier, Blood General, Death Guardian, Crystal Stone Gargoyle, Red Stone Gargoyle, Green Stone Gargoyle, Black Stone Gargoyle, Master Stone Gargoyle, Egamarian High Priest, Ren Ar of Tredor, Tran of Tredor, Ogre Guard of the Treasury, A Bouncer, The Bartender, A pixie guard, A pixie sweeper, A pixie chef, A priest, A sinner, A Gardener, A peacock, A black stallion, An elk, A fawn, A squirrel
+- **Bots:** `templeofdrackonus`
 
 <a id="templeoflight"></a>
 ### Temple of Light
@@ -6980,9 +7065,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="templeofthezombiegod"></a>
 ### Temple of the Zombie God
 
-**Fantasy**, mob class 33 to 
+**Fantasy**, mob class 33 to 53k
 
 - **Creator:** Pistil
+- **Align:** Good - 1 (wyk - the hobbled old necromancer) Evil - 6 (huge zombie, large zombie, strong zombie, thin zombie, weak zombie, zombie (glowing))
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 31
 - **Getting there:** (to Wyk, inside Wayhaven) portal, 12e, 2n, 4w, 3n, e, d
@@ -7020,16 +7106,19 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 92 to 42k
 
 - **Creator:** Razorx
+- **Align:** Good - 8 (dark barbarian man, fat barbarian boy, huge barbarian woman, lean barbarian woman, little barbarian boy, pesky barbarian boy, ...) Neutral - 6 (barbarian hunter, barbarian jemadar, barbarian mystical seer, groundhog, red fox, small black beetle)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 72
 - **Getting there:** portal, 12n, leave, 5n, 13w, s, w
 - **Getting back:** 3e, 3n, 2e, 3n, w, portal
-- **Note:** There is a sword to be gained while traveling within this area.
+- **Note:** The Barbarian Lord wields the sword of the area, the barbarian High Lord's Sword. Its handle has an empty socket. The way to him is through the hall of war (west of the plains room 20285). pull rope on the dock drops you under the lake (search muck there finds a stone stuck in it), swim towards the light brings you back. The dock then stays sunk until the area resets. Things on the ground are too far away to pick up while you float, so land first.
+- **Bot mobs:** Barbarian Lord, Barbarian Jemadar, Barbarian Hunter, Barbarian Mystical Seer, Barbarian Man, Barbarian Woman, Barbarian Boy, Barbarian Girl, Red Fox, Small Black Beetle, Bison, Groundhog, Rattlesnake
+- **Bots:** `barbarianplains`
 
 <a id="cityofwestersea"></a>
 ### The City of Westersea
 
-**Fantasy**, mob class 34 to 55k
+**Fantasy**, mob class 34 to 29.4M
 
 - **Creator:** Ink
 - **Reset:** Natural, usually 30-50 minutes
@@ -7058,12 +7147,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 26k to 759k
 
 - **Creator:** Rastafan
+- **Align:** Neutral - 1 (dragon guardian)
 - **Reset:** Natural, usually 30-50 minutes
 - **Hit around:** Yes
 - **Rooms:** 3
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, ne, d, 4e, s, e, s, e, s, 2e, 3s, search, vortex
 - **Getting back:** vortex, 3n, 2w, n, w, n, w, n, 4w, u, sw, 3s, 3u, out, 2e, 9n, 11w, enter, 15w, portal
-- **Note:** Within this area, you'll also find the Neutral Dragon Realms area which is primarily the majority of what is commonly referred to as 'Dragon Realms'. Visit the Dragon Realms page to learn more about both areas.
+- **Note:** The Dragon Guardian at the entrance (go dragonrealms) blocks the path down until he is killed. Within this area, you'll also find the Neutral Dragon Realms area which is primarily the majority of what is commonly referred to as 'Dragon Realms'. Visit the Dragon Realms page to learn more about both areas.
 
 <a id="drowkingdomoffedarshad"></a>
 ### The Drow Kingdom of fe dar Shad
@@ -7071,13 +7161,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**
 
 - **Creator:** Rastafan
+- **Align:** Good - 1 (brave elven warrior) Evil - 34 (angry drow mob (about 470 members), armored demon, bandriggan predator demon, bashnadderei, big ugly, branatharus, ...) Neutral - 3 (ghost of a titan, jibbering slime, unconscious dwarf)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #89 Kill Bahamut Quest - #94 Vole the Hateful
 - **Rooms:** 252
 - **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, 3e, 2se, 5s, 2sw
 - **Getting back:** out, 2e, 9n, 11w, enter, 15w, portal
-- **Bot mobs:** Cerberus, Devil, Lesser Devil, Large Devil, Greater Devil, Devil Prince, Devil Lord, Devil Guard, Riioul, Ibnixis, Rabsitho, Blood Beast, Haggard Beast
-- **Bots:** `hell`, `hell2`
+- **Note:** Bots: drowkingdom walks the Underdark, the temple, the barracks and the school, drowmaze walks the maze, the palace and the cavern. Kill what stands above a stairs in the maze before going down, or you land in Hell. A Sneaky Thief in a dead end of maze level 1 steals from your bags. The Angry Drow Mob at the east end of the Underdark can't be hurt. In the Evil Chambers, move altar opens a passage to the Hall of Heroes, too narrow with a lot in your bags. The trap door under the Dark Throne (search throne, open door) opens only once Vasyrach is dead, and the corridor below needs the word the voices mumble in the dusty corner of the cavern (Vole the Hateful quest). The dwarf in the Dark Cell is behind a door that open door picks. A trap door can open in the secret passage south of the Underdark.
+- **Bot mobs:** Altar Guard, Drow High Priestess, High Priestess Guardian, Drow Temple Priestess, Drow Temple Guard, Guard Captain, Elite Drow warrior, Drow warrior, Drider Guard, Hell Hound, Drow Teacher, The Drow Bartender, Raving Drow, Young Drow, Drow Child, Drow Infant, Strong Drow Warrior, Drow Soldier, Drow Prison Guard, Small Black Dragon, Whip Snake, Flailing Beast, Drow Palace Guard, Arriana, Drow Princess, Sneaky Thief, Small Blue Dragon, Umber Hulk, Brave Elven Warrior, Bashnadderei, Jibbering Slime, An unconscious dwarf, Vasyrach, Demon Spider, Sword Spider, Bandriggan Predator Demon, Shook Shirek, Armored Demon, Demon Guard, Oranin Kerar, Drow Princess, Urys, Drow Princess, Drow Cleric, Drow Magistrate, Small White Dragon, Large Beholder, Big Ugly, Fire Elemental, Eleari, Drow Princess, Armed Demon, Gor Shirek, Two-Headed Troll, Branatharus, The Death Demon, Ghost of a Titan
+- **Bots:** `drowkingdom`, `drowmaze`
 
 <a id="graveyard"></a>
 ### The Graveyard
@@ -7158,14 +7250,17 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="lostvillageofwillothorn"></a>
 ### The Lost Village of Willothorn
 
-**Fantasy**, mob class  to 
+**Fantasy**
 
 - **Creator:** Muzicchik
+- **Align:** Good - 5 (farmer working his field, little boy playing happily, willothorn citizen tending her garden, willothorn elder staring at you, willothorn guard eyeing you closely)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 34
 - **Getting there:** portal, 12w, leave, 2w, 5s, 2e
 - **Getting back:** 2w, 5n, 2e, enter, 12e, portal
 - **Note:** Dive at the beach and swim to the light. grab light blinds you for a while and puts you in the Huge Atrium. The guard there lets you in when you say explore: he thinks it over, then opens the door and walks you into the Village Square. If he is dead the door stays shut until he comes back, and touch orb takes you back out. In the large building, panta seere leads into the High Council Chambers. The elder in the Council Common Room keeps you off the stairs, and with him dead they still don't open, so what is upstairs is not known yet. The willothorn bot starts and ends in the Village Square.
+- **Bot mobs:** A Willothorn Elder staring at you, A Willothorn Elder, A Willothorn citizen tending her garden, A Willothorn citizen, A Willothorn Farmer, A farmer working his field, A little boy playing happily, A Willothorn Guard
+- **Bots:** `willothorn`
 
 <a id="mews"></a>
 ### The Mews
@@ -7173,6 +7268,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 4k to 389k
 
 - **Creator:** Tiro
+- **Align:** Neutral - 1 (mugger)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #99 Wayhaven
 - **Rooms:** 30
@@ -7252,7 +7348,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 20
 - **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist ...wait in, n, nw, n, ne, n, nw, n, ne, n, 9w, n
 - **Getting back:** exit, 9e, s, sw, s, se, s, sw, s, se, s, enter mist ...wait e, n, portal
-- **Note:** Note titled 'Theatre of Souls (Requiem, Sun Mar 28 12:32:51 2004): The fifty-third Marquis of the House of Bathory has reopened his ancient theatre in Barovia and welcomes the public to view the finest ballet in the land. This area is recommended for levels 45 and above.
+- **Note:** Note titled 'Theatre of Souls (Requiem, Sun Mar 28 12:32:51 2004): The fifty-third Marquis of the House of Bathory has reopened his ancient theatre in Barovia and welcomes the public to view the finest ballet in the land. This area is recommended for levels 45 and above. The mahogany doors from the foyer to the stalls and the stage are locked and need a key. The bot theatreofsouls walks the rest: the foyers, the halls, the balcony and the private boxes, where the shadowy cowled figure is Ferencz Bathory.
+- **Bot mobs:** Harlequin, Shadowy Cowled Figure
+- **Bots:** `theatreofsouls`
 
 <a id="thistlebeardsgalleon"></a>
 ### Thistlebeard's Galleon
@@ -7299,6 +7397,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 8k to 438k
 
 - **Creator:** Mischief and Kintax
+- **Align:** Good Neutral Evil
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Sceptre of Might from Rutha-Al, snake fangs, ivory bars from the treasure room (a one time pickup of about 2.4k coins with it), about 1.2k coins from the treasure chest mimic. Quest - #84 Rutha-Al
 - **Rooms:** 35
@@ -7453,7 +7552,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 10
 - **Getting there:** portal, 15e, leave, 6e, 2s, 3w, in
 - **Getting back:** out, 3e, 2n, 6w, enter, 15w, portal
-- **Note:** Purchase a fishing rod from the store and travel over to the jetty ('s, 2w, 2n' from store) and 'fish in river'. It may take a few tries before you catch anything. Once you've killed the troll boss though, the entire area will attack you on sight (this includes the bartender and shopkeeper).
+- **Note:** Purchase a fishing rod from the store and travel over to the jetty ('s, 2w, 2n' from store) and 'fish in river'. It may take a few tries before you catch anything, then the river is overfished until the area resets. The scales on the jetty show the weight of the last catch. Once you've killed the troll boss though, the entire area will attack you on sight (this includes the bartender and shopkeeper).
+- **Bot mobs:** River Troll, Cave Troll, Fat, Wealthy Old Troll, Two-headed Bartroll, Enormous Troll Boss
+- **Bots:** `trollalliance`
 
 <a id="trollbridge"></a>
 ### Troll Bridge
@@ -7489,11 +7590,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Peeron
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Healing scroll (search skeletons)
 - **Rooms:** 2
 - **Getting there:** portal, 12n, leave, 11n, 7e, 8n, enter
 - **Getting back:** leave, 4w, 5n, portal
 - **Note:** This area will provide a healing scroll. Note that this scroll is unusable by any guild that has a guild command of 'heal'. An aggressive Troll waits in the end room, and the mass of troll flesh it leaves keeps growing. search skeletons there kicks out the healing scroll, then get scroll. No bot, one weak mob.
-- **Mobs:** Troll
 
 <a id="trollforest"></a>
 ### Troll Forest
@@ -7638,6 +7739,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 300 to 219k
 
 - **Creator:** Tiro
+- **Align:** Mixed (guards and sergeants good, citizens evil)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Stat boost item
 - **Getting there:** portal (bam, you're there)
@@ -7805,9 +7907,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 | Area | Class | Align | Dungeon | Bots |
 |---|---|---|---|---|
-| [A Quiet Swamp](#quietswamp) | 24k to 27k |  |  |  |
+| [A Quiet Swamp](#quietswamp) | 24k to 27k | Good - 1 (pathetic swampman) |  |  |
 | [A Refugee House](#refugeehouse) | 75 to 305 |  |  |  |
-| [Abandoned Building](#abandonedbuilding) | 71 to 13k | 2 : Evil 2 : Good |  | abandonedbuilding |
+| [Abandoned Building](#abandonedbuilding) | 71 to 16k | 2 : Evil 2 : Good |  | abandonedbuilding |
 | [Aegis Global](#aegisglobal) | 30k to 129M | Neutral / 181 mobs counted | yes | aegis, aegis-14, aegis-15, aegis-5-7, aegis-7, troopers, aegis-all |
 | [Air Force Base](#airforcebase) | 1k to 30k |  |  | airforcebase |
 | [Airport Arcade](#airportarcade) |  |  |  |  |
@@ -7815,7 +7917,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Alien/Alpha](#alienalpha) | 92 to 69k | Evil - 1 (alien) |  | alphateam, alphateam2 |
 | [Alpha Team and Alien Ship 2.0](#alphateamandalienship20) | 48k to 92M |  |  |  |
 | [Antimammonist Vault](#antimammonistvault) | 43k to 328k | Neutral |  | antimammonist |
-| [Atlanta](#atlanta) | 71 to 13k |  |  | atlanta |
+| [Atlanta](#atlanta) | 71 to 79k | Evil - 1 (cyberpriest) |  | atlanta |
 | [Aurora Missile Base](#auroramissilebase) | 347 to 14k | Good |  |  |
 | [Bandit Camp](#banditcamp) | 5k to 8k | 3 - Neutral |  | banditcamp |
 | [Battlestar Galactica](#battlestargalactica) | 48k to 133k |  |  |  |
@@ -7831,20 +7933,20 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Collapsed Subway](#collapsedsubway) | 14k to 17k |  |  |  |
 | [Contention Training Grounds](#contentiontraininggrounds) | 14k to 23k |  |  | contention |
 | [Crashed Plane](#crashedplane) | 326 to 13k | 4 : Evil 3 : Good |  |  |
-| [Crashed Satellite](#crashedsatellite) | 2k to 2k | Evil - 1 (man from the corporation of n.s.s) |  | crashedsatellite |
-| [CybDom Inc.](#cybdominc) | 7k to 35k |  |  |  |
+| [Crashed Satellite](#crashedsatellite) | 2k to 4k | Evil - 1 (man from the corporation of n.s.s) |  | crashedsatellite |
+| [CybDom Inc.](#cybdominc) | 7k to 35k | Evil - 2 (cyberized guard, cybernetic leader) |  | cybdominc |
 | [Cybers Insurance](#cybersinsurance) | 184 to 4k |  |  |  |
 | [D.C. Megatech](#dcmegatech) | 19 to 52k |  |  | dcmegatech, dcmegatech100, dcmegatech150, dcmegatech200, dcmegatech250, dcmegatech300, dcmegatech-all |
 | [D.C. Megatech 2.0](#dcmegatech20) | 24k to 19M | Neutral |  | dcmegatech20-50, dcmegatech20-100, dcmegatech20-150, dcmegatech20-200, dcmegatech20-250, dcmegatech20-300, dcmegatech20-all |
 | [Dan's Garage](#dansgarage) | 55 to 2k | 1 : Neutral |  | dansgarage |
 | [Dead-End Alley](#deadendalley) | 96 to 101 |  |  |  |
 | [Desert Mine](#desertmine) | 7k to 9k |  |  |  |
-| [Desert Path](#desertpath) | 14k to 15k | 1 - Evil |  |  |
-| [Detroit](#detroit) | 373 to 69k | Good - 6 (baglady, cyber enforcer, homeless man, metro cop, patrol officer, teasel) Evil - 10 (huge metallaskull gang member, large black spider gang member, leggy metallaskull gang member, nuke addict, nuke dealer, punk, ...) Neutral - 7 ('72 plymouth duster, alligator, armoured carrier, crysler c.o.f. turbo, e.d. 260, gm * idea, ...) |  |  |
+| [Desert Path](#desertpath) | 14k to 15k | Evil - 1 (solar-powered cyberguy) |  | desertpath |
+| [Detroit](#detroit) | 373 to 69k | Good - 6 (baglady, cyber enforcer, homeless man, metro cop, patrol officer, teasel) Evil - 10 (huge metallaskull gang member, large black spider gang member, leggy metallaskull gang member, nuke addict, nuke dealer, punk, ...) Neutral - 7 ('72 plymouth duster, alligator, armoured carrier, crysler c.o.f. turbo, e.d. 260, gm \* idea, ...) |  |  |
 | [Drexler Nanolabs](#drexlernanolabs) | 65k to 349k | Evil - 9 (dr. annika stenholm, dr. chaim menhoud, dr. grigoriy zhukov, dr. li zhao wong, dr. madhanraj selvaraj, dr. miroslav havel, ...) |  | drexlernanolabs |
 | [Drug Lab](#druglab) | 4k to 22k | Neutral - 3 (a hard-faced guard, a naked worker, julio ginelli) |  | druglab |
 | [Duke Nukem](#dukenukem) | 11k to 48k |  |  | dukenukem |
-| [Dune](#dune) | 92 to 39k\* |  |  | dune |
+| [Dune](#dune) | 92 to 39k* |  |  | dune |
 | [Dunebuggy](#dunebuggy) |  |  |  |  |
 | [EMA Complex](#emacomplex) | 3k to 17k |  |  |  |
 | [Environmentalist Camp](#environmentalistcamp) | 6k to 24k |  |  | environmentalistcamp |
@@ -7879,12 +7981,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mantis Swamp](#mantisswamp) | 47k to 62k |  |  |  |
 | [Mantis Swamp 2.0](#mantisswamp20) | 47k to 62k |  |  | mantis2 |
 | [Mantle Corps](#mantlecorps) | 14k to 37k |  |  | mantlecorps |
-| [Mars](#mars) | 8k to 57k |  |  | mars |
-| [Mega-Tokyo](#megatokyo) | 17k to 69k |  |  | megatokyo |
+| [Mars](#mars) | 8k to 57k | Good - 10 (agitated looking colonist, awed tourist, bubbly hotel clerk, burly looking colonist, cytel miner, old man minding his store, ...) Evil - 4 (dr. gnolwrite, the cytel bioengineer, smiling customs agent, steroid pumped goon, tired looking man) Neutral - 12 (alluring dark haired woman, burly barkeep, cytel minebot, cytel mining guard, drunkard, lorna greever, owner of purgatory, ...) |  | mars |
+| [Mega-Tokyo](#megatokyo) | 17k to 634k |  |  | megatokyo |
 | [mega-tokyo-bike-shop](#megatokyobikeshop) | 25k to 30k |  |  |  |
 | [Mercenary Tent](#mercenarytent) | 2k to 3k | Evil - 1 (huge mercenary soldier) |  | mercenarytent |
 | [MicroTech](#microtech) | 6k to 40k |  |  |  |
-| [Midways Space Station](#midwaysspacestation) |  to  |  |  | midwaysspacestation |
+| [Midways Space Station](#midwaysspacestation) |  |  |  | midwaysspacestation |
 | [Military Bunker](#militarybunker) | 827 to 90k | Neutral Evil |  | bunker |
 | [Military Camp](#militarycamp) | 3k to 31k |  |  |  |
 | [MK \]\[ Machine](#mkmachine) | 15k to 807k |  |  |  |
@@ -7895,7 +7997,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [New York City](#newyorkcity) |  to  |  |  |  |
 | [NYPD](#nypd) | 14k to 37k | 10 - Good |  | nypd |
 | [O'Hare International Airport](#ohareinternationalairport) | 16k to 50k |  |  |  |
-| [Oasis in the Badlands](#oasisinthebadlands) | 3k to 4k |  |  | oasisinthebadlands |
+| [Oasis in the Badlands](#oasisinthebadlands) | 3k to 19k |  |  | oasisinthebadlands |
 | [Oil Storage Cave](#oilstoragecave) | 12k to 13k |  |  |  |
 | [Old Guard Tower](#oldguardtower) | 984 to 5k |  |  |  |
 | [Outlaw's Train](#outlawstrain) | 4k to 37k |  |  |  |
@@ -7908,7 +8010,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ruined Reactor](#ruinedreactor) | 7k to 10k |  |  |  |
 | [Samurai Showdown](#samuraishowdown) | 84 to 9k |  |  |  |
 | [Sandman's Oasis](#sandmansoasis) | 12k to 18k |  |  | sandmansoasis |
-| [Satellite Tracking Station](#satellitetrackingstation) | 329 to 64k | Good Neutral |  |  |
+| [Satellite Tracking Station](#satellitetrackingstation) | 329 to 64k | Good Neutral |  | satellite |
 | [Schroedinger's Lab](#schroedingerslab) | 43k to 45k |  |  |  |
 | [Science Wastelands](#sciencewastelands) |  |  |  |  |
 | [Section Z](#sectionz) | 13k to 138M | Slightly Evil | yes | sectionz, sectionz-arcade, sectionz-fast, sectionz-20, sectionz-40 |
@@ -7934,9 +8036,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Underground Bunker](#undergroundbunker) | 11k to 11k | Neutral : 1 |  |  |
 | [Underwood Disease Testing Center](#underwooddiseasetestingcenter) | 280 to 7k |  |  |  |
 | [USS Enterprise (TNG)](#ussenterprisetng) | 34 to 8k |  |  |  |
-| [Valley of the Tribes](#valleyofthetribes) | 26k to 49k |  |  | valleyofthetribes |
+| [Valley of the Tribes](#valleyofthetribes) | 26k to 54k |  |  | valleyofthetribes |
 | [Voodoo Scavengers](#voodooscavengers) | 12k to 116k |  |  |  |
-| [Warhammer 40,000](#warhammer40000) | 71 to 10k |  |  | warhammer |
+| [Warhammer 40,000](#warhammer40000) | 71 to 19k |  |  | warhammer |
 | [Water Tower](#watertower) | 8k to 28k | 5 : Neutral |  |  |
 | [Wax Museum](#waxmuseum) | 15k to 70k | Repulsive and Loathsome Neutral Good |  |  |
 | [Weather Station](#weatherstation) | 8k to 49k | 6 : Neutral |  |  |
@@ -7949,11 +8051,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 24k to 27k
 
 - **Creator:** Polsy
+- **Align:** Good - 1 (pathetic swampman)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 3
 - **Getting there:** enter, u, 4n, d, 4n, 13e, path
 - **Getting back:** path, 13w, 4s, u, 4s, d, out
-- **Note:** The 'creature' in this area has had some bad luck when he decided to trust the genetic labs into adding enhancements to him, to make him "better". He's now a swampman (but identifies to creature).
+- **Note:** The 'creature' in this area has had some bad luck when he decided to trust the genetic labs into adding enhancements to him, to make him "better". He's now a swampman (but identifies to creature), and he walks around between the three rooms.
 
 <a id="refugeehouse"></a>
 ### A Refugee House
@@ -7969,7 +8072,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="abandonedbuilding"></a>
 ### Abandoned Building
 
-**Science**, mob class 71 to 13k
+**Science**, mob class 71 to 16k
 
 - **Creator:** Groosh
 - **Align:** 2 : Evil 2 : Good
@@ -8087,16 +8190,18 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="atlanta"></a>
 ### Atlanta
 
-**Science**, mob class 71 to 13k
+**Science**, mob class 71 to 79k
 
 - **Creator:** Cletus
+- **Align:** Evil - 1 (cyberpriest)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #59 Shadowrun Quest - #62, Scavenger Hunt Coins - about 5,700 a clear Items - A Hollings RX assault rifle, Partial security armour, A fragmentation grenade, An armoured longcoat
+- **Reputation:** Pinnacle Tower
 - **Rooms:** 176
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road
 - **Getting back:** n, 12w, 3s, path, w, u, 3w, d, out
 - **Note:** This area is full of terrible drivers that will run you over with their vehicle as soon as you enter the room. No worries through, all of the drivers are relatively small class. Atlanta is also home for the Tower of Cletus (3 rooms), which can only be accessed via the Center of Town when it's activated by a Wizard. The cars hit as soon as you walk in, killing one leaves its driver to kill too. Kills are many but small, a full clear is about 80 kills for 130K and 5,700 coins, with heaps of guns and armour (rifles, grenades, security armour, crowbars). The stairs up in the Green Lightning gang house are behind a steel door. Cowboy the netrunner drops a door remover for it: activate remover at the booth in the sewer (down from the long alley), then remove door, u. The gang leader up there drops a passcard: activate passcard at the booth in the F.T.S! leader's room, then insert passcard, n on sub-level 5 of the parking garage opens a hallway with a patrol drone and a skill-chipped monosword (push button, s to get out). Mixing up the two booths makes the turrets shoot. The bot does all of it by itself. The basement past the hallway turns away a character who has finished the Shadowrun quest. The subway station (board train) leads to the airport when a train is in. Bullet trains stop in the subway under the street (board train, exit at the stop, one every 2 minutes or so). The loop only runs one way: Houston Transportation Center, Atlanta Central Hub, MARTA Northwest and back to Houston. MARTA Northwest, under the airport, can only be reached by train, and the room east of it has the train to Detroit.
-- **Bot mobs:** A Volkswagon Emperor, A BMW Poleis, Giant Mack Truck, An Aztech Uno, Mitsubishi Nightliner driven by a couple of five-year-olds, Ares Roadster, trying to kill you, Toyota-Chrysler Jackrabbit 2050, driven by your Dean of Students, A 1973 Plymouth Duster, back from the dead, Porsche 944 turbo, A Typical Male Driver, A Typical Female Driver, A Typical Fat Driver, A Typical Teenage Driver, A Rich Bastard Driver, Truck Driver, A common street thug, gang member, gang leader, A sewer rat, Cowboy the netrunner, Bigger Badder Brother Earl, A 4th Reich security guard, A Huge Security Guard, An Atlanta Metro police officer, A homeless man, A homeless woman, A homeless vagrant, A city worker, A five-year-old delinquent, A low-level corporate executive, Bank teller, A newspaper vendor, news reporter, A church usher, An FCCCP Bible-beater, A cyberpriest, A church police, The CyberPope
+- **Bot mobs:** A Volkswagon Emperor, A BMW Poleis, Giant Mack Truck, An Aztech Uno, Mitsubishi Nightliner driven by a couple of five-year-olds, Ares Roadster, trying to kill you, Toyota-Chrysler Jackrabbit 2050, driven by your Dean of Students, A 1973 Plymouth Duster, back from the dead, Porsche 944 turbo, A Typical Male Driver, A Typical Female Driver, A Typical Fat Driver, A Typical Teenage Driver, A Rich Bastard Driver, Truck Driver, A common street thug, gang member, gang leader, A sewer rat, Cowboy the netrunner, Bigger Badder Brother Earl, A 4th Reich security guard, A Huge Security Guard, An Atlanta Metro police officer, A homeless man, A homeless woman, A homeless vagrant, A city worker, A five-year-old delinquent, A low-level corporate executive, Bank teller, A newspaper vendor, news reporter, A church usher, An FCCCP Bible-beater, A cyberpriest, A church police, The CyberPope, A typical commuter, A patrol drone, A vile scum of a politician
 - **Bots:** `atlanta`
 
 <a id="auroramissilebase"></a>
@@ -8210,13 +8315,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 92 to 152k
 
 - **Creator:** Mischief
+- **Align:** 2 Good, 3 Evil
 - **Reset:** Natural reset (30m - 1h)
 - **Rewards:** Quest - #61 Pub Crawl
 - **Rooms:** 19
 - **Getting there:** enter, u, 4n, d, 11n, 2e, enter
 - **Getting back:** leave, 2w, 11s, u, 4s, d, out
 - **Note:** The evil demon, Icodileies, has coerced two villagers to live in this destitude area, taking all of their riches and leaving them with nothing. A one armed old man keeps you out of his tent, where a distillery stands, until he is dead. In the room with the torch stands, pull left torch and go e at once to get into the White Structure. Once Icodileies is dead, sit throne there and a few seconds later you stand in his treasure chamber. Eight pedestals float around it, and the map knows the code to think for each one, so just type a direction (and the way back). Some hold jewelry to sell: get anklet, get earrings, get bracelet. portal leads back down.
-- **Bot mobs:** Demon Guard, Icodileies
+- **Bot mobs:** Demon Guard, Icodileies, One armed old man, Scared little old woman
 - **Bots:** `camazots`
 
 <a id="carnegiehall"></a>
@@ -8309,9 +8415,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="crashedsatellite"></a>
 ### Crashed Satellite
 
-**Science**, mob class 2k to 2k
+**Science**, mob class 2k to 4k
 
 - **Creator:** Mithrandir
+- **Align:** Evil - 1 (man from the corporation of n.s.s)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 3
 - **Getting there:** enter, u, 4n, d, 13n, 9w, buried-trailer
@@ -8326,11 +8433,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 7k to 35k
 
 - **Creator:** Polsy
+- **Align:** Evil - 2 (cyberized guard, cybernetic leader)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 4
 - **Getting there:** enter, u, 3e, d, e, path, 8n, 17e, enter
 - **Getting back:** out, 17w, 8s, path, w, u, 3w, d, out
 - **Note:** CybDom, short for Cybernetic Domination, is possibly the army base for cybernetic warriors. Looking through the documents within the area, you can find plans that "describe how a small army of well-armed cybernetic warriors could invade and take over the ruling of Atlanta.
+- **Bot mobs:** A cyberized guard, A Cybernetic Leader
+- **Bots:** `cybdominc`
 
 <a id="cybersinsurance"></a>
 ### Cybers Insurance
@@ -8418,12 +8528,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 14k to 15k
 
 - **Creator:** Polsy
-- **Align:** 1 - Evil
+- **Align:** Evil - 1 (solar-powered cyberguy)
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Drops seen: Solar panel from A solar-powered cyberguy
 - **Rooms:** 3
 - **Getting there:** enter, u, 4n, d, n, 8w, s, path
 - **Getting back:** path, n, 8e, s, u, 4s, d, out
-- **Note:** By traveling to the end of the path, looking at the ground, you'll find 'A solar-powered cyberguy'. Killing him will give you a 'Solar Panel'. At this point, it is unknown what the panel does. Solar panel A blue metallic solar panel, which reflects the light shining upon it.
+- **Note:** At the end of the path, 'examine ground' digs up 'A solar-powered cyberguy' (kill cyberguy). Killing him will give you a 'Solar Panel'. At this point, it is unknown what the panel does. Solar panel A blue metallic solar panel, which reflects the light shining upon it.
+- **Bot mobs:** A solar-powered cyberguy
+- **Bots:** `desertpath`
 
 <a id="detroit"></a>
 ### Detroit
@@ -8431,6 +8544,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 373 to 69k
 
 - **Creator:** Pistil
+- **Align:** Good - 6 (baglady, cyber enforcer, homeless man, metro cop, patrol officer, teasel) Evil - 10 (huge metallaskull gang member, large black spider gang member, leggy metallaskull gang member, nuke addict, nuke dealer, punk, ...) Neutral - 7 ('72 plymouth duster, alligator, armoured carrier, crysler c.o.f. turbo, e.d. 260, gm \* idea, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 137
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter
@@ -8561,6 +8675,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 384 to 6.4M
 
 - **Creator:** Pistil
+- **Align:** Good Evil
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 98
 - **Getting there:** enter, u, 4n, d, 24n, 4e, d
@@ -8650,12 +8765,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Pistil
 - **Align:** Good
 - **Reset:** Natural, usually 30-50 minutes
-- **Bots:** gencorps
 - **Rewards:** MultiComponent Armour
 - **Rooms:** 43
 - **Getting there:** enter, u, 3e, d, e, path, 12n, road
 - **Getting back:** road, 12s, path, w, u, 3w, d, out
 - **Note:** GenCorps has been working on building the MultiComponent armour. Since the attack from the Silicon Wraiths, they've moved their armour behind locked doors. Locate the sergeant with the passcard and work your way through the guards to reach the armour. Information missing or incorrect for this area? The GenCorps Sergeant in the office on the ground floor drops the passcard. The button in the tube at the east end of the ground floor hallway takes you up to the second floor, where the Strike Guards and the Strike Team Battle Master are. The passcard door is at the east end of the second floor: insert passcard, then e. The slot keeps the card, so it opens once, and you need a new card next time. Coming back out needs no card. The stairs lead down to a code door: enter 1,2,6,7,1, then w. The map does both doors for you. Behind it, Frost, Burn and Vitality attack on sight in the War Room, and the two Store Rooms hold MultiComponent Armour pieces (Leg Casing and Torso Components) and a Battle Glove.
+- **Bot mobs:** Compound Guard, M516 Patroller, GenCorps Officer, GenCorps Sergeant, Strike Guard, Strike Team Battle Master, Frost, Burn, Vitality
+- **Bots:** `gencorps`
 
 <a id="genlab"></a>
 ### Genlab
@@ -8750,6 +8866,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 3k to 158k
 
 - **Creator:** Pistil
+- **Align:** Good
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 20
 - **Getting there:** enter, u, 4n, d, 19n, 3e
@@ -8769,7 +8886,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 6
 - **Getting there:** enter, u, 4n, d, 15n, d
 - **Getting back:** u, 15s, u, 4s, d, out
-- **Note:** Within this relatively small area, you'll find an inexperienced surgeon that is attempting to help patients return to 'normal' after they've been altered by the labs. Within the room with the surgeon you can 'get piece' to obtain a 'Lump of plasticine'. At this point, it is unknown why you would want this item.
+- **Note:** Within this relatively small area, you'll find an inexperienced surgeon that is attempting to help patients return to 'normal' after they've been altered by the labs. Within the room with the surgeon you can 'get piece' to obtain a 'Lump of plasticine'. The lump itself says it is totally useless to you.
 
 <a id="icu"></a>
 ### ICU
@@ -8941,6 +9058,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 8k to 57k
 
 - **Creator:** Nanook
+- **Align:** Good - 10 (agitated looking colonist, awed tourist, bubbly hotel clerk, burly looking colonist, cytel miner, old man minding his store, ...) Evil - 4 (dr. gnolwrite, the cytel bioengineer, smiling customs agent, steroid pumped goon, tired looking man) Neutral - 12 (alluring dark haired woman, burly barkeep, cytel minebot, cytel mining guard, drunkard, lorna greever, owner of purgatory, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #82 The Project Quest - #1 Marbles
 - **Getting there:** enter, u, 4n, d, n, 11w, n, nw
@@ -8952,7 +9070,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="megatokyo"></a>
 ### Mega-Tokyo
 
-**Science**, mob class 17k to 69k
+**Science**, mob class 17k to 634k
 
 - **Creator:** Mischief
 - **Reset:** Natural, usually 30-50 minutes
@@ -9003,10 +9121,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="midwaysspacestation"></a>
 ### Midways Space Station
 
-**Science**, mob class  to 
+**Science**
 
 - **Creator:** Nanook
 - **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Drops seen: A suit of body armour and A pair of combat boots and A plasma rifle from A space marine, A grey jumpsuit from A drunken station worker, A silver jacket and An id card from A respectable looking station worker, A wide brimmed hat and A pair of gloves from A retiree enjoying his free time
 - **Getting there:** enter, 2u, board shuttle ...wait exit
 - **Getting back:** board shuttle ...wait exit, 2d, out
 - **Note:** The Midways is the Science realm's space station, and the game sends no AREA NAME line here, so its rooms are mapped as Science. Shuttles: Houston on Earth, Mars and Mega-Tokyo from the docking ring, COMSTAR to the Weather Station from the corporate level, and the Dirty Cargo Shuttle into the Supply Shuttle from a storage room. The VR arcade pods go to StarCraft Broodwar, the Space Simulator, Battlestar Galactica, Codename: Kodiak, Star Trek, Fuzzy Aliens of Mars, the Borg Cubes, Dune and Mos Eisley, and the silvery pod in a storeroom to Warhammer 40,000. A bulletin by the StarCraft pod warns it is extremely dangerous and gets worse later in the boot. The corridors on the corporate level change their names each boot (5 names), their exits stay the same. Space Travelers wander the ring with different descriptions (tired woman, retiree, haggard traveler, smartly dressed woman), all answer to traveler. The midwaysspacestation bot walks the whole station from the central core and leaves out Kirsten the barkeep and the boy in the arcade who begs to play.
@@ -9132,10 +9251,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Align:** 10 - Good
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
-- **Bots:** nypd
 - **Rooms:** 10
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 3se, enter. Return to Pinnacle (Chaos): out, 3n, enter
 - **Note:** A small, but decent area, offering several mobs of good alignment. Officer Mitten is weirdly waiting for a chopper on the roof though, and talking about clowns. Officer Jones on the second floor drops a large iron key that unlocks the jail cell south of him. Stay out of the cell: the Subway Pickpocket in it takes the keep off your items, bags included, the moment you walk in, and anything that bags loot then puts them (and your bags) away inside each other. The bot nypd walks every other room and kills the officers.
+- **Bot mobs:** Officer Richards, Officer Baker, Officer Swope, Officer Jones, Officer Allen, Captain Starsky, Officer Brown, Officer Mitten
+- **Bots:** `nypd`
 
 <a id="ohareinternationalairport"></a>
 ### O'Hare International Airport
@@ -9151,7 +9271,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="oasisinthebadlands"></a>
 ### Oasis in the Badlands
 
-**Science**, mob class 3k to 4k
+**Science**, mob class 3k to 19k
 
 - **Creator:** Lipscom
 - **Reset:** Natural, usually 30-50 minutes
@@ -9248,7 +9368,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 3
 - **Getting there:** enter, u, 4n, d, 23n, 13w, trail
 - **Getting back:** trail, 13e, 23s, u, 4s, d, out
-- **Note:** This small area has but one mob in it, 'A frantically-digging cyber'. He's escaped from the lab where they reshaped his body, but he escaped and is attempting to hide from them.
+- **Note:** This small area has but one mob in it, 'A frantically-digging cyber'. He's escaped from the lab where they reshaped his body, but he escaped and is attempting to hide from them. The hole he digs at the top is empty.
 
 <a id="ruinedbarn"></a>
 ### Ruined Barn
@@ -9321,6 +9441,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 19
 - **Getting there:** enter, u, 3e, d, e, path, 7n, 12e, enter
 - **Getting back:** leave, 12w, 7s, path, w, u, 3w, d, out
+- **Note:** The gate: kill Lieutenant Johnson, 'push blue button', go north. It shuts again. To leave, 'swipe card' with a guard's keycard. Going north from the hangar wakes the Apache, which hits hard. 'x ordnance' in the storage depot gives a missile launcher. The operations suite is locked: 'push green button' in the generator room opens it for about 4 seconds, so go e and n at once. In the operations suite 'acquire' gives satellite codes. The headset off the airman in communications lets you 'answer' the call with the day's authorization for 'input \<code\>'.
+- **Bot mobs:** Lieutenant Johnson, Sergeant Philips, A snarling German Shepherd, Airman Johanna Murrey, Airman Jeff Stotts, AH-64D Apache Longbow, Master Sergeant Logan Macalister, Colonel Aaron Daniels, Airman Peter Davies, Senior Airman Andrews
+- **Bots:** `satellite`
 
 <a id="schroedingerslab"></a>
 ### Schroedinger's Lab
@@ -9389,7 +9512,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Getting there:** enter, u, 4n, d, 27n, 2w, enter
 - **Getting back:** leave, 2e, 27s, u, 4s, d, out
 - **Note:** DMR and rager gang members fight over the factory, and a gang member shoves you back until killed. The rager leader hides in the mixing tank (enter hole on the production floor, glance to see the room) and drops the Level Alpha entry card. It opens the door at the top of the stairs (insert card, then e at once, since it shuts again within seconds) to the administrative floor, where the DMR leader sits in the president's office and drops the Level Beta entry card. That one opens the door at the bottom of the stairs to the R&D lab with the DMR scientist. Going back out needs no card.
-- **Bot mobs:** A DMR member, A rager member, A quick rager member, A tough rager member, A huge rager member
+- **Bot mobs:** A DMR member, A rager member, A quick rager member, A tough rager member, A huge rager member, The rager leader, A righteous DMR member, A huge DMR member, A slick DMR member, DMR leader, DMR scientist
 - **Bots:** `solchem`
 
 <a id="spacesimulator"></a>
@@ -9645,7 +9768,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="valleyofthetribes"></a>
 ### Valley of the Tribes
 
-**Science**, mob class 26k to 49k
+**Science**, mob class 26k to 54k
 
 - **Creator:** Kwuteg
 - **Reset:** Natural, usually 30-50 minutes
@@ -9672,7 +9795,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 <a id="warhammer40000"></a>
 ### Warhammer 40,000
 
-**Science**, mob class 71 to 10k
+**Science**, mob class 71 to 19k
 
 - **Creator:** Horus
 - **Reset:** Natural, usually 30-50 minutes

@@ -1,17 +1,17 @@
 # Seal
 
-**Fantasy**, mob class 14k to 2.6M*
+**Fantasy**, mob class 14k to 27M
 
 - **Creator:** Tramane, Thyros, Kend
 - **Align:** Evil - 1 (titan legionnaire)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 49
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, nw, 12w, 2n, climb
 - **Getting back:** leave, 2s, 4e, portal
 - **Note:** Note titled 'Mystic Seal Expansion (Thyros, Tue Oct 10 20:07:42 2006): Arlane the Sorceress has been devoting her considerable intellectual faculties toward the study of a crystal matrix hidden in the hills of the Realm of Fantasy. It would seem she's finally close to cracking the enchantments protecting it.
-- **Bot mobs:** A huge elven skeleton, A nimble elven archer (undead)
-- **Bots:** `banshees3`, `seal`
+- **Bot mobs:** Targothia, Lord of the Shadow Demons, Titan Legionnaire, Rocont the Scorpion, Apprentice Magician, fire hydra, Earth elemental, Leyopan, Apprentice Prestidigitator, Shadow Demon, Earth Elemental (Short), Earth Elemental (Huge), Grey Earth Elemental, Velar the Bear, Guardian of the Order, Abrevis the White, Guardian of the Order, Piee Enat, Imp Apprentice, Air elemental, A jumbler, Water elemental, Water Weird, the Water Nymph, Bazna'ad, Apprentice Mage, Zqylyfzzit, Apprentice Sorceress, Mind flayer, Adamantine Hulk (Bloody), Elder Brain, Illithid merchant, Zakain the Uncertain, Guardian of the Order, Kelianna, Apprentice Thaumaturge, Krastella the Feathered, Guardian of the Order, Aris the Luminant, Guardian of the Order, Calian, Apprentice Conjurer, Hablaes the Arcane, Guardian of the Order, Zombie Hulk, Skeleton Warrior, Heliosponte the Arch-Lich, Zombie (stinking), Shadow lord of the, A shadow serpent, Dostavel the Wolf, Guardian of the Order, Jaraa, Apprentice Illusionist, Incubus, Doom lord, Giant horned demon, Spined demon, fiend, Haddxlar, the Infernal Prince (demonic), Fire elemental, Oceshal the Mad, Guardian of the Order, Catlen the Morose, Guardian of the Order, Destaul the Venerable, Guardian of the Order, Marcus, Apprentice mage, Arlane, Supreme Sorceress of The Shining Star, Titan Gladiator, Giant stone warrior, Anaxcleos the Mad, Fallen Titan Lord of Ambragon, Titan Myrmidon, March the Uncanny, Guardian of the Order, Grabble the Content, Apprentice Enchantress, A huge elven skeleton, A nimble elven archer (undead)
+- **Bots:** `seal`, `banshees3`
 
 [All areas](../areas.md)
 
@@ -44,7 +44,7 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 125 items, and 5,200 bon
 | Oceshal the Mad, Guardian of the Order | 963,571 | 0 | 0 | 106 | Crystalline Shield (Pulsing faintly) |
 | Hissing fiend | 960,964 | 0 | 0 | 105 | emerald dust |
 | Dostavel the Wolf, Guardian of the Order | 934,777 | 0 | 0 | 106 |  |
-| Elder Brain | 930,131 | 0 | 0 | 108 |  |
+| Elder Brain | 930,131 | ? | ? | 108 |  |
 | Six-headed fire hydra | 851,730 | 3,060 | 3,060 | 105 |  |
 | Pit fiend | 768,541 | 1,660 | 1,660 | 105 | diamond dust |
 | Spined demon | 699,627 to 730,213 | 1,388 | 1,989 | 104 | A sapphire gem, diamond dust |

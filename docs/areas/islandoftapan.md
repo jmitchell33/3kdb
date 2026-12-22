@@ -3,14 +3,15 @@
 **Fantasy**, mob class 6k to 462k
 
 - **Creator:** Polanna
+- **Align:** Good - 4 (iguana lizard, leader of the tapan natives, temple guard, toucan bird) Evil - 5 (anaconda snake, boa constrictor, caiman crocodile, snake demon, tarantula) Neutral - 3 (basilisk lizard, mosquito, spider monkey)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #90 Mira
 - **Rooms:** 118
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, charter tapan
 - **Getting back:** board ferry, w, 8n, 7e, portal
 - **Note:** The Temple guard blocks the temple without a tooth necklace until he is dead. Crocodiles hide in the swamp and pull you under, kill them to walk on. The river kills you without the right snake venom, and most of the colored Tapan snakes in the snake cave kill with one bite. Touching the gold or gems in the cave down the east cliff brings an angry red dragon.
-- **Mobs:** A jungle plant, A Tapan Native, Boa Constrictor, A spider monkey, An iguana lizard, A tarantula, A Temple guard, A toucan bird, A lizard, A basilisk lizard, Snake Demon, Anaconda Snake, Caiman Crocodile, A mosquito, Witch Doctor, The Leader of the Tapan Natives
-- **Bots:** islandoftapan
+- **Bot mobs:** A jungle plant, A Tapan Native, Boa Constrictor, A spider monkey, An iguana lizard, A tarantula, A Temple guard, A toucan bird, A lizard, A basilisk lizard, Snake Demon, Anaconda Snake, Caiman Crocodile, A mosquito, Witch Doctor, The Leader of the Tapan Natives
+- **Bots:** `islandoftapan`
 
 [All areas](../areas.md)
 
@@ -21,7 +22,6 @@ One bot round gave 5,971 coins (with 7/7 fleecing) and 75 items, and 100 bonus e
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | A Temple guard that looks like it would KILL you | 168,419 | 0 | 0 | 101 |  |
-| Contracted Hitman | 86,756 | 510 | 510 | 0 | Black Suit (new), 9mm Clip, Glock 17 Pistol |
 | The Leader of the Tapan Natives | 69,817 | 0 | 0 | 1 |  |
 | Witch Doctor | 57,328 | 0 | 0 | 1 |  |
 | Snake Demon | 43,211 | 1,598 | 1,598 | 2 | Sword of the Snake Demon |

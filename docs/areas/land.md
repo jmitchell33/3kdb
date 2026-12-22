@@ -1,11 +1,11 @@
 # The Land
 
-**Chaos**, mob class 2k to 17k
+**Chaos**, mob class 2k to 73k
 
 - **Creator:** Tiro
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: Translucent Cloak from Westron Wind, Translucent Ring from Eastron Wind, Translucent Helmet and Translucent Shield from Northron Wind, Translucent Gloves from Southron Wind, Unfettered Staff (enchanted) from Binas, The Unfettered One, Spectral Hand from A Sad Ghost, Granite Staff (enchanted) from Saltheart Foamfollower, Seareach Giant
 - **Rooms:** 25
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, 4n, break arch, say land
 - **Getting back:** portal, 4s, 2w, 2n, 3w, vortex
 - **Note:** Say land at the arch for this version, land2 for The Land v2.0

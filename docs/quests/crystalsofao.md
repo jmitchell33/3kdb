@@ -27,7 +27,7 @@ Important Quest Notes: You'll need at least 3,000 coins in order to buy a ferry 
     > **60k : Widerlich**
 3. Find the Queen - `2s, search trunk, enter tree, 2u`
 4. `say hi`
-    > Pooki Maya says: Hello Locrian. Have you come seeking the Faerie Folk?
+    > Pooki Maya says: Hello Byron. Have you come seeking the Faerie Folk?
 5. `say quest`
     > Pooki Maya looks at you closely.\
     > Pooki Maya says: Indeed, I have a quest if you are up to the task. Eons ago, the dragons stole the crystals that harbor the faerie folk. Collect all four crystals and proffer them to me. I will be forever in your debt if you succeed!

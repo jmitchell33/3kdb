@@ -1,15 +1,16 @@
 # Crashed Satellite
 
-**Science**, mob class 2k to 2k
+**Science**, mob class 2k to 4k
 
 - **Creator:** Mithrandir
-- **Rooms:** 3
+- **Align:** Evil - 1 (man from the corporation of n.s.s)
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 3
 - **Getting there:** enter, u, 4n, d, 13n, 9w, buried-trailer
 - **Getting back:** trail, 9e, 13s, u, 4s, d, out
 - **Note:** One man from N.S.S. looks over the wreck in the middle of the crater. He drops nothing and carries no coins.
-- **Mobs:** A man from the corporation of N.S.S
-- **Bots:** crashedsatellite
+- **Bot mobs:** A man from the corporation of N.S.S
+- **Bots:** `crashedsatellite`
 
 [All areas](../areas.md)
 
@@ -19,4 +20,4 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A man from the corporation of N.S.S | 4,027 | 0 | 0 | 0 |  |
+| A man from the corporation of N.S.S | 4,027 | ? | ? | 0 |  |

@@ -3,13 +3,14 @@
 **Chaos**, mob class 118 to 4k
 
 - **Creator:** Mors
-- **Rooms:** 11
+- **Align:** Good - 9 (an arcade freak, bill haney, evanda the desk clerk, jeff the janitor, port the mighty bowler, redneck bowler, scott the desk clerk, snack bar lady, snack bar patron) Evil - 2 (shady character, slut) Neutral - 2 (chinese sweat shop worker, kathy lee gifford)
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 11
 - **Getting there:** enter, 2n, u, pay 500, 2n
 - **Getting back:** out, s, e, d, 2s, vortex
 - **Note:** Evanda at the Main Desk keeps you out of the backroom (Kathy Lee Gifford and the sweatshop workers) while she lives. search pile in the backroom gives a pair of bowling shoes (keep boots, keep shoes does not find them). bowl on the lanes bowls a frame, just for fun. The Hallway has a Janitor's Closet (enter), search mops there gives A Very Clean Mop, likely Mr. Clean's mop from the Evil God quest. open stall in the bathroom lets out a Guy. The rednecks drop Redneck Brew, a drink that no bag takes.
-- **Mobs:** Redneck Bowler, Port the MIGHTY Bowler, Scott the Desk Clerk, Evanda the Desk Clerk, Kathy Lee Gifford, Chinese Sweat Shop Worker, Slut, Shady character, Bill Haney, Snack Bar Lady, Snack Bar Patron, An Arcade Freak, Jeff the Janitor
-- **Bots:** bowlingcity
+- **Bot mobs:** Redneck Bowler, Port the MIGHTY Bowler, Scott the Desk Clerk, Evanda the Desk Clerk, Kathy Lee Gifford, Chinese Sweat Shop Worker, Slut, Shady character, Bill Haney, Snack Bar Lady, Snack Bar Patron, An Arcade Freak, Jeff the Janitor
+- **Bots:** `bowlingcity`
 
 [All areas](../areas.md)
 
@@ -20,7 +21,7 @@ One bot round gave 3,245 coins (with 7/7 fleecing) and 9 items.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Kathy Lee Gifford | 3,356 | 295 | 295 | 0 | Slave whip |
-| Evanda the Desk Clerk | 1,966 | 0 | 0 | 0 | A Terrible Towel |
+| Evanda the Desk Clerk | 1,966 | ? | ? | 0 | A Terrible Towel |
 | Scott the Desk Clerk | 1,662 | 55 | 55 | 0 |  |
 | Snack Bar Lady | 361 to 734 | 120 | 120 | 0 |  |
 | Snack Bar Patron | 399 to 707 | 120 | 120 | 0 |  |

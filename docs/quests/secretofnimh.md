@@ -155,7 +155,7 @@ WARNING: Many things must be done to completion and in the correct sequence duri
     > Sullivan looks confused for a moment, then thoughtful.\
     > Jenner steps past him and begins to speak.\
     > Jenner says: Dear friend, of course Mrs. Brisby is in need, and of course we should assist you. Jenner smiles at you, displaying his teeth.\
-    > Jenner says: In fact I must positively insist that we allow young Locrian here to see Nicodemus.\
+    > Jenner says: In fact I must positively insist that we allow young Byron here to see Nicodemus.\
     > Grabbing you by the wrist Jenner thrusts you through the door on the opposite side of the room!
 34. Talk to Nicodemus - `say lee of the stone`
     > Nicodemus ponders the idea.\

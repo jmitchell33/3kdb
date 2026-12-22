@@ -4,10 +4,10 @@
 
 - **Creator:** Andeddu
 - **Align:** Neutral
+- **Reset:** Natural, usually 30-50 minutes
+- **Rewards:** Coins - none, the mobs carry no gold Items - Reptile skin (Crocodile), Crocodile tooth (Crocodile), Snake fang (Snake)
 - **Reputation:** Dundee Poachers
 - **Rooms:** 93
-- **Rewards:** Coins - none, the mobs carry no gold Items - Reptile skin (Crocodile), Crocodile tooth (Crocodile), Snake fang (Snake)
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, w, s, enter swamp
 - **Getting back:** leave, n, e, vortex
 - **Note:** Once you enter the area, you must first locate the wandering Park Ranger to begin the quest chain in the Camp. 'say hi' Ranger says: Welcome to the Dundee Poachers. My job is to patrol the swamp and keep a lookout for potential recruits. 'say poachers' Ranger says: The Dundee Poachers control this swamp.

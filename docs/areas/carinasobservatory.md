@@ -3,13 +3,14 @@
 **Chaos**, mob class 13k to 120k
 
 - **Creator:** Talismon
+- **Align:** Good - 2 (carina the leading astronomer, observatory technician)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: Pyrite ring from Cepheus the Stargazer, A notebook and Lab coat from Observatory scientist, A polaroid camera and A vivitar elite from A belligerent tourist (mean), A small clipboard from Observatory specialist, A camera with someone's initials on it from A tourist that looks confused, A silver whistle from An agitated Tour Guide
 - **Rooms:** 22
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2s, w
 - **Getting back:** e, 2n, vortex
-- **Mobs:** Observatory scientist, Observatory specialist, Observatory technician, Observatory Tour Guide, A belligerent tourist (mean), A wandering tourist, A rude tourist, A tourist who forgot to shower, A tourist that looks confused, Cepheus the Stargazer
-- **Bots:** observatory
+- **Bot mobs:** Observatory scientist, Observatory specialist, Observatory technician, Observatory Tour Guide, A belligerent tourist (mean), A wandering tourist, A rude tourist, A tourist who forgot to shower, A tourist that looks confused, Cepheus the Stargazer
+- **Bots:** `observatory`
 
 [All areas](../areas.md)
 
@@ -19,8 +20,7 @@ One bot round gave 1,312 coins (with 7/7 fleecing) and 18 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Carina the leading Astronomer | 95,377 | 0 | 0 | 1 | A scrap of paper, Carina's planisphere, Ebony flask (deep purple liquid) |
-| Contracted Hitman | 88,439 | 505 | 505 | 0 | Black Suit (new), 9mm Clip, Glock 17 Pistol |
+| Carina the leading Astronomer | 95,377 | ? | ? | 1 | A scrap of paper, Carina's planisphere, Ebony flask (deep purple liquid) |
 | Cepheus the Stargazer | 48,372 | 26 | 26 | 1 | Pyrite ring |
 | Observatory technician | 36,954 to 46,719 | 76 | 165 | 1 |  |
 | Observatory scientist | 40,477 to 43,542 | 129 | 160 | 1 | A notebook, Lab coat |

@@ -1,4 +1,4 @@
-#NOP -- Deep Mountain (Underdark): the arena, vnum 4880;
+#NOP -- Deep Mountain (Underdark): the arena, vnum 4880, and the titans in Arena 2, vnum 4895;
 #class {area_deep_mountain} {kill};
 #class {area_deep_mountain} {open};
 
@@ -34,6 +34,42 @@
     };
     #regex {$room_short} {{^(-R-_)?Deep Mountain Arena}} {
         #var dm_here 1;
+    };
+};
+
+#NOP -- toggle titan_challenge: in Arena 2, challenge the next titan a few seconds after the last one died, once its loot is in.;
+#NOP -- It carries on until the toggle is off, you leave the arena, you go idle or no new titan comes.;
+#NOP -- The first challenge is yours (go titans, then challenge).;
+#var dm_titan_vnum 4895;
+#unvar dm_titan_out;
+
+#action {^Stepping through the portal you see a titan %*, challenged by %*!$} {
+    #var dm_titan_out 1;
+} {4};
+
+#NOP -- .dm_titan_died <mob>: runs from the death line in common/corpsetrig.tin while a titan is out;
+#alias {.dm_titan_died} {
+    #regex {%1} {^Titan } {
+        #unvar dm_titan_out;
+        #if {"$toggles[titan_challenge]" == "1"} {
+            #delay {dm_titan} {.dm_titan_next} {5};
+        };
+    };
+};
+
+#alias {.dm_titan_next} {
+    #map get roomvnum dm_vnum;
+    #if {"$toggles[titan_challenge]" == "1" && "$dm_vnum" == "$dm_titan_vnum" && !$idle_flag && !&{dm_titan_out}} {
+        #NOP -- This is the answer once the arena has no titan left. The line is a common one, so it only counts right after our challenge.;
+        #class {dm_titan_wait} {kill};
+        #class {dm_titan_wait} {open};
+        #action {^Nothing happens...$} {
+            #class {dm_titan_wait} {kill};
+            #echo {<cfb>titan_challenge:<088> no more titans come out for now.};
+        } {4};
+        #class {dm_titan_wait} {close};
+        #delay {dm_titan_wait} {#class {dm_titan_wait} {kill}} {4};
+        challenge;
     };
 };
 

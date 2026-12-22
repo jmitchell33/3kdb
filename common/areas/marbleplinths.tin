@@ -1,0 +1,419 @@
+#NOP -- Marble Plinths: crabwalk contests for the Crab Queen's favor. crabpit runs them, crabpit stop ends early.;
+#NOP -- Crabwalking needs a Ceremonial Crab Shell worn. It binds on pickup, so you only need to get it once.;
+#class {marbleplinths} {kill};
+#class {marbleplinths} {open};
+
+#NOP -- pl[on] is 1 while crabpit runs, pl[step] is what it is doing now.;
+#NOP -- pl[shell] is none, carried or worn, from the last inventory check.;
+#NOP -- pl[swap] is the one word name of the armour taken off to make room for the shell.;
+#var pl {};
+#var pl[on] 0;
+
+#alias {crabpit} {
+    #if {"%1" == "stop"} {
+        .plEnd {stopped};
+        #return;
+    };
+    #if {"%1" == "shell"} {
+        .plScan {.plShellReport};
+        #return;
+    };
+    #if {"$pl[on]" == "1"} {
+        #echo {<ffa>crabpit is already running. crabpit stop ends it.<088>};
+        #return;
+    };
+    #if {"$incombat" == "1"} {
+        #echo {<faa>crabpit: finish your fight first.<088>};
+        #return;
+    };
+    #var pl {{on}{1}{step}{scan}{swap}{}{doves}{0}{target}{}{shell}{none}{won}{0}{lost}{0}{champ}{0}};
+    .plScan {.plStart};
+};
+
+#NOP -- .plScan <command>: read the inventory quietly for the shell, then run the command. Every guild's inventory;
+#NOP -- looks different, so any line that names the shell counts. The end marker is a word the game doesn't know.;
+#alias {.plScan} {
+    #var pl_scan_then {%1};
+    #var pl[shell] {none};
+    #var pl[better] 0;
+    #class {pl_scan} {kill};
+    #class {pl_scan} {open};
+    #gag {%*};
+    #action {^{[ 0-9]*\*?(?:The )?}Ceremonial Crab Shell%*$} {
+        .plSeen {%%2};
+    } {1};
+    #action {^There is no reason to 'pl_iend' here.$} {
+        #line gag;
+        .plScanDone;
+    } {1};
+    #class {pl_scan} {close};
+    #send {i};
+    #send {pl_iend};
+    #delay {pl_scan} {
+        .plScanDone;
+    } {6};
+};
+
+#alias {.plSeen} {
+    #if {"%1" == "%*(worn%*"} {
+        #var pl[shell] {worn};
+    };
+    #elseif {"$pl[shell]" != "worn"} {
+        #var pl[shell] {carried};
+    };
+    #if {"%1" == "%*pristine%*"} {
+        #var pl[better] 1;
+    };
+};
+
+#alias {.plScanDone} {
+    #undelay {pl_scan};
+    #class {pl_scan} {kill};
+    #var pl_scan_run {$pl_scan_then};
+    #var pl_scan_then {};
+    $pl_scan_run;
+};
+
+#alias {.plShellReport} {
+    #if {"$pl[shell]" == "none"} {
+        #echo {<faa>You have no Ceremonial Crab Shell. crabpit gets one from the aspirant, west of the pit guard.<088>};
+        #return;
+    };
+    #if {$pl[better]} {
+        #echo {<afa>You have the pristine Ceremonial Crab Shell ($pl[shell]).<088>};
+    } {
+        #echo {<afa>You have a Ceremonial Crab Shell ($pl[shell]).<088>};
+    };
+};
+
+#NOP -- .plWalk <vnum> <command>: from outside the dungeon this walks the whole way there.;
+#alias {.plWalk} {
+    .run_then {%1} {%2};
+};
+
+#alias {.plStart} {
+    #if {"$pl[on]" != "1"} {
+        #return;
+    };
+    #if {"$pl[shell]" == "none"} {
+        #echo {<ffa>crabpit: no crab shell on you, getting one from the aspirant first.<088>};
+        #var pl[step] {shell};
+        .plWalk {54082} {.plShellTry};
+    };
+    #elseif {"$pl[shell]" == "carried"} {
+        .plWear;
+    };
+    #else {
+        .plPit;
+    };
+};
+
+#NOP -- The shell may already lie there, so look before the fight. It shows in the room as Ceremonial Crab Shell.;
+#alias {.plShellTry} {
+    .plShellGet {.plShellKill};
+};
+
+#NOP -- .plShellGet <command>: pick up the shell, and run the command when there is none.;
+#alias {.plShellGet} {
+    #if {"$pl[on]" != "1"} {
+        #return;
+    };
+    #var pl_none {%1};
+    #class {pl_get} {kill};
+    #class {pl_get} {open};
+    #action {^Ceremonial Crab Shell flashes brilliantly when picked up!} {
+        #class {pl_get} {kill};
+        #undelay {pl_get};
+        keep shell;
+        .plWear;
+    } {1};
+    #class {pl_get} {close};
+    get shell from corpse;
+    get shell;
+    #delay {pl_get} {
+        #class {pl_get} {kill};
+        $pl_none;
+    } {3};
+};
+
+#alias {.plShellKill} {
+    #class {pl_kill} {kill};
+    #class {pl_kill} {open};
+    #action {dealt the killing blow to An Aspirant.} {
+        #class {pl_kill} {kill};
+        #delay {pl_kill} {
+            .plShellGet {.plEnd {no shell dropped}};
+        } {2};
+    } {3};
+    #action {^There is no aspirant here} {
+        .plEnd {no aspirant here, someone killed him already};
+    } {3};
+    #class {pl_kill} {close};
+    kill aspirant;
+};
+
+#NOP -- The shell takes the same slot as some other armour. The game names the piece in the way,;
+#NOP -- .plSwap takes it off, and .plEnd puts it back on.;
+#alias {.plWear} {
+    #if {"$pl[on]" != "1"} {
+        #return;
+    };
+    #var pl[step] {wear};
+    #class {pl_wear} {kill};
+    #class {pl_wear} {open};
+    #action {^You wear the ceremonial shell.} {
+        #class {pl_wear} {kill};
+        #undelay {pl_wear};
+        .plPit;
+    } {1};
+    #action {^Worn armour: %*$} {
+        .plSwap {%%1};
+    } {1};
+    #class {pl_wear} {close};
+    wear shell;
+    #delay {pl_wear} {
+        #class {pl_wear} {kill};
+        .plEnd {could not wear the shell};
+    } {8};
+};
+
+#NOP -- remove takes one word, not a full name. The noun is the last word before of, a brace or a bracket:;
+#NOP -- the aura in Aura of Heavenly Protection {shimmering} (worn).;
+#alias {.plSwap} {
+    #if {"$pl[swap]" != ""} {
+        .plEnd {the piece in the way did not come off};
+        #return;
+    };
+    #var pl_noun {%1};
+    #replace pl_noun {^\*} {};
+    #replace pl_noun { of %*$} {};
+    #replace pl_noun { {[^A-Za-z].*}$} {};
+    #replace pl_noun {^%* } {};
+    #format pl_noun {%l} {$pl_noun};
+    #if {"$pl_noun" == ""} {
+        .plEnd {could not read the name of the armour in the way};
+        #return;
+    };
+    #var pl[swap] {$pl_noun};
+    #echo {<ffa>crabpit: taking off your $pl_noun to wear the shell, it goes back on at the end.<088>};
+    keep $pl_noun;
+    remove $pl_noun;
+    wear shell;
+};
+
+#NOP -- The contests: first the contestant, then the champion. Each takes two, then refuses.;
+#alias {.plPit} {
+    #if {"$pl[on]" != "1"} {
+        #return;
+    };
+    #class {pl_pit} {kill};
+    #class {pl_pit} {open};
+    #action {^The pit {contestant|champion} refuses to be challenged again.} {
+        .plNext;
+    } {3};
+    #NOP -- The reputation line comes right after it, but common/reps.tin needs that one. Above 0 is a win.;
+    #action {^Final score: {-?[0-9]+}$} {
+        .plScore {%%1};
+    } {3};
+    #action {^A calming sensation bursts forth from the relic, filling the room with peace.} {
+        .plCalm;
+    } {3};
+    #class {pl_pit} {close};
+    #ticker {pl_watch} {.plWatch} {1};
+    #var pl[target] {contestant};
+    #var pl[step] {walk};
+    .plWalk {54083} {.plChallenge};
+};
+
+#alias {.plChallenge} {
+    #if {"$pl[on]" != "1"} {
+        #return;
+    };
+    #var pl[step] {contest};
+    crabwalk against $pl[target];
+    #NOP -- A contest lasts about 16 seconds. With no result long after that, stop instead of waiting forever.;
+    #delay {pl_contest} {
+        .plEnd {no answer from the $pl[target]};
+    } {40};
+};
+
+#alias {.plScore} {
+    #if {"$pl[step]" != "contest"} {
+        #return;
+    };
+    #undelay {pl_contest};
+    #if {%1 > 0} {
+        #math pl[won] {$pl[won] + 1};
+        #if {"$pl[target]" == "champion"} {
+            #var pl[champ] 1;
+        };
+    } {
+        #math pl[lost] {$pl[lost] + 1};
+    };
+    #delay {pl_again} {
+        #if {"$pl[step]" == "contest" && "$incombat" != "1"} {
+            .plChallenge;
+        };
+    } {2};
+};
+
+#alias {.plNext} {
+    #if {"$pl[on]" != "1"} {
+        #return;
+    };
+    #undelay {pl_contest};
+    #undelay {pl_again};
+    #if {"$pl[target]" == "champion"} {
+        #if {"$pl[champ]" == "1" && "$pl[better]" != "1"} {
+            .plQueen;
+        } {
+            .plEnd {done};
+        };
+        #return;
+    };
+    #var pl[target] {champion};
+    #var pl[doves] 0;
+    #var pl[step] {walk};
+    .plWalk {54087} {.plChallenge};
+};
+
+#NOP -- Attacked after a contest. An attuned dove rune stops the fight: the first time you crabwalk again,;
+#NOP -- the second time you move on. Without one the fight is yours to finish, crabpit goes on after it.;
+#alias {.plWatch} {
+    #if {"$pl[step]" == "fight"} {
+        #if {"$incombat" != "1"} {
+            .plNext;
+        };
+        #return;
+    };
+    #if {"$pl[step]" == "calm"} {
+        #if {"$incombat" == "1"} {
+            #return;
+        };
+        #if {$pl[doves] >= 2} {
+            .plNext;
+        } {
+            .plChallenge;
+        };
+        #return;
+    };
+    #if {"$pl[step]" != "contest" || "$incombat" != "1"} {
+        #return;
+    };
+    #undelay {pl_contest};
+    #undelay {pl_again};
+    #if {&{rolm[dove]} && "$rolm[dove]" == "1" && $pl[doves] < 2} {
+        #math pl[doves] {$pl[doves] + 1};
+        #var pl[step] {dove};
+        touch dove rune;
+        #NOP -- No calm after 3 seconds means the rune did not work, so it counts as a fight.;
+        #delay {pl_dove} {
+            #var pl[step] {fight};
+        } {3};
+    } {
+        #var pl[step] {fight};
+        #echo {<ffa>crabpit: the $pl[target] attacked. Finish the fight, it goes on afterwards.<088>};
+    };
+};
+
+#alias {.plCalm} {
+    #if {"$pl[step]" != "dove"} {
+        #return;
+    };
+    #undelay {pl_dove};
+    #NOP -- The fight takes a moment to end after the calm, so .plWatch goes on once it has.;
+    #var pl[step] {calm};
+};
+
+#NOP -- .plEnd <reason>: stop everything, then the armour that came off goes back on.;
+#NOP -- Once the champion is beaten, the burly guard lets you through to the Crab Queen and her vizier.;
+#NOP -- The vizier wants a bottle of wine from the cellar, then the queen gives you a pendant.;
+#NOP -- Offered at the crab statue in the courtyard, the pendant makes the shell pristine, which gives it real armour.;
+#alias {.plQueen} {
+    #var pl[step] {queen};
+    #NOP -- The whole errand takes about 30 seconds. If it gets stuck, the armour still goes back on.;
+    #delay {pl_contest} {
+        .plEnd {the errand for the queen got stuck, have a look};
+    } {90};
+    .plWalk {54089} {.plVizier};
+};
+
+#alias {.plVizier} {
+    #if {"$pl[step]" != "queen"} {
+        #return;
+    };
+    say favor;
+    #delay {pl_queen} {
+        .plWalk {54095} {.plWine};
+    } {2};
+};
+
+#alias {.plWine} {
+    #if {"$pl[step]" != "queen"} {
+        #return;
+    };
+    search east wall;
+    search wine rack;
+    #delay {pl_queen} {
+        .plWalk {54089} {.plToast};
+    } {2};
+};
+
+#alias {.plToast} {
+    #if {"$pl[step]" != "queen"} {
+        #return;
+    };
+    #class {pl_queen} {kill};
+    #class {pl_queen} {open};
+    #action {^Vizier beams: Ahh, this is just what I asked for} {
+        approach queen;
+    } {3};
+    #action {^Crab Queen solemnly intones: Accept this token of my favor} {
+        #delay {pl_queen} {
+            keep pendant;
+            .plWalk {54079} {.plOffer};
+        } {2};
+    } {3};
+    #class {pl_queen} {close};
+    give wine to vizier;
+};
+
+#alias {.plOffer} {
+    #if {"$pl[step]" != "queen"} {
+        #return;
+    };
+    #class {pl_queen} {kill};
+    #class {pl_queen} {open};
+    #action {^one with the shell, as if it was always supposed to be there.$} {
+        #delay {pl_queen} {
+            keep shell;
+            .plEnd {done, your shell is pristine now};
+        } {1};
+    } {3};
+    #class {pl_queen} {close};
+    offer pendant;
+};
+
+#alias {.plEnd} {
+    #if {"$pl[on]" != "1"} {
+        #return;
+    };
+    #var pl[on] 0;
+    #var pl[step] {};
+    #unticker {pl_watch};
+    #foreach {pl_contest;pl_again;pl_dove;pl_get;pl_kill;pl_wear;pl_queen} {pl_d} {
+        #undelay {$pl_d};
+    };
+    #foreach {pl_pit;pl_get;pl_kill;pl_wear;pl_queen} {pl_d} {
+        #class {$pl_d} {kill};
+    };
+    #if {"$pl[swap]" != ""} {
+        remove shell;
+        keep shell;
+        wear $pl[swap];
+        #var pl[swap] {};
+    };
+    #echo {<afa>crabpit: %1. Contests won $pl[won], lost $pl[lost].<088>};
+};
+
+#class {marbleplinths} {close};

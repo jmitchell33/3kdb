@@ -11,7 +11,7 @@ Area/Rating: Fantasy, Momentory Keep \[Peeron\], Monster class: 73 to 7k
 1. Prior to traveling to Momentory Keep, you'll need to visit Skillot the Forger. From Fantasy, travel `portal, 12e, 2n, 4w, n, 4e`
 2. `say forgery`
 3. `give 1000 coins to skillot` - You should now have 'Identification' in your inventory.
-    > This is an expertly crafted piece of fake ID. Made to fool even the most astute observer. The picture in it looks like Locrian. The seal of the Lord of Momentory Keep, also forged, completes the deception.
+    > This is an expertly crafted piece of fake ID. Made to fool even the most astute observer. The picture in it looks like Byron. The seal of the Lord of Momentory Keep, also forged, completes the deception.
 4. Travel `4w, s, 4e, 2s, 12w, 12n, leave, 10n, 7e, enter`
 5. `show identification to guard`
 6. `<enter, w, n, w, 4n, 2e, 2s, kill lord`
