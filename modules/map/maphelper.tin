@@ -306,6 +306,50 @@
 #NOP -- Toggle brief_walk turns all of this off.;
 #var brief_walk_sent 0;
 
+#NOP -- .brief_walk_exit_find: the walk step brief_walk_exit in room brief_walk_at, into brief_walk_x.;
+#NOP -- The saved path holds what each exit sends, so a step is found by its exit name or else by the exit's command (like u sending enter).;
+#alias {.brief_walk_exit_find} {
+    #var brief_walk_x {};
+    #var brief_walk_exits {};
+    #map at {$brief_walk_at} {#map get roomexit brief_walk_exits};
+    #if {&brief_walk_exits[$brief_walk_exit]} {
+        #map at {$brief_walk_at} {#map exit {$brief_walk_exit} save brief_walk_x};
+        #return;
+    };
+    #foreach {*brief_walk_exits[]} {brief_walk_name} {
+        #var brief_walk_try {};
+        #map at {$brief_walk_at} {#map exit {$brief_walk_name} save brief_walk_try};
+        #if {"$brief_walk_try[command]" == "$brief_walk_exit"} {
+            #var brief_walk_x {$brief_walk_try};
+            #return;
+        };
+    };
+};
+
+#NOP -- .brief_walk_void: a void room on the map is walked straight through, so the step carries on out its far side.;
+#NOP -- That is its exit with the same name as the step, or else the one that does not lead back. brief_walk_last stays the room before it.;
+#alias {.brief_walk_void} {
+    #loop 1 5 brief_walk_v {
+        #map at {$brief_walk_at} {#map get roomflags brief_walk_flags};
+        #math brief_walk_flags {$brief_walk_flags & 4096};
+        #if {$brief_walk_flags == 0} {
+            #return;
+        };
+        #var brief_walk_exits {};
+        #map at {$brief_walk_at} {#map get roomexit brief_walk_exits};
+        #var brief_walk_through {};
+        #foreach {*brief_walk_exits[]} {brief_walk_name} {
+            #if {"$brief_walk_name" == "$brief_walk_exit" || ("$brief_walk_through" == "" && "$brief_walk_exits[$brief_walk_name]" != "$brief_walk_last")} {
+                #var brief_walk_through {$brief_walk_exits[$brief_walk_name]};
+            };
+        };
+        #if {"$brief_walk_through" == ""} {
+            #return;
+        };
+        #var brief_walk_at {$brief_walk_through};
+    };
+};
+
 #alias {.brief_walk_on} {
     #var brief_walk_sent 0;
     #if {"$toggles[brief_walk]" == "0" || "$mapping" == "on" || "$findhere_brief_ask" == "1" || "$findhere_brief" != "" || "$map_brief_ask" == "1"} {
@@ -329,10 +373,10 @@
     #map get roomvnum brief_walk_at;
     #list brief_walk_list create {$map_run_steps};
     #foreach {$brief_walk_list[%*]} {brief_walk_exit} {
-        #var brief_walk_x {};
-        #map at {$brief_walk_at} {#map exit {$brief_walk_exit} save brief_walk_x};
+        .brief_walk_exit_find;
         #if {"$brief_walk_x[vnum]" == ""} {
             #var brief_walk_alias 1;
+            #echo {<faa>Map warning:<088> walk step $brief_walk_exit is not an exit of room $brief_walk_at on the map, so brief is left alone for this walk.};
         };
         #regex {$brief_walk_x[command]} {{(^|;)\s*\.}} {
             #var brief_walk_alias 1;
@@ -342,6 +386,7 @@
         };
         #var brief_walk_last {$brief_walk_at};
         #var brief_walk_at {$brief_walk_x[vnum]};
+        .brief_walk_void;
     };
     #if {$brief_walk_alias} {
         #return;
@@ -925,6 +970,18 @@
 #NOP -- The map has both as ways back into the same room, so it stays put too.;
 #action {^You start to climb up the steep dunes, but slip back down.$} {.mapStayed} {2};
 #action {^The dunes are too steep in that direction.$} {.mapStayed} {2};
+
+#NOP Temple of the Zombie God;
+#NOP -- Wyk keeps you out of his room north of the small dwelling while he lives.;
+#action {^Wyk says: That is Wyk's. Leave Wyk's things alone!$} {mapUndo} {2};
+#NOP -- A green light keeps you out of the Cult of the Veneratus Nex northeast of it.;
+#action {^A strange green light wavers in front of you.$} {mapUndo} {2};
+#NOP -- The stone door by the altar is locked, and the move does not happen.;
+#action {^A closed stone door blocks your way.$} {mapUndo} {2};
+
+#NOP Medlar Castle;
+#NOP -- After the Free Stag quest the courtyard keeps you out of the castle, so the move does not happen.;
+#action {^You are blocked by a magical force!$} {mapUndo} {2};
 
 #NOP Amethyst Tower;
 #NOP -- The tower lets each character in only once, after that the enter is refused and the move does not happen.;
@@ -3241,6 +3298,7 @@
 #action {^Policeman says: No one is allowed outside the city limits.} {mapUndo};
 #action {^The closed security gate blocks your path.} {mapUndo};
 #action {^The door is closed.$} {.mapStayed} {2};
+#action {^You need to open it first.$} {.mapStayed} {2};
 #action {^The knight bars your way west.$} {mapUndo};
 #action {^The tank won't let you.$} {mapUndo};
 #action {^The Trooper blocks your way %w.} {mapUndo};

@@ -1,0 +1,49 @@
+#class {medlar} {kill};
+#class {medlar} {open};
+
+#NOP -- Medlar Castle (Fantasy): the Gatehouse Armoury east of the gateway is behind a locked door.;
+#NOP -- The Storm Giant Guards drop the Guard Key. The map's e exit at the door unlocks it, opens it and goes in.;
+
+#var md_key 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the key off a guard, only while the medlarcastle bot runs.;
+#alias {.md_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "medlarcastle" || "$md_key" == "1"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Storm Giant Guard%*"} {
+        #return;
+    };
+    #class {md_hold} {kill};
+    #class {md_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the key in between. The keep line proves it is yours.;
+    #action {^You keep Guard Key.$} {
+        #var md_key 1;
+    } {3};
+    #class {md_hold} {close};
+    #delay {md_hold} {#class {md_hold} {kill}} {5};
+    get guard key from corpse;
+    keep guard key;
+};
+
+#NOP -- .md_door <steps>: bot step in front of the armoury door. With the key the bot goes in.;
+#NOP -- Without it the bot leaves out that many steps, in and back out, and carries on.;
+#alias {.md_door} {
+    .pause;
+    #if {"$md_key" != "1"} {
+        #echo {<faa>Medlar Castle:<088> no Guard Key, the armoury is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    #delay {md_door} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key it held.;
+#alias {.md_release} {
+    #undelay {md_door};
+    #if {"$md_key" == "1"} {
+        unkeep guard key;
+    };
+    #var md_key 0;
+};
+
+#class {medlar} {close};

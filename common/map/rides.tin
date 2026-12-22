@@ -599,6 +599,18 @@
         #line substitute {variables} {#action {^$ride_fumble} {#delay {ride_fumble} {.ride_board_again} {2}} {3}};
     };
     #class {map_ride_wait} {close};
+    #NOP -- Every ride was set up with the game's brief off, and some wait for a line of a room's description that brief on never shows.;
+    #NOP -- So a player who plays with brief on gets it off before boarding, and back when the ride lands, gives up or is called off.;
+    #NOP -- A setting not known yet is asked for first (findhere.tin keeps the answer in brief_user), and turned off once the answer is in.;
+    #if {"$brief_user" == ""} {
+        #if {!$brief_walk_asked} {
+            #var brief_walk_asked 1;
+            #send !brief;
+        };
+        #delay {ride_brief} {.ride_brief_off} {1};
+    } {
+        .ride_brief_off;
+    };
     .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
     #if {"$ride_info[%1][docked]" != ""} {
         .ride_echo {waiting for it to come in.};
@@ -618,6 +630,32 @@
         #var ride[boarding] {};
     };
     #delay {ride_timeout} {.ride_giveup} {$ride_info[%1][wait]};
+};
+
+#NOP -- .ride_brief_off and .ride_brief_back: the game's brief off for a ride, and your own setting back after it.;
+#NOP -- Left alone while mapping (mapon has brief off already) and while findhere asks for the setting.;
+#alias {.ride_brief_off} {
+    #if {"$ride[state]" == "" || "$ride[brief]" == "1"} {
+        #return;
+    };
+    #if {"$mapping" == "on" || "$findhere_brief_ask" == "1" || "$map_brief_ask" == "1"} {
+        #return;
+    };
+    #regex {$brief_user} {^on %w$} {
+        #var ride[brief] 1;
+        #math brief_walk_quiet {$brief_walk_quiet + 1};
+        #send !brief off &1;
+    };
+};
+
+#alias {.ride_brief_back} {
+    #undelay {ride_brief};
+    #if {"$ride[brief]" != "1"} {
+        #return;
+    };
+    #var ride[brief] 0;
+    #math brief_walk_quiet {$brief_walk_quiet + 1};
+    #send !brief $brief_user;
 };
 
 #alias {.ride_board_again} {
@@ -746,6 +784,7 @@
 
 #alias {.ride_arrived} {
     #undelay {ride_timeout};
+    .ride_brief_back;
     #class {map_ride_wait} {kill};
     #var ride[state] {};
     #if {"$ride[bot_took]" == "1" && "$bot[active]" == "1"} {
@@ -927,6 +966,7 @@
         #undelay {ride_dock};
         #undelay {ride_call};
         #undelay {ride_timeout};
+        .ride_brief_back;
         #class {map_ride_wait} {kill};
         #var ride[state] {};
         #var ride[rest] {};
@@ -944,6 +984,7 @@
     #undelay {ride_dock};
     #undelay {ride_call};
     #undelay {ride_fumble};
+    .ride_brief_back;
     #undelay {ride_timeout};
     #class {map_ride_wait} {kill};
     #var ride[state] {};
@@ -960,6 +1001,7 @@
 #NOP -- A bot start held by the ride is dropped, so the bot never starts away from its start room.;
 #NOP -- In a bot cycle the next bot starts instead, so a ride that can't be taken never stalls the cycle.;
 #alias {.ride_giveup} {
+    .ride_brief_back;
     #undelay {ride_dock};
     #undelay {ride_call};
     #class {map_ride_wait} {kill};

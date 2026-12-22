@@ -3469,7 +3469,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Marsh Goblins](#marshgoblins) | 13k to 16k |  |  |  |
 | [Masque](#masque) | 92k to 272k |  |  |  |
 | [Maze](#maze) | 6k to 29k |  |  |  |
-| [Medlar Castle](#medlarcastle) | 175 to 877k |  |  |  |
+| [Medlar Castle](#medlarcastle) | 175 to 877k |  |  | medlarcastle |
 | [Menhirs](#menhirs) | 34 to 175 |  |  | menhirs |
 | [Mine](#mine) | 34k to 119k |  |  |  |
 | [Momentory Keep](#momentorykeep) | 73 to 7k | Good Evil |  | momentorykeep |
@@ -3557,7 +3557,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Temple of Light](#templeoflight) | 255 to 7k |  |  |  |
 | [Temple of Qiao Hou](#templeofqiaohou) | 16k to 20k |  |  |  |
 | [Temple of Rauthgar](#templeofrauthgar) | 71k to 83k | Neutral - 1 |  |  |
-| [Temple of the Zombie God](#templeofthezombiegod) | 33 to ? |  |  |  |
+| [Temple of the Zombie God](#templeofthezombiegod) | 33 to ? |  |  | templeofthezombiegod |
 | [The Abyss](#abyss) | 24k to 95.7M |  |  | abyss |
 | [The Angel Garden](#angelgarden) | 424 to 9k |  |  |  |
 | [The Barbarian Plains](#barbarianplains) | 92 to 42k |  |  |  |
@@ -3614,7 +3614,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Windraker Manor](#windrakermanor) | 3k to 15k | Good Evil |  |  |
 | [Winter Wonderland](#winterwonderland) | 14k to 50k | 7 - Honorable 1 - Good |  |  |
 | [Witch Coven](#witchcoven) | 57k to 59k |  |  | witchcoven |
-| [Woodsman's Hut](#woodsmanshut) | 45 to 8k |  |  |  |
+| [Woodsman's Hut](#woodsmanshut) | 45 to 8k |  |  | woodsmanshut |
 | [Worm's Talon Airship Docks](#wormstalonairshipdocks) |  |  |  |  |
 | [Xaxis](#xaxis) | 8k to 222k |  |  | xaxis |
 | [Zalasta's Tower](#zalastastower) | 167 to 27k | 5 : Good 1 : Honorable |  |  |
@@ -5807,11 +5807,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Pistil
 - **Reset:** Natural, usually 30-50 minutes
+- **Bots:** medlarcastle
 - **Rewards:** Quest - #1 Marble Quest - #39 Free Stag
 - **Rooms:** 66
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 5nw, w, path
 - **Getting back:** path, 4s, 3w, portal
-- **Note:** Explorer's Note: You are unable to re-enter this area once you've completed the quest, Free Stag. Information missing or incorrect for this area? Complete the Area Feedback form.
+- **Note:** Explorer's Note: You are unable to re-enter this area once you've completed the quest, Free Stag. Information missing or incorrect for this area? Complete the Area Feedback form. Once Free Stag is done, the courtyard blocks every way into the castle (You are blocked by a magical force!), so the medlarcastle bot covers only the outside. Storm Giant Guards stand in the gateway and the gatehouse west of it, a Medlar Guard Captain is in the courtyard and Wandering Storm Giants roam the approach. The Gatehouse Armoury east of the gateway is locked, and the Guard Key the guards drop opens it. West of the approach is a Snow Wasteland where moves get scrambled and a familiar can be left behind.
 
 <a id="menhirs"></a>
 ### Menhirs
@@ -6977,9 +6978,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Pistil
 - **Reset:** Natural, usually 30-50 minutes
+- **Bots:** templeofthezombiegod
 - **Rooms:** 31
 - **Getting there:** (to Wyk, inside Wayhaven) portal, 12e, 2n, 4w, 3n, e, d
 - **Getting back:** u, w, 3s, 4e, 2s, 12w, portal. From Fantasy: (to Temple, inside Ravenloft) portal, 15e, leave, 4e, 2ne, n, 2ne, 3e, 2s, sw, w, nw, enter mist, in, n, nw, e, 3n, nw, n, ne, n, 10w, s, 4sw, 6w, sw, s, se. Return to Fantasy: nw, n, ne, 6e, 4ne, n, 10e, s, sw, s, se, 3s, w, se, s, enter mist, e, n, portal
+- **Note:** Wyk, the hobbled old necromancer in the small dwelling under Wayhaven, can't be hurt (touch dove rune ends the fight). He keeps you out of his room to the north, and a green light keeps you out of the Cult of the Veneratus Nex to the northeast. He gives you an ancient rune stone with buy stone. The temple is east of the ruined temple in Ravenloft, behind a large green statue: put stone in hand, then say patesco (the map's e exit there does both). The stone is used up each time, and say patesco inside the first room takes you back out. Zombies of all sizes wander the temple. The small stone door by the altar is locked and its key is not found yet.
 
 <a id="abyss"></a>
 ### The Abyss
@@ -7706,10 +7709,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Serpentine
 - **Reset:** Natural, usually 30-50 minutes
+- **Bots:** woodsmanshut
 - **Rooms:** 12
 - **Getting there:** portal, 12n, leave, 10n, 2w, look at crater, climb into hollow
 - **Getting back:** climb, 8w, portal
-- **Note:** One north from entrance, 'search pool' and you'll find a brass key! Travel into the hut and 'search pallet', you find a chest. When you unlock and get all from the chest, you'll be able to read the Woodsman's journal.
+- **Note:** One north from entrance, 'search pool' and you'll find a brass key! Travel into the hut and 'search pallet', you find a chest. When you unlock and get all from the chest, you'll be able to read the Woodsman's journal. Searching the wood pile in the clearing lets out a snake. The chest under the pallet opens with unlock chest once you carry the key from the pool.
 
 <a id="wormstalonairshipdocks"></a>
 ### Worm's Talon Airship Docks
@@ -7849,7 +7853,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Haywood Annex](#haywoodannex) | 271 to 35M |  |  |  |
 | [Hidden Bunkers](#hiddenbunkers) |  |  |  |  |
 | [HTC Kiosk](#htckiosk) |  |  |  |  |
-| [HTC Northern Expansion Terminal](#htcnorthernexpansionterminal) | 3k to 158k | Good |  |  |
+| [HTC Northern Expansion Terminal](#htcnorthernexpansionterminal) | 3k to 158k | Good |  | htcnorth |
 | [ICARE](#icare) | 3k to 8k | Good Neutral |  |  |
 | [ICU](#icu) |  |  |  |  |
 | [Impact Crater](#impactcrater) |  |  |  |  |
@@ -8736,10 +8740,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 
 - **Creator:** Pistil
 - **Reset:** Natural, usually 30-50 minutes
+- **Bots:** htcnorth
 - **Rooms:** 20
 - **Getting there:** enter, u, 4n, d, 19n, 3e
 - **Getting back:** 3w, 19s, u, 4s, d, out. Note: The terminal is accesible from entrances on n/w/s/e sides.
-- **Note:** Houston Transportation Center's Northern Expansion Terminal, looks like it's in the works of being built. Guards are at every station after word got out that someone is planning to attack it. Check out the underground level, as you'll be able to find an ammo shop, light shop, pub, and trade shop. A bullet train comes here from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so).
+- **Note:** Houston Transportation Center's Northern Expansion Terminal, looks like it's in the works of being built. Guards are at every station after word got out that someone is planning to attack it. Check out the underground level, as you'll be able to find an ammo shop, light shop, pub, and trade shop. A bullet train comes here from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so). The Guard's Office is behind a door south of the west platform, with off duty guards in it. Under the terminal, a hidden room west of the Ammo Dump has Michelle Syderman. After she was killed, a MultiComponent Armour Lower Arm Casing Component lay in her room. It binds when picked up, and the armour needs its other components (GenCorps has more).
 
 <a id="icare"></a>
 ### ICARE
