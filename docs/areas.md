@@ -18,7 +18,7 @@ This page is made by `scripts/build_area_docs.py`. Don't edit it by hand.
 <a id="chaos"></a>
 ## Chaos
 
-Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
+Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 
 | Area | Class | Align | Dungeon | Bots |
 |---|---|---|---|---|
