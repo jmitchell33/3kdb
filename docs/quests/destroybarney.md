@@ -1,4 +1,4 @@
-# 18. Destroy Barney
+# 20. Destroy Barney
 
 Barney the Dinosaur is hiding out in the studio where his show is usually taped. Rumor has it that he has been sneaking a few between shows. So not only is he brainwashing 'innocent' children, but such behavior! He needs to be 'put out of his misery' so to speak.
 

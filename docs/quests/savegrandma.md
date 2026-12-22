@@ -1,4 +1,4 @@
-# 29. Save Grandma
+# 32. Save Grandma
 
 - **Realm:** Chaos
 - **Points:** 10

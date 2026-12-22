@@ -9,3 +9,12 @@
 - **Getting back:** climb ledge, nw, n, ne, n, crawl through hole, n, e. Continue to travel e until you're unable to. 4n, 2w, vortex
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Lego Monster | 8,764 | 0 | 0 | 0 | Lego Block, Lego Sword |
+| A Medium Blue Lego Bird | 406 | 0 | 0 | 0 |  |

@@ -32,7 +32,7 @@ Note: By completing the mission, you are given the Eggshell marble. Therefore, t
 6. `get omelette, mission store omelette`
 7. `s, w, 3s, leave, s, w, kill mother`
     > **7k : Mother Dumpty**
-8. `search nest` - You should now have a 'Nest Egg (Packed In Tiny Nest)' in your inventory.
+8. `search nest, search hole` - The nest hides a hole in the floor, and the hole holds a 'Nest Egg (Packed In Tiny Nest)'.
 9. `unpack nest egg, e, 2s, e, kill egg`
     > **3k : Over Easy Egg**
 10. `get egg, mission store egg`

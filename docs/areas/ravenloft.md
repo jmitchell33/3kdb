@@ -17,4 +17,4 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A nightmare of you | 96 | 0 | 0 | 0 |  |
+| A nightmare of you | 96 | 0 | 0 | 10 |  |

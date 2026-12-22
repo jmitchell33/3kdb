@@ -16,16 +16,16 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 78 items.
+One bot round gave 0 coins (with 7/7 fleecing) and 76 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | A Powerful Psyker | 12,815 to 18,788 | 0 | 0 | 1 | Flak armor |
 | Exarch Dire Avenger | 11,126 | 0 | 0 | 1 | Shard of Crystal |
 | Commissar Hevok | 9,622 to 10,357 | 0 | 0 | 0 | Imperial Laspistol, Conversion field |
-| The Orken Warboss | 8,839 to 9,180 | 0 | 0 | 0 | \*HUGE\* Axe |
+| The Orken Warboss | 8,839 to 9,180 | 0 | 0 | 0 |  |
 | Adeptus Mechanicus | 6,461 to 6,665 | 0 | 0 | 0 | Powered Armour |
-| Ork Nob | 5,577 to 5,941 | 0 | 0 | 0 | Power Axe, Pillaged gear, Boltgun, \*HUGE\* Axe |
+| Ork Nob | 5,577 to 5,941 | 0 | 0 | 0 | Power Axe, Pillaged gear, Boltgun |
 | Weirdboy Ork | 4,665 to 4,670 | 0 | 0 | 0 | Pillaged gear, Boltgun |
 | Eldar Dire Avenger | 2,726 to 3,984 | 0 | 0 | 0 | Shuriken Catapult |
 | Imperial Lieutenant | 3,770 to 3,855 | 0 | 0 | 0 | Chainsword |

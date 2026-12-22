@@ -1,4 +1,4 @@
-# 38. Jack the Ripper
+# 41. Jack the Ripper
 
 The streets of Old London are troubled, and rumours fly that the nightmare has returned. Jack the Ripper has resumed his predation of the women of the West End. Can anyone stop him before he kills again? Seek out this troubled city and see what you can do to end a madman's rampage!
 

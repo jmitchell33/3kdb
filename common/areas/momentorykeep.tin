@@ -1,0 +1,82 @@
+#NOP -- Momentory Keep. Simon the Guard at the gate lets in only someone who shows him the forged identification.;
+#NOP -- Skillot the Forger (go shopoftheforger) makes one after say forgery and 1000 coins.;
+#NOP -- The map's enter exit from the hills outside the keep runs .mk_gate, so go and walks show the identification first.;
+#NOP -- With no identification carried, the walk turns to Skillot for one, then goes back to the keep.;
+#var mk_gate_on 0;
+#var mk_fetch 0;
+
+#alias {.mk_gate}
+{
+    #var mk_gate_on 1;
+    #delay {mk_gate}
+    {
+        #var mk_gate_on 0;
+    } {5};
+    #send {show identification to guard};
+    #send {enter};
+}
+
+#NOP -- The guard took the identification, so a later missing one starts a new fetch again.;
+#action {^You show the identification to %*.$}
+{
+    #if {"$mk_gate_on" == "1"}
+    {
+        #var mk_fetch 0;
+    };
+}
+
+#NOP -- No identification carried. A guard who saw one before still lets you pass, so wait for the enter.;
+#action {^Show what to whom?$}
+{
+    #if {"$mk_gate_on" != "1"}
+    {
+        #return;
+    };
+    #var mk_gate_on 0;
+    #undelay {mk_gate};
+    #delay {mk_noid} {.mk_refused} {3};
+}
+
+#action {^The guard allows you to pass.$}
+{
+    #undelay {mk_noid};
+}
+
+#NOP -- The enter never passed: the map goes back to the hills and the walk turns to Skillot.;
+#alias {.mk_refused}
+{
+    mapUndo;
+    .mk_fetch_id;
+}
+
+#NOP -- .mk_fetch_id: walk to Skillot, buy the identification and keep it. One try at a time, so a failed buy can't loop.;
+#alias {.mk_fetch_id}
+{
+    #if {"$mk_fetch" == "1"}
+    {
+        #echo {<faa>Momentory Keep:<088> still no identification. Get one from Skillot the Forger (go shopoftheforger, say forgery, give 1000 coins to skillot).};
+        #return;
+    };
+    #var mk_fetch 1;
+    #NOP -- A fetch that never finished (not enough coins) allows a new try after 10 minutes.;
+    #delay {mk_fetch}
+    {
+        #var mk_fetch 0;
+    } {600};
+    #echo {<faa>Momentory Keep:<088> no identification, getting one from Skillot the Forger for 1000 coins first.};
+    .run_then 22063 {say forgery;give 1000 coins to skillot};
+}
+
+#NOP -- Skillot hands it over: keep it and walk back to the keep, where .mk_gate shows it to the guard.;
+#action {^Skillot hands you the ID.$}
+{
+    #if {"$mk_fetch" != "1"}
+    {
+        #return;
+    };
+    keep identification;
+    #delay {mk_back}
+    {
+        go momentorykeep;
+    } {2};
+}

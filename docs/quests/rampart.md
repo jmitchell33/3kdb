@@ -1,4 +1,4 @@
-# 27. Rampart
+# 30. Rampart
 
 The fallen god, Rampart, has lost his way and begs forgiveness from the only one who can grant it to him. His plight requires you to venture into his psyche and rescue that which was lost to him long ago. To begin the quest, seek out his final rest and pay homage. You are not allowed to pursue this quest unless you are absolutely alone.
 

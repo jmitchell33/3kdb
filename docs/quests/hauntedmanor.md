@@ -1,4 +1,4 @@
-# 50. Haunted Manor
+# 53. Haunted Manor
 
 An abandoned manor north of the town of Angelo was rediscovered by adventuring kids ... Of the three that returned, two are still bedridden, screaming about awful phenomena that still haunt them. The third teenager killed himself rather than face another of the nightmares ... Investigating the haunted manor and purging the evil therein will grant you the favour of the surrounding folk ... and a few quest points. - You may party this quest with one other person, but you must be within five levels of each other. - If you've completed the quest, then you may not provide information to other players about how to solve it.
 

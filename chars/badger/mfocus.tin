@@ -411,10 +411,66 @@
     };
 };
 
+#NOP -- mfset is small and is saved with a class write to mfocus_data.tin. mfstat is never written in one piece.;
+#NOP -- A write of a whole variable prints all of it at once, and with a few hundred mobs that is past the size;
+#NOP -- where tt++ crashes. It is copied 50 mobs at a time into mfl_slice, one small record per copy, and each;
+#NOP -- slice is written to its own file in the mfocus_stats folder. The files go to a new folder that replaces;
+#NOP -- the old one only once all are written, so a crash during a save never leaves cut off data;
 #alias {_mfl_save}
 {
     _mfl_prune;
     #class {badger_mfocus_data} {write} {chars/$user/mfocus_data.tin};
+    #var mfl_dir {chars/$user/mfocus_stats};
+    #system {rm -rf $mfl_dir.tmp && mkdir -p $mfl_dir.tmp};
+    #var mfl_part 0;
+    #var mfl_in 0;
+    _mfl_slice_new;
+    #foreach {*mfstat[]} {mfl_smob}
+    {
+        #var {mfl_slice[$mfl_smob]} {$mfstat[$mfl_smob]};
+        #math {mfl_in} {$mfl_in + 1};
+        #if {$mfl_in >= 50}
+        {
+            _mfl_slice_write;
+        };
+    };
+    #if {$mfl_in > 0}
+    {
+        _mfl_slice_write;
+    };
+    #class {badger_mfocus_slice} {kill};
+    #system {rm -rf $mfl_dir.old && if [ -d $mfl_dir ]; then mv $mfl_dir $mfl_dir.old; fi && mv $mfl_dir.tmp $mfl_dir && rm -rf $mfl_dir.old};
+};
+
+#NOP -- A fresh empty mfl_slice in its own class, so a class write saves only that slice;
+#alias {_mfl_slice_new}
+{
+    #class {badger_mfocus_slice} {kill};
+    #class {badger_mfocus_slice} {assign} {#var mfl_slice {}};
+    #var mfl_in 0;
+};
+
+#alias {_mfl_slice_write}
+{
+    #math {mfl_part} {$mfl_part + 1};
+    #class {badger_mfocus_slice} {write} {$mfl_dir.tmp/part$mfl_part.tin};
+    _mfl_slice_new;
+};
+
+#NOP -- Load every slice file into mfstat, one mob at a time;
+#alias {_mfl_load}
+{
+    #script {mfl_files} {ls chars/$user/mfocus_stats/part*.tin 2>/dev/null};
+    #foreach {$mfl_files[%*]} {mfl_lfile}
+    {
+        #read {$mfl_lfile};
+        #foreach {*mfl_slice[]} {mfl_lmob}
+        {
+            #var {mfstat[$mfl_lmob]} {$mfl_slice[$mfl_lmob]};
+        };
+        #class {badger_mfocus_slice} {kill};
+    };
+    #unvar mfl_files;
 };
 
 #ticker {mfocus_save} {_mfl_save} {$mfl[save_secs]};
@@ -470,8 +526,9 @@
 
 #class {badger_mfocus} {close};
 
-#NOP -- Load mfstat and mfset from mfocus_data.tin once. A reread of this file keeps what is in memory;
-#if {!&{mfstat}}
+#NOP -- Load mfset from mfocus_data.tin and mfstat from the mfocus_stats folder once. A reread of this file;
+#NOP -- keeps what is in memory. mfstat stays outside every class, so no class write ever prints all of it;
+#if {!&{mfset[focus]}}
 {
     #script {mfl_file} {test -f chars/$user/mfocus_data.tin && echo 1 || echo 0};
     #if {"$mfl_file[1]" == "1"}
@@ -479,11 +536,12 @@
         #read chars/$user/mfocus_data.tin;
     };
 };
-#class {badger_mfocus_data} {open};
 #if {!&{mfstat}}
 {
     #var mfstat {};
+    _mfl_load;
 };
+#class {badger_mfocus_data} {open};
 #if {!&{mfset[focus]}}
 {
     #var mfset[focus] blunt;

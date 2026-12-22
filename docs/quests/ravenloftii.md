@@ -1,4 +1,4 @@
-# 76. Ravenloft II
+# 79. Ravenloft II
 
 Seek out the past of the evil one. Travel to the time when the immortal was only a man. Only the gypsy magic of Ravenloft can take you where you need to travel. HM Directions: &lt;portal eforest, s&gt;
 

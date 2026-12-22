@@ -1,4 +1,4 @@
-# 74. Kimlark
+# 77. Kimlark
 
 Kimlark has reappeared. Rescue the Good King and free the souls of the cursed! A Note For Players Doing This Quest.... You are allowed to seek help of other players in killing the Gnome Warlord. All other parts of the quest must be done by yourselves with no help or participation in any way from others. \*Note: Isle of Kimlark has many different areas ranging in Monster class sizes. You can easily enter this area as a low level character, make sure you type &lt;rating&gt; often to guarantee you're not entering an area that you cannot handle.
 

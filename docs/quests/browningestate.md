@@ -1,4 +1,4 @@
-# 14. The Browning Murders
+# 16. The Browning Murders
 
 Years ago Master Browning believed that his lovely fiancee was being coerced by a hat salesman into having an affair. So to defend the honor of his bride-to-be, he challenged this suitor to a duel. Unfortunately, both men died. The ghost of Master Browning tells that his great love was so distraught that she threw herself from the roof of the mansion. Now her soul is forever stuck on this plane of existence, lamenting for her lost love. The ghost of Master Browning is hoping an adventurer can help her rest in peace.
 

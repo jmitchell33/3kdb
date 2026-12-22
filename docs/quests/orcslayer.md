@@ -1,4 +1,4 @@
-# 26. Orc Slayer
+# 29. Orc Slayer
 
 Out of nowhere, a mysterious dwarf appears in front of you. He is robed in black, and his eyes dart across your surroundings, as if worried about being identified. Silently, he hands you a scroll sealed with wax. With puzzlement, you break the seal and read: It is with the utmost urgency that I seek your help. The matter is too dangerous to discuss in a letter as discretion is paramount. Therefore, I must ask that you meet with me in the Dwarven Kingdom as soon as possible. Give the name "Orc Slayer" at the gates and you will be received. Make haste, for there is little time to spare! Eldurazil Questions bubbling on your lips, you look up, but the dwarf has gone.
 

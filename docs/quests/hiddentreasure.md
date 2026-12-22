@@ -1,4 +1,4 @@
-# 72. Hidden Treasure
+# 75. Hidden Treasure
 
 A phantom ship has been spotted off an inlet in fantasy, sailed by a crew of undead sailors. Rumour has it that the captain of the ship was in possession of a long lost treasure, but had luckily buried it somewhere before doom engulfed his ship. Find the treasure and great wealth shall be yours. Beware, for seeking assistance of any kind will be your ruin.
 

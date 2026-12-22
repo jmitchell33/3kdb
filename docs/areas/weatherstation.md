@@ -3,7 +3,6 @@
 **Science**, mob class 8k to 49k
 
 - **Creator:** Shadowlotus
-- **Align:** 6 : Neutral
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 17
 - **Reset:** Natural, usually 30-50 minutes
@@ -12,3 +11,11 @@
 - **Note:** Located within two separate areas of Science, the weather station is partly on ground and then you'll need to take a shuttle to reach the satellite.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 489 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Malfunctioning Defense Drone | 12,152 | 489 | 489 | 1 |  |

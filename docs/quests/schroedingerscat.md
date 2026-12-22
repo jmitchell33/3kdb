@@ -1,4 +1,4 @@
-# 30. Schroedingers Cat
+# 33. Schroedingers Cat
 
 Rumors abound of a crazy old man wandering the post-apocalyptic desert waving his cane at passersby. The few who have seen him say he rants about some problem with his cat. DC Megatech has put out a 10 quest point bounty for any adventurer who can help him solve his problem and thereby shut him up.
 

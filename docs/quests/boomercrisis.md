@@ -1,4 +1,4 @@
-# 82. Boomer Crisis
+# 85. Boomer Crisis
 
 A great problem has become apparent within Mega-Tokyo. Boomers are slowly taking over the city as Genom works to infiltrate the entire world. Only Ayako Ikeda seems wise to Mr. Quincy Leo San's true plan. Help him solve the Boomer Crisis! From Science via Midway: &lt;enter, 2u, board shuttle&gt; ...wait &lt;exit, w, 3sw, s, board shuttle&gt; ...wait &lt;exit, 2n, enter train&gt; ...wait &lt;leave&gt; Return to Science via Midway: &lt;n, enter train&gt; ...wait &lt;leave, 2e, d, out&gt;
 

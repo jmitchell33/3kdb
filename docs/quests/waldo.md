@@ -1,4 +1,4 @@
-# 44. Waldo
+# 47. Waldo
 
 Where's Waldo? The elusive Waldo is always so hard to find, if anyone could find him, it would be a mini-miracle of sorts. And as such, anyone willing to take up the challenge will be justly rewarded by him. Can you find Waldo?
 

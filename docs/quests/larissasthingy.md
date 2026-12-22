@@ -1,4 +1,4 @@
-# 53. Larissa's Thingy
+# 56. Larissa's Thingy
 
 Larissa has lost her thingy. What a terrible shame! This catastrophe has placed Larissa in a terrible mood and all her friends would appreciate it if you could help in the return of her thingy. Larissa hasn't come out of her house for days. As a matter of fact, the mail is piling up in her mailbox. Why not be a good chap and grab her mail and deliver it to her.
 

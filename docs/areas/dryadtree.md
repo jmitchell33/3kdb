@@ -12,3 +12,11 @@
 - **Bots:** dryadtree
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 386 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A dryad stands here | 394,436 | 386 | 386 | 2 |  |

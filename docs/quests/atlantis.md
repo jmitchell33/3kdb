@@ -1,4 +1,4 @@
-# 60. Atlantis
+# 63. Atlantis
 
 A great misfortune has befallen the King and Queen of Atlantis and they desperately need your help. You must find the lost city and ascertain exactly what is wrong. You will meet and interact with many interesting characters along the way.
 

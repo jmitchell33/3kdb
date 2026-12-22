@@ -1,4 +1,4 @@
-# 94. Mira
+# 97. Mira
 
 Good sorceress Mira lies unconscious in her east forest cottage. Only her husband's sorcery is keeping her alive, barely. Speak with the interesting people you meet on your journey. Save Mira's life and greatness shall be bestowed upon you. Fail and humility, if not death, will be yours. (Polanna) Work quickly, as the closer reboot comes, Mira nears death.
 

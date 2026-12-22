@@ -1,4 +1,4 @@
-# 100. Evil God
+# 103. Evil God
 
 The evil teachings of an evil god are spreading throughout the realm of Chaos. The horrors which would be brought to the land should his followers gain power are many. Search out the god and banish him from this plane, and thereby bring down the whole evil cult. The worshippers have been seen recently, trying to recruit movie celebrities.
 

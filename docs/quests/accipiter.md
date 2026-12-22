@@ -1,4 +1,4 @@
-# 45. Accipiter
+# 48. Accipiter
 
 After having learned much about the man/trees and their creator, it is apparent that there is much more to their phenomenon to understand. This time, visit the man/birds in their titan sycamore, and seek Accipiter the mage/hawk, a wise and peaceful elder. Greet him, mention your quest, and he will surely guide you through the process of acquiring more knowledge about the world of the Powers. You need not have solved the original Spire to solve this quest, though familiarity with it can only help. Note that this is a mission of peace. From Wayhaven Docks: &lt;portal, 7w, 8s, e&gt; (&lt;buy pass&gt; if you don't already have one) &lt;charter forest of types&gt; Return to Wayhaven Docks: &lt;board ferry&gt; ...wait &lt;w, 8n, 7e, portal&gt;
 

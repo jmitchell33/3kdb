@@ -1,4 +1,4 @@
-# 51. Heart of the Cosmos
+# 54. Heart of the Cosmos
 
 The cosmos is in dire straits. Its heart has somehow become damaged and the energy that sustains all being is pouring out into nothingness. If nothing is done about it soon, we may no longer need to worry about existence. Apparently the incarnations of the cosmos have created a conduit for mortals to traverse, in hopes that someone will be able to help. NOTE: You may seek assistance with the fighting of one monster in this quest. You will know which one. For everything else, you are on your own.
 

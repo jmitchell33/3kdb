@@ -1,4 +1,4 @@
-# 78. Dragon Shell
+# 81. Dragon Shell
 
 You must construct the Dragon Shell armor. This is no small feat, especially since you will get little help along the way. The armor is almost reward enough, but solving this quest will aid your quest points as well. Rumor has it, Shansabyk may hold the key.
 

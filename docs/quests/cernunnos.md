@@ -1,4 +1,4 @@
-# 83. Cernunnos
+# 86. Cernunnos
 
 Menhirs of Cernunnos Adventurers returning from the forest tell whispered and frightened tales of the sounds of the hunting horns in the dark woods. Having witnessed human and other entrails hanging from the branches of trees, and having come across the flattened corpses of somethings, these adventurers seem quite happy to avoid travelling the deeper woods of Fantasy realm. The rites of the Horned One have been rediscovered by the darker clergy and the practice of invoking the Wild Hunt has been recalled. Performed according to the ancient druidic protocols and strictures on the high tor, the rites are not for the faint of heart.
 

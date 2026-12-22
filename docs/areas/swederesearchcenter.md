@@ -25,7 +25,7 @@ One bot round gave 376 coins (with 7/7 fleecing) and 7 items.
 | Borje Karlsson the computer scientist | 18,292 | 0 | 0 | 1 |  |
 | Ulf Kenta the swedish scientist | 12,326 | 0 | 0 | 0 | A small microscope, A white scientist labcoat, Some papers |
 | Berra Svensson, a Swedish scientist | 10,450 | 324 | 324 | 0 | A white scientist labcoat, A small screwdriver |
-| A big guardian dog | 7,287 to 7,373 | 0 | 0 | 0 |  |
+| A big guardian dog | 7,283 to 7,373 | 0 | 0 | 0 |  |
 | A small surveillance robot | 927 | 0 | 0 | 0 |  |
 | An ugly looking swampfrog sits here | 183 | 0 | 0 | 0 |  |
 | Some mosquitos flying around | 101 | 0 | 0 | 0 |  |

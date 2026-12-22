@@ -1,4 +1,4 @@
-# 41. Ebonbane
+# 44. Ebonbane
 
 Destroy the dark weapon Ebonbane. Be warned crusader, for the weapon will not truly be destroyed through combat. You must destroy the spirit which binds it together. Seek deep into Ravenloft for the lair of the dark blade. HM Directions: &lt;portal eforest, s&gt; From Fantasy: &lt;portal, 15e, leave, 4e, 2ne, n, 2ne, 3e, 2s, sw, w, nw, enter mist, in, n, nw, n, ne, n, nw, n, ne, n, 10w, s, 4sw, 6w, nw, 2w, sw, 2w&gt; Return to Fantasy: &lt;2e, ne, 2e, se, 6e, 4ne, n, 10e, s, sw, s, se, s, sw, s, se, s, enter mist, e, n, portal&gt;
 

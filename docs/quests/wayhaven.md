@@ -1,4 +1,4 @@
-# 103. Wayhaven
+# 106. Wayhaven
 
 The City Council of Wayhaven has announced a War on Crime! The city has been overrun by a nefarious cast of nasties who are taking the citizens for every spare cent they have! Your quest, should you choose to accept it, is to go to the queen city of Fantasy and find the City Clerk. Then type present for syntax details and more details on this deadly task! 100s have died trying but the rewards are great!
 

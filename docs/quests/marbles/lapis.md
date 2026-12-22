@@ -12,7 +12,7 @@ Area/Rating: Fantasy, Heaven \[Polanna\], Monster class: 4k to 175k
     > **33k : A Saint**
 2. `get key`
 3. `2s, w, sw, 3s, e, s, e, unlock gates, open gates, e`
-4. `climb tree, climb, look at tree, search nest, get egg` - you should now have A blue stone, flecked with gold in your inventory. This is the marble.
+4. `climb tree, climb, look at tree, search nest` - you should now have A blue stone, flecked with gold in your inventory. This is the marble.
 5. Return to Fantasy - `2d, 2w, out, sin, s, 12w, portal`
 
 Lena says: This marble was once in the possession of the angel Isobel.

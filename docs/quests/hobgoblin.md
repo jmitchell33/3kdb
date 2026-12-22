@@ -1,4 +1,4 @@
-# 37. Hobgoblin
+# 40. Hobgoblin
 
 Find the ancient amulet sacred to the goblin tribe and return it to Zalasta in Wayhaven.
 

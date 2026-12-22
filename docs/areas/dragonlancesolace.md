@@ -13,9 +13,9 @@
 
 ## Counted kills
 
-One bot round gave 220 coins (with 7/7 fleecing) and 3 items.
+One bot round gave 220 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Tasslehoff Burfoot | 2,528 | 220 | 220 | 0 | Bag of Honey Nut Clusters, a Chaos Mall shopping bag, Hoopak |
+| Tasslehoff Burfoot | 2,528 | 220 | 220 | 0 | Hoopak |
 | A large rat | 96 to 356 | 0 | 0 | 0 |  |

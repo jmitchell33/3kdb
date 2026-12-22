@@ -1218,7 +1218,12 @@
         };
     };
     #foreach {*draw_cmd_ex[]} {draw_cmd_x} {
-        #map exit {$draw_cmd_x} save {draw_cmd_e};
+        #NOP -- During a speedwalk the map can move on between reading the exits and this lookup, so a miss is skipped quietly.;
+        #var draw_cmd_e {};
+        #line quiet {#map exit {$draw_cmd_x} save {draw_cmd_e}};
+        #if {"$draw_cmd_e" == ""} {
+            #continue;
+        };
         #var draw_cmd_c {$draw_cmd_e[command]};
         #var draw_cmd_show {$draw_cmd_x};
         #var draw_cmd_gate 0;

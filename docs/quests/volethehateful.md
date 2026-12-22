@@ -1,4 +1,4 @@
-# 98. Vole the Hateful
+# 101. Vole the Hateful
 
 Bring about the destruction of the embodiment of all that is Evil, Vole the Hateful. You will need powerful allies to help in your quest.
 

@@ -7,6 +7,8 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter, 10e, 13ne, 4n, w
 - **Getting back:** e, 13sw, 10w, s, 2w, 12s, 13w, 9s, u, 4s, d, out
-- **Note:** Fun section....not sure if it continues with more since I (Locrian) failed by trying to figure it out first. Once you've arrived inside the area, travel 'w, 3n, w, say hire'. He gives you a gun to practice. 'look at target'. Depending on what section is green, 'fire gun at \[section\]'.
+- **Note:** Search the foyer desk to find a button under it. press button opens a door in the wall behind the desk for a moment, so press button and w go together, into the Security Monitor Room. Its 9 monitors (examine monitor 1 to 9) show the rooms of the office. Owen, the wiry man in the Hiring office (w, 3n, w), gives a practice gun with say hire, then look at target and fire gun at the section that is green. Not tried yet, Owen was dead. The bot walks every room and kills the staff but leaves Owen alone
+- **Mobs:** A pleasant looking secretary, A dapper-looking man, A wiry man with a moustache, An architect, hard at work, A tall, bulky man
+- **Bots:** robotics
 
 [All areas](../areas.md)

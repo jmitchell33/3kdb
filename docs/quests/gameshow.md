@@ -1,4 +1,4 @@
-# 22. Gameshow
+# 25. Gameshow
 
 Enter the World of Games, the land of Fabulous and Exciting Prizes just waiting to be won! Try your hand at the various games of chance, knowledge, and skill! Can you walk away with the Grand Gameshow Prize?
 

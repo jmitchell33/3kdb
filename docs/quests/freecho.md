@@ -1,4 +1,4 @@
-# 8. Free Cho
+# 10. Free Cho
 
 Dr. Jan Cho, PhD. received fifteen million dollars from a corporation to research the realms of Sub-Space. Within a month of starting the research project, however, Dr. Cho disappeared without a trace. If you were able to find him, you might find your reward to be very satisfying.
 

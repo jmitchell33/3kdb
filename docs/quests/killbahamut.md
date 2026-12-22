@@ -1,4 +1,4 @@
-# 93. Kill Bahamut
+# 96. Kill Bahamut
 
 In the great scheme of life, neither Good nor Evil can ever prevail for any length of time or the balance will be lost. Without balance there can be no harmony among the land and its creatures. To help restore balance to the land you must often perform deeds, that in the eyes of many, would be considered wrong, terrible, or outright despicable, but in the end none of it matters if true balance is achieved. One creature currently offsets the Balance to that of Good. This creature is Bahamut, lord of the Good dragons, and he must be destroyed. The great Ranger Shamus is said to know something about him. From Fantasy: &lt;portal, 15e, leave, 11e, 9s, 2w, (s)&gt; Return to Fantasy: &lt;out, 2e, 9n, 11w, enter, 15w, portal&gt;
 

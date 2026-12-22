@@ -3,14 +3,14 @@
 **Chaos**, mob class 175 to 470k
 
 - **Creator:** Doh
-- **Rewards:** Mr. Burns' Wallet (about 5k coins), Radioactive Armour, Kevlar Composite Bulletproof Vest, Principal Platemail Bronx model, Willie's Kilt, Marge's Carving Knife, Kearney's Bully Knife, Metal Stinger, Ethereal Cloak, Itchy Mouse-ears hat, KrustyBrand Bible, U238, billy clubs, 20 to 1300 coins a kill
-- **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl
+- **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl, Mr. Burns' Wallet (about 5k coins), Radioactive Armour, Kevlar Composite Bulletproof Vest, Principal Platemail Bronx model, Willie's Kilt, Marge's Carving Knife, Kearney's Bully Knife, Metal Stinger, Ethereal Cloak, Itchy Mouse-ears hat, KrustyBrand Bible, U238, billy clubs, 20 to 1300 coins a kill
 - **Rooms:** 130
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 2 enter screen
 - **Getting back:** n, enter, stairs, w, enter screen and you'll be dropped off somewhere random inside Chaos
 - **Note:** Reached through the Chaos TV on channel two (go simpsons), the computer in Bart's bedroom leads back out to the TV. Springfield is full of the show's characters. In the power plant, robotic guards, a floating hand, the Ghost of Jebediah Springfield, winged monkeys, an electric bumblebee, Radioactive Man and Smithers each block the way on to Mr. Burns' office. Pushing his button drops you into the reactor core, move grate leads out to the parking lot. At the school, Skinner and the Lunchlady block the way. The gates and doors of Burns Manor need opening, and Mr. Burns' bedroom upstairs is locked. Mr. Burns drops a wallet holding coins, which has to be emptied before anything else can go in a bag.
-- **Bots:** `simpsons`
+- **Mobs:** Winged Monkey, campy film director, crazed kid in the audience, Actor Troy McClure, disgruntled cameraman, floating hand, animated schoolboy, animated schoolgirl, animated Springfield citizen, Electric Bumblebee, half-naked actress, Nuclear Technician, pack of cute puppies, Sanjay, Apu's brother, AApu, Springfield Studios gatepost guard, Robotic Guard, three-eyed squirrel, two-headed dog, Barney Gumble, ACarl, Channel Ocho Bee, Dr. Julius Hibbert, Dr. Nick Riviera, Eddie the Police Officer, Grampa Simpson, Bea Simmons, AJasper, Groundskeeper Willie, bagpipe, Hans Moleman, Homer Simpson, Kearney the Bully, Kent Brockman, Krusty the Clown, ALenny, Lionel Hutz, Lisa Simpson, Lou the Police Officer, Maggie Simpson, Marge Simpson, Martin Prince, Matt Groening, Maude Flanders, McBain, Mindy Simmons, Moe the bartender, Mr. Burns, Mrs. Krabbappel, Ms. Hoover, Ned Flanders, ANelson, Patty Bouvier, Police Chief Wiggum, Principal Skinner, Radioactive Man, Fallout Boy, Ralph Wiggum, Reverend Lovejoy, Rod Flanders, Santa's Little Helper, Selma Bouvier, Sideshow Bob, Sideshow Mel, ASnake, Snowball II, Ghost of Jebediah Springfield, Reactor Core, Todd Flanders, Tracey Ullman, AUter, Waylon Smithers, Lunchlady, Cartoon Roach, Attack Hound, Mutant Dog, Jimbo Jones, Dolph the Bully, Milhouse, Bart Simpson, Bart is, Homer is, Lisa is
+- **Bots:** simpsons
 
 [All areas](../areas.md)
 

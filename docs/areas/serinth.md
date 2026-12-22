@@ -17,13 +17,13 @@
 
 ## Counted kills
 
-One bot round gave 54,342 coins (with 7/7 fleecing) and 245 items.
+One bot round gave 54,342 coins (with 7/7 fleecing) and 243 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Skeletal Warrior Lord | 6,575,123 | 295 | 295 | 9 | Pitch Black Cloak, Pitch Black Armour, Pitch Black Boots, Pitch Black Gloves |
 | Salinsha Maduric the Mirage Knight (paladin) | 893,275 | 0 | 0 | 4 | Cloth Cloak, Dragonscale Gloves |
-| Durantalist the master thief (quick) | 557,118 | 0 | 0 | 3 | bag of honey nut clusters, a chaos mall shopping bag, deep orange stone, \*Crystal ball, sucker sap, parcel, A pale green potion, A ring of protection +2, Cloak of Displacement, poor fragment of rejuvenation, poor fragment of blasting, average fragment of rage |
+| Durantalist the master thief (quick) | 557,118 | 0 | 0 | 3 | bag of honey nut clusters, a chaos mall shopping bag, deep orange stone, sucker sap, parcel, A pale green potion, A ring of protection +2, Cloak of Displacement, poor fragment of rejuvenation, poor fragment of blasting, average fragment of rage, celestial satchel of balance |
 | Skeletal Warrior | 487,765 to 539,779 | 983 | 1,101 | 3 |  |
 | Poritha Zican the Mystical (mage) | 172,913 | 480 | 480 | 2 | Aluminum ring, Rune sword (enchanted) |
 | Sholitia Nothorin the Unseen Thief/Mage (good) | 130,917 | 422 | 422 | 1 | Cloth Cloak |

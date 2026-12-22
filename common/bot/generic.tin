@@ -209,7 +209,12 @@
     #if {!$incombat} {
         glance;
     };
-    #delay {bot_ride_go} {.botRideGo} {4};
+    #NOP -- The bot can be done by then, and .botRideGo is gone with it.;
+    #delay {bot_ride_go} {
+        #if {"$bot[active]" == "1"} {
+            .botRideGo;
+        };
+    } {4};
 };
 
 #alias .botStep {
@@ -316,6 +321,10 @@
                 #if $room_tome {get tome};
             };
             
+            #NOP -- A bot that lists bot[avoid_mobs] walks on from those, see .botAvoidCheck;
+            #if {"$bot[avoid_mobs]" != ""} {
+                .botAvoidCheck;
+            };
             #if {$bot[skip]} {#var bot[foundmob] 0};
 
             #if {$bot[foundmob]} {
@@ -356,6 +365,24 @@
                 };
             };
         };
+    };
+};
+
+#NOP -- A bot can list monsters it never stays in a room with, like a thief that walks around, in bot[avoid_mobs] (Name|Name),;
+#NOP -- by the name the room shows. When one is in the room nothing is fought there and the bot takes its next step.;
+#NOP -- One that walks in later is up to the bot file, which calls .botAvoidLeave from its own action.;
+#alias {.botAvoidCheck} {
+    #foreach {$room[mobs][%*]} {bot_av} {
+        #regexp {$bot_av[name]} {%i{$bot[avoid_mobs]}} {
+            #var bot[foundmob] 0;
+            #var bot[aggro-mob] 0;
+        };
+    };
+};
+
+#alias {.botAvoidLeave} {
+    #if {"$bot[active]" == "1" && "$bot[paused]" == "0"} {
+        .skip;
     };
 };
 

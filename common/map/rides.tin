@@ -40,8 +40,10 @@
 #NOP -- hold is how many seconds to wait after that line before boarding, so the loot of a mob that opens the way gets picked up.;
 #NOP -- The inside of a ride is a room on the map when the game shows one. With several stops there is one for each leg, and its exit leads out to the next stop.;
 #NOP -- The bt rides are the D.C. Megatech bullet trains. One line is a loop that only runs one way: Houston, Atlanta Central Hub, MARTA Northwest and back to Houston. The others run back and forth, between MARTA Northwest and Detroit, and from Houston to Detroit, New York, Pittsburgh and the Northern Expansion Terminal. Nothern is how the game spells it.;
+#NOP -- Their boarding exits weigh 500 on the map, so a route only takes a bullet train when there is no way to walk there. The train can wait minutes, a walk is instant.;
 #NOP -- The disney monorail, the Houston to Midway shuttle, Cytel's ore shuttle and the Mega-Tokyo bullet train work that way. The monorail's emergency button puts you back where you boarded.;
 #NOP -- A craft that puts you ashore by itself, like the Wayhaven ferry, has inside (its room) and aboard (the start of the line when you get in) instead.;
+#NOP -- The pegasus rides are the 10 second flight between Heaven and the clouds above it.;
 #NOP -- disney_mansion and disney_gallery are the doors of the haunted mansion and the wall of its picture gallery.;
 #NOP -- A ride with fumble sends its board command again when the game says that line, since boarding can fail.;
 #NOP -- A ride with out sends that command when it arrives, before the rest of the walk.;
@@ -69,6 +71,83 @@
     } {
         #send {%0};
     };
+};
+
+#NOP -- The field around the castle in New Legoland keeps shifting and turns your steps around, so no fixed steps cross it.;
+#NOP -- lego_jump is the jump off the castle wall and lego_gap the way north from the gap in that wall, both out to the path. lego_wall leads in to the gap.;
+#NOP -- .lego_step takes one step each time a field room shows, until the room the ride is looking for comes up.;
+#alias {.lego_step} {
+    #if {!@ride_waiting{} || "$ride[name]" != "lego_%*"} {
+        #return;
+    };
+    #if {"%1" != "$ride_info[$ride[name]][roomline]%*"} {
+        #delay {lego_step} {.lego_go {%1}} {0.3};
+    };
+};
+#alias {.lego_go} {
+    #if {!@ride_waiting{} || "$ride[name]" != "lego_%*"} {
+        #return;
+    };
+    #list lego_dirs create {n;e};
+    #if {"$ride[name]" == "lego_wall"} {
+        #list lego_dirs create {s;s;w;e};
+        #if {"%1" == "lego Chaos%*"} {
+            #list lego_dirs create {w};
+        };
+    };
+    #math lego_dir {1 d &lego_dirs[]};
+    #send {$lego_dirs[$lego_dir]};
+};
+
+#NOP -- The worm rides are the wormhole machine in the Wormhole Laboratory. Three levers pick where it leads and stay as the last person left them.;
+#NOP -- Its button switches it on and off, so when the press turned it off it is pressed once more before the levers are set.;
+#NOP -- The map exits that board these are named enter1 to enter4, since an exit named like the command sent here would move the map a second time.;
+#alias {.worm_board} {
+    #class {worm_board} {kill};
+    #class {worm_board} {open};
+    #var worm_levers {%1 %2 %3};
+    #action {^You turn off the main power button.} {#send {push button}} {3};
+    #action {^You turn on the main power button.} {.worm_enter $worm_levers} {3};
+    #class {worm_board} {close};
+    #send {push button};
+};
+#alias {.worm_enter} {
+    #class {worm_board} {kill};
+    #send {shift lever 1 to %1};
+    #send {shift lever 2 to %2};
+    #send {shift lever 3 to %3};
+    #send {enter wormhole};
+};
+
+#NOP -- .worm_home leads back out of the Alternate Laboratory, where the same machine starts out broken.;
+#NOP -- A damaged panel needs the spare lever from the storage room boxes and the toolkit from the armoury cabinets first.;
+#alias {.worm_home} {
+    #class {worm_home} {kill};
+    #class {worm_home} {open};
+    #action {^case is dented and scratched, and one of the levers has been snapped off.$} {.worm_repair} {3};
+    #action {^case is dented and scratched, but it appears all the buttons, lights and$} {.worm_plug} {3};
+    #class {worm_home} {close};
+    #send {examine panel};
+};
+#alias {.worm_repair} {
+    #class {worm_home} {kill};
+    #send {s};
+    #send {s};
+    #send {search boxes};
+    #send {n};
+    #send {n};
+    #send {w};
+    #send {w};
+    #send {search cabinets};
+    #send {e};
+    #send {e};
+    #send {repair panel};
+    .worm_plug;
+};
+#alias {.worm_plug} {
+    #class {worm_home} {kill};
+    #send {plug cables};
+    .worm_board 1 1 1;
 };
 
 #NOP -- rutha_portal is the portal in one of the four corners of the maze. The corner and the word that opens it differ for each player,;
@@ -224,7 +303,7 @@
     {calvin_paper}{{board}{read newspaper}{arrive}{Your feet take hold of the ground, you take a deep breath, your}{room}{21398}{wait}{60}}
     {pod_warhammer}{{board}{enter pod}{arrive}{but instead you open your eyes to find yourself elsewhere.}{room}{42522}{wait}{60}}
     {pod_kodiak}{{board}{enter}{arrive}{You gaze about as the image solidifies}{room}{29418}{wait}{60}}
-    {pod_aliens}{{board}{enter}{arrive}{You gaze about as the image solidifies}{room}{29375}{wait}{60}}
+    {pod_aliens}{{board}{enter}{arrive}{You gaze about as the room solidifies}{room}{29375}{wait}{60}}
     {pod_galactica}{{board}{enter}{arrive}{You step to the center of the docking bay}{room}{29502}{wait}{60}}
     {pod_startrek}{{board}{enter}{arrive}{You gaze about as the room solidifies about you}{room}{1563}{wait}{60}}
     {pod_dune}{{board}{enter}{arrive}{You smell the faint odor of the spice as}{room}{29157}{wait}{60}}
@@ -246,12 +325,19 @@
     {disney_gallery}{{board}{s}{dock}{picture gallery.*s}{docked}{The wall to the south slides open}{hold}{4}{arrive}{The wall slides shut behind you!}{room}{41445}{wait}{180}}
     {disney_epcot}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14792}{wait}{360}}
     {disney_station}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14793}{wait}{360}}
+    {poobah_shuttle}{{board}{enter shuttle}{dock}{rickety shuttle}{docked}{The shuttle lands noisily into the bay.}{call}{n;s}{arrive}{The pilot coughs: Welcome to Landing pad.}{room}{29377}{leave}{out}{land}{29378}{wait}{360}}
+    {poobah_shuttle_back}{{board}{enter shuttle}{dock}{rickety shuttle}{docked}{The shuttle lands noisily into the bay.}{call}{step platform;step platform}{arrive}{The pilot coughs: Welcome to Departure bay.}{room}{29377}{leave}{out}{land}{29376}{wait}{360}}
+    {xaxis_equinity}{{board}{board ship}{arrive}{You hop out onto the dock.}{room}{15913}{inside}{15912}{aboard}{You hop on board the giant airship}{wait}{120}}
+    {equinity_xaxis}{{board}{board ship}{arrive}{You hop out onto the dock.}{room}{15875}{inside}{15912}{aboard}{You hop on board the giant airship}{wait}{120}}
+    {pegasus_up}{{board}{mount pegasus}{arrive}{You dismount the pegasus.}{room}{45987}{inside}{45986}{aboard}{You mount the pegasus and it soars into the air.}{wait}{60}}
+    {pegasus_down}{{board}{mount pegasus}{arrive}{You dismount the pegasus.}{room}{21188}{inside}{45986}{aboard}{You mount the pegasus and it soars into the air.}{wait}{60}}
     {florin_ship}{{board}{board}{arrive}{At last, the Cliffs of Insanity tower above you!}{room}{23763}{wait}{150}}
     {florin_back}{{board}{board}{arrive}{At last, the shore of Florin!}{room}{23737}{wait}{150}}
     {temple_past}{{board}{portal}{arrive}{You open your eyes and... everything has changed!}{room}{24444}{wait}{60}}
     {temple_now}{{board}{portal}{arrive}{You open your eyes and... everything has changed!}{room}{24442}{wait}{60}}
     {fallout1}{{board}{.fallout_door 1}{arrive}{The door panel chimes}{room}{3051}{out}{e}{wait}{360}}
     {fallout2}{{board}{.fallout_door 2}{arrive}{The door panel chimes}{room}{3094}{out}{s}{wait}{360}}
+    {zithel_enter}{{board}{.zith_enter}{arrive}{-D-_You stand in a circular room approximately 40 feet in diameter.  The}{room}{694}{wait}{900}}
     {seal_enter}{{board}{.seal_enter}{arrive}{{You reach out and touch the matrix.|When your eyes adjust, you find yourself elsewhere.}}{room}{31754}{wait}{420}}
     {seal_matrix}{{board}{.seal_matrix}{arrive}{{You reach out and touch the matrix.|When your eyes adjust, you find yourself elsewhere.}}{room}{31754}{wait}{300}}
     {nimh_haze}{{board}{enter haze}{arrive}{When you awaken you find yourself somewhere else!!}{room}{25936}{wait}{60}}
@@ -261,6 +347,8 @@
     {cytel_earth}{{board}{board shuttle}{dock}{ore shuttle}{docked}{The shuttle drops into the landing area}{call}{sw;ne}{arrive}{The captain announces: Welcome to The Cytel Corporation Earth base.}{room}{14800}{wait}{360}}
     {midways_mars}{{board}{board shuttle}{dock}{Midways-Mars shuttle}{arrive}{The captain announces: Welcome to The Martian Colony.}{room}{22861}{wait}{360}}
     {mars_midways}{{board}{board shuttle}{dock}{Midways-Mars shuttle}{arrive}{The captain announces: Welcome to The Midways Space Station.}{room}{22861}{wait}{360}}
+    {midways_comstar}{{board}{board shuttle}{dock}{COMSTAR - Midway Shuttlecraft}{arrive}{The captain announces: Welcome to COMSTAR Weather Satellite.}{room}{42973}{wait}{360}}
+    {comstar_midways}{{board}{board shuttle}{dock}{COMSTAR - Midway Shuttlecraft}{arrive}{The captain announces: Welcome to Midway Space Station.}{room}{42973}{wait}{360}}
     {mars_lift_down}{{board}{push down}{arrive}{You barely keep from falling as the elevator jerks to a stop}{room}{22822}{wait}{60}}
     {mars_lift_up}{{board}{push up}{arrive}{You stumble as the elevator jerks to a stop at the top of its run.}{room}{22774}{wait}{60}}
     {mars_lift_in_top}{{board}{push button}{arrive}{The elevator doors woosh open.}{room}{22774}{out}{w}{wait}{30}}
@@ -299,6 +387,10 @@
     {kyoto_out}{{board}{.tv_out buy dose}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
     {kyoto}{{board}{.kyoto_enter}{arrive}{Kyoto: arrived on the first street.}{room}{25904}{wait}{600}}
     {spooky_out}{{board}{.tv_out wash ball}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
+    {kanga}{{board}{.kanga_enter}{arrive}{You grab for the ticket and disappear.}{room}{46506}{wait}{600}}
+    {kanga_out}{{board}{.tv_out leave}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
+    {jazz}{{board}{.jazz_enter}{arrive}{You cautiously enter the club.}{room}{42157}{wait}{600}}
+    {jazz_out}{{board}{.tv_out s}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
     {dbz_taxi_out}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down into a clearing.}{room}{28943}{wait}{60}}
     {dbz_taxi_in}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down onto the landing pad.}{room}{28941}{wait}{60}}
     {dbz_boat_island}{{board}{boat}{arrive}{Finally, you pull up to the dock.}{room}{28999}{wait}{60}}
@@ -324,7 +416,7 @@
     {tng_engineering}{{board}{say engineering}{arrive}{The doors whoosh open}{room}{5801}{wait}{60}}
     {tng_forward}{{board}{say ten forward}{arrive}{The doors whoosh open}{room}{30866}{wait}{60}}
     {tng_sickbay}{{board}{say sick bay}{arrive}{The doors whoosh open}{room}{56139}{wait}{60}}
-    {alpha_pod}{{board}{operate controls}{arrive}{Luckily you safely land here}{room}{823}{fumble}{Nervously you fumble as you try to operate the controls!}{wait}{90}{find}{1}}
+    {alpha_pod}{{board}{operate controls}{arrive}{Luckily you safely land here}{room}{823}{fumble}{{Nervously you fumble as you try to operate the controls!|You can't operate the controls with an alien present!}}{wait}{240}{find}{1}}
     {unicorn_swim}{{board}{swim}{arrive}{{washed up on a shore|and unusual place}}{room}{43474}{wait}{30}{find}{1}{again}{1}}
     {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}{busy}{1}}
     {vilanthia_swim_back}{{board}{swim}{arrive}{You struggle onto the sandy beach of the mainland}{room}{14086}{wait}{60}{busy}{1}}
@@ -333,6 +425,14 @@
     {rutha_portal}{{board}{.rutha_words}{arrive}{-D-_This round shaped chamber is dark and musky}{room}{38172}{wait}{15}}
     {rutha_lever}{{board}{.rutha_lever}{arrive}{{-D-_A nasal assaulting stench emanates|-D-_Bits of dirt seep through the creases|-D-_An awful stench seemingly seeps|-D-_The dark tunnels within the base}}{room}{30071}{wait}{20}{find}{1}}
     {dream_trapdoor}{{board}{.dream_trap_board}{arrive}{Suddenly, the rear wall of the palace opens up}{room}{37146}{out}{d}{wait}{60}}
+    {worm_alternate}{{board}{.worm_board 3 3 3}{arrive}{Your body reforms itself as you exit the wormhole.}{room}{41664}{wait}{30}}
+    {worm_prehistoric}{{board}{.worm_board 1 3 2}{arrive}{Your body reforms itself as you exit the wormhole.}{room}{41673}{wait}{30}}
+    {worm_redcreek}{{board}{.worm_board 3 2 1}{arrive}{Your body reforms itself as you exit the wormhole.}{room}{41705}{wait}{30}}
+    {worm_murky}{{board}{.worm_board 1 2 3}{arrive}{Your body reforms itself as you exit the wormhole.}{room}{34345}{wait}{30}}
+    {worm_home}{{board}{.worm_home}{arrive}{Your body reforms itself as you exit the wormhole.}{room}{34374}{wait}{45}}
+    {lego_jump}{{board}{#send {jump}}{arrive}{-D-_The path you are on bends east and north here}{roomline}{lego Chaos}{room}{17690}{wait}{90}}
+    {lego_gap}{{board}{#send {n}}{arrive}{-D-_The path you are on bends east and north here}{roomline}{lego Chaos}{room}{17690}{wait}{90}}
+    {lego_wall}{{board}{#send {w}}{arrive}{-D-_The ground seems somewhat more stable here at the}{roomline}{Lego Chaos (n)}{room}{17718}{wait}{120}}
     {perplexus_shaft}{{board}{.mp_board}{arrive}{-D-_A continual stream of dirt and rocks is carried}{room}{14783}{wait}{20}}
     {perplexus_drop}{{board}{.mp_drop}{arrive}{The relentless wind catches you and smashes you into}{room}{35605}{wait}{20}}
     {megatech_call_16226}{{board}{#send {s};#send {look}}{arrive}{%*in the elevator.}{roomline}{An elevator}{room}{16226}{wait}{300}}
@@ -532,8 +632,13 @@
         #var ride[bot_took] 1;
     };
     #NOP -- keep every move after this one and stop the walk here;
+    #NOP -- A step walk (common/areas/stepwalk.tin) works out each step itself, so its path is only cleared.;
     #line quiet {#path get position ride_pos};
     #line quiet {#path get length ride_len};
+    #if {"$swalk[state]" == "walk"} {
+        #line quiet {#path destroy};
+        #var ride_len 0;
+    };
     #if {$ride_len > 0 && $ride_pos <= $ride_len} {
         #line quiet {#path save forward ride_path};
         #list ride_steps create {$ride_path};
@@ -593,6 +698,18 @@
         #line substitute {variables} {#action {^$ride_fumble} {#delay {ride_fumble} {.ride_board_again} {2}} {3}};
     };
     #class {map_ride_wait} {close};
+    #NOP -- Every ride was set up with the game's brief off, and some wait for a line of a room's description that brief on never shows.;
+    #NOP -- So a player who plays with brief on gets it off before boarding, and back when the ride lands, gives up or is called off.;
+    #NOP -- A setting not known yet is asked for first (findhere.tin keeps the answer in brief_user), and turned off once the answer is in.;
+    #if {"$brief_user" == ""} {
+        #if {!$brief_walk_asked} {
+            #var brief_walk_asked 1;
+            #send !brief;
+        };
+        #delay {ride_brief} {.ride_brief_off} {1};
+    } {
+        .ride_brief_off;
+    };
     .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
     #if {"$ride_info[%1][docked]" != ""} {
         .ride_echo {waiting for it to come in.};
@@ -612,6 +729,32 @@
         #var ride[boarding] {};
     };
     #delay {ride_timeout} {.ride_giveup} {$ride_info[%1][wait]};
+};
+
+#NOP -- .ride_brief_off and .ride_brief_back: the game's brief off for a ride, and your own setting back after it.;
+#NOP -- Left alone while mapping (mapon has brief off already) and while findhere asks for the setting.;
+#alias {.ride_brief_off} {
+    #if {"$ride[state]" == "" || "$ride[brief]" == "1"} {
+        #return;
+    };
+    #if {"$mapping" == "on" || "$findhere_brief_ask" == "1" || "$map_brief_ask" == "1"} {
+        #return;
+    };
+    #regex {$brief_user} {^on %w$} {
+        #var ride[brief] 1;
+        #math brief_walk_quiet {$brief_walk_quiet + 1};
+        #send !brief off &1;
+    };
+};
+
+#alias {.ride_brief_back} {
+    #undelay {ride_brief};
+    #if {"$ride[brief]" != "1"} {
+        #return;
+    };
+    #var ride[brief] 0;
+    #math brief_walk_quiet {$brief_walk_quiet + 1};
+    #send !brief $brief_user;
 };
 
 #alias {.ride_board_again} {
@@ -740,12 +883,18 @@
 
 #alias {.ride_arrived} {
     #undelay {ride_timeout};
+    .ride_brief_back;
     #class {map_ride_wait} {kill};
     #var ride[state] {};
     #if {"$ride[bot_took]" == "1" && "$bot[active]" == "1"} {
         #var bot[ride_held] {$bot[step]};
         #var bot[ride_tries] 0;
-        #delay {bot_ride_go} {.botRideGo} {3};
+        #NOP -- The bot can be done by then, and .botRideGo is gone with it.;
+        #delay {bot_ride_go} {
+            #if {"$bot[active]" == "1"} {
+                .botRideGo;
+            };
+        } {3};
     };
     #undelay {ride_dock};
     #undelay {ride_call};
@@ -777,6 +926,10 @@
             };
             #map goto {$ride_info[$ride[name]][land]};
         };
+    };
+    #NOP -- A ride with no walk after it says so too, so anything waiting on it knows it landed.;
+    #if {"$ride[rest]" == ""} {
+        .ride_echo {arrived.};
     };
     #if {"$ride[rest]" != ""} {
         .ride_echo {arrived, walking on.};
@@ -917,6 +1070,7 @@
         #undelay {ride_dock};
         #undelay {ride_call};
         #undelay {ride_timeout};
+        .ride_brief_back;
         #class {map_ride_wait} {kill};
         #var ride[state] {};
         #var ride[rest] {};
@@ -934,6 +1088,7 @@
     #undelay {ride_dock};
     #undelay {ride_call};
     #undelay {ride_fumble};
+    .ride_brief_back;
     #undelay {ride_timeout};
     #class {map_ride_wait} {kill};
     #var ride[state] {};
@@ -950,6 +1105,7 @@
 #NOP -- A bot start held by the ride is dropped, so the bot never starts away from its start room.;
 #NOP -- In a bot cycle the next bot starts instead, so a ride that can't be taken never stalls the cycle.;
 #alias {.ride_giveup} {
+    .ride_brief_back;
     #undelay {ride_dock};
     #undelay {ride_call};
     #class {map_ride_wait} {kill};

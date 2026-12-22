@@ -1,0 +1,36 @@
+#class {pulpfiction} {kill};
+#class {pulpfiction} {open};
+
+#NOP -- Pulp Fiction (Chaos): knock door lets you into Brett's apartment, but only while somebody is home.;
+
+#NOP -- .pf_no_answer: nobody came to the door, so the map goes back to the hallway and the bot leaves out the apartment.;
+#NOP -- mapUndo takes one step off, so the bot goes on with the step after open south door.;
+#alias {.pf_no_answer} {
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1" && "$area" == "Pulp Fiction"} {
+        #list bot[steps] find {open south door} pf_out;
+        #if {$pf_out > 0} {
+            #echo {<fca>Pulp Fiction: nobody opens the apartment door, the apartment is skipped.<088>};
+            #math bot[step] {$pf_out + 2};
+        };
+    };
+    mapUndo;
+};
+
+#NOP -- .pf_stopped <name>: someone in the pawn shop maze holds you. Their names change, so the bot learns this one and fights them.;
+#alias {.pf_stopped} {
+    #if {"$bot[active]" == "1" && "$area" == "Pulp Fiction"} {
+        #var pf_known 0;
+        #foreach {$bot[mobs][%*]} {pf_mob} {
+            #if {"$pf_mob[long]" == "%0 %*"} {
+                #var pf_known 1;
+            };
+        };
+        #if {!$pf_known} {
+            #format {pf_word} {%l} {%1};
+            #list bot[mobs] add {{{long} {%0 %w} {target} {$pf_word}}};
+        };
+    };
+    .map_block %0;
+};
+
+#class {pulpfiction} {close};

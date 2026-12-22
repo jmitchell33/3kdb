@@ -1,0 +1,50 @@
+#class {norgrith} {kill};
+#class {norgrith} {open};
+
+#NOP -- Norgrith Manor: the west door to the servants quarters opens with the lamp, and turning the lamp again shuts it.;
+#NOP -- The switch under the rug locks and unlocks the lamp each time it is flipped.;
+#NOP -- The map's w exit runs .nm_westdoor. With the door already open it just goes west.;
+#NOP -- Otherwise it turns the lamp, and flips the switch first only when the game says the lamp won't turn.;
+#alias {.nm_westdoor} {
+    #NOP -- w goes to the game with #send, since a typed w is this map exit and would run this alias again;
+    #if {"$room_short" == "%*(w,%*" || "$room_short" == "%*,w,%*" || "$room_short" == "%*,w)%*"} {
+        #send {w};
+        #return;
+    };
+    #class {nm_door} {kill};
+    #class {nm_door} {open};
+    #action {^in the west wall!$} {
+        #class {nm_door} {kill};
+        #undelay {nm_door};
+        #send {w};
+    } {3};
+    #action {^You grab the lamp and try to turn it but it doesn't seem to budge.$} {
+        #send {search rug};
+        #send {flip switch};
+        #send {swivel lamp};
+    } {3};
+    #class {nm_door} {close};
+    #delay {nm_door} {#class {nm_door} {kill}} {6};
+    #send {swivel lamp};
+};
+
+#NOP -- The library's way down to the wine cellar opens and shuts with each push of the beam.;
+#NOP -- The map's d exit there runs .nm_beam. With the stairs already open it just goes down, otherwise it pushes the beam first.;
+#alias {.nm_beam} {
+    #if {"$room_short" == "%*stairs%*"} {
+        #send {stairs};
+        #return;
+    };
+    #class {nm_beam} {kill};
+    #class {nm_beam} {open};
+    #action {^You push on the beam with all your might and the wall spins} {
+        #class {nm_beam} {kill};
+        #undelay {nm_beam};
+        #send {stairs};
+    } {3};
+    #class {nm_beam} {close};
+    #delay {nm_beam} {#class {nm_beam} {kill}} {6};
+    #send {push beam};
+};
+
+#class {norgrith} {close};

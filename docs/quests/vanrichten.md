@@ -1,4 +1,4 @@
-# 59. Van Richten
+# 62. Van Richten
 
 Dr. Van Richten has a problem with his new home. Seek him out and discover his problem. Rumor has it he was seen in the town of Barovia in the land of Ravenloft.
 

@@ -1,0 +1,213 @@
+#class {area_zithel} {kill};
+#class {area_zithel} {open};
+
+#NOP -- The way in to Zith-el, used by the zithel_enter ride (common/map/rides.tin).;
+#NOP -- It takes a ritual with a tattered scroll and a bleached skull, in the forest north of the Dryad Tree (room 19882).;
+#NOP -- The old guy who wanders the Wayhaven Bazaar gives the scroll, and the skull lies at the top of the Dryad Tree.;
+#NOP -- The ride looks at what you carry first and only fetches what is missing.;
+#var zith_scroll 0;
+#var zith_skull 0;
+#var zith_spot 0;
+#var zith_tries 0;
+#var zith_fight 0;
+
+#alias {.zith_echo} {
+    #echo {<138>Zith-el: %1<088>};
+};
+
+#alias {.zith_stop} {
+    #class {zith_wait} {kill};
+    #undelay {zith_enter};
+    .zith_echo {%1};
+    ridestop;
+};
+
+#NOP -- The ride's exit moves the map into Zith-el right after this runs, so the map is put back in the forest a second later.;
+#alias {.zith_enter} {
+    #var zith_spot 0;
+    #var zith_tries 0;
+    #delay {zith_enter} {
+        #map goto 19882;
+        .zith_check;
+    } {1};
+};
+
+#NOP -- Reads the inventory for the scroll and the skull. The word sent after it marks the end of the list.;
+#alias {.zith_check} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #var zith_scroll 0;
+    #var zith_skull 0;
+    #class {zith_wait} {kill};
+    #class {zith_wait} {open};
+    #action {^%*A worn and tattered scroll%*$} {#var zith_scroll 1} {1};
+    #action {^%*A bleached skull%*$} {#var zith_skull 1} {1};
+    #action {^There is no reason to 'zith_iend' here.$} {
+        #line gag;
+        .zith_next;
+    } {1};
+    #class {zith_wait} {close};
+    #send {i};
+    #send {zith_iend};
+    #delay {zith_enter} {.zith_next} {5};
+};
+
+#alias {.zith_next} {
+    #undelay {zith_enter};
+    #class {zith_wait} {kill};
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #if {!$zith_scroll} {
+        #if {$zith_spot == 0} {
+            .zith_echo {looking for the old guy in the Wayhaven Bazaar, he has the scroll.};
+        };
+        .zith_guy;
+        #return;
+    };
+    #if {!$zith_skull} {
+        #math zith_tries {$zith_tries + 1};
+        #if {$zith_tries > 2} {
+            .zith_stop {there is no skull at the top of the Dryad Tree right now, try again later.};
+            #return;
+        };
+        .zith_echo {getting the skull from the top of the Dryad Tree.};
+        #var zith_fight 0;
+        .run_then {19915} {.zith_tree};
+        #return;
+    };
+    .run_then {19882} {.zith_ritual};
+};
+
+#NOP -- Goes round the bazaar rooms (3910 to 3933) until the old guy is in one of them, two rounds at most.;
+#alias {.zith_guy} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #math zith_spot {$zith_spot + 1};
+    #if {$zith_spot > 48} {
+        .zith_stop {the old guy is not in the bazaar right now, try again later.};
+        #return;
+    };
+    #math zith_room {3910 + ($zith_spot - 1) % 24};
+    .run_then {$zith_room} {.zith_look};
+};
+
+#alias {.zith_look} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #send {glance};
+    #delay {zith_enter} {.zith_ask} {1};
+};
+
+#alias {.zith_ask} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #var zith_found 0;
+    #foreach {$room[mobs][%*]} {zith_it} {
+        #regexp {$zith_it[name]} {old guy} {
+            #var zith_found 1;
+        };
+    };
+    #if {!$zith_found} {
+        .zith_guy;
+        #return;
+    };
+    #class {zith_wait} {kill};
+    #class {zith_wait} {open};
+    #action {^The old guy says: Ah!  Here it is!%*} {
+        #delay {zith_enter} {
+            #send {keep scroll};
+            .zith_check;
+        } {2};
+    } {4};
+    #class {zith_wait} {close};
+    #send {say scroll};
+    #NOP -- He takes about ten seconds to find it. Without an answer the search goes on.;
+    #delay {zith_enter} {.zith_guy} {20};
+};
+
+#NOP -- A dryad at the bottom of the tree lets nobody up while she lives. A bot that waits for this ride kills her,;
+#NOP -- and for a walk the ride stops, so you can choose. Going again carries on with what you already have.;
+#alias {.zith_tree} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #send {glance};
+    #delay {zith_enter} {.zith_dryad} {1};
+};
+
+#alias {.zith_dryad} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #var zith_found 0;
+    #foreach {$room[mobs][%*]} {zith_it} {
+        #regexp {$zith_it[name]} {{(?i)dryad}} {
+            #var zith_found 1;
+        };
+    };
+    #if {!$zith_found} {
+        .run_then {19928} {.zith_skull_get};
+        #return;
+    };
+    #if {"$ride[bot]" == ""} {
+        .zith_stop {a dryad guards the tree with the skull. Kill her and go again, the scroll is not lost.};
+        #return;
+    };
+    #math zith_fight {$zith_fight + 1};
+    #if {$zith_fight > 100} {
+        .zith_stop {the dryad would not die, so there is no skull.};
+        #return;
+    };
+    #if {$zith_fight == 1} {
+        .zith_echo {killing the dryad that guards the tree.};
+        #send {kill @botKillTarget{dryad}};
+    };
+    #delay {zith_enter} {.zith_tree} {3};
+};
+
+#alias {.zith_skull_get} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #send {get skull};
+    #send {keep skull};
+    #delay {zith_enter} {.zith_check} {1};
+};
+
+#NOP -- Each line of the ritual waits for the answer to the one before it.;
+#NOP -- The last incantation has two spaces in it.;
+#alias {.zith_ritual} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #class {zith_wait} {kill};
+    #class {zith_wait} {open};
+    #action {^the smooth whiteness of the skull you are holding.$} {
+        #send {incant Carash-melanasta!};
+    } {4};
+    #action {^You sense a slight tingle in the air as you speak the words.$} {
+        #send {incant Harkhonistrasmylikikumahli-olratohin kailistahk!};
+    } {4};
+    #action {^The tingling intensifies.$} {
+        #send {incant Ahlahspereojihezrahilkma beriosparath-mistokiai!};
+    } {4};
+    #action {^The scroll begins to pulse in your hands.$} {
+        #send {incant Sa-doora-na!  Open portal!};
+    } {4};
+    #action {^a faintly glowing portal shimmers into existance.$} {
+        #class {zith_wait} {kill};
+        #undelay {zith_enter};
+        #send {enter portal};
+    } {4};
+    #class {zith_wait} {close};
+    .zith_echo {starting the ritual.};
+    #send {focus on skull};
+    #delay {zith_enter} {.zith_stop {the ritual did not work, go again.}} {40};
+};
+
+#class {area_zithel} {close};

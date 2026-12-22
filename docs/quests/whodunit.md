@@ -1,4 +1,4 @@
-# 57. Whodunit
+# 60. Whodunit
 
 Mr. Body has been murdered! Go to Body Mansion to search for clues...
 

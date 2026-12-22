@@ -1,11 +1,28 @@
 # Temple of the Zombie God
 
-**Fantasy**, mob class 33 to ?
+**Fantasy**, mob class 33 to 
 
 - **Creator:** Pistil
 - **Rooms:** 31
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** (to Wyk, inside Wayhaven) portal, 12e, 2n, 4w, 3n, e, d
-- **Getting back:** u, w, 3s, 4e, 2s, 12w, portal. From Fantasy: (to Temple, inside Ravenloft) portal, 15e, leave, 4e, 2ne, n, 2ne, 3e, 2s, sw, w, nw, enter mist, in, n, nw, e, 3n, nw, n, ne, n, 10w, s, 4sw, 6w, sw, s, se. Return to Fantasy: nw, n, ne, 6e, 4ne, n, 10e, s, sw, s, se, 3s, w, se, s, enter mist, e, n, portal
+- **Getting back:** u, w, 3s, 4e, 2s, 12w, portal. From Fantasy: (to the statue, inside Ravenloft) portal, 15e, leave, e, 2ne, 2e, 3ne, 3e, 2s, sw, w, nw, enter mist, n, nw, n, ne, n, nw, n, ne, n, 10w, s, 4sw, 6w, sw, s, 3se, 2d. Return to Fantasy: w, 2u, 3nw, n, ne, 6e, 4ne, n, 10e, s, sw, s, se, e, s, e, n, enter mist, e, n, portal
+- **Note:** Wyk, the hobbled old necromancer in the small dwelling under Wayhaven, can't be hurt (touch dove rune ends the fight). He keeps you out of his room to the north, and a green light keeps you out of the Cult of the Veneratus Nex to the northeast. He gives you an ancient rune stone with buy stone. The temple is east of the ruined temple in Ravenloft, behind a large green statue: put stone in hand, then say patesco (the map's e exit there does both). The stone is used up each time, and say patesco inside the first room takes you back out. Zombies of all sizes wander the temple. The small stone door by the altar is locked and its key is not found yet.
+- **Mobs:** A Zombie, A thin Zombie, A weak Zombie, A large Zombie, A huge Zombie
+- **Bots:** templeofthezombiegod
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A Zombie (glowing) | 52,845 | 0 | 0 | 1 | zombie brain |
+| A huge Zombie | 49,842 | 0 | 0 | 2 | zombie brain |
+| A strong Zombie | 37,247 to 42,166 | 0 | 0 | 1 | zombie brain |
+| A large Zombie | 22,672 | 0 | 0 | 1 |  |
+| A thin Zombie | 8,659 to 12,750 | 0 | 0 | 1 | zombie brain |
+| A weak Zombie | 5,016 | 0 | 0 | 0 | zombie brain |
+| zombie limb | 1,652 to 1,830 | 0 | 0 | 0 | zombie brain |

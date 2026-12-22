@@ -1,4 +1,4 @@
-# 75. Miyu
+# 78. Miyu
 
 The demons of the formless void have pooled their powers and tricked the gullible lord into transforming his servant into a challenge to the rulevof the vampires. Release the servant from his curse and you'll earn the gratitude of those unfortunate souls.
 

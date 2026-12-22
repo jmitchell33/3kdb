@@ -18,4 +18,4 @@ One bot round gave 1,800 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Mugger | 6,910 to 13,645 | 425 | 1,800 | 26 | Mugger's Club, Poor fragment of blasting |
+| A Mugger | 6,910 to 13,645 | 442 | 1,800 | 26 | Mugger's Club, Poor fragment of blasting |

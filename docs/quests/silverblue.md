@@ -1,4 +1,4 @@
-# 58. Silver/Blue
+# 61. Silver/Blue
 
 In a land lost in the dance of colour, Silver has lost his true love, Blue. At the same time, Black strives for power, against the light. Who you help is foretold, but your success is entirely unknown.
 

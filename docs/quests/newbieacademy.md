@@ -1,4 +1,4 @@
-# 10. Newbie Academy
+# 12. Newbie Academy
 
 Go to the Newbie Academy and work to earn a diploma. Newbies, you'll find this just inside of the entrance of Newbieland. Non-newbies, search Pinnacle... NOTE: Unlike most quests, you ARE allowed to receive directions to, or even be led to, the entrance of the Newbie Academy. Once you arrive, you must still solve the quest entirely ON YOUR OWN, of course.
 

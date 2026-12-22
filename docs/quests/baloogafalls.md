@@ -1,4 +1,4 @@
-# 102. Balooga Falls
+# 105. Balooga Falls
 
 Kill the False God and free the people of Balooga Falls from the wrath of the angeldemons. East side entrance - South side entrance - From Fantasy: &lt;portal, 12w, leave, 7w, 11n, 2w, nw, ne, e, n, d&gt; Return to Fantasy: &lt;u, s, w, sw, se, portal&gt;
 
