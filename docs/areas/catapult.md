@@ -4,7 +4,6 @@
 
 - **Creator:** Peeron
 - **Rewards:** Quest - #1 Marbles
-- **Reputation:** +Pinnacle Tower
 - **Rooms:** 12
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 9e, 8n

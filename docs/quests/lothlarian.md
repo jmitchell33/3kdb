@@ -1,4 +1,4 @@
-# 34. Lothlarian
+# 37. Lothlarian
 
 The village of Lothlarian in the island of Sharakan has been at war with an undead horde for the past 7 seasons. The elves cannot hold out much longer, and the undead are looking to end the war as soon as possible as they have other conquests to make. You must go and travel to the village of Lothlarian and help to put an end to this war. HINT: Follow your heart when ending the war.
 

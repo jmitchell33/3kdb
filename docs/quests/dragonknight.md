@@ -1,4 +1,4 @@
-# 97. Dragon Knight
+# 100. Dragon Knight
 
 Cyric, the evil god of the undead, has sent his dragon forces to conquer the kingdom of Queen Panacea. Help her regain her throne, and exile the forces of Cyric. Seek out this problem in the realm of fantasy...... \*\*hint: Talking to monsters is advised.
 

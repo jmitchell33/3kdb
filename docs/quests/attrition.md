@@ -1,4 +1,4 @@
-# 46. Attrition!
+# 49. Attrition!
 
 - **Realm:** Fantasy
 - **Points:** 25

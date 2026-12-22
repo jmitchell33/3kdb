@@ -1,4 +1,4 @@
-# 62. Hide and Seek
+# 65. Hide and Seek
 
 Someone forgot to tell Matt Sweetboots that their game of hide-and-go-seek was over. As the years roll by, he seems to have disappeared off the face of the earth. Enter his bizarre home, find him, and do what no one else could. Tag Matt Sweetboots.
 

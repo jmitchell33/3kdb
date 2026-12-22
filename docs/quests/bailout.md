@@ -1,4 +1,4 @@
-# 104. Bailout
+# 107. Bailout
 
 The esteemed and venerable Bank of Pinnacle is in grave danger! Though no one from the renowned institution would ever want to let on that there are troubles, the word on the street is that the bank is having impressive financial difficulties right now. Accommodations for donating coins have been surreptitiously put in place in a somewhat inconspicuous location, in an attempt to maintain dignity and not publicly acknowledge the need for help. Please do your part as a proud citizen of Pinnacle and lend a hand, won't you?
 

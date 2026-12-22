@@ -1,4 +1,4 @@
-# 52. Katin
+# 55. Katin
 
 Rescue the town of Katin from the evil of the Zombie Lord. The mysterious ranger, the one that wanders the realm of darkness and death, is the only one to know of the journal. The journal is the only remaining link to the secret of Katin.
 

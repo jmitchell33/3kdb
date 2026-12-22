@@ -1,4 +1,4 @@
-# 106. Durskaen
+# 109. Durskaen
 
 Seek the Master Blacksmith and help him to assemble the mighty Storm Blade known as Durskaen.
 

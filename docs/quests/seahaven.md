@@ -1,4 +1,4 @@
-# 92. Seahaven
+# 95. Seahaven
 
 It is now only legends that remember ancient times, when the northern regions were fertile and plentiful and not icy tundra and frozen snow. Knowledge has been lost of the terrible wars fought between the magic users and wizards which broke and ruptured the earth, razing mountains and boiling oceans. There is one living testimony of ancient times who still remains to tell the tale. She is a mermaid, seek her help to begin your quest. Do not underestimate the journey, many adventurers have tried and only a few have returned, with terrible stories to tell. This is a party quest with special conditions \[1\] The party may not be more than two people. \[2\] Both party members must be starting the quest from the beginning at the same time, so you must decide on the partner before you begin to work on any part of the quest. You may not ever team up with someone who knows part of the solution that you do not.
 

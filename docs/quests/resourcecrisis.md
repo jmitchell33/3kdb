@@ -1,4 +1,4 @@
-# 12. Resource Crisis
+# 14. Resource Crisis
 
 The rash of terrorist incidents by environmental leftists has risen by leaps and bounds lately. Most attacks have been concentrated on the giant oil corporations, destroying their drilling rigs and storage fields. MorTex oil is anxious to prevent any further terrorist raids and is looking for some contract help to guard their facilities. If you think you can protect their investments, go to your nearest MorTex Oil plant.
 

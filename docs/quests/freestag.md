@@ -1,4 +1,4 @@
-# 42. Free Stag
+# 45. Free Stag
 
 The legendary white stag has been captured by a hunting party from the castle of Medlar. Go to the castle and free the stag before the residents roast him for dinner. In return for his freedom, he will grant you your greatest wish.
 

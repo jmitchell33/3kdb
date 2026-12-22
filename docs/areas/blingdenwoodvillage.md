@@ -19,6 +19,7 @@ One bot round gave 6,325 coins (with 7/7 fleecing) and 9 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
+| A giant spider with two heads | 32,061 | 0 | 0 | 1 |  |
 | a Svirfneblin miner | 17,660 to 22,025 | 438 | 513 | 0 | mining helmet, mining pick |
 | Aika Highwalker | 19,196 to 20,676 | 1,779 | 1,804 | 0 |  |
 | a Svirfneblin farmer | 15,291 to 17,144 | 484 | 530 | 0 | farming hoe |

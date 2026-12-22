@@ -1,4 +1,4 @@
-# 66. Scavenger Hunt
+# 69. Scavenger Hunt
 
 Three Kingdoms Scavenger Hunt Required: A scavenger hunt list, knowledge of the various areas, and willingness to have fun. Objective: Collect the 12 items on the scavenger hunt list. \*\*\* Enter the scavenger hunt and have fun!! \*\*\*
 
@@ -49,11 +49,12 @@ Known Items: will be updated more as item locations have been verified.
 
 Item \| Location
 
-**Not found yet:** Baggie of Heroin, A black cube (pulsing), Bouquet of flowers, Broken compass, Delta Clip, Der'Thalasian armbands, Dragontooth pipe, A dusty bottle of vintage wine, Edible Panties, A fang, A giant pearl, A golden egg, A large black dragon tooth, A large glowing pearl, A meat pie, Mole Fur, A mug of ale, A 'Personal' Massager, A Red Brick, Rusted platemail, A rutabaga, A Shiny Pearl, Silver Dishware, Spider Mandibles, A thin shiny staff, Wolf pelt
+**Not found yet:** A black cube (pulsing), Bouquet of flowers, Broken compass, Delta Clip, Der'Thalasian armbands, Dragontooth pipe, A dusty bottle of vintage wine, Edible Panties, A fang, A giant pearl, A golden egg, A large black dragon tooth, A large glowing pearl, A meat pie, Mole Fur, A mug of ale, A 'Personal' Massager, A Red Brick, Rusted platemail, A rutabaga, A Shiny Pearl, Silver Dishware, Spider Mandibles, A thin shiny staff, Wolf pelt
 
 ## Scavenger Hunt
 
 - [Acorn (Fantasy, Alizarian Forest)](scavengerhunt/acorn.md)
+- [Baggie of Heroin (Chaos, Pulp Fiction)](scavengerhunt/baggieofheroin.md)
 - [Bat Wings (Science, Genlab)](scavengerhunt/batwings.md)
 - [A black rose (Fantasy, Temple of Drackonus)](scavengerhunt/blackrose.md)
 - [A crooked brown wand (Anywhere)](scavengerhunt/crookedbrownwand.md)

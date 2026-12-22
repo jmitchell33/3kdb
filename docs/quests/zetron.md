@@ -1,4 +1,4 @@
-# 33. Zetron
+# 36. Zetron
 
 Zetron, the god of ladders, has lost his seal again, somewhere in the fair city of Wayhaven. Find it and return it to him!
 

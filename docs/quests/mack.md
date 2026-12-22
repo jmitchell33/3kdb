@@ -1,4 +1,4 @@
-# 9. Mack
+# 11. Mack
 
 Mack the Lego Maniac is hiding somewhere in Duploland, and he's gone completely insane. Find Mack and put him out of his misery!
 

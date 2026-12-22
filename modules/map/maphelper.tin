@@ -264,6 +264,7 @@
 #NOP -- map_run_on is 1 only while the walk sends its steps, so a ride knows it was not taken by hand.;
 #alias {.map_run} {
     #var map_run_dest {%1};
+    #format map_run_time {%T};
     #var map_run_lift 0;
     .map_run_path {%1};
     #map get roomvnum map_run_here;
@@ -583,21 +584,15 @@
 } {1};
 
 #NOP B Sharp Jazz Club;
-#NOP -- Its hip doorway moves around Chaos, so the map has no fixed way in or out. Coming in puts the map on the;
-#NOP -- Club Entrance, and going back out the door (south from it) finds the Chaos room with findhere.;
+#NOP -- The hip doorway roams the streets of Chaos too. The jazz ride catches the way in, this is for entering it by hand.;
 #NOP -- The bouncer lets nobody north without a pass (pay fee, 750 coins).;
-#action {AREA NAME: B Sharp Jazz Club} {
-	#map get {roomvnum} {bsharp_room};
-	#if {"$bsharp_room" != "42157"} {
-		#map goto 42157;
-	};
-} {1};
-#action {^A hip doorway.$} {
-	#map get {roomvnum} {bsharp_room};
-	#if {"$bsharp_room" == "42157"} {
-		findhere;
-	};
-} {2};
+#action {^You cautiously enter the club.$} {
+	#map goto 42157
+} {5}
+#NOP -- South lands wherever the doorway has roamed to, so .tv_out_back finds the room.;
+#action {^You feel unhip as you exit the club.$} {
+	.tv_out_back
+}
 #action {^The bouncer steps in front of you, points out that you lack a pass to} {mapUndo} {2};
 
 #NOP Banshees Lair;
@@ -828,7 +823,7 @@
 #NOP -- The dark keep north of one desert room is shut, so the move north fails with no room line.;
 #NOP -- The map goes back, and a running bot glances to get its room line and carry on.;
 #action {^The keep does not seem to be open for you yet.$} {
-    .map_block {desertkeep};
+    .map_block desertkeep;
     #if {$bot[active]} {
         glance;
     };
@@ -970,6 +965,38 @@
 #NOP -- The map has both as ways back into the same room, so it stays put too.;
 #action {^You start to climb up the steep dunes, but slip back down.$} {.mapStayed} {2};
 #action {^The dunes are too steep in that direction.$} {.mapStayed} {2};
+
+#NOP Rampage of the Piggies;
+#NOP -- Gordon the guard keeps you out of the office and Grundy keeps you out of the mud pit until they are killed.;
+#action {^Gordon stands in your way.$} {.map_block gordon} {2};
+#action {^Grundy grunts as he shoves you out of the way.$} {.map_block grundy} {2};
+
+#NOP Pulp Fiction;
+#NOP -- People in the pawn shop maze (Boomer, Naomi and others) hold you in their room until they are killed.;
+#NOP -- The line names who it is, so that name is the one to kill.;
+#action {^You try to walk %w but {[A-Z][A-Za-z ]*} stops you.$} {.pf_stopped %2} {2};
+#NOP -- Nobody opens Brett's door while the apartment is empty (common/areas/pulpfiction.tin).;
+#action {^You knock on the apartment door but no one answers.$} {.pf_no_answer} {2};
+
+#NOP Lego Monster Lair;
+#NOP -- The Lego Monster keeps you off the ledge, the only way out of its lair, while it lives.;
+#action {^Lego sneers and places himself between you and the ledge.$} {.map_block monster} {2};
+
+#NOP Hamilton Plant;
+#NOP -- The Processing Plant Guard keeps you out of the warehouse east of the loading dock while he lives.;
+#action {^This guard isn't going to let you go that way!$} {.map_block guard} {2};
+#NOP -- Martin O'Dell in the supervisor's office does the same at the door of the owner's office.;
+#action {^Martin isn't going to let you go that way!$} {.map_block martin} {2};
+
+#NOP Humpty Dumpty;
+#NOP -- In the 13 Ovals an egg keeps you off the stairs down while it lives. The line can end in a tag like (Peewee), which is no part of its name.;
+#action {^You try to walk down the stairs but the %1 blocks}
+{
+    #var stairs_egg {%1};
+    #replace {stairs_egg} { \(%*} {};
+    #format {stairs_egg} {%l} {$stairs_egg};
+    .map_block $stairs_egg;
+} {2};
 
 #NOP Temple of the Zombie God;
 #NOP -- Wyk keeps you out of his room north of the small dwelling while he lives.;
@@ -1203,6 +1230,16 @@
 #NOP -- The office under the Pinnacle branch of the 3KP is for reporters only, so the stairs down don't move you.;
 #action {^You're about to head downstairs when you notice a sign on the door} {.mapStayed} {2};
 
+#NOP Kareless Kanga's;
+#NOP -- The Arena Ticket roams the streets of Chaos too. The kanga ride catches the way in, this is for grabbing it by hand.;
+#action {^You grab for the ticket and disappear.$} {
+	#map goto 46506
+} {5}
+#NOP -- Leave lands wherever the ticket has roamed to, so .tv_out_back finds the room.;
+#action {^You leave this dark dismal place behind.$} {
+	.tv_out_back
+}
+
 #NOP Witch's Hat;
 #NOP -- The velvet witch hat roams the streets of Chaos too. The hat ride catches the way in, this is for grabbing it by hand.;
 #action {^You grab the velvet hat and try it on.} {
@@ -1236,11 +1273,11 @@
 #NOP Care Bears;
 #action {^You Take one of the bikes and fly to the Care Bear village.} {#map goto 36038};
 #NOP -- Grumpy Bear keeps you out of his closet until he is dead, so a speedwalk fights him first;
-#action {^Grumpy shoves you back and shouts: There's nothing in there!} {.map_block {grumpy bear}};
+#action {^Grumpy shoves you back and shouts: There's nothing in there!} {.map_block grumpy bear};
 #NOP -- Smallheart Bear keeps you out of the supply room north of the plotters' headquarters while he lives;
-#action {^Smallheart steps in front of you and says: You're not going anywhere.} {.map_block {smallheart bear}};
+#action {^Smallheart steps in front of you and says: You're not going anywhere.} {.map_block smallheart bear};
 #NOP -- Luck Bear keeps you out of the Care-o-meter gate on the hill while he lives;
-#action {^Luck Bear smiles and says: Sorry, you can't go in there.} {.map_block {luck bear}};
+#action {^Luck Bear smiles and says: Sorry, you can't go in there.} {.map_block luck bear};
 #action {^One of the bears blocks you from leaving and says:} {mapUndo};
 
 
@@ -1441,7 +1478,7 @@
 } {2};
 #NOP -- The Fire Boomer keeps you out of the fire station control room.;
 #action {^Boomer says: I'm sorry sir, but I cannot allow you to disturb the busy} {
-    .map_block {fire boomer};
+    .map_block fire boomer;
 } {2};
 #NOP -- The Genom security field lets no one into the skyraker without the Boomer Crisis identification.;
 #action {^The blue security field repels your attempts to enter the hall.$} {
@@ -1449,7 +1486,7 @@
 } {2};
 #NOP -- Yoshiko Scientists keep you out of the labs on the teleport floor.;
 #action {^Scientist says: You can't go in there!  It's too dangerous.$} {
-    .map_block {scientist};
+    .map_block scientist;
 } {2};
 #NOP Snowbeast Lair;
 #NOP -- A speedwalk sends enter before the Icelands room line is in, and that line takes the map back out to the ice plain.;
@@ -1561,8 +1598,8 @@
 #NOP -- In the rooms with a grate down to the Haywood Annex (smell rust), a mob can stand over it and block the way.;
 #NOP -- Tom Hudson and Billy Bob in the Redneck Trailer, Jobe in the Hippie Commune and a guard in Crydee do it until they are killed.;
 #NOP -- The first word of the line is the one to kill, or the word after The. Only one action runs for a line, so The goes first.;
-#action {^The %w%* over the grate, blocking you from sniffing it.$} {.map_block {%1}} {1};
-#action {^%w%* over the grate, blocking you from sniffing it.$} {.map_block {%1}} {2};
+#action {^The %w%* over the grate, blocking you from sniffing it.$} {.map_block %1} {1};
+#action {^%w%* over the grate, blocking you from sniffing it.$} {.map_block %1} {2};
 
 #NOP Catacombs;
 #action {The ancient statue comes to life and bars your path.}
@@ -1948,10 +1985,6 @@
 
 
 
-#NOP The Outhouse;
-#NOP -- After kill bundy, flush toilet and killing both turds, search monolith grows you out to the center of Chaos;
-#action {^lurch off the `monolith' which is now.....a PLAQUE!} {#map goto 196} {2};
-
 #NOP Overlands;
 #action {^After an unknown amount of time, you wake up and find yourself on} {#map goto 26024}
 #NOP -- The underground lake's room line sets overlands_raft, see .mapRoomLine at the bottom of this file.;
@@ -2122,10 +2155,6 @@
 
 #NOP Starcraft:Broodwar;
 #action {^Door number: 3, Access Code: %1$} {#var starcraft_code %1}
-
-#NOP Xaxis;
-#action {^Welcome to Xaxis!} {#map goto 15875}
-#action {^Here we are folks. Welcome to the Isle of Equinity!} {#map goto 15913}
 
 #NOP Wayhaven Ferry;
 #action {^The ferryman says: Well, here you are.} {#map goto 7354};
@@ -2418,6 +2447,10 @@
 	#echo {<faa>Monte's Well:<088> the way up needs flying (.fly) or a friend at the top who turns the crank.};
 } {2};
 
+#NOP Swede Research Center;
+#NOP -- A guardian dog comes out when the bunker's corridor door opens, and holds you there while it lives.;
+#action {^The dog eyes you closely and forces you to stand still.$} {.map_block dog} {2};
+
 #NOP Swede Research Center and Silicon Wraiths HQ;
 #NOP -- Both doors refuse enter after the map moved in, so the map goes back and the door is opened once and enter sent again.;
 #NOP -- Refused a second time the map stays back with a message saying what the door needs.;
@@ -2686,6 +2719,9 @@
     };
     .rideEndLine {%1};
     .rideRoomLine {%1};
+    #if {"%1" == "{L|l}ego Chaos%*"} {
+        .lego_step {%1};
+    };
     #switch {"%1"}
     {
         #case {"Abyssmal Portal (s,portal)"} {#map goto 5159};
@@ -3156,7 +3192,8 @@
 };
 
 #NOP Camazots;
-#action {^Casually trying to enter the doorway past the guards, a guard pushes you} {mapUndo};
+#action {^Casually trying to enter the doorway past the guards, a guard pushes you} {.map_block guard};
+#action {^You go to leave the structure, and a couple of demon guards grab you and$} {.map_block icodileies};
 
 #NOP The Rejected Game;
 #action {^You can't get past the Yoked Resistor!} {mapUndo};
@@ -3164,6 +3201,8 @@
 #action {^You can't get past the Swole Capacitor!} {mapUndo};
 
 #NOP Wayhaven;
+#NOP -- An electric barrier at both ends of the closed part of Seaside Promenade throws you back.;
+#action {^With a horrific ZAP!!! a corruscading wall of blue sparks$} {mapUndo} {2};
 #action {You decide to fly north to Wayhaven, rather than hover above the waves.} {#map goto 7354} {2};
 
 #NOP Pinnacle;
@@ -3241,7 +3280,33 @@
 #NOP -- The tunnels east and west of the faerie court are too steep to climb, you slide back down into the court and the map stays put.;
 #action {^The tunnel is too steep to climb and you slide down to the floor below.$} {mapUndo} {2};
 
+#NOP The Outhouse;
+#NOP -- Al Bundy lets nobody flush the toilet, the only way out, while he lives.;
+#action {^Al Bundy wouldn't dream of letting some scumbag who never$} {.map_block bundy} {2};
+#NOP -- The Brown Turds let nobody search the monolith, the way back to Chaos, while they live.;
+#action {^If you don't pay attention, you're going to have your hands full.  And$} {.map_block turd} {2};
+
+#NOP Island of Tapan;
+#NOP -- The Temple guard on the Island of Tapan lets nobody into the temple without a tooth necklace. You stay where you are.;
+#action {^The Temple Guard glances at your neck as if checking for something, then$} {.map_block guard} {2};
+#NOP -- The crocodiles in the Tapan swamp hide in the water and pull you under when you walk in. The move is lost and you stay where you were.;
+#action {^You can't go anywhere!!!$} {.map_block crocodile} {2};
+
+#NOP Heaven;
+#NOP -- Three ghostly mages guard the portal to Heaven in the Mage Tower. Each one attacks when you try it, and you stay put until all are dead.;
+#action {^The ghost-like figure turns to you and attacks!$} {.map_block mage} {2};
+#NOP -- Stepping off the clouds above Heaven through a hole or over an edge drops you into Heaven for around 60,000 raw damage. Those exits are closed on the map.;
+#action {^You fall through the hole in the clouds!$} {
+    #delay {heaven_fall} {findhere} {1};
+} {2};
+#NOP -- The thin cloud drops anyone who carries a lot the same way, and you land in the same room each time.;
+#action {^Your weight pulls you down through the thin cloud!$} {
+    #delay {heaven_fall} {#map goto 21202} {1};
+} {2};
+
 #NOP Dryad Tree;
+#NOP -- The dryad at the bottom of the tree lets nobody climb it while she lives.;
+#action {^The dryad extends her hands to block your way.$} {.map_block dryad} {2};
 #NOP -- A boa constrictor on the tree limb keeps you from climbing back while it lives.;
 #action {^The snake hisses at you, blocking your way.$} {.map_block snake} {2};
 
@@ -3282,7 +3347,8 @@
 #action {^Talon shoves you hard in the chest!$} {.map_block talon} {2};
 
 #action {You fight against the current but are unable to move!} {mapUndo};
-#action {The weeds tangle up your legs and you are stuck!} {mapUndo};
+#NOP -- The weeds in the Veggie Garden and the Freaky Fruit Orchard hold you for a few seconds, so the move is sent again.;
+#action {The weeds tangle up your legs and you are stuck!} {.mapSlip};
 #action {You bounce off the energy field. The field shimmers.} {mapUndo};
 #action {You try to go back stage, but the actors keep getting in your way.}  {mapUndo};
 #action {^Enforcer says: Where do you think you're going?} {.map_block enforcer} {2};

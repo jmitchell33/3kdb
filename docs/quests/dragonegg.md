@@ -1,4 +1,4 @@
-# 84. Dragon Egg
+# 87. Dragon Egg
 
 The Evil Alchemist is seeking a Dragon Egg for a powerful potion he is creating. Retrieve for him the Egg of a Dragon so that he may finish this concoction. Seek in the Realm of Fantasy.
 

@@ -1,4 +1,4 @@
-# 88. Rutha-Al
+# 91. Rutha-Al
 
 Somewhere deep under the ground lies the grave of Pharaoh Rutha-Al. The lands around his tomb are said to be haunted by his undying spirit. Make your way into his burial chamber and rid the land of his evil influence. HM Directions: &lt;portal eforest, 7e, s, 2e&gt; ...wait for ship &lt;board ship&gt; ...wait &lt;gangplank, 8e, s, dunes&gt;
 

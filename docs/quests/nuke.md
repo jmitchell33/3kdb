@@ -1,4 +1,4 @@
-# 55. Nuke
+# 58. Nuke
 
 Somewhere in the wastelands of science, there is a group of people with their hands on a nuclear device. Your mission, should you choose to accept it, is to find out how to set off their nuke and destroy the test site. Seek an oasis. Note: Second Oasis location accessible only as part of the "Nuke" quest: From Science to Oasis near Acid Eaten Forests: &lt;enter, u, 4n, d, 9n, 13e, 14n, se&gt; Return to Science: &lt;nw, 14s, 13w, 9s, u, 4s, d, out&gt;
 

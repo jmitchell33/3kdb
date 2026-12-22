@@ -1,4 +1,4 @@
-# 16. Twelve Princesses
+# 18. Twelve Princesses
 
 Twelve Princesses sneak out of the castle every night to go dancing. Their father, the king, is offering a rich reward for those who can find where it is they go and prove it to him.
 

@@ -1,4 +1,4 @@
-# 17. Arcanarton
+# 19. Arcanarton
 
 The evil mage Arcanarton has achieved lichdom. Seek him out and destroy him before he can focus his power!
 

@@ -136,6 +136,8 @@
 #NOP -- With btoggle aligntry on, the first fight with a kind of mob that is not known in this area asks by itself.;
 #NOP -- Only mobs you fight are saved, because the spells also name players, pets and things on the floor.;
 #var alscan_names {};
+#var alscan_no_evil {};
+#var alscan_no_good {};
 #var alscan_want {};
 #var alscan_tries {};
 #var alscan_room 0;
@@ -153,6 +155,8 @@
         #return;
     };
     #var alscan_names {};
+    #var alscan_no_evil {};
+    #var alscan_no_good {};
     #var alscan_sides {};
     #var alscan_room 0;
     #map get roomvnum alscan_room;
@@ -252,7 +256,19 @@
         #var alscan_names[$alscan_key] {$alscan_side};
     };
     #elseif {"$alscan_names[$alscan_key]" == ""} {
-        #var alscan_names[$alscan_key] {neutral};
+        #NOP -- Neutral takes a no to both spells. One that died or left in between has only answered one of them.;
+        #if {"$alscan_side" == "good" && "$alscan_no_evil[$alscan_key]" == "1"} {
+            #var alscan_names[$alscan_key] {neutral};
+        };
+        #elseif {"$alscan_side" == "evil" && "$alscan_no_good[$alscan_key]" == "1"} {
+            #var alscan_names[$alscan_key] {neutral};
+        };
+        #elseif {"$alscan_side" == "evil"} {
+            #var alscan_no_evil[$alscan_key] 1;
+        };
+        #else {
+            #var alscan_no_good[$alscan_key] 1;
+        };
     };
 } {2};
 

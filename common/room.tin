@@ -411,6 +411,30 @@
     #format mob[autoName] {%l} $tmpMob[&tmpMob[]];
 };
 
+#NOP -- .mission_try <ask or return>: send the mission command, unless you are only walking past.;
+#NOP -- A speedwalk sends all its moves at once, so the command would arrive rooms later with nobody there to ask.;
+#NOP -- During the walk the map is already at its end, so a room with another name than the map's is one you pass.;
+#NOP -- That only counts for 10 seconds after a walk started, a map that is off some other way never stops a mission.;
+#alias {.mission_try} {
+    #var mission_pass 0;
+    #format mission_now {%T};
+    #if {&{map_run_time} && $mission_now - $map_run_time < 10} {
+        #map get roomname mission_map;
+        #var mission_room {$room_short};
+        #replace mission_room {-R-_} {};
+        #replace mission_room { \([a-z,]*\)%*} {};
+        #replace mission_map { \([a-z,]*\)%*} {};
+        #format mission_room {%p} {$mission_room};
+        #format mission_map {%p} {$mission_map};
+        #if {"$mission_room" != "$mission_map"} {
+            #var mission_pass 1;
+        };
+    };
+    #if {!$mission_pass} {
+        mission %1;
+    };
+};
+
 #act {^-M-_%*} {
     .mobNameClean %1;
     #NOP -- Every monster line in room order, summons and familiars too, for @botKillTarget;
@@ -463,9 +487,9 @@
     };
 
     #NOP -- Auto ask/solve/return missions;
-    #regex {%1} {<?>} {#if $toggles[mission] {mission ask}};
-    #regex {%1} {<!>} {mission return};
-    #regex {%1} {<!.>} {mission return;mission ask};
+    #regex {%1} {<?>} {#if $toggles[mission] {.mission_try {ask}}};
+    #regex {%1} {<!>} {.mission_try {return}};
+    #regex {%1} {<!.>} {.mission_try {return};.mission_try {ask}};
     
     #NOP -- Mob health if it has not taken damage does not appear and is 100%;
     #var tmpHealth 100;

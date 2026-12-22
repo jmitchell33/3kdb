@@ -1,4 +1,4 @@
-# 11. Ralintaro
+# 13. Ralintaro
 
 At the end of the Mage Wars, many of the evil mages were confined in their towers by the victors. Rumour has it that Ralintaro's tower has had recent activity.The Princes of Pinnacle have offered a reward to any adventurer who can vanquish the spectre of Ralintaro.
 

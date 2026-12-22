@@ -1,4 +1,4 @@
-# 36. Boomer Rampage
+# 39. Boomer Rampage
 
 Goro Okada is one of many citizens within Mega-Tokyo who are fed up with the Boomer Crisis. He's decided to take matters into his own hands and leads a rampage against all the Boomers within Mega-Tokyo. Find Goro and see what you can do to help him in his quest. From Science via Midway: &lt;enter, 2u, board shuttle&gt; ...wait &lt;exit, w, 3sw, s, board shuttle&gt; ...wait &lt;exit, 2n, enter train&gt; ...wait &lt;leave&gt; Return to Science via Midway: &lt;n, enter train&gt; ...wait &lt;leave, 2e, d, out&gt;
 

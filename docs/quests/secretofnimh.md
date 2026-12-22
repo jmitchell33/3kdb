@@ -1,4 +1,4 @@
-# 80. The Secret of Nimh
+# 83. The Secret of Nimh
 
 Johnathon Brisby was killed today while helping with the Plan. It is four years since our departure from NIMH, and our world is changing. We cannot stay here much longer. Johnathon was a dear friend. I am lost, knowing how to help his widow. She knows nothing of us, or the Plan. Perhaps best that I do nothing at present. I shall miss him. -Nicodemus Mrs. Brisby is in trouble. Spring has come early and her youngest son Timothy is very sick. If she can't find a solution then he could die. Seek her out and see what you can do to help her. Courage of the heart is very rare. The stone has a power when it is there. Return to Chaos (if you continued your journey into the area by traveling &lt;s, enter haze&gt;): &lt;3s, 2w, 2n, search wheat, n, touch reflection&gt; ...wait &lt;n, out, out2, e, vortex&gt;
 

@@ -1,4 +1,4 @@
-# 91. Prismatic Jewel
+# 94. Prismatic Jewel
 
 Return the famous Prismatic Jewel to the leader of the Jeweled Dragons. Rumour has it that the precious jewel was stolen by a human form and thus the Jeweled Dragons are wrathful towards humans. This will make the task difficult. Research is always a good way to start a quest.
 

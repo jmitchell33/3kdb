@@ -1,4 +1,4 @@
-# 35. Alphabet
+# 38. Alphabet
 
 Escape the alphabet area with any of the items \_in hand\_. (Note: The solution should utilize features of the quest area, rather than using a "bugged item" from outside of the quest area. And 'in hand' doesn't mean in a bag, or on a follower.)
 

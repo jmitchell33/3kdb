@@ -1,4 +1,4 @@
-# 70. Dragonball Z
+# 73. Dragonball Z
 
 Legend tells of seven mystical Dragonballs which once collected will summon the Eternal Dragon who will grant a single wish. Seek out Bulma in the Capsule Corporation, she is an expert on Dragonball lore and may even be able to offer some technological assistance.
 

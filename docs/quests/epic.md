@@ -1,4 +1,4 @@
-# 107. Epic
+# 110. Epic
 
 Ancient tales tell of a treasure, unlike any other treasure. The artifact is formed from the tears of the gods and the blood of the titans. Never seen by mortal eyes, this item causes chaos and destruction wherever it passes. This relic is chaos incarnate. Where it was forged, or the form it holds is known by only the wisest of sages. The name given to this unholy creation is 'C---' The final three letters are unknown. In centuries past, this item has passed through the lands, causing seas to boil and mountains to crumble. You will travel across many lands and vast oceans in your search, interacting with many different people. Only one clue begins your journey. Travel to the icelands warrior, and search for an altar of the ancient gods. Let their wisdom and guidance light your way. From Fantasy: Location inside Taslen - &lt;portal, 15e, leave, 17e, 4n, 3e&gt; ...wait for ship &lt;board ship&gt; ...wait &lt;gangplank, 22e, 11n, sinkway&gt; Return to Fantasy: &lt;desert, 11s, 22w, board ship&gt; ...wait &lt;gangplank, 5w, nw, 3w, portal&gt;
 

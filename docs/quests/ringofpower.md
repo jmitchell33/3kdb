@@ -1,4 +1,4 @@
-# 85. Ring of Power
+# 88. Ring of Power
 
 Recent visitors have returned with strange tales of the Chicago Zoo. Stories are circulating of the animals exhibiting odd, perhaps even anthropomorphic behavior. Apparently the Zookeeper just wanders around in a daze, so it looks like it's up to you to find out what's going on, and to bring order to the menagerie.
 

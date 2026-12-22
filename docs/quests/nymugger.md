@@ -1,4 +1,4 @@
-# 24. NY Mugger
+# 27. NY Mugger
 
 New York City is crawling with criminals and scumbags. Do your part to clean up NY by killing a mugger! There is plenty of slime in NYC so you don't have to worry about how many may have been killed so far this reboot.
 

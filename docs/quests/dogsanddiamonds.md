@@ -1,4 +1,4 @@
-# 48. Dogs and Diamonds
+# 51. Dogs and Diamonds
 
 After a simple jewelry heist transformed into a bloody shootout with the police, the Reservoir Dogs went into hiding and have not been seen for several months. Now, Joe Cabot, the leader of the Reservoir Dogs, needs someone to track down all of the members of his criminal team and recover all of the stolen diamonds. Find Joe Cabot and ask about the diamonds to get started.
 

@@ -1,4 +1,4 @@
-# 54. Merciful Miller
+# 57. Merciful Miller
 
 All the millers you've known have been greedy, underhanded, and self-serving bastards. Perhaps you could take up the trade and be different from the rest of them. Rumors floating through the bazaar in Wayhaven speak of a beautiful young woman who could use the help of a kind miller. Perhaps you should find her and see what you can do?
 

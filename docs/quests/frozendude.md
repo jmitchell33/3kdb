@@ -1,4 +1,4 @@
-# 43. Frozen Dude
+# 46. Frozen Dude
 
 It is fabled that an old wizard is trapped somewhere in an Ice cave in the northcountry, find the cave and free the wizard, but be careful not to become entombed yourself.
 

@@ -1,4 +1,4 @@
-# 39. Macabre Collector
+# 42. Macabre Collector
 
 Cuthbert Pottly is a lifelong collector of the strange and macabre who took his passion to a completely new level by opening the Portentous Shoppe. With demand for his collectables soaring, Cuthbert often finds himself without a ready supply to fill his customer's orders. From Fantasy: &lt;portal, 12w, leave, 5w, 8n, enter&gt; Return to Fantasy: &lt;leave, 3n, 4w, portal&gt;
 

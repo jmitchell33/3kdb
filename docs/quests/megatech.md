@@ -1,4 +1,4 @@
-# 89. Megatech
+# 92. Megatech
 
 A group of concerned citizens has evidence that the president of D.C.Megatech has been dumping toxic chemicals into the barrens of Atlanta. The media refuses to carry the story, it is suspected that Arnold Hesler, the President, has paid serious hush money to keep the story quiet. The group, having no other alternative, has decided to request your services. Kill Hesler, thereby saving the Barrens from further toxic pollution. You may party on this quest, but beware of the traps that Hesler and others have set. Be forewarned that he will not be very easy to get to. YOU ARE ENCOURAGED TO PARTY ON THIS QUEST but it is by no means a requirement. From Science to Megatech: &lt;enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 2w, 3s, w&gt; Return to Science: &lt;e, 3n, 2e, 6n, 12w, 3s, path, w, u, 3w, d, out&gt;
 

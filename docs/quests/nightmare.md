@@ -1,4 +1,4 @@
-# 23. Nightmare
+# 26. Nightmare
 
 Alfonzo's magic dream bed has been malfunctioning lately, and has been giving Alfonzo bad nightmares. The only way to fix this problem is to have somebody go in and turn his nightmares into a dream with a happy ending. Sleep on the bed and find the objects necessary to complete a good dream!
 

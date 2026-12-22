@@ -1,4 +1,4 @@
-# 28. Sarkath Khan
+# 31. Sarkath Khan
 
 Seek out the legendary crypt of King Sarkath Khan. Find out more at Egon's inn which is located somewhere in the mountains northwest of Wayhaven.
 

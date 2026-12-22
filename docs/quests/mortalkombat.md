@@ -1,4 +1,4 @@
-# 79. Mortal Kombat
+# 82. Mortal Kombat
 
 The village of Tencho has lived under a cloud of terror for 500 years. 500 years of servitude to the most powerful force of Evil their world has ever known. And now it is no longer content to remain in the isolated town. Expansion and dominion over our world are the rumors that manage to leak out. Is there one who can wade through 500 years of secrecy and terror to find the heart of this Evil and banish it from our world forever? Note: This quest spans multiple mud areas. From Chaos: (entrance through Book Nook) &lt;enter, 4w, e, s, w, s, 3e, enter, ne, press play&gt; Return to Chaos: &lt;enter mist, sw, 4w, n, e, n, 2e, 2w, 3e, vortex&gt;
 
