@@ -23,7 +23,7 @@ One bot round gave 1,299 coins (with 7/7 fleecing) and 52 items, and 2,600 bonus
 | Xxixx Erg of Radiation (radioactive) | 5,833,966 | 0 | 0 | 108 | Powered Utility Helmet |
 | Zulzor Erg of Electricity (arcing) | 5,548,626 | 0 | 0 | 107 | Powered Utility Cloak |
 | Uumul Erg of Fire (burning) | 5,349,692 | 0 | 0 | 107 | Powered Utility Amulet |
-| Mike McKelly : Ultra Technician | 2,704,014 to 2,742,997 | 0 | 0 | 105 | V-32 power cell, Halfnium Control Rod, Red wiring matrix, Blue wiring matrix |
+| Mike McKelly : Ultra Technician | 2,704,014 to 2,801,196 | 0 | 0 | 105 | V-32 power cell, Halfnium Control Rod, Red wiring matrix, Blue wiring matrix |
 | Kylie Kendrick : Core Guard Captain | 1,391,804 | 0 | 0 | 104 | V-32 power cell, V-32 Phase Rifle |
 | Core Guard | 605,572 to 674,081 | 0 | 0 | 104 | V-32 power cell, Halfnium Control Rod, Reactor Core Access Card, A datapad |
 | An Irradiated Monstrosity (glowing) | 222,622 to 253,980 | 0 | 0 | 102 |  |
