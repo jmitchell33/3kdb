@@ -13,3 +13,16 @@
 - **Bots:** bbnplanet
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An anal-retentive technician | 10,543 | 0 | 0 | 0 | A Technician's Toolbelt |
+| An overweight technician | 10,270 | 0 | 0 | 0 | A Technician's Toolbelt |
+| A troll-like technician | 9,062 | 0 | 0 | 0 | A Pair of Technician's Diagonal Cutters |
+| A short, greasy technician | 8,866 | 0 | 0 | 0 | A Technician's Punchtool |
+| A dirty technician | 4,344 | 0 | 0 | 0 | A Technician's Toolbelt |
+| A dorky looking technician | 3,171 | 0 | 0 | 0 | A Pair of Technician's Diagonal Cutters |

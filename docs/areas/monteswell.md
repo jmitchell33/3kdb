@@ -19,4 +19,4 @@ One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| An ugly well monster | 25,437 | 0 | 0 | 1 | Well sword |
+| An ugly well monster | 25,437 to 26,532 | 0 | 0 | 1 | Well sword |

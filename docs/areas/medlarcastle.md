@@ -22,7 +22,7 @@ One bot round gave 1,159 coins (with 7/7 fleecing) and 18 items, and 200 bonus e
 |---|---|---|---|---|---|
 | Medlar Guard Captain (empowered) | 834,283 | 0 | 0 | 106 |  |
 | A Celestial Sorceress (darkened) | 159,543 | 0 | 0 | 107 | A celestial cape |
-| Storm Giant Guard | 7,533 to 8,189 | 110 | 158 | 0 | Medlar Guard Armour, A massive sword, Hurricane Helmet, Copper Bracers, Guard Key |
+| Storm Giant Guard | 7,533 to 8,189 | 201 | 384 | 0 | Medlar Guard Armour, A massive sword, Hurricane Helmet, Copper Bracers, Guard Key |
 | Wandering Storm Giant | 3,770 to 3,939 | 357 | 434 | 0 | Cloud Cape |
 | Snowcat | 412 to 782 | 112 | 151 | 0 | Snowcat Fur |
 | A Rat | 175 to 183 | 0 | 0 | 0 | Copper Bracers, Bolt Shield, Hurricane Helmet |

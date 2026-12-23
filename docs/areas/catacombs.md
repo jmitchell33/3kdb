@@ -16,29 +16,29 @@
 
 ## Counted kills
 
-One bot round gave 38,155 coins (with 7/7 fleecing) and 93 items, and 2,000 bonus eternal gxp was seen.
+One bot round gave 58,734 coins (with 7/7 fleecing) and 116 items, and 2,000 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Guide of Catacombs | 28,652 to 28,677 | 0 | 0 | 1 | A small crystal key |
-| Duke of Vampires | 23,932 to 25,202 | 0 | 0 | 105 | Double Attacker Blade (enchanted), A Black Cape, Golden Platemail, A suit of crimson enameled armour |
+| A Guide of Catacombs | 27,724 to 28,677 | 0 | 0 | 1 | A small crystal key |
+| Duke of Vampires | 22,391 to 25,202 | 0 | 0 | 105 | A Black Cape, Golden Platemail, Double Attacker Blade (enchanted), A suit of crimson enameled armour |
 | a wandering vampire | 20,772 | 1,168 | 1,168 | 1 | a battered suit of platemail |
-| The powerful Sorceress | 17,276 to 17,519 | 0 | 0 | 0 | Armour |
-| A cloaked figure | 12,622 to 16,970 | 948 | 1,022 | 0 | A Black Cape, Silver Slicer (enchanted) |
-| a vampire soldier | 11,469 to 16,306 | 130 | 780 | 103 | a suit of studded leather armor, a bone sword, A suit of battered chainmail, Silver Platemail, Silver Slicer (enchanted) |
+| The powerful Sorceress | 15,448 to 17,519 | 0 | 0 | 0 | Armour |
+| a vampire soldier | 11,454 to 17,497 | 87 | 780 | 103 | A suit of battered chainmail, a suit of studded leather armor, a bone sword, Silver Platemail, Silver Slicer (enchanted) |
+| A cloaked figure | 12,150 to 16,970 | 848 | 1,022 | 0 | A Black Cape, Silver Slicer (enchanted) |
+| A huge skeleton | 14,006 to 16,152 | 0 | 0 | 0 | Armour, a bone sword, a chalky white shield |
 | The Ghoul Battle Master | 15,497 | 1,221 | 1,221 | 1 | A Ragged Cloak |
-| a statue of a dwarf | 5,586 to 15,306 | 0 | 0 | 0 |  |
+| a statue of a dwarf | 5,519 to 15,306 | 0 | 0 | 0 |  |
 | A rotting corpse | 7,971 to 14,744 | 0 | 0 | 0 | a chalky white shield, a bone sword |
-| A huge skeleton | 14,006 to 14,353 | 0 | 0 | 0 | Armour, a bone sword, a chalky white shield |
-| A Ghoul Militia | 7,669 to 13,838 | 0 | 0 | 101 | An Anti-Vampire Flail (enchanted) |
-| A small skeleton | 7,488 | 0 | 0 | 0 | A ancient battleaxe (enchanted), a tarnished suit of platemail |
-| A huge rotting corpse | 2,778 to 7,428 | 624 | 859 | 0 | A suit of battered chainmail |
-| A Vampire | 5,153 to 7,415 | 716 | 1,617 | 103 | A suit of battered chainmail, a battered suit of platemail, Silver Slicer (enchanted), Silver Platemail |
-| A ghoul | 2,981 to 7,121 | 712 | 2,374 | 103 | A Ragged Cloak |
-| An ancient skeleton | 99 to 3,761 | 108 | 2,271 | 0 | a bone sword, a chalky white shield |
-| An old Druid | 2,924 to 2,939 | 0 | 0 | 0 | Cloak, Wand of Power (enchanted) |
-| A Goblin Lord | 2,066 to 2,157 | 0 | 0 | 0 | A staff (enchanted) |
-| A goblin warrior | 386 to 786 | 0 | 0 | 0 | a rusty sword, a suit of tattered leather armor, a worm eaten shield, a pair of scuffed boots, a chalky white club |
-| A happy Dwarf | 374 to 390 | 201 | 232 | 0 | A crafted axe (enchanted) |
-| A large Rat | 150 to 164 | 187 | 484 | 0 |  |
+| A Ghoul Militia | 7,669 to 13,838 | 0 | 0 | 101 | An Anti-Vampire Flail (enchanted), A Ragged Cloak |
+| A huge rotting corpse | 2,778 to 7,792 | 658 | 914 | 0 | A suit of battered chainmail |
+| A small skeleton | 7,477 to 7,622 | 0 | 0 | 0 | A ancient battleaxe (enchanted), a tarnished suit of platemail |
+| A Vampire | 5,153 to 7,417 | 733 | 1,837 | 103 | A suit of battered chainmail, a battered suit of platemail, a suit of studded leather armor, a bone sword, Silver Slicer (enchanted), Silver Platemail |
+| A ghoul | 2,981 to 7,121 | 759 | 2,374 | 103 | A Ragged Cloak, a strangely shimmering suit of chainmail |
+| An ancient skeleton | 99 to 3,805 | 168 | 3,446 | 0 | a chalky white shield, a bone sword |
+| An old Druid | 2,912 to 2,939 | 0 | 0 | 0 | Cloak, Wand of Power (enchanted) |
+| A Goblin Lord | 2,066 to 2,366 | 0 | 0 | 0 | A staff (enchanted) |
+| A goblin warrior | 385 to 786 | 0 | 0 | 0 | a suit of tattered leather armor, a rusty sword, a chalky white club, a worm eaten shield, a pair of scuffed boots |
+| A happy Dwarf | 374 to 401 | 204 | 232 | 0 | A crafted axe (enchanted) |
+| A large Rat | 149 to 164 | 193 | 484 | 0 |  |
 | A Huge Zombie | 0 | 520 | 520 | 101 |  |

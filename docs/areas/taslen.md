@@ -23,7 +23,7 @@ One bot round gave 720 coins (with 7/7 fleecing) and 0 items.
 | A vicious seeker | 44,766 to 68,247 | 0 | 0 | 2 |  |
 | A jackal pack leader | 45,661 to 50,406 | 0 | 0 | 1 |  |
 | A large worm | 19,950 to 47,700 | 0 | 0 | 2 |  |
-| A changeling | 18,748 to 37,102 | 56 | 60 | 2 |  |
+| A changeling | 18,748 to 37,102 | 53 | 60 | 2 |  |
 | A sleek fire asp | 18,686 to 31,785 | 0 | 0 | 1 |  |
 | A Giant Scorpion | 10,721 to 24,386 | 0 | 0 | 2 |  |
 | A sandman | 1,341 to 2,015 | 0 | 0 | 2 |  |

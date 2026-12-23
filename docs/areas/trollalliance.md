@@ -17,7 +17,7 @@
 
 ## Counted kills
 
-One bot round gave 1,144 coins (with 7/7 fleecing) and 1 item.
+One bot round gave 1,240 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
@@ -25,6 +25,6 @@ One bot round gave 1,144 coins (with 7/7 fleecing) and 1 item.
 | a fat, wealthy old troll | 25,700 | 105 | 105 | 0 |  |
 | a two-headed bartroll | 24,871 | 177 | 177 | 1 |  |
 | a grinning cave troll | 18,442 | 93 | 93 | 1 |  |
-| a disgruntled river troll | 18,295 | ? | ? | 0 |  |
+| a disgruntled river troll | 18,295 | 96 | 96 | 0 |  |
 | a grinning river troll | 18,066 | 122 | 122 | 0 |  |
 | a fragrant river troll | 17,815 | 153 | 153 | 0 |  |

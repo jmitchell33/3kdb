@@ -15,9 +15,9 @@
 
 ## Counted kills
 
-One bot round gave 151 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 160 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A crocodile | 18,816 | 0 | 0 | 0 |  |
-| A very strange looking creature | 14,075 | 151 | 151 | 0 |  |
+| A crocodile | 17,545 to 18,816 | 0 | 0 | 0 |  |
+| A very strange looking creature | 14,075 to 14,086 | 156 | 160 | 0 |  |

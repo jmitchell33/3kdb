@@ -62,7 +62,7 @@ One bot round gave 6,859 coins (with 7/7 fleecing) and 87 items, and 2,000 bonus
 | A small ruby dragon | 816,446 to 1,267,688 | 70 | 120 | 5 | A scale from the hide of a dragon (ruby), A piece of dragon bone |
 | A small diamond dragon | 842,584 to 1,265,292 | 125 | 172 | 103 | A piece of dragon bone, A scale from the hide of a dragon (diamond) |
 | A small quartz dragon | 961,151 to 1,261,734 | 90 | 129 | 3 | A piece of dragon bone, A scale from the hide of a dragon (quartz) |
-| A small emerald dragon | 897,915 to 1,098,052 | 100 | 175 | 4 | A scale from the hide of a dragon (emerald), A piece of dragon bone |
+| A small emerald dragon | 897,915 to 1,098,052 | 97 | 175 | 4 | A scale from the hide of a dragon (emerald), A piece of dragon bone |
 | A small sapphire dragon | 1,026,940 to 1,092,756 | 22 | 45 | 3 |  |
 | A small pearl dragon | 844,030 to 1,049,002 | 60 | 98 | 4 | A scale from the hide of a dragon (pearl), A piece of dragon bone |
 | A tiny quartz dragon | 671,256 to 889,196 | 33 | 33 | 3 | A piece of dragon bone, A scale from the hide of a dragon (quartz) |

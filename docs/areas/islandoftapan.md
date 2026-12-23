@@ -17,7 +17,7 @@
 
 ## Counted kills
 
-One bot round gave 5,971 coins (with 7/7 fleecing) and 75 items, and 100 bonus eternal gxp was seen.
+One bot round gave 6,086 coins (with 7/7 fleecing) and 75 items, and 100 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
@@ -33,7 +33,7 @@ One bot round gave 5,971 coins (with 7/7 fleecing) and 75 items, and 100 bonus e
 | A basilisk lizard | 17,146 | 0 | 0 | 0 | A head crest, A lizard skin |
 | Caiman Crocodile | 17,014 | 0 | 0 | 0 |  |
 | A toucan bird | 14,412 to 16,147 | 0 | 0 | 0 | Toucan bill, A feather |
-| A spider monkey | 8,522 to 10,406 | 180 | 345 | 0 |  |
+| A spider monkey | 8,522 to 10,406 | 171 | 345 | 0 |  |
 | A mosquito | 8,064 to 8,766 | 0 | 0 | 0 | Blood |
 | A lizard | 8,049 | 0 | 0 | 0 | A lizard skin |
 | A tarantula | 7,531 to 7,821 | 0 | 0 | 0 | Spider leg, Tarantula fangs |

@@ -45,9 +45,9 @@ One bot round gave 14,680 coins (with 7/7 fleecing) and 45 items, and 600 bonus 
 | Reeilz, Devil Prince | 45,707 | 1,526 | 1,526 | 1 | Jeweled Sceptre |
 | a half-human, half-demon woman | 45,215 | 0 | 0 | 0 |  |
 | Havarn | 21,519 to 44,092 | 66 | 93 | 1 | A glowing white wand |
-| Mammon (Arch-devil) | 43,559 | 1,869 | 1,869 | 2 | Wings of Mammon |
+| Mammon (Arch-devil) | 43,164 to 43,559 | 1,616 | 1,869 | 2 | Wings of Mammon |
+| Dispater (Arch-devil) | 42,837 to 42,976 | 1,492 | 1,881 | 1 | Rod of Dispater (enchanted) |
 | Large Devil | 37,445 to 42,865 | 0 | 0 | 7 | A jagged, ebony blade (enchanted), Coral ring, A nicked sword, Zinc flask (steel liquid), A double-edged, onyx khopesh (enchanted), Ruby ring, A dull, bronze two-handed sword, Electrum ring, Glass flask (yellow liquid) |
-| Dispater (Arch-devil) | 42,837 | 1,881 | 1,881 | 1 | Rod of Dispater (enchanted) |
 | Lesser Devil | 37,039 to 42,649 | 0 | 0 | 1 | Devil Armor, Devil Sword, Silver flask (olive liquid), A strong wooden staff, A double-bladed, sardonyx shortsword |
 | Haggard Beast | 22,100 to 32,650 | 52 | 103 | 42 | Glowing Halberd, A slender crystal wand |
 | Greater Devil | 26,881 to 31,190 | 645 | 1,192 | 2 | A short green wand, A long thin, obsidian scimitar (enchanted), A slender crystal wand, A glowing claymore, A triple-edged, titanium scimitar (enchanted), Obsidian ring |

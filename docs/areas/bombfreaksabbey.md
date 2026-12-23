@@ -3,6 +3,7 @@
 **Science**, mob class 179 to 51k
 
 - **Creator:** Syd
+- **Align:** Neutral - 5 (anti-technologist child, anti-technologist father, anti-technologist guard, anti-technologist mother, robert, high priest of the bomb worshippers)
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt Coins - 15,568
 - **Rooms:** 35
 - **Reputation:** Neutral - 1 (god)
@@ -23,10 +24,10 @@ One bot round gave 18,468 coins (with 7/7 fleecing) and 27 items.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Police Chief Bailey | 33,835 to 35,374 | 0 | 0 | 1 | An Antique Colt 45 Pistol |
-| Anti-Technologist Elite Guard | 23,299 to 23,882 | 336 | 412 | 1 | A Deputy's Badge |
-| An Anti-Technologist Guard | 17,820 to 19,226 | 881 | 1,363 | 1 | A Chunk of Depleted Uranium |
-| An Anti-Technologist Father | 15,398 to 17,990 | 201 | 381 | 1 | A Tome of 'Harnessing the Chaos', Volume I |
-| An Anti-Technologist Mother | 13,873 to 15,135 | 0 | 0 | 0 | A Chunk of Depleted Uranium |
-| A Worshipper | 4,797 to 9,598 | 714 | 808 | 0 | A Chunk of Depleted Uranium |
-| An Anti-Technologist Child | 5,825 to 6,242 | 949 | 1,096 | 0 |  |
-| Robert, High Priest of the Bomb Worshippers | 180 | 0 | 0 | 1 |  |
+| Anti-Technologist Elite Guard | 23,299 to 24,640 | 340 | 412 | 1 | A Deputy's Badge |
+| An Anti-Technologist Guard | 17,820 to 19,360 | 915 | 1,363 | 1 | A Chunk of Depleted Uranium |
+| An Anti-Technologist Father | 15,398 to 17,999 | 196 | 398 | 1 | A Tome of 'Harnessing the Chaos', Volume I |
+| An Anti-Technologist Mother | 13,873 to 15,389 | 0 | 0 | 1 | A Chunk of Depleted Uranium |
+| A Worshipper | 4,797 to 9,598 | 722 | 828 | 0 | A Chunk of Depleted Uranium |
+| An Anti-Technologist Child | 5,825 to 6,242 | 928 | 1,096 | 1 |  |
+| Robert, High Priest of the Bomb Worshippers | 179 to 180 | 0 | 0 | 1 |  |

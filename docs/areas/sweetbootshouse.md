@@ -13,3 +13,23 @@
 - **Bots:** sweetbootshouse
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,672 coins (with 7/7 fleecing) and 14 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Marilyn Roast | 25,440 | 1,200 | 1,200 | 1 | A wicked whip |
+| Fred Schneider | 7,754 | 960 | 960 | 0 | Fred's other pair of glasses |
+| A cracker jack box | 6,989 | 0 | 0 | 0 | A wax sword |
+| O.J. Simpson | 6,129 | 900 | 900 | 0 |  |
+| The Cobra Commander | 6,117 | 0 | 0 | 0 | The Cobra Commander's face plate |
+| A game of monopoly | 5,476 | 0 | 0 | 0 | A wax shield |
+| Vinnie | 3,956 | 240 | 240 | 0 | The pants of Vinnie |
+| Elliot Shoemaker | 2,877 | 240 | 240 | 0 | A copy of Tous Ensemble |
+| A block of wax | 2,005 | ? | ? | 0 |  |
+| Steve Roast | 1,228 | 120 | 120 | 0 |  |
+| A large boulder | 798 | 0 | 0 | 0 |  |
+| A broom | 388 to 417 | 0 | 0 | 0 | A broom's bristle |
+| Tun-gai Hirroshima | 92 | 12 | 12 | 0 | A barbell |

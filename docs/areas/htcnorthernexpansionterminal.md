@@ -4,6 +4,7 @@
 
 - **Creator:** Pistil
 - **Align:** Good
+- **Rewards:** Drops seen: An ammo clip and An HTC rifle from Northern Expansion Terminal Guard (on watch)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 20
 - **Getting there:** enter, u, 4n, d, 19n, 3e
@@ -22,5 +23,5 @@ One bot round gave 8,350 coins (with 7/7 fleecing) and 60 items.
 |---|---|---|---|---|---|
 | Michelle Syderman (good) | 58,844 | ? | ? | 0 | PlasmaCutter (broken) (spent) |
 | A Mugger | 6,977 to 13,934 | 229 | 8,350 | 1 |  |
+| Northern Expansion Terminal Guard (on watch) | 2,842 to 8,109 | 0 | 0 | 0 | An ammo clip, An HTC rifle |
 | Northern Expansion Terminal Guard (off duty) | 2,907 to 8,052 | 0 | 0 | 0 | An ammo clip, An HTC rifle |
-| Northern Expansion Terminal Guard (on watch) | 2,842 to 7,898 | 0 | 0 | 0 | An ammo clip, An HTC rifle |

@@ -20,7 +20,7 @@ One bot round gave 1,312 coins (with 7/7 fleecing) and 18 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Carina the leading Astronomer | 95,377 | ? | ? | 1 | A scrap of paper, Carina's planisphere, Ebony flask (deep purple liquid) |
+| Carina the leading Astronomer | 95,377 | 4 | 4 | 1 | A scrap of paper, Carina's planisphere, Ebony flask (deep purple liquid) |
 | Cepheus the Stargazer | 48,372 | 26 | 26 | 1 | Pyrite ring |
 | Observatory technician | 36,954 to 46,719 | 76 | 165 | 1 |  |
 | Observatory scientist | 40,477 to 43,542 | 129 | 160 | 1 | A notebook, Lab coat |

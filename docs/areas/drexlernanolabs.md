@@ -12,3 +12,19 @@
 - **Bots:** drexlernanolabs
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Dr. Li Zhao Wong | 197,627 | 0 | 0 | 3 | Good essence of destruction |
+| Dr. Chaim Menhoud | 175,052 | 0 | 0 | 3 |  |
+| Dr. Miroslav Havel | 164,145 | 0 | 0 | 3 |  |
+| Dr. Yoshitaka Nakamura | 154,255 | 0 | 0 | 5 |  |
+| Dr. Madhanraj Selvaraj | 144,946 | 0 | 0 | 3 |  |
+| Dr. Annika Stenholm | 140,167 | 0 | 0 | 2 |  |
+| Dr. Grigoriy Zhukov | 116,917 | 0 | 0 | 3 |  |
+| Dr. Natalia Cruz Cobo | 111,270 | 0 | 0 | 3 |  |
+| Henri Poilou, Secretary | 67,623 | 0 | 0 | 2 |  |

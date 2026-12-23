@@ -29,7 +29,7 @@ One bot round gave 17,211 coins (with 7/7 fleecing) and 131 items, and 100 bonus
 | A music note | 27,098 to 30,553 | 1,038 | 1,140 | 1 | A light blue wand |
 | A tame zebra | 27,858 to 29,531 | 0 | 0 | 0 | zebra cloak |
 | A gentle lion | 28,001 | ? | ? | 0 | lion gloves, lion boots |
-| A thornless rose | 22,358 to 25,958 | 1,089 | 1,377 | 0 | A Bottle, An Incense Stick, A Student Toga, A Belaying Pin, A Wayhaven Fishing Rod, A Condom, A hymn book, A rosary, A knife, A Gladhand, A Pimp Whip, A Club |
+| A thornless rose | 22,358 to 25,958 | 1,100 | 1,377 | 0 | A Bottle, An Incense Stick, A Student Toga, A Belaying Pin, A Wayhaven Fishing Rod, A Condom, A hymn book, A rosary, A knife, A Gladhand, A Pimp Whip, A Club |
 | A red fish | 25,950 | 2 | 2 | 0 |  |
 | A priest | 25,142 | 0 | 0 | 0 | A bible, A rosary |
 | A golden fish | 24,586 | 4 | 4 | 0 |  |

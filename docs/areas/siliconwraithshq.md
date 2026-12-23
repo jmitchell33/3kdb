@@ -3,6 +3,7 @@
 **Science**, mob class 3k to 177k
 
 - **Creator:** Nermal
+- **Align:** Neutral - 7 (amazon of a female gang-member, bulky, heavily muscled gang-member, ex-military gang-member, grungy gang-member, hyper-alert gang member, intently concentrating gang-member, ...)
 - **Rewards:** Quest - #1 Marbles Stat Boost
 - **Rooms:** 39
 - **Reset:** Natural, usually 30-50 minutes
@@ -13,3 +14,24 @@
 - **Bots:** siliconwraithshq
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 754 coins (with 7/7 fleecing) and 41 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A quietly confident combat veteran | 85,900 | 48 | 48 | 1 | A Sonybishi Hi-E Energy Storage Cell, A small key, A Sonybishi P-49a Pulse Dagger, A bodyshield of translucent plaspex |
+| An ex-military gang-member | 57,505 | 141 | 141 | 1 | A bodyshield of translucent plaspex |
+| A bulky, heavily muscled gang-member | 54,038 | 48 | 48 | 1 |  |
+| An absolutely huge gang-member | 53,451 | 0 | 0 | 1 |  |
+| An amazon of a female gang-member | 51,878 | 165 | 165 | 1 | A drum of phosphorus shotgun rounds, A drum of basic shotgun rounds, A military shotgun |
+| A small, wiry gang-member | 28,515 | 21 | 21 | 1 | A cartridge of modified paintballs, A heavily modified skirmish rifle (enhanced) |
+| A lithe and athletic gang-member | 23,260 | 168 | 168 | 2 | A drum of basic shotgun rounds, A drum of solid-slug shotgun rounds, A military shotgun |
+| A serene gang-member | 22,178 | 0 | 0 | 0 | A clip of 10mm ammo, A Glock 20 10mm autopistol |
+| A nervous, twitchy gang-member | 19,633 | 14 | 14 | 1 | A clip of 10mm ammo, A Glock 20 10mm autopistol |
+| A quiet, pensive gang-member | 18,414 | 191 | 191 | 1 |  |
+| An intently concentrating gang-member | 17,241 | 0 | 0 | 1 |  |
+| A grungy gang-member | 17,001 | 38 | 38 | 1 | A baseball bat with several nails through it |
+| A hyper-alert gang member | 14,112 | 60 | 60 | 3 | A clip of 10mm ammo, A Glock 20 10mm autopistol |
+| A very young gang-member | 13,781 | 28 | 28 | 2 | A clip of 10mm ammo, A Glock 20 10mm autopistol |

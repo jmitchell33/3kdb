@@ -72,6 +72,10 @@
         #list botmobs add {{{long} {An undead wrack} {target} {wrack}}};
     };
     #var bot[mobs] $botmobs;
+    #NOP -- The Christmas names of these mobs too (common/bot/holiday_names.tin).;
+    #if {&{holiday_mobs}} {
+        .bot_holiday_names;
+    };
     #var ride[bot_took] 0;
     #var bot[ride_held] 0;
     #var bot[ride_tries] 0;
@@ -218,7 +222,7 @@
 };
 
 #alias .botStep {
-    #NOP -- Asleep, the game refuses every move. The bot goes on from .bot_woke in modules/map/maphelper.tin.;
+    #NOP -- Asleep or paralyzed, the game refuses every move. The bot goes on from .bot_woke or .bot_unparalyzed in modules/map/maphelper.tin.;
     #if {"$bot_asleep" == "1"} {
         #return;
     };
@@ -414,6 +418,10 @@
 #NOP -- comes back (.determineBotAction, .mapSlip or mapUndo clear bot[await]), or 5 seconds in case it never does.;
 #NOP -- .. always glances, for when you need to kick it yourself;
 #alias {.bot} {
+    #NOP -- Asleep or paralyzed the glance would only be refused. The bot goes on from modules/map/maphelper.tin.;
+    #if {"$bot_asleep" == "1"} {
+        #return;
+    };
     #if {$bot[paused] == 0} {
         #format bot_now {%T};
         #if {"$bot[await]" != "" && "$bot[await]" != "0"} {
@@ -534,11 +542,14 @@
 #NOP -- After three of those in a row the other words of its name are tried, from the last one back, three tries each.;
 #NOP -- When no word works the mob is left out for the rest of the run, so the bot walks on.;
 #alias {.botTargetMissed} {
-    #if {"$bot[found_long]" == ""} {
+    #NOP -- The names are compared without their quote marks, which would break the checks;
+    #var btm_long {$bot[found_long]};
+    #replace btm_long {"} {};
+    #if {"$btm_long" == ""} {
         #return;
     };
-    #if {"$bot[miss_long]" != "$bot[found_long]"} {
-        #var bot[miss_long] {$bot[found_long]};
+    #if {"$bot[miss_long]" != "$btm_long"} {
+        #var bot[miss_long] {$btm_long};
         #var bot[miss_n] 0;
         #var bot[miss_tried] { $mob[target] };
     };
@@ -561,7 +572,9 @@
         };
     };
     #loop &bot[mobs][] 1 btm_i {
-        #if {"$bot[mobs][$btm_i][long]" == "$bot[found_long]"} {
+        #var btm_name {$bot[mobs][$btm_i][long]};
+        #replace btm_name {"} {};
+        #if {"$btm_name" == "$btm_long"} {
             #if {"$btm_new" == ""} {
                 #list bot[mobs] delete $btm_i;
             } {
@@ -577,6 +590,7 @@
     };
     #unvar btm_text;
     #unvar btm_words;
+    #unvar btm_name;
 };
 
 #NOP -- Some mobs stay in the room in death convulsions and still answer to their name.;

@@ -3,6 +3,7 @@
 **Chaos**, mob class 11k to 28k
 
 - **Creator:** Mischief
+- **Align:** Evil - 1 (slug)
 - **Rewards:** Coal marble (in the cottage: ask woman for tongs, open grate, get dark coal). Beetle mandibles, Kitty teeth. No coins at 7/7 fleecing. The septic tank wand for the Chaos Sewers is in the rats nest (search twigs, get wand)
 - **Rooms:** 84
 - **Reset:** Natural, usually 30-50 minutes
@@ -17,10 +18,11 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 10 items.
+One bot round gave 924 coins (with 7/7 fleecing) and 10 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
+| Venomous sludge | 49,819 | 924 | 924 | 2 |  |
 | Black Widow | 24,558 to 26,935 | 0 | 0 | 1 |  |
 | Calico Cat | 24,110 to 25,556 | 0 | 0 | 1 | Kitty teeth, Kitty pelt |
 | Tarantula | 21,886 to 25,178 | 0 | 0 | 2 |  |
@@ -31,7 +33,7 @@ One bot round gave 0 coins (with 7/7 fleecing) and 10 items.
 | Spider | 17,747 to 18,603 | 0 | 0 | 0 |  |
 | Blue jay | 16,998 to 18,090 | 0 | 0 | 2 | Jay claws |
 | Ferret | 17,747 | 0 | 0 | 0 |  |
-| Slug | 14,726 to 15,572 | 0 | 0 | 0 |  |
+| Slug | 14,393 to 16,256 | 0 | 0 | 0 |  |
 | Garden Snake | 15,178 to 15,189 | 0 | 0 | 0 |  |
 | Cockroach | 13,320 to 14,906 | 0 | 0 | 0 |  |
 | Beetle | 11,504 to 14,315 | 0 | 0 | 0 | Beetle mandibles |

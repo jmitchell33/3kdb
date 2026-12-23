@@ -21,16 +21,17 @@ One bot round gave 3,578 coins (with 7/7 fleecing) and 3 items, and 200 bonus et
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Rutha-Al | 399,573 | 0 | 0 | 104 | Sceptre of Might (evil) |
-| A MASSIVE Beholder | 189,102 | 0 | 0 | 106 |  |
-| Spirit Naga | 91,444 | 0 | 0 | 1 |  |
-| Undead dog | 68,318 | ? | ? | 2 |  |
+| Rutha-Al | 399,573 to 432,801 | 0 | 0 | 104 | Sceptre of Might (evil) |
+| A MASSIVE Beholder | 189,102 to 191,456 | 0 | 0 | 106 |  |
+| Spirit Naga | 91,444 to 93,227 | 0 | 0 | 1 |  |
+| Undead dog | 64,959 to 68,318 | 0 | 0 | 2 |  |
 | A very, very, very big snake | 53,374 to 55,835 | 0 | 0 | 1 | A very, very, very big snake fang |
-| Specter | 49,981 | 0 | 0 | 1 |  |
-| Spectre of a whore | 45,122 | 0 | 0 | 1 |  |
-| Spectre of a servant | 44,187 | ? | ? | 1 |  |
-| A large treasure chest | 43,518 | 3,578 | 3,578 | 1 |  |
+| Specter | 48,983 to 49,981 | 0 | 0 | 1 |  |
+| Spectre of a whore | 23,961 to 45,122 | 0 | 0 | 1 |  |
+| Spectre of a servant | 44,187 to 44,729 | 0 | 0 | 2 |  |
+| A large treasure chest | 43,518 to 43,820 | 2,389 | 3,578 | 1 |  |
 | Crystal Ooze | 25,151 | 0 | 0 | 1 |  |
-| Cloaker | 24,373 | 0 | 0 | 1 |  |
-| Spectre of the treasurer | 23,115 | 0 | 0 | 1 |  |
-| Osquip | 8,961 to 9,408 | 0 | 0 | 0 |  |
+| Cloaker | 24,191 to 24,373 | 0 | 0 | 1 |  |
+| Spectre of the treasurer | 22,347 to 23,115 | 0 | 0 | 1 |  |
+| Osquip | 8,787 to 9,408 | 0 | 0 | 0 |  |
+| Ooze | 0 | ? | ? | 0 |  |

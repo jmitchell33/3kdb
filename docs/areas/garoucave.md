@@ -19,5 +19,5 @@ One bot round gave 1,620 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Shirokane, the Guardian | 4,140 | 1,020 | 1,020 | 0 |  |
+| Shirokane, the Guardian | 3,830 to 4,140 | 1,020 | 1,020 | 0 |  |
 | Silver Wolf | 371 | 600 | 600 | 0 |  |

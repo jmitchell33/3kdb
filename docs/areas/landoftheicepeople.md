@@ -20,7 +20,7 @@
 
 ## Counted kills
 
-One bot round gave 6,529 coins (with 7/7 fleecing) and 50 items.
+One bot round gave 6,577 coins (with 7/7 fleecing) and 50 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
@@ -28,4 +28,4 @@ One bot round gave 6,529 coins (with 7/7 fleecing) and 50 items.
 | Ice Woman | 765 to 768 | 74 | 114 | 0 | Electrum ring, Titanium ring, Copper ring, Pyrite ring, Zinc ring, Sapphire ring, Amethyst ring, Diamond ring, Amber ring, Sodalite ring, Bloodstone ring, Oak ring |
 | Ice Youth | 155 to 163 | 55 | 103 | 0 |  |
 | Crystal Elder | 80 | 0 | 0 | 0 |  |
-| Ice Child | 71 to 76 | 35 | 84 | 0 |  |
+| Ice Child | 71 to 76 | 36 | 84 | 0 |  |

@@ -388,7 +388,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 45
 - **Getting there:** enter, 3e, 2s, 2e, 2n, flick switch
 - **Getting back:** leave, 2s, 2w, 2n, 3w, vortex
-- **Note:** Mobs in this area are primarily named after many of the initial Android OS release versions. \*Note: Android mobs do NOT drop corpses in this dungeon and it is said that they must be killed in a specific order to progress.
+- **Note:** Mobs in this area are primarily named after many of the initial Android OS release versions. \*Note: Android mobs do NOT drop corpses in this dungeon and it is said that they must be killed in a specific order to progress. The showroom has a second floor with Nougat and the development offices, reached with the elevator in the first corridor. In the two corridors with its button the game takes any push as the button.
 - **Bot mobs:** Apple Fanboy, Android, Development, Alpha, Beta, Cupcake, Donut, Eclair, Froyo, Gingerbread, Honeycomb, Ice Cream Sandwich, Jellybean, KitKat, Lollipop, Marshmallow, Nougat, Oreo
 - **Bots:** `android`
 
@@ -904,7 +904,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 22
 - **Getting there:** enter, 3e, 2s, 2e, skip rope, enter
 - **Getting back:** leave, exit, 2w, 2n, 3w, vortex
-- **Note:** Depending on when you go, a different band may be playing (and possibly even a different map layout). Additionally, while you'll need a light source to explore the area, you'll also obtain some flashlights in the process. The poster by the door names the band (read poster), and the floor rooms change with it. The office door backstage is shut (open door). The mosh pit in front of the stage (squeeze into pit, or s off the stage) is four rooms in a circle, and squeeze out of pit only works now and then and drops you in a random floor room, so the map has no way out of it. The bot walks the floor, backstage, the office and the stage and kills the crowd, the bouncers and the band, but leaves out the pit. It was made with the Dropkick Murphys playing
+- **Note:** Depending on when you go, a different band may be playing (and possibly even a different map layout). Additionally, while you'll need a light source to explore the area, you'll also obtain some flashlights in the process. The poster by the door names the band (read poster), and the floor rooms change with it. The office door backstage is shut (open door). The mosh pit in front of the stage (squeeze into pit, or s off the stage) is four rooms in a circle, and squeeze out of pit only works now and then and drops you in a random floor room, so the map has no way out of it. The bot walks the floor, backstage, the office and the stage and kills the crowd, the bouncers and the band, but leaves out the pit. On some nights there is no way south off the stage, so the map goes round by backstage. It knows the Dropkick Murphys and the KISS nights, another band has its own crowd that the bot walks past
 - **Bot mobs:** A Bouncer, Eugene the Bouncer, A Bootboy, A fan wearing a flight jacket, A fan wearing an old "Ducky Boys" t-shirt, A fan with a shaved head, A fan with blue hair, A purple-haired teenager, A teenager wearing a torn t-shirt, A punk with a backwards baseball cap, A punk with a multi-colored mowhawk wearing a Business t-shirt, A punk with a red mowhawk wearing a Frogotten t-shirt, A punk with a red mowhawk wearing an Agnostic Front t-shirt, A skinhead wearing a maroon Ben Sherman shirt, A skinhead wearing a red Fred Perry shirt, A skinhead wearing a red Lonsdale shirt, A skinhead wearing a white Lonsdale shirt, Al Barr, lead singer of the Dropkick Murphys, Ken Casey, bassist of the Dropkick Murphys, Matt Kelly, drummer for the Dropkick Murphys, Rick Barton, guitarist of the Dropkick Murphys, Will Graham, Joe the Roadie
 - **Bots:** `clubchaos`
 
@@ -1099,7 +1099,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 44
 - **Getting there:** enter, 3e, 5s, sideways
 - **Getting back:** d, out2, w
-- **Note:** Go up the ramp to the monorail station and board when a monorail pulls in. The monorail loops from the station to the Magic Kingdom, then Epcot, then back to the station (rides in rides.tin). At the Magic Kingdom ticket counter, deposit 100 coins in slot for a ticket, which you need to pass the turnstile. Tourists, pirates, a swedish chef, a german baker, a swiss skier, Goofy, Mickey and Minnie Mouse wander the park. In the haunted mansion a ghoul attacks in the picture gallery, then the wall opens to the banquet hall, where pull rope drops you back in Fantasyland.
+- **Note:** THIEF: Goofy, in Fantasyland. He tries to pick your pocket. Go up the ramp to the monorail station and board when a monorail pulls in. The monorail loops from the station to the Magic Kingdom, then Epcot, then back to the station (rides in rides.tin). At the Magic Kingdom ticket counter, deposit 100 coins in slot for a ticket, which you need to pass the turnstile. Tourists, pirates, a swedish chef, a german baker, a swiss skier, Goofy, Mickey and Minnie Mouse wander the park. In the haunted mansion a ghoul attacks in the picture gallery, then the wall opens to the banquet hall, where pull rope drops you back in Fantasyland.
 - **Bot mobs:** tourist, pirate, german baker, swedish chef, swiss skier, Goofy, Mickey Mouse, Minnie Mouse, english beefeater, norwegian farmer, french dancer, ghoul, eating ghost, dancing ghost, sad ghost, crying ghost, happy ghost
 - **Bots:** `disneyworld`
 
@@ -1154,7 +1154,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 15
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, n, wear ring
 - **Getting back:** ride dragon, s, se, 4w, n, e, n, 2e, 2w, 3e, vortex
-- **Note:** Also called Dragonlance Chronicles (its board). THIEF: Tasslehoff Burfoot wanders Main Street and robs you just for being in his room, no fight needed. His steal takes the keep off almost everything you carry, so the next corpse action can bag or pocket your own things and even put bags inside bags. His corpse gives back what he took. No bot on purpose, do not walk past him, port out instead of walking back. Flint Fireforge's house east of Main Street has three aggressive rats.
+- **Note:** THIEF: Tasslehoff Burfoot wanders Main Street and robs you just for being in his room, no fight needed. Also called Dragonlance Chronicles (its board). His steal takes the keep off almost everything you carry, so the next corpse action can bag or pocket your own things and even put bags inside bags. His corpse gives back what he took. No bot on purpose, do not walk past him, port out instead of walking back. Flint Fireforge's house east of Main Street has three aggressive rats.
 
 <a id="dundeepoachers"></a>
 ### Dundee Poachers
@@ -1721,7 +1721,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 7
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, sit
 - **Getting back:** leave, se, 4w, n, e, n, 2e, 2w, 3e, vortex
-- **Note:** Moonwick Lightfinger the kender picks your purse and takes things you carry, even kept bags. It all comes back on his corpse.
+- **Note:** THIEF: Moonwick Lightfinger the kender. Moonwick Lightfinger the kender picks your purse and takes things you carry, even kept bags. It all comes back on his corpse.
 
 <a id="innerspace"></a>
 ### Innerspace
@@ -1815,7 +1815,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 30
 - **Getting there:** enter. Find A strange boy wandering around Chaos, trace symbol
 - **Getting back:** left, right, 4forward, left, forward, right, forward, buy dose of reality (when you leave Kyoto, it drops you off at wherever the boy wandered to)
-- **Note:** Moves in Kyoto are relative to the way you face (forward, back, left, right). The map turns them into compass moves with .ky, and the go and bot paths use it, so walk with go or the map, not by hand. The house is opened only for the Miyu quest (search houses). The way out is buying a dose of reality on the platform for 1000 coins. The small beautiful child in the temple is Miyu. Attacking her makes you unkeep and drop everything, she picks it all up, and it only comes back from her corpse. The bot and map walks stay out of the temple.
+- **Note:** THIEF: Miyu, the small beautiful child in the temple. Attack her and you unkeep and drop everything. Moves in Kyoto are relative to the way you face (forward, back, left, right). The map turns them into compass moves with .ky, and the go and bot paths use it, so walk with go or the map, not by hand. The house is opened only for the Miyu quest (search houses). The way out is buying a dose of reality on the platform for 1000 coins. The small beautiful child in the temple is Miyu. Attacking her makes you unkeep and drop everything, she picks it all up, and it only comes back from her corpse. The bot and map walks stay out of the temple.
 - **Bot mobs:** frightened cop, huge walking suit of armour
 - **Bots:** `kyoto`
 
@@ -2549,7 +2549,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 16
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, w, n
 - **Getting back:** out, e, n, 3w, s, 2w, 2n, 3w, vortex
-- **Note:** Warning: enemies in this area will steal items from your inventory. Increasing your Streetsmarts mskill can help you keep an eye on such things! It is Admiral Rogers: the moment you attack him he takes the keeps off what you carry and makes you drop things. The cadets, Sergeant Stark and the captains don't steal.
+- **Note:** THIEF: Admiral Rogers. He robs you the moment you attack him, takes the keeps off and makes you drop things. Warning: enemies in this area will steal items from your inventory. Increasing your Streetsmarts mskill can help you keep an eye on such things! It is Admiral Rogers: the moment you attack him he takes the keeps off what you carry and makes you drop things. The cadets, Sergeant Stark and the captains don't steal.
 - **Bot mobs:** Cadet Daniels, Cadet Tolzmann, Cadet Smith, Cadet Piccolo, Cadet Jones, Cadet Godfrey, Sergeant Stark, Captain Pope, Captain Meyer, Captain Truebenbach, Admiral Rogers
 - **Bots:** `rotc`
 
@@ -3972,7 +3972,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 88
 - **Getting there:** portal, 7w, 3n, 2e, enter
 - **Getting back:** leave, 2w, 3s, 7e, portal
-- **Note:** Precious Stone quest: get bread (in the kitchen oven), enter maze from the western gardens and get flower in the maze room with the purple flowers on the bushes, then give bread to Padrin in the maze center (search at the dead end south of it), who tells you the Key Scroll words. Give flower to Miranda in the cellar (the study's flick switch opens the stairs), who tells you to hum to reach through the ward. Get scroll in the long hallway (the blank scroll high on the west wall), then enter painting at the top of the stairs, which only works with the scroll. On the misty path the Death Beast (sw, sw, e, se) sometimes drops the Precious Stone. Askar's say help asks for the head of a powerful creature (cut head on a corpse, get head, give head to askar), and only gives these same hints. Padrin is a thief: when you walk in he unkeeps everything you can drop, without a message, and steals some of it, and his corpse gives it back. Say help to an NPC to hear what they want. Kilanor wanders between the chambers. A small temple off the maze has temple guards and Kilmyarar the elven priest
+- **Note:** THIEF: Padrin, in the maze center. He takes the keeps off everything and steals when you walk in. Precious Stone quest: get bread (in the kitchen oven), enter maze from the western gardens and get flower in the maze room with the purple flowers on the bushes, then give bread to Padrin in the maze center (search at the dead end south of it), who tells you the Key Scroll words. Give flower to Miranda in the cellar (the study's flick switch opens the stairs), who tells you to hum to reach through the ward. Get scroll in the long hallway (the blank scroll high on the west wall), then enter painting at the top of the stairs, which only works with the scroll. On the misty path the Death Beast (sw, sw, e, se) sometimes drops the Precious Stone. Askar's say help asks for the head of a powerful creature (cut head on a corpse, get head, give head to askar), and only gives these same hints. Padrin is a thief: when you walk in he unkeeps everything you can drop, without a message, and steals some of it, and his corpse gives it back. Say help to an NPC to hear what they want. Kilanor wanders between the chambers. A small temple off the maze has temple guards and Kilmyarar the elven priest
 - **Bot mobs:** manor guard, butler, cook, dirty gardener, small sparrow, Kylithia, Kilanor, Askar, the barbarian priest, Death Beast
 - **Bots:** `askarsmanor`
 
@@ -4309,7 +4309,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 8
 - **Getting there:** portal, 12n, leave, 8n, 4w, look at trees, enter tree
 - **Getting back:** leave, 2n, 6w, portal
-- **Note:** A small cave under a hollow tree, spiralling down to a room of petty treasure. Raszuk the Changeling hides as part of his hoard and never shows in the room, but get all makes him speak up and kill raszuk finds him. He drops a spear and a Bronze Codpiece. The bot stops in the hoard room and attacks him by name
+- **Note:** A small cave under a hollow tree, spiralling down to a room of petty treasure. Raszuk the Changeling stands in the room or hides as part of his hoard, and get all makes him speak up when he hides. He drops a spear and a Bronze Codpiece. The bot stops in the hoard room, does get all in case he is hiding and attacks him by name
 - **Bot mobs:** Raszuk the Changeling
 - **Bots:** `cavehideout`
 
@@ -4364,7 +4364,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 29
 - **Getting there:** portal, 12n, leave, 10n, 10w, nw, ne, 2w
 - **Getting back:** 2e, sw, se, portal
-- **Note:** The brigands are robbers. Standing in a room with a Brigand Party or a Brigand Scout, it unkeeps everything you can drop, without a message, and steals some of it, again and again while you stay. Killing it gives back what it took, unkept, so keep it again before you bag or sell anything. The Scouts drop longbows and quivers of arrows.
+- **Note:** THIEF: every Brigand Party and Brigand Scout. They take the keeps off everything and steal, without a message. The brigands are robbers. Standing in a room with a Brigand Party or a Brigand Scout, it unkeeps everything you can drop, without a message, and steals some of it, again and again while you stay. Killing it gives back what it took, unkept, so keep it again before you bag or sell anything. The Scouts drop longbows and quivers of arrows.
 - **Bot mobs:** Brigand Scout, Brigand Party, A Summoned Brigand
 - **Bots:** `chapel`
 
@@ -5336,7 +5336,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 12
 - **Getting there:** portal, 12n, leave, 10n, 9e, enter
 - **Getting back:** leave, 19w, portal
-- **Note:** The hole at the end of the caves drops you down a long shaft, and climb brings you back up after many tries. At the bottom, southeast is the Gargoyle Lair and southwest is the tomb of Pyron. Northwest, then in, are the layers of the Nine Hells, and pit goes one layer down. Dispater waits in Dis and Mammon in Minauros, and both attack on sight. A rockslide bars the way below Minauros. Careful with Pyron: he steals your gear and destroys it.
+- **Note:** THIEF: Pyron, in his tomb. He steals your gear and destroys it. The hole at the end of the caves drops you down a long shaft, and climb brings you back up after many tries. At the bottom, southeast is the Gargoyle Lair and southwest is the tomb of Pyron. Northwest, then in, are the layers of the Nine Hells, and pit goes one layer down. Dispater waits in Dis and Mammon in Minauros, and both attack on sight. A rockslide bars the way below Minauros. Careful with Pyron: he steals your gear and destroys it.
 - **Bot mobs:** Dispater (Arch-devil), Mammon (Arch-devil)
 - **Bots:** `helltensor`
 
@@ -5485,7 +5485,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 30
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay ao
 - **Getting back:** board ferry, w, 8n, 7e, portal
-- **Note:** A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence. THIEF: Sqeek, in the hut in the jungle south of the path (a room in from the docks), strips your keeps and steals from your inventory about a second after you walk in. Stay out of his room, the bot and the speedruns do. He respawns in about 10 seconds and his corpse gives most of it back. Ubel, Zaubernuss and Widerlich each bar a way until they are dead. A hidden pit (search grass) holds Luerk, and the rock ledge with Aasgeier needs flying.
+- **Note:** THIEF: Sqeek, in the hut in the jungle south of the path (a room in from the docks), strips your keeps and steals from your inventory about a second after you walk in. A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence. Stay out of his room, the bot and the speedruns do. He respawns in about 10 seconds and his corpse gives most of it back. Ubel, Zaubernuss and Widerlich each bar a way until they are dead. A hidden pit (search grass) holds Luerk, and the rock ledge with Aasgeier needs flying.
 - **Bot mobs:** Mollig, Faelst, Zaubernuss, Spuue, Maelicious, Gibbergeist, Phester, Luerk, Aasgeier, Widerlich, Ubel, Gesundheit, Krug
 - **Bots:** `isleofao`
 
@@ -5659,7 +5659,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 8
 - **Getting there:** portal, 15e, leave, 17e, 2n, e, s, (swim)
 - **Getting back:** (swim), 4n, 7w, portal
-- **Note:** From the dock swim to the beach. The silver mirror in the primitive hut is a gateway: enter mirror takes you to the dirt path at the start of Attrition, and s from there goes back out through the mirror you came in by, so the map (which goes into Attrition through the Dark Cavern mirror) leaves this one out. The bot walks every room and kills the starfish, the tomcat and the shipwrecked sailor
+- **Note:** From the dock swim to the beach. The silver mirror in the primitive hut is a gateway: enter mirror takes you to the dirt path at the start of Attrition, and s from there goes back out through the mirror you came in by, so the map (which goes into Attrition through the Dark Cavern mirror) leaves this one out. The bot walks every room and kills the starfish, the tomcat, the shipwrecked sailor, the bear cub and the squirrel
 - **Bot mobs:** A spiny starfish, A large tomcat, A shipwrecked sailor
 - **Bots:** `kelon`
 
@@ -6202,7 +6202,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 45
 - **Getting there:** portal, 12n, leave, 10n, 10w, nw, w
 - **Getting back:** e, se, portal
-- **Note:** An area full of orcs that hate dwarves. They certainly suspect you've been sent by the dwarves as well. They roam, they steal from your inventory, and some will attack you on sight! A full bot run (25 kills) saw no theft. If one does rob you, what it took comes back on its corpse.
+- **Note:** THIEF: the orcs here can steal from your inventory. An area full of orcs that hate dwarves. They certainly suspect you've been sent by the dwarves as well. They roam, they steal from your inventory, and some will attack you on sight! A full bot run (25 kills) saw no theft. If one does rob you, what it took comes back on its corpse.
 - **Bot mobs:** Orc
 - **Bots:** `orc-village`
 
@@ -6353,7 +6353,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 135
 - **Getting there:** portal, 12n, leave, n, 9ne, enter, n, nw, n, ne, n, d, sw
 - **Getting back:** ne, climb ...continue to climb (a lot) s, sw, s, se, s, leave, 19w, portal
-- **Note:** Hidden within Tensor's Hell, you'll find Pyron, a fire lich that is determined to have you fail at solving his puzzles. Careful: Pyron steals your gear and destroys it, and dying in his puzzle rooms can cost you what you wear, so only take things you can lose.
+- **Note:** THIEF: Pyron. He steals your gear and destroys it. Hidden within Tensor's Hell, you'll find Pyron, a fire lich that is determined to have you fail at solving his puzzles. Careful: Pyron steals your gear and destroys it, and dying in his puzzle rooms can cost you what you wear, so only take things you can lose.
 
 <a id="rabbitfields"></a>
 ### Rabbit Fields
@@ -6717,7 +6717,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 32
 - **Getting there:** portal, 7w, 8s, e, charter serinth
 - **Getting back:** board ferry, w, 8n, 7e, portal
-- **Note:** +serinth fights every mob, Sopem, the vortex tower and both isles too. Sopem (go sopem1): sleep on the altar, push spike when you wake, and the floor drops you into the Foul smelling room. Hurinteon's door needs the silver key from the loose board a floor below (search boards). Relax on the Road of Raric for the vortex tower, its aerial servant guards the treasure room. The time travelers at the Port of Porih go to Devil's Isle (an energy field bounces you off the elven tower now and then) and Dragon Isle (seven dragon mothers, faerie dragons and the Stone Giant valley). Rubble on Desaren's stairs can drop you back down.
+- **Note:** THIEF: Durantalist, on Devil's Isle. He steals coins, bags and kept items every round. +serinth fights every mob, Sopem, the vortex tower and both isles too. Sopem (go sopem1): sleep on the altar, push spike when you wake, and the floor drops you into the Foul smelling room. Hurinteon's door needs the silver key from the loose board a floor below (search boards). Relax on the Road of Raric for the vortex tower, its aerial servant guards the treasure room. The time travelers at the Port of Porih go to Devil's Isle (an energy field bounces you off the elven tower now and then) and Dragon Isle (seven dragon mothers, faerie dragons and the Stone Giant valley). Rubble on Desaren's stairs can drop you back down.
 - **Bot mobs:** The Stone Giant Chief, Skeletal Warrior Lord, Durantalist, Hurinteon, Tanary Treeheart, Syrena, Salinsha Maduric, Poritha Zican, Sholitia Nothorin, Satarus, Brytex, Gruntt, Sopem, An ogre guard, A very large Ogre, Royal Minotaur Guard, Minotaur Guard, Minotaur Citizen, Lizardman guard, Lizardman Warrior, Lizardman shaman, Common lizardman, Citizen of Keyloncia, Castle guard, Gate guard, A hill giant guard, A hill giant, Giant, Villager ghost, Villager, Young mage of the, Umber Hulk, Mind Flayer, Black dragon, A huge bugbear, Ebony werewolf, A wolf, A kobold, Forest goblin, An orc, Swamp troll, Swamp thing, Forest walker, Electrapede, Gonlom worm, Collioke Mosquito Trap, A whip vine, Torician beetle, Brownleaf gnome, Bogon lizard, Sedge viper, Red tetrihopper, Green tetrihopper, Yellow tetrihopper, Red-bellied sapsucker, Mouse deer, Mist snail, Eldainian meadow butterfly, Howler monkey, Griffon vulture, Toucan, Puma, Cow, Herder, Farmer, Hermit, Light keeper, Gray Ranger, A wealthy merchant, Skeletal Warrior, Small black bat, Tyler, Aerial servant, Young cleric of, A common elf, An elven guard, Elven scout, Elven sage, Savage Warrior, An ogre, A large gator, A fighter, Bron, the Blacksmith, Ardis, the Ranger, Sxithia, the Mother, Chlorritia, the Mother, Byrontiqua, the Mother, Euryla, the Mother, Sha'anikaar, the Mother, Sslyra, the Mother, Tyhhra, the Mother, Saoirse, the Shadow, Cherstil, the Green Faerie, Piristin, the Black Faerie, Spiri, the Blue Faerie, Zzylia, the Violet Faerie, Baby black dragon, Baby blue dragon, Baby red dragon, Baby sand dragon, Baby white dragon, Baby green dragon, Baby cave dragon, Small black dragon, Small blue dragon, Small red dragon, Small sand dragon, Small white dragon, Small green dragon, Small cave dragon, Large black dragon, Large blue dragon, Large red dragon, Large sand dragon, Large white dragon, Large green dragon, Large cave dragon
 - **Bots:** `serinth`
 
@@ -6733,7 +6733,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 651
 - **Getting there:** portal, 7w, 8s, e, charter serinth, enter tear
 - **Getting back:** enter tear, board ferry, w, 8n, 7e, portal
-- **Note:** The Lucanus set: 11 pieces from 10 bosses (luc, +lucanus). +serinth2 fights every mob. Sopem (go sopem): sleep on the altar, push spike when you wake, and the floor drops you into the Foul smelling room. Skeletal warriors keep you in their rooms until they are dead. Hurinteon's door (huri2) needs the silver key from the loose board a floor below (search boards). Byrontic throws you across Dragon Isle. Durantalist and the Sunset Pygmy rob you, and it all comes back on their corpses. The Sunset Pygmy wanders the Toric forest, swamp and the plains around it and never attacks, it only robs you once you fight it, so the bots leave it alone and walking past it is safe. The aerial servant blocks the way into the tower's treasure room.
+- **Note:** THIEF: Durantalist and the Sunset Pygmy. Durantalist steals coins, bags and kept items every round, the Pygmy robs you once you fight it. The Lucanus set: 11 pieces from 10 bosses (luc, +lucanus). +serinth2 fights every mob. Sopem (go sopem): sleep on the altar, push spike when you wake, and the floor drops you into the Foul smelling room. Skeletal warriors keep you in their rooms until they are dead. Hurinteon's door (huri2) needs the silver key from the loose board a floor below (search boards). Byrontic throws you across Dragon Isle. Durantalist and the Sunset Pygmy rob you, and it all comes back on their corpses. The Sunset Pygmy wanders the Toric forest, swamp and the plains around it and never attacks, it only robs you once you fight it, so the bots leave it alone and walking past it is safe. The aerial servant blocks the way into the tower's treasure room.
 - **Bot mobs:** Castle guard, Gate guard, Citizen of Keyloncia, Syrena the Queen of the Knights, Salinsha Maduric, Champion of the Mirage, Minotaur Guard, Minotaur Citizen, Royal Minotaur Guard, Umber Hulk, Mind Flayer, Skeletal Warrior Lord, Salinsha Maduric, Syrena the Queen, Satarus, Tanary Treeheart, Durantalist, Byrontic, Poritha, Dorthinick, Brytex the hill giant king, Hurinteon the Grand Master Mage, Sabrena the Mystic Mage, Sholitia Nothorin, Hermit, Aerial servant, Gruntt the Ogre guard, A blacksmith, A black dragon, A common elf, A fighter, A hill giant guard, A hill giant, A huge bugbear, A kobold, A large gator, A ranger, A small green dragon, A stone giant boss, A stone giant, A very large Ogre, A wolf, An elven guard, An ogre guard, An ogre, An orc, Baby blue dragon, Black dragon, Bogon lizard, Brown tetrihopper, Brownleaf gnome, Cave dragon, Collioke Mosquito Trap, Common lizardman, Cow, Crop spider, Ebony werewolf, Eldainian meadow butterfly, Electrapede, Elven sage, Elven scout, Farmer, Fog rat, Forest goblin, Forest walker, Giant, Gonlom worm, Gore leech, Green tetrihopper, Herder, Howler monkey, Large green dragon, Light keeper, Lizardman guard, Lizardman shaman, Lizardman Warrior, Lomite, Mist snail, Mouse deer, Puma, Red tetrihopper, Red-bellied sapsucker, Savage warrior, Sedge viper, Skeletal Warrior, Small black bat, Small blue dragon, Surus, Swamp troll, Torician beetle, Villager ghost, Villager, Yellow tetrihopper, Young cleric of, Young mage of the
 - **Bots:** `serinth-castle`, `serinth-castle-easy`, `serinth-wex`, `serinth2`, `lucanus`
 
@@ -7182,7 +7182,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 252
 - **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, 3e, 2se, 5s, 2sw
 - **Getting back:** out, 2e, 9n, 11w, enter, 15w, portal
-- **Note:** Bots: drowkingdom walks the Underdark, the temple, the barracks and the school, drowmaze walks the maze, the palace and the cavern. Kill what stands above a stairs in the maze before going down, or you land in Hell. A Sneaky Thief in a dead end of maze level 1 steals from your bags. The Angry Drow Mob at the east end of the Underdark can't be hurt. In the Evil Chambers, move altar opens a passage to the Hall of Heroes, too narrow with a lot in your bags. The trap door under the Dark Throne (search throne, open door) opens only once Vasyrach is dead, and the corridor below needs the word the voices mumble in the dusty corner of the cavern (Vole the Hateful quest). The dwarf in the Dark Cell is behind a door that open door picks. A trap door can open in the secret passage south of the Underdark.
+- **Note:** THIEF: the Sneaky Thief, in a dead end of maze level 1. He steals from your bags. Bots: drowkingdom walks the Underdark, the temple, the barracks and the school, drowmaze walks the maze, the palace and the cavern. Kill what stands above a stairs in the maze before going down, or you land in Hell. A Sneaky Thief in a dead end of maze level 1 steals from your bags. The Angry Drow Mob at the east end of the Underdark can't be hurt. In the Evil Chambers, move altar opens a passage to the Hall of Heroes, too narrow with a lot in your bags. The trap door under the Dark Throne (search throne, open door) opens only once Vasyrach is dead, and the corridor below needs the word the voices mumble in the dusty corner of the cavern (Vole the Hateful quest). The dwarf in the Dark Cell is behind a door that open door picks. A trap door can open in the secret passage south of the Underdark.
 - **Bot mobs:** Altar Guard, Drow High Priestess, High Priestess Guardian, Drow Temple Priestess, Drow Temple Guard, Guard Captain, Elite Drow warrior, Drow warrior, Drider Guard, Hell Hound, Drow Teacher, The Drow Bartender, Raving Drow, Young Drow, Drow Child, Drow Infant, Strong Drow Warrior, Drow Soldier, Drow Prison Guard, Small Black Dragon, Whip Snake, Flailing Beast, Drow Palace Guard, Arriana, Drow Princess, Sneaky Thief, Small Blue Dragon, Umber Hulk, Brave Elven Warrior, Bashnadderei, Jibbering Slime, An unconscious dwarf, Vasyrach, Demon Spider, Sword Spider, Bandriggan Predator Demon, Shook Shirek, Armored Demon, Demon Guard, Oranin Kerar, Drow Princess, Urys, Drow Princess, Drow Cleric, Drow Magistrate, Small White Dragon, Large Beholder, Big Ugly, Fire Elemental, Eleari, Drow Princess, Armed Demon, Gor Shirek, Two-Headed Troll, Branatharus, The Death Demon, Ghost of a Titan
 - **Bots:** `drowkingdom`, `drowmaze`
 
@@ -7762,7 +7762,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Stat boost item
 - **Getting there:** portal (bam, you're there)
 - **Getting back:** portal
-- **Note:** Citizens, sailors, beggars and other people walk the streets, and so do patrols of city guards with a sergeant. A patrol walks on when one of them is killed, and the guards pick up corpses. Killing city guards and citizens costs Wayhaven Consortium reputation and gains some with Thieves Alliance and Brotherhood of the Blade. Kildar Dask walks the streets too, shown as Green clad elf. He steals things you carry but don't wear, throws them into the next room and takes the keep marks off your items, so leave as soon as he shows up. The wayhaven bot walks every street, kills everyone on it but Kildar, it walks on from him. The south end of Seaside Promenade is closed off by the taxmen. An electric barrier at both ends of it (east from the south end of Cliff Walk, south from the north end of the promenade) does about 17,000 damage and throws you back
+- **Note:** THIEF: Kildar Dask, shown as Green clad elf. He steals what you carry but don't wear, kept items too, and throws it into the next room. Citizens, sailors, beggars and other people walk the streets, and so do patrols of city guards with a sergeant. A patrol walks on when one of them is killed, and the guards pick up corpses. Killing city guards and citizens costs Wayhaven Consortium reputation and gains some with Thieves Alliance and Brotherhood of the Blade. Kildar Dask walks the streets too, shown as Green clad elf. He steals things you carry but don't wear, throws them into the next room and takes the keep marks off your items, so leave as soon as he shows up. The wayhaven bot walks every street, kills everyone on it but Kildar, it walks on from him. The south end of Seaside Promenade is closed off by the taxmen. An electric barrier at both ends of it (east from the south end of Cliff Walk, south from the north end of the promenade) does about 17,000 damage and throws you back
 - **Bot mobs:** Wayhaven City Guard Sergeant, Wayhaven City Guard, A local citizen, Citizen, A bridge guard, A beggar, A Sailor, A Whore, A Drunk, A Hustler, A Farmer, A Thief, Bandit, A Repoogre, A Taxpayer, A Taxman, A Servant, A Pimp, A Fisherogre, A Rube, A Gambler, Kujab the bartering dwarf, A Student, A Scholar, A Priest, Merchant, Human Traveller, Elf Traveller
 - **Bots:** `wayhaven`
 
@@ -8567,7 +8567,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 137
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter
 - **Getting back:** s, 2w, 12s, 13w, 9s, u, 4s, d, out
-- **Note:** A bullet train runs between the Detroit Metro Express Annex and MARTA Northwest in Atlanta (board train, exit at the stop). Another one stops at the Subway Terminal from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so). E.D. 260 roams the streets and attacks on its own: it aims at you, says you have ten seconds to drop your weapon, then forces a drop: nothing leaves your hands, but every item you keep is unkept without a word, bags included, so the next bag or shop run takes them. 3kdb tries to kill it the moment it aims or warns, but it can still strip you two seconds after a warning, so stay out. The manholes have no exits, going up drops you on a random street through the sewer current. Teasel runs the shop in Detroit Merckentile and Trade. A Taser (legendary, binds on pickup) lies on a table at the end of the sewer. There is no bot for Detroit, since E.D. 260 can reach every street.
+- **Note:** THIEF: E.D. 260, on the streets. It takes the keeps off what you carry, so your own items can get bagged or sold. A bullet train runs between the Detroit Metro Express Annex and MARTA Northwest in Atlanta (board train, exit at the stop). Another one stops at the Subway Terminal from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so). E.D. 260 roams the streets and attacks on its own: it aims at you, says you have ten seconds to drop your weapon, then forces a drop: nothing leaves your hands, but every item you keep is unkept without a word, bags included, so the next bag or shop run takes them. 3kdb tries to kill it the moment it aims or warns, but it can still strip you two seconds after a warning, so stay out. The manholes have no exits, going up drops you on a random street through the sewer current. Teasel runs the shop in Detroit Merckentile and Trade. A Taser (legendary, binds on pickup) lies on a table at the end of the sewer. There is no bot for Detroit, since E.D. 260 can reach every street.
 
 <a id="drexlernanolabs"></a>
 ### Drexler Nanolabs
@@ -8673,7 +8673,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 10
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter, 10e, 13ne, 4n, w
 - **Getting back:** e, 13sw, 10w, s, 2w, 12s, 13w, 9s, u, 4s, d, out
-- **Note:** Search the foyer desk to find a button under it. press button opens a door in the wall behind the desk for a moment, so press button and w go together, into the Security Monitor Room. Its 9 monitors (examine monitor 1 to 9) show the rooms of the office. Owen, the wiry man in the Hiring office (w, 3n, w), gives a practice gun with say hire, then look at target and fire gun at the section that is green. Not tried yet, Owen was dead. The bot walks every room and kills the staff but leaves Owen alone
+- **Note:** Search the foyer desk to find a button under it. press button opens a door in the wall behind the desk for a moment, so press button and w go together, into the Security Monitor Room. Its 9 monitors (examine monitor 1 to 9) show the rooms of the office. Owen, the wiry man in the Hiring office (w, 3n, w), gives a practice gun with say hire, then look at target and fire gun at the section that is green. Not tried yet, Owen was dead. The bot walks every room and kills all the staff, Owen too, so ask him for the gun before starting it
 - **Bot mobs:** A pleasant looking secretary, A dapper-looking man, A wiry man with a moustache, An architect, hard at work, A tall, bulky man
 - **Bots:** `robotics`
 
@@ -8742,7 +8742,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 87
 - **Getting there:** enter, u, 3e, d, e, path, 6n, e, 13n, d
 - **Getting back:** climb ladder, w, 19s, path, w, u, 3w, d, out
-- **Note:** The back half, a maze of forgotten sewers, is past debris east of the tunnels: dig debris needs a shovel (the gravedigger's shovel lies in the Abbey clearing, the Darkmoore graveyard caretaker carries a new shovel), then squeeze through, and squeeze through again to come back. In the dead end south of the entrance, search wall opens the hidden room of a survivor. The Queen of the Blobs roams. The forgottensewers bot starts and ends at the entrance and needs a shovel carried.
+- **Note:** The back half, a maze of forgotten sewers, is past debris east of the tunnels: dig debris needs a shovel (an old one lies on the ground in the southwestern corner of the tunnels), then squeeze through, and squeeze through again to come back. In the dead end south of the entrance, search wall opens the hidden room of a survivor. The Queen of the Blobs roams. Enormous blobs in the maze bar the way until they are dead. The forgottensewers bot starts and ends at the entrance and picks that shovel up on its way.
 - **Bot mobs:** A Giant Radioactive Blob, A Radioactive Blob, Queen of the Blobs, A scared survivor, A crazy scientist, A Crazy, A mad man, A mean punk
 - **Bots:** `forgottensewers`
 
@@ -9019,7 +9019,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 46
 - **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, n, 3w, 5n, w, 12n, ne
 - **Getting back:** sw, 9e, 17s, u, 4s, d, out
-- **Note:** The enemies in this area roam, even while you're fighting them (which can make combat a bit tricky), and they also may steal your items. In Zed's room, you can find: Cleaning List: J. Binter. Fred Melamud. Eddie Vogle. The rest looks unintelligible. Information missing or incorrect for this area?
+- **Note:** THIEF: the gangs. They can steal your items and take the keeps off everything you carry. The enemies in this area roam, even while you're fighting them (which can make combat a bit tricky), and they also may steal your items. In Zed's room, you can find: Cleaning List: J. Binter. Fred Melamud. Eddie Vogle. The rest looks unintelligible. Information missing or incorrect for this area?
 - **Bot mobs:** Sung, Lee, Gangmember, Dog
 - **Bots:** `lostcity`
 
@@ -9096,7 +9096,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 633
 - **Getting there:** enter, u, 2w ...wait for train enter ...wait leave
 - **Getting back:** 2e, d, out. From Science via Midway: enter, 2u, board shuttle ...wait exit, w, 3sw, s, board shuttle ...wait exit, 2n, enter train ...wait leave. Return to Science via Midway: n, enter train ...wait leave, 2e, d, out
-- **Note:** The bullet train from the Houston station is a ride, go megatokyo boards it. The Shintaro ultravator answers say lobby, say city hall and say mayfair. The docks gate opens with the green button in the guard shack (the white one is a light). The Yakuza Mansion door needs a security key, found now and then under the drawers in the Judge's Chambers (x drawers). The bot keeps one and goes in, or skips the mansion without it. A Begging Boy steals coins. Ninjas ambush in the Samurai Road alley. Not in the bot: the Genom tower (needs the Boomer Crisis quest), the Yakuza upstairs (gear scanner), the rocket alley and the fumigated City Hall hallway. The Mega-Tokyo marble was not found yet. go goro walks to Goro
+- **Note:** THIEF: the Begging Boy. He steals coins. The bullet train from the Houston station is a ride, go megatokyo boards it. The Shintaro ultravator answers say lobby, say city hall and say mayfair. The docks gate opens with the green button in the guard shack (the white one is a light). The Yakuza Mansion door needs a security key, found now and then under the drawers in the Judge's Chambers (x drawers). The bot keeps one and goes in, or skips the mansion without it. A Begging Boy steals coins. Ninjas ambush in the Samurai Road alley. Not in the bot: the Genom tower (needs the Boomer Crisis quest), the Yakuza upstairs (gear scanner), the rocket alley and the fumigated City Hall hallway. The Mega-Tokyo marble was not found yet. go goro walks to Goro
 - **Bot mobs:** Ninja Guard, Mega-Tokyo Police Officer, Mega-Tokyo Police, Kamikaze Cyclist, Old woman, Kazuya Inoue, Shin Yanagisawa, Masakazu Hattori, firewoman, fireman, Dockworker, Nissa Nguyan, Hisashi Yonamine, Isamu Gejima, CallistoGabrielle Mayfair, Kozo Kobayakawa, Chyna Syndrome, Mina Tanaka, Manabu Kurita, Eiji Akashi, Jonathan Mayfair, Harold Maynard, Jane O'Plane, AnnaMalai Mayfair, Emily Nimac, Cheri Sodypop, Courtney Mayfair, Zozma Colundorf, Johnboy Coonpecker, Bambi Nubrier, Clair daCosta, Chop Suey, Hardy Fowler, Mary-Ellen Mayfair, Marlene McGee, Cheryl Wrangthrope, Yokohimiro VH-5150 replicator, Yutaka Ohashi, Aneko Hana, Judi Ohno, Yuka Ochi, Mika Imoto, Tomoko Taniguchi, Norio Ochi, Yoshiko Scientist, Jennifer Qi, Yoshiko packer girl, Yoshiko Security Guard, Yoshiko glove technician, Yoshiko boot technician, Yoshiko sonic blaster engineer, Yoshiko helmet collector, Yoshiko gasmask maker, Yoshiko hand assembler, Yoshiko eyeball fetcher, Chie Shimoda, Boomer assembly technician, Welcome Boomer, Boomer receptionist, Boomer travel clerk, Boomer mailclerk, Boomer word processor, Boomer assistant, Boomer housekeeper, Fire Boomer, Cleaning Boomer, Cooking Boomer, Dockside Boomer, Boomer Maitre D', Boomer Busboy, Boomer Chef, Boomer Karaoke Waitress, Boomer Waitress, Yakuza Chef Boomer, Boomer Maid, Malfunctioning Boomer, Military Boomer, Dock Worker Boomer
 - **Bots:** `megatokyo`
 
@@ -9271,7 +9271,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 10
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 3se, enter. Return to Pinnacle (Chaos): out, 3n, enter
-- **Note:** A small, but decent area, offering several mobs of good alignment. Officer Mitten is weirdly waiting for a chopper on the roof though, and talking about clowns. Officer Jones on the second floor drops a large iron key that unlocks the jail cell south of him. Stay out of the cell: the Subway Pickpocket in it takes the keep off your items, bags included, the moment you walk in, and anything that bags loot then puts them (and your bags) away inside each other. The bot nypd walks every other room and kills the officers.
+- **Note:** THIEF: the Subway Pickpocket, in the locked jail cell. He takes the keeps off your items the moment you walk in. A small, but decent area, offering several mobs of good alignment. Officer Mitten is weirdly waiting for a chopper on the roof though, and talking about clowns. Officer Jones on the second floor drops a large iron key that unlocks the jail cell south of him. Stay out of the cell: the Subway Pickpocket in it takes the keep off your items, bags included, the moment you walk in, and anything that bags loot then puts them (and your bags) away inside each other. The bot nypd walks every other room and kills the officers.
 - **Bot mobs:** Officer Richards, Officer Baker, Officer Swope, Officer Jones, Officer Allen, Captain Starsky, Officer Brown, Officer Mitten
 - **Bots:** `nypd`
 
@@ -9484,7 +9484,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d
 - **Getting back:** u, 4s, d, out
-- **Note:** This is the overland area of Science. Information missing or incorrect for this area? Complete the Area Feedback form.
+- **Note:** THIEF: the Arms Merchant wanders the plains and hills. Something was stolen once while walking past him. This is the overland area of Science. Information missing or incorrect for this area? Complete the Area Feedback form.
 
 <a id="sectionz"></a>
 ### Section Z

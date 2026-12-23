@@ -16,8 +16,8 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 55 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A man from the corporation of N.S.S | 4,027 | ? | ? | 0 |  |
+| A man from the corporation of N.S.S | 3,983 to 4,027 | 55 | 55 | 0 |  |

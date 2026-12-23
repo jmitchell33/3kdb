@@ -15,8 +15,8 @@
 
 ## Counted kills
 
-One bot round gave 242 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 276 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Huge Mercenary Soldier | 2,883 | 242 | 242 | 0 |  |
+| A Huge Mercenary Soldier | 2,883 to 3,879 | 259 | 276 | 0 |  |

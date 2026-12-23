@@ -4,6 +4,7 @@
 
 - **Creator:** Mors
 - **Align:** Good - 9 (an arcade freak, bill haney, evanda the desk clerk, jeff the janitor, port the mighty bowler, redneck bowler, scott the desk clerk, snack bar lady, snack bar patron) Evil - 2 (shady character, slut) Neutral - 2 (chinese sweat shop worker, kathy lee gifford)
+- **Rewards:** Drops seen: Slave whip from Kathy Lee Gifford, A Terrible Towel from Evanda the Desk Clerk, Redneck Brew from Redneck Bowler, Bowling Ball from Port the MIGHTY Bowler, A cigarette from Shady character
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 11
 - **Getting there:** enter, 2n, u, pay 500, 2n
@@ -20,17 +21,17 @@ One bot round gave 3,245 coins (with 7/7 fleecing) and 9 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Kathy Lee Gifford | 3,356 | 295 | 295 | 0 | Slave whip |
-| Evanda the Desk Clerk | 1,966 | ? | ? | 0 | A Terrible Towel |
-| Scott the Desk Clerk | 1,662 | 55 | 55 | 0 |  |
+| Kathy Lee Gifford | 3,356 to 3,531 | 211 | 295 | 0 | Slave whip |
+| Evanda the Desk Clerk | 1,966 to 1,967 | 120 | 120 | 0 | A Terrible Towel |
+| Scott the Desk Clerk | 1,632 to 1,662 | 58 | 60 | 0 |  |
 | Snack Bar Lady | 361 to 734 | 120 | 120 | 0 |  |
-| Snack Bar Patron | 399 to 707 | 120 | 120 | 0 |  |
+| Snack Bar Patron | 372 to 708 | 120 | 120 | 0 |  |
+| Bill Haney | 405 to 430 | 242 | 242 | 0 |  |
 | Guy taking a crap | 416 | 120 | 120 | 0 |  |
-| Bill Haney | 405 | 242 | 242 | 0 |  |
-| An Arcade Freak | 308 to 401 | 60 | 60 | 0 |  |
-| Redneck Bowler | 389 to 391 | 120 | 120 | 0 | Redneck Brew |
-| Port the MIGHTY Bowler | 328 | 120 | 120 | 0 | Bowling Ball |
-| Jeff the Janitor | 259 | 67 | 67 | 0 |  |
-| Slut | 180 to 181 | 60 | 60 | 0 |  |
+| Redneck Bowler | 377 to 403 | 120 | 120 | 0 | Redneck Brew |
+| An Arcade Freak | 308 to 403 | 60 | 60 | 0 |  |
+| Port the MIGHTY Bowler | 309 to 328 | 120 | 120 | 0 | Bowling Ball |
+| Jeff the Janitor | 259 to 270 | 70 | 74 | 0 |  |
+| Slut | 119 to 181 | 60 | 60 | 0 |  |
 | Chinese Sweat Shop Worker | 149 to 163 | 2 | 2 | 0 |  |
 | Shady character | 149 to 156 | 480 | 480 | 0 | A cigarette |

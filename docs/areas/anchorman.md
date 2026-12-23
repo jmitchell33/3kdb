@@ -25,11 +25,11 @@ One bot round gave 30,465 coins (with 7/7 fleecing) and 1 item, and 1,000 bonus 
 |---|---|---|---|---|---|
 | Ron Burgundy | 3,375,521 | 3,060 | 3,060 | 105 |  |
 | Veronica Corningstone | 1,516,162 to 1,579,353 | 3,060 | 3,060 | 104 |  |
-| Brick Tamland | 1,348,801 to 1,355,329 | 3,060 | 3,060 | 104 |  |
-| Wes Mantooth | 1,303,185 to 1,353,361 | 4,485 | 5,985 | 104 |  |
-| Frank Vitchard | 1,315,651 to 1,349,045 | 3,060 | 3,060 | 104 |  |
-| Brian Fantana | 1,340,166 to 1,345,136 | 3,060 | 3,060 | 103 | Sex Panther by Odeon |
-| Champ Kind | 1,318,897 to 1,344,027 | 3,060 | 3,060 | 104 |  |
+| Champ Kind | 1,318,897 to 1,370,279 | 3,060 | 3,060 | 104 |  |
+| Ed Harken | 1,326,903 to 1,360,953 | 3,060 | 3,060 | 103 |  |
+| Brick Tamland | 1,335,768 to 1,355,329 | 3,060 | 3,060 | 104 | A totally badass trident (seriously badass) |
+| Wes Mantooth | 1,303,185 to 1,353,361 | 3,985 | 5,985 | 104 |  |
+| Frank Vitchard | 1,292,804 to 1,349,045 | 3,060 | 3,060 | 104 |  |
+| Brian Fantana | 1,330,566 to 1,345,136 | 3,060 | 3,060 | 103 | Sex Panther by Odeon |
 | Arturo Mendes | 1,289,524 to 1,343,581 | 3,060 | 3,060 | 104 |  |
-| Ed Harken | 1,326,903 to 1,331,844 | 3,060 | 3,060 | 103 |  |
-| Garth Holladay | 1,279,687 to 1,299,546 | 3,060 | 3,060 | 103 |  |
+| Garth Holladay | 1,247,358 to 1,299,546 | 3,060 | 3,060 | 103 |  |

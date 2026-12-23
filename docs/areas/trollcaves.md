@@ -15,11 +15,11 @@
 
 ## Counted kills
 
-One bot round gave 2,170 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 2,706 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | A long cobra snake | 9,544 | 480 | 480 | 0 |  |
-| An ugly BIG Ice Trolless | 4,326 to 8,704 | 83 | 213 | 0 |  |
-| An ugly BIG Ice Troll | 2,858 to 5,829 | 80 | 175 | 0 |  |
-| A small UGLY troll cub | 100 to 388 | 198 | 376 | 0 |  |
+| An ugly BIG Ice Trolless | 4,045 to 8,704 | 107 | 228 | 0 |  |
+| An ugly BIG Ice Troll | 2,858 to 7,184 | 114 | 429 | 0 |  |
+| A small UGLY troll cub | 100 to 402 | 187 | 376 | 0 |  |

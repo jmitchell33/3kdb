@@ -3,6 +3,7 @@
 **Science**, mob class 19 to 52k
 
 - **Creator:** Cletus
+- **Align:** Good - 1 (barney kitias (postal)) Neutral - 1 (enforcer)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #85 Megatech Coins - about 3,000 from 31 kills (5/5 fleecing) Items - Silver Megatech Security Armour (Enforcer), A visored helmet (Enforcer), A Megatech Taser Stick (TM) (Enforcer), A Megatech Taser Stick (TM) (enchanted) (Enforcer), A secure-guard SMG (A Bored Security Guard), An ammo clip (A Bored Security Guard)
 - **Rooms:** 890
@@ -16,24 +17,24 @@
 
 ## Counted kills
 
-One bot round gave 31,680 coins (with 7/7 fleecing) and 67 items.
+One bot round gave 31,680 coins (with 7/7 fleecing) and 302 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Megatech Security Enforcer Sergeant | 45,905 to 50,696 | 500 | 600 | 1 | Gold Megatech Security Armour |
-| A toothless Megatech Security Enforcer | 39,704 to 43,534 | 116 | 120 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet |
-| A large Megatech Security Enforcer | 39,721 to 43,522 | 111 | 120 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet |
-| A fat Megatech Security Enforcer | 39,701 to 43,352 | 115 | 120 | 2 | Silver Megatech Security Armour, A Megatech Taser Stick (TM), A visored helmet |
-| A drunk Megatech Security Enforcer | 39,352 to 43,349 | 120 | 240 | 2 | A Megatech Taser Stick (TM), A visored helmet, Silver Megatech Security Armour |
-| A stern Megatech Security Enforcer | 39,347 to 43,344 | 132 | 480 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet |
-| A babbling Megatech Security Enforcer | 39,707 to 43,292 | 120 | 240 | 2 | Silver Megatech Security Armour, A Megatech Taser Stick (TM), A visored helmet |
-| A blind Megatech Security Enforcer | 39,706 to 43,041 | 125 | 240 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet, A Tome of 'A Farmer's Journey', Volume II |
-| A puny Megatech Security Enforcer | 39,368 to 42,867 | 124 | 240 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet |
-| A hulking Megatech Security Enforcer | 39,372 to 42,865 | 107 | 240 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet |
-| Megatech Corporate Enforcer Elite | 39,863 to 40,803 | 360 | 600 | 1 |  |
-| A Megatech Security Enforcer | 36,401 to 40,539 | 614 | 1,200 | 2 | A Tome of 'Harnessing the Chaos', Volume I, A Tome of 'Deep Delving', Volume II |
+| A Megatech Security Enforcer Sergeant | 45,905 to 50,696 | 467 | 600 | 2 | Gold Megatech Security Armour |
+| A toothless Megatech Security Enforcer | 39,704 to 43,534 | 117 | 120 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet, The ghostly remnant of a powerful artifact, The ghostly remnant of A visored helmet, The ghostly remnant of A Megatech Taser Stick (TM), The ghostly remnant of Silver Megatech Security Armour |
+| A large Megatech Security Enforcer | 39,721 to 43,522 | 113 | 120 | 2 | A Megatech Taser Stick (TM), A visored helmet, Silver Megatech Security Armour, The ghostly remnant of A visored helmet, The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of A Megatech Taser Stick (TM) |
+| A drunk Megatech Security Enforcer | 39,352 to 43,365 | 114 | 240 | 2 | A visored helmet, A Megatech Taser Stick (TM), Silver Megatech Security Armour, The ghostly remnant of a powerful artifact, The ghostly remnant of A Megatech Taser Stick (TM), The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of A visored helmet |
+| A puny Megatech Security Enforcer | 39,368 to 43,362 | 123 | 240 | 2 | Silver Megatech Security Armour, A Megatech Taser Stick (TM), A visored helmet, The ghostly remnant of A Megatech Taser Stick (TM), The ghostly remnant of A visored helmet, The ghostly remnant of a powerful artifact, The ghostly remnant of Silver Megatech Security Armour |
+| A fat Megatech Security Enforcer | 39,701 to 43,356 | 117 | 120 | 2 | Silver Megatech Security Armour, A Megatech Taser Stick (TM), A visored helmet, The ghostly remnant of A visored helmet, The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of a powerful artifact |
+| A stern Megatech Security Enforcer | 39,347 to 43,344 | 128 | 480 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet, The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of A Megatech Taser Stick (TM), The ghostly remnant of A visored helmet, The ghostly remnant of a powerful artifact |
+| A babbling Megatech Security Enforcer | 39,707 to 43,292 | 120 | 240 | 2 | Silver Megatech Security Armour, A Megatech Taser Stick (TM), A visored helmet, The ghostly remnant of a powerful artifact, The ghostly remnant of A visored helmet, The ghostly remnant of Silver Megatech Security Armour |
+| A blind Megatech Security Enforcer | 39,706 to 43,291 | 124 | 240 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet, The ghostly remnant of a powerful artifact, The ghostly remnant of A visored helmet, The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of A Megatech Taser Stick (TM), A Tome of 'A Farmer's Journey', Volume II |
+| A hulking Megatech Security Enforcer | 39,372 to 43,175 | 111 | 240 | 2 | A Megatech Taser Stick (TM), Silver Megatech Security Armour, A visored helmet, The ghostly remnant of a powerful artifact, The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of A visored helmet, The ghostly remnant of A Megatech Taser Stick (TM) |
+| Megatech Corporate Enforcer Elite | 39,543 to 41,491 | 420 | 600 | 2 |  |
+| A Megatech Security Enforcer | 36,060 to 40,895 | 618 | 1,200 | 2 | The ghostly remnant of a powerful artifact, The ghostly remnant of A Megatech Taser Stick (TM), The ghostly remnant of A visored helmet, A Tome of 'Harnessing the Chaos', Volume I, A Tome of 'Deep Delving', Volume II, The ghostly remnant of Silver Megatech Security Armour, Gold Megatech Security Armour |
 | A thin Megatech Elite Corporate Enforcer | 37,898 to 40,301 | 600 | 600 | 1 |  |
-| A watchful Megatech Elite Corporate Enforcer | 38,010 to 40,154 | 600 | 600 | 2 | The ghostly remnant of A visored helmet, The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of a powerful artifact |
+| A watchful Megatech Elite Corporate Enforcer | 8,829 to 40,154 | 600 | 600 | 2 | The ghostly remnant of A visored helmet, The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of a powerful artifact |
 | An old Megatech Elite Corporate Enforcer | 38,234 to 40,034 | 600 | 600 | 1 |  |
 | A young Megatech Elite Corporate Enforcer | 39,809 | 600 | 600 | 1 | The ghostly remnant of A visored helmet, The ghostly remnant of Silver Megatech Security Armour, The ghostly remnant of a powerful artifact |
 | A strong Megatech Corporate Elite Enforcer | 39,427 | 0 | 0 | 1 |  |
@@ -42,8 +43,8 @@ One bot round gave 31,680 coins (with 7/7 fleecing) and 67 items.
 | A tall Megatech Elite Corporate Enforcer | 38,134 to 38,715 | 600 | 600 | 2 |  |
 | A hulking Megatech Elitech Corporate Enforcer | 38,274 | 600 | 600 | 0 |  |
 | A hulking Megatech Elite Corporate Enforcer | 38,255 | ? | ? | 0 |  |
-| A motorized scout | 34,233 to 37,304 | 50 | 600 | 2 |  |
+| A motorized scout | 34,233 to 37,304 | 35 | 600 | 2 |  |
 | A lanky Megatech Elite Corporate Enforcer | 36,958 | 0 | 0 | 0 |  |
-| Barney Kitias (postal) | 24,887 to 25,263 | 300 | 600 | 1 |  |
-| A patrol drone | 17,494 to 18,962 | 87 | 600 | 2 |  |
-| A bored security guard | 7,327 to 7,703 | 0 | 0 | 1 | An ammo clip, A secure-guard SMG |
+| Barney Kitias (postal) | 24,616 to 25,263 | 200 | 600 | 1 |  |
+| A patrol drone | 17,285 to 18,962 | 69 | 600 | 2 |  |
+| A bored security guard | 5,647 to 7,703 | 0 | 0 | 1 | An ammo clip, A secure-guard SMG |

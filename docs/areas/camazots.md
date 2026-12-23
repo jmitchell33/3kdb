@@ -17,11 +17,11 @@
 
 ## Counted kills
 
-One bot round gave 6,232 coins (with 7/7 fleecing) and 6 items.
+One bot round gave 6,232 coins (with 7/7 fleecing) and 8 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Icodileies | 126,584 to 144,529 | 2,284 | 2,340 | 2 |  |
-| Demon Guard | 42,200 to 43,960 | 1,693 | 2,234 | 1 | Energy cell, Laser Sword, Camazot Armour |
-| One armed old man | 5,067 | 806 | 806 | 0 | Vibrobat |
+| Icodileies | 125,968 to 144,529 | 2,271 | 2,340 | 3 |  |
+| Demon Guard | 42,059 to 43,960 | 1,659 | 2,234 | 1 | Energy cell, Laser Sword, Camazot Armour |
+| One armed old man | 5,067 to 5,315 | 734 | 806 | 0 | Vibrobat |
 | Scared little old woman | 92 | 180 | 180 | 0 | Camazots Flyer |

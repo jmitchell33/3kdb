@@ -10,7 +10,31 @@
 #echo $bot_message_2;
 
 #NOP -- Starts and ends at the guardpost (14501). The hangar side door is locked: the brass key is found with search desks in the crumbling building, the bot gets it there and unlocks the door. The control tower door at the bend needs another key that was not found, so the tower is left out.;
-#var {bot[path]} {e;truck;out;e;{s;search desks;get key;out};e;e;s;out;e;n;w;out;n;{unlock door;open door;n};w;w;n;e;e;e;e;e;plane;s;n;out;w;s;s;plane;out;n;n;w;plane;u;s;n;d;out;w;s;s;s;s;w;w;w;w;w};
+#var {bot[path]} {e;truck;out;e;s;.afb_key;out;e;e;s;out;e;n;w;out;n;{unlock door;open door;n};w;w;n;e;e;e;e;e;plane;s;n;out;w;s;s;plane;out;n;n;w;plane;u;s;n;d;out;w;s;s;s;s;w;w;w;w;w};
+
+#var bot_release {.afb_release};
+#var afb_key 0;
+
+#action {^You keep %*key.$} {#var afb_key 1} {3};
+
+#NOP -- .afb_key: bot step in the crumbling building. The brass key is kept while the bot runs, so no bag action takes it before the hangar door.;
+#NOP -- It is a step of its own, because a step that walks in and out again shows two rooms and the bot would run one room ahead.;
+#alias {.afb_key} {
+    .pause;
+    #send {search desks};
+    #send {get key};
+    #send {keep brass key};
+    #delay {afb_key} {..} {1.5};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key it kept.;
+#alias {.afb_release} {
+    #undelay {afb_key};
+    #if {"$afb_key" == "1"} {
+        unkeep brass key;
+    };
+    #var afb_key 0;
+};
 
 #list botmobs clear;
 #list botmobs add {{{long} {A lean member of the Talons} {target} {member}}};
@@ -18,6 +42,7 @@
 #list botmobs add {{{long} {A Talon gang chick} {target} {chick}}};
 #list botmobs add {{{long} {The leader of the Talons} {target} {leader}}};
 #list botmobs add {{{long} {An agitated snake} {target} {snake}}};
+#list botmobs add {{{long} {A snarling guard dog} {target} {dog}}};
 
 #class {bot} {close}
 #read common/bot/generic.tin;

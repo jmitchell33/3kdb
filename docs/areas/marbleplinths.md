@@ -13,9 +13,9 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 0 items, and 100 bonus eternal gxp was seen.
+One bot round gave 847 coins (with 7/7 fleecing) and 0 items, and 100 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| An aspirant for the Queen's favor | 160,658,759 | ? | ? | 346 |  |
-| A big ol' crab (agitated) | 123,569,456 | ? | ? | 362 |  |
+| An aspirant for the Queen's favor | 160,658,759 | 19 | 19 | 346 |  |
+| A big ol' crab (agitated) | 123,569,456 | 828 | 828 | 362 |  |

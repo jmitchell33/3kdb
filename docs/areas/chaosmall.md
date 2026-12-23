@@ -29,7 +29,7 @@ One bot round gave 1,512 coins (with 7/7 fleecing) and 22 items.
 | A crunchy liberal | 1,905 | 0 | 0 | 0 | A CRUNCHY granola bar |
 | Egghead salesman | 1,878 | 0 | 0 | 0 | Cue card |
 | a frazzled clearance clerk | 1,582 | 115 | 115 | 0 |  |
-| very enthusiastic patriot | 950 to 1,581 | 91 | 91 | 0 | a Chaos Mall shopping bag |
+| very enthusiastic patriot | 950 to 1,581 | 86 | 108 | 0 | a Chaos Mall shopping bag |
 | a cracked mannequin | 1,545 | 0 | 0 | 0 |  |
 | an overenthusiastic gadget salesman | 1,497 | 60 | 60 | 0 | a demo battery |
 | overzealous mall security guard | 1,497 | 117 | 117 | 0 |  |

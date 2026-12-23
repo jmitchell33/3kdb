@@ -3,6 +3,7 @@
 **Fantasy**, mob class 15k to 32k
 
 - **Creator:** Calaran
+- **Align:** Neutral - 1 (aika highwalker)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 3,600 a clear Items - mining pick, mining helmet, farming hoe
 - **Rooms:** 24
@@ -22,5 +23,5 @@ One bot round gave 6,325 coins (with 7/7 fleecing) and 9 items.
 |---|---|---|---|---|---|
 | A giant spider with two heads | 32,061 | 0 | 0 | 1 |  |
 | a Svirfneblin miner | 17,660 to 22,025 | 438 | 513 | 0 | mining helmet, mining pick |
-| Aika Highwalker | 19,196 to 20,676 | 1,779 | 1,804 | 0 |  |
+| Aika Highwalker | 19,196 to 20,676 | 1,808 | 1,867 | 1 |  |
 | a Svirfneblin farmer | 15,291 to 17,144 | 484 | 530 | 0 | farming hoe |

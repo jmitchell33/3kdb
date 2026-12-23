@@ -3,6 +3,7 @@
 **Chaos**, mob class 7k to 20k
 
 - **Creator:** Blizzard
+- **Align:** Good - 1 (bottlenose dolphin) Evil - 1 (sea snake)
 - **Rewards:** Drops seen: Glass ring from A Bull Shark, scuba from French Angelfish
 - **Rooms:** 19
 - **Reset:** Natural, usually 30-50 minutes

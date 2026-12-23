@@ -9,11 +9,49 @@
 #echo $bot_message_1;
 #echo $bot_message_2;
 
-#NOP -- Starts and ends at the sewer entrance (15290). The back half of the sewers is past debris that needs a shovel: carry one (the gravedigger's shovel lies in the Abbey clearing, the Darkmoore graveyard caretaker has a new shovel), the bot digs and squeezes through. The hidden survivor room south of the first dead end opens with search wall. The Queen of the Blobs roams.;
-#var {bot[path]} {se;s;{search wall;s};n;n;nw;n;n;s;e;w;s;w;w;w;s;climb down;e;n;e;e;s;e;n;e;s;s;s;w;w;w;w;n;e;n;e;s;e;n;e;{dig debris;squeeze through};e;n;w;s;s;e;s;w;e;e;e;e;e;n;n;w;w;s;w;n;n;e;e;e;ne;e;s;w;s;s;e;e;n;w;e;n;n;e;s;s;s;e;e;se;se;e;w;nw;nw;e;e;n;n;n;n;w;w;s;s;n;n;w;sw;w;w;w;sw;w;w;w;w;w;s;squeeze through;w;w;w;w;w;u;n;e;e;e};
+#NOP -- Starts and ends at the sewer entrance (15290). The hidden survivor room south of the first dead end opens with search wall. The Queen of the Blobs roams.;
+#NOP -- The back half of the sewers is past debris that needs a shovel. One lies on the ground in the southwestern corner (15316), and the bot takes it on the way.;
+#NOP -- The shovel is kept while the bot runs, so no bag action takes it before the debris. Without one the back half is left out.;
+#var {bot[path]} {se;s;{search wall;s};n;n;nw;n;n;s;e;w;s;w;w;w;s;climb down;e;n;e;e;s;e;n;e;s;s;s;w;w;w;w;n;.fs_shovel;e;n;e;s;e;n;e;.fs_dig 75;{dig debris;squeeze through};e;n;w;s;s;e;s;w;e;e;e;e;e;n;n;w;w;s;w;n;n;e;e;e;ne;e;s;w;s;s;e;e;n;w;e;n;n;e;s;s;s;e;e;se;se;e;w;nw;nw;e;e;n;n;n;n;w;w;s;s;n;n;w;sw;w;w;w;sw;w;w;w;w;w;s;squeeze through;w;w;w;w;w;u;n;e;e;e};
+
+#var bot_release {.fs_release};
+#var fs_shovel 0;
+
+#action {^You keep %*shovel.$} {#var fs_shovel 1} {3};
+
+#NOP -- .fs_shovel: bot step in the southwestern corner. Takes the shovel and keeps it, one you brought along counts too.;
+#alias {.fs_shovel} {
+    .pause;
+    #send {get shovel};
+    #send {keep shovel};
+    #delay {fs_shovel} {..} {1.5};
+};
+
+#NOP -- .fs_dig <steps>: bot step at the debris. Without a shovel it skips that many steps, to the way on after the back half.;
+#alias {.fs_dig} {
+    .pause;
+    #if {"$fs_shovel" != "1"} {
+        #echo {<faa>Forgotten Sewers:<088> no shovel for the debris, the back half is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    #delay {fs_dig} {..} {0.5};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the shovel it kept.;
+#alias {.fs_release} {
+    #undelay {fs_shovel};
+    #undelay {fs_dig};
+    #if {"$fs_shovel" == "1"} {
+        unkeep shovel;
+    };
+    #var fs_shovel 0;
+};
 
 #list botmobs clear;
 #list botmobs add {{{long} {A Giant Radioactive Blob} {target} {blob}}};
+#list botmobs add {{{long} {An Enormous Radioactive Blob} {target} {blob}}};
+#list botmobs add {{{long} {A Mammoth Radioactive Blob} {target} {blob}}};
+#list botmobs add {{{long} {A Radioactive Baby Blob} {target} {blob}}};
 #list botmobs add {{{long} {A Radioactive Blob} {target} {blob}}};
 #list botmobs add {{{long} {Queen of the Blobs} {target} {queen}}};
 #list botmobs add {{{long} {A scared survivor} {target} {survivor}}};

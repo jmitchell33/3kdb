@@ -4,6 +4,7 @@
 
 - **Creator:** Pfunk
 - **Align:** Neutral Good
+- **Rewards:** Drops seen: A small platinum key from Garth the Squire, Wool Frock from Silvia the Maid
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 77
 - **Getting there:** portal, 12n, leave, 6n, 8w, enter. HM Directions: portal wforest, 2e, 4s, enter
@@ -16,13 +17,13 @@
 
 ## Counted kills
 
-One bot round gave 4,128 coins (with 7/7 fleecing) and 2 items.
+One bot round gave 4,968 coins (with 7/7 fleecing) and 2 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Garth the Squire | 40,294 | 1,560 | 1,560 | 1 | A small platinum key |
-| Dagwood the Butler of Norgrith Manor | 29,640 | 1,728 | 1,728 | 1 |  |
-| Silvia the Maid | 12,170 | 840 | 840 | 0 | Wool Frock |
-| The Cook of Norgrith Manor | 11,874 | ? | ? | 0 |  |
-| An ebony pony | 11,710 | 0 | 0 | 0 |  |
-| A black rat | 2,831 to 3,075 | 0 | 0 | 0 |  |
+| Garth the Squire | 40,263 to 40,294 | 1,560 | 1,560 | 1 | A small platinum key |
+| Dagwood the Butler of Norgrith Manor | 29,640 to 30,606 | 1,728 | 1,728 | 2 |  |
+| Silvia the Maid | 12,170 to 14,311 | 840 | 840 | 0 | Wool Frock |
+| The Cook of Norgrith Manor | 11,874 to 12,585 | 840 | 840 | 0 |  |
+| An ebony pony | 11,710 to 11,817 | 0 | 0 | 0 |  |
+| A black rat | 2,779 to 3,075 | 0 | 0 | 0 |  |

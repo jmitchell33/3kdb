@@ -3,6 +3,8 @@
 **Science**, mob class 12k to 18k
 
 - **Creator:** Mithrandir
+- **Align:** Evil - 1 (sandman riding a furry animal)
+- **Rewards:** Drops seen: A small crystal from A Sandman riding a Furry Animal
 - **Rooms:** 4
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, n, 4w, 3s, se
@@ -19,4 +21,4 @@ One bot round gave 199 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Sandman riding a Furry Animal | 14,843 | 199 | 199 | 0 | A small crystal |
+| A Sandman riding a Furry Animal | 14,843 to 15,475 | 136 | 199 | 0 | A small crystal |

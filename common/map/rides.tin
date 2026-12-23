@@ -53,6 +53,9 @@
 #NOP -- Their boarding exits weigh 500 on the map, so a route only takes a bullet train when there is no way to walk there. The train can wait minutes, a walk is instant.;
 #NOP -- The disney monorail, the Houston to Midway shuttle, Cytel's ore shuttle and the Mega-Tokyo bullet train work that way. The monorail's emergency button puts you back where you boarded.;
 #NOP -- A craft that puts you ashore by itself, like the Wayhaven ferry, has inside (its room) and aboard (the start of the line when you get in) instead.;
+#NOP -- redbarchetta_song is the song at the CD shop of the Book Nook. It puts you on a train for a few seconds, and you leap off at the hill side.;
+#NOP -- The android_lift rides are the Android Showroom elevator. The button calls it, and the actions in maphelper.tin step in when the doors open.;
+#NOP -- woodsman_hollow is the climb down into the hollow of the Woodsman's Hut. It takes a few seconds, and a move sent before you are down breaks it off.;
 #NOP -- The pegasus rides are the 10 second flight between Heaven and the clouds above it.;
 #NOP -- disney_mansion and disney_gallery are the doors of the haunted mansion and the wall of its picture gallery.;
 #NOP -- The hell_out ride is the two portals from the 6th plane out to the Portal of Evil, and it kills Cerberus when he is in the way.;
@@ -350,6 +353,10 @@
     {temple_now}{{board}{portal}{arrive}{You open your eyes and... everything has changed!}{room}{24442}{wait}{60}}
     {fallout1}{{board}{.fallout_door 1}{arrive}{The door panel chimes}{room}{3051}{out}{e}{wait}{360}}
     {fallout2}{{board}{.fallout_door 2}{arrive}{The door panel chimes}{room}{3094}{out}{s}{wait}{360}}
+    {redbarchetta_song}{{board}{press play}{arrive}{You scream for joy as you leap from the train}{room}{42282}{wait}{30}}
+    {android_lift_up}{{board}{push button}{arrive}{The elevator jerks to a halt and the doors open.}{room}{22684}{out}{out}{wait}{60}}
+    {android_lift_down}{{board}{push button}{arrive}{The elevator jerks to a halt and the doors open.}{room}{5224}{out}{out}{wait}{60}}
+    {woodsman_hollow}{{board}{climb into hollow}{arrive}{You reach the bottom of the cliff face}{room}{8048}{wait}{20}}
     {zithel_enter}{{board}{.zith_enter}{arrive}{-D-_You stand in a circular room approximately 40 feet in diameter.  The}{room}{694}{wait}{900}}
     {seal_enter}{{board}{.seal_enter}{arrive}{{You reach out and touch the matrix.|When your eyes adjust, you find yourself elsewhere.}}{room}{31754}{wait}{420}}
     {seal_matrix}{{board}{.seal_matrix}{arrive}{{You reach out and touch the matrix.|When your eyes adjust, you find yourself elsewhere.}}{room}{31754}{wait}{300}}
@@ -995,11 +1002,14 @@
     #var ride_find_tries 1;
     #class {map_ride_find} {kill};
     #class {map_ride_find} {open};
-    #action {YOU HAVE BEEN FOUND} {.ride_found} {3};
+    #NOP -- Its text differs from the one in chaos_sewers.tin on purpose. The same text would overwrite that action for good, even with this class gone.;
+    #action {^%sYOU HAVE BEEN FOUND} {.ride_found} {1};
     #action {findhere-auto: %*. Narrow it down} {.ride_find_again} {3};
     #action {Sorry, we were not able to find your room.} {.ride_find_again} {3};
     #class {map_ride_find} {close};
     .ride_echo {landed somewhere new, finding the room with findhere-auto.};
+    #NOP -- A findhere that never finished still has its rooms, and findhere-auto would carry on from those, so they go first.;
+    #unvar findroom;
     findhere-auto;
 };
 
@@ -1185,6 +1195,35 @@
 #action {^{You would end up in the sea as there is no ship to board|There is no ship here to board}.$} {
     #var ship_on 0;
 } {2};
+
+#NOP -- .ship_not_here: board was sent away from the dock, since the desert wind blew the walk off course before it got there.;
+#NOP -- The ride ends right away, or it would hold every other walk for ten minutes. The map goes back to the desert, a look finds the room;
+#NOP -- and the walk goes on from there with the bot start it held. A second miss within a minute gives up.;
+#var ship_missed 0;
+#alias {.ship_not_here} {
+    #if {"$ride[name]" != "taslen_ship%*" || "$ride[state]" != "wait" || "$ship_on" == "1"} {
+        #return;
+    };
+    #if {"$ride[name]" != "taslen_ship_back" || "$ship_missed" == "1"} {
+        ridestop;
+        #return;
+    };
+    #var ship_missed 1;
+    #delay {ship_missed} {#var ship_missed 0} {60};
+    #var ship_bot {$ride[bot]};
+    #var ship_dest {$map_run_dest};
+    .ride_left {the ship is not here};
+    #map goto 26740;
+    #var taslen_lost 1;
+    #delay {ship_look} {glance} {1};
+    #if {"$ship_dest" != ""} {
+        #delay {ship_walk} {
+            #var swalk[botstart] {$ship_bot};
+            .swalk_back {$ship_dest};
+        } {3};
+    };
+};
+#action {^There is no reason to 'board' here.$} {.ship_not_here} {2};
 
 #action {^You would surely drown if you left while the ship was at sea.$} {
     #regex {$ride[name]} {^taslen_plank} {

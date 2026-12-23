@@ -3,6 +3,7 @@
 **Chaos**, mob class 36k to 121k
 
 - **Creator:** Olower
+- **Align:** Good - 5 (avalanche fan, canucks fan, coyotes fan, gary bettman, nhl commissioner, hurricanes fan)
 - **Rooms:** 10
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3w, n, wrist puck
@@ -12,3 +13,14 @@
 - **Bots:** hockeyhalloffame
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 3,031 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Gary Bettman, NHL Commissioner | 46,426 | 0 | 0 | 1 |  |
+| Avalanche Fan | 39,914 | 1,272 | 1,272 | 1 |  |
+| Coyotes Fan | 37,535 | 1,526 | 1,526 | 1 |  |
+| Hurricanes Fan | 37,024 | 1,759 | 1,759 | 1 |  |

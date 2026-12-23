@@ -8,7 +8,7 @@
 - **Getting back:** 2e, sw, se, portal
 - **Rewards:** Items - Longbow and a leather thigh quiver with arrows (Brigand Scout)
 - **Rooms:** 29
-- **Note:** The brigands are robbers. Standing in a room with a Brigand Party or a Brigand Scout, it unkeeps everything you can drop, without a message, and steals some of it, again and again while you stay. Killing it gives back what it took, unkept, so keep it again before you bag or sell anything. The Scouts drop longbows and quivers of arrows.
+- **Note:** THIEF: every Brigand Party and Brigand Scout. They take the keeps off everything and steal, without a message. The brigands are robbers. Standing in a room with a Brigand Party or a Brigand Scout, it unkeeps everything you can drop, without a message, and steals some of it, again and again while you stay. Killing it gives back what it took, unkept, so keep it again before you bag or sell anything. The Scouts drop longbows and quivers of arrows.
 - **Bot mobs:** Brigand Scout, Brigand Party, A Summoned Brigand
 - **Bots:** `chapel`
 

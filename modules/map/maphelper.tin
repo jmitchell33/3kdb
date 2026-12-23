@@ -543,9 +543,28 @@
 #NOP -- Its room line puts the map back in place, see .mapRoomLine at the bottom of this file.;
 
 #NOP Android;
-#action {BING! The button light goes off and the elevator doors open.} {enter elevator}
-#action {The elevator jerks to a halt and the doors open.} {out}
-#action {The elevator is already here. How about you enter it?} {enter elevator}
+#NOP -- The way into the elevator is a ride (android_lift in rides.tin). The ! keeps the mapper from taking the step in for that exit and starting the ride again.;
+#action {BING! The button light goes off and the elevator doors open.} {#send {!enter elevator}};
+#NOP -- The doors can shut again before the step in arrives, then the button has to call the elevator once more.;
+#action {^The elevator is not on this floor. Have you tried pushing the button?}
+{
+    #if {@ride_waiting{} && "$ride[name]" == "android_lift_%*"}
+    {
+        #delay {android_lift_call} {#send {push button}} {1};
+    };
+};
+#NOP -- The ride steps out by itself, so this only helps when you pushed the button by hand and still stand in the elevator.;
+#action {The elevator jerks to a halt and the doors open.}
+{
+    #delay {android_lift_out}
+    {
+        #if {"$room_short" == "Inside an elevator%*"}
+        {
+            #send {out};
+        };
+    } {1};
+};
+#action {The elevator is already here. How about you enter it?} {#send {!enter elevator}};
 
 #NOP Angelo;
 #NOP -- The town wall and the broken inn staircase need a rope and grappling hook, sold at Roland's shop in town.;
@@ -1497,15 +1516,12 @@
 #action {^Scientist says: You can't go in there!  It's too dangerous.$} {
     .map_block scientist;
 } {2};
-#NOP Snowbeast Lair;
-#NOP -- A speedwalk sends enter before the Icelands room line is in, and that line takes the map back out to the ice plain.;
-#NOP -- The cave's own room line (it comes with the -R-_ marker) puts the map in the Winter Cave.;
-#action {^-R-_Winter Cave (%*)} {
-    #map get roomvnum sbl_here;
-    #if {"$sbl_here" != "36107"} {
-        #map goto 36107;
-    };
-} {2};
+#NOP Djinni;
+#NOP -- The tiburons in the surf off the beach refuse every move while they fight you.;
+#action {^Your blood tinges the water.  I'd try again if I were you!$} {.map_block tiburon} {2};
+#NOP Forgotten Sewers;
+#NOP -- The enormous blob keeps you out of the maze of tunnels until it is dead.;
+#action {^The blob prevents you from going that way.$} {.map_block blob} {2};
 #NOP Mouse Trails Cottage;
 #NOP -- In the attic the cats keep the mouse from leaving the room while they are alive.;
 #action {^The feline places its paw in your path.$} {.map_block cat} {2};
@@ -2014,7 +2030,15 @@
             #delay {swim_follow} {.swim_follow} {0};
         };
     };
-    #send {swim %0};
+    #NOP -- With no direction it is sent without a space behind it, or the map doesn't know its own swim exit and stands still.;
+    #if {"%0" == ""}
+    {
+        #send {swim};
+    };
+    #else
+    {
+        #send {swim %0};
+    };
 };
 
 #alias {.swim_follow}
@@ -2613,6 +2637,8 @@
 #action {^You climb your way upwards within the crack, but it begins to widen out$} {mapUndo} {2};
 
 #NOP Body Mansion;
+#NOP -- The Ghost of Mr. Body can't be killed. Attacked, he throws you out of the cloak room into the hallway east of it.;
+#action {^You awaken in the hallway outside the cloak room.  Your muscles stiffen$} {#map goto 39875} {2};
 #action {^You bump into a locked door.} {mapUndo}
 
 #NOP Calvin and Hobbes;
@@ -2647,6 +2673,9 @@
 #NOP Detroit;
 #action {^Officer yells: Get him, he must be stealing something!!!!} {mapUndo}
                                           
+#NOP Durhal's Ant Caves;
+#action {^The ant will not let you pass.$} {.map_block ant} {2};
+
 #NOP Dundee: thick foliage stops a move ("will take more effort to cut through"), so the move is lost.;
 #NOP .mapSlip puts the map back and sends the move again, for a bot or a step walk (common/areas/stepwalk.tin).;
 #action {more effort to cut through} {.mapSlip} {2};
@@ -2830,6 +2859,14 @@
             .pandaRing {&1};
         };
     };
+    #NOP -- A speedwalk to the Snowbeast Lair sends enter before the Icelands room line is in, and that line takes the map back out to the ice plain.;
+    #regex {%1} {^Winter Cave (%*)$}
+    {
+        #map get roomvnum sbl_here;
+        #if {"$sbl_here" != "36107"} {
+            #map goto 36107;
+        };
+    };
     #var map_rl_sanctum 0;
     #regex {%1} {^Inner Sanctum of Lucifer %*out%*$}
     {
@@ -2943,6 +2980,52 @@
     };
     .bot_slept;
 } {9};
+#NOP -- Paralyzed (the ooze in the Tomb of Rutha-Al does it for 20 seconds), the game refuses every command too.;
+#NOP -- It uses the same hold as sleep (bot_asleep), and the game says when it is over. The look after 8 quiet seconds is only there in case that line is missed.;
+#NOP -- A mob that died in the meantime still has its corpse here, so the corpse actions are sent again afterwards.;
+#var bot_para_since 0;
+#alias {.bot_paralyzed} {
+    #undelay {bot_awake};
+    #if {"$bot_asleep" != "1"} {
+        #var bot_asleep 1;
+        #format bot_para_since {%T};
+        #undelay {bot_kick};
+        #undelay {bot_restart};
+        #if {&{swalk}} {
+            #var swalk[hold] 1;
+        };
+        #echo {<ffa>You are paralyzed, nothing is sent until it wears off.<088>};
+    };
+    #delay {bot_sleep_look} {
+        glance;
+        #delay {bot_awake} {.bot_unparalyzed} {2};
+    } {8};
+};
+#alias {.bot_unparalyzed} {
+    #undelay {bot_sleep_look};
+    #undelay {bot_awake};
+    #if {"$bot_asleep" != "1"} {
+        #return;
+    };
+    #var bot_asleep 0;
+    #if {"$last_kill_time" != "" && "$bot_para_since" != "0" && $last_kill_time >= $bot_para_since} {
+        corpse_trig;
+        update_coins;
+        #if {$toggles[3kreport] && $eternal && "$toggles[kill_stats]" != "0"} {
+            _update_cstats;
+        };
+    };
+    #var bot_para_since 0;
+    .bot_sight_back;
+};
+#action {^Your body refuses to respond as acidic poison sinks into your skin!$} {.bot_paralyzed} {9};
+#action {^You are unable to move or act while paralyzed!$} {
+    #if {"$bot_asleep" == "1"} {
+        #line gag;
+    };
+    .bot_paralyzed;
+} {9};
+#action {^The paralysis wears off, and you can move again!$} {.bot_unparalyzed} {9};
 #var taslen_lost 0;
 #NOP -- The sea refuses a move, so the map is not where you stand. In the Taslen desert the wind did that, and a glance;
 #NOP -- finds the room again by its exits. The bot and the step walk then go on from there.;

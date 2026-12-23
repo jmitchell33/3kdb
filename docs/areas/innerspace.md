@@ -17,17 +17,19 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+One bot round gave 240 coins (with 7/7 fleecing) and 3 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Massive Brain Tumor (malignant) | 68,643 | 0 | 0 | 1 | The nucleus of a cancer cell |
+| A Massive Brain Tumor (malignant) | 68,643 to 71,869 | 0 | 0 | 1 | The nucleus of a cancer cell |
 | White blood cell | 53,791 | 0 | 0 | 1 |  |
-| The Brain | 41,731 | 0 | 0 | 1 |  |
-| The Heart | 30,169 | 0 | 0 | 1 |  |
-| Red Blood Cell | 21,153 to 21,699 | 0 | 0 | 1 |  |
-| The Lungs | 19,616 | 0 | 0 | 1 |  |
-| The Large Intestines | 19,218 | 0 | 0 | 1 |  |
-| The Kidneys | 18,442 | 0 | 0 | 1 |  |
-| The Stomach | 13,112 | 0 | 0 | 1 |  |
-| A young secretary | 416 | 0 | 0 | 0 |  |
+| The Brain | 41,627 to 41,731 | 0 | 0 | 2 |  |
+| The Heart | 30,169 to 30,582 | 0 | 0 | 1 |  |
+| The Large Intestines | 19,218 to 22,825 | 0 | 0 | 1 |  |
+| Red Blood Cell | 21,153 to 21,782 | 0 | 0 | 1 |  |
+| The Lungs | 19,616 to 19,959 | 0 | 0 | 1 |  |
+| The Kidneys | 18,127 to 18,442 | 0 | 0 | 1 |  |
+| The Stomach | 13,112 to 13,708 | 0 | 0 | 1 |  |
+| E-Coli | 8,050 | 0 | 0 | 0 |  |
+| A nuclear technician | 3,923 | 240 | 240 | 0 | Goggles of protection, Yellow rubber gloves, A white lab coat |
+| A young secretary | 416 to 827 | 0 | 0 | 0 |  |

@@ -578,8 +578,12 @@
                 #regex {%1} {(%w Golem)} {#var bot_ghost 1};
                 #foreach $bot[mobs][%*] botmob {
                     #var bot_ghost_ok 0;
-                    #if {"$bot_ghost" == "0" || ("$bot_ghost" == "2" && "$botmob[long]" == "Ghost of %*")} {
+                    #if {"$bot_ghost" == "0"} {
                         #var bot_ghost_ok 1;
+                    };
+                    #NOP -- A pattern, since a name with quote marks in it breaks a comparison between quotes and the mob would be walked past;
+                    #if {"$bot_ghost" == "2"} {
+                        #regex {$botmob[long]} {^Ghost of } {#var bot_ghost_ok 1};
                     };
                     #if {!$bot[foundmob] && !$tickler_low && $bot_ghost_ok} {
                         #regexp {$mob[long]} {%i$botmob[long]} {
@@ -610,8 +614,13 @@
             #if {$foundTimes == 1} {
                 #if {&room[mobs] > 0} {
                     #var tmpFound 0;
+                    #NOP -- Compared without their quote marks, which would break the check;
+                    #var tmpMobName {$mob[long]};
+                    #replace tmpMobName {"} {};
                     #foreach $room[mobs][%*] tmpItem {
-                        #if {"$tmpItem[name]" == "$mob[long]"} {
+                        #var tmpItemName {$tmpItem[name]};
+                        #replace tmpItemName {"} {};
+                        #if {"$tmpItemName" == "$tmpMobName"} {
                             #math mobIndex {$tmpItem[index] + 1};
                         };
                     };

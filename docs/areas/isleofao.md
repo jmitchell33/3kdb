@@ -9,7 +9,7 @@
 - **Rooms:** 30
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay ao
 - **Getting back:** board ferry, w, 8n, 7e, portal
-- **Note:** A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence. THIEF: Sqeek, in the hut in the jungle south of the path (a room in from the docks), strips your keeps and steals from your inventory about a second after you walk in. Stay out of his room, the bot and the speedruns do. He respawns in about 10 seconds and his corpse gives most of it back. Ubel, Zaubernuss and Widerlich each bar a way until they are dead. A hidden pit (search grass) holds Luerk, and the rock ledge with Aasgeier needs flying.
+- **Note:** THIEF: Sqeek, in the hut in the jungle south of the path (a room in from the docks), strips your keeps and steals from your inventory about a second after you walk in. A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence. Stay out of his room, the bot and the speedruns do. He respawns in about 10 seconds and his corpse gives most of it back. Ubel, Zaubernuss and Widerlich each bar a way until they are dead. A hidden pit (search grass) holds Luerk, and the rock ledge with Aasgeier needs flying.
 - **Bot mobs:** Mollig, Faelst, Zaubernuss, Spuue, Maelicious, Gibbergeist, Phester, Luerk, Aasgeier, Widerlich, Ubel, Gesundheit, Krug
 - **Bots:** `isleofao`
 

@@ -4,6 +4,7 @@
 
 - **Creator:** Nanook
 - **Align:** Good - 2 (brilliant red barchetta, your uncle) Evil - 1 (overzealous border guard)
+- **Rewards:** Drops seen: A shattered headlight from A brilliant red Barchetta, A borderguard jumpsuit and A series 300 Tasgun from An overzealous border guard, A dark red bathrobe and A carved wooden pipe from Your uncle
 - **Rooms:** 17
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, ne, n, press play
@@ -16,11 +17,11 @@
 
 ## Counted kills
 
-One bot round gave 2,262 coins (with 7/7 fleecing) and 7 items.
+One bot round gave 2,527 coins (with 7/7 fleecing) and 7 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A gleaming alloy air car | 25,350 | 602 | 602 | 0 |  |
-| A brilliant red Barchetta | 24,822 | 1,063 | 1,063 | 1 | A shattered headlight |
-| An overzealous border guard | 14,537 to 15,169 | 237 | 237 | 0 | A borderguard jumpsuit, A series 300 Tasgun |
-| Your uncle | 15,022 | 360 | 360 | 0 | A dark red bathrobe, A carved wooden pipe |
+| A gleaming alloy air car | 25,350 to 25,475 | 858 | 1,113 | 1 |  |
+| A brilliant red Barchetta | 24,822 to 25,447 | 1,040 | 1,063 | 1 | A shattered headlight |
+| An overzealous border guard | 14,537 to 15,687 | 106 | 237 | 1 | A borderguard jumpsuit, A series 300 Tasgun |
+| Your uncle | 14,893 to 15,022 | 338 | 360 | 0 | A dark red bathrobe, A carved wooden pipe |

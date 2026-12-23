@@ -3,6 +3,7 @@
 **Chaos**, mob class 326 to 339
 
 - **Creator:** Orthas
+- **Rewards:** Drops seen: The glowing gore of the bobbler from An oily bobbler (mutator), The glowing gore of the topler from A red topler (mutator), The glowing gore of the squeeler from A small squeeler (mutator), The glowing gore of the nibbler from A small flashing nibbler (mutator), The glowing gore of the gobler from A feathery gobler (mutator)
 - **Rooms:** 27
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2e, s, d, e, ne, e, ne, e, ne, e
@@ -12,3 +13,15 @@
 - **Bots:** strugglingrealities
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 13 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An oily bobbler (mutator) | 327 to 339 | 0 | 0 | 0 | The glowing gore of the bobbler |
+| A red topler (mutator) | 326 to 339 | 0 | 0 | 0 | The glowing gore of the topler |
+| A small squeeler (mutator) | 326 to 327 | 0 | 0 | 0 | The glowing gore of the squeeler |
+| A small flashing nibbler (mutator) | 326 to 327 | 0 | 0 | 0 | The glowing gore of the nibbler |
+| A feathery gobler (mutator) | 327 | 0 | 0 | 0 | The glowing gore of the gobler |

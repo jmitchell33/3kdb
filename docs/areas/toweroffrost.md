@@ -13,3 +13,11 @@
 - **Bots:** toweroffrost
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,356 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A sinewy dracoform with scales of snowy white | 44,363 | 1,356 | 1,356 | 3 | Granite ring |

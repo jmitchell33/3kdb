@@ -1,0 +1,34 @@
+#NOP -- Some areas rename their mobs for Christmas. The bots keep the normal names, and this list adds the holiday name;
+#NOP -- of every mob a bot hunts when the bot starts, so both work all year.;
+#NOP -- The Elemental Planes rename theirs too, but that bot matches any Elemental and any Conglomeration by itself.;
+#class {holiday_names} {kill};
+#class {holiday_names} {open};
+
+#NOP -- normal: the name in the bot files. long: the holiday name in the room. target: the word to attack it by.;
+#list holiday_mobs create {};
+#list holiday_mobs add {{{normal} {A small gelatinous cube} {long} {A large walking christmas gift} {target} {gift}}};
+#list holiday_mobs add {{{normal} {A gigantic gelatinous cube} {long} {A Gigantic Walking Christmas Gift} {target} {gift}}};
+#list holiday_mobs add {{{normal} {A massive ochre jelly} {long} {A soggy snowman} {target} {snowman}}};
+
+#NOP -- Runs once from generic.tin, right after bot[mobs] is made from the bot's own list.;
+#alias {.bot_holiday_names}
+{
+    #var hol_add {};
+    #foreach {*bot[mobs][]} {hol_i}
+    {
+        #foreach {*holiday_mobs[]} {hol_j}
+        {
+            #if {"$bot[mobs][$hol_i][long]" == "$holiday_mobs[$hol_j][normal]"}
+            {
+                #list hol_add add {$hol_j};
+            };
+        };
+    };
+    #foreach {$hol_add[%*]} {hol_j}
+    {
+        #list bot[mobs] add {{{long} {$holiday_mobs[$hol_j][long]} {target} {$holiday_mobs[$hol_j][target]}}};
+    };
+    #unvar hol_add;
+};
+
+#class {holiday_names} {close};

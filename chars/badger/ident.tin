@@ -182,7 +182,8 @@
         };
         #var bid_name {&4};
     };
-    #if {$bid_q < 1 || "$bid_name" == ":%*"} {
+    #NOP -- The coins line at the end looks like a row too, and counting your coins one by one froze the client for many seconds.;
+    #if {$bid_q < 1 || "$bid_name" == ":%*" || "$bid_name" == "coins (weightless)%*"} {
         #return;
     };
     #list bid_inv add {{{name} {$bid_name} {qty} {$bid_q} {kept} {$bid_kept}}};
@@ -675,6 +676,22 @@
     #if {!$result && &artifactNames && "$artifactNames" != ""} {
         #regex {$bid_pr} {{(?i)^(?:(?:a|an|the) )?(?:$artifactNames)}} {
             #var result 1;
+        };
+    };
+    #NOP -- A marble you haven't returned yet is still needed (qdMarblesDone, common/quests/marble_tracker.tin).;
+    #if {!$result} {
+        #var bid_marble {};
+        #regex {$bid_pr} {{(?i)^(?:(?:a|an|the) )?([a-z]+) marble[.]?$}} {
+            #format bid_marble {%l} {&2};
+        };
+        #if {"$bid_marble" != ""} {
+            #NOP -- Only when it is not loaded yet, a #return in there would end this function too.;
+            #if {"$qdMarbleLoaded" != "1"} {
+                .qd_marble_load;
+            };
+            #if {";$qdMarblesDone;" != "%*;$bid_marble;%*"} {
+                #var result 1;
+            };
         };
     };
 };
@@ -1376,7 +1393,8 @@
         #if {!$bid_inv[$bid_i][kept] && "$bid_clean" != "%*coffin%*" && "$bid_clean" != "corpse%*" && "$bid_clean" != "%*corpse of %*" && "$bid_clean" != "remains%*" && "$bid_clean" != "%*remains of %*" && !@bid_protected{$bid_inv[$bid_i][name]} && !&bid_own[$bid_clean]} {
             #NOP -- two words (sardonyx ring) so an owned ring isn't taken first, one word on the last pass;
             #var bid_w {@bid_word{$bid_clean}};
-            #if {$bid[trash_pass] < 3} {
+            #NOP -- A marble always goes by both words, so a returned one never takes a needed one along.;
+            #if {$bid[trash_pass] < 3 || "$bid_clean" == "%* marble"} {
                 #var bid_w2 {$bid_clean};
                 #regex {$bid_clean} {{^(.*?) of }} {
                     #var bid_w2 {&2};

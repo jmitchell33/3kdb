@@ -3,6 +3,7 @@
 **Fantasy**, mob class 20k to 1.3M
 
 - **Creator:** Tensor
+- **Align:** Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 3 (loderia, primal centipede of density, mistral, primal centipede of steam, salinaal, primal centipede of salt)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #62 Scavenger Hunt
 - **Rooms:** 2893

@@ -3,6 +3,7 @@
 **Fantasy**, mob class 5k to 63k
 
 - **Creator:** Mosiah
+- **Rewards:** Drops seen: Silvery dagger from Rahshaiya, Elvish chainmail and Elvish shortsword and Elvish shield from Zith-el elvish guard
 - **Rooms:** 49
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** go zithel or +zithel does all of it from anywhere. By hand: say scroll to the old guy who wanders the Wayhaven Bazaar (portal, e, 2s) and keep his scroll. Get the skull from the top of the Dryad Tree (kill the dryad, climb tree, 3u, get skull). Go to the forest north of the tree, focus on skull, then incant Carash-melanasta!, incant Harkhonistrasmylikikumahli-olratohin kailistahk!, incant Ahlahspereojihezrahilkma beriosparath-mistokiai!, incant Sa-doora-na!  Open portal! (two spaces), enter portal
@@ -12,3 +13,16 @@
 - **Bots:** zithel
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 165 coins (with 7/7 fleecing) and 19 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Rahshaiya | 55,045 | 0 | 0 | 1 | Silvery dagger |
+| A huge white canvas sheet | 29,896 to 30,640 | 0 | 0 | 1 |  |
+| An elf practicing martial arts | 28,151 | 165 | 165 | 1 |  |
+| A woman chained to the wall | 15,363 | 0 | 0 | 0 |  |
+| Zith-el elvish guard | 13,648 to 15,292 | 0 | 0 | 0 | Elvish shortsword, Elvish chainmail, Elvish shield |
+| A ghost-like servant hovers here | 5,537 to 7,556 | 0 | 0 | 0 | A dustmop, A dark blue key |

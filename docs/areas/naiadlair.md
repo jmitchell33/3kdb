@@ -22,4 +22,4 @@ One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 |---|---|---|---|---|---|
 | A gorgeous naiad | 11,798 | ? | ? | 0 | A white shawl |
 | A moving water plant | 6,532 | 0 | 0 | 0 |  |
-| A large catfish | 3,767 | 0 | 0 | 0 |  |
+| A large catfish | 3,767 to 3,769 | 0 | 0 | 0 |  |

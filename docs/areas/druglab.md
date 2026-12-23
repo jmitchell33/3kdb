@@ -3,6 +3,7 @@
 **Science**, mob class 4k to 22k
 
 - **Creator:** Morin
+- **Rewards:** Drops seen: An ugly silk tie and A white leisure suit from Julio Ginelli, A strong Kevlar vest and A wooden truncheon (enchanted) from A hard-faced guard
 - **Rooms:** 3
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter, 10e, 17ne, w
@@ -19,6 +20,6 @@ One bot round gave 0 coins (with 7/7 fleecing) and 4 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Julio Ginelli | 21,327 | 0 | 0 | 1 | An ugly silk tie, A white leisure suit |
-| A hard-faced guard | 14,621 | 0 | 0 | 0 | A strong Kevlar vest, A wooden truncheon (enchanted) |
+| Julio Ginelli | 20,759 to 21,327 | 0 | 0 | 1 | An ugly silk tie, A white leisure suit |
+| A hard-faced guard | 13,444 to 14,621 | 0 | 0 | 0 | A strong Kevlar vest, A wooden truncheon (enchanted) |
 | A naked worker | 3,808 to 5,466 | 0 | 0 | 0 |  |

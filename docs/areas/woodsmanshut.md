@@ -3,6 +3,8 @@
 **Fantasy**, mob class 45 to 8k
 
 - **Creator:** Serpentine
+- **Align:** Good - 1 (woodsman) Neutral - 3 (gray jay, red-breasted robin, squirrel)
+- **Rewards:** Drops seen: A woodsman's Axe and A checked shirt from A woodsman
 - **Rooms:** 12
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 10n, 2w, look at crater, climb into hollow
@@ -19,7 +21,8 @@ One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A woodsman | 7,562 | 0 | 0 | 0 | A woodsman's Axe, A checked shirt |
-| A red-breasted robin | 175 | 0 | 0 | 0 |  |
-| A gray jay | 149 | 0 | 0 | 0 |  |
-| Snake | 97 | 0 | 0 | 0 |  |
+| A woodsman | 7,428 to 7,562 | 0 | 0 | 0 | A woodsman's Axe, A checked shirt |
+| A red-breasted robin | 150 to 175 | 0 | 0 | 0 |  |
+| A gray jay | 149 to 156 | 0 | 0 | 0 |  |
+| Snake | 97 | 0 | 0 | 0 | A piece of oakwood |
+| Squirrel | 45 | 0 | 0 | 0 |  |
