@@ -677,6 +677,8 @@ botlist fan dun
 botlist ch tree
 ```
 
+A bot with "(Warning: mobs steal items)" behind its name goes where mobs rob you. `adata` starts those areas with a THIEF note that says who does it.
+
 Before you start, check your map is right with `findhere`. Some bots are much too dangerous for new characters. Read the area's name, and check you're strong enough for it.
 
 **Walk to the start and begin automatically** with `+` and the bot's name:
@@ -700,6 +702,8 @@ If you're not in the right room, you get three choices for 5 seconds:
 The map can't walk into the Chaos Sewers. If you start `+sewers` from outside, or the cycler gets to it, it takes you in through the bowl to its start room first, then starts by itself.
 
 Every movie in the Chaos Cinemaplex (Hotel Transylvania, Anchorman, Pulp Fiction and the two upstairs) has an usher who wants a ticket for it. Any walk in (`go hotel`, `go anchorman`, `+hoteltrans`, `+anchorman`, the cycler, or a walk back after a trip) stops at the usher, steps back to the booth and buys that movie's ticket for 75 coins (`buy 5` for Hotel Transylvania, `buy 4` for Anchorman), then goes in and carries on. With no coins on you it gets 75 from the bank first. The game never sells you a second ticket for the same movie, so this costs nothing when you already have one.
+
+Carnegie Hall 1.0 and 2.0 share one door, and with a Carnegie Hall Ticket on you it leads to 2.0. Only the scruffy looking man who wanders the streets out front sells one. `go carnegiehall20`, `+carnegie2` and `+carnegie-celeb` look for him, follow him when he walks off, buy the ticket (carry a few thousand coins) and go in. The ticket isn't used up, so a walk or a bot to 1.0 throws it away first. Typing `enter` yourself never touches it.
 
 Bots that loop start their path again by themselves when they reach the end. They take one step per room, the same as the first time round, so they stop for the first mob after the loop, and a slip in the sewers can't send them the wrong way.
 
@@ -728,6 +732,9 @@ The treehouse ring bots (`+treehouse-blue`, red, green, white, purple) chop the 
 
 A running bot sorts some things out by itself:
 
+- After its last step it still looks at that room and kills what is on its list there before it finishes.
+- Paralyzed (the ooze in the Tomb of Rutha-Al), it waits until you can move again and then goes on.
+- Some mobs get other names around Christmas, like the cubes and jellies in the Westersea sewer. The bots know both names, from `common/bot/holiday_names.tin`.
 - When the mob it went for wanders off before the hit lands, the bot moves on as soon as the last fight is over.
 - When a mob doesn't answer to its word three times in a row, the bot tries the other words of its name. If none works it leaves that mob out for the rest of the run.
 - Put to sleep (the sandman in Taslen) or on the Vilanthia swim, the bot and your heartbeat send nothing until the game takes commands again.

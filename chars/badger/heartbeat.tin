@@ -1731,7 +1731,14 @@
     };
     #if {$bid[full]}
     {
-        .bbox_echo {<faa>stopped after $bbox[loads] loads, the rest stays in the bags.<088>};
+        #if {$bid[got] == 0}
+        {
+            .bbox_echo {<faa>nothing more could be picked up, the rest stays in the bags.<088>};
+        };
+        #else
+        {
+            .bbox_echo {<faa>stopped after $bbox[loads] loads, the rest stays in the bags.<088>};
+        };
     };
     #var bid[state] idle;
     #var bagsFull 0;
@@ -1751,6 +1758,8 @@
         .bbox_tidy {<faa>still things on the floor after $bbox[max_passes] passes, leaving them.<088>};
         #return;
     };
+    #NOP -- Counts what this get picks up (bid[got]), .bbox_check stops the trip when it was nothing.;
+    .bid_full_on;
     get all;
     #NOP -- By its full name, since a wooden crate or another box in the loot answers to box as well and would get everything.;
     put all in mages box;
@@ -1761,6 +1770,7 @@
 #NOP -- a row that leave as much as before means it won't go (too heavy to carry, or the box won't take it);
 #alias {.bbox_check}
 {
+    #class {bident_full} {kill};
     #if {"$bbox[state]" != "box"}
     {
         #return;
@@ -1781,6 +1791,12 @@
     #if {$bbox[now] == 0}
     {
         .bbox_tidy {};
+        #return;
+    };
+    #NOP -- The first get picked up nothing at all since everything was too heavy, so more tries are no use.;
+    #if {$bbox[passes] == 1 && $bid[full] && $bid[got] == 0}
+    {
+        .bbox_abort {you carry too much to pick anything up, $bbox[now] things are still on the floor here};
         #return;
     };
     #if {$bbox[left] >= 0 && $bbox[now] >= $bbox[left]}

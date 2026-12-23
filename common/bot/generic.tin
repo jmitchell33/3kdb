@@ -46,6 +46,9 @@
 #NOP -- bot_finish_on to a line that shows up once it gets there. The bot then holds after its last step;
 #NOP -- and finishes on that line, so a loop or bot cycle starts from the right room (see .botFinishWait);
 #var bot[finish_wait] 0;
+#NOP -- 1 once the last step is sent and the bot still has to look at the last room (see .botStep);
+#var bot[last_room] 0;
+#undelay {bot_last_room};
 #if {&{bot_finish_on}} {
     #action {$bot_finish_on} {.botFinishArrived} {1};
 };
@@ -250,6 +253,13 @@
                 #echo {<cfb>   BOT HOLDING: BLOODARC IS ACTIVE   <088>};
             };
         } {
+            #NOP -- The last room came and nothing in it is left to kill, so the bot is done;
+            #if {"$bot[last_room]" == "1" && $bot[step] > &bot[steps][]} {
+                #var bot[last_room] 0;
+                #undelay {bot_last_room};
+                .botComplete;
+                #return;
+            };
             #NOP -- bot_step_hook: an alias a player can set in their own files, run before each step is sent.;
             #NOP -- It may pause the bot (.pause) to hold this step, then carry on later with .. (the step is sent then).;
             #NOP -- Nothing runs when the variable doesn't exist, so it changes nothing for anyone who hasn't set it.;
@@ -281,7 +291,7 @@
                     #if {&{bot_finish_on} || &{bot_finish_vnum}} {
                         .botFinishWait;
                     } {
-                        .botComplete;
+                        .botLastStep;
                     };
                 } {
                     ${bot[steps][${bot[step]}]};
@@ -290,6 +300,42 @@
             };
         };
     };
+};
+
+#NOP -- The last step is on its way. Finishing right here would leave a mob in the last room alive, so after a plain move the bot;
+#NOP -- waits for that room, fights what is in it and finishes on the next step. The step counter goes one past the end for that,;
+#NOP -- so a move that failed steps it back and sends the last step again like any other.;
+#NOP -- A lap that loops goes on in that room anyway, and a step that is a command of its own finishes right away.;
+#alias {.botLastStep} {
+    #var bot_last_wait 0;
+    #regex {$bot[steps][$bot[step]]} {{^(?:[nsewud]|[ns][ew]|out|enter|leave)$}} {
+        #var bot_last_wait 1;
+    };
+    #if {$bot[loop] && "$bot[stats][loop][mobs]" != "0"} {
+        #var bot_last_wait 0;
+    };
+    #if {"$bot[alias]" == "{kayos|findevent|findevent2}" || "$bot[finish_wait]" != "0"} {
+        #var bot_last_wait 0;
+    };
+    #if {!$bot_last_wait} {
+        .botComplete;
+        #return;
+    };
+    #var bot[last_room] 1;
+    #math bot[step] {$bot[step] + 1};
+    #delay {bot_last_room} {.botLastLook} {5};
+};
+
+#NOP -- No room came after the last step, so finish anyway, but not in a fight, on a ride or while the bot is held.;
+#alias {.botLastLook} {
+    #if {"$bot[last_room]" != "1" || "$bot[active]" != "1"} {
+        #return;
+    };
+    #if {$bot[paused] || $bot[foundmob] || $incombat || $bloodarc_active || "$bot_asleep" == "1" || @ride_waiting{}} {
+        #delay {bot_last_room} {.botLastLook} {5};
+        #return;
+    };
+    .botStep;
 };
 
 #alias {.botStopWalking} {
