@@ -3,6 +3,7 @@
 **Chaos**, mob class 3k to 866k
 
 - **Creator:** Distortion
+- **Align:** Good - 1 (small sheep)
 - **Rewards:** None seen: the small sheep carry no coins or items
 - **Reset:** Natural
 - **Rooms:** 16

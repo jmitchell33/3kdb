@@ -3,6 +3,7 @@
 **Science**, mob class 3k to 9k
 
 - **Creator:** Dayln
+- **Align:** Evil - 3 (guard roberts, global merc information technician, karyn al'ander, global merc special enforcer, mr. yuan shu's personal secretary)
 - **Rooms:** 17
 - **Rewards:** Coins - none, the mobs carry no gold Items - Scarlet and Gold Uniform (Guard Roberts), Model 93RS Clip (Guard Roberts), Model 93RS Pistol (enhanced) (Guard Roberts), Scarlet and Gold Boots (The Response Guard), Scarlet and Gold Helmet (The Response Guard), Scarlet and Gold Gloves (The Response Guard), Scarlet and Gold Bodysuit (The Response Guard), G14 Clip (The Response Guard), G14 Advanced Combat Rifle (enhanced) (The Response Guard)
 - **Reset:** Natural, usually 30-50 minutes
@@ -19,5 +20,6 @@ One bot round gave 0 coins (with 7/7 fleecing) and 3 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
+| Guard Roberts, Global Merc Information Technician | 5,726 to 6,156 | 0 | 0 | 0 | Model 93RS Pistol (enhanced), Model 93RS Clip, Scarlet and Gold Uniform |
 | Mr. Yuan Shu's Personal Secretary | 3,691 to 6,123 | 0 | 0 | 0 |  |
-| Guard Roberts, Global Merc Information Technician | 5,726 to 6,024 | 0 | 0 | 0 | Model 93RS Pistol (enhanced), Model 93RS Clip, Scarlet and Gold Uniform |
+| Karyn Al'Ander, Global Merc Special Enforcer | 5,889 | 0 | 0 | 0 | Scarlet and Gold Uniform, Modern Katana |

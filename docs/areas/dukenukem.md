@@ -19,7 +19,7 @@ One bot round gave 0 coins (with 7/7 fleecing) and 9 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Large Assault Pig | 46,102 to 46,269 | 0 | 0 | 1 | A set of used armor, Duke Nukem's Helmet (Kickass) |
-| Floating Trooper | 27,875 to 29,002 | 0 | 0 | 1 | A 9mm Pistol (enhanced) |
-| Assault Trooper | 15,916 to 18,430 | 0 | 0 | 2 | A 9mm Pistol (enhanced) |
+| Large Assault Pig | 46,102 to 47,172 | 0 | 0 | 2 | A set of used armor, Duke Nukem's Helmet (Kickass) |
+| Floating Trooper | 27,606 to 29,002 | 0 | 0 | 1 | A 9mm Pistol (enhanced) |
+| Assault Trooper | 15,591 to 18,430 | 0 | 0 | 2 | A 9mm Pistol (enhanced) |
 | Assault Pig | 11,425 to 12,701 | 0 | 0 | 1 | Duke Nukem's Helmet (Kickass) |

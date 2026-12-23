@@ -19,4 +19,4 @@ One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Fierce Desert Nomad | 2,986 to 5,992 | 0 | 0 | 0 | Pitted Scimitar |
+| Fierce Desert Nomad | 2,986 to 6,322 | 0 | 0 | 0 | Pitted Scimitar |

@@ -16,16 +16,16 @@
 
 ## Counted kills
 
-One bot round gave 10,800 coins (with 7/7 fleecing) and 46 items.
+One bot round gave 10,800 coins (with 7/7 fleecing) and 49 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Despian | 59,982 to 67,613 | 600 | 600 | 2 | A Laser Cartridge, A Laser Rifle |
-| Michael Aspian | 64,703 | 0 | 0 | 2 | Power Boots (radiating), Power Helmet (radiating) |
-| Varant Aspian | 57,957 to 58,835 | 0 | 0 | 1 | Power Cloak (radiating), Power Ring (radiating) |
-| Ragnok Aspian | 30,658 | 0 | 0 | 1 | A Keycard, Power Gloves (radiating), A Plasma Clip, A Heavy Plasma Rifle |
+| A Despian | 58,277 to 68,222 | 600 | 600 | 2 | A Laser Cartridge, A Laser Rifle |
+| Michael Aspian | 64,703 to 67,065 | 0 | 0 | 3 | Power Boots (radiating), Power Helmet (radiating) |
+| Varant Aspian | 57,818 to 58,835 | 0 | 0 | 3 | Power Cloak (radiating), Power Ring (radiating) |
+| Ragnok Aspian | 30,658 to 30,795 | 0 | 0 | 2 | A Keycard, Power Gloves (radiating), A Plasma Clip, A Heavy Plasma Rifle |
 | A Muton Man | 28,571 to 29,829 | 1,560 | 1,560 | 1 | A Laser Cartridge, Power Bar |
-| A Sectoid Leader | 22,627 to 27,531 | 0 | 0 | 1 | A Laser Rifle, A Laser Cartridge, Power Bar |
+| A Sectoid Leader | 22,561 to 27,531 | 0 | 0 | 1 | A Laser Rifle, A Laser Cartridge, Power Bar |
 | A Floater | 20,482 to 24,464 | 600 | 600 | 1 | A Laser Rifle, A Laser Cartridge, Power Bar |
-| A Sectoid | 20,407 to 23,324 | 600 | 600 | 0 | A Laser Rifle, A Laser Cartridge, Power Bar |
-| A Surgeon | 19,230 to 20,384 | 480 | 480 | 0 | A Scalpel |
+| A Sectoid | 20,407 to 23,324 | 600 | 600 | 1 | A Laser Rifle, A Laser Cartridge, Power Bar |
+| A Surgeon | 18,962 to 20,384 | 480 | 480 | 1 | A Scalpel |

@@ -15,8 +15,8 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Flame Giant (searing) | 76,020 | 0 | 0 | 1 |  |
+| Flame Giant (searing) | 76,020 to 82,803 | 0 | 0 | 2 | A Binded Spellbook |

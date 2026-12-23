@@ -20,4 +20,4 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A scruffy wild boy | 435 | 0 | 0 | 0 |  |
+| A scruffy wild boy | 435 to 451 | 0 | 0 | 0 |  |

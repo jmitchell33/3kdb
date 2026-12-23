@@ -3,47 +3,141 @@
 
 #unvar defense;
 
-#alias blockFormat {
-    #local blockName %1;
-    #local blockTotal %2;
-    
-    #math pctOfTotal {1.00 * $blockTotal / $defense[blocks][total] * 100};
-    #math pctOfHits {1.00 * $blockTotal / $defense[mob_attempts][total] * 100};
-    #format blockName {%n} {$blockName};
-    #format blockTotal {%g} {$blockTotal};
-    #format pctOfTotal {%d} {$pctOfTotal};
-    #format pctOfHits {%d} {$pctOfHits};
-    #format blockSummary {%+20s    %+9s    %+9s    %+9s} {$blockName} {$blockTotal} {${pctOfHits}%} {${pctOfTotal}%};
-    #echo $blockSummary;
-};
-
-
-#alias {defStats_reset} {
+#alias {defstats_reset} {
     #unvar defense;
     #echo {<bfc>Defense Stats Reset<088>};
 };
 
-#alias {defStats} {
-    #format tmpMobHits {%g} {$defense[mob_attempts][total]};
-    #format tmpHeader {%+20s    %+9s    %+9s    %+9s} {} {Total} {% Blocked} {% of Total};
-    #format tmpTitle  {%+48s} {   DEFENSE REPORT ($tmpMobHits Total Mob Attacks)};
-    #echo {<faa>$tmpTitle<088>};
-    #echo $tmpHeader;
+#NOP -- defstats: what mobs threw at you and what your defenses did about it.;
+#NOP -- Every count comes from the fight text, so it needs no numbers perk.;
+#alias {defstats} {
+    #var ds_melee 0;
+    #var ds_special 0;
+    #var ds_avoided 0;
+    #var ds_blocks 0;
+    #if {&{defense[mob_attempts][melee]}} {
+        #var ds_melee {$defense[mob_attempts][melee]};
+    };
+    #if {&{defense[mob_attempts][special]}} {
+        #var ds_special {$defense[mob_attempts][special]};
+    };
+    #if {&{defense[blocks][total]}} {
+        #var ds_blocks {$defense[blocks][total]};
+    };
+    #NOP -- A dodge or a shield block has only its own line, so it isn't in the melee or special count.;
+    #foreach {dodge;shield} {ds_name} {
+        #if {&{defense[blocks][general][$ds_name]}} {
+            #math ds_avoided {$ds_avoided + $defense[blocks][general][$ds_name]};
+        };
+    };
+    #math ds_total {$ds_melee + $ds_special + $ds_avoided};
+    #if {$ds_total + $ds_blocks == 0} {
+        #echo {<ffa>No attacks counted yet. Fight something, then try defstats again.<088>};
+        #return;
+    };
 
-    #NOP ensure at least one recorded defense exists before looping;
-    #local foundBlocks 0;
+    #format ds_line {%g} {$ds_total};
+    #format ds_len {%L} {$ds_line attacks from mobs};
+    #math ds_left {(51 + $ds_len) / 2};
+    #format ds_line {%+${ds_left}s} {$ds_line attacks from mobs};
+    #format ds_line {%-51s} {$ds_line};
+    #echo {<bbb>┌───────────────────────────────────────────────────┐<088>};
+    #echo {<bbb>│<ffa>                  DEFENSE REPORT                   <bbb>│<088>};
+    #echo {<bbb>│<fff>%s<bbb>│<088>} {$ds_line};
 
-    #foreach *defense[blocks][] category {
-        #foreach *defense[blocks][$category][] type {
-            #if {$defense[blocks][$category][$type] > 0} {
-                blockFormat $type $defense[blocks][$category][$type];
-                #var foundBlocks 1;
+    .ds_head {ATTACKS ON YOU} {% of all} {};
+    .ds_row {Melee} {$ds_melee} {$ds_total} {0};
+    .ds_row {Specials} {$ds_special} {$ds_total} {0};
+    .ds_row {Dodged or shielded} {$ds_avoided} {$ds_total} {0};
+
+    #NOP -- The damage type is only known when the text of the special gives it away.;
+    #if {$ds_special > 0} {
+        #var ds_src {};
+        #var ds_known 0;
+        #foreach {*defense[mob_attempts][]} {ds_name} {
+            #if {"$ds_name" != "{melee|special|total}"} {
+                #var ds_src[$ds_name] {$defense[mob_attempts][$ds_name]};
+                #math ds_known {$ds_known + $defense[mob_attempts][$ds_name]};
             };
+        };
+        .ds_head {SPECIALS BY TYPE} {% of specials} {};
+        .ds_sorted {$ds_special} {0};
+        #if {$ds_special > $ds_known} {
+            #math ds_known {$ds_special - $ds_known};
+            .ds_row {Type not shown} {$ds_known} {$ds_special} {0};
         };
     };
 
-    #if {!$foundBlocks} {
-        #echo {No defense data recorded.};
+    #if {$ds_blocks > 0} {
+        #var ds_src {};
+        #foreach {*defense[blocks][]} {ds_cat} {
+            #if {"$ds_cat" != "total"} {
+                #foreach {*defense[blocks][$ds_cat][]} {ds_name} {
+                    #if {!&{ds_src[$ds_name]}} {
+                        #var ds_src[$ds_name] 0;
+                    };
+                    #math ds_src[$ds_name] {$ds_src[$ds_name] + $defense[blocks][$ds_cat][$ds_name]};
+                };
+            };
+        };
+        .ds_head {YOUR DEFENSES} {% of all} {share};
+        .ds_sorted {$ds_total} {$ds_blocks};
+    };
+    #echo {<bbb>└───────────────────────────────────────────────────┘<088>};
+    #unvar ds_src;
+};
+
+#NOP -- .ds_head <title> <column> <last column>: a line across the report and the headings of the next part.;
+#alias {.ds_head} {
+    #echo {<bbb>├───────────────────────────────────────────────────┤<088>};
+    #if {"%3" == ""} {
+        #format ds_line {%-22s%+10s%+15s} {%1} {count} {%2};
+    } {
+        #format ds_line {%-20s%+10s%+10s%+7s} {%1} {count} {%2} {%3};
+    };
+    #echo {<bbb>│  <acf>%s  <bbb>│<088>} {$ds_line};
+};
+
+#NOP -- .ds_row <name> <count> <all> <all of the last column, or 0 for no last column>.;
+#alias {.ds_row} {
+    #format ds_text {%n} {%1};
+    #format ds_num {%g} {%2};
+    .ds_pct {%2} {%3};
+    #if {"%4" == "0"} {
+        #format ds_line {%-22s%+10s%+15s} {$ds_text} {$ds_num} {$ds_pct};
+    } {
+        #var ds_pct1 {$ds_pct};
+        .ds_pct {%2} {%4};
+        #format ds_line {%-20s%+10s%+10s%+7s} {$ds_text} {$ds_num} {$ds_pct1} {$ds_pct};
+    };
+    #echo {<bbb>│  <fff>%s  <bbb>│<088>} {$ds_line};
+};
+
+#NOP -- .ds_pct <count> <all>: rounded to a whole percent in ds_pct.;
+#alias {.ds_pct} {
+    #var ds_pct {-};
+    #if {%2 > 0} {
+        #math ds_pct {(200 * %1 + %2) / (2 * %2)};
+        #if {%1 > 0 && $ds_pct == 0} {
+            #var ds_pct {<1};
+        };
+        #var ds_pct {${ds_pct}%};
+    };
+};
+
+#NOP -- .ds_sorted <all> <all of the last column>: a row for everything in ds_src, the biggest count first.;
+#alias {.ds_sorted} {
+    #while {&ds_src[] > 0} {
+        #var ds_best {};
+        #var ds_max -1;
+        #foreach {*ds_src[]} {ds_name} {
+            #if {$ds_src[$ds_name] > $ds_max} {
+                #var ds_max {$ds_src[$ds_name]};
+                #var ds_best {$ds_name};
+            };
+        };
+        #unvar ds_src[$ds_best];
+        .ds_row {$ds_best} {$ds_max} {%1} {%2};
     };
 };
 

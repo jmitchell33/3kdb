@@ -3,7 +3,7 @@
 **Chaos**, mob class 34 to 188k
 
 - **Creator:** Drakacanus
-- **Align:** Good - 23 (alchemist, arachnomaniac, babette, baphomet, the baptiser, blob of living flesh, cabal, ...) Evil - 2 (devil, graveyard caretaker) Neutral - 3 (barker, spider, wraith)
+- **Align:** Good - 25 (alchemist, arachnomaniac, babette, baphomet, the baptiser, blob of living flesh, cabal, ...) Evil - 4 (devil, graveyard caretaker, madman, priest) Neutral - 3 (barker, spider, wraith)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #96 Evil God Coins - none, the mobs carry no gold Items - A rattlesnake rattle (Snake), The bloated, half eaten remains of an adventurer (Boggoblin, Bat), A heavy pair of work gloves (Worker), A large crate (Worker), An amulet of the moon (Shifter), A staff with a strange holy symbol (Priest), A multicolored robe (Priest), A strange dagger (Man), A nasty, ash club (Peacekeeper), A lightly glowing, pine club (Peacekeeper)
 - **Rooms:** 161
@@ -46,8 +46,8 @@ One bot round gave 2,336 coins (with 7/7 fleecing) and 64 items.
 | Alchemist | 4,796 | 0 | 0 | 0 | Eyes |
 | Arachnomaniac | 3,486 | 0 | 0 | 0 |  |
 | A burly dockworker | 374 to 2,958 | 0 | 0 | 0 | A large crate, A heavy pair of work gloves |
-| A peacekeeper | 1,296 to 1,968 | 0 | 0 | 0 | Leather Armour, A small, oak club, A shining, pine club, A lightly glowing, ash club, A small, ash club, A long, birch club, A light, aspen club, A jagged, cedar club, A glowing, oak club, A light, birch club, A long, ash club, A short, elm club |
-| The graveyard caretaker | 1,432 to 1,636 | 0 | 0 | 0 | A bag, A new shovel |
+| A peacekeeper | 1,226 to 1,968 | 0 | 0 | 0 | Leather Armour, A small, oak club, A shining, pine club, A lightly glowing, ash club, A small, ash club, A long, birch club, A light, aspen club, A jagged, cedar club, A glowing, oak club, A light, birch club, A long, ash club, A short, elm club |
+| The graveyard caretaker | 1,432 to 1,782 | 0 | 0 | 0 | A bag, A new shovel |
 | A blob of living flesh | 1,584 | 0 | 0 | 0 |  |
 | A priest | 950 to 1,581 | 0 | 0 | 0 | A multicolored robe, A staff with a strange holy symbol |
 | A grave ghoul | 373 to 785 | 0 | 0 | 0 |  |

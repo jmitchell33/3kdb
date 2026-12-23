@@ -3,6 +3,7 @@
 **Fantasy**, mob class 359 to 9k
 
 - **Creator:** Distortion
+- **Align:** Good - 6 (red fox, sand crab, small bunny rabbit, small fuzzy squirrel, small lion, small sheep) Evil - 1 (python) Neutral - 2 (snapper turtle, strong mountain lion)
 - **Rewards:** A Fox Tail (foxes), A Lion's Claw (lions), Turtle Shell (turtles), 50 to 400 coins a kill
 - **Rooms:** 38
 - **Reset:** Natural, usually 30-50 minutes
@@ -19,12 +20,12 @@ One bot round gave 5,316 coins (with 7/7 fleecing) and 16 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Strong Mountain Lion | 8,921 to 9,428 | 480 | 480 | 0 | A Lion's Claw |
-| A Small Lion | 7,804 to 8,394 | 240 | 240 | 0 |  |
-| A Sand Crab | 5,247 to 5,376 | 120 | 120 | 0 | A Crab's Pincer |
-| A Small Sheep | 2,882 to 4,136 | 0 | 0 | 0 |  |
-| A Python | 3,174 to 3,646 | 156 | 156 | 0 |  |
-| A Red Fox | 2,754 to 3,221 | 180 | 180 | 0 | A Fox Tail |
+| A Strong Mountain Lion | 8,921 to 9,498 | 440 | 480 | 0 | A Lion's Claw |
+| A Small Lion | 7,804 to 8,477 | 240 | 240 | 0 |  |
+| A Sand Crab | 5,218 to 5,578 | 120 | 120 | 0 | A Crab's Pincer |
+| A Small Sheep | 2,876 to 4,136 | 0 | 0 | 0 |  |
+| A Python | 3,174 to 3,793 | 156 | 156 | 0 |  |
+| A Red Fox | 2,754 to 3,222 | 180 | 180 | 0 | A Fox Tail |
 | Small Bunny Rabbit | 811 to 895 | 84 | 84 | 0 |  |
-| Small Fuzzy Squirrel | 384 to 760 | 60 | 60 | 0 |  |
+| Small Fuzzy Squirrel | 373 to 784 | 60 | 60 | 0 |  |
 | Snapper Turtle | 358 to 755 | 0 | 0 | 0 | Turtle Shell |

@@ -20,8 +20,8 @@ One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Dalyn, The High Wizard of Typos | 77,465 to 77,670 | 0 | 0 | 1 | Sprintf ERROR (enchanted), The Golden Book of Severing (closed) |
+| Dalyn, The High Wizard of Typos | 76,979 to 77,670 | 0 | 0 | 2 | Sprintf ERROR (enchanted), The Golden Book of Severing (closed) |
 | A Humanoid Shaped Mass of Mental Energy | 46,044 to 48,729 | 0 | 0 | 2 |  |
 | A Ravenous Where-Shark | 16,469 to 17,038 | 0 | 0 | 0 |  |
-| A Formless Mass of Mental Energy | 10,639 to 11,126 | 0 | 0 | 0 |  |
-| A Dessert Nomad | 8,744 to 8,964 | 0 | 0 | 0 |  |
+| A Formless Mass of Mental Energy | 10,639 to 11,299 | 0 | 0 | 0 |  |
+| A Dessert Nomad | 8,744 to 9,280 | 0 | 0 | 0 |  |

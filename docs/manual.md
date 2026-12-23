@@ -1104,7 +1104,7 @@ If 3kdb has no scripts for the guild you name, only the game swaps and 3kdb says
 - `3kReport` is the kill report. `3kReport 10` shows your last 10 kills, and `3kReport <mob>` filters by mob. `3kReport-clear` clears it. At 1000 kills it clears itself and tells you, since a report that grows all session can get big enough to crash tt++. `toggle report_cap` turns that off.
 - `dstats` is the damage report, and `dreset` resets it. It needs the numbers perk.
 - 3kdb checks for the numbers perk at each login, including coming back from linkdeath, by sending `numbers` and hiding the answer. If the game doesn't answer, it finds the perk from your first `You hit ... for N damage.` line instead. `toggle numbers` turns it off: 3kdb sends `numbers off` to the game and acts like you don't have the perk, so no `dstats`, and it aims at mobs by their short name. Turning it back on sends `numbers on`. Typing `numbers on` or `numbers off` yourself flips the toggle to match, and nothing you type is hidden. `numbers-info` shows where it's at.
-- `defStats` is the defense report, and `defStats_reset` resets it.
+- `defstats` is the defense report, and `defstats_reset` resets it. It shows the attacks on you (melee swings with the misses included, specials, and what you dodged or blocked with a shield), the specials by damage type, and what each of your defenses did. It counts the fight text, so it doesn't need the numbers perk.
 - `istats` is the item tracker, and `istats_reset` resets it.
 - `rounds` is the combat round tracker. Turn it on with `toggle rounds`. It shows your rounds all time, this session, and how many each guild level took. It reads your guild level from `score`, and `recover` checks `score` by itself, for any guild. `rounds note <text>` adds your own line to the log, `rounds check` reads `score` again, and `rounds-help` explains it all. 3kdb also reads `score` (hidden) at every login and return from linkdeath, and typing `score` yourself always shows it. It keeps its own count, so nothing that clears `total_rounds` touches it. The count is saved every round to `logs/<your system username>/rounds/`, so a crash or linkdeath loses at most one round.
 - `reset_xp` resets the XP tracker on the data panel.
@@ -1398,7 +1398,13 @@ That lists the groups you can hide, such as combat spam and blank lines.
 
 A hidden line still does its work: actions, bots and trackers read it as before, it just isn't shown. `gag-` and `gag-clear` take every gag of the group away again.
 
-Special attacks of mobs in 130 areas are counted for `defStats`, with their damage type where the text gives it away. `combat_area` and `combat_generic` both hide them.
+#### Mob specials
+
+3kdb knows the special attacks of mobs in 162 areas. You see their lines as they happen, unless `combat_area` or `combat_generic` hides them:
+
+- `gag- combat_area` and `gag- combat_generic` show them.
+- `gag+ combat_area` hides them.
+- `defstats` shows how many you took, by damage type where the text gives it away. Hidden ones are counted too.
 
 The gags are in `common/gags/`. There's a small file for each area (`common/gags/area/`) and guild (`common/gags/guild/`), and the specials are in `modules/defense_tracker/specials/`, also one file for each area. A new file needs a `#read` line in the `index.tin` next to it. `gags_area.tin` and `gags_combat_guild.tin` are copies for clients like dankclient, which look for those names. After changing an area or guild file, run `python3 scripts/gag_lists.py` to update them.
 
@@ -2212,12 +2218,12 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `truckDmg-clear`: reset truck damage tracking.
 - `mountDmg-clear`: reset mount damage tracking.
 - `supportDmg-clear`: reset support mech damage tracking.
-- `defStats`: defense tracking report.
+- `defstats`: defense report - attacks on you, specials by damage type and what your defenses stopped, no numbers perk needed.
 - `istats`: item tracker extraordinaire.
 - `istats_reset`: reset item tracker.
 - `rounds`: combat rounds all time, this session and per guild level, plus each necro tier message from read runes. Turn on with toggle rounds. Usage: `rounds`, `rounds note <text>` or `rounds check`
 - `rounds-help`: what the round tracker does and its commands.
-- `defStats_reset`: reset defense stats tracker.
+- `defstats_reset`: reset the defstats counts.
 - `spellDmg-clear`: clear spell damage tracker.
 - `fdmgStats`: fremen damage approximation report - no numbers perk needed.
 - `fdmgTable`: fremen damage band breakdown - optional source arg. Usage: `fdmgTable <source>`

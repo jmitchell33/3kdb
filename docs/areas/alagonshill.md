@@ -3,6 +3,7 @@
 **Fantasy**, mob class 2k to 20k
 
 - **Creator:** Devesine
+- **Align:** Good - 2 (ghost of a young boy, skeleton of a young boy) Evil - 1 (ghost of a young girl)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** a tin whistle, 90 coins (Skeletal Boy), a battered ball (ghost)
 - **Rooms:** 14
@@ -16,10 +17,10 @@
 
 ## Counted kills
 
-One bot round gave 112 coins (with 7/7 fleecing) and 1 item.
+One bot round gave 153 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A skeleton of a young boy | 19,145 to 19,869 | 78 | 112 | 1 | a tin whistle (enchanted) |
-| The ghost of a young boy | 5,284 | 0 | 0 | 0 |  |
-| The ghost of a young girl | 2,176 to 4,320 | 0 | 0 | 0 |  |
+| A skeleton of a young boy | 17,924 to 19,869 | 103 | 153 | 1 | a tin whistle (enchanted) |
+| The ghost of a young boy | 4,829 to 6,128 | 0 | 0 | 0 |  |
+| The ghost of a young girl | 1,962 to 4,829 | 0 | 0 | 0 |  |
