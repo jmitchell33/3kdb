@@ -3,11 +3,35 @@
 **Fantasy**, mob class 29k to 181k
 
 - **Creator:** Rumor
+- **Align:** Evil - 11 (aasgeier, faelst, gesundheit, krug, mollig, phester, ...)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #95 Crystals of Ao Medal - Champion of Ao
 - **Rooms:** 30
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay ao
 - **Getting back:** board ferry, w, 8n, 7e, portal
-- **Note:** A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence.
+- **Note:** A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence. THIEF: Sqeek, in the hut in the jungle south of the path (a room in from the docks), strips your keeps and steals from your inventory about a second after you walk in. Stay out of his room, the bot and the speedruns do. He respawns in about 10 seconds and his corpse gives most of it back. Ubel, Zaubernuss and Widerlich each bar a way until they are dead. A hidden pit (search grass) holds Luerk, and the rock ledge with Aasgeier needs flying.
+- **Bot mobs:** Mollig, Faelst, Zaubernuss, Spuue, Maelicious, Gibbergeist, Phester, Luerk, Aasgeier, Widerlich, Ubel, Gesundheit, Krug
+- **Bots:** `isleofao`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 1,110 coins (with 7/7 fleecing) and 17 items, and 100 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Gibbergeist | 153,562 | 0 | 0 | 101 | Skulkarver (enchanted), Goblinmail |
+| Maelicious | 95,095 | 0 | 0 | 1 | Energy Amulet, Goblin Shield, Goblin Spear |
+| Zaubernuss | 74,236 | 0 | 0 | 1 | a very small rock, Malachite ring, A Poison wand |
+| Ubel | 64,070 | 0 | 0 | 1 | Goblin Robe, Ebonite Staff (enchanted) |
+| Luerk | 63,334 | 0 | 0 | 1 | Goblin Spear |
+| Widerlich | 61,476 to 61,478 | 0 | 0 | 1 | Goblin Gauntlets |
+| Phester | 57,708 | 0 | 0 | 1 | Goblin Boots, Goblin Spear |
+| Gesundheit | 53,941 | 0 | 0 | 1 | Goblin Spear |
+| Faelst | 49,064 | ? | ? | 1 | Goblin Spear |
+| Krug | 43,990 | 0 | 0 | 1 | goblin ale, Goblin Spear |
+| Aasgeier | 43,966 | 0 | 0 | 1 |  |
+| Mollig | 42,720 | 0 | 0 | 1 | Goblin Shield, Goblin Spear |
+| Spuue | 42,015 | 0 | 0 | 1 | Goblin Spear |
+| Sqeek | 32,764 to 39,694 | 555 | 597 | 1 |  |

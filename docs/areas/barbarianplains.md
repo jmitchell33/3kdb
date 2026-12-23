@@ -8,7 +8,7 @@
 - **Rooms:** 72
 - **Getting there:** portal, 12n, leave, 5n, 13w, s, w
 - **Getting back:** 3e, 3n, 2e, 3n, w, portal
-- **Note:** The Barbarian Lord wields the sword of the area, the barbarian High Lord's Sword. Its handle has an empty socket. The way to him is through the hall of war (west of the plains room 20285). pull rope on the dock drops you under the lake (search muck there finds a stone stuck in it), swim towards the light brings you back. The dock then stays sunk until the area resets. Things on the ground are too far away to pick up while you float, so land first.
+- **Note:** The Barbarian Lord wields the sword of the area, the barbarian High Lord's Sword. Its handle has an empty socket. The way to him is through the hall of war (west of the plains room 20285). pull rope on the dock drops you under the lake (search muck, then dig stone, gets you a strange orb), swim towards the light brings you back. With the sword in hand, fit orb puts the orb in the socket. The dock then stays sunk until the area resets. Things on the ground are too far away to pick up while you float, so land first.
 - **Bot mobs:** Barbarian Lord, Barbarian Jemadar, Barbarian Hunter, Barbarian Mystical Seer, Barbarian Man, Barbarian Woman, Barbarian Boy, Barbarian Girl, Red Fox, Small Black Beetle, Bison, Groundhog, Rattlesnake
 - **Bots:** `barbarianplains`
 
@@ -37,4 +37,5 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 | A fat barbarian boy | 4,650 | 0 | 0 | 0 |  |
 | A little barbarian boy | 4,147 | 0 | 0 | 0 |  |
 | A groundhog | 1,896 | 0 | 0 | 0 |  |
+| Giant Wasp | 437 | 0 | 0 | 0 |  |
 | A small black beetle | 92 to 183 | 0 | 0 | 0 |  |

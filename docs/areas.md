@@ -82,7 +82,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Dexter's Laboratory - Spacestation](#dexterslaboratoryspacestation) | 373k to 1.5M |  |  |  |
 | [Diablo II](#diabloii) | 34 to 1.6M | Evil |  |  |
 | [Disney World](#disneyworld) | 92 to 27k |  |  | disneyworld |
-| [Dog Pound](#dogpound) | 373 to 7k |  |  |  |
+| [Dog Pound](#dogpound) | 373 to 7k | Good - 6 (cocker spaniel, collie, dachshund, fox terrier, german shepherd, retriever) |  | dogpound |
 | [Dr. Seuss' Hunches](#drseusshunches) | 3k to 9k |  |  |  |
 | [Dragonball Z](#dragonballz) | 92 to 61k |  |  | dbz |
 | [Dragonlance Solace](#dragonlancesolace) | 92 to 6k | Good - 1 (tasslehoff burfoot) Evil - 1 (a rat) |  |  |
@@ -370,7 +370,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 - **Rooms:** 23
 - **Getting there:** enter, 3e, 2s, 2e, s, 2w, buy 4, theatre, 2w, watch
 - **Getting back:** exit, 2e, s, 2e, n, 2w, 2n, 3w, vortex
-- **Note:** A MESSAGE FROM THE CHAOS BUREAU OF FAIR WARNINGS This area contains adult language and sexually suggestive content. The area may not be appropriate for younger players or for players who find Will Ferrell comedies offensive.
+- **Note:** A MESSAGE FROM THE CHAOS BUREAU OF FAIR WARNINGS This area contains adult language and sexually suggestive content. The area may not be appropriate for younger players or for players who find Will Ferrell comedies offensive. The bot skips Ron Burgundy, who sits in his office east of the Bullpen. He is the biggest one here (3.4M), pays the same 3,060 coins as the others and dropped nothing.
 - **Bot mobs:** Brick Tamland, Wes Mantooth, Frank Vitchard, Arturo Mendes, Brian Fantana, Ed Harken, Champ Kind, Garth Holladay, Veronica Corningstone
 - **Bots:** `anchorman`
 
@@ -1109,9 +1109,14 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 **Chaos**, mob class 373 to 7k
 
 - **Creator:** Rumor
+- **Align:** Good - 6 (cocker spaniel, collie, dachshund, fox terrier, german shepherd, retriever)
 - **Reset:** Natural, usually 30-50 minutes
+- **Rooms:** 11
 - **Getting there:** enter, 2n, pull leash
 - **Getting back:** exit, 2s, vortex
+- **Note:** Six open cages and one behind a barred door at the south end of the hallway. The key is in the desk drawer in the office (search drawer), then unlock door and open door. The door uses the key up. The bulldog in there attacks on sight.
+- **Bot mobs:** Fox Terrier, Dachshund, Cocker Spaniel, Collie, Retriever, German Shepherd, Bulldog
+- **Bots:** `dogpound`
 
 <a id="drseusshunches"></a>
 ### Dr. Seuss' Hunches
@@ -3412,7 +3417,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Dragon](#dragon) | 51k to 102k |  |  |  |
 | [Dragon Isle](#dragonisle) | 184 to 996k |  |  |  |
 | [Dragon Isle](#dragonisle2) | 7k to 922k |  |  |  |
-| [Dragon Labyrinth](#dragonlabyrinth) | 92k to 775k |  |  |  |
+| [Dragon Labyrinth](#dragonlabyrinth) | 92k to 775k | Evil - 5 (ophidian general, ophidian hunter, ophidian tracker, ophidian warrior, ophidian worker) |  | dragonlabyrinth |
 | [Dragon Lair](#dragonlair) |  |  |  |  |
 | [Dreamville](#dreamville) | 71 to 374k |  |  | dreamville |
 | [Druid Copse](#druidcopse) | 4k to 13k | Good |  |  |
@@ -3473,7 +3478,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ice Mountains](#icemountains) | 4 to 49M |  |  |  |
 | [Icy Grave](#icygrave) |  |  |  |  |
 | [Island of Tapan](#islandoftapan) | 6k to 462k | Good - 4 (iguana lizard, leader of the tapan natives, temple guard, toucan bird) Evil - 5 (anaconda snake, boa constrictor, caiman crocodile, snake demon, tarantula) Neutral - 3 (basilisk lizard, mosquito, spider monkey) |  | islandoftapan |
-| [Isle of Ao](#isleofao) | 29k to 181k |  |  |  |
+| [Isle of Ao](#isleofao) | 29k to 181k | Evil - 11 (aasgeier, faelst, gesundheit, krug, mollig, phester, ...) |  | isleofao |
 | [Isle of Bones](#isleofbones) | 3k to 16k |  |  | isleofbones |
 | [Isle of Equinity](#isleofequinity) | 846 to 64k |  |  |  |
 | [Isle of Kimlark](#isleofkimlark) | 156 to 427k* |  |  |  |
@@ -3587,7 +3592,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Talbo's Forest Home](#talbosforesthome) | 168 to 4k |  |  |  |
 | [Taslen](#taslen) | 92 to 418k |  |  | taslen |
 | [Teek's Island](#teeksisland) | 26k to 57k |  |  |  |
-| [Temple of Alythra](#templeofalythra) | 19k to 40k |  |  |  |
+| [Temple of Alythra](#templeofalythra) | 19k to 40k | Evil - 2 (apprentice cultist, junior cultist) |  | templeofalythra |
 | [Temple of Drackonus](#templeofdrackonus) | 156 to 99k | Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 2 (death guardian, sinner) Neutral - 20 (black stallion, black stone gargoyle, blood general, blood shark, bouncer, cobra, ...) |  | templeofdrackonus |
 | [Temple of Light](#templeoflight) | 255 to 7k |  |  |  |
 | [Temple of Qiao Hou](#templeofqiaohou) | 16k to 20k |  |  |  |
@@ -3611,7 +3616,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Old Hermit](#oldhermit) |  |  |  |  |
 | [The Overlands](#overlands) | 359 to 9k |  |  | overlands |
 | [The Plane of Fire](#planeoffire) | 26k to 569k |  |  |  |
-| [The Village of Erah](#villageoferah) | 113k to 341k |  |  |  |
+| [The Village of Erah](#villageoferah) | 113k to 341k | Neutral - 7 (burly elven soldier, cloth-wrapped elven skeleton, powerful elven soldier, short elven skeleton, slender elven soldier, strong elven soldier, ...) |  | erah |
 | [The Wayhaven Pub](#wayhavenpub) | 168k to 168k |  |  |  |
 | [Theatre of Souls](#theatreofsouls) | 38k to 60k | Repulsive and Loathsome - 1 Evil - 3 |  | theatreofsouls |
 | [Thistlebeard's Galleon](#thistlebeardsgalleon) | 3k to 15k |  |  |  |
@@ -4663,11 +4668,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 92k to 775k
 
 - **Creator:** Rumor
+- **Align:** Evil - 5 (ophidian general, ophidian hunter, ophidian tracker, ophidian warrior, ophidian worker)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 163
 - **Getting there:** 7w, 8s, e, buy pass, charter ao
 - **Getting back:** board ferry, w, 8n, 7e
+- **Note:** The bot clears the Ophidian castle behind the jungle entrance. The four dragon caverns are under the island. Their turns throw you into another room of the same level now and then, and the room descriptions change at every reboot. A speedrun or a bot finds its own way back. Lixvius (search bay) and Nimbus (search bed) only open during the Crystals of Ao quest, and the gate to Char needs clarity from Pooki Maya.
+- **Bot mobs:** Ophidian Hunter, Ophidian General, Ophidian Warrior, Ophidian Worker, Ophidian Tracker, Ophidian Shaman, Choker, Cloaker, Darkmantle
+- **Bots:** `dragonlabyrinth`
 
 <a id="dragonlair"></a>
 ### Dragon Lair
@@ -5470,12 +5479,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 29k to 181k
 
 - **Creator:** Rumor
+- **Align:** Evil - 11 (aasgeier, faelst, gesundheit, krug, mollig, phester, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #95 Crystals of Ao Medal - Champion of Ao
 - **Rooms:** 30
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay ao
 - **Getting back:** board ferry, w, 8n, 7e, portal
-- **Note:** A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence.
+- **Note:** A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence. THIEF: Sqeek, in the hut in the jungle south of the path (a room in from the docks), strips your keeps and steals from your inventory about a second after you walk in. Stay out of his room, the bot and the speedruns do. He respawns in about 10 seconds and his corpse gives most of it back. Ubel, Zaubernuss and Widerlich each bar a way until they are dead. A hidden pit (search grass) holds Luerk, and the rock ledge with Aasgeier needs flying.
+- **Bot mobs:** Mollig, Faelst, Zaubernuss, Spuue, Maelicious, Gibbergeist, Phester, Luerk, Aasgeier, Widerlich, Ubel, Gesundheit, Krug
+- **Bots:** `isleofao`
 
 <a id="isleofbones"></a>
 ### Isle of Bones
@@ -7003,11 +7015,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 19k to 40k
 
 - **Creator:** Riekl
+- **Align:** Evil - 2 (apprentice cultist, junior cultist)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 30
 - **Getting there:** portal, 15e, leave, 6e, path
 - **Getting back:** path, 6w, enter, 15w, portal
 - **Note:** Note titled 'Temple of Alythra (Riekl, Thu Nov 09 10:58:38 2006): An ancient temple has been re-discovered after a forest fire lead explorers to the entrance. The temple appears to be dedicated to a goddess long forgotten. You will find the entrance in a path in the realm of fantasy.
+- **Bot mobs:** Cultist
+- **Bots:** `templeofalythra`
 
 <a id="templeofdrackonus"></a>
 ### Temple of Drackonus
@@ -7111,7 +7126,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Rooms:** 72
 - **Getting there:** portal, 12n, leave, 5n, 13w, s, w
 - **Getting back:** 3e, 3n, 2e, 3n, w, portal
-- **Note:** The Barbarian Lord wields the sword of the area, the barbarian High Lord's Sword. Its handle has an empty socket. The way to him is through the hall of war (west of the plains room 20285). pull rope on the dock drops you under the lake (search muck there finds a stone stuck in it), swim towards the light brings you back. The dock then stays sunk until the area resets. Things on the ground are too far away to pick up while you float, so land first.
+- **Note:** The Barbarian Lord wields the sword of the area, the barbarian High Lord's Sword. Its handle has an empty socket. The way to him is through the hall of war (west of the plains room 20285). pull rope on the dock drops you under the lake (search muck, then dig stone, gets you a strange orb), swim towards the light brings you back. With the sword in hand, fit orb puts the orb in the socket. The dock then stays sunk until the area resets. Things on the ground are too far away to pick up while you float, so land first.
 - **Bot mobs:** Barbarian Lord, Barbarian Jemadar, Barbarian Hunter, Barbarian Mystical Seer, Barbarian Man, Barbarian Woman, Barbarian Boy, Barbarian Girl, Red Fox, Small Black Beetle, Bison, Groundhog, Rattlesnake
 - **Bots:** `barbarianplains`
 
@@ -7321,11 +7336,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Fantasy**, mob class 113k to 341k
 
 - **Creator:** Revelation
+- **Align:** Neutral - 7 (burly elven soldier, cloth-wrapped elven skeleton, powerful elven soldier, short elven skeleton, slender elven soldier, strong elven soldier, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 15
 - **Getting there:** portal, 12n, leave, 4n, 8w, enter
 - **Getting back:** leave, 6n, 2w, portal
-- **Note:** This area is riddled with the undead, a necromancers dream! Many undead elven soldiers are stationed within the area with skeletons roaming the roads. This area will give you plenty of random item drops.
+- **Note:** This area is riddled with the undead, a necromancers dream! Many undead elven soldiers are stationed within the area with skeletons roaming the roads. This area will give you plenty of random item drops. The bot erah walks the village only, not the Necropolis or the Banshee's Lair. The forge in the blacksmith's workshop has a rusted door: open door, then search forge finds an item (a crystal ball when we did it). It is only a stash, there is no way inside.
+- **Bot mobs:** Elven Soldier, Elven Skeleton
+- **Bots:** `erah`
 
 <a id="wayhavenpub"></a>
 ### The Wayhaven Pub
@@ -8037,7 +8055,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Underwood Disease Testing Center](#underwooddiseasetestingcenter) | 280 to 7k |  |  |  |
 | [USS Enterprise (TNG)](#ussenterprisetng) | 34 to 8k |  |  |  |
 | [Valley of the Tribes](#valleyofthetribes) | 26k to 54k |  |  | valleyofthetribes |
-| [Voodoo Scavengers](#voodooscavengers) | 12k to 116k |  |  |  |
+| [Voodoo Scavengers](#voodooscavengers) | 12k to 116k | Good - 8 (devastatingly beautiful gangmember, gangmember clad in white, gentle, radiant young woman, giggly voodoo priestess, massive bare-knuckle gangmember, slow, lumbering gangmember, ...) Evil - 3 (amazonian gangmember, grizzled, burly gangmember, hulking figure in the dark) Neutral - 9 (aging boxer gangmember, capricious voodoo hounsis, dreadlocked, immense gangmember, dreadlocked, muscular gangmember, dreadlocked, toned gangmember, heavily scarred trapper, ...) |  | voodooscavengers |
 | [Warhammer 40,000](#warhammer40000) | 71 to 19k |  |  | warhammer |
 | [Water Tower](#watertower) | 8k to 28k | 5 : Neutral |  |  |
 | [Wax Museum](#waxmuseum) | 15k to 70k | Repulsive and Loathsome Neutral Good |  |  |
@@ -9786,11 +9804,15 @@ Bots that search the whole realm: `findevent`, `findevent2`
 **Science**, mob class 12k to 116k
 
 - **Creator:** Requiem
+- **Align:** Good - 8 (devastatingly beautiful gangmember, gangmember clad in white, gentle, radiant young woman, giggly voodoo priestess, massive bare-knuckle gangmember, slow, lumbering gangmember, ...) Evil - 3 (amazonian gangmember, grizzled, burly gangmember, hulking figure in the dark) Neutral - 9 (aging boxer gangmember, capricious voodoo hounsis, dreadlocked, immense gangmember, dreadlocked, muscular gangmember, dreadlocked, toned gangmember, heavily scarred trapper, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Mission - Eliminate the Invaders Mission - Access the Terminals Mission - Transaction Completed
 - **Rooms:** 52
 - **Getting there:** enter, u, 3e, d, e, path, 10e, 2s, d
 - **Getting back:** u, 2n, 10w, path, w, u, 3w, d, out
+- **Note:** Two floors: the hideout and garage above, the shrines and a cavern below. The hole behind the throne (enter hole, d, open grate, s) drops you to the lower floor, and the stairs lead back up (push up). Once you step into the cage in the cavern (the Bosou Pit) nobody leaves until both fighters are dead. The three apprentices carry The Book of Voodoo Lore, Ritual and Icons, which can be read (open and read) and tell about a ceremony with the mambo Laveau.
+- **Bot mobs:** Gangmember, Wiry Scavenger Mechanic, Hulking Figure in the Dark, Heavily Scarred Trapper, Capricious Voodoo Hounsis, Elegant Voodoo Apprentice, Giggly Voodoo Priestess, Gentle, Radiant Young Woman, Wild-eyed Bone Reader
+- **Bots:** `voodooscavengers`
 
 <a id="warhammer40000"></a>
 ### Warhammer 40,000
@@ -10576,8 +10598,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 - **Creator:** Rodney
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Mission - Who is it?
+- **Rooms:** 7
 - **Getting there:** 2s, sw
 - **Getting back:** ne, 2n
+- **Note:** A hall and six lounges with a message board for each sport. There are no mobs. The Sportsline Dispenser in the hall (press button) gives you the Sportsline chat line.
 
 <a id="pinnaclesresidentialcomplex"></a>
 ### Pinnacle's Residential Complex

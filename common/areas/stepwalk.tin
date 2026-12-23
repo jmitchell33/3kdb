@@ -67,6 +67,8 @@
 #NOP --   Crydee: a Royal Crydee Guard in the guards' quarters and the Dungeon Guard at the east cells keep you out until they are dead.;
 #NOP --   Taslen desert: the wind pushes you into another room after a move, and the room names change, so the exits are compared.;
 #NOP --   Magic The Gathering: sit at the Magic tables takes a moment to put you in the Arena, and moves sent before that fail.;
+#NOP --   Isle of Ao: Widerlich bars the way into the mountains, and the caverns under the island (Dragon Labyrinth) are full of;
+#NOP --   mobs that attack. The caverns also throw you into another room now and then, see .ao_lost in maphelper.tin.;
 #NOP -- A bot start (+bot, a bot cycle) whose start room is in a zone walks there the same way, see .swalk_hold_bot.;
 #NOP -- go (maphelper.tin) uses it too.;
 #NOP -- A go out of a zone with out 1 steps until it has left the zone, then speedwalks the rest.;
@@ -83,6 +85,7 @@
 #NOP -- The area is a regex for the whole map area name, so one zone can take in a few areas (a | between them).;
 #NOP -- all <areas> in a zone (a regex too) are areas whose rooms are all in the zone, whatever the room names.;
 #NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first.;
+#NOP -- bot_kill 1 next to it still kills the blocker when the walk is a bot on its way to its start room.;
 #NOP -- noline <names> in a zone are rooms that send no room line (the Megatech elevators), the walk takes the map's word there.;
 #NOP -- kill <word> in a zone (a regex too) kills a mob with that word in its name in each room you step into, before the next step.;
 #NOP -- A choice of words in kill needs its own pair of braces around it, like the drow maze has, or nothing matches.;
@@ -97,6 +100,7 @@
 #NOP -- compass 1 in a zone compares only compass exits, for rooms with an exit the room line leaves out.;
 #NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted.;
 #var swalk_zone {
+    {Isle of Ao}{{area}{Isle of Ao|Dragon Labyrinth}{start}{15463}{names}{}{out}{1}{wait}{1}{nokill}{1}{bot_kill}{1}}
     {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
     {Catacombs 2}{{area}{Catacombs 2}{start}{20967}{names}{}{out}{0}}
     {Doriendor}{{area}{The Land}{start}{3644}{names}{Doriendor Corishev|Doom's Retreat}{out}{1}}
@@ -629,7 +633,7 @@
         #return;
     };
     #if {$swalk[blocked]} {
-        #if {"$swalk_zone[$swalk[zone]][nokill]" == "1"} {
+        #if {"$swalk_zone[$swalk[zone]][nokill]" == "1" && ("$swalk[botstart]" == "" || "$swalk_zone[$swalk[zone]][bot_kill]" != "1")} {
             .swalk_abort {$swalk[blocker] blocks the way. Kill it and go again};
             #return;
         };

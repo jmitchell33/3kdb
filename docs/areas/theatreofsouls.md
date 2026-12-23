@@ -21,7 +21,8 @@ One bot round gave 700 coins (with 7/7 fleecing) and 1 item.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | a shadowy cowled figure | 58,659 | 700 | 700 | 1 | an obsidian gem |
-| a twisted harlequin | 42,873 | 0 | 0 | 1 |  |
+| a twisted harlequin | 42,873 to 45,026 | 0 | 0 | 1 |  |
+| a grotesque harlequin | 43,652 | 0 | 0 | 1 |  |
 | a hideous harlequin | 42,472 | 0 | 0 | 1 |  |
 | a deranged harlequin | 39,971 | 0 | 0 | 1 |  |
 | A nightmare of you | 96 | 0 | 0 | 0 |  |

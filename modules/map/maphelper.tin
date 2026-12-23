@@ -3178,6 +3178,234 @@
 #NOP The Princess Bride;
 #action {^The guard won't allow you to pass!} {mapUndo};
 
+#NOP Isle of Ao;
+#NOP -- Widerlich stands in the jungle and bars the way south into the mountains until he is dead;
+#action {^The goblin won't allow you passage into the mountains!$} {.map_block widerlich} {2};
+#NOP -- Ubel (at the cliff ladder) and Zaubernuss (by the bay) bar the way with the same line. The room the refused step;
+#NOP -- was going to tells which one it is: Zaubernuss guards the way down to the goblin caves.;
+#action {^The goblin won't allow you further into the mountains!$}
+{
+    #map get roomvnum ao_here;
+    #if {"$ao_here" == "15474"}
+    {
+        .map_block zaubernuss;
+    }
+    {
+        .map_block ubel;
+    };
+} {2};
+#NOP -- The turns in the caverns under Ao (Dragon Labyrinth) now and then put you in another room of the same level.;
+#NOP -- The map believes the move worked. So a step walk or a bot stops there and .ao_find works out the room once no fight;
+#NOP -- is on, and the walk goes on from it. A bot first walks back to the room it was going to, then carries on.;
+#var ao_mode {};
+#var ao_rounds 0;
+#alias {.ao_lost}
+{
+    #map get roomarea ao_area;
+    #if {"$ao_area" != "Dragon Labyrinth"}
+    {
+        #return;
+    };
+    #NOP -- A slip in the middle of a search makes its rooms wrong, so the search starts over.;
+    #var ao_search 0;
+    #if {"$findauto" == "on"}
+    {
+        #var ao_search 1;
+        #undelay {findhere_auto};
+        #undelay {findhere_wait};
+        #undelay {findhere_look};
+        #var findauto off;
+    };
+    #if {"$ao_mode" == ""}
+    {
+        #if {&{swalk} && "$swalk[state]" != "idle"}
+        {
+            #var ao_mode walk;
+            #var ao_target {$swalk[target]};
+            #var ao_botstart {$swalk[botstart]};
+        };
+        #elseif {"$bot[active]" == "1" && "$bot[paused]" != "1"}
+        {
+            #var ao_mode bot;
+            #map get roomvnum ao_target;
+            .pause;
+        };
+        #elseif {$ao_search}
+        {
+            #var ao_mode find;
+        };
+    };
+    #NOP -- On foot nothing may move you by itself, so you only get told.;
+    #if {"$ao_mode" == ""}
+    {
+        #echo {<ffa>The labyrinth turned you around, the map is wrong now. Type findhere-auto to find your room.<088>};
+        #return;
+    };
+    #if {&{swalk}}
+    {
+        .swalk_stop;
+    };
+    #echo {<ffa>The labyrinth turned you around, finding the room you are in.<088>};
+    #delay {ao_lost} {.ao_find} {2};
+};
+
+#NOP -- .ao_level: the rooms of the level the map is on, in ao_level. Up, down and the dragon gates lead off it.;
+#alias {.ao_level}
+{
+    #local al_at {};
+    #local al_dir {};
+    #var ao_level {};
+    #map get roomvnum al_at;
+    #list ao_queue create {$al_at};
+    #var ao_level[$al_at] {};
+    #while {&ao_queue[] > 0}
+    {
+        #var al_at {$ao_queue[1]};
+        #list ao_queue delete 1;
+        #map get roomexits ao_exits {$al_at};
+        #foreach {n;ne;e;se;s;sw;w;nw} {al_dir}
+        {
+            #if {"$ao_exits[$al_dir]" != "" && !&ao_level[$ao_exits[$al_dir]]}
+            {
+                #var ao_level[$ao_exits[$al_dir]] {};
+                #list ao_queue add {$ao_exits[$al_dir]};
+            };
+        };
+    };
+};
+
+#NOP -- .ao_find: findhere-auto's own search, started with only the rooms of this level whose exits fit.;
+#alias {.ao_find}
+{
+    #if {"$incombat" == "1"}
+    {
+        #delay {ao_lost} {.ao_find} {2};
+        #return;
+    };
+    #local af_room {};
+    .ao_level;
+    #var find_count 1;
+    #unvar findroom;
+    #var findroom[1] {};
+    #foreach {*ao_level[]} {af_room}
+    {
+        #var findroom[1][$af_room] {};
+    };
+    .findhere_name;
+    .findhere_exitsig;
+    .findhere_exitfilter;
+    #var findstep {};
+    #var findblocked {};
+    #var findauto_back {};
+    #var findauto_left 20;
+    #if {&findroom[1][] == 0}
+    {
+        #var finding_here off;
+        findhere-auto;
+    }
+    {
+        #var finding_here on;
+        #var findauto on;
+        .findhere_result;
+    };
+    #var ao_wait 0;
+    #delay {ao_lost} {.ao_go} {1};
+};
+
+#alias {.ao_go}
+{
+    #if {"$incombat" == "1" || ("$findauto" == "on" && $ao_wait < 60)}
+    {
+        #math ao_wait {$ao_wait + 1};
+        #delay {ao_lost} {.ao_go} {1};
+        #return;
+    };
+    #NOP -- The search stopped with several rooms left, which a fight does, so do it again.;
+    #if {"$finding_here" == "on"}
+    {
+        #math ao_rounds {$ao_rounds + 1};
+        #if {$ao_rounds > 10}
+        {
+            #var ao_mode {};
+            #echo {<faa>The room could not be worked out. Type findhere-auto to try again.<088>};
+            #return;
+        };
+        #delay {ao_lost} {.ao_find} {1};
+        #return;
+    };
+    #var ao_rounds 0;
+    #if {"$ao_mode" == "find"}
+    {
+        #var ao_mode {};
+        #return;
+    };
+    #if {"$ao_mode" == "walk"}
+    {
+        #var ao_mode {};
+        #var swalk[botstart] {$ao_botstart};
+        .swalk_back {$ao_target};
+        #return;
+    };
+    #if {"$ao_mode" == "bot"}
+    {
+        #var ao_tries 0;
+        .swalk_back {$ao_target};
+        #delay {ao_lost} {.ao_wait} {1};
+    };
+};
+#alias {.ao_wait}
+{
+    #if {"$bot[active]" != "1" || "$bot[paused]" != "1"}
+    {
+        #var ao_mode {};
+        #return;
+    };
+    #map get roomvnum ao_here;
+    #if {"$ao_here" == "$ao_target" && "$swalk[state]" == "idle" && "$incombat" != "1"}
+    {
+        #var ao_mode {};
+        ..;
+        #return;
+    };
+    #math ao_tries {$ao_tries + 1};
+    #if {$ao_tries > 300}
+    {
+        #var ao_mode {};
+        #echo {<faa>BOT PAUSED: it could not get back to room $ao_target. Walk there and type ..<088>};
+        #return;
+    };
+    #delay {ao_lost} {.ao_wait} {1};
+};
+#action {^You begin to lose your sense of direction, confused by the$} {.ao_lost} {2};
+#NOP -- The bay hides the way to the third cavern until the quest has come that far;
+#action {^You try to search the bay, but the sunlight simply$}
+{
+    mapUndo;
+    #echo {<ffa>The bay is closed. It needs the first crystal of the Crystals of Ao quest.<088>};
+} {2};
+#NOP -- The way under the goblin leader's bed (search bed) only opens during the Crystals of Ao quest. Without it the search;
+#NOP -- finds nothing, which is a common line, so it only counts right after the map took that exit.;
+#NOP -- The braces keep this pattern apart from the satchel scan's in celestial_zodiacs.tin, or that one would replace it.;
+#action {^You find {nothing} of interest.$}
+{
+    #map get roomvnum ao_here;
+    #if {"$ao_here" == "44925"}
+    {
+        mapUndo;
+        #echo {<ffa>The way under the bed is closed. It needs the first crystals of the Crystals of Ao quest.<088>};
+    };
+} {6};
+#NOP -- The dragon gates in the caverns only open after you kneel to Pooki Maya in her tree on the island.;
+#action {^secret, but you don't seem to have the proper clarity$}
+{
+    mapUndo;
+    #echo {<ffa>The dragon gate stays shut. Pooki Maya, in the tree on Ao, has to give you clarity first: kneel pooki<088>};
+} {2};
+
+#NOP Voodoo Scavengers;
+#NOP -- The two fighters in the Bosou Pit keep the cage shut until both are dead;
+#action {^Nobody leaves the cage before the fight is over!$} {.map_block gangmember} {2};
+
 #NOP Faerie Glade;
 #NOP -- The oak at the entrance won't let you back in once you have killed a faerie there;
 #action {^The massive oak sentinel lowers a branch to block your$} {mapUndo} {2};
