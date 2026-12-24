@@ -326,13 +326,22 @@
 	.map_restore_static_if_not_mapping;
 };
 
-#alias {mapsave} { #map write common/map/3k_shared.map force;#echo {Map saved.};.map_restore_static_if_not_mapping;};
+#NOP -- The links to an open Zodiac portal or fracture room are only for you, so they are left out of the saved file;
+#alias {mapsave}
+{
+    .zodiac_map_clean;
+    #map write common/map/3k_shared.map force;
+    #echo {Map saved.};
+    .map_restore_static_if_not_mapping;
+    .zodiac_relink;
+};
 #NOP -- #map read also reads the display flags and offset saved in the map file, so put back what;
 #NOP -- postload (common/config.tin) sets and redraw the map panel, or it draws plain symbols at the bottom;
 #alias {mapload}
 {
     #map read common/map/3k_shared.map;
     #echo {Map loaded.};
+    .zodiac_relink;
     #map flag vtmap on;
     #map flag unicodegraphics on;
     #map flag terrain on;
