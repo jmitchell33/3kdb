@@ -61,6 +61,7 @@
 #NOP -- .ic_silent: a check with the listing hidden. Hidden lines aren't in the session log, so its lines go to a file of;
 #NOP -- their own. Those actions are only there for this one listing and never see the header or the blank end line,;
 #NOP -- which .inv_quiet (common/aliases.tin) needs. #send leaves the coffin and cooler counts as they are.;
+#NOP -- Priority 0.5 goes before every other action on an item line, like the freezer count, or that item would look gone.;
 #alias {.ic_silent} {
     #if {"$ic_on" != "1"} {
         #return;
@@ -70,14 +71,19 @@
     };
     #system {mkdir -p logs/invcheck && rm -f logs/invcheck/$user.raw};
     .inv_quiet;
+    #line quiet .ic_raw_on;
+    #send {i};
+    #delay {ic_raw} {.ic_silent_read} {4};
+};
+
+#NOP -- Called through #line quiet, because tt++ warns about every priority under 1;
+#alias {.ic_raw_on} {
     #class {ic_raw} {kill};
     #class {ic_raw} {open};
     #action {{^(?:\s{0,3}\d+\s|\s{3,}\S)}} {
         #line log logs/invcheck/$user.raw;
-    } {1.2};
+    } {0.5};
     #class {ic_raw} {close};
-    #send {i};
-    #delay {ic_raw} {.ic_silent_read} {4};
 };
 
 #alias {.ic_silent_read} {

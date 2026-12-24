@@ -2204,6 +2204,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {dccache} {type} {areas} {desc} {Durantalist: show what is cached and the cache state}}};
 #list badger3kdb add {{{name} {dcreset} {type} {areas} {desc} {Durantalist: clear a stuck cache state, then .. to carry on the bot}}};
 #list badger3kdb add {{{name} {lucsome} {type} {areas} {desc} {Lucanus: want only amulet, bracelet, cloak, greaves, ring and sash, skip the rest}}};
+#list badger3kdb add {{{name} {lucothers} {type} {areas} {desc} {Lucanus: want the other pieces, boots, breastplate, gloves, helmet and shield, the ones you have too}}};
 #list badger3kdb add {{{name} {lucall} {type} {areas} {desc} {Lucanus: want every piece, the ones you have too (farm on)}}};
 #list badger3kdb add {{{name} {hell_pots} {type} {areas} {desc} {Jar puzzle: place fire/earth/water/air jars on shelves 1-4}}};
 #list badger3kdb add {{{name} {sr_holes} {type} {areas} {desc} {Put a hand in the left, centre and right holes}}};
@@ -2420,31 +2421,70 @@ _mantle_cmd;
 #read chars/$user/smuggle.tin;
 
 #NOP -- Lucanus wanted list at a new boot (common/areas/lucanus.tin). lucsome wants only the pieces in b_luc_some,;
-#NOP -- the rest are skipped. lucall wants every piece, the ones you have too (farm on).;
+#NOP -- the rest are skipped. A piece you carry, wear or smuggle, or got this boot, stays off that list.;
+#NOP -- lucothers wants all the pieces that are not in b_luc_some, the ones you have too, and skips the rest.;
+#NOP -- lucall wants every piece, the ones you have too (farm on).;
 #var b_luc_some {amulet;bracelet;cloak;greaves;ring;sash};
 #alias {lucsome} {
     .lucLoad;
-    .lucBootQuery {.b_luc_set some};
+    .lucBootQuery {.b_luc_look};
+};
+#alias {lucothers} {
+    .lucLoad;
+    .lucBootQuery {.lucScan {.b_luc_set others}};
 };
 #alias {lucall} {
     .lucLoad;
     .lucBootQuery {.b_luc_set all};
 };
+
+#NOP -- .b_luc_look: for lucsome, read the smuggle list, then the inventory, then make the wanted list;
+#alias {.b_luc_look} {
+    #var b_luc_smug {};
+    #class {b_luc_list} {kill};
+    #class {b_luc_list} {open};
+    #action {^> The {Amulet|Boots|Bracelet|Breastplate|Cloak|Gloves|Greaves|Helmet|Ring|Sash|Shield} of Lucanus%*$} {
+        #format b_ls {%l} {%%1};
+        #var b_luc_smug[$b_ls] 1;
+    } {1};
+    #class {b_luc_list} {close};
+    #send {smuggle};
+    #delay {b_luc_list} {
+        #class {b_luc_list} {kill};
+        .lucScan {.b_luc_set some};
+    } {3};
+};
+
 #alias {.b_luc_set} {
     #foreach {*luc_pieces[]} {b_lp} {
-        #var b_lw 1;
-        #if {"%1" == "some"} {
-            #var b_lw 0;
-            #foreach {$b_luc_some} {b_ls} {
-                #if {"$b_ls" == "$b_lp"} {
-                    #var b_lw 1;
-                };
+        #var b_lin 0;
+        #foreach {$b_luc_some} {b_ls} {
+            #if {"$b_ls" == "$b_lp"} {
+                #var b_lin 1;
             };
         };
-        #if {$b_lw} {
+        #var b_lw 1;
+        #if {("%1" == "some" && !$b_lin) || ("%1" == "others" && $b_lin)} {
+            #var b_lw 0;
+        };
+        #var b_lhas 0;
+        #if {"%1" == "some"} {
+            #if {"$luc_state[have][$b_lp]" == "1" && "$luc_state[skip][$b_lp]" != "1"} {
+                #var b_lhas 1;
+            };
+            #if {"$luc_carry[$b_lp]" == "1" || "$b_luc_smug[$b_lp]" == "1"} {
+                #var b_lhas 1;
+            };
+        };
+        #if {$b_lhas} {
+            #var luc_state[have][$b_lp] 1;
+            #var luc_state[skip][$b_lp] 0;
+        };
+        #elseif {$b_lw} {
             #var luc_state[have][$b_lp] 0;
             #var luc_state[skip][$b_lp] 0;
-        } {
+        };
+        #else {
             #var luc_state[have][$b_lp] 1;
             #var luc_state[skip][$b_lp] 1;
         };
