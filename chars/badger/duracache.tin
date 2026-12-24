@@ -236,7 +236,34 @@
         .dc_echo {Durantalist hasn't come back in 3 minutes, back to the cache room for your items.};
     };
     #var dc_again 0;
-    .dc_walk {w} {$dc_room} {.dc_back_start};
+    #NOP -- A Lucanus piece just out of his corpse is smuggled here first, with 3 seconds for it before the walk back;
+    .dc_smug_fresh;
+    #if {$dc_smug} {
+        #delay {dc_leave_go} {.dc_walk {w} {$dc_room} {.dc_back_start}} {3};
+    } {
+        .dc_walk {w} {$dc_room} {.dc_back_start};
+    };
+};
+
+#NOP -- .dc_smug_fresh: smuggle each fresh piece that is on you, not worn and the only copy. dc_smug is 1 when one went.;
+#NOP -- luc_fresh and luc_carry come from common/areas/lucanus.tin. The piece leaves luc_fresh, so it isn't done twice,;
+#NOP -- and goes in smug_luc_wait, so it is looked for once more when your items are back (.smug_luc_late).;
+#alias {.dc_smug_fresh} {
+    #var dc_smug 0;
+    #if {!&{luc_fresh} || "$smug[on]" != "1"} {
+        #return;
+    };
+    #foreach {*luc_fresh[]} {dc_lp} {
+        #format dc_ln {%d} {$luc_count[$dc_lp]};
+        #if {"$luc_carry[$dc_lp]" == "1" && "$luc_worn[$dc_lp]" != "1" && $dc_ln < 2} {
+            .dc_echo {smuggling the $dc_lp of lucanus before going back to the cache room.};
+            #send {unkeep $dc_lp of lucanus};
+            #send {smuggle $dc_lp of lucanus};
+            #var smug_luc_wait[$dc_lp] 1;
+            #unvar luc_fresh[$dc_lp];
+            #var dc_smug 1;
+        };
+    };
 };
 
 #NOP -- @dc_dead{}: 1 once he died in this fight. The bot counted a kill since it went in and the last death;
@@ -1255,6 +1282,7 @@
     #class {dc_inv} {kill};
     #undelay {dc_try};
     #undelay {dc_walk};
+    #undelay {dc_leave_go};
     #var dc[state] {};
     #if {&dc[items][] == 0} {
         #var mage_mat_hold 0;
