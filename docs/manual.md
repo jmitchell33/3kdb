@@ -955,6 +955,8 @@ Your strategies, mob kill actions and corpse actions are saved for each guild, s
 - `gstrength`: Giant Strength
 - `no_ash`: No ASH Management
 - `no_immersion`: Don't cast Mystic Immersion
+- `sp_regen`: Pause the bot when SPs drop under 25% with no immersion, hmheal or eternal heal left, and resume it above 90%. With it off the bot never pauses for SPs.
+- `mc_regen`: Pause the bot when mental cognition (MC) drops under 60, and resume it above 90. With it off the bot never pauses for MC. A character with their own numbers sets `mc_regen_at` and `mc_regen_to`, which the strategy list shows, in their character file (`chars/<name>/<name>.tin`) and uses them in their own heartbeat. Your spellbook is still studied out of combat either way
 - `shoosummons`: Shoo summons away if room damage has caused you to attack them (summon tanking)
 - `polymorph`: Polymorph other on your target while other mobs attack you, so they hit it instead. Nothing is cast with only one mob left attacking you, or when the ones attacking you have your target's name. A kill made by another mob still counts for corpsetrig and the bots. `pmo_need` (a regex of mob names) limits it to rooms with one of those mobs in it
 
