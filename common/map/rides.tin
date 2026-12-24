@@ -732,10 +732,11 @@
     #NOP -- So a player who plays with brief on gets it off before boarding, and back when the ride lands, gives up or is called off.;
     #NOP -- A setting not known yet is asked for first (findhere.tin keeps the answer in brief_user), and turned off once the answer is in.;
     #if {"$brief_user" == ""} {
-        #if {!$brief_walk_asked} {
-            #var brief_walk_asked 1;
+        #if {!$brief_asked} {
+            #var brief_asked 1;
             #send !brief;
         };
+        #var ride[brief_tries] 0;
         #delay {ride_brief} {.ride_brief_off} {1};
     } {
         .ride_brief_off;
@@ -770,9 +771,17 @@
     #if {"$mapping" == "on" || "$findhere_brief_ask" == "1" || "$map_brief_ask" == "1"} {
         #return;
     };
+    #NOP -- The answer can be late when the game lags, so it is looked for again for up to 20 seconds.;
+    #if {"$brief_user" == ""} {
+        #math ride[brief_tries] {$ride[brief_tries] + 1};
+        #if {$ride[brief_tries] < 20} {
+            #delay {ride_brief} {.ride_brief_off} {1};
+        };
+        #return;
+    };
     #regex {$brief_user} {^on %w$} {
         #var ride[brief] 1;
-        #math brief_walk_quiet {$brief_walk_quiet + 1};
+        #math brief_quiet {$brief_quiet + 1};
         #send !brief off &1;
     };
 };
@@ -783,7 +792,7 @@
         #return;
     };
     #var ride[brief] 0;
-    #math brief_walk_quiet {$brief_walk_quiet + 1};
+    #math brief_quiet {$brief_quiet + 1};
     #send !brief $brief_user;
 };
 

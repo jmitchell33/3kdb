@@ -1,6 +1,37 @@
 #class {miproom} {open};
 
+#NOP ***** Room Number (BAH) *****;
+#NOP -- The game started sending BAH in December 2026. It looks like 15481~In a dark catacomb (s,n);
+#NOP -- The first part is the number the game itself has for the room, the rest is the room name with its exits.;
+#NOP -- room[gamenum] = that number. Rooms with the same name have different numbers, so it tells them apart.;
+#NOP -- room[gamename] = the name that came with it, normally the same text as room[name].;
+#NOP -- It is NOT the room number of our own map. That one is roomvnum, and the two do not match.;
+#NOP -- It comes the moment you are in a new room, before the room text, and for every room when several moves go out at once.;
+#NOP -- The BAD line with the room name is slower and can come only once, for the last room. A look sends neither of them.;
+#NOP -- When BAD names another room than BAH did, that room sent no number, so room[gamenum] is emptied instead of being wrong.;
+#VAR {room[gamenum]} {};
+#VAR {room[gamename]} {};
+#ALIAS {.mipProcessBAH} {
+	#VAR {room[gamenum]} {};
+	#VAR {room[gamename]} {};
+	#REGEX {%1} {^{[0-9]+}~{.*}$} {
+		#VAR {room[gamenum]} {&1};
+		#VAR {room[gamename]} {&2};
+		#NOP -- Only for a character that collects room numbers, see modules/map/roomnum.tin for what they are used for;
+		#IF {&{room_learn}} {.rl_seen};
+	};
+};
+
+#NOP -- The names are compared without the exits at the end, because a door that opens can change those.;
 #ALIAS {.mipProcessBAD} {
+	#VAR {mip_bad_name} {%1};
+	#VAR {mip_bah_name} {$room[gamename]};
+	#REPLACE {mip_bad_name} {{\s*\([^()]*\)$}} {};
+	#REPLACE {mip_bah_name} {{\s*\([^()]*\)$}} {};
+	#IF {"$mip_bad_name" !== "$mip_bah_name"} {
+		#VAR {room[gamenum]} {};
+		#VAR {room[gamename]} {};
+	};
     #VAR {room[name]} {%1};
 	#var mip_room_name 1;
 };

@@ -273,12 +273,7 @@
         #var map_run_lift 1;
         .map_run_path {%1};
     };
-    .brief_walk_on;
     #var map_run_on 1;
-    #if {$brief_walk_sent} {
-        #map run {$brief_walk_last};
-        .brief_walk_off;
-    };
     #map run {%1};
     #var map_run_on 0;
     #if {$map_run_lift} {
@@ -286,124 +281,12 @@
     };
 };
 
-#NOP -- .map_run_path <vnum>: the length of the walk there in map_run_len and its commands in map_run_steps.;
+#NOP -- .map_run_path <vnum>: the length of the walk there in map_run_len.;
 #alias {.map_run_path} {
     #line quiet {#path destroy};
     #line quiet {#map find {%1}};
     #path get length map_run_len;
-    #var map_run_steps {};
-    #line quiet {#path save forward map_run_steps};
     #line quiet {#path destroy};
-};
-
-#NOP -- brief_walk: a speedwalk turns the game's brief on with no minimap, so less text comes back.;
-#NOP -- The walk goes to the room before the last one, then your own brief setting goes back, then the last step is taken.;
-#NOP -- The game runs commands in the order sent, so only the rooms on the way are brief.;
-#NOP -- The room you arrive in shows its full description, which some code reads on arrival.;
-#NOP -- brief_walk_last is the room before the last one, found while the exits are checked.;
-#NOP -- A walk with a step that runs an alias (a ride, a Kyoto move) is left as it was, since some of those wait for a description line.;
-#NOP -- It is also left alone while mapping (mapon), during findhere, for walks under 3 steps, and when you play with brief on and no minimap.;
-#NOP -- brief_user is your own setting, read from the game's answer to brief (findhere.tin). The first long walk asks for it.;
-#NOP -- Toggle brief_walk turns all of this off.;
-#var brief_walk_sent 0;
-
-#NOP -- .brief_walk_exit_find: the walk step brief_walk_exit in room brief_walk_at, into brief_walk_x.;
-#NOP -- The saved path holds what each exit sends, so a step is found by its exit name or else by the exit's command (like u sending enter).;
-#alias {.brief_walk_exit_find} {
-    #var brief_walk_x {};
-    #var brief_walk_exits {};
-    #map at {$brief_walk_at} {#map get roomexit brief_walk_exits};
-    #if {&brief_walk_exits[$brief_walk_exit]} {
-        #map at {$brief_walk_at} {#map exit {$brief_walk_exit} save brief_walk_x};
-        #return;
-    };
-    #foreach {*brief_walk_exits[]} {brief_walk_name} {
-        #var brief_walk_try {};
-        #map at {$brief_walk_at} {#map exit {$brief_walk_name} save brief_walk_try};
-        #if {"$brief_walk_try[command]" == "$brief_walk_exit"} {
-            #var brief_walk_x {$brief_walk_try};
-            #return;
-        };
-    };
-};
-
-#NOP -- .brief_walk_void: a void room on the map is walked straight through, so the step carries on out its far side.;
-#NOP -- That is its exit with the same name as the step, or else the one that does not lead back. brief_walk_last stays the room before it.;
-#alias {.brief_walk_void} {
-    #loop 1 5 brief_walk_v {
-        #map at {$brief_walk_at} {#map get roomflags brief_walk_flags};
-        #math brief_walk_flags {$brief_walk_flags & 4096};
-        #if {$brief_walk_flags == 0} {
-            #return;
-        };
-        #var brief_walk_exits {};
-        #map at {$brief_walk_at} {#map get roomexit brief_walk_exits};
-        #var brief_walk_through {};
-        #foreach {*brief_walk_exits[]} {brief_walk_name} {
-            #if {"$brief_walk_name" == "$brief_walk_exit" || ("$brief_walk_through" == "" && "$brief_walk_exits[$brief_walk_name]" != "$brief_walk_last")} {
-                #var brief_walk_through {$brief_walk_exits[$brief_walk_name]};
-            };
-        };
-        #if {"$brief_walk_through" == ""} {
-            #return;
-        };
-        #var brief_walk_at {$brief_walk_through};
-    };
-};
-
-#alias {.brief_walk_on} {
-    #var brief_walk_sent 0;
-    #if {"$toggles[brief_walk]" == "0" || "$mapping" == "on" || "$findhere_brief_ask" == "1" || "$findhere_brief" != "" || "$map_brief_ask" == "1"} {
-        #return;
-    };
-    #if {$map_run_len < 3} {
-        #return;
-    };
-    #if {"$brief_user" == ""} {
-        #if {!$brief_walk_asked} {
-            #var brief_walk_asked 1;
-            #send !brief;
-        };
-        #return;
-    };
-    #if {"$brief_user" == "on no"} {
-        #return;
-    };
-    #NOP -- The saved path has the exit names, so each exit is looked up from its room for the command it runs.;
-    #var brief_walk_alias 0;
-    #map get roomvnum brief_walk_at;
-    #list brief_walk_list create {$map_run_steps};
-    #foreach {$brief_walk_list[%*]} {brief_walk_exit} {
-        .brief_walk_exit_find;
-        #if {"$brief_walk_x[vnum]" == ""} {
-            #var brief_walk_alias 1;
-            #echo {<faa>Map warning:<088> walk step $brief_walk_exit is not an exit of room $brief_walk_at on the map, so brief is left alone for this walk.};
-        };
-        #regex {$brief_walk_x[command]} {{(^|;)\s*\.}} {
-            #var brief_walk_alias 1;
-        };
-        #if {$brief_walk_alias} {
-            #break;
-        };
-        #var brief_walk_last {$brief_walk_at};
-        #var brief_walk_at {$brief_walk_x[vnum]};
-        .brief_walk_void;
-    };
-    #if {$brief_walk_alias} {
-        #return;
-    };
-    #math brief_walk_quiet {$brief_walk_quiet + 1};
-    #var brief_walk_sent 1;
-    #send !brief on no;
-};
-
-#alias {.brief_walk_off} {
-    #if {!$brief_walk_sent} {
-        #return;
-    };
-    #var brief_walk_sent 0;
-    #math brief_walk_quiet {$brief_walk_quiet + 1};
-    #send !brief $brief_user;
 };
 
 #NOP -- A mob can block a speedwalk into the Catacombs or Doriendor Corishev, so those walks are in;

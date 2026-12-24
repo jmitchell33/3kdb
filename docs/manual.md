@@ -1259,7 +1259,6 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `beloch_echo` | on | Shows a BELOCH LIFE DOWN banner each time Beloch shakes off a killing blow |
 | `beloch_fight` | off | Deep Mountain Arena: when Beloch storms out (your challenge or anyone's), attacks him. Only Beloch, challenge_all brings out the other fighters. It never challenges Beloch by itself, and does nothing outside the arena |
 | `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat. Does nothing while hidechat is on |
-| `brief_walk` | on | Speedwalks (go, bots heading to their start, trips) turn the game's brief on with no minimap, so less text comes back, then put your own brief setting back after the last move. Off: speedwalks leave brief alone |
 | `capsules` | off | Section Z: swallows another blue or orange capsule when one wears off |
 | `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
 | `chatlog_says` | on | Puts players' says in your chat window. Only names on the players online list (the who2 at login, then people logging in) count, so mobs' says stay out |
@@ -1324,6 +1323,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `hide_login_profs` | on | Hides the profs list 3kdb sends at login, whatever professions you have. It still runs, so your profession's scripts still load. A profs you type still shows |
 | `hide_login_score` | on | Hides the score 3kdb sends at login. The score still runs, so coins, guild level and the necro tier still fill in. login_score off stops the score. A score you type still shows |
 | `hide_login_who` | off | Hides the who2 list 3kdb sends at login. It still runs, so the players list still fills in. login_who off stops it. A who2 you type still shows |
+| `hide_mip_unhandled` | on | Hides the UNHANDLED MIP line for flags the game sends that 3kdb does nothing with. Off shows them, handy to spot new ones the game starts sending |
 | `hide_repower` | on | Necros: hides the repower list 3kdb sends by itself (at login, after each repower and when a soulbind breaks). It still runs, so the hpbar and strategies still know which powers are ready. A repower you type always shows |
 | `hidecaption` | off | Hides the caption panel under the map, and the map stretches down into its space. With hidemap on too, chat and game text get the full width |
 | `hidechat` | off | Hides the chat window so game text gets more room. Chat is still logged and tracked, and the one row TELLS/PARTY/CLAN/GUILD/HM header still shows and lights up (hidechat_header hides that too). Same as hidechat/showchat |
@@ -1349,7 +1349,6 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `map_room` | on | Shows the room's name in the room strip under the map |
 | `map_vnum` | off | Shows the room number in the bottom right corner of the map |
 | `mip_image` | off | Shows the MIP image line the game sends when you look at a monster (the AAB flag, like `~A Tiny Sparrow`). Nothing uses it |
-| `mip_unhandled` | off | Shows an UNHANDLED MIP line for every flag the game sends that 3kdb does nothing with. Only useful for working on 3kdb |
 | `mission` | off | Asks for a mission when you find a mission giver |
 | `mission_accept` | on | Accepts every mission you're offered. Bots that need a mission still accept their own |
 | `numbers` | on | Numbers vaf perk: 3kdb checks for it at login (or from your first damage line), then loads dstats and aims at mobs by the name in that line. Off: sends numbers off to the game and 3kdb acts like you don't have the perk. Typing numbers on/off in the game flips it too. See numbers-info |
@@ -1978,7 +1977,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 
 ### General
 
-- `findhere`: finds where you are on the mud to correct map.
+- `findhere`: finds where you are on the mud to correct map. It goes by the game's own room number first when that room is known, and otherwise by the room's name, description and exits.
 - `go`: map run to speedrun. Pauses a running bot first, and inside the Section Z game waits for a fight to end. Usage: `go <speedrun>`
 - `setup_3kdb`: Recommended mud prefs and first-run 3kdb client setup.
 - `dblog`: recent 3kdb changes from GitHub, 10 at a time. dblog more, dblog all, dblog <words>, file, by, since, show <hash>, new. dblog help explains. Usage: `dblog [more|all|<count>|<words>|file <part>|by <name>|since <when>|show <hash>|new|help]`
