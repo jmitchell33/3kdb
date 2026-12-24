@@ -288,9 +288,35 @@ gagson;
     } {1};
 };
 
+#NOP -- The first login of a new boot turns sz_dev on too, even when it is a return from linkdeath.;
+#NOP -- A fresh login cut off before the settings were saved would leave it off for the whole boot.;
+#NOP -- xsz_dev_boot is the boot it was last turned on for. boot_start is only set once the game answered uptime (_get_boot).;
+#var badger_szd_tries 0;
+#alias {.badger_sz_dev_boot}
+{
+    #if {!&{boot_start} || "$boot_number" == ""}
+    {
+        #math badger_szd_tries {$badger_szd_tries + 1};
+        #if {$badger_szd_tries < 12}
+        {
+            #delay {badger_sz_dev} {.badger_sz_dev_boot} {5};
+        };
+        #return;
+    };
+    #if {"$xsz_dev_boot" != "$boot_number"}
+    {
+        #class global open;
+        #var xsz_dev_boot {$boot_number};
+        #class global close;
+        #var toggles[sz_dev] 1;
+        .szin_echo {new boot, sz_dev is on for your first sectionz-40.};
+    };
+};
+#delay {badger_sz_dev} {.badger_sz_dev_boot} {5};
+
 #NOP -- When a Section Z bot finishes (BOT COMPLETE shows before .stop, so bot[alias] is still set) with;
 #NOP --   sz_dev on and the bot is sectionz-40, it visited the Developer, so sz_dev goes off for the rest of;
-#NOP --   this login and later runs pause out to the arcade without him (common .sz_finish).;
+#NOP --   this boot (or until a fresh login) and later runs pause out to the arcade without him (common .sz_finish).;
 #NOP -- Priority 9 so the kayos and abyss bots' own BOT COMPLETE actions still win on their runs;
 #NOP -- The {COMPLETE} is on purpose, those bots end by clearing any action with their own text;
 #action {^------- BOT {COMPLETE} -----}
@@ -304,7 +330,7 @@ gagson;
             #if {"$bot[alias]" == "sectionz-40"}
             {
                 #var toggles[sz_dev] 0;
-                .szin_echo {first sectionz-40 of this login is done, sz_dev is off until you log in again.};
+                .szin_echo {first sectionz-40 of this login is done, sz_dev is off until the next boot or fresh login.};
             };
         };
     };

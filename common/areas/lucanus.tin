@@ -262,10 +262,11 @@
     #var luc_count {};
     #class {luc_scan} {kill};
     #class {luc_scan} {open};
-    #gag {%*};
-    #NOP -- An inventory line can start with a count, a * for kept and The (  1 *The Bracelet of Lucanus (glowing).);
-    #action {^{[ 0-9]*\*?(?:The )?}{Amulet|Boots|Bracelet|Breastplate|Cloak|Gloves|Greaves|Helmet|Ring|Sash|Shield} of Lucanus%*$} {
-        .lucSeen {%%2} {%%3};
+    #NOP -- The answers to anything sent before the scan, like the corpse actions, still come first and must show.;
+    #NOP -- So lines are only hidden from the answer to luc_ibeg on.;
+    #action {^There is no reason to 'luc_ibeg' here.$} {
+        #line gag;
+        .lucScanArm;
     } {1};
     #NOP -- Its own gag, since .lucScanDone takes the class gag away while this line is still on its way;
     #action {^There is no reason to 'luc_iend' here.$} {
@@ -273,11 +274,23 @@
         .lucScanDone;
     } {1};
     #class {luc_scan} {close};
+    #send {luc_ibeg};
     #send {i};
     #send {luc_iend};
     #delay {luc_scan} {
         .lucScanDone;
     } {6};
+};
+
+#NOP -- .lucScanArm: the inventory starts now, so hide it and read the pieces in it;
+#alias {.lucScanArm} {
+    #class {luc_scan} {open};
+    #gag {%*};
+    #NOP -- An inventory line can start with a count, a * for kept and The (  1 *The Bracelet of Lucanus (glowing).);
+    #action {^{[ 0-9]*\*?(?:The )?}{Amulet|Boots|Bracelet|Breastplate|Cloak|Gloves|Greaves|Helmet|Ring|Sash|Shield} of Lucanus%*$} {
+        .lucSeen {%%2} {%%3};
+    } {1};
+    #class {luc_scan} {close};
 };
 
 #NOP -- .lucSeen <piece> <rest of the line>: luc_carry, luc_count (copies on you) and luc_worn for the piece;

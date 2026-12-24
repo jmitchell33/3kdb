@@ -420,10 +420,15 @@
     put all in @bagId{%1};
 };
 
+#NOP -- bag1: put all in the deep pocket first, then what doesn't fit there in the bags.;
+#NOP -- After a kill the corpse sets run bpocket before bag1, so there bag1 only does the bags.;
 #alias {bag1} {
     #NOP -- ident sell (ident.tin) is carrying things to the shops, a kill on the way mustn't bag them;
     #if {&{bid} && "$bid[state]" == "sell"} {
         #return;
+    };
+    #if {"$corpseTrigRunning" != "1"} {
+        bpocket;
     };
     #NOP -- no bags (bagcount 0 or unset): #loop 0 1 would put all in bag 0 and bag 1, so do nothing;
     #format tmpBagCount {%d} $bagcount;
@@ -583,7 +588,68 @@
     put all in deep pocket;
 };
 
+#NOP -- bag2: empty every bag onto the floor, then the deep pocket until nothing more comes out of it;
 #alias {bag2} {
+    .bag2_bags;
+    .bag2_pocket;
+};
+
+#NOP -- .bag2_pocket: a pocket can hold more than you can carry, so it is emptied in loads.;
+#NOP -- Each load is dropped before the next get, and get bag2mark marks the end of its answers.;
+#NOP -- It stops when a get brings nothing out. The {Ok[.]} and {heavy[.]} keep these actions apart from the ones in ident.tin.;
+#alias {.bag2_pocket} {
+    #if {"$deeppocket" != "1"} {
+        #return;
+    };
+    #var b2p[loads] 0;
+    #var b2p[heavy] 0;
+    #class {bag2_pocket} {kill};
+    #class {bag2_pocket} {open};
+    #action {{^(.+): Ok[.]$}} {
+        #math b2p[got] {$b2p[got] + 1};
+        #var inventory[encumberance] 0;
+    } {3};
+    #action {{^(.+): Too heavy[.]$}} {
+        #var b2p[heavy] 1;
+        #var inventory[encumberance] 100;
+    } {1};
+    #action {^There is no bag2mark here.$} {
+        #line gag;
+        .bag2_pocket_next;
+    } {1};
+    #class {bag2_pocket} {close};
+    .bag2_pocket_load;
+};
+
+#alias {.bag2_pocket_load} {
+    #math b2p[loads] {$b2p[loads] + 1};
+    #var b2p[got] 0;
+    #var b2p[heavy] 0;
+    get all from deep pocket;
+    drop all;
+    get bag2mark;
+    #delay {bag2_pocket} {
+        #class {bag2_pocket} {kill};
+        #echo {<faa>bag2: no answer from the game, the pocket may not be empty.<088>};
+    } {15};
+};
+
+#alias {.bag2_pocket_next} {
+    #undelay {bag2_pocket};
+    #if {$b2p[got] > 0 && $b2p[loads] < 50} {
+        .bag2_pocket_load;
+        #return;
+    };
+    #class {bag2_pocket} {kill};
+    #if {$b2p[heavy]} {
+        #echo {<faa>bag2: what is left in the pocket is too heavy for you to take out.<088>};
+    } {
+        #echo {<ceb>bag2:<088> the pocket is empty.};
+    };
+};
+
+#NOP -- .bag2_bags: only the bags. The gypsy trip (gypsyid.tin) uses this one and empties the pocket itself;
+#alias {.bag2_bags} {
     .bag_run_stop;
     #format tmpBagCount {%d} $bagcount;
     #if {$tmpBagCount < 1} {
@@ -1396,6 +1462,11 @@ _mantle_cmd;
     corpsetrig-on;
 };
 
+#NOP -- mycorpsetrig-cz: short name for mycorpsetrig-zodiacs, for the Celestial Zodiacs without a bot;
+#alias {mycorpsetrig-cz} {
+    mycorpsetrig-zodiacs;
+};
+
 #alias {mycorpsetrig-sewers} {
     #var badger_trigset sewers;
     #NOP -- back to fighting alone: the party switches come back (heartbeat.tin);
@@ -2035,6 +2106,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {mycorpsetrig-party} {type} {corpses} {desc} {Corpsetrig for partying. Turns off the shelters, golem tank and the mage box, shop, bank and morgue trips until the party ends or you pick another corpsetrig, then they are back as btoggle has them. A bot started while still in the party keeps it}}};
 #list badger3kdb add {{{name} {mycorpsetrig-sewers} {type} {corpses} {desc} {Corpsetrig for sewers: listed ground loot, then the bags, then the deep pocket}}};
 #list badger3kdb add {{{name} {mycorpsetrig-zodiacs} {type} {corpses} {desc} {Corpsetrig for the Celestial Zodiacs: the donates set, bag1 skips the satchel}}};
+#list badger3kdb add {{{name} {mycorpsetrig-cz} {type} {corpses} {desc} {Same as mycorpsetrig-zodiacs, to turn it on by hand without a bot}}};
 #list badger3kdb add {{{name} {corpseoff} {type} {corpses} {desc} {Turn corpsetrig off}}};
 #list badger3kdb add {{{name} {corpseon} {type} {corpses} {desc} {Turn corpsetrig on}}};
 #list badger3kdb add {{{name} {corpseclear} {type} {corpses} {desc} {Clear corpsetrig settings}}};
@@ -2070,8 +2142,8 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {gagson} {type} {misc} {desc} {turn gags on}}};
 #list badger3kdb add {{{name} {gagsoff} {type} {misc} {desc} {turn gags off}}};
 #list badger3kdb add {{{name} {bagset} {type} {misc} {desc} {set # of bags to cycle thru}}};
-#list badger3kdb add {{{name} {bag1} {type} {misc} {desc} {put all into bags 1 through bagcount}}};
-#list badger3kdb add {{{name} {bag2} {type} {misc} {desc} {empty bags back to inventory}}};
+#list badger3kdb add {{{name} {bag1} {type} {misc} {desc} {Put all in the deep pocket, then what does not fit in the bags}}};
+#list badger3kdb add {{{name} {bag2} {type} {misc} {desc} {Empty the bags and then the deep pocket onto the floor}}};
 #list badger3kdb add {{{name} {bagget} {type} {misc} {desc} {Get an item out of every bag and keep it: bagget <item>}}};
 #list badger3kdb add {{{name} {bagsearch} {type} {misc} {desc} {Look in every bag and the deep pocket and print the lines with an item in them, nothing is taken out: bagsearch <item>}}};
 #list badger3kdb add {{{name} {mine1} {type} {misc} {desc} {mine: voidstone phasemetal chaostone}}};

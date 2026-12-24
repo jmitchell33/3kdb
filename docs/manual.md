@@ -1384,7 +1384,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
 | `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |
 | `xp_tracking` | on | Checks xp after each kill for the XP tracker, bot stats and 3kreport. Off: no check, kills still count but xp earned shows 0. Turning it back on reads your xp again first, so xp from while it was off isn't counted |
-| `zel_headband` | on | Zelligar's Castle: the zelligars and zelligars-headband bots pick up and keep Zelligar's Headband after he dies (it binds on pickup) |
+| `zel_headband` | on | Zelligar's Castle: picks up and keeps Zelligar's Headband after he dies, with a bot or without (it binds on pickup, a second one is left there) |
 
 ### Hide spam (gags)
 
