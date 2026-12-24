@@ -6,6 +6,8 @@
 - **Checked:** Not found in game yet, it may be closed or have another name
 - **More:** Island of grass and sandy beaches reached from the Viking village of Midgard. Only small animals on the surface. Find the way down to the crypts for Gamanon.
 
+- **Reset:** Natural, usually 30-50 minutes
+
 [All areas](../areas.md)
 
 ## Mob info

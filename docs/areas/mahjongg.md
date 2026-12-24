@@ -7,6 +7,7 @@
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
 - **Hit around:** No
 - **Rewards:** Coins - None
+- **Rooms:** 71
 - **Timer:** 6 hours
 - **Scaling:** Yes
 - **Getting there:** enter, 2w, 2s, draw tile
@@ -24,9 +25,18 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items, and 10,300 bonus ete
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Black Chinese Dragon | 264,447,230 | ? | ? | 167 |  |
-| Jade Phoenix | 250,632,362 | 0 | 0 | 169 |  |
-| Leaping Rat | 243,329,056 to 250,183,629 | 0 | 0 | 169 |  |
-| White Tiger | 229,601,628 to 249,927,383 | 0 | 0 | 170 |  |
-| Blue Dolphin | 235,658,192 | 0 | 0 | 167 |  |
-| Winged Horse | 229,078,414 | 0 | 0 | 169 |  |
+| Black Chinese Dragon | 235,688,967 to 264,447,230 | 0 | 0 | 167 |  |
+| Charging Ram | 229,078,414 to 264,447,230 | 0 | 0 | 168 |  |
+| Leaping Rat | 229,480,660 to 264,165,062 | 0 | 0 | 169 |  |
+| Red Butterfly | 229,193,481 to 264,165,062 | 0 | 0 | 170 |  |
+| Red Rabbit | 236,089,222 to 263,866,454 | 0 | 0 | 172 |  |
+| Green Chinese Dragon | 235,387,217 to 263,568,009 | 0 | 0 | 168 |  |
+| Golden Phoenix | 229,193,481 to 257,497,125 | 0 | 0 | 170 |  |
+| Jade Phoenix | 229,480,660 to 257,350,311 | 0 | 0 | 169 |  |
+| Winged Horse | 229,078,414 to 256,476,582 | 0 | 0 | 169 |  |
+| Gold Chinese Dragon | 235,950,636 to 256,476,582 | 0 | 0 | 168 |  |
+| Blue Dolphin | 235,658,192 to 250,199,648 | 0 | 0 | 167 |  |
+| Lumbering Ox | 229,752,881 to 250,199,648 | 0 | 0 | 171 |  |
+| White Tiger | 228,927,371 to 249,927,383 | 0 | 0 | 170 |  |
+| Sea Serpent | 229,601,628 to 243,586,911 | 0 | 0 | 171 |  |
+| Purple Butterfly | 229,344,606 | 0 | 0 | 170 |  |

@@ -4,6 +4,7 @@
 
 - **Creator:** Distortion
 - **Checked:** Not found in game yet, it may be closed or have another name
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** North in the badlands of Science
 - **More:** Good exp for higher levels, nothing is aggressive. Was closed in February 2001.
 

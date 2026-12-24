@@ -4,6 +4,7 @@
 
 - **Creator:** Tensor
 - **Checked:** Not found in game yet, it may be closed or have another name
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** In the Acid Eaten Forests of the North East of Science
 - **More:** Small Transformers area with a lot of fighting against patrolling Decepticons. In 2007 it was unclear if the area was still open. Appears to be closed.
 

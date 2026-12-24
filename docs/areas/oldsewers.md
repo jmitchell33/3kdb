@@ -6,6 +6,8 @@
 - **Checked:** Not found in game yet, it may be closed or have another name
 - **More:** Mini area in the Rolling Hills of the North just outside Detroit. Not the Detroit sewers with the alligators.
 
+- **Reset:** Natural, usually 30-50 minutes
+
 [All areas](../areas.md)
 
 ## Mob info

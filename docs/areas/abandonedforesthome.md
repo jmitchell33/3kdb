@@ -7,6 +7,8 @@
 - **Rewards:** Items - spiritual gloves, curved mace of power
 - **More:** Past a big log in the western forest is a lost trail with a lone house. You must work out how to enter the house. The reward is a powerful weapon. For high levels: mobs hit hard, but it is safe to wimpy. At least one deathtrap.
 
+- **Reset:** Natural, usually 30-50 minutes
+
 [All areas](../areas.md)
 
 ## Mob info

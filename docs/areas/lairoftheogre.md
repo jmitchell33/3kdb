@@ -6,6 +6,8 @@
 - **Checked:** Not found in game yet, it may be closed or have another name
 - **More:** Small cramped lair for mid levels. Find the mage in blue robes in western Fantasy first, he gives a reward for beating the ogre.
 
+- **Reset:** Natural, usually 30-50 minutes
+
 [All areas](../areas.md)
 
 ## Mob info

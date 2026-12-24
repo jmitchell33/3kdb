@@ -7,6 +7,8 @@
 - **Rewards:** Items - ring
 - **More:** One of many caves in the hills of northeastern Fantasy.
 
+- **Reset:** Natural, usually 30-50 minutes
+
 [All areas](../areas.md)
 
 ## Mob info

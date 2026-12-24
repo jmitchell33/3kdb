@@ -4,6 +4,7 @@
 
 - **Creator:** Bran
 - **Checked:** Not found in game yet, it may be closed or have another name
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** Inside Serinth
 - **More:** Minotaur city in Serinth. Be ready to wimpy or port out. Not on the official area list.
 
