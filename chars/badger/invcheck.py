@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the inventory just listed with the one saved before (see invcheck.tin).
 
-invcheck.py <character>, run from the 3kdb folder.
+invcheck.py <character> [raw], run from the 3kdb folder. raw reads the hidden listing.
 Reads the end of the character's session log, writes what the client should say or keep to
 logs/invcheck/<character>.tin, and saves what is carried now.
 """
@@ -171,7 +171,15 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     result = os.path.join(OUT, char + '.tin')
     write(result, '#NOP -- nothing to say;\n')
-    now = last_inventory(log_lines(char))[1]
+    if sys.argv[2:] == ['raw']:
+        # The hidden check: only the item lines and the coins line, without the header
+        try:
+            with open(os.path.join(OUT, char + '.raw'), errors='replace') as handle:
+                now = read_table([ANSI.sub('', x).rstrip('\n') for x in handle], False)
+        except OSError:
+            now = None
+    else:
+        now = last_inventory(log_lines(char))[1]
     # A full listing always has something kept, i unkept never does
     if not now or not now['kept']:
         return

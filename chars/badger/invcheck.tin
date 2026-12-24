@@ -8,7 +8,8 @@
 #NOP -- Only the header line has an action here. The items are read from the session log by invcheck.py in the background,;
 #NOP -- so no other inventory action (coffin, cooler, satchel) loses its line. It needs the session log (toggle sessionlog).;
 #NOP -- The saved lists are in logs/invcheck, <character>.json and <character>_history.txt.;
-#NOP -- invcheck: check now, invcheck off and invcheck on: stop and start it for this session, invcheck history: the last changes.;
+#NOP -- invcheck: check now, invcheck off and invcheck on: stop and start it (the same as btoggle invcheck), invcheck history: the last changes.;
+#NOP -- When a bot ends, botwatch.tin runs .ic_silent, which does the same with the listing hidden.;
 
 #class {badger_invcheck} {kill};
 #class {badger_invcheck} {open};
@@ -57,14 +58,44 @@
     };
 };
 
+#NOP -- .ic_silent: a check with the listing hidden. Hidden lines aren't in the session log, so its lines go to a file of;
+#NOP -- their own. Those actions are only there for this one listing and never see the header or the blank end line,;
+#NOP -- which .inv_quiet (common/aliases.tin) needs. #send leaves the coffin and cooler counts as they are.;
+#alias {.ic_silent} {
+    #if {"$ic_on" != "1"} {
+        #return;
+    };
+    #if {&{dc[state]} && "$dc[state]" != ""} {
+        #return;
+    };
+    #system {mkdir -p logs/invcheck && rm -f logs/invcheck/$user.raw};
+    .inv_quiet;
+    #class {ic_raw} {kill};
+    #class {ic_raw} {open};
+    #action {{^(?:\s{0,3}\d+\s|\s{3,}\S)}} {
+        #line log logs/invcheck/$user.raw;
+    } {1.2};
+    #class {ic_raw} {close};
+    #send {i};
+    #delay {ic_raw} {.ic_silent_read} {4};
+};
+
+#alias {.ic_silent_read} {
+    #class {ic_raw} {kill};
+    #system {python3 chars/$user/invcheck.py $user raw >/dev/null 2>/dev/null &};
+    #delay {invcheck_result} {.ic_result} {1.5};
+};
+
 #alias {invcheck} {
     #switch {"%1"} {
         #case {"off"} {
             #var ic_on 0;
-            #echo {<cfa>Inventory check is off until invcheck on or the next login.<088>};
+            .bt_save {invcheck};
+            #echo {<cfa>Inventory check is off.<088>};
         };
         #case {"on"} {
             #var ic_on 1;
+            .bt_save {invcheck};
             #echo {<cfa>Inventory check is on.<088>};
         };
         #case {"history"} {
