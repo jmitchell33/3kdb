@@ -2,7 +2,8 @@
 #class {roomnum} {open};
 
 #NOP -- The game's own room numbers (MIP code BAH, see modules/mip/room.tin) and which room of our map each one is. Read by loadmap.;
-#NOP -- Each known number is its own small variable: roomnum_30793 {{v}{17743}{b}{2149}}. v = the room on our map, 0 when it turned out unsure.;
+#NOP -- The known numbers are kept in small tables of 100, since one variable per room made logging in and saving slow with the whole mud in it.;
+#NOP -- roomnum_307 {{30793}{{v}{17743}{b}{2149}}} holds the numbers 30700 to 30799. v = the room on our map, 0 when it turned out unsure.;
 #NOP -- b = the boot it was seen in. It isn't known yet if the game keeps its numbers after a reboot.;
 #NOP -- So a number only counts in the boot it was seen in, until roomnum_stable is set to 1.;
 #var roomnum_stable 0;
@@ -13,10 +14,11 @@
     #if {!&{room[gamenum]} || "$room[gamenum]" == ""} {
         #return;
     };
-    #if {!&{roomnum_$room[gamenum]}} {
+    #math roomnum_group {$room[gamenum] / 100};
+    #if {!&{roomnum_${roomnum_group}[$room[gamenum]]}} {
         #return;
     };
-    #var roomnum_rec {${roomnum_$room[gamenum]}};
+    #var roomnum_rec {${roomnum_${roomnum_group}[$room[gamenum]]}};
     #if {"$roomnum_stable" != "1"} {
         #if {!&{boot_start} || "$roomnum_rec[b]" != "$boot_number"} {
             #return;

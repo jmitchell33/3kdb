@@ -5,22 +5,27 @@
 #NOP -- A number is only noted when you stood still for a second and the map room has the same name and exits as the game's room.;
 #NOP -- One number can only be one map room and the other way round. When two notes clash, both are set to room 0, which findhere skips.;
 #NOP -- Every note is one line in room_numbers.tin with the boot it was seen in, so the numbers of two boots can be compared later.;
+#NOP -- That file is only a history and is never read. The list itself is room_table.tin, which is read at login.;
+#NOP -- A note is added to the end of room_table.tin, and each login writes the file again in its short form, which reads much faster.;
 #var room_learn 1;
 #var rl_file {chars/$user/room_numbers.tin};
+#var rl_table {chars/$user/room_table.tin};
 
-#NOP -- .rl_add <number> <map room> <boot>: one note, read from the file or just made. roomat_<map room> is the way back.;
-#alias {.rl_add} {
-    #class {room_numbers} {open};
-    #var {roomnum_%1} {{v}{%2}{b}{%3}};
-    #if {"%2" != "0"} {
-        #var {roomat_%2} {{n}{%1}{b}{%3}};
-    };
-    #class {room_numbers} {close};
-};
-
+#NOP -- .rl_note <number> <map room>: roomnum_<number / 100> holds the numbers, roomat_<map room / 100> is the way back.;
 #alias {.rl_note} {
-    .rl_add {%1} {%2} {$boot_number};
-    #line log {$rl_file} {.rl_add {%1} {%2} {$boot_number};};
+    #math rl_g {%1 / 100};
+    #class {room_numbers} {open};
+    #var {roomnum_${rl_g}[%1]} {{v}{%2}{b}{$boot_number}};
+    #class {room_numbers} {close};
+    #line log {$rl_table} {#var {roomnum_${rl_g}[%1]} {{v}{%2}{b}{$boot_number}};};
+    #if {"%2" != "0"} {
+        #math rl_g {%2 / 100};
+        #class {room_numbers} {open};
+        #var {roomat_${rl_g}[%2]} {{n}{%1}{b}{$boot_number}};
+        #class {room_numbers} {close};
+        #line log {$rl_table} {#var {roomat_${rl_g}[%2]} {{n}{%1}{b}{$boot_number}};};
+    };
+    #line log {$rl_file} {#NOP number %1 room %2 boot $boot_number;};
 };
 
 #NOP -- Called for every BAH. Each new room starts the wait again, so rooms you only run through are skipped.;
@@ -58,8 +63,9 @@
     #if {"$rl_mexits" != "" && "@findhere_sig{$rl_mexits}" !== "@findhere_sig{$rl_gexits}"} {
         #return;
     };
-    #if {&{roomnum_$rl_n}} {
-        #var rl_old {${roomnum_$rl_n}};
+    #math rl_g {$rl_n / 100};
+    #if {&{roomnum_${rl_g}[$rl_n]}} {
+        #var rl_old {${roomnum_${rl_g}[$rl_n]}};
         #if {"$rl_old[b]" == "$boot_number"} {
             #if {"$rl_old[v]" != "$rl_v" && "$rl_old[v]" != "0"} {
                 .rl_note {$rl_n} {0};
@@ -67,8 +73,9 @@
             #return;
         };
     };
-    #if {&{roomat_$rl_v}} {
-        #var rl_old {${roomat_$rl_v}};
+    #math rl_g {$rl_v / 100};
+    #if {&{roomat_${rl_g}[$rl_v]}} {
+        #var rl_old {${roomat_${rl_g}[$rl_v]}};
         #if {"$rl_old[b]" == "$boot_number" && "$rl_old[n]" != "$rl_n"} {
             .rl_note {$rl_old[n]} {0};
             .rl_note {$rl_n} {0};
@@ -78,7 +85,15 @@
     .rl_note {$rl_n} {$rl_v};
 };
 
-#NOP -- A first run has no file yet, so it is made here instead of showing an error.;
-#system {test -s $rl_file || echo '#NOP -- Room numbers of the game and their map rooms, written by room_learn.tin' > $rl_file};
+#NOP -- A first run has no files yet, so they are made here instead of showing an error.;
+#system {test -s $rl_file || echo '#NOP -- Room numbers of the game and their map rooms, a history written by room_learn.tin' > $rl_file};
+#system {test -s $rl_table || echo '#NOP -- The room number list, written by room_learn.tin' > $rl_table};
 #class {room_learn} {close};
-#read {$rl_file};
+
+#class {room_numbers} {open};
+#read {$rl_table};
+#class {room_numbers} {close};
+#NOP -- The file is only written again when the list was really read, so a failed read can never empty it.;
+#if {&{roomnum_%d} > 0} {
+    #class {room_numbers} {write} {$rl_table};
+};
