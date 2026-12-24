@@ -9,6 +9,7 @@
 - **Getting there:** enter, 3e, 3s, buy mentos
 - **Getting back:** try dementos, 3n, 3w, vortex
 - **Note:** A town out of the Mentos commercials. 'push button' in a room plays its commercial once. The people are actors: one hit and most of them storm off, with no kill, corpse or loot.
+- **More:** Difficulty among Chaos areas: medium. In eastern Chaos, based on the Mentos commercials. Mobs from 1 to 46k, not aggressive, no hunting, a lot of them for a small area. Mid level. Buttons placed all over the area can be tried for fun.
 
 [All areas](../areas.md)
 

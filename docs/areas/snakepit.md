@@ -8,6 +8,7 @@
 - **Getting there:** portal, 12w, leave, 10w, s, trail, d, 2s, w
 - **Getting back:** e, 2n, u, trail, 2e, 2s, portal
 - **Note:** This area is located inside the Temple of Drackonus.
+- **More:** Can be fatal, not for anyone below level 510. The desert there is full of aggressive snakes, vultures and cobras. One room has a hole in its description. Entering it puts you in a room with no exits, full of aggressive monsters, and it gets worse as you go on. Only one room lets you port out, use it to leave. The last mob is nearly impossible to survive. Many of the areas ranked this high are deadly even to the most skilled players. Also seen there: snakes, vultures, cobras.
 
 [All areas](../areas.md)
 

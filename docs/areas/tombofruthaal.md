@@ -12,6 +12,7 @@
 - **Note:** In the Taslen desert, turn stone pulls you into the pyramid. It then won't turn again for about 40 minutes, on a timer of its own. Remove the grate (a second remove grate puts it back) and jump in the drain. The key in the ooze opens the wall there for a few seconds. Keep it, the stone can let you in again before the ooze is back and then it is the only way on. Every sarcophagus has a spectre in it. Pull arm on the statue by the altar and turn statue below it work the hidden stairs. The silver key in a pocket of the wardrobe opens the crypt. Do not open the chest in the treasure room, it only shocks you, and leave the sword and the polearm in the rack, they can not be dropped or sold. Before you jump in the hole, kneel to the god the plaque names once you have read the Book of the Dead, or to all five, or you land in a pit. The portal to the crypt is in one corner of the maze (two rooms past the chest, snake, dog or naga) and opens with pray, dig, spin or burrow, which differs for each player. A wrong one does nothing. Rutha-Al floods his crypt, and an electrical spell in that water also hits you and your own summons. The lever in the crypt leads back, the rope under the hole leads out.
 - **Bot mobs:** Osquip, A large treasure chest, A very, very, very big snake, Undead dog, Spirit Naga, A MASSIVE Beholder, Rutha-Al, Crystal Ooze, Spectre, Cloaker
 - **Bots:** `tombofruthaal`
+- **More:** A tomb with a mystery to solve that can bring a great reward.
 
 [All areas](../areas.md)
 

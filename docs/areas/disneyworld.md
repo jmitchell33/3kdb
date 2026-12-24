@@ -11,6 +11,7 @@
 - **Note:** THIEF: Goofy, in Fantasyland. He tries to pick your pocket. Go up the ramp to the monorail station and board when a monorail pulls in. The monorail loops from the station to the Magic Kingdom, then Epcot, then back to the station (rides in rides.tin). At the Magic Kingdom ticket counter, deposit 100 coins in slot for a ticket, which you need to pass the turnstile. Tourists, pirates, a swedish chef, a german baker, a swiss skier, Goofy, Mickey and Minnie Mouse wander the park. In the haunted mansion a ghoul attacks in the picture gallery, then the wall opens to the banquet hall, where pull rope drops you back in Fantasyland.
 - **Bot mobs:** tourist, pirate, german baker, swedish chef, swiss skier, Goofy, Mickey Mouse, Minnie Mouse, english beefeater, norwegian farmer, french dancer, ghoul, eating ghost, dancing ghost, sad ghost, crying ghost, happy ghost
 - **Bots:** `disneyworld`
+- **More:** Difficulty among Chaos areas: fairly easy. Theme park with a monorail, gift store and rides. Some attractions are closed. The haunted castle is no teleport with no obvious exits, you must earn your way out. Read the signs, if one says an attraction is dangerous it is. Be wary of the XS Tech area.
 
 [All areas](../areas.md)
 
@@ -46,3 +47,13 @@ One bot round gave 3,328 coins (with 7/7 fleecing) and 6 items.
 | A fat tourist | 176 to 389 | 33 | 60 | 0 | A ticket |
 | A norwegian farmer | 374 | 0 | 0 | 0 |  |
 | A happy tourist | 92 to 327 | 40 | 64 | 0 | A ticket |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo disneyworld`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Tourist | 457 |  |  | wanders, may steal |
+| Mickey Mouse | 25,440 to 27,159 |  |  |  |
+| Alien | 30k |  |  | in the XS Tech area, much harder than its class, no wimpy from the fight |

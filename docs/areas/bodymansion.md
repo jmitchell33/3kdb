@@ -12,6 +12,8 @@
 - **Note:** The front door key is under the doormat (search doormat). Ten suspects stand in the rooms and the butler behind the front door, each suspect carries a clue and each room hides one or two more (search bench, gazebo, pipes, chair, couch, table, cabinet, cabinets, dishes, plants, loveseat, artwork). The library (ne) and the kitchen (sw) are joined by a secret passage. The Ghost of Mr. Body in the cloak room has the quest, leave him alone.
 - **Mobs:** M. Brunette, Sgt. Gray, The butler, Didit, Col. Mustard, Miss Peach, Miss Scarlett, Mrs. Peacock, Mr. Green, Prof. Plum, Mrs. White, Madame Rose
 - **Bots:** bodymansion
+- **More:** New Body Mansion: Based on the game Clue. Mr. Body was killed by one of his guests. Gather the clues and solve the murder. Difficulty among Chaos areas: easy. Also seen there: Mrs. Plum, Colonel Mustard.
+- **Bot mobs:** M. Brunette, Sgt. Gray, The butler, Didit, Col. Mustard, Miss Peach, Miss Scarlett, Mrs. Peacock, Mr. Green, Prof. Plum, Mrs. White, Madame Rose
 
 [All areas](../areas.md)
 

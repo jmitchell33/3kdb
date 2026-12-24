@@ -10,6 +10,7 @@
 - **Getting there:** portal, 15e, leave, 17e, 4n, 2e
 - **Getting back:** 7w, n, w, portal
 - **Note:** Also known as Forest Beach and Cove, this is a very small area that gives way to Kimlark, Taslen, and Djinni.
+- **More:** Forest Beach and Cove: Tiny area, mostly a way through to a number of other areas. Maybe hides some secrets.
 
 [All areas](../areas.md)
 

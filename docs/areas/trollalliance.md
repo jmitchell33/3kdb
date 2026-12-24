@@ -12,6 +12,7 @@
 - **Note:** Purchase a fishing rod from the store and travel over to the jetty ('s, 2w, 2n' from store) and 'fish in river'. It may take a few tries before you catch anything, then the river is overfished until the area resets. The scales on the jetty show the weight of the last catch. Once you've killed the troll boss though, the entire area will attack you on sight (this includes the bartender and shopkeeper).
 - **Bot mobs:** River Troll, Cave Troll, Fat, Wealthy Old Troll, Two-headed Bartroll, Enormous Troll Boss
 - **Bots:** `trollalliance`
+- **More:** Not all members of the alliance live with Drekk. The trolls turn aggressive if you kill any of their kind. Very few items, if any.
 
 [All areas](../areas.md)
 
@@ -28,3 +29,12 @@ One bot round gave 1,240 coins (with 7/7 fleecing) and 1 item.
 | a disgruntled river troll | 18,295 | 96 | 96 | 0 |  |
 | a grinning river troll | 18,066 | 122 | 122 | 0 |  |
 | a fragrant river troll | 17,815 | 153 | 153 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo trollalliance`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Drekk | 64k |  |  | Head of the alliance. |
+| troll | about 20k |  |  | Several live with Drekk in his hut. |

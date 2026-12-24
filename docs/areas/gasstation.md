@@ -12,6 +12,7 @@
 - **Note:** An office and a garage off the road
 - **Bot mobs:** A wandering shroomhead, A gas-station attendant, A mechanic-shaped mound of grease
 - **Bots:** `gasstation`
+- **More:** Mini area for low levels with things to search for.
 
 [All areas](../areas.md)
 
@@ -21,6 +22,15 @@ One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A mechanic-shaped mound of grease | 18,376 | 0 | 0 | 0 | A mechanic's toolbox (closed), A pair of pliers |
-| A gas-station attendant | 386 | 0 | 0 | 0 |  |
+| A mechanic-shaped mound of grease | 17,437 to 18,376 | 0 | 0 | 0 | A mechanic's toolbox (closed), A pair of pliers |
+| A gas-station attendant | 386 to 399 | 0 | 0 | 1 |  |
 | A wandering shroomhead | 92 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo gasstation`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| gas station attendant | 386 to 399 | good |  |  |
+| mechanic | 19k |  |  |  |

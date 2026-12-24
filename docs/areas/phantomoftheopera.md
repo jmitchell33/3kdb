@@ -12,6 +12,7 @@
 - **Note:** Sit in the book room by the Book Nook ordering desk to get in. Squeeze through the curtains on the stage to get backstage. Search pillar in the west private box upstairs shows a button, push button opens a stair inside the pillar that goes down into the twisting passages, one way. The large mirror in Christine's dressing room swings open with push mirror into the passages, and search wall in the passage behind it finds the concealed door back. The Phantom of the Opera waits in the cavern under the opera with 847 coins (with 7/7 fleecing), a richly embroidered cloak, a white mask and a coiled rope. Search boat in the cavern gives the ivory marble. Large brown rats wander the passages and run from you. The Vicomte de Chagny sits in the east private box, the managers Firmin and Armand stand in the grand hall, Mame Giry in the theatre, an actor backstage, Carlotta and Christine in the dressing rooms.
 - **Bot mobs:** The Vicomte de Chagny, The Phantom of the Opera, A large brown rat, Christine Daae, Carlotta, An actor, Mame Giry, M'sieur Firmin, M'sieur Armand
 - **Bots:** `phantomoftheopera`
+- **More:** Difficulty among Chaos areas: fairly easy. The Paris Opera House from the play. Mid level, mobs 3k to 17k. Also seen there: actors.
 
 [All areas](../areas.md)
 
@@ -31,3 +32,12 @@ One bot round gave 2,549 coins (with 7/7 fleecing) and 6 items.
 | An actor | 2,843 | 115 | 115 | 0 |  |
 | A large brown rat | 73 | 0 | 0 | 0 |  |
 | Rat | 0 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo phantomoftheopera`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Phantom of the Opera | 23,032 | evil | Mask, Cloak, Lasso | In the depths of the opera house, playing the organ. Not aggressive, wimpy safe. Hits very hard, not for low levels. poison works well. |
+| Phantom |  |  |  | ghost of the opera house, be careful with him |

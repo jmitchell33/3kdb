@@ -22,7 +22,7 @@ One bot round gave 0 coins (with 7/7 fleecing) and 18 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A sparking arc of electricity | 1,271,770 to 1,515,982 | 0 | 0 | 6 |  |
+| A sparking arc of electricity | 1,258,274 to 1,515,982 | 0 | 0 | 6 |  |
 | An arcing spark of electricity | 1,350,682 to 1,399,694 | 0 | 0 | 5 |  |
-| A large ball of fuzz | 1,155,343 to 1,186,874 | 0 | 0 | 6 | A small ball of lint, A Tome of 'Deep Delving', Volume I |
-| A small ball of fuzz | 1,033,033 to 1,075,056 | 0 | 0 | 5 | A small ball of lint |
+| A large ball of fuzz | 1,150,109 to 1,186,874 | 0 | 0 | 6 | A small ball of lint, A Tome of 'Deep Delving', Volume I |
+| A small ball of fuzz | 1,023,237 to 1,079,293 | 0 | 0 | 5 | A small ball of lint |

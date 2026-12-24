@@ -9,5 +9,7 @@
 - **Getting back:** leave, se, 4w, n, e, n, 2e, 2w, 3e, vortex
 - **Note:** THIEF: Moonwick Lightfinger the kender. Moonwick Lightfinger the kender picks your purse and takes things you carry, even kept bags. It all comes back on his corpse.
 - **Mobs:** Loriel, Moonwick Lightfinger, Otik the Innkeeper, Rian the Minstrel, Tika the Barmaid
+- **More:** Difficulty among Chaos areas: fairly easy. Dragonlance tavern in the trees with only a few mobs.
+- **Rooms:** 7
 
 [All areas](../areas.md)

@@ -11,6 +11,9 @@
 - **Note:** The town is open. Castle Perplexus is past the town wall: buy rope at Roland's (go shop11, about 210 coins) and climb up in the southwest corner. The castle gate needs a pool cue from an off-duty guard in the guard shack (insert cue in slot). Inserting something while the gate is up lowers it again, and the mechanism can break what you insert, so never use your own weapon. The bot does all of this, and without a rope or cue it skips the castle. The same rope gets you up the broken staircase in the inn, to Neutran and the Perplexus board. A scroll in the rubble of that staircase tells of a blue field on the mountain that opens when you say penetrate. The rug in Kargile's tower room hides the quillions of the Ego Sword, for the Perplexus quest. The forest up the mountain (climb up at its base) belongs to the area too. Krag, a giant with an axe who wanders that forest, carries the Amulet of Perplexus. The plaque on the statue in the town square asks for the amulet and the Ego Sword to bring Perplexus back. Elven castle: go elvencastle. Huge elven tree: go hugetree, climb ladder with the rope. Underground Cave full of orcs, ogres and kobolds: go angelocave. Mamakin the great wyrm: go mamakin. DEATH TRAP: never enter the great hole in Mamakin's treasure chamber (go deathtrap6 stops outside). In the castle jail (jail key from the Elven royal guard) the thief Talor talks of a key under a loose stone by the kitchen, which is an ambush by six Dark Priests. Evil Lich in the Underground Cave drops the handle of the Ego Sword. Not open yet: the cell off the Castle Perplexus throne room (locked, an angel is inside), the tunnel under Adam's shack (he wants to see a pendant), the wizard's chambers behind the painting in the elven throne room (locked) and the elven haven
 - **Mobs:** Town Guard of Angelo, Off-duty Guard, Commander Wilson, Town Peasant, A large black bear, Crystal Guard, Tower Guard of the Bronze Order, Tower Guard of the Silver Order, Tower Guard of the Golden Order, Off Duty Tower Guard, Castle servant, Kargile, Goliath, Wzeliven the arch mage, Half-elf guard, Elf guard, An elven wanderer, An elven hunter, A pack of snarling wolves, A vicious badger, A fawn, Krag, A snarling wolf, Wounded Soldier, A brown squirrel, A cute little bunny rabbit, Elven servant, Elven cook, Elven royal guard, Dark priest, Drider Slave, Celeborn, elven champion, Elrond, Baron of Elves, Elistan, Prince of the Elves, A Leviathan Eagle, Elan, Duke of the Elves, Maleena, Queen of the Elves, Pack of kobolds, A kobold, Large orc, Large ogre, Berserker, Evil Lich, Dragon Guard, Blue Drake, Stone Golem, Mamakin - the great wyrm
 - **Bots:** angelo, angelo-elves, angelo-caves, angelo-forest
+- **Align:** Good - 3 (off-duty guard, town guard of angelo, town peasant) Evil - 7 (goliath, kargile, off duty tower guard, tower guard of the bronze order, tower guard of the golden order, tower guard of the silver order, ...) Neutral - 1 (castle servant)
+- **More:** Walled town. Peasants are afraid and run from danger, guards protect their own, and darker foes may be about. There is a mystery to solve. Has a shop.
+- **Bot mobs:** Town Guard of Angelo, Off-duty Guard, Commander Wilson, Town Peasant, A large black bear, Crystal Guard, Tower Guard of the Bronze Order, Tower Guard of the Silver Order, Tower Guard of the Golden Order, Off Duty Tower Guard, Castle servant, Kargile, Goliath, Wzeliven the arch mage, Half-elf guard, Elf guard, An elven wanderer, An elven hunter, A pack of snarling wolves, A vicious badger, A fawn, Krag, A snarling wolf, Wounded Soldier, A brown squirrel, A cute little bunny rabbit, Elven servant, Elven cook, Elven royal guard, Dark priest, Drider Slave, Celeborn, elven champion, Elrond, Baron of Elves, Elistan, Prince of the Elves, A Leviathan Eagle, Elan, Duke of the Elves, Maleena, Queen of the Elves, Pack of kobolds, A kobold, Large orc, Large ogre, Berserker, Evil Lich, Dragon Guard, Blue Drake, Stone Golem, Mamakin - the great wyrm
 
 [All areas](../areas.md)
 
@@ -69,3 +72,14 @@ One bot round gave 68,926 coins (with 7/7 fleecing) and 275 items, and 400 bonus
 | A brown squirrel | 92 | 0 | 0 | 0 | An acorn |
 | A fawn | 92 | 0 | 0 | 0 | An acorn |
 | Castle servant | 74 | 120 | 120 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo aroundthetownofangelo`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Crystal Guard | 48,684 to 55,156 |  | crystal sword, crystal armour | Many hit points, hits rather hard. Guards a tower that holds more armour and weapons and is quite deadly. |
+| Wzeliven the Arch-Mage | 141,003 to 153,332 | evil | staff, cloak | On his throne, with several guards blocking the way. Several hard hits a round, and fights harder the closer he is to death. |
+| Guard |  |  |  | helps other townspeople |
+| Peasant |  |  |  | runs from danger |

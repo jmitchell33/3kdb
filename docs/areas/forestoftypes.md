@@ -12,6 +12,7 @@
 - **Note:** The forest is where the Accipiter quest's items come from, its quest givers are in the Spire. The bot forestoftypes walks every room from the dock and kills the trees (Amber, Iron, Kenyu, Magma, Mica, Silver, Vulca, Water) and the rodents. Cocodryllus (Good) lies past a crawl through undergrowth that moves between forest rooms each boot, so the bot leaves him out. Back to the Wayhaven dock: board ferry.
 - **Bot mobs:** Amber Tree, Iron Tree, Kenyu Tree, Magma Tree, Mica Tree, Silver Tree, Vulca Tree, Water Tree, Purple, Three-legged Rodent
 - **Bots:** `forestoftypes`
+- **More:** Forest of odd tree varieties. Nothing is aggressive, very safe to explore.
 
 [All areas](../areas.md)
 

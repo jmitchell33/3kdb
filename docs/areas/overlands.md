@@ -11,6 +11,8 @@
 - **Getting back:** portal, 3s, portal
 - **Note:** While The Overlands itself is not huge, the amount of areas and story that it connects to is impressive. Visit Casaria to read the books about Javelin and the area, or visit our library page here which encompass the books available from the Library of Minassian. Forest trails, open plains, roads, a river and a pebble beach between the portal by the temple and Casaria's gates (go overl). Foxes, squirrels, rabbits, sheep, lions, mountain lions, pythons and snapper turtles roam it. Other areas open off it: enter on the rocky road (Gargoyle Den), mountain on the mountain trail, cottage in the woodlands (Fwiffo's Cottage) and cave by the calm river (Sin'Jun's Cave).
 - **Bots:** `overlands`
+- **More:** Large area entered by the ruined Temple in the enchanted forest east of Wayhaven. Has a town and a library with the legends of this world. Samantha's Cathedral is safe with no monsters. Fwiffo's Cottage and the Diamond Mine are medium danger. Javelin's Tower, Mount Silvermoon and Sin'Jun's Cave are deadly and for high levels only.
+- **Bot mobs:** A Red Fox, Small Fuzzy Squirrel, Small Bunny Rabbit, A Small Sheep, A Small Lion, A Strong Mountain Lion, A Python, Snapper Turtle, A Sand Crab
 
 [All areas](../areas.md)
 

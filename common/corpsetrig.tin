@@ -59,12 +59,21 @@
 #NOP -- Ignore juggernaut mech dying;
 #action {^%* Jugger Support Mech{ (screeches in agony and falls to the ground, dead|gasps for breath, then slumps into death|gurgles in his own blood as he dies|gurgles in her own blood as she dies|gurgles in its own blood as it dies|gurgles in their own blood as they dies){1}\.$}} {#NOP} {1};
 
+#NOP -- .kb_line <killer>: for an action elsewhere that reads the killing blow line itself.;
+#NOP -- Only one action fires per line, so the oneshot below never sees that line and has to be told who made the kill.;
+#alias {.kb_line} {
+    #var deathReport[mob_killer] {%1};
+    _killerCheckIgnore;
+};
+
 #NOP -- The next line after this will have the killing blow message, which we'll capture as well;
 #action {%* {screeches in agony and falls to the ground, dead|gasps for breath, then slumps into death|gurgles in his own blood as he dies|gurgles in her own blood as she dies|gurgles in its own blood as it dies|gurgles in their own blood as they dies}.} {
     #NOP -- Set this to NA here and it will be picked up if the killer comes through on the next line;
     #var deathReport[mob_killer] NA;
     #var deathReport[mob_killed] %1;
     #if {&acidrain[]} {.acidrain_died {%1}};
+    #NOP -- Westersea: the note for An Unwelcome Visitor (common/areas/westersea.tin).;
+    #if {"%1" == "Ashton Nibble"} {get note from corpse};
     _cleanMobKilled;
     #NOP -- When the last mob died.;
     #format {last_kill_time} {%T};
@@ -634,6 +643,8 @@
         .sc_hold;
         #NOP -- GenCorps: the sergeant's passcard, for the door to the store rooms, while the gencorps bot runs (common/areas/gencorps.tin);
         .gc_hold;
+        #NOP -- Jag's Bar: Bullfrog's steel key, for the door of Jag's office, while the jagsbar bot runs (common/areas/jagsbar.tin);
+        .jb_hold;
         #NOP -- Medlar Castle: a Storm Giant Guard's Guard Key, for the armoury door, while the medlarcastle bot runs (common/areas/medlar.tin);
         .md_hold;
         #NOP -- Satellite Tracking Station: a guard's keycard, for the gate on the way out, while the satellite bot runs (common/areas/satellite.tin);

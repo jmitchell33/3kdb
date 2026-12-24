@@ -11,6 +11,9 @@
 - **Note:** A sewer raceway of wiring closets, each with a technician. The corridor wall has a square stain, and search stain finds a small panel that takes you into the north closet with the main connections (the map does this on its own).
 - **Mobs:** A dirty technician, A dorky looking technician, An anal-retentive technician, An overweight technician, A short, greasy technician, A troll-like technician
 - **Bots:** bbnplanet
+- **Align:** Neutral - 6 (anal-retentive technician, dirty technician, dorky looking technician, overweight technician, short, greasy technician, troll-like technician)
+- **More:** Hidden institution full of wires. The staff fight back. Difficulty among Chaos areas: fairly easy.
+- **Bot mobs:** A dirty technician, A dorky looking technician, An anal-retentive technician, An overweight technician, A short, greasy technician, A troll-like technician
 
 [All areas](../areas.md)
 

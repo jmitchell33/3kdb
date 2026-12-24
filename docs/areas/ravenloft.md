@@ -8,6 +8,9 @@
 - **Getting there:** portal, 15e, leave, 12e, 5n, w, s. HM Directions: portal eforest, s
 - **Getting back:** n, portal
 - **Note:** Once you've reached the area, travel 's, sw, w, nw, enter mist' ...wait and a nightmare of yourself will attack you (the class on this nightmare enemy is around 96). If this is the first time you're traveling to Ravenloft since reboot, you'll then need go 'in'
+- **Align:** Neutral - 1 (nightmare), good - 1 (george weathermay)
+- **Rewards:** Items - holy potions
+- **More:** South of the east forest portal of Fantasy. Huge, mid to high level, leads to many other areas: a cave, Barovia, Treant Forest, Der'Thalas. Barovia in the center has a pub, a shop, the Blood of the Vine tavern and inn, a church and many secrets. The castle is west of Barovia. Several manors and castles, one in the east, and north near it a cave with a fearsome beast. The old abbey, reached from the forest at the entrance, is very hard. Also seen there: Strahd.
 
 [All areas](../areas.md)
 
@@ -18,3 +21,40 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | A nightmare of you | 96 | 0 | 0 | 10 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo ravenloft`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Coffer Corpse | 18k |  | precious metal | Fairly easy kill. A few much stronger monsters are close by. Carries a precious metal. |
+| Dire Wolf | 4k |  | pelt | Wandering and aggressive. Easy kill, low damage. The pelt can be worn as a cloak. |
+| Undead Drake | 101k |  |  | Undead. With the werewolf one of the worst wandering monsters of Ravenloft. Appears out of nowhere and attacks at once. Hunts, so turning it away only gives a short rest. Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| George Weathermay | 483k | good |  | Ranger in the heart of Ravenloft. Not aggressive, but hunts and may even leave Ravenloft after you. Hits very hard with lots of hp. Carries excellent equipment. |
+| Kaiser Stormguard the Death Knight | 100k |  |  | On the way to the Abbey there is a corpse impaled on a lance. Removing the lance, or staying in the room too long, brings him out. Aggressive, immune to physical attacks. Carries some items. |
+| Ravenloft random monsters | 20k-185k |  | black cube | Undead wanderers that appear out of nowhere all over Ravenloft and attack at once. Most do not hunt. Some carry a black cube, which lets its owner turn sp into hp. |
+| A creeping ivy | 81k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| A screaming rushlight | 87k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| An undead villis | 55k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| A psychic fury | 75k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Bat | 23k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Boneless | 50k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Darkling | 50k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Death frost | 85k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Odem | 75k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Shadow Asp | 66k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Skeletal elven hunter | 185k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Skeletal horse | 45k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Skeleton | 23k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Tormented spirit | 30k-112k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Undead dryad | 40k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Undead stirge | 20k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Undead werewolf | 95k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Zombie | 30k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Zombie wolf | 64k |  |  | Random undead wanderer of Ravenloft, appears out of nowhere and is aggressive. Most of them do not hunt. Class is approximate. Some of the wanderers carry a black cube. |
+| Razor Warrior | 110k |  | glass gloves | Fought after the undead dragon, which is his mount. Hits many times a round and is much harder than his class suggests. |
+| Undead Dragon | 550k |  |  | In a cave lair in the forests of Ravenloft. Aggressive and extremely hard hitting. Nothing can be picked up while it is alive. Mount of the Razor Warrior, who carries the glass gloves and is fought after it. |
+| wandering undead |  |  |  | appear from nowhere anywhere in Ravenloft and attack, do not hunt, fade back into the mists after a while |
+| Donavich |  |  |  | sells holy potions at the church in Barovia |
+| treants |  |  |  | Treant Forest north of Barovia, very hard, high levels only |

@@ -3,7 +3,7 @@
 **Chaos**, mob class 175 to 470k
 
 - **Creator:** Doh
-- **Align:** Good - 43 (barney gumble (drunk), bea simmons, campy film director, carl (lazy), carl (undead and lazy), crazed kid in the audience, ...) Evil - 17 (actor troy mcclure, bart simpson, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #14b), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, ...) Neutral - 7 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), pack of cute puppies, police chief wiggum, ...)
+- **Align:** Good - 54 (barney gumble (drunk), bart is reading some comics, bea simmons, campy film director, carl (lazy), carl (undead and lazy), ...) Evil - 20 (actor troy mcclure, bart simpson, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #14b), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, ...) Neutral - 7 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), pack of cute puppies, police chief wiggum, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl, Mr. Burns' Wallet (about 5k coins), Radioactive Armour, Kevlar Composite Bulletproof Vest, Principal Platemail Bronx model, Willie's Kilt, Marge's Carving Knife, Kearney's Bully Knife, Metal Stinger, Ethereal Cloak, Itchy Mouse-ears hat, KrustyBrand Bible, U238, billy clubs, 20 to 1300 coins a kill
 - **Rooms:** 130
@@ -12,6 +12,7 @@
 - **Note:** Reached through the Chaos TV on channel two (go simpsons), the computer in Bart's bedroom leads back out to the TV. Springfield is full of the show's characters. In the power plant, robotic guards, a floating hand, the Ghost of Jebediah Springfield, winged monkeys, an electric bumblebee, Radioactive Man and Smithers each block the way on to Mr. Burns' office. Pushing his button drops you into the reactor core, move grate leads out to the parking lot. At the school, Skinner and the Lunchlady block the way. The gates and doors of Burns Manor need opening, and Mr. Burns' bedroom upstairs is locked. Mr. Burns drops a wallet holding coins, which has to be emptied before anything else can go in a bag.
 - **Bot mobs:** Winged Monkey, campy film director, crazed kid in the audience, Actor Troy McClure, disgruntled cameraman, floating hand, animated schoolboy, animated schoolgirl, animated Springfield citizen, Electric Bumblebee, half-naked actress, Nuclear Technician, pack of cute puppies, Sanjay, Apu's brother, AApu, Springfield Studios gatepost guard, Robotic Guard, three-eyed squirrel, two-headed dog, Barney Gumble, ACarl, Channel Ocho Bee, Dr. Julius Hibbert, Dr. Nick Riviera, Eddie the Police Officer, Grampa Simpson, Bea Simmons, AJasper, Groundskeeper Willie, bagpipe, Hans Moleman, Homer Simpson, Kearney the Bully, Kent Brockman, Krusty the Clown, ALenny, Lionel Hutz, Lisa Simpson, Lou the Police Officer, Maggie Simpson, Marge Simpson, Martin Prince, Matt Groening, Maude Flanders, McBain, Mindy Simmons, Moe the bartender, Mr. Burns, Mrs. Krabbappel, Ms. Hoover, Ned Flanders, ANelson, Patty Bouvier, Police Chief Wiggum, Principal Skinner, Radioactive Man, Fallout Boy, Ralph Wiggum, Reverend Lovejoy, Rod Flanders, Santa's Little Helper, Selma Bouvier, Sideshow Bob, Sideshow Mel, ASnake, Snowball II, Ghost of Jebediah Springfield, Reactor Core, Todd Flanders, Tracey Ullman, AUter, Waylon Smithers, Lunchlady, Cartoon Roach, Attack Hound, Mutant Dog, Jimbo Jones, Dolph the Bully, Milhouse, Bart Simpson, Bart is, Homer is, Lisa is
 - **Bots:** `simpsons`
+- **More:** Difficulty among Chaos areas: medium. Large area with several sub-areas. The school is full of 5k monsters, good for mid levels, except the deadly lunch lady. Most of the rest is 5k to 40k monsters that hit very hard but die quickly, good xp with a tank. Some are aggressive, some track or hunt, and a few will not let you leave once you enter the room, where a port out is best. Stay out of the nuclear power plant unless very high level, even then maybe with a party. There is a good reward at the top of the plant.
 
 [All areas](../areas.md)
 
@@ -119,3 +120,21 @@ One bot round gave 61,819 coins (with 7/7 fleecing) and 86 items, and 200 bonus 
 | A three-eyed squirrel | 401 to 824 | 0 | 0 | 0 |  |
 | A very angry puppy | 343 to 355 | 0 | 0 | 0 |  |
 | Mr. Burns | 183 | 200 | 465 | 0 | Mr. Burns' Wallet (nicely filled) |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo simpsons`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Ghost of Jebediah | 30k |  | Ethereal Cloak, Blade of the Aether | On the way to Mr. Burns in the power plant, behind a number of guards and a hand. 3 extremely hard hits a round. Always has both of his items. |
+| Ned Flanders | 172,221 to 192,973 | good | Blessed Sword, Aura of Heavenly Protection | Very tough. Not aggressive, but hunts. When he dies his 20k guardian angel appears and must be killed too. The blessed sword is semi-unique at reboot. The Aura of Heavenly Protection is a very good other slot armour. |
+| Guardian Angel | 20k |  |  | Appears when Ned Flanders is killed and has to be killed too. |
+| Paul McCartney | 22k |  | Lovely String | In a garden hideaway on top of the Kwik-E-Mart. May have his lovely string. |
+| Radioactive Man | 52,868 to 54,794 | neutral | unbreakable helmet that gives light | A guardian on the way to Mr. Burns in the Springfield Nuclear Power Plant. On the way are robot guards, a hand, a ghost, a room full of monkeys and a giant bumblebee. Several hard hits a round. When he dies Fallout Boy (13k) appears at once, aggressive and hunting. Followers will not enter the room, and it is no teleport. Loads an unbreakable helmet that also gives light. |
+| Fallout Boy | 9,692 to 10,317 |  |  | Appears the moment Radioactive Man dies. Aggressive, hunts, several hard hits a round for his level. |
+| Reactor Core | 140,031 to 152,771 | evil | radioactive armour | Really tough for its class. The Simpsons area is entered through the Simpsons TV in Chaos. |
+| Simpsonmobile | 30k |  |  | Sits in the Simpsons' driveway. Not terribly hard hits, but it flies apart. Its four tires (15k each) each spawn seven lugnuts (under 1k), and other pieces such as the gearshift join in. The car does not hit around, but the pieces attack anyone in the room. |
+| Simpsonmobile tire | 15k |  |  | Four of them come off the Simpsonmobile, and each spawns seven lugnuts (under 1k). Attacks anyone in the room. |
+| Undead Carl | 22k |  |  | Appears after you kill Carl in the Springfield power plant. 4 attacks a round. Not aggressive unless your charisma is rather low, does not hunt. Undead, immune to peace and fear. |
+| lunch lady |  |  |  | In the school, deadly. |

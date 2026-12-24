@@ -485,6 +485,9 @@
 #NOP -- A kill while a bot runs. corpsetrig.tin calls this a moment after the death line.;
 #NOP -- Nothing is printed for it, since a line printed while the hpbar is still coming in splits the hpbar.;
 #alias {.botRegisteredKill} {
+    #NOP -- A kill proves the bot isn't stuck. bot_ticker can start its kick while the client doesn't count a new fight yet.;
+    #undelay {bot_kick};
+    #undelay {bot_restart};
     #var botTickler 0;
     #delay {bot_tickler} {#var botTickler 1} {4};
     #NOP -- If the bot is running in reverse mode, flip it after killing a monster;
@@ -645,11 +648,14 @@
 #NOP -- A kill that hits such a body gets "Trooper is not a living thing." and no fight starts.;
 #NOP -- So the kill goes to the next one with that word, up to the fifth, instead of waiting for the stuck kick.;
 #NOP -- Priority 9 so a bot's own action on this line (the zodiac bots) still runs instead.;
-#action {^%w is not a living thing.$} {
-    #if {$bot[active] && !$bot[paused] && !$incombat && $bot[foundmob]} {
+#NOP -- An action elsewhere that has to win on this line calls .botNotLiving itself, since only one action runs per line.;
+#NOP -- The client can still count as in combat for a moment after a kill, so that is not checked here.;
+#action {^%w is not a living thing.$} {.botNotLiving} {9};
+#alias {.botNotLiving} {
+    #if {$bot[active] && !$bot[paused] && $bot[foundmob]} {
         .botKillNext;
     };
-} {9};
+};
 
 #alias {.botKillNext} {
     #var bkn_word {$bot_kill_target};
@@ -904,8 +910,25 @@
     };
 };
 
+#NOP -- .botFinishRide: tt++ fires one action per line, so a ride that lands on the same line as bot_finish_on never hears it.;
+#NOP -- It would stay open, time out a minute later and stop the next bot, so it is ended here.;
+#alias {.botFinishRide} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #var bfr_line {};
+    #regex {$bot_finish_on} {{^\^?(.*?)\$?$}} {
+        #var bfr_line {&2};
+    };
+    #if {"$bfr_line" != "" && "$bfr_line" == "$ride_info[$ride[name]][arrive]%*"} {
+        #var ride[bot_took] 0;
+        .ride_arrived;
+    };
+};
+
 #NOP -- bot_finish_on came. A paused bot finishes on its next step, once it carries on;
 #alias {.botFinishArrived} {
+    .botFinishRide;
     #if {"$bot[finish_wait]" != "1"} {
         #return;
     };

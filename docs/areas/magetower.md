@@ -12,6 +12,7 @@
 - **Note:** The Mage Tower is visited quite frequently with mudders seeking out the High Colonic Mage for his highly sought after silver earring with golden bands. Be warned, he may also drop a lesser version which also may drain your hit points. He'll also have an 'unknown' item, a blue and yellow pointy hat. Two guardians at the top of the stairs keep you out of his laboratory until they are dead. Search the shelves in the library for the way down to the mages school, the closet in the bedroom leads up to the study rooms, and touch lamp in the bedroom opens the Hall of Glass, where glass golems stand in the way to the Dragon Realms. A portal in the dark study leads to Heaven.
 - **Bot mobs:** A studying mage, A wandering mage, A professor of the red school, A professor of the black school, A mage of the red school, A mage of the white school, Guardian to the Arch Mage, The Grand High Colonic Mage of the Tower, Transparent Glass Golem
 - **Bots:** `magetower`
+- **More:** The mages help each other and guard the portals in the tower. Beat the Guardians to enter the laboratory of the Grand High Colonic Mage. A portal to the Elemental Planes is on the second floor.
 
 [All areas](../areas.md)
 
@@ -37,3 +38,14 @@ One bot round gave 3,772 coins (with 7/7 fleecing) and 4 items, and 200 bonus et
 | a summoned mouse | 329 | 0 | 0 | 0 |  |
 | a summoned finch | 217 | 55 | 55 | 0 |  |
 | a summoned robin | 110 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo magetower`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Grand High Colonic Mage | 150k |  |  | Fights with a wide range of spells: stoneskin, blink, mirror images, summoned monsters and strong attack spells. His vortex spell seems to teleport him in and out of combat. In the laboratory behind the Guardians. |
+| studying mage | 30k |  |  |  |
+| wandering mage | 38k | good |  | Wanders the halls. |
+| Guardian to the Arch Mage | 40,366 to 40,370 | good |  | Dangerous. Must be beaten to enter the laboratory. |

@@ -12,6 +12,7 @@
 - **Note:** A rather fun and unique area, enter the pod, push the button, and you're transformed into a fraction of the size you once were (so small, you can explore inside Mr. Plank's body). Travel your way up to the brain and kill the cancer. Bring back the nuecleus to Dr. Funkenstein (in the doctor's office once the tumor is dead): he gives two syringes, one a poison and one a healing, without saying which. The secretary blocks the office until she is dead. Dr. Funkenstein and Mr. Plank can't be attacked. flip switch in the pod brings you back to normal size. The bot innerspace kills the secretary and walks the whole body. The marble is not found yet, searching every body room turned up nothing.
 - **Bot mobs:** A young secretary, A primly dressed secretary, A pleasant looking secretary, Red Blood Cell, The Large Intestines, The Kidneys, The Stomach, The Lungs, The Heart, A Massive Brain Tumor, The Brain
 - **Bots:** `innerspace`
+- **More:** Difficulty among Chaos areas: hard. A scientist shrinks you and sends you into the body of Mr. Plank to find and kill the Massive Brain Tumor and save him. Extremely dangerous, for high levels, better with a party.
 
 [All areas](../areas.md)
 
@@ -33,3 +34,13 @@ One bot round gave 240 coins (with 7/7 fleecing) and 3 items.
 | E-Coli | 8,050 | 0 | 0 | 0 |  |
 | A nuclear technician | 3,923 | 240 | 240 | 0 | Goggles of protection, Yellow rubber gloves, A white lab coat |
 | A young secretary | 416 to 827 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo innerspace`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| White Blood Cell | 53,791 |  |  | Only aggressive mob, hits very hard. |
+| organ | 28k-74k |  |  | Not aggressive, but very hard. |
+| Massive Brain Tumor | 68,643 to 71,869 | neutral |  | In a room where you cannot leave, quit or teleport. Hits around, so a tank does not help much. |

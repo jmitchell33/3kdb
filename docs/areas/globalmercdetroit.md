@@ -11,6 +11,8 @@
 - **Getting back:** e, 2s, 5w, 4s, 2w, 12s, 13w, 9s, u, 4s, d, out
 - **Note:** An office building (go globalmercdetroit, the foyer, then enter). Guard Roberts at the information desk only lets you into the security office north of it with an identity card, and once he is dead its door stays shut until he comes back. Mr. Yuan Shu's secretary on the second floor keeps you out of his office until she is dead. In the office, exa bookshelves finds a blank identity card and make identity card turns it into one Roberts accepts (keep it, or a bagging script puts it away). The security office leads to Rapid Response Guards, the barracks (an Arc Cell converter, footlockers that are mostly locked) and a fragrant clearing where Mr. Yuan Shu stands. The bot makes the card, clears the floors, the barracks and the clearing, and kills Roberts last. The blast door in the research lab needs a code typed on its keypad (insert <code>) to reach the weapons locker. The third floor ends at doors closed for construction.
 - **Bots:** `globalmercdetroit`
+- **More:** Offices of the Global Merc Corporation in Detroit. Few mobs, 15k to 22k. Many small things in the room descriptions to work out and play with, like switches and fire alarms. A top secret weapon is said to be developed here.
+- **Bot mobs:** Mr. Yuan Shu's Personal Secretary, Global Merc Rapid Response Guard, Mr. Yuan Shu, Global Merc's Detroit Manager
 
 [All areas](../areas.md)
 

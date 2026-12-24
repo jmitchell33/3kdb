@@ -3,6 +3,7 @@
 **Chaos**, mob class 2k to 73k
 
 - **Creator:** Tiro
+- **Align:** Good - 30 (atiaran, first mark bardol, healthy badger, healthy dog, healthy fox, healthy hedgehog, ...) Evil - 13 (big cavewight warrior, demondim badger, demondim fox, demondim hedgehog, demondim mole, demondim rabbit, ...) Neutral - 9 (binas, the unfettered one, eastron wind, ghost of bannor, ghost of elena, ghost of saltheart foamfollower, northron wind, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: Translucent Cloak from Westron Wind, Translucent Ring from Eastron Wind, Translucent Helmet and Translucent Shield from Northron Wind, Translucent Gloves from Southron Wind, Unfettered Staff (enchanted) from Binas, The Unfettered One, Spectral Hand from A Sad Ghost, Granite Staff (enchanted) from Saltheart Foamfollower, Seareach Giant
 - **Rooms:** 25
@@ -20,67 +21,70 @@ One bot round gave 38,630 coins (with 7/7 fleecing) and 349 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Westron Wind | 73,008 | 0 | 0 | 1 | Translucent Cloak |
-| Eastron Wind | 51,493 | 0 | 0 | 1 | Translucent Ring |
-| Northron Wind | 51,407 | 0 | 0 | 1 | Translucent Helmet, Translucent Shield |
-| Southron Wind | 50,618 | 0 | 0 | 1 | Translucent Gloves |
-| A Griffin | 32,608 | 0 | 0 | 0 |  |
-| Binas, The Unfettered One | 23,474 | 0 | 0 | 0 | Unfettered Staff (enchanted) |
-| A Sad Ghost | 22,424 | 0 | 0 | 0 | Spectral Hand |
-| Saltheart Foamfollower, Seareach Giant | 20,626 | 0 | 0 | 0 | Granite Staff (enchanted) |
-| Vortex of Terror | 20,594 | 0 | 0 | 0 |  |
-| Vortex of Dread | 19,810 | 0 | 0 | 0 |  |
-| Vortex of Horror | 19,620 | 0 | 0 | 0 |  |
-| Terrill, The Unfettered One | 19,573 | 0 | 0 | 0 | Unfettered Staff (enchanted) |
-| Vortex of Trepidation | 19,231 | 0 | 0 | 0 |  |
-| First Mark Bardol | 18,066 | 0 | 0 | 1 | Lore Sword, Lore Staff (enchanted) |
-| An Urvile Lorewarden Wedge | 16,570 to 17,880 | 17 | 67 | 0 |  |
-| Trell | 16,207 | 0 | 0 | 0 | A Piece of Orcrest |
-| A Medium Eoman | 12,501 to 15,597 | 139 | 556 | 0 |  |
-| A Veteran Warhaft | 15,112 | 0 | 0 | 0 | Warhaft Class Ring, Warhaft Shield, Warlore Sword |
-| A Medium Kresh Pack | 9,125 to 13,267 | 0 | 0 | 0 |  |
-| A Warhaft | 11,832 to 13,202 | 0 | 0 | 0 | Warlore Sword, Warhaft Boots, Warward Armor, Warhaft Class Ring, Warhaft Gauntlets |
-| A Small Kresh Pack | 8,822 to 11,990 | 0 | 0 | 0 |  |
-| A Woodhelvenin Hirebrand | 11,982 | 597 | 597 | 0 | Lomillialor Club |
-| A Big Cavewight Warrior | 10,771 to 11,287 | 735 | 883 | 0 |  |
-| An Urvile Lorewarden | 10,985 to 11,162 | 391 | 448 | 0 | Lorewarden Stave |
-| A Woodhelvenin Loresword Master | 10,011 to 10,736 | 230 | 304 | 0 | Swordmaster Ring, Warward Armor, Lore Sword |
-| A Woodhelvenin Lorestaff Master | 10,177 to 10,676 | 207 | 254 | 0 | Staffmaster Ring, Warward Armor, Lore Staff |
-| A Woodhelvenin Sword Guard | 3,776 to 10,601 | 205 | 218 | 0 | Warward Armor, Lore Sword |
-| A Woodhelvenin Staff Guard | 3,778 to 10,561 | 202 | 232 | 0 | Warward Armor, Lore Staff |
-| A Young Warhaft | 3,056 to 9,674 | 298 | 576 | 0 | Lore Sword, Warward Armor |
-| A Small Cavewight Warparty | 8,770 to 9,040 | 150 | 300 | 0 |  |
-| A Kresh Pack Leader | 8,070 to 8,495 | 0 | 0 | 0 | Kresh Coat, Big Kresh Claws |
-| Lena | 8,436 | 0 | 0 | 0 | A Graveling Pot |
-| Atiaran | 8,336 | 0 | 0 | 0 | Lore Harp (enchanted) |
-| Triock | 7,956 | 0 | 0 | 0 | Stone Dagger |
-| A Tornado | 7,928 | 0 | 0 | 0 |  |
-| A Small Wolf Pack | 7,129 to 7,756 | 0 | 0 | 0 |  |
-| A Small Eoman | 7,249 to 7,435 | 0 | 0 | 0 |  |
-| A Wolf | 4,428 to 6,467 | 0 | 0 | 0 | Wolf Claws, Hresh Claws |
-| A Kresh | 3,899 to 6,144 | 0 | 0 | 0 | Kresh Coat, Kresh Claws, Big Kresh Claws |
-| A Hresh | 5,490 to 5,981 | 0 | 0 | 0 | Hresh Claws, Warward Armor, Lore Sword |
-| A Demondim Rat | 5,655 to 5,972 | 0 | 0 | 0 | Rat Hide, Rat Teeth, A Sheet of Music |
-| A Demondim Spider | 5,893 to 5,898 | 0 | 0 | 0 | Spider Plate, Spider Fangs |
-| A Demondim Hedgehog | 5,403 to 5,723 | 0 | 0 | 0 | Ur-Teeth, An Ur-Hide |
-| A Demondim Badger | 5,553 to 5,721 | 0 | 0 | 0 | An Ur-Hide, Ur-Teeth |
-| A Demondim Fox | 5,405 to 5,715 | 0 | 0 | 0 | An Ur-Hide, Ur-Teeth |
+| Westron Wind | 72,544 to 73,008 | 0 | 0 | 2 | Translucent Cloak, Translucent Armor |
+| Ghost of Bannor | 59,520 | 0 | 0 | 0 | Spectral Hand |
+| Eastron Wind | 49,910 to 51,493 | 0 | 0 | 3 | Translucent Ring, Translucent Boots |
+| Northron Wind | 51,065 to 51,407 | 0 | 0 | 2 | Translucent Helmet, Translucent Shield |
+| Southron Wind | 50,011 to 50,618 | 0 | 0 | 2 | Translucent Gloves, Translucent Amulet |
+| Ghost of Elena | 48,558 | 0 | 0 | 1 | Spectral Staff (enchanted) |
+| Ghost of Saltheart Foamfollower | 42,563 | 0 | 0 | 0 | Spectral Hand |
+| A Griffin | 32,608 to 33,845 | 0 | 0 | 1 |  |
+| A Sad Ghost | 22,424 to 23,826 | 0 | 0 | 1 | Spectral Hand |
+| Binas, The Unfettered One | 22,028 to 23,474 | 0 | 0 | 1 | Unfettered Staff (enchanted) |
+| Vortex of Dread | 19,810 to 21,292 | 0 | 0 | 2 |  |
+| Vortex of Trepidation | 19,231 to 20,780 | 0 | 0 | 1 |  |
+| Saltheart Foamfollower, Seareach Giant | 19,455 to 20,626 | 0 | 0 | 1 | Granite Staff (enchanted) |
+| Vortex of Terror | 20,207 to 20,594 | 0 | 0 | 1 |  |
+| Vortex of Horror | 19,620 to 20,375 | 0 | 0 | 1 |  |
+| Terrill, The Unfettered One | 19,573 to 20,256 | 0 | 0 | 1 | Unfettered Staff (enchanted) |
+| First Mark Bardol | 18,066 to 18,319 | 0 | 0 | 1 | Lore Sword, Lore Staff (enchanted) |
+| An Urvile Lorewarden Wedge | 15,444 to 17,880 | 144 | 429 | 1 |  |
+| Trell | 15,981 to 16,207 | 0 | 0 | 1 | A Piece of Orcrest |
+| A Veteran Warhaft | 15,112 to 15,824 | 0 | 0 | 1 | Warhaft Shield, Warlore Sword, Warhaft Class Ring |
+| A Medium Eoman | 11,795 to 15,597 | 236 | 556 | 1 |  |
+| A Medium Kresh Pack | 8,411 to 13,267 | 0 | 0 | 1 |  |
+| A Warhaft | 11,832 to 13,205 | 16 | 516 | 2 | Warlore Sword, Warhaft Boots, Warward Armor, Warhaft Gauntlets, Warhaft Class Ring, Warhaft Shield, Warhaft Helmet, Hirebrand Amulet |
+| A Small Kresh Pack | 8,822 to 11,990 | 0 | 0 | 1 |  |
+| A Woodhelvenin Hirebrand | 11,375 to 11,982 | 549 | 597 | 1 | Lomillialor Club |
+| An Urvile Lorewarden | 10,968 to 11,337 | 274 | 456 | 0 | Lorewarden Stave |
+| A Big Cavewight Warrior | 10,760 to 11,291 | 513 | 883 | 0 |  |
+| A Woodhelvenin Lorestaff Master | 9,954 to 10,921 | 186 | 326 | 0 | Staffmaster Ring, Warward Armor, Lore Staff |
+| A Woodhelvenin Loresword Master | 10,011 to 10,760 | 211 | 304 | 1 | Swordmaster Ring, Warward Armor, Lore Sword |
+| A Woodhelvenin Sword Guard | 3,719 to 10,601 | 233 | 373 | 0 | Warward Armor, Lore Sword |
+| A Woodhelvenin Staff Guard | 3,771 to 10,573 | 188 | 460 | 0 | Warward Armor, Lore Staff, Lore Sword |
+| A Young Warhaft | 2,996 to 9,689 | 289 | 988 | 1 | Lore Sword, Warward Armor, Warhaft Boots, Warlore Sword |
+| A Small Cavewight Warparty | 8,770 to 9,489 | 299 | 597 | 1 |  |
+| Atiaran | 8,336 to 8,700 | 0 | 0 | 0 | Lore Harp (enchanted) |
+| A Kresh Pack Leader | 8,070 to 8,652 | 0 | 0 | 0 | Kresh Coat, Big Kresh Claws, Kresh Claws |
+| Lena | 8,134 to 8,436 | 0 | 0 | 0 | A Graveling Pot |
+| A Tornado | 7,928 to 8,070 | 0 | 0 | 0 |  |
+| Triock | 7,919 to 7,956 | 0 | 0 | 0 | Stone Dagger |
+| A Small Wolf Pack | 7,129 to 7,756 | 0 | 0 | 1 |  |
+| A Small Eoman | 7,075 to 7,435 | 0 | 0 | 0 |  |
+| A Wolf | 4,419 to 6,475 | 0 | 0 | 1 | Wolf Claws, Hresh Claws |
+| A Kresh | 3,899 to 6,152 | 0 | 0 | 1 | Kresh Coat, Kresh Claws, Big Kresh Claws |
+| A Hresh | 5,490 to 6,150 | 0 | 0 | 1 | Hresh Claws, Warward Armor, Lore Sword |
+| A Demondim Spider | 5,893 to 6,070 | 0 | 0 | 1 | Spider Plate, Spider Fangs |
+| A Demondim Rat | 5,643 to 5,974 | 0 | 0 | 0 | Rat Hide, Rat Teeth, A Sheet of Music |
+| A Demondim Hedgehog | 5,392 to 5,723 | 0 | 0 | 0 | Ur-Teeth, An Ur-Hide |
+| A Demondim Badger | 5,400 to 5,721 | 0 | 0 | 0 | An Ur-Hide, Ur-Teeth |
+| A Demondim Mole | 5,251 to 5,718 | 0 | 0 | 0 | Ur-Teeth, An Ur-Hide |
+| A Demondim Fox | 5,396 to 5,715 | 0 | 0 | 0 | An Ur-Hide, Ur-Teeth |
 | A Demondim Rabbit | 5,253 to 5,561 | 0 | 0 | 0 | An Ur-Hide, Ur-Teeth |
-| A Demondim Mole | 5,400 to 5,558 | 0 | 0 | 0 | Ur-Teeth, An Ur-Hide |
-| A Cavewight Warrior | 4,967 to 5,541 | 200 | 600 | 0 | Warlore Sword, Kresh Coat, Big Kresh Claws |
+| A Cavewight Warrior | 4,967 to 5,541 | 212 | 600 | 1 | Warlore Sword, Kresh Coat, Big Kresh Claws |
+| A Healthy Badger | 4,041 to 4,549 | 0 | 0 | 0 | Hide |
 | A Healthy Rabbit | 4,318 to 4,546 | 0 | 0 | 0 | Hide |
-| A Healthy Fox | 4,108 to 4,498 | 0 | 0 | 0 | Hide |
-| A Healthy Mole | 4,147 to 4,440 | 0 | 0 | 0 | Hide |
+| A Healthy Fox | 4,037 to 4,498 | 0 | 0 | 0 | Hide |
+| A Healthy Mole | 4,147 to 4,498 | 0 | 0 | 0 | Hide |
+| A Healthy Dog | 3,941 to 4,491 | 0 | 0 | 0 | Hide |
+| A Healthy Weasel | 3,933 to 4,438 | 0 | 0 | 0 | Hide |
 | A Healthy Hedgehog | 4,046 to 4,436 | 0 | 0 | 0 | Hide |
-| A Healthy Dog | 4,142 to 4,433 | 0 | 0 | 0 | Hide |
-| A Healthy Weasel | 4,037 to 4,374 | 0 | 0 | 0 | Hide |
-| A Healthy Badger | 4,041 to 4,271 | 0 | 0 | 0 | Hide |
-| An Urvile Warrior | 3,835 to 4,170 | 119 | 230 | 0 | Warrior Stave, Lorewarden Stave |
-| A Stonedowner Artisan | 2,951 to 3,985 | 522 | 590 | 0 |  |
-| A Stonedowner Farmer | 3,483 to 3,882 | 420 | 420 | 0 | A Farmer's Hoe |
-| A Woodhelvenin Staff Apprentice | 3,723 | 218 | 218 | 0 | Apprentice Loresrat Robe, A Scroll |
-| A Woodhelvenin Sword Apprentice | 3,384 | 182 | 182 | 0 | Apprentice Loresrat Robe, A Scroll |
-| An Old Woman | 3,198 | 0 | 0 | 0 | Apprentice Loresrat Robe, A Strange Brazier, A Scroll |
-| A Stonedowner Shepherd | 2,198 to 2,801 | 442 | 564 | 0 | Shepherd Croft |
-| A Stonedowner Herder | 2,380 to 2,700 | 600 | 600 | 0 | Herder Whip |
-| A Demondim Raven | 35 to 36 | 0 | 0 | 0 |  |
+| An Urvile Warrior | 3,835 to 4,170 | 88 | 230 | 0 | Warrior Stave, Lorewarden Stave |
+| A Stonedowner Farmer | 3,482 to 3,986 | 420 | 420 | 0 | A Farmer's Hoe |
+| A Stonedowner Artisan | 2,845 to 3,985 | 549 | 664 | 0 |  |
+| A Woodhelvenin Staff Apprentice | 3,723 to 3,728 | 220 | 223 | 0 | Apprentice Loresrat Robe, A Scroll |
+| A Woodhelvenin Sword Apprentice | 3,384 to 3,680 | 184 | 187 | 0 | Apprentice Loresrat Robe, A Scroll |
+| An Old Woman | 3,198 to 3,201 | 0 | 0 | 0 | Apprentice Loresrat Robe, A Strange Brazier, A Scroll |
+| A Stonedowner Shepherd | 2,198 to 2,801 | 453 | 573 | 0 | Shepherd Croft |
+| A Stonedowner Herder | 2,380 to 2,801 | 600 | 600 | 0 | Herder Whip |
+| A Demondim Raven | 34 to 36 | 0 | 0 | 0 |  |

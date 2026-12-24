@@ -3,7 +3,7 @@
 **Fantasy**, mob class 64k to 2.8M
 
 - **Creator:** Nanook
-- **Align:** Good - 5 (guide of catacombs, happy dwarf, old druid, skeleton (dwarven), small skeleton) Evil - 11 (a vampire, duke of vampires, ghoul battle master, ghoul guard, ghoul militia, giant rat, ...) Neutral - 1 (statue of a dwarf)
+- **Align:** Good - 5 (guide of catacombs, happy dwarf, old druid, skeleton (dwarven), small skeleton) Evil - 14 (a vampire, ancient skeleton, cloaked figure, duke of vampires, ghoul battle master, ghoul guard, ...) Neutral - 1 (statue of a dwarf)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: An Anti-Vampire Flail (enchanted) from A Ghoul Militia, a bone sword (enchanted) and a suit of studded leather armor and Silver Platemail from a vampire soldier, A Ragged Cloak from A ghoul, Silver Slicer (enchanted) and Golden Platemail and a battered suit of platemail from A Vampire
 - **Rooms:** 116

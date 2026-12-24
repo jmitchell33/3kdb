@@ -13,6 +13,7 @@
 - **Note:** The lower cave is under the stone table, a lever opens the way down
 - **Bot mobs:** The ghost of Balur, Master of Stone
 - **Bots:** `balur`
+- **More:** Forgotten cave in the hills, once a hideout and now the tomb of the dwarves of Entithereal.
 
 [All areas](../areas.md)
 
@@ -24,3 +25,12 @@ One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 |---|---|---|---|---|---|
 | The ghost of Balur, Master of Stone | 29,321 to 33,058 | 0 | 0 | 1 | Balur's hammer (enchanted) |
 | A demon | 8,341 to 8,379 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo balurscave`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Demon | 8,341 to 8,379 |  |  | aggressive, came from a magical portal |
+| Ghost of Balur | 35k |  |  | talks, holds a nice weapon, hits very hard for its class |

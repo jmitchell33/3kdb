@@ -13,5 +13,6 @@
 - **Locked doors:** Gerthrud's pink key opens the cellar door (unlock door). The trapdoor under the crate in the cellar (search crate) and the big door upstairs are locked with keys not found yet.
 - **Traps:** ordering from the menu leaves you too fat to walk for a few minutes, and the arcade plug shocks you.
 - **Note:** This disgusting restaurant is serving....people, to people. Turns out that PG has set up a contract with Microdork GenInc. to 'take care of' the failed genetic experiments. PG's decision was/is to serve the corpses to his customers.
+- **More:** Dirty fast food place. Find the hamburger that moves around Chaos and take a bite of it to get in. Few mobs, all under 2k.
 
 [All areas](../areas.md)

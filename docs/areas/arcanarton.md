@@ -3,7 +3,7 @@
 **Fantasy**, mob class 204 to 49k
 
 - **Creator:** Cletus
-- **Align:** Evil - 2 (dark bishop, follower of arcanarton)
+- **Align:** Evil - 2 (dark bishop of arcanarton, follower of arcanarton)
 - **Rewards:** Quest - #1 Marbles Quest - #15 Arcanarton Stat boost Coins - about 160 from 34 kills (5/5 fleecing) Items - Dragonscale Shield (Ghoul), A spiked club (Ghoul), A long thin blackjack (Ghoul), Staff of Arcanarton (Dark Priest of Arcanarton), A long thin, obsidian quarterstaff (enchanted) (Ghoul), Bone White Shield (Ghoul), A shining, granite blackjack (enchanted) (Ghoul), Iron Chainmail (Ghoul), A lightly glowing, ebony hammer (Ghoul), A lightly glowing, cedar club (Ghoul)
 - **Rooms:** 20
 - **Reset:** Natural, usually 30-50 minutes
@@ -12,6 +12,7 @@
 - **Note:** Arcanarton is a burnt tower above a courtyard full of ghouls (go arcanarton), with a well below the courtyard. Followers, priests and bishops on the tower stairs keep you from going up until they die, and the first stairs have weak boards that drop you back down. Arcanarton the Arch-Lich waits in the workroom at the top with his imp, he gives the quests and the 48 hour stat boost, so the bot leaves him alone. The ghouls and priests drop random gear that has to be identified.
 - **Bot mobs:** the ghouls, A Follower of Arcanarton, A Dark Priest of Arcanarton, A Dark Bishop of Arcanarton, Animated corpse
 - **Bots:** `arcanarton`
+- **More:** About 30 rooms. The ring and staff are in the tower. Good place for low level equipment, but dangerous for low levels. Each undead in the courtyard has some enchanted armour or weapon. The ghouls hold any corpses until they are all killed.
 
 [All areas](../areas.md)
 
@@ -31,3 +32,13 @@ One bot round gave 192 coins (with 7/7 fleecing) and 44 items.
 | Animated corpse | 3,129 to 3,181 | 0 | 0 | 0 |  |
 | A Dark Bishop of Arcanarton | 2,018 to 2,212 | 0 | 0 | 0 | Staff of Arcanarton |
 | A Follower of Arcanarton | 204 to 212 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo arcanarton`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Follower of Arcanarton | 204 to 212 | evil |  | Aggressive, they help each other, do not hunt. |
+| ghoul | 3k to 12k |  | enchanted armour, enchanted weapons | Undead, in the courtyard, several per room. They hunt and pick up corpses. |
+| minions and clergy | 2k to 3.5k |  |  | In the tower. Some attack on sight. |

@@ -11,5 +11,33 @@
 - **Note:** A popular area to acquire the Mask of Gemino Mortis, after the first mask is acquired, it has a 10 pct drop rate. Xenocles (commonly referred to as Xeno - and has 5 lives) can be dealt with in ~30 rounds using the Eternals (energy well spell. Prior to its death, you can also (duplicate creature.
 - **Bot mobs:** Elven skeleton, A deer, Skeletal elf, Elven zombie, A ghoul (elvish), Undead elf, An elven ghoul, A bear, A skeletal bear, A zombie deer, An elf, Dark treant, Elven hunter, Elven Hunter-killer, Elven Huntress-killer, Elvish ghoul, Mountain lion, Undead mountain lion, Rotted deer buck, Shadow creature, Skeletal bat, Skeletal elven hunter, Undead bear, Undead elven hunter, Undead elven huntress, Undead wolf, Will o' wisp, Wolf beast, Wolf zombie, Zombie elf, Vampiress, Vampire, Dark vampiress, Dark vampire, Elven vampire, Black raven
 - **Bots:** `derthalas`, `derthalas-easy`
+- **More:** Cursed elven kingdom full of undead, one of the largest areas, with many secrets. Classes mislead, mobs hit hard and some are deadly. Most hunting mobs are inside buildings and closed places, so be careful going in. Mid levels should go in a party and small ones stay away. The rest of the kingdom mixes the entrance mobs and the hunting grounds mobs. The undead that roam the rest of Ravenloft do not come here.
 
 [All areas](../areas.md)
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo derthalas`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Der'Thalas Guard | 225k |  |  | Ghosts on the battlements of the ruined keep. Hunt, hit several times a round, resist many damage types. Leave no corpse. |
+| Elven Ghast | 165k |  |  | Undead. Aggressive, sometimes hunts, hits several times a round. Only found in the house tree area, together with wraiths. in trees near the entrance, undead, aggressive, does not hunt |
+| Elven Ghoul | 77k-110k | evil | piece of Der'Thalasian armour | Undead, also called elvish ghoul. Aggressive, may hunt. Hits harder than its class shows, like all elven undead there. Only sometimes has a piece of armour. blunt and edged work well. near the entrance, undead, aggressive, hunts |
+| Elven Hunter-killer | 275k |  |  | Undead, there is also an Elven Huntress-killer. Hits extremely hard and many times a round. Does not stay peaced, even when the message says it worked. Wanders where the elven hunters are and is a step above them. Hunts you even outside the area. hunting grounds, aggressive, hunts |
+| Elven Hunter | 200k - 300k |  | two pieces of Der'Thalasian armour | Undead. Aggressive, hunts you even outside the area. Up to five attacks a round, hits rather hard, tougher than its class. Often has two pieces of armour. No real resist to edged, blunt, acid, electric or fire. hunting grounds, aggressive, hunts |
+| Elven Huntress | 978k |  | pieces of Der'Thalasian armour, grey mithril key | Five brutal attacks a round. Hunts, all the way to the edges of Ravenloft. Peace works on her and you can teleport out of the area. Carries several pieces of armour. The key may unlock a gate into a very dangerous area. |
+| Elven Skeleton | about 65k-72k |  |  | Undead, among the weakest in Der'Thalas. Almost immune to acid. blunt works better than edged. Often with much bigger undead. near the entrance, undead, aggressive, does not hunt |
+| Elven Vampire | about 1.5M |  | bag, ring of regeneration, dark elven staff, Der'Thalasian buckler | Undead. Aggressive, hunts, regenerates, so kill it fast. Weak to fire. Always drops a bag, which sometimes has a ring of regeneration in it. The staff or the buckler is a maybe. in holes near the entrance, undead, aggressive, hunts |
+| Elven Wraith | about 130k |  | der'thalas chainmail | Undead, often in pairs. Heavy damage, many hit points, hunts. Often leaves nothing behind, sometimes the chainmail. in trees near the entrance, undead, aggressive, hunts |
+| Elven Zombie | 90k-110k |  |  | Undead. Weaker than others in the area, can hit hard but dies fast. Often in a room with other monsters. Immune to most damage types, edged and fire work well. |
+| Mountain Lion Carcass | 66k-120k |  |  | Undead animal. Aggressive, does not hunt. Weak to edged, acid, blunt and electric, like many of the undead animals there. hunting grounds, aggressive, does not hunt |
+| Rotted Deer | 55-70k |  |  | Undead. Not aggressive and does not hunt. No notable resistances. hunting grounds, not aggressive, does not hunt |
+| Tharon, Elven King of the Damned | 5m |  | Glass Hauberk | Sits on a cursed throne and rules Der'Thalas. Very deadly. Said to carry the Glass Hauberk. |
+| Undead Bear | 195k-340k |  |  | Skeletal bear. Hits hard. Aggressive, does not hunt. No notable resistances. hunting grounds, aggressive, does not hunt |
+| Undead elf | 50k | evil | Der'Thalasian boots, Der'Thalasian gauntlets, Der'Thalasian helm, Der'Thalasian armbands | Hits a bit harder than its class. Does not hunt. Edged and electric are acceptable, acid a bit less, blunt does nothing. Sometimes carries pieces of Der'Thalasian armour. near the entrance, aggressive, does not hunt |
+| Vesperia | 230k |  | steel bracers | Shadow in a hidden copse in the twisted trees, not easy to find. Asks you to help find her lost child. Fights fiercely, and her wail makes people run away. Gets much stronger if the fight takes too long. Has the steel bracers at boot. |
+| Will O' Wisp | 116k |  |  | Hunts and hits extremely hard, cannot be peaced. Does not hit around, so a tank helps. Its resistances are random. Whoever lands the killing blow gets a magical shield for a limited time that lowers damage taken and reflects some of it. |
+| Wolf Beast | 100k-300k |  |  | Undead of the haunted forests. Hits hard. Aggressive, does not hunt. Somewhat resists edged. blunt and electric are good, acid a bit less. hunting grounds, aggressive, does not hunt |
+| Xenolocles (Dark Prophet) | 2.1m |  | mask of Gemino Mortis | Undead, one of the deadliest monsters, and well hidden. Hits around, reflects damage from blasts, immune to curses and the like. Has 4 lives, each hitting harder and immune to more damage types than the last. On the 4th life only 2 damage types still work. Has more tricks to outlast you. |
+| Zombie Elf | 90k-110k |  |  | near the entrance, undead, aggressive, does not hunt |

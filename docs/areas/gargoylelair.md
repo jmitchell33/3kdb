@@ -3,6 +3,7 @@
 **Fantasy**
 
 - **Creator:** Tensor
+- **Align:** Evil - 1 (gargoyle (sharp))
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: a small blue sphere from gargoyle (sharp)
 - **Rooms:** 12

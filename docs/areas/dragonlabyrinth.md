@@ -12,6 +12,7 @@
 - **Note:** The bot clears the Ophidian castle behind the jungle entrance. The four dragon caverns are under the island. Their turns throw you into another room of the same level now and then, and the room descriptions change at every reboot. A speedrun or a bot finds its own way back. Lixvius (search bay) and Nimbus (search bed) only open during the Crystals of Ao quest, and the gate to Char needs clarity from Pooki Maya.
 - **Bot mobs:** Ophidian Hunter, Ophidian General, Ophidian Warrior, Ophidian Worker, Ophidian Tracker, Ophidian Shaman, Choker, Cloaker, Darkmantle
 - **Bots:** `dragonlabyrinth`
+- **More:** True labyrinth where the dragons are hard to find. Other nasty, fairly large mobs attack intruders.
 
 [All areas](../areas.md)
 

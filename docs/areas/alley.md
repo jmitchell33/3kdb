@@ -12,6 +12,7 @@
 - **Note:** Force the grate at the end of the alley (force grate) to get into the sewer. The alligator hides in the pool to the west and only comes out when you search the water's edge (search edge). The Butcher of the Sewers is in the north and attacks on sight, he drops the Hunting Knife. The gate in the south and the collapsed tunnel in the east do not open
 - **Bot mobs:** A giant albino alligator, The Butcher of the Sewers
 - **Bots:** `alley`
+- **More:** Filthy Wayhaven Alley: Low level area. A dark alley inside the city of Wayhaven that has to be searched to find what makes people disappear.
 
 [All areas](../areas.md)
 
@@ -21,5 +22,14 @@ One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| The Butcher of the Sewers | 3,330 to 3,364 | 0 | 0 | 0 | Hunting Knife |
-| A giant albino alligator | 2,098 to 2,217 | 0 | 0 | 0 |  |
+| The Butcher of the Sewers | 3,150 to 3,364 | 0 | 0 | 0 | Hunting Knife |
+| A giant albino alligator | 2,098 to 2,295 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo alley`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Albino Alligator | 1.5k |  |  |  |
+| The Butcher of the Sewers | 3,150 to 3,364 |  | hunting knife | Cause of the disappearances in Wayhaven, carries a hunting knife. |

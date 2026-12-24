@@ -11,6 +11,7 @@
 - **Note:** A huge desert across the sea from the forest dock, reached on the old ship (board ship, then gangplank once it docks on the far side). Hot winds push you into a neighbouring room after a move and dust devils can blind you with sand, and the room names change on each visit, so go walks the desert one step at a time and the map follows the exits. On the ship, stairs go down to the hold, where rats live, and open door at the stern drops you into the hay storage room, where the undead scarecrow attacks. search hay there finds the Ebony marble once a reset, and getting out of the hay often takes a few tries. Off the desert are the Desert Psionicist Tents (tent), Dune Cave (cavern), the Tomb of Rutha-Al (dunes), the Desert Keep (stronghold), the Rock Pile (rocks), a sinkway and a giant turtle to ride. The small stone entranceway, half-buried in the sand near the west coast (go taslencorridor, then in), leads to 4 rooms of ancient corridor with no way back out, so have a port or recall ready. North from the corridor with the odd ground the floor drops out and kills you (go deathtrap1 stops outside it). The other end holds a golden statue of a jackal, which does nothing found so far.
 - **Bot mobs:** A jackal pack leader, A large worm, A sandman, A sleek fire asp, A vicious seeker, A impossibly huge whirling dust devil, A changeling, A Giant Scorpion, Rat, An undead scarecrow
 - **Bots:** taslen
+- **More:** Desert island reached only by boat. For high levels only, except a low level area in the far southeast corner. Holds many sub-areas by other wizards.
 
 [All areas](../areas.md)
 
@@ -28,3 +29,13 @@ One bot round gave 720 coins (with 7/7 fleecing) and 0 items.
 | A Giant Scorpion | 10,721 to 24,386 | 0 | 0 | 2 |  |
 | A sandman | 1,341 to 2,015 | 0 | 0 | 2 |  |
 | A impossibly huge whirling dust devil | 14 to 16 | 0 | 0 | 2 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo taslen`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Undead scarecrow | 300k |  | strange ring | Met on the boat ride to Taslen, in the East Forest of Fantasy. Aggressive, hard hits, several attacks and room attacks. The room is much harder to leave than to enter. Edged, energy, electric, fire and blunt all work very well. May have a strange ring. |
+| jackal |  |  |  | Aggressive, hunts, runs in packs. Others arrive to help. |
+| dust devil |  |  |  | Aggressive, acts in packs like the jackals. |

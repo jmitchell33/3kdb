@@ -15,6 +15,7 @@
 - **Note:** Stat Boost available with mission. This is a fairly simple dungeon and not diverse, with 1 room and 1 mob for each letter of the alphabet, but it has a lot to offer with the quest and missions! The letters and the gear they drop vanish from your bags when you step back into the Alphabet Room, so they can't be donated or sold.
 - **Bot mobs:** Letter
 - **Bots:** `alphabet`
+- **More:** Scaling dungeon of alphabet characters with a little more hidden in it. Letters make few attacks but each hits very hard, bring a tank. Not aggressive, do not hunt. Good rewards for clever play. Difficulty among Chaos areas: fairly easy. Dungeon, scales with your level. Scaling dungeon, private copy, monsters grow with player level.
 
 [All areas](../areas.md)
 

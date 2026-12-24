@@ -12,6 +12,7 @@
 - **Note:** A dreamlike warehouse where every way on is a verb. From the eleventh floor, tease flower leads to the panels (a Tulip) and ride particle back. tussle flower leads to a window (a Nail), taste experience inside your matter, caress shape around a nail and do nothing back to the start. The imperfect panel leads outside, where lick film returns. The perfect panel turns you away until you have experienced perfection, the clue outside the warehouse says he who touches the sun survives the impossible. The Tulip and the Nail leave no corpse. enter hole leaves.
 - **Bot mobs:** Tulip, Nail
 - **Bots:** `spectralwarehouse`
+- **More:** Difficulty among Chaos areas: medium. Very confusing and hard puzzle area, said to be harder than the hunch house. All of it is no teleport, easy to get into and hard to get out of.
 
 [All areas](../areas.md)
 

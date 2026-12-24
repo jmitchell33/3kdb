@@ -12,6 +12,7 @@
 - **Note:** There is a Metal case in this area that requires a key to open. That key has not been found yet.
 - **Bot mobs:** Eugene, Benny, Onan
 - **Bots:** `banditcamp`
+- **More:** Small camp in the Badlands of the South East. Easy fights and a few surprises to find.
 
 [All areas](../areas.md)
 
@@ -21,6 +22,14 @@ One bot round gave 0 coins (with 7/7 fleecing) and 7 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Onan | 7,811 | 0 | 0 | 0 | Grenade, Metal case |
-| Benny | 5,987 | 0 | 0 | 0 | Rifle |
-| Eugene | 4,745 | 0 | 0 | 0 | Pipe wrench |
+| Onan | 7,811 to 8,184 | 0 | 0 | 0 | Grenade, Metal case |
+| Eugene | 4,745 to 6,259 | 0 | 0 | 0 | Pipe wrench |
+| Benny | 5,528 to 5,987 | 0 | 0 | 0 | Rifle |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo banditcamp`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Bandit | 5-7k |  |  | some assist other bandits |

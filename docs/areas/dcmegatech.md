@@ -3,7 +3,7 @@
 **Science**, mob class 19 to 52k
 
 - **Creator:** Cletus
-- **Align:** Good - 1 (barney kitias (postal)) Neutral - 1 (enforcer)
+- **Align:** Good - 1 (barney kitias (postal)) Neutral - 3 (babbling megatech security enforcer, blind megatech security enforcer, puny megatech security enforcer)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #85 Megatech Coins - about 3,000 from 31 kills (5/5 fleecing) Items - Silver Megatech Security Armour (Enforcer), A visored helmet (Enforcer), A Megatech Taser Stick (TM) (Enforcer), A Megatech Taser Stick (TM) (enchanted) (Enforcer), A secure-guard SMG (A Bored Security Guard), An ammo clip (A Bored Security Guard)
 - **Rooms:** 890
@@ -12,6 +12,7 @@
 - **Note:** The ground floor lobby has a guardroom and the mailroom, and the corridor of elevators is south and west of it. Each elevator only joins two floors, so you go up one floor at a time: 1 to 50, then the elevator at the far end of every floor to 100, 150, 200, 250 and 300. Every floor is a maze of nearly identical hallways full of Megatech Security Enforcers and patrol drones, and has its own bot (dcmegatech is floor 50, then dcmegatech100 to dcmegatech300). dcmegatech-all does the ground floor and all six in one go, about 1,000 steps. Floor 300 has Elite Corporate Enforcers, who keep you in the room until they are dead, and motorized scouts that come hunting you. The floors from 350 up are behind wall panels that take the four passkeys of the Megatech quest. Fred, who starts it, sits behind the door in the guardroom, and that door no longer opens once you have finished the quest. The fissure in the first hallway leads to D.C. Megatech 2.0. The elevators are slow: a call takes about a hundred seconds, and go and the bot wait for them. Enforcers bar the way until they are killed, so walks here step room by room. The panel that takes yours is in a different room for each player, megapanel walks the floor and finds it. They are only for someone still on that quest: once it is done Fred's closet stays shut and all five things in Bob's trailer open the death trap. The main elevator (floors 1 to 475) at the end of the other elevator corridor answers that it is shut down until 9AM tomorrow.
 - **Bot mobs:** Megatech Security Enforcer, Megatech Elite Corporate Enforcer, motorized scout, patrol drone, A bored security guard, Barney Kitias
 - **Bots:** `dcmegatech`, `dcmegatech100`, `dcmegatech150`, `dcmegatech200`, `dcmegatech250`, `dcmegatech300`, `dcmegatech-all`
+- **More:** Normal and 2.0 versions. Quest: citizens in Atlanta want an assassin to kill president Arnold Hessler, for a reward, because the company dumps toxic waste. 2.0: enter the fissure in the first room. Only for very high levels, mobs start around 5m and go to tens of millions, guards are aggressive.
 
 [All areas](../areas.md)
 
@@ -48,3 +49,12 @@ One bot round gave 31,680 coins (with 7/7 fleecing) and 302 items.
 | Barney Kitias (postal) | 24,616 to 25,263 | 200 | 600 | 1 |  |
 | A patrol drone | 17,285 to 18,962 | 69 | 600 | 2 |  |
 | A bored security guard | 5,647 to 7,703 | 0 | 0 | 1 | An ammo clip, A secure-guard SMG |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo dcmegatech`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Arnold Hessler |  |  |  | president of D.C. Megatech, citizens of Atlanta pay to have him killed |
+| Guard |  |  |  | aggressive |

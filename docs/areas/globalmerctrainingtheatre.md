@@ -11,6 +11,8 @@
 - **Rooms:** 35
 - **Note:** Welcome: Here at the Global Merc Training Facility, we have developed and designed special virtual reality simulators. These simulators will provide you with ultra realistic combat situations, so real that if you are killed in the simulation your body will also die. An office building (go merctraining) with a front desk, a lift and an equipment shop. South of the lift, enter at the arctic training entrance drops you in any room of a snowy field of 30 rooms (ice fields, a beach, a frozen river, a valley and a burnt-out building with a tower). Timber wolves, polar bears and a Global Merc Recruit roam it. exit from anywhere in the field takes you back to the entrance.
 - **Bots:** `merctraining`
+- **More:** Global Merc Training Theater: About 40 rooms with a confusing layout. Mobs up to 3k, for low levels.
+- **Bot mobs:** Timber Wolf, Polar Bear, Global Merc Recruit, Global Merc Private (Recruit)
 
 [All areas](../areas.md)
 

@@ -333,6 +333,50 @@
     #if {$bget_sewers} {
         #return;
     };
+    #NOP -- Bashnadderei in the drow maze drops a Demon Blade that can never be dropped, sold or boxed again. Only the armor is taken there.;
+    #map get roomvnum bget_room;
+    #if {"$bget_room" == "5075"} {
+        get armor;
+        #return;
+    };
+    #NOP -- The other areas with a black stone (stone_areas, modules/corpsemanager) are checked for one first.;
+    #if {("$area" != "" && &{stone_areas[$area]}) || ("$bget_area" != "" && &{stone_areas[$bget_area]})} {
+        .bget_stone_look;
+        #return;
+    };
+    .bget_take;
+};
+
+#NOP -- .bget_stone_look: examines a black stone by name before get all. The game shows its name when one lies here.;
+#NOP -- get bgetstone answers There is no bgetstone here. after it, and without a stone everything is taken then.;
+#NOP -- With a stone the loot stays on the floor, since get all would graft it to your hand.;
+#alias {.bget_stone_look} {
+    #var bget_stone 0;
+    #class {bget_stone} {kill};
+    #class {bget_stone} {open};
+    #action {^%i{(an? )?(large )?black stone|(an? )?(onyx )?stone of grafting}$} {
+        #var bget_stone 1;
+    } {1};
+    #action {^There is no bgetstone here.$} {
+        #line gag;
+        #undelay {bget_stone};
+        #class {bget_stone} {kill};
+        #if {$bget_stone} {
+            #echo {<faa>A black stone lies here, so the loot stays on the floor.<088>};
+        } {
+            .bget_take;
+        };
+    } {1};
+    #class {bget_stone} {close};
+    exa black stone;
+    get bgetstone;
+    #delay {bget_stone} {
+        #class {bget_stone} {kill};
+    } {5};
+};
+
+#NOP -- .bget_take: the get all itself, with the watch that drops a second corpse back.;
+#alias {.bget_take} {
     .bag_gag;
     #class {bget_watch} {kill};
     #class {bget_watch} {open};
@@ -1632,7 +1676,6 @@ _mantle_cmd;
     bcy+ menhirs;
     bcy+ monkeytown;
     bcy+ mortimer;
-    bcy+ mtg;
     bcy+ murus1;
     bcy+ museum;
     bcy+ nomads;
@@ -1750,14 +1793,12 @@ _mantle_cmd;
     bcy+ bowlingcity;
     bcy+ demonsummoners;
     bcy+ funkytown;
-    bcy+ chaoscinemaplex;
     bcy+ dryadtree;
     bcy+ zithel;
     bcy+ forgottensewers;
     bcy+ willothorn;
     bcy+ airforcebase;
     bcy+ environmentalistcamp;
-    bcy+ magicthegathering;
     bcy+ mars;
     bcy+ midwaysspacestation;
     bcy+ mortalkombat;

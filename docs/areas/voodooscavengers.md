@@ -3,7 +3,7 @@
 **Science**, mob class 12k to 116k
 
 - **Creator:** Requiem
-- **Align:** Good - 8 (devastatingly beautiful gangmember, gangmember clad in white, gentle, radiant young woman, giggly voodoo priestess, massive bare-knuckle gangmember, slow, lumbering gangmember, ...) Evil - 3 (amazonian gangmember, grizzled, burly gangmember, hulking figure in the dark) Neutral - 9 (aging boxer gangmember, capricious voodoo hounsis, dreadlocked, immense gangmember, dreadlocked, muscular gangmember, dreadlocked, toned gangmember, heavily scarred trapper, ...)
+- **Align:** Good - 8 (devastatingly beautiful gangmember, gangmember clad in white, gentle, radiant young woman, giggly voodoo priestess, massive bare-knuckle gangmember, slow, lumbering gangmember, ...) Evil - 4 (amazonian gangmember, grizzled, burly gangmember, hulking figure in the dark, masked streetfighter gangmember) Neutral - 9 (aging boxer gangmember, capricious voodoo hounsis, dreadlocked, immense gangmember, dreadlocked, muscular gangmember, dreadlocked, toned gangmember, heavily scarred trapper, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Mission - Eliminate the Invaders Mission - Access the Terminals Mission - Transaction Completed
 - **Rooms:** 52
@@ -12,6 +12,7 @@
 - **Note:** Two floors: the hideout and garage above, the shrines and a cavern below. The hole behind the throne (enter hole, d, open grate, s) drops you to the lower floor, and the stairs lead back up (push up). Once you step into the cage in the cavern (the Bosou Pit) nobody leaves until both fighters are dead. The three apprentices carry The Book of Voodoo Lore, Ritual and Icons, which can be read (open and read) and tell about a ceremony with the mambo Laveau.
 - **Bot mobs:** Gangmember, Wiry Scavenger Mechanic, Hulking Figure in the Dark, Heavily Scarred Trapper, Capricious Voodoo Hounsis, Elegant Voodoo Apprentice, Giggly Voodoo Priestess, Gentle, Radiant Young Woman, Wild-eyed Bone Reader
 - **Bots:** `voodooscavengers`
+- **More:** Law offices overrun by a voodoo gang. Mobs from 39k to 86k, not aggressive and not hunting. Not for low levels.
 
 [All areas](../areas.md)
 

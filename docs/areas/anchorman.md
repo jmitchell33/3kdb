@@ -14,12 +14,13 @@
 - **Note:** A MESSAGE FROM THE CHAOS BUREAU OF FAIR WARNINGS This area contains adult language and sexually suggestive content. The area may not be appropriate for younger players or for players who find Will Ferrell comedies offensive. The bot skips Ron Burgundy, who sits in his office east of the Bullpen. He is the biggest one here (3.4M), pays the same 3,060 coins as the others and dropped nothing.
 - **Bot mobs:** Brick Tamland, Wes Mantooth, Frank Vitchard, Arturo Mendes, Brian Fantana, Ed Harken, Champ Kind, Garth Holladay, Veronica Corningstone
 - **Bots:** `anchorman`
+- **More:** Dungeon that does not scale, hidden in the Chaos Cinemaplex, based on the Anchorman movie. Monsters are 1 to 3 million class and are safe for parties and pets. Dungeon, does not scale.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 30,465 coins (with 7/7 fleecing) and 1 item, and 1,000 bonus eternal gxp was seen.
+One bot round gave 30,465 coins (with 7/7 fleecing) and 1 item, and 1,000 bonus eternal gxp was seen (every scaler added up, `ddata bonus` shows what each one paid).
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|

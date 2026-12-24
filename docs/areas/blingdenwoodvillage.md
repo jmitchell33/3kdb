@@ -3,7 +3,7 @@
 **Fantasy**, mob class 15k to 32k
 
 - **Creator:** Calaran
-- **Align:** Neutral - 1 (aika highwalker)
+- **Align:** Neutral - 2 (aika highwalker, giant spider with two heads)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 3,600 a clear Items - mining pick, mining helmet, farming hoe
 - **Rooms:** 24
@@ -12,6 +12,7 @@
 - **Note:** Bojek Twisttale in The Shattered Spear can't be killed, and once attacked he keeps fighting. Touch the dove rune to stop it and walk on. The bot leaves him alone.
 - **Bot mobs:** A Svirfneblin farmer, A Svirfneblin miner, Aika Highwalker
 - **Bots:** `blingdenwood`
+- **More:** Small gnomish village in the southeastern forest. Monsters are 15k to 20k, not many of them. The mines on the eastern edge are closed.
 
 [All areas](../areas.md)
 

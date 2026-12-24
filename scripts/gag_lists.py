@@ -22,7 +22,7 @@ WRAP = re.compile(r"^\s*#action\s*(\{.*\})\s*\n\s*\{\s*\n\s*#line gag;", re.I | 
 def build(folder, title):
     """Return the text of one big list."""
     out = [
-        f"#NOP -- {title} gags as one list, made by scripts/gag_lists.py. tt++ does not read it;",
+        f"#NOP -- {title} gags as one list. tt++ does not read it;",
         f"#NOP -- Change the files in common/gags/{folder} and run that script, never this file;",
     ]
     for line in (GAGS / folder / "index.tin").read_text().splitlines():

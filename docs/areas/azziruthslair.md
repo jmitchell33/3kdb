@@ -12,5 +12,14 @@
 - **Mobs:** Azziruth the Cloud Dragon
 - **Bot mobs:** Azziruth the Cloud Dragon
 - **Bots:** azziruthslair (wears the Amulet of Flying if you carry one, gets and lights the lantern, kills Azziruth and leaves before the crash)
+- **More:** Hidden in the Icelands, needs much searching and is not freely reachable. A few items there help with finding the way and tell the history of the lair. The dragon has a task that is said to give a reward.
 
 [All areas](../areas.md)
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo azziruthslair`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Azziruth |  |  |  | ancient dragon, the only monster, gives a task |

@@ -12,6 +12,7 @@
 - **Note:** The way up to the dragon lair is hidden. In the room with the small dark portal, search with no word after it until you find the illusionary ceiling, then climb wall. Walks there do that by themselves. The tunnel out of the lair is 75 feet up, so you have to fly, and the same goes for stepping out at the far end. The Purple Worm in the tunnel drops the Right side of a talisman, one half of the Talisman of Power. Land before you pick anything up. The first arena (go beloch) is for challenging the names on its list, one at a time with challenge \<name\>. Beloch is far stronger than the others. The second arena (go titans) is east of the dead end alley in the west, an exit the room does not show. Type challenge there and a Titan Throw-back steps out of the portal (class 67M, takes minutes). Once he is dead you can challenge again. 17 came in a row before challenge answered Nothing happens. The titan\_challenge toggle does it for you. The soldiers at the big iron door in the east let you through to the portal but turn you back once now and then.
 - **Bot mobs:** Titan Throw-back, Duergar Citizen, Duergar Soldier, Larwon, Duergar Shop Keeper, Duergar Bar Keeper, An enormous, vicious purple worm, Strong Drow Warrior
 - **Bots:** `deepmountain`
+- **More:** Deep Gnome city that looks safe. Has a couple of secret parts with hard fights: the Challenge Beasts, and the Duergar Arena with many opponents. Most suit mid to high levels, but the top two, Ghoti and Delundar, are for high levels with a very good tank.
 
 [All areas](../areas.md)
 
@@ -44,3 +45,15 @@ One bot round gave 43,829 coins (with 7/7 fleecing) and 41 items, and 500 bonus 
 | Crae | 3,094 | 858 | 858 | 0 | A heavy double bladed axe |
 | Sholan | 1,228 | 503 | 503 | 0 | A well-crafted bastard sword |
 | Grundar | 339 | 62 | 62 | 0 | A small short sword |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo deepmountain`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Delundar the Emancipator | 5,105,194 | evil | Ring of Wonder, Bracelet of Ulmedea, Wispshield | One of the most powerful monsters in the game, maybe the most powerful. Immune to all physical attacks. Hits for close to 1000 hp a round or more, with 3 very strong hits and special attacks. Sometimes holds the Ring of Wonder and two Bracelets of Ulmedea, maybe the Wispshield armour. |
+| Ghoti | 1,016,822 | evil |  | Ignores tanking, can hit anyone, perhaps for 700 or more. Heals when attacked, bring a party. Sometimes carries two pieces of equipment that are among the best in the game. second strongest arena opponent, needs a very good tank |
+| Duergar citizen | 2,882 to 4,088 | evil |  | no trouble to those passing |
+| Challenge Beasts |  |  |  | must be tracked down, hard fights |
+| Delundar |  | evil |  | strongest arena opponent, almost impossibly tough |

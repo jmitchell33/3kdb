@@ -1,6 +1,8 @@
 #class {zelligar} {kill};
 #class {zelligar} {open};
 
+#var zel_headband_have 0;
+
 #NOP -- Zelligar's Castle: the zelligars and zelligars-golems bots need three things they pick up on the way.;
 #NOP -- search shelf (6588) knocks down the Gloves of Acid Protection, which let you take the brass key from the acid pool (6579).;
 #NOP -- The brass key opens the door at the end of the hidden passage east of the gloves room, into Erig's room (6620).;
@@ -17,7 +19,18 @@
 
 #NOP -- The shelf only gives the gloves once a reset. When they aren't there, keep gloves still keeps a pair you carry.;
 #NOP -- Your bags are left alone.;
+#NOP -- .zel_headband_check: looks for a headband on you. A second one explodes the moment you hold it, so it is left on the floor.;
+#alias {.zel_headband_check} {
+    #var zel_headband_have 0;
+    #action {^%s%d %?Zelligar's Headband %*$} {#var zel_headband_have 1} {1};
+    i;
+    #delay {zel_headband_check} {#unaction {^%s%d %?Zelligar's Headband %*$}} {5};
+};
+
 #alias {.zel_gloves_get} {
+    #if {"$toggles[zel_headband]" != "0"} {
+        .zel_headband_check;
+    };
     search shelf;
     get gloves;
     #line oneshot {#action {^You keep Gloves of Acid Protection.$} {#var zel_kept[gloves] 1} {1}};
@@ -28,9 +41,9 @@
 #NOP -- At the acid pool. The gloves have done their job once the brass key is out;
 #alias {.zel_brass_get} {
     get key;
-    #line oneshot {#action {^You keep A small brass key.$} {#var zel_kept[brass] 1} {1}};
+    #line oneshot {#action {^You keep %?A small brass key.$} {#var zel_kept[brass] 1} {1}};
     keep key;
-    #delay {zel_keep_brass} {#unaction {^You keep A small brass key.$}} {5};
+    #delay {zel_keep_brass} {#unaction {^You keep %?A small brass key.$}} {5};
     #if {"$zel_kept[gloves]" == "1"} {
         .zel_letgo {gloves} {Gloves of Acid Protection};
         #var zel_kept[gloves] 0;
@@ -39,9 +52,10 @@
 
 #NOP -- .zel_gloves_check is sent with the step into the acid pool, and the inventory rows come before the room line.;
 #NOP -- By the next step .zel_brass_checked knows whether the gloves are carried. Kept rows start with a *.;
+#NOP -- Priority 1, because other actions can read inventory rows too and only one action fires per line.;
 #alias {.zel_gloves_check} {
     #var zel_gloves_seen 0;
-    #action {^%s%d %?Gloves of Acid Protection.$} {#var zel_gloves_seen 1};
+    #action {^%s%d %?Gloves of Acid Protection.$} {#var zel_gloves_seen 1} {1};
     i;
     #delay {zel_gloves_check} {#unaction {^%s%d %?Gloves of Acid Protection.$}} {5};
 };
@@ -64,9 +78,9 @@
         #var zel_kept[brass] 0;
     };
     get key;
-    #line oneshot {#action {^You keep A small iron key.$} {#var zel_kept[iron] 1} {1}};
+    #line oneshot {#action {^You keep %?A small iron key.$} {#var zel_kept[iron] 1} {1}};
     keep key;
-    #delay {zel_keep_iron} {#unaction {^You keep A small iron key.$}} {5};
+    #delay {zel_keep_iron} {#unaction {^You keep %?A small iron key.$}} {5};
 };
 
 #alias {.zel_iron_letgo} {
@@ -93,6 +107,10 @@
 
 #NOP -- Zelligar's room, after the fight;
 #alias {.zel_headband} {
+    #if {"$zel_headband_have" == "1"} {
+        #echo {<ffa>Zelligar: you have his headband already, a second one would explode, so it stays here.<088>};
+        #return;
+    };
     #if {"$toggles[zel_headband]" != "0"} {
         get headband;
         keep headband;

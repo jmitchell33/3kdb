@@ -3,7 +3,7 @@
 **Science**, mob class 12k to 16.2M
 
 - **Creator:** Balthus and Pfunk
-- **Align:** Neutral
+- **Align:** Neutral, good - 6 (angry audience member, member of the audience hurrying to his seat, new yorker (waiting in line), new yorker trying to find his seat, polite audience member, usher), evil - 1 (bodyguard (ex-mafia))
 - **Rewards:** Drops seen: An expensive suitcoat from An angry audience member
 - **Rooms:** 202
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
@@ -15,12 +15,13 @@
 - **Note:** The same hall as Carnegie Hall, but a dungeon: you only land here when you carry the ticket from the Scruffy looking man, who wanders around in front of the hall. Without it, enter takes you to the 1.0 version. go carnegiehall20 and the bots find him and buy the ticket for you, and the way to 1.0 throws a leftover one away. New Yorkers wait in line in the lobby, ushers stand at the doors, and the audience fills the rows of seats on both sides of the stage.
 - **Bot mobs:** A New Yorker (waiting in line), An Usher, A Large Usher, A bodyguard (ex-mafia), A Lady (waiting to use the toilet), A polite audience member, An angry audience member, A sleeping audience member, A New Yorker trying to find his seat, A New Yorker trying to find her seat, A member of the audience hurrying to her seat, A member of the audience hurrying to his seat, An audience member rushing to get to his seat, An audience member rushing to get to her seat, A lady in a hurry to find her seat, A man in a hurry to find his seat, Billy Crystal
 - **Bots:** `carnegie2`, `carnegie-celeb`
+- **More:** Carnegie 2.0: Dungeon, scales with your level.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 54,531 coins (with 7/7 fleecing) and 13 items, and 2,000 bonus eternal gxp was seen.
+One bot round gave 54,531 coins (with 7/7 fleecing) and 13 items, and 2,000 bonus eternal gxp was seen (every scaler added up, `ddata bonus` shows what each one paid).
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|

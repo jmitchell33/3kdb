@@ -15,6 +15,7 @@
 - **Note:** Keep an eye out for the Peridot Ring of Adornment (this is a quest marble). This is a non scaling dungeon with a wide range of low scale magical items good for donations and selling. It is also a good place to often find a Ring of Pickling. A Crystal Elder lives in the igloo on the far west side.
 - **Bot mobs:** Ice Man, Ice Woman, Ice Youth, Ice Child, Crystal Elder
 - **Bots:** `icyblue`
+- **More:** Mobs 60 to 2.5k, 83 rooms. Good for beginners. Also called the icy blue portal. A dungeon that is saved to you or your party on entry, with no level limit. Many easy mobs that do not assist each other. Good for magic wands and magical rings. The floors are slippery and you may fall if you carry too much. Wearing unidentified gear can be deadly, have the gypsy identify it first. Dungeon, a private copy for you and your party.
 
 [All areas](../areas.md)
 
@@ -29,3 +30,14 @@ One bot round gave 6,577 coins (with 7/7 fleecing) and 50 items.
 | Ice Youth | 155 to 163 | 55 | 103 | 0 |  |
 | Crystal Elder | 80 | 0 | 0 | 0 |  |
 | Ice Child | 71 to 76 | 36 | 84 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo landoftheicepeople`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| ice child | 71 to 76 | neutral |  | 70 xp. |
+| ice youth | 155 to 163 | neutral |  | 100 xp. |
+| ice woman | 765 to 768 | neutral |  | 600 xp. |
+| ice man | 1,907 to 2,860 | neutral |  | 2300 xp. |

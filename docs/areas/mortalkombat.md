@@ -12,6 +12,7 @@
 - **Note:** Two halves, joined one way only. The Outworld is entered with press play in the Book Nook and its first red mist portal goes back there. The second red mist, at the dead end street east of the dark tower, takes you to the Tencho side outside the Shaolin temple and has no way back. Tencho is entered by breaking the fortune cookie on Wickward Path (no item needed) and left with exit on the Cart Track. Outworld street names change from boot to boot, the rooms stay the same. The dragon in Dragon Alley cannot be hurt and throws you out to End of the Road. The Ancient in the Tencho teashop (he gives the paper for the quest) cannot be killed and throws you out to SW Tencho. Nothing can be done at the top of the dark tower where Shang Tsung waits. Raiden is the venerable monk in the temple, Sheeva the shokan warrior and Kitana the empress in the tower, Jax the enormous black man and Stryker the riot cop in the Outworld, Subzero the bound ninja in an abandoned building. Bolo Yeung in the Yakuza office drops the Kombat Key, which opens the locked door east of the ninja base entrance to Sho Kosugi and the prison where Bruce Lee is held. The hole down from Samurai Alley, with a white lotus painted on its wall, is too small for a heavily loaded player, so the pit, Kano, Goro and the amulet below it were not reached. The map shows a way down from the abandoned building next to the tower, but the game has no exit there.
 - **Bot mobs:** An imperial soldier, Centaurian, A riot cop, An enormous black man, Cyrax, A ninja, bound and battered, The empress of the Outworld, A shokan warrior, Ninja Warrior, Samurai Warrior, Samurai Guard, Yakuza Guard, Yakuza Thug, Male Peasant, Female Peasant, Monk, A venerable monk, A shaolin monk, Oriental Vampire, Master Caine, Danny Inosato, Bolo Yeung, Brandon Lee, Ogre Magi
 - **Bots:** `mortalkombat`
+- **More:** Outworld: Difficulty among Chaos areas: medium. The Outworld in western Chaos, broken buildings and walls full of aggressive centurions. Mid level.
 
 [All areas](../areas.md)
 
@@ -46,3 +47,15 @@ One bot round gave 18,391 coins (with 7/7 fleecing) and 129 items, and 100 bonus
 | Samurai Guard | 4,504 | 180 | 201 | 0 | a katana, a wakizashi, O-Yori |
 | Female Peasant | 403 to 3,349 | 203 | 417 | 0 | Straw Hat, Nunchaku, a katana, a wakizashi, O-Yori |
 | Male Peasant | 435 to 2,135 | 173 | 338 | 0 | Straw Hat, a cattle goad |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo mortalkombat`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Ninja Warrior | 2,972 to 6,764 | evil |  | In Tencho. Fairly easy, wanders and flees when wounded. Most have some equipment. fire, energy and acid work. |
+| Ogre Magi | 5,629 to 5,992 | evil |  | Not very strong, seems to use ice and electric. fire, energy and acid work. Wanders, flees when hurt. |
+| Oriental dragon |  | evil |  | Very deadly. Many more dragons are said to appear when one is attacked. |
+| Oriental vampire | 7,522 to 7,744 | evil |  | Can hit hard. fire, energy and acid do great damage. Wanders the town, flees when wounded. |
+| centurions | 9k-22k |  |  | aggressive, many of them |

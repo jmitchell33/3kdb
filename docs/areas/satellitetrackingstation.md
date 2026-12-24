@@ -4,6 +4,7 @@
 
 - **Creator:** Quicksilver
 - **Align:** Good Neutral
+- **Rewards:** Drops seen: a microchip keycard and A .45 calibre magazine and a .45-cal M1911 (enhanced) from Colonel Aaron Daniels, a blue beret and A 5.56mm magazine and a M4A1 assault carbine (enhanced) from Sergeant Philips, A pool cue from Airman Jeff Stotts, a headset from Airman Peter Davies
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 19
 - **Getting there:** enter, u, 3e, d, e, path, 7n, 12e, enter

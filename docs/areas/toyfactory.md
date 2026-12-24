@@ -11,6 +11,9 @@
 - **Note:** Pull handle at the doll machine in the first chamber and a toy teddybear drops out, once for each pull. Santa Claus drops a magical bag and his red cloak. The chocolate marble is in the Christmas tree (qdata marbles chocolate).
 - **Mobs:** Santa Claus's little elf, A toy soldier, Rudolph the red nosed reindeer, Santa Claus
 - **Bots:** toyfactory
+- **Align:** Good - 3 (rudolph the red nosed reindeer, santa claus, toy soldier) Neutral - 1 (santa claus's little elf)
+- **More:** Difficulty among Chaos areas: easy. Santa's factory, reached by his sleigh. Suits low to mid levels.
+- **Bot mobs:** Santa Claus's little elf, A toy soldier, Rudolph the red nosed reindeer, Santa Claus
 
 [All areas](../areas.md)
 
@@ -24,3 +27,14 @@ One bot round gave 0 coins (with 7/7 fleecing) and 7 items.
 | Rudolph the red nosed reindeer | 11,448 to 12,210 | 0 | 0 | 0 |  |
 | Santa Claus's little elf | 3,391 to 8,374 | 0 | 0 | 0 | A yo-yo, A beautiful flower |
 | A toy soldier | 2,726 to 3,983 | 0 | 0 | 0 | A rifle, A teddybear |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo toyfactory`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Santa | 15k |  | Santa's bag, gifts, cloak | Biggest monster in the Toy Factory, with the best loot. The most dangerous one here. |
+| elf | 2k to 7k |  |  |  |
+| toy soldier | 2,726 to 3,983 | good |  |  |
+| Rudolph | 11k |  |  |  |

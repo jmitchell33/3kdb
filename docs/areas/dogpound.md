@@ -9,8 +9,10 @@
 - **Getting there:** enter, 2n, pull leash
 - **Getting back:** exit, 2s, vortex
 - **Note:** Six open cages and one behind a barred door at the south end of the hallway. The key is in the desk drawer in the office (search drawer), then unlock door and open door. The door uses the key up. The bulldog in there attacks on sight.
+- **Rewards:** No drops seen in 7 counted kills
 - **Bot mobs:** Fox Terrier, Dachshund, Cocker Spaniel, Collie, Retriever, German Shepherd, Bulldog
 - **Bots:** `dogpound`
+- **More:** Difficulty among Chaos areas: easy. Pound with many friendly dogs and some troubled ones that hit hard and hunt. Good for lower levels.
 
 [All areas](../areas.md)
 
@@ -27,3 +29,14 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 | Cocker Spaniel | 1,686 | 0 | 0 | 0 |  |
 | Fox Terrier | 1,498 | 0 | 0 | 0 |  |
 | Dachshund | 1,494 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo dogpound`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Fox Terrier | 1,498 | good |  | friendly |
+| Collie | 1,883 | good |  | friendly |
+| Retriever | 2,883 | good |  | friendly |
+| Bulldog | 6,012 |  |  | hits hard if let loose, and such dogs hunt for a long time |

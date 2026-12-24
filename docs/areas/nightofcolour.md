@@ -8,5 +8,6 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, n, climb tower
 - **Getting back:** d, s, vortex
+- **More:** Difficulty among Chaos areas: fairly hard.
 
 [All areas](../areas.md)

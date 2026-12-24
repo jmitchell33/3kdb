@@ -9,5 +9,7 @@
 - **Getting there:** portal, 12n, leave, 6n, 8e, 12n, look at shadow, enter spire
 - **Getting back:** out, 4s, 13w, portal
 - **Note:** What seems to be a living entity, you can traverse up the spire. As it is, it appears to only be a fruitful area for quest points and explorers rooms. The spire shows only after look at shadow on the glacier wall (the map's way in does it). There is nothing to kill, only the quest's people, so no bot. The mud door (punch door) and the southeast corner of the large branch hollow open only during the Spire quest. The brambles in the thorny room often catch you, just try again.
+- **Align:** Good - 1 (man undergoing some kind of change)
+- **More:** Well hidden wooden tower, home of the Power of the Trees. Few things to fight, many secrets with good rewards. Reckless behaviour here can be fatal.
 
 [All areas](../areas.md)

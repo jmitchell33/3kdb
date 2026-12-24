@@ -3,6 +3,7 @@
 **Chaos**, mob class 92 to 6k
 
 - **Creator:** Morkin
+- **Align:** Good - 1 (tasslehoff burfoot) Evil - 1 (a rat)
 - **Rooms:** 15
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, n, wear ring

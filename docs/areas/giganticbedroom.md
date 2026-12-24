@@ -13,6 +13,7 @@
 - **Trap:** enter hole beside the dresser drops you under a lego piece with no way out (no-port), the map avoids it.
 - **Bot mobs:** Centipede
 - **Bots:** `bedroom`
+- **More:** Difficulty among Chaos areas: fairly easy. You are small and run around a room under the furniture. Most mobs are 7k to 9k. Has a mini quest.
 
 [All areas](../areas.md)
 
@@ -29,3 +30,14 @@ One bot round gave 360 coins (with 7/7 fleecing) and 15 items.
 | Demonlips | 7,110 to 7,253 | 0 | 0 | 0 | Mr. Potato Head's lips |
 | A centipede | 4,650 to 6,661 | 0 | 0 | 0 | Mr. Potato Head's legs |
 | A big lego castle (with a pair of socks in it) | 558 to 601 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo giganticbedroom`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Mr. Spud | 17k-22k |  |  |  |
+| Mrs. Spud | 17k-22k |  |  |  |
+| rogue sock | 17k-22k |  |  | A pair of them. The Lego Castle must be faced to reach them. |
+| Lego Castle |  |  |  | In the way to the socks. Has a blick-and-destroy attack. |

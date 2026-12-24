@@ -12,6 +12,7 @@
 - **Note:** Evanda at the Main Desk keeps you out of the backroom (Kathy Lee Gifford and the sweatshop workers) while she lives. search pile in the backroom gives a pair of bowling shoes (keep boots, keep shoes does not find them). bowl on the lanes bowls a frame, just for fun. The Hallway has a Janitor's Closet (enter), search mops there gives A Very Clean Mop, likely Mr. Clean's mop from the Evil God quest. open stall in the bathroom lets out a Guy. The rednecks drop Redneck Brew, a drink that no bag takes.
 - **Bot mobs:** Redneck Bowler, Port the MIGHTY Bowler, Scott the Desk Clerk, Evanda the Desk Clerk, Kathy Lee Gifford, Chinese Sweat Shop Worker, Slut, Shady character, Bill Haney, Snack Bar Lady, Snack Bar Patron, An Arcade Freak, Jeff the Janitor
 - **Bots:** `bowlingcity`
+- **More:** Reached from the parking garage of the Chaos Mall. For lower levels. Some monsters are aggressive, none hunt. Reasonable coins and two enchanted weapons of fair power. Difficulty among Chaos areas: easy.
 
 [All areas](../areas.md)
 
@@ -35,3 +36,11 @@ One bot round gave 3,245 coins (with 7/7 fleecing) and 9 items.
 | Slut | 119 to 181 | 60 | 60 | 0 |  |
 | Chinese Sweat Shop Worker | 149 to 163 | 2 | 2 | 0 |  |
 | Shady character | 149 to 156 | 480 | 480 | 0 | A cigarette |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo bowlingcity`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Kathy Lee Gifford | 3,356 to 3,531 |  |  | aggressive |

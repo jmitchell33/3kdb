@@ -272,26 +272,38 @@
     };
 };
 
+#NOP -- Send the familiar for new golem materials, and keep them the moment they are handed over.;
+#NOP -- Without that a bot's loot bagging can put the new box in a bag before the keep goes out.;
+#alias {_mage_mat_fetch} {
+    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
+        ffetch materials;
+        #var ffetch_materials 0;
+        #delay {mage_mat_fetch} {
+            keep materials;
+            #var ffetch_materials 1;
+        } {10};
+    };
+};
+
+#action {^%1 hands something to %2.$} {
+    #format _mage_mat_to {%l} {%2};
+    #if {!$ffetch_materials && "$_mage_mat_to" == "$user"} {
+        keep materials;
+    };
+} {5};
+
 #action {^You don't have any basic construction materials!$} {
     #if {"$mage_mat_hold" == "1"} {
         #line gag;
         #return;
     };
     _mage_mat_need;
-    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
-        ffetch materials;
-        #var ffetch_materials 0;
-        #delay 6 {keep materials;#var ffetch_materials 1};
-    };
+    _mage_mat_fetch;
 } {2};
 
 #action {^The last of your Golem Materials has been used up.$} {
     _mage_mat_need;
-    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {
-        ffetch materials;
-        #var ffetch_materials 0;
-        #delay 6 {keep materials;#var ffetch_materials 1};
-    };
+    _mage_mat_fetch;
 } {2};
 
 #action {You need some basic construction materials to create a golem.} {
@@ -300,7 +312,7 @@
         #return;
     };
     _mage_mat_need;
-    #if {!$go_fetch && $ffetch_coins && !$idle_flag && $ffetch_materials} {ffetch materials};
+    _mage_mat_fetch;
 } {2};
 
 #action {You fumble and drop it!} {

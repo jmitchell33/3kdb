@@ -8,6 +8,7 @@
 #NOP -- ejars lists the jars you carry, and it shows by itself when you walk into either altar room.;
 
 #var ep_jar_list {water;earth;air;fire};
+#var ep_quiet 0;
 
 #NOP -- The altar rooms of the 1.0 and 2.0 levels, and the room in front of each center.;
 #var ep_altar_rooms {1549;5209};
@@ -140,9 +141,18 @@
     #if {"$ep_scanning" == "1"} {
         #return;
     };
+    #NOP -- The bot ends in an altar room, and a second later it no longer counts as running. So it is asked now,;
+    #NOP -- and the list stays away for 30 seconds after the last altar the bot saw. Walking in later shows it as usual.;
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "elementalplanes"} {
+        #var ep_quiet 1;
+        #delay {ep_quiet} {#var ep_quiet 0} {30};
+    };
+    #if {"$ep_quiet" == "1"} {
+        #return;
+    };
     #delay {ep_altar_show} {
         #map get roomvnum ep_seen_vnum;
-        #if {"$ep_seen_vnum" == "{1549|5209}" && !("$bot[active]" == "1" && "$bot[alias]" == "elementalplanes")} {
+        #if {"$ep_seen_vnum" == "{1549|5209}"} {
             ejars;
         };
     } {1};

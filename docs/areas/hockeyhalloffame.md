@@ -9,8 +9,11 @@
 - **Getting there:** enter, 3w, n, wrist puck
 - **Getting back:** 2ne, nw, touch cup, s, 3e, vortex
 - **Note:** You land in the hall by wristing the puck on the road outside, and touch cup in the Stanley Cup room takes you back out to that road. Search plastic in the trophy alcove finds the way into an exhibit under construction, a Virtual Goalie screen that does nothing yet, since the puck outside cannot be taken. Hop bar crosses the theatre turnstile both ways. The bathroom and executive lounge doors are locked and no key was found (unsolved).
+- **Rewards:** No drops seen in 4 counted kills
 - **Mobs:** Gary Bettman, NHL Commissioner, Avalanche Fan, Canucks Fan, Hurricanes Fan, Hockey Fan
 - **Bots:** hockeyhalloffame
+- **More:** Difficulty among Chaos areas: fairly hard. The exit is not obvious, it is found by reading, and can be reached without fighting. A little gold, nothing to donate, mostly for xp. Lord Stanley's cup may be found here by bigger players.
+- **Bot mobs:** Gary Bettman, NHL Commissioner, Avalanche Fan, Canucks Fan, Hurricanes Fan, Hockey Fan
 
 [All areas](../areas.md)
 
@@ -24,3 +27,12 @@ One bot round gave 3,031 coins (with 7/7 fleecing) and 0 items.
 | Avalanche Fan | 39,914 | 1,272 | 1,272 | 1 |  |
 | Coyotes Fan | 37,535 | 1,526 | 1,526 | 1 |  |
 | Hurricanes Fan | 37,024 | 1,759 | 1,759 | 1 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo hockeyhalloffame`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| fan | 40k |  |  | Wanders. Often hits three times. |
+| Gary Bettman | 42k |  |  | NHL commissioner, greets visitors. Often hits three times. |

@@ -625,14 +625,25 @@
 #action {^The simulation screens fade to black.} {#map goto 29532};
 
 #NOP Chaos Museum;
-#NOP -- The wheel of death throws you into one of four rooms at random, so findhere puts the map in the right one;
+#NOP -- The wheel of death throws you into one of four rooms at random. Each has its own name, so the name sets the map.;
+#NOP -- Someone who already left again is back at the wheel by then, and the map followed that by itself.;
+#alias {.museum_wheel_room} {
+	#regex {$room_short} {Fear \(} {#map goto 19404};
+	#regex {$room_short} {Death \(reality} {#map goto 19405};
+	#regex {$room_short} {The Black Lodge \(} {#map goto 19406};
+	#regex {$room_short} {A Grey Walled Prison Cell \(} {#map goto 19407};
+};
 #NOP -- The museum bot spins again when the wheel does not move you, so a move clears its count;
 #action {^Your very essence is ripped out of space and time!$} {
-	#delay {museum_wheel} {findhere} {1};
+	#delay {museum_wheel} {.museum_wheel_room} {0.3};
 	#if {&{museum_spins}} {
 		#var {museum_spins} {0};
 	}
 } {2}
+
+#NOP -- A small demon can also give you money, take some or take 50 hp, and then you stay at the wheel with no room shown.;
+#NOP -- The map goes back there, and a bot spins again.;
+#action {^{A small demon creeps up on you, it deposits money in|terror as he removes part of your soul!|You feel quite lucky it didn't want more.}} {.mapSlip 10} {2};
 
 #NOP Chaos TV;
 #NOP -- The tv2 and tv4 rides have already put the map in the area and maybe walked on, so only a map still outside is moved.;
@@ -1220,8 +1231,9 @@
 #NOP Pittsburgh;
 #NOP -- Al the survivalist at the camp won't let anyone north until he is dead.;
 #action {^You can't get past without getting shot dead in your tracks.$} {.map_block al} {2};
-#NOP -- Private Barnes at the army camp keeps you away from the tent to the south.;
-#action {^Private Barnes will not let you pass.$} {.mapStayed} {2};
+#NOP -- Private Barnes at the army camp and the tank behind him keep you out of the tent to the south until they are dead.;
+#action {^Private Barnes will not let you pass.$} {.map_block barnes} {2};
+#action {^You can't get past the tank.$} {.map_block tank} {2};
 #NOP -- Jeffrey Walters, the blur, won't let anyone further into the basement until he is dead.;
 #action {^Blur says: no way, man, I don't think so.$} {.map_block blur} {2};
 #NOP -- The basement stairs up sometimes break and drop you back down, the move just has to be tried again.;
@@ -1674,7 +1686,7 @@
 } {2};
 
 #NOP Rastafan Hell way out: disbelieve on the Mountain Face only works some of the time, so it is sent again;
-#action {^The mountain still seems pretty solid to you.$} {.mapSlip} {2};
+#action {^The mountain still seems pretty solid to you.$} {.mapSlip 100} {2};
 
 #NOP Rastafan Hell way out: the Blood Beast in the cavern stops you going ahead until it is dead;
 #action {^The beast tears at you with unholy anger as you try and run past!$}
@@ -2095,12 +2107,14 @@
 #NOP Overlands;
 #action {^After an unknown amount of time, you wake up and find yourself on} {#map goto 26024}
 #NOP -- The underground lake's room line sets overlands_raft, see .mapRoomLine at the bottom of this file.;
-#action {^-i- A wooden sign.} {
-	#if {"$overlands_raft" == "yes"} {
-		#map goto 26022;
-		#var overlands_raft no
-	}
-}
+#NOP -- This runs before the item action in room.tin (priority 2), so it adds the sign to room[items] itself.;
+#action {^-i-{ |}A wooden sign.$} {
+    #list room[items] add {%0};
+    #if {"$overlands_raft" == "yes"} {
+        #map goto 26022;
+        #var overlands_raft no;
+    };
+} {1};
 
 #NOP Phantom Ship;
 #action {^The ship finally reaches a small cove where it gradually} {#map goto 25844}
@@ -3851,6 +3865,16 @@
 	mapUndo;
 	#echo {<faa>Drexler Nanolabs:<088> the lab door is shut. Kill Henri Poilou at the entrance and read screen for today's codes.};
 } {2};
+
+#NOP Witch Coven;
+#NOP -- The way off the hidden path is called path on some days and leave on others, so the map's exit there runs this.;
+#NOP -- One of the two works. In the forest outside, a leave does nothing, so path has to go first.;
+#NOP -- Both go to the game with #send, since a typed path or leave is the map exit itself.;
+#alias {.coven_out}
+{
+    #send {path};
+    #send {leave};
+};
 
 #NOP Sweetboots' House;
 #NOP -- The wax museum turnstile north of the ticket booth only turns a moment after the 100 coins go in the slot.;

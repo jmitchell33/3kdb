@@ -12,6 +12,7 @@
 - **Note:** The mobs carry no gold
 - **Bot mobs:** Planar Spirit, Undead Werebeast, Undead Vampire, Undead Reaper, Undead Ghost, Undead Lich, Undead Mummy, Lesser Demon
 - **Bots:** `alizarian`
+- **More:** Old tower in the forests of western Fantasy. Monsters run from 14k to 110k. Many objects can be examined and manipulated, with good results.
 
 [All areas](../areas.md)
 
@@ -23,3 +24,11 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 |---|---|---|---|---|---|
 | Lesser Demon | 32,536 to 35,145 | 0 | 0 | 2 |  |
 | Planar Spirit | 16,146 to 18,044 | 0 | 0 | 1 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo alizariantower`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Planar Fiend | 120k |  |  | Biggest monster of the tower. Has to be drawn out of his own plane, rune lore and exploring help to do it. |

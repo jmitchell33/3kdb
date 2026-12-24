@@ -10,24 +10,24 @@
     .pause;
     #var bot[move_sent] 0;
     #var mt_key_ok 0;
+    #var mt_looked 0;
     #class {mt_wait} {kill};
     #class {mt_wait} {open};
     #action {^You keep %*Security key.$} {
         #var mt_key_ok 1;
         .mt_done;
     } {3};
+    #NOP -- get and keep go out together, as an answer to the get line would come after a bag action has put the key away.;
+    #NOP -- The key only counts once the game says it is kept. No key after the look means there is none this time.;
     #action {^You have no security key.$} {
-        x drawers;
-        get security key;
-    } {3};
-    #action {^You reach under the desk and pick up the lost security key.$} {
-        #var mt_key_ok 1;
-        keep security key;
-    } {3};
-    #NOP -- A key someone dropped in the room is picked up with this line.;
-    #action {^security key: Taken.$} {
-        #var mt_key_ok 1;
-        keep security key;
+        #if {"$mt_looked" == "1"} {
+            .mt_done;
+        } {
+            #var mt_looked 1;
+            x drawers;
+            get security key;
+            keep security key;
+        };
     } {3};
     #class {mt_wait} {close};
     #delay {mt_wait} {.mt_done} {8};

@@ -4,6 +4,7 @@
 
 - **Creator:** Revelation
 - **Align:** Neutral - 7 (burly elven soldier, cloth-wrapped elven skeleton, powerful elven soldier, short elven skeleton, slender elven soldier, strong elven soldier, ...)
+- **Rewards:** Drops seen: A finely crafted elven sword from A slender elven soldier, A thin crispy rod from A burly elven soldier, Titanium flask (burgundy liquid) from A cloth-wrapped elven skeleton
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 15
 - **Getting there:** portal, 12n, leave, 4n, 8w, enter

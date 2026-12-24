@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, e, climb pipe, u
 - **Getting back:** d, slide, w, vortex
-- **Note:** Currently no details provided. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 - **Bot mobs:** An archer, A banshee, A basilisk, A benevolent wizard, A djinni, A dragon, An evil looking breed, An evil looking changeling, An evil looking juggernaut, An evil sorceress, A goblin, A Huge Fire Elemental, A knight, A manticore, A phoenix, A stone golem, A troll, A unicorn, A valkyrie
 - **Bots:** `archon`
+- **More:** An 8 by 8 board entered from the Chess Board, its second level, with larger pieces. Many monsters, some coins and a few items to donate. Staying too long can poison you and take away strength. A priest may cure it with 'cleanse'. Difficulty among Chaos areas: fairly easy.
 
 [All areas](../areas.md)
 
@@ -37,3 +37,12 @@ One bot round gave 541 coins (with 7/7 fleecing) and 20 items.
 | An archer | 373 to 786 | 27 | 28 | 0 | a longbow |
 | A knight | 374 to 786 | 33 | 45 | 0 | a shiny sword, a heavy bronze buckler |
 | A goblin | 374 to 760 | 35 | 43 | 0 | a rusty dagger, a set of leathers |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo archon`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Knight | 374 to 786 | good |  |  |
+| Unicorn | 3,472 to 4,208 | good |  |  |

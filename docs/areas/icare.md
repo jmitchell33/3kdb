@@ -9,6 +9,7 @@
 - **Getting there:** enter, u, 4n, d, 15n, d
 - **Getting back:** u, 15s, u, 4s, d, out
 - **Note:** Within this relatively small area, you'll find an inexperienced surgeon that is attempting to help patients return to 'normal' after they've been altered by the labs. Within the room with the surgeon you can 'get piece' to obtain a 'Lump of plasticine'. The lump itself says it is totally useless to you.
+- **More:** Small hospital that reconstructs escapees so they can stay hidden from the law. Mobs are not aggressive, for mid levels and up.
 
 [All areas](../areas.md)
 

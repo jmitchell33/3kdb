@@ -9,6 +9,7 @@
 - **Getting there:** portal, 12n, leave, 3n, 4e, dive
 - **Getting back:** surface, 4w, 3s, enter, 12s, portal
 - **Note:** Dive into the lake from the plains south of go naiadlair, then enter opening in the riverbed. Going upstream or downstream in the river is warned against. A large catfish waits in the first grotto, a moving water plant grows in front of the way east, and the naiad sits in her stone chair at the end. She talks about the mage Varya and will not let you search or sit in her chair while she lives, there is nothing in it. She drops her white shawl, no coins.
+- **Rewards:** Drops seen: A white shawl from A gorgeous naiad
 - **Bot mobs:** A large catfish, A moving water plant, A gorgeous naiad
 - **Bots:** `naiadlair`
 

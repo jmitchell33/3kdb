@@ -1,0 +1,61 @@
+#class {jagsbar} {kill};
+#class {jagsbar} {open};
+
+#NOP -- Jag's Bar (Science): Jag sits in his office at the top of the stairs, behind a locked door.;
+#NOP -- Bullfrog the bartender drops the steel key. The map's s exit at the door unlocks it, opens it and goes in.;
+
+#var jb_key 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the key off Bullfrog, only while the jagsbar bot runs.;
+#alias {.jb_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "jagsbar"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Bullfrog%*"} {
+        #return;
+    };
+    #class {jb_hold} {kill};
+    #class {jb_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the key in between. The keep line proves it is yours.;
+    #action {^You keep A steel key.$} {
+        #var jb_key 1;
+    } {3};
+    #class {jb_hold} {close};
+    #delay {jb_hold} {#class {jb_hold} {kill}} {5};
+    #NOP -- The game only knows it as key.;
+    get key from corpse;
+    keep key;
+};
+
+#NOP -- .jb_door <steps>: bot step in front of the office door. With the key the bot goes in.;
+#NOP -- Without it the bot leaves out that many steps, into the office and back, and carries on.;
+#alias {.jb_door} {
+    .pause;
+    #if {"$jb_key" != "1"} {
+        #echo {<faa>Jag's Bar:<088> no steel key, the office is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    #delay {jb_door} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key.;
+#NOP -- unkeep key takes the newest key, which can be one of your own. Then every key is kept again.;
+#alias {.jb_release} {
+    #undelay {jb_door};
+    #if {"$jb_key" == "1"} {
+        #class {jb_unkeep} {kill};
+        #class {jb_unkeep} {open};
+        #action {^You unkeep %*.$} {
+            #class {jb_unkeep} {kill};
+            #if {"%%1" != "A steel key"} {
+                keep all key;
+            };
+        } {1};
+        #class {jb_unkeep} {close};
+        #delay {jb_unkeep} {#class {jb_unkeep} {kill}} {5};
+        unkeep key;
+    };
+    #var jb_key 0;
+};
+
+#class {jagsbar} {close};

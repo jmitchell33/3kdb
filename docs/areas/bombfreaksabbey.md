@@ -14,6 +14,8 @@
 - **Note:** This is a non scaling dungeon with a relatively small number of mobs.
 - **Bot mobs:** A worshipper, An Anti-Technologist Guard, An Anti-Technologist Mother, An Anti-Technologist Child, An Anti-Technologist Father, Anti-Technologist Elite Guard, Police Chief Bailey, Robert, High Priest of the Bomb Worshippers
 - **Bots:** `bombfreaks`
+- **Reset:** 2 hours
+- **More:** Dungeon in the Badlands of the South. Under a small abbey are the living quarters of Anti-Tech people. Two or three Anti-Tech Guards hold the entrance, safe to wimpy from. Below, every two rooms going south have east and west exits to rooms with families. About ten rooms in are one or two Elite Guards. Poking around can bring much more than expected. For mid level parties. Dungeon, does not scale.
 
 [All areas](../areas.md)
 
@@ -31,3 +33,17 @@ One bot round gave 18,468 coins (with 7/7 fleecing) and 27 items.
 | A Worshipper | 4,797 to 9,598 | 722 | 828 | 0 | A Chunk of Depleted Uranium |
 | An Anti-Technologist Child | 5,825 to 6,242 | 928 | 1,096 | 1 |  |
 | Robert, High Priest of the Bomb Worshippers | 179 to 180 | 0 | 0 | 1 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo bombfreaksabbey`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Anti-Tech Guard | 17k |  |  | safe to wimpy from |
+| Worshipper | 4,797 to 9,598 | neutral |  |  |
+| Father | 17k |  |  | may be aggressive depending on your charisma, safe to wimpy from |
+| Mother | 13k |  |  |  |
+| Child | 6k |  |  |  |
+| Anti-Tech Elite Guard | 23k |  |  | aggressive, hunts, hits like 60k or more |
+| Police Chief Bailey | 33,835 to 35,374 |  |  | aggressive, hunts, drains your sp |

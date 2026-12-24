@@ -55,6 +55,7 @@
 #NOP -- A craft that puts you ashore by itself, like the Wayhaven ferry, has inside (its room) and aboard (the start of the line when you get in) instead.;
 #NOP -- redbarchetta_song is the song at the CD shop of the Book Nook. It puts you on a train for a few seconds, and you leap off at the hill side.;
 #NOP -- The android_lift rides are the Android Showroom elevator. The button calls it, and the actions in maphelper.tin step in when the doors open.;
+#NOP -- cloudcity_cage is the way out through the Mouse Cage in Cloud City. The mouse runs you over and it takes about 4 seconds until you are back at the terminal.;
 #NOP -- woodsman_hollow is the climb down into the hollow of the Woodsman's Hut. It takes a few seconds, and a move sent before you are down breaks it off.;
 #NOP -- The pegasus rides are the 10 second flight between Heaven and the clouds above it.;
 #NOP -- disney_mansion and disney_gallery are the doors of the haunted mansion and the wall of its picture gallery.;
@@ -339,6 +340,7 @@
     {taslen_plank_e}{{board}{gangplank}{arrive}{{-D-_You are on a dock that extends east|-D-_You stand on a dock just east of the vast forest}}{room}{26740}{wait}{300}{find}{1}{retry}{taslen_ship}}
     {disney_kingdom}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14791}{wait}{360}}
     {disney_mansion}{{board}{e}{dock}{Mansion entrance.*e,}{docked}{The doors burst open suddenly}{arrive}{The doors slam shut behind you!}{room}{41443}{wait}{120}}
+    {cloudcity_cage}{{board}{open cage}{arrive}{you realize it was all just a dream.}{room}{19595}{wait}{20}}
     {disney_gallery}{{board}{s}{dock}{picture gallery.*s}{docked}{The wall to the south slides open}{hold}{4}{arrive}{The wall slides shut behind you!}{room}{41445}{wait}{180}}
     {disney_epcot}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14792}{wait}{360}}
     {disney_station}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14793}{wait}{360}}
@@ -416,10 +418,10 @@
     {dbz_taxi_out}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down into a clearing.}{room}{28943}{wait}{60}}
     {dbz_taxi_in}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down onto the landing pad.}{room}{28941}{wait}{60}}
     {dbz_boat_island}{{board}{boat}{arrive}{Finally, you pull up to the dock.}{room}{28999}{wait}{60}}
-    {bones_boat}{{board}{row boat}{arrive}{You land the boat on a small island beach}{room}{36629}{wait}{90}}
+    {bones_boat}{{board}{row boat}{arrive}{You land the boat on a small island beach}{room}{36629}{wait}{90}{out}{glance}}
     {lc_shaft_down}{{board}{enter shaft}{arrive}{With a final THUD, you fly out into a pile of metal!}{room}{24299}{wait}{60}}
     {lc_shaft_up}{{board}{climb shaft}{arrive}{With a bit of difficulty you make your way back up the shaft}{room}{24297}{wait}{60}}
-    {bones_boat_back}{{board}{row boat}{arrive}{You land the boat on a small protected mainland beach}{room}{25843}{wait}{90}}
+    {bones_boat_back}{{board}{row boat}{arrive}{You land the boat on a small protected mainland beach}{room}{25843}{wait}{90}{out}{glance}}
     {dbz_boat_back}{{board}{boat}{arrive}{Finally, you arrive at the shore.}{room}{28997}{wait}{60}}
     {tv_out}{{board}{.tv_out enter door}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
     {tv_out_vortex}{{board}{.tv_out enter vortex}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
@@ -913,6 +915,27 @@
     $ride_info[$ride[name]][after];
 };
 
+#NOP -- .ride_release_bot: the ride landed, so the bot start it held goes on.;
+#NOP -- A step walk (common/areas/stepwalk.tin) can still have more of the way ahead, like the socket up to Da Freezer!.;
+#NOP -- The start is handed to that walk then, and the bot starts once it gets there.;
+#alias {.ride_release_bot} {
+    #if {"$ride[bot]" == ""} {
+        #return;
+    };
+    #if {"$swalk[state]" != "" && "$swalk[state]" != "idle"} {
+        #var swalk[botstart] {$ride[bot]};
+    };
+    #NOP -- The movie ticket is still being bought, and the booth starts the bot once the walk is done.;
+    #elseif {"$movie_door[state]" == "buying"} {
+        #var movie_door[bot] {$ride[bot]};
+    };
+    #else {
+        #NOP -- a delay keeps its command as written, so fill in the held bot start before clearing it.;
+        #line substitute {variables} {#delay {bot_start} {$ride[bot]} {4}};
+    };
+    #var ride[bot] {};
+};
+
 #alias {.ride_arrived} {
     #undelay {ride_timeout};
     .ride_brief_back;
@@ -974,6 +997,10 @@
             #if {"$ride[state]" == "wait"} {
                 #var ride[rest] {$ride[rest]$ride_step;};
             };
+            #NOP -- The walk stopped at the Chaos Cinemaplex booth for a ticket, which walks the rest itself (common/areas/chaos_cinemaplex.tin).;
+            #elseif {"$movie_door[state]" == "buying"} {
+                #var movie_door[rest] {$movie_door[rest]$ride_step;};
+            };
             #else {
                 $ride_step;
             };
@@ -983,11 +1010,7 @@
         #return;
     };
     #var ride[rest] {};
-    #if {"$ride[bot]" != ""} {
-        #NOP -- a delay keeps its command as written, so fill in the held bot start before clearing it;
-        #line substitute {variables} {#delay {bot_start} {$ride[bot]} {4}};
-        #var ride[bot] {};
-    };
+    .ride_release_bot;
 };
 
 #NOP -- .ride_find: a ride with find landed somewhere random, so findhere-auto works out where.;
@@ -1066,6 +1089,10 @@
             #if {"$ride[state]" == "wait"} {
                 #var ride[rest] {$ride[rest]$ride_step;};
             };
+            #NOP -- The walk stopped at the Chaos Cinemaplex booth for a ticket, which walks the rest itself (common/areas/chaos_cinemaplex.tin).;
+            #elseif {"$movie_door[state]" == "buying"} {
+                #var movie_door[rest] {$movie_door[rest]$ride_step;};
+            };
             #else {
                 $ride_step;
             };
@@ -1088,10 +1115,7 @@
         #var ride[find_rest] {};
         .ride_echo {<faa>landed somewhere the walk did not plan from, walk stopped. Use go again.<088>};
     };
-    #if {"$ride[bot]" != ""} {
-        #line substitute {variables} {#delay {bot_start} {$ride[bot]} {4}};
-        #var ride[bot] {};
-    };
+    .ride_release_bot;
 };
 
 #NOP -- .ride_unboard: ends a ride that was still waiting for its craft or door, and puts the map back in the room you stand in.;
@@ -1260,7 +1284,11 @@
             #showme {Ship: docked at the far side.};
         };
         #else {
+            #NOP -- The desert wind can put the map back on the dock during the wait, where this board is a map exit too.;
+            #NOP -- The boarding mark keeps that exit from starting the ride over and losing the rest of the walk.;
+            #var ride[boarding] {$ride[name]};
             #send {board ship};
+            #var ride[boarding] {};
         };
     };
 } {2};

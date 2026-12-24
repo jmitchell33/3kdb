@@ -12,6 +12,8 @@
 - **Note:** From the dock swim to the beach. The silver mirror in the primitive hut is a gateway: enter mirror takes you to the dirt path at the start of Attrition, and s from there goes back out through the mirror you came in by, so the map (which goes into Attrition through the Dark Cavern mirror) leaves this one out. The bot walks every room and kills the starfish, the tomcat, the shipwrecked sailor, the bear cub and the squirrel
 - **Mobs:** A spiny starfish, A large tomcat, A shipwrecked sailor
 - **Bots:** kelon
+- **More:** Mobs 280 to 880, 8 rooms. Good for beginners. Small newbie area. Has a hidden treasure of money and an edible root that heals. The way there goes through the enchanted forest, where trolls and wasps can meet you.
+- **Bot mobs:** A spiny starfish, A large tomcat, A shipwrecked sailor
 
 [All areas](../areas.md)
 
@@ -26,3 +28,11 @@ One bot round gave 50 coins (with 7/7 fleecing) and 1 item.
 | A large tomcat | 339 | 0 | 0 | 0 |  |
 | A chittering squirrel | 338 | 0 | 0 | 0 |  |
 | A spiny starfish | 326 to 327 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo kelon`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| bear cub | 445 | neutral |  | Hardest mob here. |

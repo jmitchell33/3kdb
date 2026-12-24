@@ -3,7 +3,7 @@
 **Fantasy**, mob class 641k to 34M
 
 - **Creator:** Rastafan
-- **Align:** Good - 1 (tinranor, guardian of the future) Evil - 1 (small opal dragon) Neutral - 46 (dhulia, princess of the neutral dragons, enormous emerald dragon, felsieran, council member of the neutral dragons, gaadaan, high lord of the neutral dragons, hoofaralig, titan portal warden, huvele, council member of the neutral dragons, ...)
+- **Align:** Good - 1 (tinranor, guardian of the future) Evil - 1 (small opal dragon) Neutral - 47 (dhulia, princess of the neutral dragons, enormous emerald dragon, felsieran, council member of the neutral dragons, gaadaan, high lord of the neutral dragons, hoofaralig, titan portal warden, huvele, council member of the neutral dragons, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Items - A scale from the hide of a dragon, one kind for each gem, for the Dragon Shell quest (knocked loose now and then while you fight that dragon), a piece of dragon bone (any dragon) Quest - #1 Marbles Quest - #74 Dragon Shell
 - **Rooms:** 218

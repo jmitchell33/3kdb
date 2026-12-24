@@ -12,6 +12,7 @@
 - **Note:** The Temple guard blocks the temple without a tooth necklace until he is dead. Crocodiles hide in the swamp and pull you under, kill them to walk on. The river kills you without the right snake venom, and most of the colored Tapan snakes in the snake cave kill with one bite. Touching the gold or gems in the cave down the east cliff brings an angry red dragon.
 - **Bot mobs:** A jungle plant, A Tapan Native, Boa Constrictor, A spider monkey, An iguana lizard, A tarantula, A Temple guard, A toucan bird, A lizard, A basilisk lizard, Snake Demon, Anaconda Snake, Caiman Crocodile, A mosquito, Witch Doctor, The Leader of the Tapan Natives
 - **Bots:** `islandoftapan`
+- **More:** Mid level area, mobs 8k to 22k, some hunt. Every mob has something to sell, good for money and xp. Take the warnings in the area seriously.
 
 [All areas](../areas.md)
 
@@ -37,3 +38,11 @@ One bot round gave 6,086 coins (with 7/7 fleecing) and 75 items, and 100 bonus e
 | A mosquito | 8,064 to 8,766 | 0 | 0 | 0 | Blood |
 | A lizard | 8,049 | 0 | 0 | 0 | A lizard skin |
 | A tarantula | 7,531 to 7,821 | 0 | 0 | 0 | Spider leg, Tarantula fangs |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo islandoftapan`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| toucan | 16k |  |  | Assist each other. |

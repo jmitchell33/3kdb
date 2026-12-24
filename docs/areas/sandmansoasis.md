@@ -12,6 +12,8 @@
 - **Note:** Taighan the Sandman rests at the waterhole in the oasis and drops a small crystal. The lizard south of the oasis can't be caught.
 - **Mobs:** A Sandman riding a Furry Animal
 - **Bots:** sandmansoasis
+- **More:** Oasis where sandmen live.
+- **Bot mobs:** A Sandman riding a Furry Animal
 
 [All areas](../areas.md)
 
@@ -22,3 +24,11 @@ One bot round gave 199 coins (with 7/7 fleecing) and 1 item.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | A Sandman riding a Furry Animal | 14,843 to 15,475 | 136 | 199 | 0 | A small crystal |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo sandmansoasis`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| sandmen | 17k |  |  | comb the wastelands for things to sell, sometimes have interesting items, worth talking to |

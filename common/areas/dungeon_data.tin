@@ -283,7 +283,7 @@
 .dd_step {zodiacs} {110} {110} {110} {42M - 70M} {42000000} {70000000} {5};
 .dd_step {zodiacs} {115} {115} {115} {45M} {45000000} {45000000} {5};
 .dd_step {zodiacs} {120} {120} {120} {60M - 65M} {60000000} {65000000} {5};
-.dd_step {zodiacs} {125} {125} {125} {65M-70M} {65000000} {70000000} {5};
+.dd_step {zodiacs} {125} {125} {125} {65M - 70M} {65000000} {70000000} {5};
 .dd_step {zodiacs} {130} {130} {130} {126.5M - 131M} {126500000} {131000000} {6};
 .dd_step {zodiacs} {140} {140} {140} {~210M} {210000000} {210000000} {6};
 .dd_step {zodiacs} {145} {145} {145} {250M} {250000000} {250000000} {6};
@@ -419,7 +419,7 @@
 .dd_step {halo} {115} {115} {115} {5M - 6M} {5000000} {6000000} {4};
 .dd_step {halo} {120} {120} {120} {5.1M - 6.6M} {5100000} {6600000} {4};
 .dd_step {halo} {125} {125} {125} {7.6M - 9.1M} {7600000} {9100000} {4};
-.dd_step {halo} {130} {130} {130} {12.1 - 14.3M} {12} {14300000} {5};
+.dd_step {halo} {130} {130} {130} {12.1M - 14.3M} {12100000} {14300000} {5};
 .dd_step {halo} {135} {135} {135} {11M - 13M} {11000000} {13000000} {5};
 .dd_step {halo} {140} {140} {140} {12M - 15M} {12000000} {15000000} {5};
 .dd_step {halo} {145} {145} {145} {14.4M - 17.6M} {14400000} {17600000} {5};
@@ -835,6 +835,40 @@
     #echo {<bce>  ---------------------------------------------------------------------------<088>};
 } {2};
 
+#NOP -- .dd_rule_wide: the line for the wide tables and the help;
+#alias .dd_rule_wide {
+    #echo {<bce>  ----------------------------------------------------------------------------------------------------<088>};
+} {2};
+
+#NOP -- .dd_wrap <start of the first line> <indent> <text> <text width>: word wraps, later lines start under the text;
+#alias .dd_wrap {
+    #var ddStart {%1};
+    #var ddWrapText {%3};
+    #var ddPart {};
+    #format {ddPad} {%-%2s} {};
+    #list ddWords create {};
+    #replace {ddWrapText} { } {;};
+    #list ddWords create {$ddWrapText};
+    #foreach {$ddWords[%*]} {ddWord} {
+        #if {"$ddWord" == ""} {
+            #continue;
+        };
+        #if {"$ddPart" == ""} {
+            #var ddPart {$ddWord};
+            #continue;
+        };
+        #format {ddPartLen} {%L} {$ddPart $ddWord};
+        #if {$ddPartLen > %4} {
+            #echo {$ddStart<def>$ddPart<088>};
+            #var ddStart {$ddPad};
+            #var ddPart {$ddWord};
+        } {
+            #var ddPart {$ddPart $ddWord};
+        };
+    };
+    #echo {$ddStart<def>$ddPart<088>};
+} {2};
+
 #alias .dd_title {
     .dd_rule;
     #format {ddLine} {  <ffa>%-40s<eaf>%s<088>} {%1} {%2};
@@ -894,7 +928,7 @@
     #format {ddLine} {  <ccc>class <fff>%s <ccc>to <fff>%s<088>} {$dungeonInfo[%1][low]} {$dungeonInfo[%1][high]};
     #echo {$ddLine};
     #if {"$dungeonInfo[%1][note]" != ""} {
-        #echo {  <ceb>note  <def>$dungeonInfo[%1][note]<088>};
+        .dd_wrap {  <ceb>note  } {8} {$dungeonInfo[%1][note]} {69};
     };
     #local ddHeadKey {$dungeonInfo[%1][key]};
     #if {"$ddAreaKey[$ddHeadKey]" != ""} {
@@ -1010,7 +1044,9 @@
 } {2};
 
 #alias .dd_help {
-    .dd_title {DUNGEON CLASS DATA} {filters};
+    .dd_rule_wide;
+    #echo {  <ffa>DUNGEON CLASS DATA<088>};
+    .dd_rule_wide;
     .dd_help_row {ddata} {every area with its class span};
     .dd_help_row {ddata <dungeon>} {full scaler table for that area};
     .dd_help_row {ddata <dungeon> <scaler>} {class you will face there at that scaler};
@@ -1020,18 +1056,18 @@
     .dd_help_row {ddata jumps [dungeon]} {scalers where class at least doubles};
     .dd_help_row {ddata fixed} {areas the scaler does nothing to};
     .dd_help_row {ddata bonus} {scalers where kills paid bonus eternal gxp};
-    .dd_rule;
+    .dd_rule_wide;
     .dd_help_row {dungeon} {matches key or name, so hotel and transylvania both work};
     .dd_help_row {size} {takes 5m 5.2m 620k or a bare 5200000};
     .dd_help_row {scaler} {falls back to the highest documented step at or below n};
-    .dd_rule;
-    #echo {  <cfc>keys:<088> <eaf>&dungeonInfo[] areas<088>};
-    #var ddLine {};
+    .dd_rule_wide;
+    #var ddKeyText {};
     #loop 1 &dungeonInfo[] {ddI} {
-        #var ddLine {$ddLine $dungeonInfo[$ddI][key]};
+        #var ddKeyText {$ddKeyText $dungeonInfo[$ddI][key]};
     };
-    #echo {   <def>$ddLine<088>};
-    .dd_rule;
+    #format {ddLine} {  <cff>%-26s } {<dungeon> keys};
+    .dd_wrap {$ddLine} {29} {$ddKeyText} {70};
+    .dd_rule_wide;
 };
 
 #NOP -- Full scaler table for every area matching the needle. Rows where class;
@@ -1070,7 +1106,11 @@
                     #echo {  <fab>No per scaler table published for this one<088>};
                 };
             } {
-                #echo {  <ceb>fixed <088>$dungeonInfo[$ddIx][fixed]};
+                #if {"$dungeonInfo[$ddIx][fixed]" != ""} {
+                    .dd_wrap {  <ceb>fixed } {8} {$dungeonInfo[$ddIx][fixed]} {69};
+                } {
+                    #echo {  <ceb>fixed <def>the scaler does nothing here<088>};
+                };
             };
             .dd_bonus_for {$dungeonInfo[$ddIx][key]};
             .dd_rule;
@@ -1100,7 +1140,11 @@
             };
             .dd_area_head {$ddIx};
             #if {!$dungeonInfo[$ddIx][scaling]} {
-                #echo {  <ceb>fixed <088>$dungeonInfo[$ddIx][fixed]};
+                #if {"$dungeonInfo[$ddIx][fixed]" != ""} {
+                    .dd_wrap {  <ceb>fixed } {8} {$dungeonInfo[$ddIx][fixed]} {69};
+                } {
+                    #echo {  <ceb>fixed <def>the scaler does nothing here<088>};
+                };
             } {
                 #if {!$ddBest} {
                     #if {$ddNext} {
@@ -1282,10 +1326,15 @@
     .dd_title {FIXED CLASS DUNGEONS} {the scaler does nothing here};
     #loop 1 &dungeonInfo[] {ddI} {
         #if {!$dungeonInfo[$ddI][scaling]} {
-            #format {ddLine} {  <cff>%-22s <eaf>%-13s <fff>%s<088>} {$dungeonInfo[$ddI][name]} {$dungeonInfo[$ddI][town]} {$dungeonInfo[$ddI][fixed]};
-            #echo {$ddLine};
+            #format {ddLine} {  <cff>%-22s <eaf>%-13s } {$dungeonInfo[$ddI][name]} {$dungeonInfo[$ddI][town]};
+            #var ddFixedText {$dungeonInfo[$ddI][fixed]};
+            #if {"$ddFixedText" == ""} {
+                #var ddFixedText {$dungeonInfo[$ddI][low] to $dungeonInfo[$ddI][high]};
+            };
+            .dd_wrap {$ddLine} {39} {$ddFixedText} {38};
             #if {"$dungeonInfo[$ddI][note]" != ""} {
-                #echo {                         <ceb>$dungeonInfo[$ddI][note]<088>};
+                #format {ddLine} {%-39s} {};
+                .dd_wrap {$ddLine} {39} {$dungeonInfo[$ddI][note]} {38};
             };
         };
     };
@@ -1335,16 +1384,22 @@
 } {2};
 
 .dd_bonus {aegis} {150} {50 to 75} {221} {19};
-.dd_bonus {alphabet} {150} {3 to 4} {26} {0};
-.dd_bonus {anchorman} {150} {3 to 4} {9} {9};
-.dd_bonus {android} {150} {4 to 21} {15} {0};
+.dd_bonus {alphabet} {150} {4 to 7} {52} {0};
+.dd_bonus {anchorman} {150} {3 to 7} {28} {10};
+.dd_bonus {android} {150} {8 to 36} {34} {4};
 .dd_bonus {banshee} {150} {18 to 27} {32} {6};
-.dd_bonus {carnegie} {150} {0 to 2} {52} {0};
-.dd_bonus {deathtaco} {91} {3 to 5} {32} {0};
-.dd_bonus {halo} {150} {15 to 17} {19} {0};
+.dd_bonus {bombfreaks} {150} {0 to 1} {115} {0};
+.dd_bonus {carnegie} {150} {0 to 11} {89} {20};
+.dd_bonus {deathtaco} {91} {3 to 5} {64} {0};
+.dd_bonus {halo} {150} {15 to 32} {39} {0};
+.dd_bonus {icepeople} {150} {0} {476} {0};
 .dd_bonus {mahjongg} {150} {61 to 70} {365} {99};
+.dd_bonus {puppymill} {150} {0 to 5} {12} {3};
+.dd_bonus {rimalkins} {150} {14 to 29} {78} {7};
 .dd_bonus {sectionz} {71} {2 to 4} {973} {43};
 .dd_bonus {sectionz} {150} {41 to 47} {960} {112};
+.dd_bonus {summerset} {150} {12 to 19} {93} {36};
+.dd_bonus {treeoflife} {150} {8 to 18} {20} {0};
 .dd_bonus {zodiacs} {71} {3 to 5} {14473} {507};
 .dd_bonus {zodiacs} {150} {197 to 318} {146} {?};
 
@@ -1378,25 +1433,28 @@
                 #echo {  <ceb>bonus eternal gxp<088>};
             };
             .dd_bonus_text {$ddB};
-            #format {ddLine} {  <ceb>%+7s <ccc>:  <def>%s, a normal kill pays %s<088>} {$ddBonus[$ddB][sc]} {$ddBonusText} {$ddBonus[$ddB][usual]};
-            #echo {$ddLine};
+            #format {ddLine} {  <ceb>%+7s <ccc>:  } {$ddBonus[$ddB][sc]};
+            .dd_wrap {$ddLine} {13} {$ddBonusText, a normal kill pays $ddBonus[$ddB][usual]} {64};
         };
     };
 } {2};
 
 #NOP -- ddata bonus: every dungeon and scaler that was counted.;
 #alias .dd_bonus_list {
-    .dd_title {BONUS ETERNAL GXP} {by dungeon and scaler};
-    #format {ddLine} {  <cff>%-20s <ceb>%+6s  <fff>%-12s <def>%s<088>} {Dungeon} {Scaler} {Normal kill} {Bonus};
+    .dd_rule_wide;
+    #format {ddLine} {  <ffa>%-40s<eaf>%s<088>} {BONUS ETERNAL GXP} {by dungeon and scaler};
+    #echo {$ddLine};
+    .dd_rule_wide;
+    #format {ddLine} {  <cff>%-22s <ceb>%+6s  <fff>%-12s <def>%s<088>} {Dungeon} {Scaler} {Normal kill} {Bonus};
     #echo {$ddLine};
     #local ddB 0;
     #loop 1 &ddBonus[] {ddB} {
         .dd_key_name {$ddBonus[$ddB][key]};
         .dd_bonus_text {$ddB};
-        #format {ddLine} {  <cff>%-20s <ceb>%+6s  <fff>%-12s <def>%s<088>} {$ddName} {$ddBonus[$ddB][sc]} {$ddBonus[$ddB][usual]} {$ddBonusText};
+        #format {ddLine} {  <cff>%-22s <ceb>%+6s  <fff>%-12s <def>%s<088>} {$ddName} {$ddBonus[$ddB][sc]} {$ddBonus[$ddB][usual]} {$ddBonusText};
         #echo {$ddLine};
     };
-    .dd_rule;
+    .dd_rule_wide;
     #echo {  <cfc>A scaler that isn't listed was never counted. Mobs: <fff>adata bonus<cfc>, one dungeon: <fff>ddata <dungeon><088>};
 } {2};
 

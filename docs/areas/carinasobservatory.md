@@ -3,30 +3,47 @@
 **Chaos**, mob class 13k to 120k
 
 - **Creator:** Talismon
-- **Align:** Good - 2 (carina the leading astronomer, observatory technician)
+- **Align:** Good - 10 (carina the leading astronomer, cepheus the stargazer, observatory scientist, observatory specialist, observatory technician, rude tourist, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: Pyrite ring from Cepheus the Stargazer, A notebook and Lab coat from Observatory scientist, A polaroid camera and A vivitar elite from A belligerent tourist (mean), A small clipboard from Observatory specialist, A camera with someone's initials on it from A tourist that looks confused, A silver whistle from An agitated Tour Guide
 - **Rooms:** 22
 - **Getting there:** enter, 2s, w
 - **Getting back:** e, 2n, vortex
+- **Note:** Scientists, specialists, technicians, tour guides and tourists walk the floors, with Cepheus the Stargazer among them. All of them answer to human. The way back out is the vortex.
 - **Bot mobs:** Observatory scientist, Observatory specialist, Observatory technician, Observatory Tour Guide, A belligerent tourist (mean), A wandering tourist, A rude tourist, A tourist who forgot to shower, A tourist that looks confused, Cepheus the Stargazer
 - **Bots:** `observatory`
+- **More:** In southern Chaos. For mid levels, safe to wimpy. Ask Carina about the telescope. Do not attack a tourist with a scientist in the room, the scientists get angry. Difficulty among Chaos areas: fairly hard.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 1,312 coins (with 7/7 fleecing) and 18 items.
+One bot round gave 1,556 coins (with 7/7 fleecing) and 20 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Carina the leading Astronomer | 95,377 | 4 | 4 | 1 | A scrap of paper, Carina's planisphere, Ebony flask (deep purple liquid) |
-| Cepheus the Stargazer | 48,372 | 26 | 26 | 1 | Pyrite ring |
-| Observatory technician | 36,954 to 46,719 | 76 | 165 | 1 |  |
-| Observatory scientist | 40,477 to 43,542 | 129 | 160 | 1 | A notebook, Lab coat |
+| Cepheus the Stargazer | 45,049 to 48,372 | 70 | 115 | 1 | Pyrite ring, Bloodstone ring |
+| Observatory technician | 36,954 to 46,719 | 84 | 172 | 1 |  |
+| Observatory scientist | 40,005 to 44,133 | 97 | 160 | 1 | A notebook, Lab coat |
+| A tourist who forgot to shower | 19,782 to 41,173 | 94 | 98 | 1 | A 35mm super camera |
 | A belligerent tourist (mean) | 36,634 to 40,420 | 34 | 40 | 1 | A polaroid camera, A vivitar elite |
-| Observatory specialist | 33,293 to 39,392 | 54 | 127 | 0 | A small clipboard |
-| A tourist that looks confused | 38,496 | 31 | 31 | 1 | A camera with someone's initials on it |
+| A tourist that looks confused | 38,496 to 40,363 | 40 | 50 | 2 | A camera with someone's initials on it, A vivitar elite |
+| Observatory specialist | 33,293 to 39,392 | 57 | 127 | 2 | A small clipboard |
+| A wandering tourist | 18,432 to 39,139 | 62 | 105 | 1 | A canon super lens, A polaroid camera |
+| A rude tourist | 17,919 to 38,745 | 70 | 108 | 1 | A camera with someone's initials on it, A canon super lens, A 35mm super camera, A vivitar elite |
 | An agitated Tour Guide | 33,321 | 168 | 168 | 0 | A silver whistle, Observatory brochure |
-| A tourist who forgot to shower | 19,782 | 98 | 98 | 1 | A 35mm super camera |
-| A rude tourist | 17,919 to 18,516 | 56 | 108 | 1 | A camera with someone's initials on it, A canon super lens |
+| A Tour Guide who's way too happy | 15,965 | 230 | 230 | 1 | A silver whistle, Observatory brochure |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo carinasobservatory`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Tourist | 17-46k | good |  |  |
+| Specialist | 35-45k | good |  |  |
+| Technician | 41-52k | good |  |  |
+| Scientist | 36-46k |  |  | gets angry when a tourist is attacked |
+| Cepheus | 46k |  |  | a lot of hp, hits much harder than the others |
+| Carina | 82k | good | planisphere | tells about the telescope if asked, tougher fight, has the planisphere at random |

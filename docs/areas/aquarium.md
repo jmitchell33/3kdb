@@ -12,6 +12,7 @@
 - **Note:** you can't breathe below the top level without the SCUBA gear stuck behind the thermometer in the first room (`get scuba`, then `breathe through scuba`). There is one per reset. The hole on the bottom level leads into the filtration pump, which knocks the gear off and spits you out on the top level barely alive (`go with the flow`).
 - **Bot mobs:** French Angelfish, Queen Triggerfish, Green Moray Eel, Bottlenose Dolphin, Sea Snake, Bull Shark, Tiger Shark, Great white shark
 - **Bots:** `aquarium`
+- **More:** Three levels of sea life. Diving to the lower levels may need special equipment that is found in the area. Most monsters are not aggressive. Surface fish are 6-7k, the middle level goes up to 7k, the bottom level is about 9k. Difficulty among Chaos areas: fairly easy.
 
 [All areas](../areas.md)
 
@@ -28,3 +29,11 @@ One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 | A Bull Shark | 8,432 | 0 | 0 | 0 | Glass ring |
 | A Bottlenose Dolphin | 7,729 to 8,347 | 0 | 0 | 0 |  |
 | French Angelfish | 7,828 to 8,199 | 0 | 0 | 0 | scuba |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo aquarium`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Great white shark | 19,325 |  |  | aggressive, bottom level |

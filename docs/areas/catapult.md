@@ -13,6 +13,7 @@
 - **Note:** A cliff climb from the Canyon: eight climbs up reach the Dark Cave, where about ten aggressive Stirges attack, and the Haglar Harpy's Lair is two rooms north. search dung in the lair can turn up the maroon marble, not every reset. The catapult in the Canyon: crank, adjust 1 to 20, load catapult with me climbs into the netbasket (out leaves), and the lever can only be pulled from outside, so launching yourself needs someone else to pull lever.
 - **Bot mobs:** Stirge, Harpy
 - **Bots:** `catapult`
+- **More:** Catapult Crevice: A catapult that seems able to launch something or someone far away. Work out how to operate it. The cliffs above look dangerous.
 
 [All areas](../areas.md)
 

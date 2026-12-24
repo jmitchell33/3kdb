@@ -12,6 +12,7 @@
 - **Note:** Three ghostly mages in the Mage Tower attack when you try the portal, and all of them have to die before it lets you in. In the room west of the first crossing 'mount pegasus' (or 'ride pegasus' if you have a guild-side 'mount' command) flies you to the clouds above Heaven in 10 seconds, and the same command there flies you back. The clouds have holes and edges. Stepping off one drops you into Heaven for about 60,000 raw damage, so read which sides look thick. The thin cloud in the north drops you the same way if you carry a lot. The clouds that look thick are safe with a full load. The golden gates to the Garden of Eden need the golden key the Saint drops. Adam stands by the pond at the end of the garden.
 - **Bot mobs:** The choir conductor, A choir member, A music note, An angel, A dove, A Saint, A priest, A thornless rose, A tame zebra, A gentle lion, Eve, A squirrel, Adam, A blue fish, A pink fish, A red fish, A golden fish, A tadpole, The holy spirit, God, A finch, A sparrow, A robin
 - **Bots:** `heaven`
+- **More:** Mobs from 17k to 117k. Swimming in the Garden may turn up something shiny. Beware of the fallen one who wants to take you to Hell.
 
 [All areas](../areas.md)
 
@@ -44,3 +45,12 @@ One bot round gave 17,211 coins (with 7/7 fleecing) and 131 items, and 100 bonus
 | A sparrow | 8,979 to 10,739 | 1 | 2 | 0 |  |
 | A robin | 8,977 | 2 | 2 | 0 | A silver necklace |
 | A tadpole | 5,828 | 2 | 2 | 0 | Cross Ring |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo heaven`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| dove | 19,429 | good |  |  |
+| God | 175,577 | good |  | Long fight. Someone fallen may be waiting to take you to Hell if you go after him. |

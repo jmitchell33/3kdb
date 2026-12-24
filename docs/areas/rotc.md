@@ -11,6 +11,8 @@
 - **Note:** THIEF: Admiral Rogers. He robs you the moment you attack him, takes the keeps off and makes you drop things. Warning: enemies in this area will steal items from your inventory. Increasing your Streetsmarts mskill can help you keep an eye on such things! It is Admiral Rogers: the moment you attack him he takes the keeps off what you carry and makes you drop things. The cadets, Sergeant Stark and the captains don't steal.
 - **Mobs:** Cadet Daniels, Cadet Tolzmann, Cadet Smith, Cadet Piccolo, Cadet Jones, Cadet Godfrey, Sergeant Stark, Captain Pope, Captain Meyer, Captain Truebenbach, Admiral Rogers
 - **Bots:** rotc
+- **More:** Difficulty among Chaos areas: fairly hard. Small but hard. Nothing is aggressive, but once attacked most mobs hunt you as far as the entrance.
+- **Bot mobs:** Cadet Daniels, Cadet Tolzmann, Cadet Smith, Cadet Piccolo, Cadet Jones, Cadet Godfrey, Sergeant Stark, Captain Pope, Captain Meyer, Captain Truebenbach, Admiral Rogers
 
 [All areas](../areas.md)
 
@@ -31,3 +33,17 @@ One bot round gave 5,408 coins (with 7/7 fleecing) and 1 item.
 | Cadet Smith | 8,768 | 60 | 60 | 0 |  |
 | Cadet Daniels | 8,633 | 897 | 897 | 0 |  |
 | Cadet Jones | 8,416 | 40 | 40 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo rotc`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Admiral Rogers | 70,621 |  |  | Ranking officer in the ROTC. Tough, does heavy damage for his class. Can blind you with his pin, sight comes back after a while. |
+| sergeant | 15k |  |  |  |
+| Captain Meyer | 41,519 |  |  |  |
+| Captain Pope | 71,183 |  |  |  |
+| Captain Truenbech | 77k |  |  |  |
+| admiral | 57k |  | Navy Seal Pin | extremely tough |
+| cadets | 8k |  |  | easy |

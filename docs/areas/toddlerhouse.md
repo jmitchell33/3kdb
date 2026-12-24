@@ -10,6 +10,8 @@
 - **Getting back:** exit, 2s, e, vortex
 - **Note:** A two-floor house (go toddlerhouse, the living room). The toy, dirty clothes, crayon drawing and diaper pail monsters can be killed. Mom, Dad and Silas can't be attacked.
 - **Bots:** `toddlerhouse`
+- **Rooms:** 10
+- **Bot mobs:** Toy Monster, Dirty Clothes Monster, Crayon Drawing Monster, Diaper Pail Monster
 
 [All areas](../areas.md)
 

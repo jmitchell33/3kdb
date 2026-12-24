@@ -9,8 +9,10 @@
 - **Getting there:** portal, 12n, leave, 5n, 13w, s, w
 - **Getting back:** 3e, 3n, 2e, 3n, w, portal
 - **Note:** The Barbarian Lord wields the sword of the area, the barbarian High Lord's Sword. Its handle has an empty socket. The way to him is through the hall of war (west of the plains room 20285). pull rope on the dock drops you under the lake (search muck, then dig stone, gets you a strange orb), swim towards the light brings you back. With the sword in hand, fit orb puts the orb in the socket. The dock then stays sunk until the area resets. Things on the ground are too far away to pick up while you float, so land first.
+- **Rewards:** No drops seen in 28 counted kills
 - **Bot mobs:** Barbarian Lord, Barbarian Jemadar, Barbarian Hunter, Barbarian Mystical Seer, Barbarian Man, Barbarian Woman, Barbarian Boy, Barbarian Girl, Red Fox, Small Black Beetle, Bison, Groundhog, Rattlesnake
 - **Bots:** `barbarianplains`
+- **More:** On the western edge of the Fantasy forest near the town of Angelo. Takes some finding. Size of the barbarians seems random. The whole tribe assists, so expect to fight everyone in the room. Gives coins and items to donate. The Barbarian Planes: Also written Barbarian Plains.
 
 [All areas](../areas.md)
 
@@ -39,3 +41,14 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 | A groundhog | 1,896 | 0 | 0 | 0 |  |
 | Giant Wasp | 437 | 0 | 0 | 0 |  |
 | A small black beetle | 92 to 183 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo barbarianplains`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Barbarian | from 3k | good |  | assists |
+| Jemadar barbarian | 27k |  |  | assists |
+| Barbarian Hunter | 28,990 | neutral |  | needs close searching to find |
+| Mystical seer | 23k |  |  | needs close searching to find |

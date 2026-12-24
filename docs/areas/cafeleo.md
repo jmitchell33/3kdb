@@ -4,6 +4,7 @@
 
 - **Creator:** Quirk
 - **Align:** Good - 2 (cute gray tabby cat, young adult (barely) who works here)
+- **Rewards:** Drops seen: A really big cat's paw from Leo the (pissed off) Mountain Lion, A black Cafe Leo employee t-shirt from Young adult (barely) who works here, a red cat collar with a paw-shaped tag from A cute gray tabby cat
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 4
 - **Getting there:** enter, 2n, u, 3w, 2n, pay fee

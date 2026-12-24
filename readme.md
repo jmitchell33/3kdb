@@ -65,6 +65,7 @@ Press `Ctrl+b` then `d` to leave it running, and `tmux new -A -s 3k` to come bac
 More help:
 * [docs/setup.md](docs/setup.md): the full setup guide, using the menu, and fixes for common problems.
 * [docs/manual.md](docs/manual.md): everything 3kdb can do, including how to make your own aliases and actions.
+* [docs/areas.md](docs/areas.md) and [docs/facts.md](docs/facts.md): every area, one page each, and general facts and tips about the game.
 * [docs/faq.md](docs/faq.md): short answers to common questions and problems.
 * [docs/github.md](docs/github.md): getting updates, keeping your own changes, forks and pull requests.
 * [docs/tmux.md](docs/tmux.md): optional, for playing on a server and switching between devices.

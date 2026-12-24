@@ -3,7 +3,7 @@
 **Fantasy**, mob class 156 to 99k
 
 - **Creator:** Rampage and Vraal
-- **Align:** Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 2 (death guardian, sinner) Neutral - 20 (black stallion, black stone gargoyle, blood general, blood shark, bouncer, cobra, ...)
+- **Align:** Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 2 (death guardian, sinner) Neutral - 21 (bartender, black stallion, black stone gargoyle, blood general, blood shark, bouncer, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt Gear - Sword of Lazarus
 - **Rooms:** 139
@@ -12,6 +12,7 @@
 - **Note:** go drackonus: the road side with the blood pool, dive pool to get in. Sharks in the pool block the way until they are killed. The west corridor has a hole: leap across hole, then disarm trap before enter, or the dart gets you. leap back returns. End of the barracks: search stones, then insert 1 to 16 until the Door of Pain opens (the three right holes are random, the rest are poisoned). The six Matrix rooms behind it each have a gargoyle that wakes when you examine the chest. A tripwire in the barracks sometimes calls stone harpies and a forcefield that holds you for about a minute and a half. go icefortress: the plain above the ice fortress, ice drops you in. Its robots build a twin of you to fight, push surface gets you out. Grandfather Tree: search walls at the Dead End (2nd floor) leads to the treasure room and its ogre, search wall gets you out. The guard in the muddy catacomb has the First half of amulet. The guards on the 2nd floor want a pass to see the King
 - **Bot mobs:** Blood Soldier, Shaitain Soldier, Blood General, Death Guardian, Crystal Stone Gargoyle, Red Stone Gargoyle, Green Stone Gargoyle, Black Stone Gargoyle, Master Stone Gargoyle, Egamarian High Priest, Ren Ar of Tredor, Tran of Tredor, Ogre Guard of the Treasury, A Bouncer, The Bartender, A pixie guard, A pixie sweeper, A pixie chef, A priest, A sinner, A Gardener, A peacock, A black stallion, An elk, A fawn, A squirrel
 - **Bots:** `templeofdrackonus`
+- **More:** Well hidden temple with a secret place, the Holy City. The Sword of Justice has a strong mind part to its attack. Careful searching may find the Amulet of Lazarus, which can let you get the Sword of Lazarus. There is an area with matrices, guarded by gargoyles. Many traps, one summons 4 stone harpies.
 
 [All areas](../areas.md)
 
@@ -61,3 +62,22 @@ One bot round gave 15,141 coins (with 7/7 fleecing) and 41 items, and 100 bonus 
 | A pixie chef | 386 to 398 | 198 | 324 | 0 | chef's hat, spatula, an apron |
 | A pixie sweeper | 175 to 183 | 0 | 0 | 0 | broom |
 | A squirrel | 156 to 163 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo templeofdrackonus`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Blood Soldier | 9,340 to 11,657 | evil | Blade of Blood | Not very hard one on one, but every soldier in the room attacks at once. Each one carries a Blade of Blood, which is said to mutilate its target. In the darker part. |
+| Death Guardian | 43,998 to 45,270 | evil | death shroud, zincronium death blade | Guards of the dungeon. Aggressive, all the ones in the room attack together. Aggressive. |
+| Gargoyle | 64-76k |  |  | Hidden in the temple, each guards one of the 6 matrices. Hard hitting, several attacks a round, for high level players or a party. mind works fairly well. |
+| tiger shark | 5,164 to 7,185 | neutral |  | Guards the way in. Not aggressive to high charisma. |
+| blood shark | 5,160 to 7,198 | neutral |  | Guards the way in. Not aggressive to high charisma. |
+| pixie guard | 25,337 to 28,071 | good |  | In the Holy City. |
+| Grim Rapier | 65k |  |  | Human king of the Holy City. |
+| Knight Ren |  |  | Sword of Justice | Pixie. |
+| shaitan soldier | 7k |  |  | In the darker part. |
+| Blood General | 49,739 | neutral |  |  |
+| gargoyle guardian |  |  |  | Guards the matrices, quite dangerous. |
+| stone harpy | 87,003 to 95,020 | neutral |  | A trap summons 4 of them. They do not let you wimpy or port out. |

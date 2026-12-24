@@ -3,6 +3,7 @@
 **Chaos**, mob class 3k to 31k
 
 - **Creator:** Bake
+- **Align:** Good - 2 (bewildered and confused tourist is here..., lost, scared, insane, and hungry adventurer) Evil - 1 (being of pure fear darts from shadow to shadow)
 - **Rooms:** 8
 - **Rewards:** Coins - none, the mobs carry no gold Items - The Pure Essence of Fear (Lesser Fear)
 - **Reset:** Natural, usually 30-50 minutes
@@ -12,6 +13,7 @@
 - **Wheel of death:** spin wheel in the back room throws you into Fear, Death, The Black Lodge or the Grey Walled Prison Cell at random, reality comes back. Some spins give money or take a bite of your soul instead, and after a few spins the wheel is spent until the area resets.
 - **Bot mobs:** Lesser Fear, Minor Death, A lost, scared, insane, and hungry adventurer
 - **Bots:** `museum`
+- **More:** The obvious monsters are 6-15k. Has hidden rooms, secrets and more dangerous monsters. The Wheel of Death does not kill on every spin. Difficulty among Chaos areas: fairly easy.
 
 [All areas](../areas.md)
 
@@ -23,4 +25,5 @@ One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
 |---|---|---|---|---|---|
 | A being of pure Fear darts from shadow to shadow | 29,350 to 30,935 | 0 | 0 | 0 | The Pure Essence of Fear |
 | An agent of death floats here, surveying the carnage | 9,130 | 0 | 0 | 0 | A black obsidian wand |
-| A lost, scared, insane, and hungry adventurer | 4,258 | 0 | 0 | 0 |  |
+| A bewildered and confused tourist is here... | 6,326 | 0 | 0 | 0 |  |
+| A lost, scared, insane, and hungry adventurer | 3,993 to 4,258 | 0 | 0 | 0 |  |

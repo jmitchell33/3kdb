@@ -11,6 +11,9 @@
 - **Note:** An ant tunnel leads down to the halls of Durhal, an exiled drow duke, behind two closed doors (open door). Drow guards and elite guards walk the halls, and each drow noble (Durhal, Telina, Trahnon, Vagramon, Wartniiflium, Tilasmana, Sulina, Jipona) sits in their own room. Large ants and a grey wolf roam the tunnels.
 - **Mobs:** A drow elf elite guard, A drow elf guard, A large ant, A large grey wolf, Durhal the exiled drow elf duke, Jipona the drow elf, Sulina the drow elf temptress, Telina the exiled drow elf duchess, Tilasmana the drow elf sorceress, Trahnon the drow elf wizard, Vagramon the drow elf ranger, Wartniiflium the drow elf warrior
 - **Bots:** durhalsantcaves
+- **Align:** Evil
+- **More:** Looks like only a few ants, but searching shows a hidden cavern full of aggressive drow with quite a bit of money. For mid levels.
+- **Bot mobs:** A drow elf elite guard, A drow elf guard, A large ant, A large grey wolf, Durhal the exiled drow elf duke, Jipona the drow elf, Sulina the drow elf temptress, Telina the exiled drow elf duchess, Tilasmana the drow elf sorceress, Trahnon the drow elf wizard, Vagramon the drow elf ranger, Wartniiflium the drow elf warrior
 
 [All areas](../areas.md)
 
@@ -33,3 +36,14 @@ One bot round gave 21,028 coins (with 7/7 fleecing) and 29 items.
 | A large ant | 14,712 to 16,456 | 0 | 0 | 0 | Ant mandibles |
 | A drow elf guard | 14,957 to 15,844 | 1,271 | 1,334 | 0 | A heavy black sword |
 | A large grey wolf | 15,601 | 0 | 0 | 0 | A wolf hide |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo durhalsantcaves`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Giant ant | 17k |  |  | a few, aggressive |
+| Drow guard | 17k |  |  | aggressive, carries good money |
+| Elite drow guard | 18k |  |  | aggressive, carries good money |
+| Drow | 17k-25k |  |  | aggressive, carries good money |

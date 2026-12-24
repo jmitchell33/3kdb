@@ -12,6 +12,7 @@
 - **Note:** A forgotten playground haunted by children's ghosts (go alagonshill, the gloomy forest pathway). Clearings ring a hill with a merry-go-round, a bench and a grandfather clock, and ghosts of a young girl wander them. East of the far clearing a faint path leads to an alcove under the hillside, where the skeleton of a young boy lies. Note titled 'Alagon's Hill (Devesine, Sun Jun 24 00:41:19 2007): Somewhere in the forest north of Wayhaven, a playground forgotten by almost everyone has slipped back into the world. Haunting music fills the woods around Alagon's Hill.
 - **Bot mobs:** The ghost of a young girl, The ghost of a young boy, A skeleton of a young boy
 - **Bots:** `alagonshill`
+- **More:** Hill in the forests of Wayhaven, an abandoned playground haunted by ghosts of children. There is a mystery about why they stay and where the sad music comes from. Safe for the smallest players, ghosts are not aggressive. Mobs 1k to 18k, 14 rooms. For low levels.
 
 [All areas](../areas.md)
 

@@ -15,5 +15,16 @@
 - **Warning:** while walking through, something here left every kept item unkept (bags, cooler, freezer, potions) with a forced drop all in the center of the city. The next bagging then put them all in the bags. Check `i` after a visit.
 - **Bot mobs:** Sung, Lee, Gangmember, Dog
 - **Bots:** `lostcity`
+- **More:** Looks tiny, but searching shows an underground city run by gangs. Very dangerous once underground.
 
 [All areas](../areas.md)
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo lostcity`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| gang member | 47k |  |  | Underground, hunts. |
+| deceased martial arts master | 54k |  |  |  |
+| Sung | 155k |  | belt of wisdom | Gang leader, very dangerous. |

@@ -4,6 +4,7 @@
 
 - **Creator:** Pistil
 - **Align:** Good - 1 (wyk - the hobbled old necromancer) Evil - 6 (huge zombie, large zombie, strong zombie, thin zombie, weak zombie, zombie (glowing))
+- **Rewards:** Drops seen: zombie brain from A strong Zombie
 - **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 31
 - **Getting there:** (to Wyk, inside Wayhaven) portal, 12e, 2n, 4w, 3n, e, d
@@ -11,6 +12,7 @@
 - **Note:** Wyk, the hobbled old necromancer in the small dwelling under Wayhaven, can't be hurt (touch dove rune ends the fight). He keeps you out of his room to the north, and a green light keeps you out of the Cult of the Veneratus Nex to the northeast. He gives you an ancient rune stone with buy stone. The temple is east of the ruined temple in Ravenloft, behind a large green statue: put stone in hand, then say patesco (the map's e exit there does both). The stone is used up each time, and say patesco inside the first room takes you back out. Zombies of all sizes wander the temple. The small stone door by the altar is locked and its key is not found yet.
 - **Bot mobs:** A Zombie, A thin Zombie, A weak Zombie, A large Zombie, A huge Zombie
 - **Bots:** `templeofthezombiegod`
+- **More:** Tied to the desert and zombies who worship the Unliving God. Talk to Wyk and listen to what he knows. Many of the areas ranked this high are deadly even to the most skilled players.
 
 [All areas](../areas.md)
 
@@ -27,3 +29,12 @@ One bot round gave 0 coins (with 7/7 fleecing) and 6 items.
 | A thin Zombie | 8,659 to 12,750 | 0 | 0 | 1 | zombie brain |
 | A weak Zombie | 5,016 | 0 | 0 | 0 | zombie brain |
 | zombie limb | 1,652 to 1,830 | 0 | 0 | 0 | zombie brain |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo templeofthezombiegod`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Zyrixitimih, The Zombie Priest | 75k |  |  | Priest of the Unliving God, deep in the bowels of his temple, surrounded by acolytes. Very strong in combat, companions are advised. Beware the power of the Veneratus Nex. |
+| Wyk |  | good |  | Hides back home, wants somebody to come and talk with him. |

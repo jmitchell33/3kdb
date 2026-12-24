@@ -7,6 +7,7 @@
 - **Getting there:** portal, 7w, 8s, e, charter tapan, 2e, se, 3s, se, 2s, climb cliff, cave, get coins
 - **Getting back:** out, w, out, d, sw, s, 2se, 4e, ne, e, 2ne, river, beach, climb onto raft, push off ...wait climb, 2n, nw, 3n, nw, 2w, board ferry ...wait w, 8n, 7e, portal
 - **Note:** the way in is unsolved. In the Tapan cliff cave, `get coins` (or gems) only calls a Dragon to guard its hoard, and killing it leaves you in the cave. The dragon probably carries you to its nest if it lives long enough. The Clifftop bird nest only holds a silver chain (`search nest`).
+- **More:** Two different areas share this name, one by Polanna and one by Kohl and Timescape. In Serinth. Much bigger than it looks. Outside the village are mobs of 2k to 14k. Further north is Cromm, the village of the Stone Giants, and past it cliffs and caves with dragons. Mostly good for low levels. There is another Dragon Isle by Polanna. Polanna has another area with the same name. Also seen there: Ogre, Savage warrior, Stone Giant, Large gator.
 
 [All areas](../areas.md)
 
@@ -52,3 +53,15 @@ One bot round gave 26,003 coins (with 7/7 fleecing) and 207 items.
 | Bron, the Blacksmith of Dragon Isle | 912 | 0 | 0 | 1 | A smith's hammer |
 | A fighter | 327 to 339 | 120 | 120 | 0 | Dagger, Leather armour |
 | A large gator | 184 to 192 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo dragonisle`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Ardis the Ranger of Dragon Isles | 56k |  | longsword of Ardis, Sextachromatic Dragon Armour | Dragon hunter. Hits fairly hard and takes a lot of damage. Wields the longsword that has his name, and carries the Sextachromatic Dragon Armour at reboot. |
+| Sxithia, the Mother of Black Dragons | 332,435 |  | scales | Mother of all black dragons. Has a very powerful blast and hits around. Her scales are prized. The class is an old number and may be wrong. |
+| baby, small and large dragons | 2k-10k |  |  | Near the cliffs and the caves in the north. |
+| big dragon | 50k-300k |  |  | Hidden, needs hard searching. |
+| biggest dragon | 924k |  |  | Very nasty, not aggressive. |

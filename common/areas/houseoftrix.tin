@@ -49,6 +49,25 @@
     #delay {ht_step} {..} {1};
 };
 
+#NOP -- .ht_kill: bot step after the trade. A rabbit that is still there is killed, and with none there the bot goes on after 5 seconds.;
+#alias {.ht_kill} {
+    .pause;
+    #class {ht_wait} {kill};
+    #class {ht_wait} {open};
+    #action {^You attack Rabbit.$} {
+        #delay {ht_wait} {.ht_done} {60};
+    } {2};
+    #action {^%* dealt the killing blow to Rabbit.$} {
+        .kb_line {%%1};
+        #class {ht_wait} {kill};
+        #undelay {ht_wait};
+        #delay {ht_step} {..} {3};
+    } {3};
+    #class {ht_wait} {close};
+    #delay {ht_wait} {.ht_done} {5};
+    kill @botKillTarget{rabbit};
+};
+
 #NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of a bowl the rabbit was never offered.;
 #alias {.ht_release} {
     #undelay {ht_wait};

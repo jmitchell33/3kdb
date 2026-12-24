@@ -3,14 +3,14 @@
 **Chaos**, mob class 39k to 1.7B
 
 - **Creator:** Frank
-- **Align:** Good - 30 (barney gumble (drunk), carl (lazy), carl (undead and lazy), dr. julius hibbert, dr. nick riviera, eddie the police officer, ...) Evil - 9 (burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #9a), cartoon roach, lionel hutz, attorney, mr. burns, patty bouvier, ...) Neutral - 9 (angry puppy, attack hound, burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), ...)
+- **Align:** Good - 56 (barney gumble (drunk), bart is playing 3k, bart is reading some comics, bart is sitting on the curb (bored), bea simmons, campy film director, ...) Evil - 19 (actor troy mcclure, bart is writing something clever on the blackboard, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, dolph the bully (wicked nasty), ...) Neutral - 9 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), large attack hound, pack of cute puppies, ...)
 - **Rewards:** Drops seen: A dirty dog collar from Santa's Little Helper, U238 from The Reactor Core, A Monkey's Claw from A Burns Laboratories Winged Monkey (experiment #14B), A transparent camisole and Dominatrix Gloves and Dominatrix Boots from A half-naked actress, A VERY Un-Ladylike Novel from Mrs. Krabbappel, Haggis from Groundskeeper Willie
 - **Rooms:** 126
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 4 enter screen
 - **Getting back:** n, enter, stairs, w, enter screen and you'll be dropped off somewhere random inside Chaos
 - **Bot mobs:** A BurnsTech(tm) Robotic Guard (95% loyal), A BurnsTech(tm) Deluxe Robotic Guard (100% loyal), A Burns Laboratories Winged Monkey (experiment #11D), A Burns Laboratories Winged Monkey (experiment #14B), A Burns Laboratories Winged Monkey (experiment #9A), A floating hand, The Ghost of Jebediah Springfield (arisen), A Gigantic Electric Bumblebee (buzzing), Radioactive Man (superhero), Fallout Boy, Waylon Smithers, Mr. Burns, The Reactor Core
-- **Bots:** `simpsons-plant`, `simpsons-plant-short`
+- **Bots:** `simpsons-plant`, `simpsons-plant-short`, `simpsons2`
 - **Note:** Reached through the Chaos TV on channel four (go simpsons2), the computer in Bart's bedroom leads back out to the TV. A second Springfield laid out like the first, with the same power plant blockers on the way to Mr. Burns' office and the reactor core, and the same locked bedroom in Burns Manor. The hidden stairway behind the Kwik-E-Mart freezer leads up to Apu's garden, where Paul McCartney sits.
 - **Bots:** `simpsons2`
 

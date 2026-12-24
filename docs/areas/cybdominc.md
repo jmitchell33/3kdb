@@ -11,6 +11,7 @@
 - **Note:** CybDom, short for Cybernetic Domination, is possibly the army base for cybernetic warriors. Looking through the documents within the area, you can find plans that "describe how a small army of well-armed cybernetic warriors could invade and take over the ruling of Atlanta.
 - **Bot mobs:** A cyberized guard, A Cybernetic Leader
 - **Bots:** `cybdominc`
+- **More:** Small compound with one guard and the leader inside.
 
 [All areas](../areas.md)
 
@@ -22,3 +23,12 @@ One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
 |---|---|---|---|---|---|
 | A Cybernetic Leader | 33,679 | 0 | 0 | 1 | Particle cannon |
 | A cyberized guard | 7,533 | 0 | 0 | 0 | Humming knife |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo cybdominc`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Guard | 7k |  |  | alone at the compound |
+| Leader of Cybdom | 30k |  |  | confused leader of the organisation for Cybernetic Domination |
