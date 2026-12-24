@@ -88,6 +88,8 @@
 #NOP -- all <areas> in a zone (a regex too) are areas whose rooms are all in the zone, whatever the room names.;
 #NOP -- nokill 1 in a zone stops the walk at a blocker instead of killing it, so you can check the room first.;
 #NOP -- bot_kill 1 next to it still kills the blocker when the walk is a bot on its way to its start room.;
+#NOP -- stop_at <vnums> in a zone does the same as nokill 1, but only for a walk that ends in one of those rooms.;
+#NOP -- So go ud3 stops at a mob in the way and waits for you, and go ud_freezer kills it and goes on. A bot start always goes on.;
 #NOP -- noline <names> in a zone are rooms that send no room line (the Megatech elevators), the walk takes the map's word there.;
 #NOP -- kill <word> in a zone (a regex too) kills a mob with that word in its name in each room you step into, before the next step.;
 #NOP -- A choice of words in kill needs its own pair of braces around it, like the drow maze has, or nothing matches.;
@@ -132,7 +134,7 @@
     {Razorin}{{area}{Serinth: The 2nd Dimension}{start}{28150}{names}{A huge tree|Tree in Razorin|Inside a large tree|Wood and rope bridge|Inside a tree \((?!s\))|Top of tree|Throne room \(s,n\)|Wooden [Pp]ath|Shallow swamp|Swamp(?! \((w,e|s,w|n)\))}{out}{0}}
     {Sopem}{{area}{Serinth: The 2nd Dimension}{start}{28275}{names}{Foul smelling room|Dark corridor|A throne room|Dark room|Crystal room|Pool room|Dungeon}{out}{1}}
     {Sopem 1.0}{{area}{Serinth}{start}{26527}{names}{Foul smelling room|Dark corridor|A throne room|Dark room \(n\)|Crystal room|Pool room|Dungeon|Corridor \((n,s,w|n,s|n,w,e)\)|A strange room \(s\)}{out}{1}}
-    {Drow Maze}{{area}{The Drow Kingdom of fe dar Shad|fe dar Shad}{start}{4852}{names}{Fields \(|Stone Shed|Dark Stairs|Darker Stairs|Dark Landing|Underdark}{all}{fe dar Shad}{out}{0}{kill}{{[Dd]row|[Tt]roll|[Hh]ound|[Gg]uard}}{kill_rooms}{Stone Shed|Underdark \(sw,d,e\)|Maze - Level [12] \(d,[nw]\)|Drow Palace - Guard Room}{gates}{4852;4953;4991;5159;37473}{beyond}{Neutral Dragon Realms|The Dragon Realms|The Abyss}}
+    {Drow Maze}{{area}{The Drow Kingdom of fe dar Shad|fe dar Shad}{start}{4852}{names}{Fields \(|Stone Shed|Dark Stairs|Darker Stairs|Dark Landing|Underdark}{all}{fe dar Shad}{out}{0}{kill}{{[Dd]row|[Tt]roll|[Hh]ound|[Gg]uard}}{kill_rooms}{Stone Shed|Underdark \(sw,d,e\)|Maze - Level [12] \(d,[nw]\)|Drow Palace - Guard Room}{stop_at}{4953;5017;5072;5135}{gates}{4852;4953;4991;5159;37473}{beyond}{Neutral Dragon Realms|The Dragon Realms|The Abyss}}
     {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad|Deep Mountain}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{all}{Deep Mountain}{out}{1}{gates}{4865;10377}{beyond}{Hell /|A Rastafan Area}}
     {Askar's Aviary}{{area}{Askar's Aviary}{start}{24467}{names}{}{out}{0}}
     {Hamilton Plant}{{area}{Hamilton Plant}{start}{3009}{names}{}{out}{1}}
@@ -196,6 +198,7 @@
 #alias {.swalk_stop} {
     #undelay {swalk};
     #undelay {swalk_refind};
+    #undelay {swalk_died};
     #var swalk[state] idle;
     #var swalk[hold] 0;
     #var swalk[botstart] {};
@@ -575,6 +578,12 @@
     #var swalk[bot] {@swalk_bot{}};
     #if {"$swalk[here_zone]" == "$swalk[zone]"} {
         #var swalk[state] walk;
+        #NOP -- Starting in a room where the blockers have to be dead: look first, or the first step would walk right past them.;
+        #if {"$swalk[here]" != "$swalk[target]" && "$swalk_zone[$swalk[zone]][kill_rooms]" != "" && @swalk_kill_here{}} {
+            #var room[updated] 0;
+            #var swalk[stepping] 1;
+            glance;
+        };
     } {
         #var swalk[state] to_start;
         #NOP -- Not a plain map run, since the only way to some start rooms crosses an avoid room (map_pass_avoid).;
@@ -638,7 +647,7 @@
         #return;
     };
     #if {$swalk[blocked]} {
-        #if {"$swalk_zone[$swalk[zone]][nokill]" == "1" && ("$swalk[botstart]" == "" || "$swalk_zone[$swalk[zone]][bot_kill]" != "1")} {
+        #if {@swalk_stops{}} {
             .swalk_abort {$swalk[blocker] blocks the way. Kill it and go again};
             #return;
         };
@@ -656,7 +665,9 @@
     };
     #if {$swalk[arrived]} {
         #var swalk[arrived] 0;
-        #if {"$swalk_zone[$swalk[zone]][kill]" != "" && @swalk_kill_here{}} {
+        #map get roomvnum swalk[vnum];
+        #NOP -- A walk that stops at blockers has nothing left to do in its last room, so the mob there is left alone.;
+        #if {"$swalk_zone[$swalk[zone]][kill]" != "" && @swalk_kill_here{} && ("$swalk[vnum]" != "$swalk[target]" || !@swalk_stops{})} {
             #foreach {*room[mobs][]} {swk_i} {
                 #regex {$room[mobs][$swk_i][name]} {$swalk_zone[$swalk[zone]][kill]} {
                     #var swalk[blocked] 1;
@@ -664,7 +675,11 @@
                 };
             };
             #if {$swalk[blocked]} {
-                .swalk_kill_blocker;
+                #if {@swalk_stops{}} {
+                    .swalk_abort {$swalk[blocker] blocks the way. Kill it and go again};
+                } {
+                    .swalk_kill_blocker;
+                };
                 #return;
             };
         };
@@ -768,6 +783,22 @@
     };
 };
 
+#NOP -- @swalk_stops{}: 1 when this walk stops at a blocker for you to kill (nokill and stop_at in the zone).;
+#function {swalk_stops} {
+    #var sws_stop 0;
+    #if {"$swalk_zone[$swalk[zone]][nokill]" == "1" && ("$swalk[botstart]" == "" || "$swalk_zone[$swalk[zone]][bot_kill]" != "1")} {
+        #var sws_stop 1;
+    };
+    #if {"$swalk[botstart]" == ""} {
+        #foreach {$swalk_zone[$swalk[zone]][stop_at]} {sws_room} {
+            #if {"$sws_room" == "$swalk[target]"} {
+                #var sws_stop 1;
+            };
+        };
+    };
+    #var result $sws_stop;
+};
+
 #NOP -- @swalk_kill_here{}: 1 when the zone's kill mobs have to die in this room.;
 #NOP -- That is every room of the zone, or only its kill_rooms when it has them;
 #function {swalk_kill_here} {
@@ -816,7 +847,7 @@
     };
 };
 
-#NOP -- 3 seconds out of combat before going on, which also covers the fight not having started yet;
+#NOP -- 3 seconds out of combat before going on, which also covers the fight not having started yet. A kill ends the wait sooner (.swalk_mob_died);
 #alias {.swalk_fight} {
     #if {"$incombat" == "1" || @swalk_new_round{}} {
         #var swalk[calm] 0;
@@ -825,15 +856,34 @@
         #math swalk[calm] {$swalk[calm] + 1};
     };
     #if {$swalk[calm] >= 15} {
-        #var swalk[state] walk;
-        #var swalk[settle] 0;
-        #if {"$swalk_zone[$swalk[zone]][kill_rooms]" != "" && @swalk_kill_here{}} {
-            #NOP -- Look again, so the next step only comes once every blocker in the room is dead.;
-            #var room[updated] 0;
-            #var swalk[step_wait] 0;
-            #var swalk[stepping] 1;
-            glance;
-        };
+        .swalk_fight_over;
+    };
+};
+
+#NOP -- .swalk_fight_over: the walk goes on after a fight. It looks again first in a room where every blocker has to be dead.;
+#alias {.swalk_fight_over} {
+    #undelay {swalk_died};
+    #var swalk[state] walk;
+    #var swalk[settle] 0;
+    #if {"$swalk_zone[$swalk[zone]][kill_rooms]" != "" && @swalk_kill_here{}} {
+        #var room[updated] 0;
+        #var swalk[step_wait] 0;
+        #var swalk[stepping] 1;
+        glance;
+    };
+};
+
+#NOP -- .swalk_mob_died: runs after every kill (common/corpsetrig.tin). The client counts as in combat for a few seconds after a kill,;
+#NOP -- so waiting for that to end looked like the walk was stuck. Now it goes on as soon as the corpse is looted.;
+#NOP -- Another blocker in the room is found by the new look or by its block line, and killed next.;
+#NOP -- A zone with wait 1 still waits until the room is quiet.;
+#alias {.swalk_mob_died} {
+    #if {"$swalk[state]" == "fight" && "$swalk[wait]" != "1"} {
+        #delay {swalk_died} {
+            #if {"$swalk[state]" == "fight"} {
+                .swalk_fight_over;
+            };
+        } {0.7};
     };
 };
 
