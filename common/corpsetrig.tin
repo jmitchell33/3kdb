@@ -173,11 +173,27 @@
     #NOP -- Using last round + 1 tends to be more accurate than mip[round] since it captures blicks and;
     #NOP -- instances that the mip data comes through with an update upon death to set the round to 0;
     #math deathReport[mob_rounds_to_kill] {$mip[last_round] + 1}; 
-    #NOP -- Rounds from before the mob broke off the fight and came back (.roundCarry, modules/mip/stats.tin);
-    #if {"$deathReport[mob_killed]" != "" && "$round_carry[name]" != ""} {
-        #regex {$round_carry[name]} {^$deathReport[mob_killed]} {
-            #math deathReport[mob_rounds_to_kill] {$deathReport[mob_rounds_to_kill] + $round_carry[base]};
-            .roundCarryDied;
+    #NOP -- The fight's own count is better when there is one, it has the rounds from before the mob broke off and came back;
+    #NOP -- (.roundCarry, modules/mip/stats.tin). When the next mob's name is up already, the dead mob's count is in round_carry_keep.;
+    #if {"$deathReport[mob_killed]" != ""} {
+        #var tmpRoundsFound 0;
+        #if {"$round_carry[name]" != "" && $round_carry[peak] > 0} {
+            #regex {$round_carry[name]} {^$deathReport[mob_killed]{| \(.*}$} {
+                #var tmpRoundsFound 1;
+                #math deathReport[mob_rounds_to_kill] {$round_carry[base] + $round_carry[peak] - $round_carry[start]};
+                .roundCarryDied;
+            };
+        };
+        #if {!$tmpRoundsFound} {
+            #foreach {*round_carry_keep[]} {tmpRoundsName} {
+                #regex {$tmpRoundsName} {^$deathReport[mob_killed]{| \(.*}$} {
+                    #var deathReport[mob_rounds_to_kill] {$round_carry_keep[$tmpRoundsName]};
+                    #unvar round_carry_keep[$tmpRoundsName];
+                };
+            };
+        };
+        #if {$deathReport[mob_rounds_to_kill] < 1} {
+            #var deathReport[mob_rounds_to_kill] 1;
         };
     };
     #var deathReport[damage_dealt] 0;
