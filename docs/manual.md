@@ -1077,7 +1077,7 @@ Each guild has its own commands, such as attacks, buffs and trackers. To see you
 dblib bard
 ```
 
-Guilds with health bars are set up by `setup_3kdb_hpbar`. Some guilds also have `maint`, which keeps chosen defenses up. Use `maint-help` to find out more.
+Guilds with health bars are set up by `setup_3kdb_hpbar`. Some guilds also have `maint`, which keeps chosen defenses up. Use `maint-help` to find out more. For mages, maint comes back on by itself after a linkdeath. After a reboot it stays off and says so, because your spells and contingencies are gone. Type `maint` then and it sets them up again, greater or normal, whichever you have.
 
 **Changing guild:** swap in the game as normal, and 3kdb follows:
 
