@@ -694,12 +694,31 @@
 #NOP -- round_carry adds the earlier rounds so mip[total_round] counts the whole fight.;
 #NOP -- A fight left for another mob is kept in round_carry_keep (the last 5), so its rounds come back with it after fights on the way.;
 #NOP -- A mob's death ends its count (.processDeathReport in common/corpsetrig.tin).;
+#NOP -- The game still sends the dead mob's last round after that. round_carry_dead holds its name, so those are left out;
+#NOP -- until the number drops or moves on, which means the next mob of that name. Without it that mob would start at the dead one's rounds.;
 #if {&{round_carry_keep} == 0} {
     #var round_carry_keep {};
+};
+#if {&{round_carry_dead} == 0} {
+    #var round_carry_dead {};
+};
+#alias {.roundCarryDied} {
+    #var round_carry_dead {{name}{$round_carry[name]}{round}{$round_carry[peak]}{seen}{0}};
+    #var round_carry {};
+    #unvar mip[total_round];
 };
 #alias {.roundCarry} {
     #if {$mip[round] < 1} {
         #return;
+    };
+    #if {"$round_carry_dead[name]" != ""} {
+        #if {"$enemy[name]" == "$round_carry_dead[name]" && $mip[round] >= $round_carry_dead[round]} {
+            #if {$round_carry_dead[seen] == 0 || $mip[round] == $round_carry_dead[seen]} {
+                #var round_carry_dead[seen] $mip[round];
+                #return;
+            };
+        };
+        #var round_carry_dead {};
     };
     #if {"$enemy[name]" != "$round_carry[name]"} {
         #if {"$round_carry[name]" != ""} {

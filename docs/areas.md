@@ -146,7 +146,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [Lost Ship](areas/lostship.md) | 3k to 70k |  |  |  |
 | [Lostar's Bedroom](areas/lostarsbedroom.md) |  |  |  |  |
 | [Magic The Gathering](areas/magicthegathering.md) | 100k to 679k | Good - 14 (elf of deep shadow, faerie with beautiful butterfly wings, flying man, hand of justice, llanowar elf, mahamoti djinn, ...) Evil - 3 (bog imp, lost soul, nightmare) Neutral - 3 (craw wurm, roc of kher ridge, thicket basilisk) |  | mtg, magicthegathering |
-| [Mahjongg](areas/mahjongg.md) | 30k to 208M | Slightly Good | yes | mahjong, mahjong-easy |
+| [Mahjongg](areas/mahjongg.md) | 30k to 264M | Slightly Good | yes | mahjong, mahjong-easy |
 | [Mcdonald's](areas/mcdonalds.md) | 373 to 4k |  |  |  |
 | [Mentos](areas/mentos.md) | 405 to 33k | Good - 4 (sassy young lady, teenager, usher, waiter) Evil - 1 (businessman) Neutral - 3 (bride (blushing), man poorly disguised as a waiter, woman) |  |  |
 | [Midgard and Valhalla](areas/midgardandvalhalla.md) | 3k to 814k |  |  |  |
@@ -219,7 +219,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`
 | [The Magic Fungus](areas/magicfungus.md) | 3k to 9k | Good - 3 (fungusect, krotok the guardian insect captain, queen verloc) |  | magicfungus |
 | [The Outhouse](areas/outhouse.md) | 1k to 7k | Good - 2 (al bundy, brown turd) |  |  |
 | [The Para-Elemental Plane of Soy](areas/paraelementalplaneofsoy.md) | 446 to 57k | Evil |  | soyplane |
-| [The Princess Bride](areas/princessbride.md) | 19k to 714k | Ranges from Good - unknown |  |  |
+| [The Princess Bride](areas/princessbride.md) | 19k to 714k | Ranges from Good - unknown |  | princessbride |
 | [The Sausage Dimensions](areas/sausagedimensions.md) | 116 to 16k |  |  |  |
 | [The Secret of Nimh](areas/secretofnimh.md) | 8k to 213k |  |  |  |
 | [The Simpsons](areas/simpsons.md) | 175 to 470k | Good - 54 (barney gumble (drunk), bart is reading some comics, bea simmons, campy film director, carl (lazy), carl (undead and lazy), ...) Evil - 20 (actor troy mcclure, bart simpson, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #14b), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, ...) Neutral - 7 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), pack of cute puppies, police chief wiggum, ...) |  | simpsons |
@@ -379,7 +379,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Guiles Forest](areas/guilesforest.md) | 33k to 44k | Evil - 2 (huge orcish guard, ugly orcish guard) |  | guilesforest |
 | [Guiles Mansion](areas/guilesmansion.md) | 32k to 376k |  |  |  |
 | [Hacketoff's Bridge](areas/hacketoffsbridge.md) | 184 to 192 |  |  |  |
-| [Hall of Kings](areas/hallofkings.md) | 51k to 230k |  |  |  |
+| [Hall of Kings](areas/hallofkings.md) | 51k to 230k | Good - 1 (zaldaen, guardian of the obsidian shield) |  |  |
 | [Harfain](areas/harfain.md) | 34 to 76k |  |  | harfain |
 | [Harpy Forest](areas/harpyforest.md) | 373 to 2M | Good - 1 (wandering adventurer) Evil - 9 (baby harpy, demon harpy, furious harpy, harpy guard, harpy warrior, large harpy, ...) Neutral - 1 (small harpy) |  | harpyforest |
 | [Haunted Manor](areas/hauntedmanor.md) | 7k to 71k |  |  |  |
@@ -399,7 +399,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Island of Tapan](areas/islandoftapan.md) | 6k to 462k | Good - 4 (iguana lizard, leader of the tapan natives, temple guard, toucan bird) Evil - 5 (anaconda snake, boa constrictor, caiman crocodile, snake demon, tarantula) Neutral - 3 (basilisk lizard, mosquito, spider monkey) |  | islandoftapan |
 | [Isle of Ao](areas/isleofao.md) | 29k to 181k | Evil - 11 (aasgeier, faelst, gesundheit, krug, mollig, phester, ...) |  | isleofao |
 | [Isle of Bones](areas/isleofbones.md) | 3k to 16k | Neutral - 4 (crab, seagull chick, skeletal guard, skeletal sailor) |  | isleofbones |
-| [Isle of Equinity](areas/isleofequinity.md) | 846 to 64k |  |  |  |
+| [Isle of Equinity](areas/isleofequinity.md) | 846 to 64k | Good - 9 (black mustang, brown haflinger, golden palomino, gray andalusian, light dun, red deer, ...) Evil - 2 (maugwolf, tyberius, dark knight of the iron lance) |  | isleofequinity |
 | [Isle of Kimlark](areas/isleofkimlark.md) | 156 to 427k* |  |  |  |
 | [Isle of Vilanthia](areas/isleofvilanthia.md) | 92 to 44k | Neutral - 5 (large brown bear, large crab, small firenewt, tree viper, vilanthia, the witch) |  | isleofvilanthia |
 | [Jaffa's Lair](areas/jaffaslair.md) | 11k to 28k | Evil - 1 (devolgue demon) Neutral - 1 (arch mage jaffa) |  | jaffa |
@@ -532,7 +532,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Great Swamp](areas/greatswamp.md) |  |  |  |  |
 | [The Green Lion](areas/greenlion.md) |  |  |  |  |
 | [The Holy Shrine of Tarmatin](areas/holyshrineoftarmatin.md) | 40k to  |  |  |  |
-| [The Kayos Wars](areas/kayoswars.md) | 38 to 41.6M | Neutral (with the boss being evil) | yes | kayos |
+| [The Kayos Wars](areas/kayoswars.md) | 38 to 66.2M | Neutral (with the boss being evil) | yes | kayos |
 | [The Library of Elandra](areas/libraryofelandra.md) | 7k to 9k | Good - 5 (young instructor is here, studying business, young scholar is here, researching botany, young scholar is here, studying psychology, young scholar is here, studying zoology, young student is here, researching agriculture) |  | libraryofelandra |
 | [The Lost Village of Willothorn](areas/lostvillageofwillothorn.md) |  | Good - 6 (farmer working his field, little boy playing happily, willothorn citizen tending her garden, willothorn elder staring at you, willothorn farmer, willothorn guard eyeing you closely) |  | willothorn |
 | [The Mews](areas/mews.md) | 4k to 389k | Neutral - 1 (mugger) |  |  |
@@ -547,7 +547,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Tomb of Almoni Ploni](areas/tombofalmoniploni.md) | 2.9k to 42k |  |  |  |
 | [Tomb of King Alaren](areas/tombofkingalaren.md) | 55k to 1.6M | Evil - 3 (alaren, last king of the arovians, captain of the arovian honor guard, mircarla, high priestess to king alaren) Neutral - 5 (harakir, champion of king alaren, hulking bone golem, mircarla, sumaren, vizier to king alaren, twilight guardian) |  | tombofkingalaren |
 | [Tomb of Rutha-Al](areas/tombofruthaal.md) | 8k to 438k | Good Neutral Evil |  | tombofruthaal |
-| [Tookwich](areas/tookwich.md) | 8k to 46k |  |  |  |
+| [Tookwich](areas/tookwich.md) | 8k to 46k | Good - 17 (dangee leafwind, delbo brookenbill, doogle fyremik, glasla gondolot, happilot wishwell, janbee leafwind, ...) |  | tookwich |
 | [Tor](areas/tor.md) | 38k to 41k |  |  |  |
 | [Tower of Fire](areas/toweroffire.md) | 69k to 69k |  |  |  |
 | [Tower of Frost](areas/toweroffrost.md) | 46k to 46k | 1 Good |  | toweroffrost |
@@ -582,7 +582,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Witch Coven](areas/witchcoven.md) | 57k to 59k | Neutral - 1 (coven muintire glastine) |  | witchcoven |
 | [Woodsman's Hut](areas/woodsmanshut.md) | 45 to 8k | Good - 1 (woodsman) Neutral - 3 (gray jay, red-breasted robin, squirrel) |  | woodsmanshut |
 | [Worm's Talon Airship Docks](areas/wormstalonairshipdocks.md) |  |  |  |  |
-| [Xaxis](areas/xaxis.md) | 8k to 222k |  |  | xaxis |
+| [Xaxis](areas/xaxis.md) | 8k to 222k | Good - 4 (fruit merchant, knight errant, silk merchant, snake charmer) Evil - 7 (apprentice mage, learned sorceress, sand golem, steel golem, stone golem, tristar auruetian, supreme archmage of the golden tower, ...) Neutral - 2 (citizen of xaxis, street urchin) |  | xaxis |
 | [Zalasta's Tower](areas/zalastastower.md) | 167 to 27k | 5 : Good 1 : Honorable |  |  |
 | [Zelligar's Castle](areas/zelligarscastle.md) | 38 to 50M | Golems - Neutral Zelligar - Unknown | yes | zelligars, zelligars-golems, zelligars-headband |
 | [Zith-el](areas/zithel.md) | 5k to 63k | Evil - 4 (the elven guards, Rahshaiya, Koh, the succubus in Cell 2), neutral - 2 (ghost-like servant hovers here, huge white canvas sheet) |  | zithel |
@@ -595,7 +595,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [A Quiet Swamp](areas/quietswamp.md) | 24k to 27k | Good - 1 (pathetic swampman) |  |  |
 | [A Refugee House](areas/refugeehouse.md) | 75 to 305 |  |  |  |
 | [Abandoned Building](areas/abandonedbuilding.md) | 71 to 16k | 2 : Evil 2 : Good, neutral - 1 (large carnivorous fish) |  | abandonedbuilding |
-| [Aegis Global](areas/aegisglobal.md) | 30k to 129M | Neutral / 181 mobs counted | yes | aegis, aegis-14, aegis-15, aegis-5-7, aegis-7, troopers, aegis-all |
+| [Aegis Global](areas/aegisglobal.md) | 30k to 196M | Neutral / 181 mobs counted | yes | aegis, aegis-14, aegis-15, aegis-5-7, aegis-7, troopers, aegis-all |
 | [Air Force Base](areas/airforcebase.md) | 1k to 30k | Evil - 5 (lanky talon gang member, leader of the talons, lean member of the talons, snarling guard dog, talon gang chick) Neutral - 1 (agitated snake) |  | airforcebase |
 | [Airport Arcade](areas/airportarcade.md) |  |  |  |  |
 | [Alien Ship](areas/alienship.md) | 92 to 69k | 16 : Neutral 1 : Good, evil - 1 (ragnok aspian) |  | alienship |
@@ -634,7 +634,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Duke Nukem](areas/dukenukem.md) | 11k to 48k | Evil - 1 (large assault pig) |  | dukenukem |
 | [Dune](areas/dune.md) | 92 to 39k* | Good - 3 (guard of house atreides, prisoner, small boy) Evil - 5 (doctor tlexin, kitchen worker, piter devries, servant, wild zontar) Neutral - 2 (hermit crab, seagull) |  | dune |
 | [Dunebuggy](areas/dunebuggy.md) |  |  |  |  |
-| [EMA Complex](areas/emacomplex.md) | 3k to 17k |  |  |  |
+| [EMA Complex](areas/emacomplex.md) | 3k to 17k | Good - 1 (ema driver) Neutral - 10 (ema admin, ema agent, ema director, ema engineer, ema garage foreman, ema guard, ...) |  | emacomplex |
 | [Environmentalist Camp](areas/environmentalistcamp.md) | 6k to 24k | Good - 3 (hardened survivalist, militant environmentalist, misha the gunsmith) Evil - 3 (crazed environmentalist, desmond trent, trent's personal guard) |  | environmentalistcamp |
 | [European Robotics - Survey, Design and Development Office](areas/europeanroboticssurveydesignanddevelopmentoffice.md) | 1k to 12k | Neutral - 5 (architect, hard at work, dapper-looking man, pleasant looking secretary, tall, bulky man, wiry man with a moustache) |  | robotics |
 | [Exobiology Laboratory](areas/exobiologylaboratory.md) | 305 to 8k |  |  |  |
@@ -665,8 +665,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Last Chance Truck Stop](areas/lastchancetruckstop.md) | 15k to 60k | 3 : Evil 1 : Neutral 1 : Good |  | lastchancetruckstop |
 | [Lost City](areas/lostcity.md) | 8k to 156k | 4 - Good 10 - Neutral 13 - Evil |  | lostcity |
 | [Luddite Commune](areas/ludditecommune.md) | 19k to 26k |  |  |  |
-| [Mantis Swamp 2.0](areas/mantisswamp20.md) | 47k to 62k |  |  | mantis2 |
-| [Mantis Swamp](areas/mantisswamp.md) | 47k to 62k |  |  |  |
+| [Mantis Swamp 2.0](areas/mantisswamp20.md) | 10M to 13M | Neutral - 3 (flying praying mantis (interdimensional), giant praying mantis (interdimensional), huge praying mantis (interdimensional)) |  | mantis2 |
+| [Mantis Swamp](areas/mantisswamp.md) | 47k to 62k | Neutral - 2 (flying praying mantis, huge praying mantis) |  | mantisswamp |
 | [Mantle Corps](areas/mantlecorps.md) | 14k to 37k | Evil - 13 (deadly 3-6 mafia gang member, deadly aryan knucklehood gang member, deadly los vatos gang member, huge 3-6 mafia gang member, huge aryan knucklehood gang member, huge golden dragons gang member, ...) |  | mantlecorps |
 | [Mars](areas/mars.md) | 8k to 57k | Good - 10 (agitated looking colonist, awed tourist, bubbly hotel clerk, burly looking colonist, cytel miner, old man minding his store, ...) Evil - 4 (dr. gnolwrite, the cytel bioengineer, smiling customs agent, steroid pumped goon, tired looking man) Neutral - 13 (alluring dark haired woman, burly barkeep, cytel minebot, cytel mining guard, drunkard, lorna greever, owner of purgatory, ...) |  | mars |
 | [mega-tokyo-bike-shop](areas/megatokyobikeshop.md) | 25k to 30k |  |  |  |

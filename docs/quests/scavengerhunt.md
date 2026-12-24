@@ -49,7 +49,7 @@ Known Items: will be updated more as item locations have been verified.
 
 Item \| Location
 
-**Not found yet:** A black cube (pulsing), Bouquet of flowers, Broken compass, Delta Clip, Der'Thalasian armbands, Dragontooth pipe, A dusty bottle of vintage wine, Edible Panties, A fang, A giant pearl, A golden egg, A large black dragon tooth, A large glowing pearl, A meat pie, Mole Fur, A mug of ale, A 'Personal' Massager, A Red Brick, Rusted platemail, A rutabaga, A Shiny Pearl, Silver Dishware, Spider Mandibles, A thin shiny staff, Wolf pelt
+**Not found yet:** A black cube (pulsing), Bouquet of flowers, Broken compass, Der'Thalasian armbands, Dragontooth pipe, A dusty bottle of vintage wine, Edible Panties, A fang, A giant pearl, A golden egg, A large black dragon tooth, A large glowing pearl, A meat pie, Mole Fur, A mug of ale, A 'Personal' Massager, A Red Brick, Rusted platemail, A rutabaga, A Shiny Pearl, Silver Dishware, Spider Mandibles, A thin shiny staff, Wolf pelt
 
 ## Scavenger Hunt
 
@@ -68,6 +68,7 @@ Item \| Location
 - [A Crap (Chaos, The Outhouse)](scavengerhunt/crap.md)
 - [A dead moth (Fantasy, Everlynd Park Maze)](scavengerhunt/deadmoth.md)
 - [A deer's musk glands (Fantasy, Menhirs)](scavengerhunt/deermuskglands.md)
+- [Delta Clip (Science, EMA Complex)](scavengerhunt/deltaclip.md)
 - [A Fused Cyber Saber (Pinnacle, Pinnacle Sewers)](scavengerhunt/fusedcybersaber.md)
 - [Glowing Apple (Chaos, Ladder)](scavengerhunt/glowingapple.md)
 - [A goblyn spear (Fantasy, Ravenloft)](scavengerhunt/goblinspear.md)

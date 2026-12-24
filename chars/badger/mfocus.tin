@@ -12,8 +12,8 @@
 #NOP -- mfstat and mfset (focus and the mflearn switch) are their own variables in class badger_mfocus_data,;
 #NOP -- saved to mfocus_data.tin in this folder, never inside my. A very large variable crashes tt++ when;
 #NOP -- it is copied, and vars.tin copies all of my. mfstat[<mob>][last] is the day that mob was last;
-#NOP -- fought. Past mfl[max_mobs] mobs, the ones not fought for the longest are dropped (fewest rounds;
-#NOP -- first within a day) until mfl[keep_mobs] are left, so new mobs always have room to build up rounds.;
+#NOP -- fought. Past mfl[max_mobs] mobs, the ones with too few rounds to use are dropped first, the longest;
+#NOP -- not fought before the others, until mfl[keep_mobs] are left. See _mfl_prune_stage.;
 
 #NOP -- rounds needed under a focus before its rate for a mob is trusted;
 #var mfl[min_rounds] 20;
@@ -31,12 +31,42 @@
 #var mfl[down] 0;
 #var mfl[bailed] 0;
 #NOP -- most mobs kept in mfstat, and seconds between saves of mfocus_data.tin;
-#var mfl[max_mobs] 400;
-#var mfl[keep_mobs] 350;
+#var mfl[max_mobs] 600;
+#var mfl[keep_mobs] 550;
 #var mfl[save_secs] 120;
+
+#NOP -- Every mob that leaves mfstat gets a permanent record of its own, mfkeep_ and its name in plain letters;
+#NOP -- and digits, saved in mfocus_keep.tin in this folder, so nothing learned is ever lost. One small variable;
+#NOP -- per mob never gets near the size where tt++ crashes, however many there are. A mob comes back into;
+#NOP -- mfstat by itself when it is fought or on a bot's list, and its record stays as a second copy.;
+#alias {_mfl_key}
+{
+    #format {mfl_key} {%l} {%1};
+    #replace {mfl_key} {{[^a-z0-9]}} {};
+};
+
+#alias {_mfl_keep}
+{
+    _mfl_key {%1};
+    #class {badger_mfocus_keep} {assign} {#var {mfkeep_$mfl_key} {$mfstat[%1]}};
+    #var mfl_keep_new 1;
+};
+
+#alias {_mfl_recall}
+{
+    #if {!&{mfstat[%1]}}
+    {
+        _mfl_key {%1};
+        #if {&{mfkeep_$mfl_key}}
+        {
+            #var {mfstat[%1]} {${mfkeep_$mfl_key}};
+        };
+    };
+};
 
 #alias {_mfl_add}
 {
+    _mfl_recall {%1};
     #if {&{mfstat[%1][%2][%3]}}
     {
         #math {mfstat[%1][%2][%3]} {$mfstat[%1][%2][%3] + %4};
@@ -204,6 +234,7 @@
     #foreach {$botmobs[%*]} {mfl_item}
     {
         #format {mfl_mob} {%l} {$mfl_item[long]};
+        _mfl_recall {$mfl_mob};
         #var mfl_weight 0;
         #foreach {blunt;edged;none} {mfl_f}
         {
@@ -366,7 +397,24 @@
     {
         #return;
     };
-    #while {&mfstat[] > $mfl[keep_mobs]}
+    #foreach {weak;all} {mfl_stage}
+    {
+        _mfl_prune_stage {$mfl_stage};
+    };
+};
+
+#NOP -- Drops mobs, the ones not fought for the longest first and the fewest rounds first within a day, until;
+#NOP -- mfl[keep_mobs] are left. Stage weak only takes mobs under mfl[min_rounds] rounds, which the picker;
+#NOP -- can't use yet. Each one is put in its permanent record first, see _mfl_keep.;
+#alias {_mfl_prune_stage}
+{
+    #var mfl_limit 1000000000;
+    #if {"%1" == "weak"}
+    {
+        #math {mfl_limit} {$mfl[min_rounds] - 1};
+    };
+    #var mfl_more 1;
+    #while {$mfl_more && &mfstat[] > $mfl[keep_mobs]}
     {
         #var mfl_oldest -1;
         #foreach {*mfstat[]} {mfl_pmob}
@@ -378,11 +426,19 @@
             };
             #if {$mfl_oldest < 0 || $mfl_plast < $mfl_oldest}
             {
-                #var mfl_oldest $mfl_plast;
+                _mfl_total {$mfl_pmob};
+                #if {$mfl_total <= $mfl_limit}
+                {
+                    #var mfl_oldest $mfl_plast;
+                };
             };
         };
+        #if {$mfl_oldest < 0}
+        {
+            #var mfl_more 0;
+        };
         #var mfl_cut 1;
-        #var mfl_left 1;
+        #var mfl_left $mfl_more;
         #while {$mfl_left && &mfstat[] > $mfl[keep_mobs]}
         {
             #var mfl_left 0;
@@ -396,11 +452,12 @@
                 #if {$mfl_plast == $mfl_oldest && &mfstat[] > $mfl[keep_mobs]}
                 {
                     _mfl_total {$mfl_pmob};
-                    #if {$mfl_total <= $mfl_cut}
+                    #if {$mfl_total <= $mfl_cut && $mfl_total <= $mfl_limit}
                     {
+                        _mfl_keep {$mfl_pmob};
                         #unvar {mfstat[$mfl_pmob]};
                     };
-                    #else
+                    #elseif {$mfl_total <= $mfl_limit}
                     {
                         #var mfl_left 1;
                     };
@@ -420,6 +477,12 @@
 {
     _mfl_prune;
     #class {badger_mfocus_data} {write} {chars/$user/mfocus_data.tin};
+    #if {"$mfl_keep_new" == "1"}
+    {
+        #var mfl_keep_new 0;
+        #class {badger_mfocus_keep} {write} {chars/$user/mfocus_keep.tmp};
+        #system {mv chars/$user/mfocus_keep.tmp chars/$user/mfocus_keep.tin};
+    };
     #var mfl_dir {chars/$user/mfocus_stats};
     #system {rm -rf $mfl_dir.tmp && mkdir -p $mfl_dir.tmp};
     #var mfl_part 0;
@@ -538,6 +601,11 @@
 };
 #if {!&{mfstat}}
 {
+    #script {mfl_file} {test -f chars/$user/mfocus_keep.tin && echo 1 || echo 0};
+    #if {"$mfl_file[1]" == "1"}
+    {
+        #read chars/$user/mfocus_keep.tin;
+    };
     #var mfstat {};
     _mfl_load;
 };

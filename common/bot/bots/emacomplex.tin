@@ -1,0 +1,41 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {EMA Complex};
+#var check_room 0;
+
+#var bot_message_1 '----  EMA COMPLEX STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends in the lobby (1467).;
+#NOP -- The basement, the stairs and the garage are behind doors that need the small passcard from the file cabinet.;
+#NOP -- It is kept until the bot is done, so the corpse actions don't bag it. Then it is let go to be bagged like loot.;
+#NOP -- The guard in the basement and the admins upstairs block the way on until they are dead.;
+#var {bot[path]} {e;{search bottom drawer;keep passcard;#var ema_card 1;w};w;s;d;e;e;{#3 {search east lockers};get all;n};w;w;{search case;e};s;s;w;e;e;s;w;w;e;n;n;w;u;n;e;s;s;u;n;n;w;{search sofa;e};s;s;w;e;e;n;e;w;s;s;w;w;s;n;e;e;n;w;d;n;n;e;e;s;s;s;e;s;s;e;w;w;n;w;w;s;e;e;n;n;n;out;n;w;w};
+
+#NOP -- A bot stopped on the way lets the passcard go as well.;
+#alias {.ema_release} {
+    #if {"$ema_card" == "1"} {
+        unkeep passcard;
+    };
+    #var ema_card 0;
+};
+#var bot_release {.ema_release};
+
+#list botmobs clear;
+#list botmobs add {{{long} {EMA Worker} {target} {worker}}};
+#list botmobs add {{{long} {EMA Guard} {target} {guard}}};
+#list botmobs add {{{long} {EMA Engineer} {target} {engineer}}};
+#list botmobs add {{{long} {EMA Scientist} {target} {scientist}}};
+#list botmobs add {{{long} {EMA Research Assistant} {target} {assistant}}};
+#list botmobs add {{{long} {EMA Admin} {target} {admin}}};
+#list botmobs add {{{long} {EMA Agent} {target} {agent}}};
+#list botmobs add {{{long} {EMA Director} {target} {director}}};
+#list botmobs add {{{long} {EMA Mechanic} {target} {mechanic}}};
+#list botmobs add {{{long} {EMA Driver} {target} {driver}}};
+#list botmobs add {{{long} {EMA Garage Foreman} {target} {foreman}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

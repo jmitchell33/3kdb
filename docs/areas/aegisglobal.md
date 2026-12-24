@@ -1,6 +1,6 @@
 # Aegis Global
 
-**Science**, mob class 30k to 129M
+**Science**, mob class 30k to 196M
 
 - **Creator:** Kikipopo
 - **Align:** Neutral / 181 mobs counted

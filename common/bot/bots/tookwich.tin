@@ -1,0 +1,96 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Tookwich};
+#var check_room 0;
+
+#var bot_message_1 '----  TOOKWICH STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends at the town limits (30324).;
+#NOP -- The books in two houses each hide a tattered page. With both, chant secret in the Took House gives the Black Skeleton Key.;
+#NOP -- It opens the treasury under the mayor's office. The way out of there is up through the thieves' hole into the forest.;
+#NOP -- The pub is left out: Doogle can't be fought, his bouncers throw you out on the street.;
+#var {bot[path]} {se;e;w;s;e;.tw_do {search books};w;w;e;s;s;sw;ne;se;pull latch;out;nw;n;w;s;n;w;n;.tw_do {search books};s;s;s;n;w;w;e;s;n;nw;.tw_chant;se;e;n;w;n;.tw_vault;nw;w;.tw_do {snatch spinel};u;e;n;path};
+
+#var tw_pages 0;
+#var tw_key 0;
+
+#action {^You find an old tattered page hidden in the books!} {
+    keep page;
+    #math tw_pages {$tw_pages + 1};
+} {3};
+
+#action {^You chant your spell and a magical key drops into your hands!} {
+    keep black skeleton key;
+    #var tw_pages 0;
+    #var tw_key 1;
+} {3};
+
+#NOP -- .tw_do <command>: a bot step for a command that takes a moment to answer, so the bot doesn't walk off before it is done.;
+#alias {.tw_do} {
+    .pause;
+    %1;
+    #delay {tw_do} {..} {3};
+};
+
+#NOP -- Without both pages there is nothing to chant.;
+#alias {.tw_chant} {
+    #if {$tw_pages < 2} {
+        #echo {<ffa>Tookwich: not both pages found, the treasury is skipped.<088>};
+        glance;
+        #return;
+    };
+    .tw_do {chant secret};
+};
+
+#NOP -- The chute under the sconce has no way back up, so without the key the bot walks back through town from the office.;
+#alias {.tw_vault} {
+    #if {"$tw_key" == "1"} {
+        turn sconce;
+        #return;
+    };
+    #while {&bot[steps][] > $bot[step]} {
+        #list bot[steps] delete {-1};
+    };
+    #foreach {s;e;e;e;n;n;nw} {tw_step} {
+        #list bot[steps] add {$tw_step};
+    };
+    glance;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of what it kept.;
+#alias {.tw_release} {
+    #if {"$tw_key" == "1"} {
+        #send {unkeep black skeleton key};
+    };
+    #loop {1} {$tw_pages} {tw_i} {
+        #send {unkeep page};
+    };
+    #var tw_key 0;
+    #var tw_pages 0;
+};
+#var bot_release {.tw_release};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Delbo Brookenbill} {target} {delbo}}};
+#list botmobs add {{{long} {Twyla Brookenbill} {target} {twyla}}};
+#list botmobs add {{{long} {Melmo Brookenbill} {target} {melmo}}};
+#list botmobs add {{{long} {Yeddo Pondwander} {target} {yeddo}}};
+#list botmobs add {{{long} {Happilot Wishwell} {target} {happilot}}};
+#list botmobs add {{{long} {Dangee Leafwind} {target} {dangee}}};
+#list botmobs add {{{long} {Janbee Leafwind} {target} {janbee}}};
+#list botmobs add {{{long} {Pyma Wagglerun} {target} {pyma}}};
+#list botmobs add {{{long} {Jumpa Wagglerun} {target} {jumpa}}};
+#list botmobs add {{{long} {Synda Wagglerun} {target} {synda}}};
+#list botmobs add {{{long} {Wumda Wagglerun} {target} {wumda}}};
+#list botmobs add {{{long} {Lylah Hoppinstop} {target} {lylah}}};
+#list botmobs add {{{long} {Glasla Gondolot} {target} {glasla}}};
+#list botmobs add {{{long} {Qulp Twiggirt} {target} {qulp}}};
+#list botmobs add {{{long} {Mayor Bowbil Took} {target} {took}}};
+#list botmobs add {{{long} {Orc Thief} {target} {thief}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;
