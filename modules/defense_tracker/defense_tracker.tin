@@ -10,6 +10,7 @@
 
 #NOP -- defstats: what mobs threw at you and what your defenses did about it.;
 #NOP -- Every count comes from the fight text, so it needs no numbers perk.;
+#NOP -- With the perk on, HOW HARD THEY HIT and HARDEST SPECIALS come on top (.rawHit). Without it they are left out.;
 #alias {defstats} {
     #var ds_melee 0;
     #var ds_special 0;
@@ -83,7 +84,9 @@
         .ds_head {YOUR DEFENSES} {% of all} {share};
         .ds_sorted {$ds_total} {$ds_blocks};
     };
+    .ds_raw;
     #echo {<bbb>└───────────────────────────────────────────────────┘<088>};
+    #echo {   <dfb>defstats_reset <eee>to reset the defense report.<088>};
     #unvar ds_src;
 };
 
@@ -142,6 +145,120 @@
 };
 
 
+#NOP -- .ds_raw: the parts of defstats that need the numbers perk. Nothing is shown when no damage line was seen.;
+#alias {.ds_raw} {
+    #if {!&{defense[raw][type][Melee]} && !&{defense[raw][mob]}} {
+        #return;
+    };
+    .ds_raw_head {HOW HARD THEY HIT};
+    #if {&{defense[raw][type][Melee]}} {
+        .ds_raw_row {Melee} {$defense[raw][type][Melee]};
+    };
+    #var ds_src {$defense[raw][type]};
+    #unvar ds_src[Melee];
+    .ds_raw_sorted {20};
+    #if {&{defense[raw][mob]}} {
+        .ds_raw_head {HARDEST SPECIALS};
+        #var ds_src {$defense[raw][mob]};
+        .ds_raw_sorted {5};
+    };
+    #echo {<bbb>│  <888>%-47s  <bbb>│<088>} {Raw hits, before your defenses reduce them.};
+};
+
+#NOP -- .ds_raw_head <title>.;
+#alias {.ds_raw_head} {
+    #format ds_line {%-20s%+10s%+9s%+8s} {%1} {hits} {average} {best};
+    #echo {<bbb>├───────────────────────────────────────────────────┤<088>};
+    #echo {<bbb>│  <acf>%s  <bbb>│<088>} {$ds_line};
+};
+
+#NOP -- .ds_raw_sorted <rows>: the biggest hits in ds_src first.;
+#alias {.ds_raw_sorted} {
+    #loop {1} {%1} {ds_row} {
+        #if {&ds_src[] == 0} {
+            #break;
+        };
+        #var ds_best {};
+        #var ds_max -1;
+        #foreach {*ds_src[]} {ds_name} {
+            #if {$ds_src[$ds_name][high] > $ds_max} {
+                #var ds_max {$ds_src[$ds_name][high]};
+                #var ds_best {$ds_name};
+            };
+        };
+        .ds_raw_row {$ds_best} {$ds_src[$ds_best]};
+        #unvar ds_src[$ds_best];
+    };
+};
+
+#NOP -- .ds_raw_row <name> <table with count, dmg and high>.;
+#alias {.ds_raw_row} {
+    #var ds_raw {%2};
+    #math ds_num {$ds_raw[dmg] / $ds_raw[count]};
+    #format ds_text {%n} {%1};
+    #format ds_line {%-20.20s%+10s%+9s%+8s} {$ds_text} {@formatThousands{$ds_raw[count]}} {@formatThousands{$ds_num}} {@formatThousands{$ds_raw[high]}};
+    #echo {<bbb>│  <fff>%s  <bbb>│<088>} {$ds_line};
+    #unvar ds_raw;
+};
+
+#NOP -- How hard each special hits, for players with the numbers perk. The game sends the text of a special first and its damage line after it.;
+#NOP -- The number is the raw hit, before guild and gear reduce it, so it isn't the HP that was lost.;
+#NOP -- .rawWait <type>: a special was seen, the next damage line is its own. Gear lines can come in between.;
+#NOP -- .rawWaitOver: a miss, a dodge or a new round came first, so that special did no damage and the next number isn't its own.;
+#var rawSpecial {};
+#alias {.rawWait} {
+    #var rawSpecial {%1};
+    #if {"%1" == ""} {
+        #var rawSpecial {type not shown};
+    };
+    #delay {raw_wait} {#var rawSpecial {}} {1};
+};
+#alias {.rawWaitOver} {
+    #var rawSpecial {};
+};
+
+#NOP -- .rawHit <mob> <damage>: called for every damage line (modules/dmgtracker/dmgtracker.tin), also when that line is hidden.;
+#NOP -- rawHitType is Melee or the type of the special, for the damage tracker.;
+#alias {.rawHit} {
+    #var rawHitType {Melee};
+    #if {"$rawSpecial" != ""} {
+        #var rawHitType {$rawSpecial};
+        .rawAdd {mob} {%1} {%2};
+        #NOP -- The table stays small: past 40 mobs the one with the weakest special goes.;
+        #if {&defense[raw][mob][] > 40} {
+            .rawDropWeakest;
+        };
+    };
+    #var rawSpecial {};
+    .rawAdd {type} {$rawHitType} {%2};
+    #NOP -- With the perk on a melee hit has no text, only this line, so it is counted as an attack here.;
+    #if {"$rawHitType" == "Melee"} {
+        mobAttackTrack melee;
+    };
+};
+#alias {.rawAdd} {
+    #if {!&{defense[raw][%1][%2]}} {
+        #var defense[raw][%1][%2] {{count}{0}{dmg}{0}{high}{0}};
+    };
+    #math defense[raw][%1][%2][count] {$defense[raw][%1][%2][count] + 1};
+    #math defense[raw][%1][%2][dmg] {$defense[raw][%1][%2][dmg] + %3};
+    #if {%3 > $defense[raw][%1][%2][high]} {
+        #var defense[raw][%1][%2][high] {%3};
+    };
+};
+#alias {.rawDropWeakest} {
+    #var raw_low {};
+    #var raw_min -1;
+    #foreach {*defense[raw][mob][]} {raw_name} {
+        #if {$raw_min < 0 || $defense[raw][mob][$raw_name][high] < $raw_min} {
+            #var raw_min {$defense[raw][mob][$raw_name][high]};
+            #var raw_low {$raw_name};
+        };
+    };
+    #unvar defense[raw][mob][$raw_low];
+};
+
+
 #alias blockSelfTrack {
     #if $gags[combat_generic] {#line gag};
     #if {$defense[blocks][%1][%2] > 0} {
@@ -161,6 +278,11 @@
     #if {"$gags[combat_generic]" == "1" || ("$gags[combat_area]" == "1" && "%1" == "special")} {#line gag};
     #local mobAttackType %1;
     #local mobAttackDmgType %2;
+    #if {"%1" == "special"} {
+        .rawWait {%2};
+    } {
+        .rawWaitOver;
+    };
     #if {$defense[mob_attempts][$mobAttackType] > 0} {
         #math defense[mob_attempts][$mobAttackType] {$defense[mob_attempts][$mobAttackType] + 1};
     } {
@@ -221,10 +343,11 @@
 #action {^%1 blow was deflected.$} {mobAttackTrack melee};
 #action {^%1 strike was ineffective.$} {mobAttackTrack melee};
 #action {^%1 bobble %* swing.$} {mobAttackTrack melee};
+#NOP -- Priority 4, so it goes before the summon line in modules/dmgtracker/dmgtracker_mage.tin, which fits any mob that missed something.;
 #action {^%1 missed you.$} {
     .pmoSeen {%1};
     mobAttackTrack melee;
-};
+} {4};
 #action {^%1 struck, but did no damage to you.$} {
     .pmoSeen {%1};
     mobAttackTrack melee;
@@ -399,8 +522,8 @@
 #NOP -----------------------------------------------------;
 
 #NOP -- Generic;
-#action {^Your shield blocks %* attack!$} {blockSelfTrack general shield};
-#action {^You nimbly dodge %* attack!$} {blockSelfTrack general dodge};
+#action {^Your shield blocks %* attack!$} {.rawWaitOver;blockSelfTrack general shield};
+#action {^You nimbly dodge %* attack!$} {.rawWaitOver;blockSelfTrack general dodge};
 
 #NOP -- Mskills;
 #action {^The spell dissipates as it contacts your form!$} {blockSelfTrack {mskill} {magic resistance}};

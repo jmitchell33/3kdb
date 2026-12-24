@@ -1104,15 +1104,15 @@ If 3kdb has no scripts for the guild you name, only the game swaps and 3kdb says
 
 ## Trackers and reports
 
-- `3kReport` is the kill report. `3kReport 10` shows your last 10 kills, and `3kReport <mob>` filters by mob. `3kReport-clear` clears it. At 1000 kills it clears itself and tells you, since a report that grows all session can get big enough to crash tt++. `toggle report_cap` turns that off.
-- `dstats` is the damage report, and `dreset` resets it. It needs the numbers perk.
+- `3kreport` is the kill report. Capitals don't matter, so `3kReport` works too. `3kreport 10` shows your last 10 kills, and `3kreport <mob>` filters by mob. `3kreport-clear` clears it. At 1000 kills it clears itself and tells you, since a report that grows all session can get big enough to crash tt++. `toggle report_cap` turns that off.
+- `dstats` is the damage report, and `dreset` resets it. It needs the numbers perk. DAMAGE TAKEN at the bottom shows how hard melee and each type of special hit you: average, total, best and hits.
 - 3kdb checks for the numbers perk at each login, including coming back from linkdeath, by sending `numbers` and hiding the answer. If the game doesn't answer, it finds the perk from your first `You hit ... for N damage.` line instead. `toggle numbers` turns it off: 3kdb sends `numbers off` to the game and acts like you don't have the perk, so no `dstats`, and it aims at mobs by their short name. Turning it back on sends `numbers on`. Typing `numbers on` or `numbers off` yourself flips the toggle to match, and nothing you type is hidden. `numbers-info` shows where it's at.
-- `defstats` is the defense report, and `defstats_reset` resets it. It shows the attacks on you (melee swings with the misses included, specials, and what you dodged or blocked with a shield), the specials by damage type, and what each of your defenses did. It counts the fight text, so it doesn't need the numbers perk.
+- `defstats` is the defense report, and `defstats_reset` resets it. It shows the attacks on you (melee swings with the misses included, specials, and what you dodged or blocked with a shield), the specials by damage type, and what each of your defenses did. It counts the fight text, so it doesn't need the numbers perk. With the perk on, it also shows how hard melee and each type of special hit, and the five mobs with the hardest specials. Those are raw hits, before your guild and gear reduce them, so not the HP you lost. Hiding the `[DMG INC]` lines (gag group `combat_inumbers`) changes nothing here, they are still counted.
 - `istats` is the item tracker, and `istats_reset` resets it.
 - `rounds` is the combat round tracker. Turn it on with `toggle rounds`. It shows your rounds all time, this session, and how many each guild level took. It reads your guild level from `score`, and `recover` checks `score` by itself, for any guild. `rounds note <text>` adds your own line to the log, `rounds check` reads `score` again, and `rounds-help` explains it all. 3kdb also reads `score` (hidden) at every login and return from linkdeath, and typing `score` yourself always shows it. It keeps its own count, so nothing that clears `total_rounds` touches it. The count is saved every round to `logs/<your system username>/rounds/`, so a crash or linkdeath loses at most one round.
 - `reset_xp` resets the XP tracker on the data panel.
 - At each login, and coming back from linkdeath, 3kdb sends `i` (corpse, cooler and freezer counts), `score` (coins, guild level, the necro tier) and, 10 seconds later, `who2` (the players online list). The `i` and `score` are hidden, however much you carry, and the `who2` list shows. `toggle hide_login_inventory`, `toggle hide_login_score` and `toggle hide_login_who` pick which are hidden. `toggle login_inventory`, `toggle login_score` and `toggle login_who` stop one from being sent at all. With `login_inventory` off the cooler is still examined, and a freezer and its corpse count are remembered from last time. With `login_score` off coins show 0 until the next coins check, and the necro hpbar's `Cr[]` shows the next circle % until a `score`. With `login_who` off, players in a room are still spotted. The `profs` 3kdb sends at login to load your profession's scripts is hidden too (`toggle hide_login_profs`), and once everything at login has been sent, 3kdb sends one `look` (`toggle login_look` turns that off) and then shows `==========  3kdb has finished loading  ==========` under the room. Necros: the `repower` 3kdb sends by itself (at login, after each repower and when a soulbind breaks) is hidden with `toggle hide_repower`, even when your familiar passes it on, and a `repower` you type always shows. `toggle repower_check` stops 3kdb sending it, for players with their own hpbar. Its description in `toggle-list` says what stops working then.
-- After each kill, 3kdb checks `xp` and `coins` (and `(cstats` for Eternals with `toggle 3kreport` on) to track what the kill gave. `toggle kill_stats` turns those checks off. Kills still count, but the XP tracker, bot stats and `3kReport` show 0 xp and coins earned while it's off. Mages still check `coins`, since their familiar fetches need it. Turning it back on starts counting from your xp at that moment.
+- After each kill, 3kdb checks `xp` and `coins` (and `(cstats` for Eternals with `toggle 3kreport` on) to track what the kill gave. `toggle kill_stats` turns those checks off. Kills still count, but the XP tracker, bot stats and `3kreport` show 0 xp and coins earned while it's off. Mages still check `coins`, since their familiar fetches need it. Turning it back on starts counting from your xp at that moment.
 - To keep those checks but not see them, `toggle hide_kill_xp` hides the xp lines, `toggle hide_kill_coins` the coins lines, and `toggle hide_kill_eternal` the Eternal `HP: ... Energy: ... G2L:` line. They're all off to start. Only the checks after a kill are hidden, so an `xp`, `coins` or `(hp` you type still shows.
 - To turn off one kind of tracking but keep the rest, `toggle xp_tracking` stops the `xp` check, `toggle coins_tracking` the `coins` check, and `toggle eternal_tracking` the Eternal `(hp` check. They're all on to start. With one off, the kill still counts and what that check measured shows 0 for the fight. Mages still check `coins`, since their familiar fetches need it. Turning one back on reads the value again first, so nothing from while it was off gets counted as one kill. `toggle 3kreport` is separate: it only stops the Eternal `(cstats` check.
 - `reset_gxp` resets guild experience tracking.
@@ -1264,7 +1264,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
 | `chatlog_says` | on | Puts players' says in your chat window. Only names on the players online list (the who2 at login, then people logging in) count, so mobs' says stay out |
 | `cheflog` | off | Chef logs every dish (ingredients, times, chef progress, and effects when chefeat is on) to logs/cooking.csv (chefauto, chefpick and chefreport read it) |
-| `coins_tracking` | on | Checks coins after each kill for the coins earned in bot stats and 3kReport. Off: no check, coins earned show 0. Mages still check, their familiar fetches need it. Turning it back on checks coins again first |
+| `coins_tracking` | on | Checks coins after each kill for the coins earned in bot stats and 3kreport. Off: no check, coins earned show 0. Mages still check, their familiar fetches need it. Turning it back on checks coins again first |
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
@@ -1331,7 +1331,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `hidemap` | off | Hides the map to give its space to the side panel. go and bots still work |
 | `hideticker` | off | Hides the Idle/Deadman/uptime/reboot/round box so game text gets more room. Deadman, idle and the timers still run. Same as hideticker/showticker |
 | `input_echo` | on | Keeps your last command on the input line, highlighted, after you send it. Any key but enter clears it |
-| `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
+| `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kreport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
 | `knight_shield` | on | When bash fails (There is no reason to 'bash' here) outside a song, removes your shield and wears the knight shield again |
 | `level_notify` | on | A NOTE in your chat window (and Discord general) when anyone in the mage guild gains a guild level, from the [[MAGE]] has become ... level line |
 | `login_dblog` | on | At login, says how many new 3kdb changes came in since dblog last showed the list. Off: dblog doesn't check at login, typing dblog still works |
@@ -1365,7 +1365,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `recover_parser_off` | off | Necros: recover also sends parser off |
 | `repower_check` | on | Necros: 3kdb sends repower at login, after each repower and when a soulbind breaks, to read which repower powers are ready. Off, for players with their own hpbar: never sent, so the hpbar's Prime, Bfuse, Maim, Di/Nocturnum, GH, BA, Soulbind, Skullfire, CU, UG and Souls stop updating, and after your next repower the strategies stop using invoke prime, diurnum/nocturnum, bloodfuse, unholy ground, soulbind, bloodarc and grim harvest, since they only use powers repower showed as ready |
 | `reforge_notify` | off | Reforgers: NOTE in your chat window (and Discord) when you gain a reforge charge |
-| `report_cap` | on | Clears the 3kReport kill report after 1000 kills and tells you why. Off: it keeps every kill until you type 3kReport-clear, and a long session can get it big enough to crash tt++ |
+| `report_cap` | on | Clears the 3kreport kill report after 1000 kills and tells you why. Off: it keeps every kill until you type 3kreport-clear, and a long session can get it big enough to crash tt++ |
 | `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
 | `rewield` | on | Wields your weapon again when you're disarmed, picking it up off the floor first and keeping it again after. Bots that need it, like the zodiac ones, still rewield |
 | `rolm_runes` | on | Rod of Lordly Might: touches the angel rune for evil mobs or the demon rune for good ones, for the bot's mobs when a bot starts and again for each mob you fight whose alignment is known (common/areas/mob_alignments.tin). Off leaves the rune alone. Does nothing without the rod wielded or an attuned rune |
@@ -1384,7 +1384,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `worlddrops` | off | Pauses the bot when a world drop shows up |
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
 | `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |
-| `xp_tracking` | on | Checks xp after each kill for the XP tracker, bot stats and 3kReport. Off: no check, kills still count but xp earned shows 0. Turning it back on reads your xp again first, so xp from while it was off isn't counted |
+| `xp_tracking` | on | Checks xp after each kill for the XP tracker, bot stats and 3kreport. Off: no check, kills still count but xp earned shows 0. Turning it back on reads your xp again first, so xp from while it was off isn't counted |
 | `zel_headband` | on | Zelligar's Castle: the zelligars and zelligars-headband bots pick up and keep Zelligar's Headband after he dies (it binds on pickup) |
 
 ### Hide spam (gags)
@@ -2209,20 +2209,20 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 
 ### Trackers
 
-- `3kReport`: 3kdb kill report - reports all kills - filter last # of kills or by mob name. Usage: `3kReport' or 3kReport <#/mob>`
-- `3kReport-clear`: 3kdb kill Report - clear data.
+- `3kreport`: 3kdb kill report - reports all kills - filter last # of kills or by mob name. Usage: `3kreport' or 3kreport <#/mob>`
+- `3kreport-clear`: 3kdb kill Report - clear data.
 - `summonDmg`: mage summon damage report.
 - `summonDmg-clear`: mage summon damage report - clear data.
 - `summonDmgVaf`: mage summon damage report - requires numbers vaf perk.
 - `reset_gxp`: general guild gxp tracking reset.
 - `reset_xp`: xp tracker reset - kills and xp shown in the caption when no bot is running.
-- `dstats`: damage tracking report - requires numbers vaf perk.
+- `dstats`: damage tracking report, dealt and taken - requires numbers vaf perk.
 - `dreset`: reset damage tracker.
 - `numbers-info`: shows toggle numbers, if 3kdb found the numbers vaf perk and if dstats is loaded.
 - `truckDmg-clear`: reset truck damage tracking.
 - `mountDmg-clear`: reset mount damage tracking.
 - `supportDmg-clear`: reset support mech damage tracking.
-- `defstats`: defense report - attacks on you, specials by damage type and what your defenses stopped, no numbers perk needed.
+- `defstats`: defense report - attacks on you, specials by damage type and what your defenses stopped, with the numbers perk also how hard they hit.
 - `istats`: item tracker extraordinaire.
 - `istats_reset`: reset item tracker.
 - `rounds`: combat rounds all time, this session and per guild level, plus each necro tier message from read runes. Turn on with toggle rounds. Usage: `rounds`, `rounds note <text>` or `rounds check`
@@ -2232,9 +2232,9 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `fdmgStats`: fremen damage approximation report - no numbers perk needed.
 - `fdmgTable`: fremen damage band breakdown - optional source arg. Usage: `fdmgTable <source>`
 - `fdmgReset`: reset fremen damage approximator.
-- `3kReport-config`: configure kill report options.
-- `3kReport+`: add kill report filter.
-- `3kReport-`: remove kill report filter.
+- `3kreport-config`: configure kill report options.
+- `3kreport+`: add kill report filter.
+- `3kreport-`: remove kill report filter.
 - `.reps`: reputation tracking.
 
 ### Crafting
