@@ -268,15 +268,44 @@
 #NOP -- A piece got back out of a bag or smuggle never comes here, and nor does a worn one or a second copy.;
 #NOP -- .smug_luc <piece> <1 on you, 0 bagged>: unkeep it and smuggle it by its full name, so another ring or amulet is never picked.;
 #NOP -- One the corpse step bagged first (the cooler's get all) is got back out of the bags and the pocket first.;
+#NOP -- While your items are in the Durantalist cache (duracache.tin) the piece may be in there too, so it waits in smug_luc_wait.;
+#NOP -- Once every item is back, .smug_luc_late smuggles it.;
 #var luc_fresh_do {.smug_luc};
+#if {!&{smug_luc_wait}} {
+    #var smug_luc_wait {};
+};
 #alias {.smug_luc} {
-    #if {"%2" == "1"} {
+    #if {"$dc[state]" == "{caching|fight|wait|returning|stuck}"} {
+        #var smug_luc_wait[%1] 1;
+        #echo {<ceb>Smuggle drops:<088> your items are going through the cache, the %1 of lucanus is smuggled once they are back.};
+    };
+    #elseif {"%2" == "1"} {
         #send {unkeep %1 of lucanus};
         #send {smuggle %1 of lucanus};
-    } {
+    };
+    #else {
         #echo {<ceb>Smuggle drops:<088> the %1 of lucanus went into a bag, getting it back out.};
         .smug_fetch {%1 of lucanus};
     };
+};
+
+#NOP -- .smug_luc_late: the cached items are back (.dc_back_check), so read the inventory and smuggle the pieces that waited.;
+#NOP -- One you wear by now is left on, and so is one you have two copies of.;
+#alias {.smug_luc_late} {
+    #if {&smug_luc_wait[] > 0} {
+        .lucScan {.smug_luc_late_run};
+    };
+};
+
+#alias {.smug_luc_late_run} {
+    #foreach {*smug_luc_wait[]} {smug_lp} {
+        #format smug_ln {%d} {$luc_count[$smug_lp]};
+        #if {"$luc_worn[$smug_lp]" != "1" && $smug_ln == 1} {
+            #send {unkeep $smug_lp of lucanus};
+            #send {smuggle $smug_lp of lucanus};
+        };
+    };
+    #var smug_luc_wait {};
 };
 
 #NOP -- The Runesword and its runes are smuggled too. The common rune pickup (common/areas/serinth.tin) gets and keeps;
