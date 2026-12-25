@@ -492,6 +492,16 @@ O'Hare International Airport (the old man in the line and the ticket agent) and 
 
 A bot whose start room is in one of these step walk areas (`+bot` or a bot cycle) walks there the same way, and the bot only starts once the walk gets to its start room. If the walk stops on the way, the bot isn't started, and in a bot cycle the next bot starts instead.
 
+**How `go` and `+bot` find their way.** Both are meant to work from anywhere on the mud. The map finds the shortest way from the room you're in to the room you asked for, and three things make up that way:
+
+- **Exits** are the plain moves and words between two rooms (`n`, `enter`, `climb wall`). They are sent all at once, so this part is instant.
+- **Rides** are for connections that take time or have to be waited for, like a shuttle, a boat, an elevator or a long fall. The walk gets on, waits until you're let out, then goes on by itself. They are in `common/map/rides.tin`.
+- **Step zones** are for places where something can stop a move, like a guard, a slippery floor or wind. The walk goes one room at a time there, kills what is in the way and goes on. They are in `common/areas/stepwalk.tin`.
+
+If a place can't be reached from somewhere, one of those three is missing. The top of both files explains how to add one.
+
+In the drow maze under the Underdark, going down any of the four stairs past the mobs lands you in Hell. The maze is a step zone, so `go ud_freezer` (or a bot or another speedrun further in) kills everything above each stairs first and only then goes down. `go ud1` to `go ud4` take you to the four stairs. They stop when a mob is in the way, so you kill it and type the same `go` again, and they leave the mob at the stairs themselves alone. The Drider Guards in the shed that leads down there, and the drow on the landing under it, are killed on the way too, so `go dragonrealms` gets past them.
+
 Rides (a truck, a shuttle, a boat) carry you somewhere and let you out a while later. A speedwalk would send the moves after boarding while you're still riding, so a walk that boards a ride stops there, waits for the ride to arrive, then walks the rest by itself. A bot start (`+bot`) waits for it too. `ridestop` gives up waiting. If you play with the game's brief on, it is turned off while you ride and put back when the ride lands, gives up or is called off, since some rides watch for a line of a room's description. The D.C. Megatech bullet trains under the Houston Transportation Center, Atlanta, Detroit and the other cities are rides as well. One comes by every couple of minutes, so a walk only takes one when walking there is a lot longer or not possible, like to the Atlanta airport. If you step off by hand before it leaves, the ride is called off and the map stays at that stop. The Houston to Midway shuttle only comes when someone walks into its dock, so a walk waiting for it steps out and back in to call it. The elevators in D.C. Megatech are rides too. A walk or bot presses the button, waits in the hallway until the car comes (up to two minutes when it is on another floor), steps in and presses the floor, and the mail chute on floor 300 is the quick way back down. `+dcmegatech-all` clears every floor you can reach in one go. `+dcmegatech20-all` does the same in 2.0. The floors from 350 up open at a wall panel that takes a passkey from the Megatech quest, and the right panel is in a different room for each player: `megapanel` on that floor walks every room and stops at yours, `megapanel stop` ends it. The rides are listed in `common/map/rides.tin`. The same wait covers a few other slow or tricky moves: the Ravenloft mists (it kills the Nightmare that shows up when you don't wear the phylactery, then goes in), the Seahaven glacier climb and slide, the Wayhaven Dock ferries, and the Necropolis opening in Erah, which moves between the pathway rooms (it searches each one until the orb lights it up, so you need the Step 3 orb). It also covers the Midway and Houston shuttles in Science (it waits for the shuttle to dock before boarding), the Starcraft pod, the Ravenloft coach and the trapworks cart, the ship between Florin and the Cliffs of Insanity, the temple portal in the Overlands, the two Fallout Shelter doors, the Mystic Seal matrix, and in The Secret of Nimh the haze at the gate (it turns you into a mouse and drops you in the field) and touching your reflection to get back to the lane. The fall down the shaft in the cave above Pyron's tomb and the Gargoyle Den is one too. So is the Chaos TV, which wanders the streets of Chaos: a walk into Dexter's Laboratory (channel 3) or Dragonball Z (channel 1) goes to the Center of Chaos, walks the TV finder loop one room at a time until the TV is in the room, turns the knob to the channel and enters the screen (`tvsearch` stops the search). Going out by `enter door` or `enter vortex` lets you out wherever the TV is, and the walk goes back to the Center of Chaos and on from there. The Erratio Forest is through the TV too: the walk finds it showing the forest and squeezes in, and `enter gap` lets you out wherever the TV is, so the walk goes back to the Center of Chaos the same way. The Ice Cream Truck drives the same streets, so a walk into the Good Humor Truck finds it the same way and enters, and `out` lets you out wherever it is parked. The first word at the Alizarian Tower (`recite teleuteiu`) slows time for a while before it moves you, so the walk waits for it before the second word. The old ship from the beach dock east of Fantasy to Taslen (Desert Nomads and the desert areas) is a ride both ways: the walk boards, waits for the ship to dock on the far side and walks off. The bullet train between the Houston station and Mega-Tokyo is a ride both ways, and it boards at once when the train is already in. In Mega-Tokyo the Shintaro ultravator is a ride to the lobby, City Hall and Mayfair & Mayfair floors, and so is the teleporter in the Yoshiko building. The docks gate opens from the guard shack (`push green button`), so a walk to the docks goes through the shack. You lose your followers on the fall, and they wait for you at the top. A ride that never arrives stops the walk, and in a bot cycle the next bot starts instead. A bot whose start room the map can't reach isn't started either, and a cycle moves on the same way.
 
 The Fallout Shelter doors want a color code that changes every few hours. The walk tries the saved code (`fdkey`) and, if it has changed, solves it again with `dsolve`, then goes on through. `go cooler` walks through both doors and down the west side of the core and stops in the room north of Mike Mckelly, so you choose when to go in. Core Guards stand in the core passages. The walk stops at each one so you can check for players and kill it yourself, then `go cooler` again.
@@ -540,8 +550,10 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 - `adata <name>` finds areas by name. One match shows its card, more show a list. `adata section z` shows Section Z. The area key that `go` uses works too, like `adata lastchancetruckstop`.
 - `adata <size>` or `adata class <size>` lists areas whose mobs span that class. Sizes can be `1m`, `1.5m`, `620k`, `2b` or a plain `1000000`. `class 1m-5m` takes a range.
 - `adata realm <realm>` lists one realm: chaos, fantasy, science, pinnacle or newbieland. A few letters will do, like `realm sci`.
-- `adata align <word>` matches the alignment, like `good`, `evil` or `neutral`.
+- `adata align <word>` lists areas by alignment: `good`, `evil` or `neutral`. An area without one of its own goes by what most of its known mobs are.
+- `adata mob good`, `adata mob evil` and `adata mob neutral` list the mobs themselves with their class and area, biggest first. Add a class, area, realm or part of a name to narrow it down: `adata mob evil 100k+`, `adata mob good 5k-20k`, `adata mob evil chaos`. Only mobs whose alignment was seen in game are in it. An area's card shows how many of each it has.
 - `adata creator <name>` (or `by <name>`) lists the areas one wizard made.
+- `adata mobinfo` shows how the mobs of the area you're in fight and what they carry. `adata mobinfo <area>` shows another area and `adata mobinfo <mob>` one mob. Not all of it was checked in game yet.
 - `adata mob <name>` lists areas where the 3kdb bots kill that mob, and areas with no bot where that mob was found while walking them. adata shows them as `bot mobs` or `mobs`. Not every mob in the game is known. A size in place of a name, like `adata mob 15k`, lists the areas whose mobs span that class, the same as `adata class 15k`.
 - `adata reward <text>` matches rewards, like `quest`, `stat boost` or `coins`.
 - `adata find <text>` searches every field: notes, rewards, directions and mobs.
@@ -552,9 +564,10 @@ Areas and mobs whose bot round was counted also have what they gave. Coins are w
 
 - `adata coins` lists the areas with coins for one full bot round, most first, with the total. `adata coins 10k` shows 10k and up. `adata area coins` is the same list.
 - `adata items` lists the areas whose mobs drop items to donate or sell, and how many.
-- `adata mob coins` lists mobs by coins per kill. `adata mob coins 1k` shows 1k and up.
+- `adata bags` lists the bags you can get, how many daggers each holds and where they come from. It is the same list as `idata bags`.
+- `adata mob coins` lists mobs by coins per kill. A `?` means nobody has counted that mob's coins yet. `adata mob coins 1k` shows 1k and up.
 - `adata kills` lists the mobs of the area you're in with their class, coins and bonus eternal gxp. `adata kills <area or mob>` looks one up, and `adata kills 100k+`, `adata kills 50k-120k` or `adata kills 100k` (a tenth either way) go by class.
-- `adata bonus` lists the mobs that gave bonus eternal gxp, with the total. The bonus is about 100 extra gxp on some kills of mobs over 100k class, not on every kill. The Bonus column adds up every kill counted so far, so 500 means five kills of that mob paid it, not 500 from one.
+- `adata bonus` lists the mobs that gave bonus eternal gxp, with the total. The bonus is about 100 extra gxp on some kills of mobs over 100k class, not on every kill. The Bonus column adds up every kill counted so far, so 500 means five kills of that mob paid it, not 500 from one. In scaling dungeons it adds up every scaler that was run, so it does not show which scaler paid, and a high scaler does not mean you get the bonus. `ddata bonus` shows what each scaler paid.
 
 Filters can be mixed, and an area has to match them all. A filter's text runs until the next filter word:
 
@@ -566,7 +579,7 @@ adata mob clone soldier realm science
 
 A name with no match tries mob names next, then any text, so `adata groma` finds Section Z. In a list, `bot` at the end of a line means a 3kdb bot runs there.
 
-Every area is also in [areas.md](areas.md), to read outside the game. It lists them by realm, and each area has its own page in `docs/areas/`.
+Every area is also in [areas.md](areas.md), to read outside the game, and general facts and tips are in [facts.md](facts.md). It lists them by realm, and each area has its own page in `docs/areas/`.
 
 `arealist` shows the game's area list in narrow columns: the area, its realm (Several for areas in more than one), its `go` speedrun, whether a bot runs there (`yes` or `no`, `botlist` names them), whether `adata` has it (`yes`, or `no dirs` when it has no walk there and back), and whether `qdata` has a quest there and `ddata` has it as a dungeon (`yes` or `no`). A `-` means none. The list scrolls, so the bottom repeats the column names between two lines of `=`, says what each one means and counts the areas with each. Areas the game lists under another name than the map (Serinth 2.0 is Serinth: The 2nd Dimension on the map) still match, and an area with more than one version (The Tree of Life, Catacombs) shows the bots of every version. `arealist <word>` shows the game's card for one area with a `3kdb` line that also counts its rooms on the map. Filters pick rows from the whole list: a realm (`chaos`, `fantasy`, `science`, `pinnacle`, `newbieland`) or a column (`go`, `bot`, `adata`, `dirs`, `qdata`, `ddata`, or `nogo`, `nobot` and the rest for the ones without). A few letters are enough when no other filter starts the same way (`ch`, `sci`, `qd`). Mix them, and add words that must be in the area's name: `arealist ch nobot`, `arealist fan qdata`, `arealist sci castle`. With filters the bottom says how many areas were shown and counts the columns for those, and only the table shows, none of the game's own header or wrapped lines. The game's own options (`of:<realm>`, `by:<name>`, `-fixed`, `-unfixed`, see `help arealist`) go to the game as they are, and its answer shows with nothing from 3kdb added.
 
@@ -599,7 +612,11 @@ Every quest is also in [quests.md](quests.md), to read or search outside the gam
 
 `artdata` lists every guild artifact, grouped by guild, with what it does and any notes. `wddata` does the same for world drops. A word after either one keeps only the rows that have it somewhere, so `artdata necro` shows the necromancer ones and `wddata regen` the drops that give regen. `artdata help` and `wddata help` explain them. The details come from [wemudtogether.com](https://wemudtogether.com/artifacts-and-world-drops/), plus the items 3kdb watches for that the site doesn't list, marked with a note.
 
-`idata` looks up gear in 3kdb's own item data: 1204 weapons, armour, bags and light sources built into 3kdb, plus what has been learned in game. `idata` on its own lists every item in a table (number, name, kind, slot, WC for weapons or AC for armour, area, and a * for items examined in game), with the commands at the bottom. `idata <words>` lists the items whose name, area, mob or note has all the words, and shows the full card when only one fits. A slot word lists that slot (`idata boots`, and `sword` or `axe` takes the two handed ones too) and can go with other words (`idata ring cha`). `idata kills 100k` lists what drops from mobs of 100k class and up, biggest first (a range like `idata kills 50k-120k` works too), and `idata kills halo` what drops in one area or from one mob. `idata <number>` shows that row of the last list. The card shows where the item is worn (Light body for a cloak, Wielded for a weapon), resists spelled out (or damage for weapons) by type, the WC (weapons) or AC (armour), binding, the mob class, the area and mob, and how to get there: the area's `go` speedrun and the walk from the portal and back when 3kdb has data for that area. Items examined in game also show the wc and resists from the game, level, legendary, bound, condition, weight, set, special, the whole examine text, how often each was looted and the mob, area and room it came from. Items that had to be identified also show the name they had before identify. A word in braces in the game's name, like `{unyielding}`, is the same as the list's `(unyielding)`. A few items the game names differently from the list (Balangool gear with a Bright Orange Aura is the list's scaler 150 set) show the list's card. `idata help` explains it.
+`idata` looks up gear in 3kdb's own item data: 1667 weapons, armour, bags, light sources and other items (potions, wands, scrolls, books, food) built into 3kdb, plus what has been learned in game. `idata` on its own lists every item in a table (number, name, kind, slot, WC for weapons or AC for armour, area, and a * for items examined in game), with the commands at the bottom. `idata <words>` lists the items whose name, area, mob or note has all the words, and shows the full card when only one fits. A slot word lists that slot (`idata boots`, and `sword` or `axe` takes the two handed ones too) and can go with other words (`idata ring cha`). `idata kills 100k` lists what drops from mobs of 100k class and up, biggest first (a range like `idata kills 50k-120k` works too), and `idata kills halo` what drops in one area or from one mob. `idata random` lists the identified items that are random drops, the ones that only show as a plain sword or ring until they are identified, and which area drops the most of those. Add a kind or words, like `idata random swords` or `idata random sword +2`. `idata <number>` shows that row of the last list. The card shows which slot the item takes (Light body for a cloak, Wielded for a weapon), an `equip` row that says to wear or wield it and which weapon skill it uses, resists spelled out (or damage for weapons) by type, the WC (weapons) or AC (armour), binding, the mob class, the area and mob, and how to get there: the area's `go` speedrun and the walk from the portal and back when 3kdb has data for that area. Items examined in game also show the wc and resists from the game, level, legendary, bound, condition, weight, set, special, the whole examine text, how often each was looted and the mob, area and room it came from. Items that had to be identified also show the name they had before identify. A word in braces in the game's name, like `{unyielding}`, is the same as the list's `(unyielding)`. A few items the game names differently from the list (Balangool gear with a Bright Orange Aura is the list's scaler 150 set) show the list's card. A card with a `checked` row is an item nobody has held yet since it was added, so its details can be out of date. `idata items` lists the potions, wands, scrolls and other things you don't wear, and `idata potions`, `idata scrolls`, `idata wands`, `idata books` and `idata food` list one kind. `idata heavy body` lists the armour that goes on the heavy body. Unknown is a real slot in the game's eq list, while Misc holds everything that fits no other kind. `idata help` explains it.
+
+`idata keys` lists the keys and passcards known so far, with the door or chest each one opens and where it comes from. Two areas can have a key with the same name (a steel key opens doors in three), and then one entry shows a line for each. Words keep only some of them (`idata keys serinth`), and a key's own card shows the same lines.
+
+The Rod of Lordly Might changes its name with its damage type (PsiMace, GlacialAxe, DragonBlade and so on). `idata psimace` says it is the Rod and which rune makes it, and the Rod's own card lists every form.
 
 ### Compare your Rings of Hearts
 
@@ -663,6 +680,8 @@ botlist fan dun
 botlist ch tree
 ```
 
+A bot with "(Warning: mobs steal items)" behind its name goes where mobs rob you. `adata` starts those areas with a THIEF note that says who does it.
+
 Before you start, check your map is right with `findhere`. Some bots are much too dangerous for new characters. Read the area's name, and check you're strong enough for it.
 
 **Walk to the start and begin automatically** with `+` and the bot's name:
@@ -686,6 +705,8 @@ If you're not in the right room, you get three choices for 5 seconds:
 The map can't walk into the Chaos Sewers. If you start `+sewers` from outside, or the cycler gets to it, it takes you in through the bowl to its start room first, then starts by itself.
 
 Every movie in the Chaos Cinemaplex (Hotel Transylvania, Anchorman, Pulp Fiction and the two upstairs) has an usher who wants a ticket for it. Any walk in (`go hotel`, `go anchorman`, `+hoteltrans`, `+anchorman`, the cycler, or a walk back after a trip) stops at the usher, steps back to the booth and buys that movie's ticket for 75 coins (`buy 5` for Hotel Transylvania, `buy 4` for Anchorman), then goes in and carries on. With no coins on you it gets 75 from the bank first. The game never sells you a second ticket for the same movie, so this costs nothing when you already have one.
+
+Carnegie Hall 1.0 and 2.0 share one door, and with a Carnegie Hall Ticket on you it leads to 2.0. Only the scruffy looking man who wanders the streets out front sells one. `go carnegiehall20`, `+carnegie2` and `+carnegie-celeb` look for him, follow him when he walks off, buy the ticket (carry a few thousand coins) and go in. The ticket isn't used up, so a walk or a bot to 1.0 throws it away first. Typing `enter` yourself never touches it.
 
 Bots that loop start their path again by themselves when they reach the end. They take one step per room, the same as the first time round, so they stop for the first mob after the loop, and a slip in the sewers can't send them the wrong way.
 
@@ -714,6 +735,9 @@ The treehouse ring bots (`+treehouse-blue`, red, green, white, purple) chop the 
 
 A running bot sorts some things out by itself:
 
+- After its last step it still looks at that room and kills what is on its list there before it finishes.
+- Paralyzed (the ooze in the Tomb of Rutha-Al), it waits until you can move again and then goes on.
+- Some mobs get other names around Christmas, like the cubes and jellies in the Westersea sewer. The bots know both names, from `common/bot/holiday_names.tin`.
 - When the mob it went for wanders off before the hit lands, the bot moves on as soon as the last fight is over.
 - When a mob doesn't answer to its word three times in a row, the bot tries the other words of its name. If none works it leaves that mob out for the rest of the run.
 - Put to sleep (the sandman in Taslen) or on the Vilanthia swim, the bot and your heartbeat send nothing until the game takes commands again.
@@ -755,6 +779,10 @@ Hell's Swirling Mists, through the Portal of Evil, is a stack of dark rooms whos
 - The map follows you, and `findhere` and `findhere-auto` work there once the week's words are known.
 
 Past the sign room on plane 4, monsters won't let you leave a fight. You can't quit, teleport or run. In the mountain room, type `scale mountain` to climb.
+
+Past the mountain, `go barrakith` walks to the 8th plane and `go taramin` to the 9th, from anywhere, and `go hell` walks back out to the Portal of Evil. They step room by room and kill whatever blocks the way. The ferry on the way to Taramin needs the Death Shroud: the walk puts it on, rings the bell, boards, and takes it off again after the ride back. Without it the walk stops at the ferry and says so. `go deathshroud` walks to Adam in Heaven, who has it. If you have no key for the golden gates there, it gets one from the Saint first.
+
+Hell keeps your soul, so `port` can't get you out and says so instead of trying. Leave with `go hell`.
 
 ### Serinth 1.0, 2.0 and the Lucanus set
 
@@ -927,6 +955,8 @@ Your strategies, mob kill actions and corpse actions are saved for each guild, s
 - `gstrength`: Giant Strength
 - `no_ash`: No ASH Management
 - `no_immersion`: Don't cast Mystic Immersion
+- `sp_regen`: Pause the bot when SPs drop under 25% with no immersion, hmheal or eternal heal left, and resume it above 90%. With it off the bot never pauses for SPs.
+- `mc_regen`: Pause the bot when mental cognition (MC) drops under 60, and resume it above 90. With it off the bot never pauses for MC. A character with their own numbers sets `mc_regen_at` and `mc_regen_to`, which the strategy list shows, in their character file (`chars/<name>/<name>.tin`) and uses them in their own heartbeat. Your spellbook is still studied out of combat either way
 - `shoosummons`: Shoo summons away if room damage has caused you to attack them (summon tanking)
 - `polymorph`: Polymorph other on your target while other mobs attack you, so they hit it instead. Nothing is cast with only one mob left attacking you, or when the ones attacking you have your target's name. A kill made by another mob still counts for corpsetrig and the bots. `pmo_need` (a regex of mob names) limits it to rooms with one of those mobs in it
 
@@ -1049,7 +1079,7 @@ Each guild has its own commands, such as attacks, buffs and trackers. To see you
 dblib bard
 ```
 
-Guilds with health bars are set up by `setup_3kdb_hpbar`. Some guilds also have `maint`, which keeps chosen defenses up. Use `maint-help` to find out more.
+Guilds with health bars are set up by `setup_3kdb_hpbar`. Some guilds also have `maint`, which keeps chosen defenses up. Use `maint-help` to find out more. For mages, maint comes back on by itself after a linkdeath. After a reboot it stays off and says so, because your spells and contingencies are gone. Type `maint` then and it sets them up again, greater or normal, whichever you have.
 
 **Changing guild:** swap in the game as normal, and 3kdb follows:
 
@@ -1076,15 +1106,15 @@ If 3kdb has no scripts for the guild you name, only the game swaps and 3kdb says
 
 ## Trackers and reports
 
-- `3kReport` is the kill report. `3kReport 10` shows your last 10 kills, and `3kReport <mob>` filters by mob. `3kReport-clear` clears it. At 1000 kills it clears itself and tells you, since a report that grows all session can get big enough to crash tt++. `toggle report_cap` turns that off.
-- `dstats` is the damage report, and `dreset` resets it. It needs the numbers perk.
+- `3kreport` is the kill report. Capitals don't matter, so `3kReport` works too. `3kreport 10` shows your last 10 kills, and `3kreport <mob>` filters by mob. `3kreport-clear` clears it. The bottom of the report says when it clears itself. At 1000 kills it clears itself and tells you, since a report that grows all session can get big enough to crash tt++. `toggle report_cap` turns that off.
+- `dstats` is the damage report, and `dreset` resets it. It needs the numbers perk. DAMAGE TAKEN at the bottom shows how hard melee and each type of special hit you: average, total, best and hits.
 - 3kdb checks for the numbers perk at each login, including coming back from linkdeath, by sending `numbers` and hiding the answer. If the game doesn't answer, it finds the perk from your first `You hit ... for N damage.` line instead. `toggle numbers` turns it off: 3kdb sends `numbers off` to the game and acts like you don't have the perk, so no `dstats`, and it aims at mobs by their short name. Turning it back on sends `numbers on`. Typing `numbers on` or `numbers off` yourself flips the toggle to match, and nothing you type is hidden. `numbers-info` shows where it's at.
-- `defStats` is the defense report, and `defStats_reset` resets it.
+- `defstats` is the defense report, and `defstats_reset` resets it. It shows the attacks on you (melee swings with the misses included, specials, and what you dodged or blocked with a shield), the specials by damage type, and what each of your defenses did. It counts the fight text, so it doesn't need the numbers perk. With the perk on, it also shows how hard melee and each type of special hit, and the five mobs with the hardest specials. Those are raw hits, before your guild and gear reduce them, so not the HP you lost. Hiding the `[DMG INC]` lines (gag group `combat_inumbers`) changes nothing here, they are still counted.
 - `istats` is the item tracker, and `istats_reset` resets it.
 - `rounds` is the combat round tracker. Turn it on with `toggle rounds`. It shows your rounds all time, this session, and how many each guild level took. It reads your guild level from `score`, and `recover` checks `score` by itself, for any guild. `rounds note <text>` adds your own line to the log, `rounds check` reads `score` again, and `rounds-help` explains it all. 3kdb also reads `score` (hidden) at every login and return from linkdeath, and typing `score` yourself always shows it. It keeps its own count, so nothing that clears `total_rounds` touches it. The count is saved every round to `logs/<your system username>/rounds/`, so a crash or linkdeath loses at most one round.
 - `reset_xp` resets the XP tracker on the data panel.
 - At each login, and coming back from linkdeath, 3kdb sends `i` (corpse, cooler and freezer counts), `score` (coins, guild level, the necro tier) and, 10 seconds later, `who2` (the players online list). The `i` and `score` are hidden, however much you carry, and the `who2` list shows. `toggle hide_login_inventory`, `toggle hide_login_score` and `toggle hide_login_who` pick which are hidden. `toggle login_inventory`, `toggle login_score` and `toggle login_who` stop one from being sent at all. With `login_inventory` off the cooler is still examined, and a freezer and its corpse count are remembered from last time. With `login_score` off coins show 0 until the next coins check, and the necro hpbar's `Cr[]` shows the next circle % until a `score`. With `login_who` off, players in a room are still spotted. The `profs` 3kdb sends at login to load your profession's scripts is hidden too (`toggle hide_login_profs`), and once everything at login has been sent, 3kdb sends one `look` (`toggle login_look` turns that off) and then shows `==========  3kdb has finished loading  ==========` under the room. Necros: the `repower` 3kdb sends by itself (at login, after each repower and when a soulbind breaks) is hidden with `toggle hide_repower`, even when your familiar passes it on, and a `repower` you type always shows. `toggle repower_check` stops 3kdb sending it, for players with their own hpbar. Its description in `toggle-list` says what stops working then.
-- After each kill, 3kdb checks `xp` and `coins` (and `(cstats` for Eternals with `toggle 3kreport` on) to track what the kill gave. `toggle kill_stats` turns those checks off. Kills still count, but the XP tracker, bot stats and `3kReport` show 0 xp and coins earned while it's off. Mages still check `coins`, since their familiar fetches need it. Turning it back on starts counting from your xp at that moment.
+- After each kill, 3kdb checks `xp` and `coins` (and `(cstats` for Eternals with `toggle 3kreport` on) to track what the kill gave. `toggle kill_stats` turns those checks off. Kills still count, but the XP tracker, bot stats and `3kreport` show 0 xp and coins earned while it's off. Mages still check `coins`, since their familiar fetches need it. Turning it back on starts counting from your xp at that moment.
 - To keep those checks but not see them, `toggle hide_kill_xp` hides the xp lines, `toggle hide_kill_coins` the coins lines, and `toggle hide_kill_eternal` the Eternal `HP: ... Energy: ... G2L:` line. They're all off to start. Only the checks after a kill are hidden, so an `xp`, `coins` or `(hp` you type still shows.
 - To turn off one kind of tracking but keep the rest, `toggle xp_tracking` stops the `xp` check, `toggle coins_tracking` the `coins` check, and `toggle eternal_tracking` the Eternal `(hp` check. They're all on to start. With one off, the kill still counts and what that check measured shows 0 for the fight. Mages still check `coins`, since their familiar fetches need it. Turning one back on reads the value again first, so nothing from while it was off gets counted as one kill. `toggle 3kreport` is separate: it only stops the Eternal `(cstats` check.
 - `reset_gxp` resets guild experience tracking.
@@ -1231,12 +1261,11 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `beloch_echo` | on | Shows a BELOCH LIFE DOWN banner each time Beloch shakes off a killing blow |
 | `beloch_fight` | off | Deep Mountain Arena: when Beloch storms out (your challenge or anyone's), attacks him. Only Beloch, challenge_all brings out the other fighters. It never challenges Beloch by itself, and does nothing outside the arena |
 | `bigchat` | off | Turning it on turns halfchat off. Stretches the chat window and the Idle/Deadman box down to the hpbar and hides game text. It's still logged and in your scrollback, and turning bigchat off shows it. Good for catching up on chat. Does nothing while hidechat is on |
-| `brief_walk` | on | Speedwalks (go, bots heading to their start, trips) turn the game's brief on with no minimap, so less text comes back, then put your own brief setting back after the last move. Off: speedwalks leave brief alone |
 | `capsules` | off | Section Z: swallows another blue or orange capsule when one wears off |
 | `capsules_green` | off | Section Z: swallows another green capsule when one wears off |
 | `chatlog_says` | on | Puts players' says in your chat window. Only names on the players online list (the who2 at login, then people logging in) count, so mobs' says stay out |
 | `cheflog` | off | Chef logs every dish (ingredients, times, chef progress, and effects when chefeat is on) to logs/cooking.csv (chefauto, chefpick and chefreport read it) |
-| `coins_tracking` | on | Checks coins after each kill for the coins earned in bot stats and 3kReport. Off: no check, coins earned show 0. Mages still check, their familiar fetches need it. Turning it back on checks coins again first |
+| `coins_tracking` | on | Checks coins after each kill for the coins earned in bot stats and 3kreport. Off: no check, coins earned show 0. Mages still check, their familiar fetches need it. Turning it back on checks coins again first |
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
@@ -1296,6 +1325,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `hide_login_profs` | on | Hides the profs list 3kdb sends at login, whatever professions you have. It still runs, so your profession's scripts still load. A profs you type still shows |
 | `hide_login_score` | on | Hides the score 3kdb sends at login. The score still runs, so coins, guild level and the necro tier still fill in. login_score off stops the score. A score you type still shows |
 | `hide_login_who` | off | Hides the who2 list 3kdb sends at login. It still runs, so the players list still fills in. login_who off stops it. A who2 you type still shows |
+| `hide_mip_unhandled` | on | Hides the UNHANDLED MIP line for flags the game sends that 3kdb does nothing with. Off shows them, handy to spot new ones the game starts sending |
 | `hide_repower` | on | Necros: hides the repower list 3kdb sends by itself (at login, after each repower and when a soulbind breaks). It still runs, so the hpbar and strategies still know which powers are ready. A repower you type always shows |
 | `hidecaption` | off | Hides the caption panel under the map, and the map stretches down into its space. With hidemap on too, chat and game text get the full width |
 | `hidechat` | off | Hides the chat window so game text gets more room. Chat is still logged and tracked, and the one row TELLS/PARTY/CLAN/GUILD/HM header still shows and lights up (hidechat_header hides that too). Same as hidechat/showchat |
@@ -1303,7 +1333,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `hidemap` | off | Hides the map to give its space to the side panel. go and bots still work |
 | `hideticker` | off | Hides the Idle/Deadman/uptime/reboot/round box so game text gets more room. Deadman, idle and the timers still run. Same as hideticker/showticker |
 | `input_echo` | on | Keeps your last command on the input line, highlighted, after you send it. Any key but enter clears it |
-| `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kReport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
+| `kill_stats` | on | After each kill, checks xp, coins and (cstats (Eternals with 3kreport) for the xp tracker, bot stats and 3kreport. Off: kills still count, xp and coins earned show 0. Mages still check coins for their familiar |
 | `knight_shield` | on | When bash fails (There is no reason to 'bash' here) outside a song, removes your shield and wears the knight shield again |
 | `level_notify` | on | A NOTE in your chat window (and Discord general) when anyone in the mage guild gains a guild level, from the [[MAGE]] has become ... level line |
 | `login_dblog` | on | At login, says how many new 3kdb changes came in since dblog last showed the list. Off: dblog doesn't check at login, typing dblog still works |
@@ -1332,10 +1362,11 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `pol_torch` | on | Lights and keeps the torch the Wisewoman gives you in PoL |
 | `portal_ctell` | off | Zodiacs: portal_notify, and ctells your clan too |
 | `portal_notify` | off | Zodiacs: NOTE in your chat window (and Discord) when timecheck shows a portal (tome) hour |
+| `puppy_rescue` | off | While the puppies bot runs, rescues each puppy in the Puppy Mill pen for 1000 coins, which raises your Pinnacle Pound reputation (about 200 each). Off: the puppies are looted by your corpse actions |
 | `recover_parser_off` | off | Necros: recover also sends parser off |
 | `repower_check` | on | Necros: 3kdb sends repower at login, after each repower and when a soulbind breaks, to read which repower powers are ready. Off, for players with their own hpbar: never sent, so the hpbar's Prime, Bfuse, Maim, Di/Nocturnum, GH, BA, Soulbind, Skullfire, CU, UG and Souls stop updating, and after your next repower the strategies stop using invoke prime, diurnum/nocturnum, bloodfuse, unholy ground, soulbind, bloodarc and grim harvest, since they only use powers repower showed as ready |
 | `reforge_notify` | off | Reforgers: NOTE in your chat window (and Discord) when you gain a reforge charge |
-| `report_cap` | on | Clears the 3kReport kill report after 1000 kills and tells you why. Off: it keeps every kill until you type 3kReport-clear, and a long session can get it big enough to crash tt++ |
+| `report_cap` | on | Clears the 3kreport kill report after 1000 kills and tells you why. Off: it keeps every kill until you type 3kreport-clear, and a long session can get it big enough to crash tt++ |
 | `reps` | on | Reputation tracking: after a rep message checks reps -short once and shows the REPS REPORT. Off: sends nothing and doesn't track, rep messages just show |
 | `rewield` | on | Wields your weapon again when you're disarmed, picking it up off the floor first and keeping it again after. Bots that need it, like the zodiac ones, still rewield |
 | `rolm_runes` | on | Rod of Lordly Might: touches the angel rune for evil mobs or the demon rune for good ones, for the bot's mobs when a bot starts and again for each mob you fight whose alignment is known (common/areas/mob_alignments.tin). Off leaves the rune alone. Does nothing without the rod wielded or an attuned rune |
@@ -1349,12 +1380,13 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `sz_dev` | on | Section Z: after Brain the bots visit the Developer and finish in the arcade. Off: they pause game out to the arcade and finish there |
 | `sz_shield` | on | Section Z: the bots pick up and keep the barrier shield Brain drops (it binds on pickup) before leaving Brain's room |
 | `teleport` | on | Pulls the rope when someone offers you a teleport |
+| `titan_challenge` | off | Deep Mountain Arena 2 (go titans): challenges the next titan a few seconds after the last one died, until you turn it off, leave or go idle. The first challenge is yours |
 | `tskill` | on | Sends tskill when the game tells you a skill is ready to train |
 | `worlddrops` | off | Pauses the bot when a world drop shows up |
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
 | `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |
-| `xp_tracking` | on | Checks xp after each kill for the XP tracker, bot stats and 3kReport. Off: no check, kills still count but xp earned shows 0. Turning it back on reads your xp again first, so xp from while it was off isn't counted |
-| `zel_headband` | on | Zelligar's Castle: the zelligars and zelligars-headband bots pick up and keep Zelligar's Headband after he dies (it binds on pickup) |
+| `xp_tracking` | on | Checks xp after each kill for the XP tracker, bot stats and 3kreport. Off: no check, kills still count but xp earned shows 0. Turning it back on reads your xp again first, so xp from while it was off isn't counted |
+| `zel_headband` | on | Zelligar's Castle: picks up and keeps Zelligar's Headband after he dies, with a bot or without (it binds on pickup, a second one is left there) |
 
 ### Hide spam (gags)
 
@@ -1371,7 +1403,13 @@ That lists the groups you can hide, such as combat spam and blank lines.
 
 A hidden line still does its work: actions, bots and trackers read it as before, it just isn't shown. `gag-` and `gag-clear` take every gag of the group away again.
 
-Special attacks of mobs in 130 areas are counted for `defStats`, with their damage type where the text gives it away. `combat_area` and `combat_generic` both hide them.
+#### Mob specials
+
+3kdb knows the special attacks of mobs in 162 areas. You see their lines as they happen, unless `combat_area` or `combat_generic` hides them:
+
+- `gag- combat_area` and `gag- combat_generic` show them.
+- `gag+ combat_area` hides them.
+- `defstats` shows how many you took, by damage type where the text gives it away. Hidden ones are counted too.
 
 The gags are in `common/gags/`. There's a small file for each area (`common/gags/area/`) and guild (`common/gags/guild/`), and the specials are in `modules/defense_tracker/specials/`, also one file for each area. A new file needs a `#read` line in the `index.tin` next to it. `gags_area.tin` and `gags_combat_guild.tin` are copies for clients like dankclient, which look for those names. After changing an area or guild file, run `python3 scripts/gag_lists.py` to update them.
 
@@ -1929,7 +1967,7 @@ Run `ld` and log back in, or run `.reload`, to load the new code. If only one fi
 - **`logs/`:** your chat and session logs
 - **`vars/`:** the saved reboot times, door combos, Rastafan Hell's exit words and dblog's list of changes, shared by all your characters
 - **`scripts/`:** helper scripts, such as the Python one that posts to Discord and `dblog.sh`, which `dblog` uses to ask GitHub.
-- **`docs/`:** these guides, `areas.md`, every area `adata` knows about (one page each in `docs/areas/`), and `quests.md`, every quest `qdata` knows about (one page each in `docs/quests/`)
+- **`docs/`:** these guides, `areas.md`, every area `adata` knows about (one page each in `docs/areas/`), `facts.md`, general facts and tips, and `quests.md`, every quest `qdata` knows about (one page each in `docs/quests/`)
 
 [Back to top](#3kdb-manual)
 
@@ -1941,7 +1979,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 
 ### General
 
-- `findhere`: finds where you are on the mud to correct map.
+- `findhere`: finds where you are on the mud to correct map. It goes by the game's own room number first when that room is known, and otherwise by the room's name, description and exits.
 - `go`: map run to speedrun. Pauses a running bot first, and inside the Section Z game waits for a fight to end. Usage: `go <speedrun>`
 - `setup_3kdb`: Recommended mud prefs and first-run 3kdb client setup.
 - `dblog`: recent 3kdb changes from GitHub, 10 at a time. dblog more, dblog all, dblog <words>, file, by, since, show <hash>, new. dblog help explains. Usage: `dblog [more|all|<count>|<words>|file <part>|by <name>|since <when>|show <hash>|new|help]`
@@ -1955,7 +1993,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `cwho1`: list currently online clan members.
 - `calc`: perform mathematical calculations. Usage: `calc <mathproblem> - Ex: calc 100/5*25`
 - `dwitch`: duplicate witch then dove them & attack first witch.
-- `sra`: search the room for hidden things. It examines and searches the room's own items (sent by the game over MIP) and every word of the description, ten words at a time with no waiting between them, then searches the words each answer mentions. A big room goes in batches of 80 words with a 3 second pause between them, up to 400 words in all. At the end it lists what answered, the lines that hint at something to try (pull, push, enter...) and the words that gave nothing. `sra <words>` searches only those words, `sra items` only the room's items, `sra last` shows the report again, `sra stop` stops, and `sra wait <secs>` sets how long a batch of words gets to answer before it moves on (10 seconds, raise it on a slow link).
+- `sra`: search the room for hidden things. It examines and searches the room's own items (sent by the game over MIP) and every word of the description, ten words at a time with no waiting between them, then searches the words each answer mentions. A big room goes in batches of 80 words with a 3 second pause between them, up to 400 words in all. It also sends plain `search` ten times, since some hidden ways only show that way and only after a few tries. At the end it lists what answered, the lines that hint at something to try (pull, push, enter...) and the words that gave nothing. `sra <words>` searches only those words, `sra items` only the room's items, `sra last` shows the report again, `sra stop` stops, and `sra wait <secs>` sets how long a batch of words gets to answer before it moves on (10 seconds, raise it on a slow link).
 - `roomnouns`: strip filler words from the room description and list the nouns left. Usage: `roomnouns' or roomnouns <text>`
 - `gags`: setup gags for a variety of things around the mud.
 - `gag+`: turn on one gag group by list name. Usage: `gag-plus then group name from gags output`
@@ -2046,7 +2084,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
 - `artdata`: lists every guild artifact with its guild, what it does and notes. A word after it keeps only the rows that have it. Usage: `artdata [word]` or `artdata help`
 - `wddata`: lists every world drop with what it does and notes. A word after it keeps only the rows that have it. Usage: `wddata [word]` or `wddata help`
-- `idata`: looks up gear in 3kdb's own item data plus what was learned in game, with resists or damage, eq slot, binding, area, mob, room, how to get there and the full examine. On its own it lists every item. Usage: `idata`, `idata <words>`, `idata <slot>`, `idata kills <class, area or mob>`, `idata <number>` or `idata help`
+- `idata`: looks up gear in 3kdb's own item data plus what was learned in game, with resists or damage, eq slot, binding, area, mob, room, how to get there and the full examine. On its own it lists every item. Usage: `idata`, `idata <words>`, `idata <slot>`, `idata kills <class, area or mob>`, `idata random <kind or words>`, `idata keys <words>`, `idata <number>` or `idata help`
 - `skillscan`: lists the mudwide skills (mskills) you have points in, with how far each can go. Usage: `skillscan`, `skillscan all` or `skillscan <word>`
 - `rohscan`: what each Ring of Hearts you carry gives your mudwide skills, with the +1 or +2, and which is the best for you. Usage: `rohscan`, `rohscan box`, `rohscan look`, `rohscan last`, `rohscan skills`, `rohscan stop` or `rohscan help`
 - `rohwant`, `rohavoid`: the mudwide skills you want, and never want, on a Ring of Hearts. Usage: `rohwant <skill, skill>`, `rohwant add <skill>`, `rohwant remove <skill>` or `rohwant clear`
@@ -2172,32 +2210,32 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 
 ### Trackers
 
-- `3kReport`: 3kdb kill report - reports all kills - filter last # of kills or by mob name. Usage: `3kReport' or 3kReport <#/mob>`
-- `3kReport-clear`: 3kdb kill Report - clear data.
+- `3kreport`: 3kdb kill report - reports all kills - filter last # of kills or by mob name. Usage: `3kreport' or 3kreport <#/mob>`
+- `3kreport-clear`: 3kdb kill Report - clear data.
 - `summonDmg`: mage summon damage report.
 - `summonDmg-clear`: mage summon damage report - clear data.
 - `summonDmgVaf`: mage summon damage report - requires numbers vaf perk.
 - `reset_gxp`: general guild gxp tracking reset.
 - `reset_xp`: xp tracker reset - kills and xp shown in the caption when no bot is running.
-- `dstats`: damage tracking report - requires numbers vaf perk.
+- `dstats`: damage tracking report, dealt and taken - requires numbers vaf perk.
 - `dreset`: reset damage tracker.
 - `numbers-info`: shows toggle numbers, if 3kdb found the numbers vaf perk and if dstats is loaded.
 - `truckDmg-clear`: reset truck damage tracking.
 - `mountDmg-clear`: reset mount damage tracking.
 - `supportDmg-clear`: reset support mech damage tracking.
-- `defStats`: defense tracking report.
+- `defstats`: defense report - attacks on you, specials by damage type and what your defenses stopped, with the numbers perk also how hard they hit.
 - `istats`: item tracker extraordinaire.
 - `istats_reset`: reset item tracker.
 - `rounds`: combat rounds all time, this session and per guild level, plus each necro tier message from read runes. Turn on with toggle rounds. Usage: `rounds`, `rounds note <text>` or `rounds check`
 - `rounds-help`: what the round tracker does and its commands.
-- `defStats_reset`: reset defense stats tracker.
+- `defstats_reset`: reset the defstats counts.
 - `spellDmg-clear`: clear spell damage tracker.
 - `fdmgStats`: fremen damage approximation report - no numbers perk needed.
 - `fdmgTable`: fremen damage band breakdown - optional source arg. Usage: `fdmgTable <source>`
 - `fdmgReset`: reset fremen damage approximator.
-- `3kReport-config`: configure kill report options.
-- `3kReport+`: add kill report filter.
-- `3kReport-`: remove kill report filter.
+- `3kreport-config`: configure kill report options.
+- `3kreport+`: add kill report filter.
+- `3kreport-`: remove kill report filter.
 - `.reps`: reputation tracking.
 
 ### Crafting
@@ -2354,6 +2392,7 @@ A `ROLM rune:` line says what it did: which rune it touched and for which bot or
 - `luc farm`: Lucanus bot: go after every piece, the ones you have too, for more copies. On or off, saved.
 - `luc next`: Lucanus bot: leave the boss it is on, it comes back to it after the other bosses.
 - `luc reset`: want every Lucanus piece again, to run the whole set again.
+- `crabpit`: Marble Plinths. Gets the crab shell if you have none, then crabwalks against the contestant and the champion. Once you beat the champion it does the queen's errand that makes the shell pristine. `crabpit shell` checks for the shell, `crabpit stop` ends it early
 
 ### Science areas
 

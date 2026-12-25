@@ -1,5 +1,21 @@
 #class {mipstats} {open};
 
+#NOP ***** XP and Level (BCA) *****;
+#NOP -- The game started sending BCA in December 2026. It looks like 21725723049984~15722726096896~23584089145344~143;
+#NOP -- mipxp[total] = your total xp right now, the same number the xp command shows.;
+#NOP -- mipxp[start] = the xp where your level starts.;
+#NOP -- mipxp[next] = the total xp you need for your next level.;
+#NOP -- mipxp[level] = your level.;
+#NOP -- So what is left to go is next minus total, and total minus start is what you made in this level.;
+#NOP -- It comes by itself during fights, so mipxp is empty until the first one. No command has to be sent for it.;
+#NOP -- Nothing uses it yet. The xp tracker still reads the xp command.;
+#VAR {mipxp} {{total}{}{start}{}{next}{}{level}{}};
+#ALIAS {.mipProcessBCA} {
+	#REGEX {%1} {^{[0-9-]*}~{[0-9-]*}~{[0-9-]*}~{[0-9]+}$} {
+		#VAR {mipxp} {{total}{&1}{start}{&2}{next}{&3}{level}{&4}};
+	};
+};
+
 #NOP ***** Combined Stats Data *****;
 #ALIAS {.mipProcessFFF} {
 	#VAR {mip[FFF][rest]} {%1};
@@ -694,32 +710,57 @@
 #NOP -- round_carry adds the earlier rounds so mip[total_round] counts the whole fight.;
 #NOP -- A fight left for another mob is kept in round_carry_keep (the last 5), so its rounds come back with it after fights on the way.;
 #NOP -- A mob's death ends its count (.processDeathReport in common/corpsetrig.tin).;
+#NOP -- After a kill or a change of target the game can still send the old mob's round number, often with the next mob's name already up.;
+#NOP -- Counted for the next mob, it would start at the rounds of the one before. round_carry_dead holds the last round of a mob that died,;
+#NOP -- and a number that high is left out until it changes. round_carry[start] does the same for a target left alive.;
 #if {&{round_carry_keep} == 0} {
     #var round_carry_keep {};
+};
+#if {&{round_carry_dead} == 0} {
+    #var round_carry_dead {};
+};
+#alias {.roundCarryDied} {
+    #var round_carry_dead {{round}{$round_carry[peak]}{seen}{0}};
+    #var round_carry {};
+    #unvar mip[total_round];
 };
 #alias {.roundCarry} {
     #if {$mip[round] < 1} {
         #return;
     };
+    #if {"$round_carry_dead[round]" != ""} {
+        #if {$mip[round] >= $round_carry_dead[round] && ($round_carry_dead[seen] == 0 || $mip[round] == $round_carry_dead[seen])} {
+            #var round_carry_dead[seen] $mip[round];
+            #return;
+        };
+        #var round_carry_dead {};
+    };
     #if {"$enemy[name]" != "$round_carry[name]"} {
+        #var round_carry_start 0;
         #if {"$round_carry[name]" != ""} {
-            #math round_carry_kt {$round_carry[base] + $round_carry[peak]};
-            #var round_carry_keep[$round_carry[name]] $round_carry_kt;
+            #if {$mip[round] > 1 && $mip[round] >= $round_carry[peak]} {
+                #var round_carry_start $mip[round];
+            };
+            #math round_carry_kt {$round_carry[base] + $round_carry[peak] - $round_carry[start]};
+            #if {$round_carry_kt > 0} {
+                #var round_carry_keep[$round_carry[name]] $round_carry_kt;
+            };
             #if {&round_carry_keep[] > 5} {
                 #unvar round_carry_keep[+1];
             };
         };
-        #var round_carry {{name}{$enemy[name]}{base}{0}{peak}{0}};
+        #var round_carry {{name}{$enemy[name]}{base}{0}{peak}{0}{start}{$round_carry_start}};
         #if {&round_carry_keep[$enemy[name]]} {
             #var round_carry[base] $round_carry_keep[$enemy[name]];
             #unvar round_carry_keep[$enemy[name]];
         };
     };
     #if {$mip[round] < $round_carry[peak]} {
-        #math round_carry[base] {$round_carry[base] + $round_carry[peak]};
+        #math round_carry[base] {$round_carry[base] + $round_carry[peak] - $round_carry[start]};
+        #var round_carry[start] 0;
     };
     #var round_carry[peak] $mip[round];
-    #math mip[total_round] {$round_carry[base] + $mip[round]};
+    #math mip[total_round] {$round_carry[base] + $mip[round] - $round_carry[start]};
 };
 
 #class {mipstats} {close};

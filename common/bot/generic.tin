@@ -14,6 +14,8 @@
 #NOP -- Mages with maint on swap protection from good or evil to this bot's mobs (common/guilds/mage/aliases.tin);
 #if {"$guild" == "mage" && &{botMobAlign}} {.mage_align_auto bot};
 
+#NOP -- 1 once a room line came after the bot loaded, see the prompt action in common/room.tin;
+#var bot[room_seen] 0;
 #var bot[foundmob] 0;
 #var bot[foundobject] 0;
 #var bot[foundplayer] 0;
@@ -46,6 +48,9 @@
 #NOP -- bot_finish_on to a line that shows up once it gets there. The bot then holds after its last step;
 #NOP -- and finishes on that line, so a loop or bot cycle starts from the right room (see .botFinishWait);
 #var bot[finish_wait] 0;
+#NOP -- 1 once the last step is sent and the bot still has to look at the last room (see .botStep);
+#var bot[last_room] 0;
+#undelay {bot_last_room};
 #if {&{bot_finish_on}} {
     #action {$bot_finish_on} {.botFinishArrived} {1};
 };
@@ -72,6 +77,10 @@
         #list botmobs add {{{long} {An undead wrack} {target} {wrack}}};
     };
     #var bot[mobs] $botmobs;
+    #NOP -- The Christmas names of these mobs too (common/bot/holiday_names.tin).;
+    #if {&{holiday_mobs}} {
+        .bot_holiday_names;
+    };
     #var ride[bot_took] 0;
     #var bot[ride_held] 0;
     #var bot[ride_tries] 0;
@@ -218,7 +227,7 @@
 };
 
 #alias .botStep {
-    #NOP -- Asleep, the game refuses every move. The bot goes on from .bot_woke in modules/map/maphelper.tin.;
+    #NOP -- Asleep or paralyzed, the game refuses every move. The bot goes on from .bot_woke or .bot_unparalyzed in modules/map/maphelper.tin.;
     #if {"$bot_asleep" == "1"} {
         #return;
     };
@@ -246,6 +255,13 @@
                 #echo {<cfb>   BOT HOLDING: BLOODARC IS ACTIVE   <088>};
             };
         } {
+            #NOP -- The last room came and nothing in it is left to kill, so the bot is done;
+            #if {"$bot[last_room]" == "1" && $bot[step] > &bot[steps][]} {
+                #var bot[last_room] 0;
+                #undelay {bot_last_room};
+                .botComplete;
+                #return;
+            };
             #NOP -- bot_step_hook: an alias a player can set in their own files, run before each step is sent.;
             #NOP -- It may pause the bot (.pause) to hold this step, then carry on later with .. (the step is sent then).;
             #NOP -- Nothing runs when the variable doesn't exist, so it changes nothing for anyone who hasn't set it.;
@@ -277,7 +293,7 @@
                     #if {&{bot_finish_on} || &{bot_finish_vnum}} {
                         .botFinishWait;
                     } {
-                        .botComplete;
+                        .botLastStep;
                     };
                 } {
                     ${bot[steps][${bot[step]}]};
@@ -286,6 +302,42 @@
             };
         };
     };
+};
+
+#NOP -- The last step is on its way. Finishing right here would leave a mob in the last room alive, so after a plain move the bot;
+#NOP -- waits for that room, fights what is in it and finishes on the next step. The step counter goes one past the end for that,;
+#NOP -- so a move that failed steps it back and sends the last step again like any other.;
+#NOP -- A lap that loops goes on in that room anyway, and a step that is a command of its own finishes right away.;
+#alias {.botLastStep} {
+    #var bot_last_wait 0;
+    #regex {$bot[steps][$bot[step]]} {{^(?:[nsewud]|[ns][ew]|out|enter|leave)$}} {
+        #var bot_last_wait 1;
+    };
+    #if {$bot[loop] && "$bot[stats][loop][mobs]" != "0"} {
+        #var bot_last_wait 0;
+    };
+    #if {"$bot[alias]" == "{kayos|findevent|findevent2}" || "$bot[finish_wait]" != "0"} {
+        #var bot_last_wait 0;
+    };
+    #if {!$bot_last_wait} {
+        .botComplete;
+        #return;
+    };
+    #var bot[last_room] 1;
+    #math bot[step] {$bot[step] + 1};
+    #delay {bot_last_room} {.botLastLook} {5};
+};
+
+#NOP -- No room came after the last step, so finish anyway, but not in a fight, on a ride or while the bot is held.;
+#alias {.botLastLook} {
+    #if {"$bot[last_room]" != "1" || "$bot[active]" != "1"} {
+        #return;
+    };
+    #if {$bot[paused] || $bot[foundmob] || $incombat || $bloodarc_active || "$bot_asleep" == "1" || @ride_waiting{}} {
+        #delay {bot_last_room} {.botLastLook} {5};
+        #return;
+    };
+    .botStep;
 };
 
 #alias {.botStopWalking} {
@@ -414,6 +466,10 @@
 #NOP -- comes back (.determineBotAction, .mapSlip or mapUndo clear bot[await]), or 5 seconds in case it never does.;
 #NOP -- .. always glances, for when you need to kick it yourself;
 #alias {.bot} {
+    #NOP -- Asleep or paralyzed the glance would only be refused. The bot goes on from modules/map/maphelper.tin.;
+    #if {"$bot_asleep" == "1"} {
+        #return;
+    };
     #if {$bot[paused] == 0} {
         #format bot_now {%T};
         #if {"$bot[await]" != "" && "$bot[await]" != "0"} {
@@ -429,6 +485,9 @@
 #NOP -- A kill while a bot runs. corpsetrig.tin calls this a moment after the death line.;
 #NOP -- Nothing is printed for it, since a line printed while the hpbar is still coming in splits the hpbar.;
 #alias {.botRegisteredKill} {
+    #NOP -- A kill proves the bot isn't stuck. bot_ticker can start its kick while the client doesn't count a new fight yet.;
+    #undelay {bot_kick};
+    #undelay {bot_restart};
     #var botTickler 0;
     #delay {bot_tickler} {#var botTickler 1} {4};
     #NOP -- If the bot is running in reverse mode, flip it after killing a monster;
@@ -534,11 +593,14 @@
 #NOP -- After three of those in a row the other words of its name are tried, from the last one back, three tries each.;
 #NOP -- When no word works the mob is left out for the rest of the run, so the bot walks on.;
 #alias {.botTargetMissed} {
-    #if {"$bot[found_long]" == ""} {
+    #NOP -- The names are compared without their quote marks, which would break the checks;
+    #var btm_long {$bot[found_long]};
+    #replace btm_long {"} {};
+    #if {"$btm_long" == ""} {
         #return;
     };
-    #if {"$bot[miss_long]" != "$bot[found_long]"} {
-        #var bot[miss_long] {$bot[found_long]};
+    #if {"$bot[miss_long]" != "$btm_long"} {
+        #var bot[miss_long] {$btm_long};
         #var bot[miss_n] 0;
         #var bot[miss_tried] { $mob[target] };
     };
@@ -561,7 +623,9 @@
         };
     };
     #loop &bot[mobs][] 1 btm_i {
-        #if {"$bot[mobs][$btm_i][long]" == "$bot[found_long]"} {
+        #var btm_name {$bot[mobs][$btm_i][long]};
+        #replace btm_name {"} {};
+        #if {"$btm_name" == "$btm_long"} {
             #if {"$btm_new" == ""} {
                 #list bot[mobs] delete $btm_i;
             } {
@@ -577,17 +641,21 @@
     };
     #unvar btm_text;
     #unvar btm_words;
+    #unvar btm_name;
 };
 
 #NOP -- Some mobs stay in the room in death convulsions and still answer to their name.;
 #NOP -- A kill that hits such a body gets "Trooper is not a living thing." and no fight starts.;
 #NOP -- So the kill goes to the next one with that word, up to the fifth, instead of waiting for the stuck kick.;
 #NOP -- Priority 9 so a bot's own action on this line (the zodiac bots) still runs instead.;
-#action {^%w is not a living thing.$} {
-    #if {$bot[active] && !$bot[paused] && !$incombat && $bot[foundmob]} {
+#NOP -- An action elsewhere that has to win on this line calls .botNotLiving itself, since only one action runs per line.;
+#NOP -- The client can still count as in combat for a moment after a kill, so that is not checked here.;
+#action {^%w is not a living thing.$} {.botNotLiving} {9};
+#alias {.botNotLiving} {
+    #if {$bot[active] && !$bot[paused] && $bot[foundmob]} {
         .botKillNext;
     };
-} {9};
+};
 
 #alias {.botKillNext} {
     #var bkn_word {$bot_kill_target};
@@ -842,8 +910,25 @@
     };
 };
 
+#NOP -- .botFinishRide: tt++ fires one action per line, so a ride that lands on the same line as bot_finish_on never hears it.;
+#NOP -- It would stay open, time out a minute later and stop the next bot, so it is ended here.;
+#alias {.botFinishRide} {
+    #if {!@ride_waiting{}} {
+        #return;
+    };
+    #var bfr_line {};
+    #regex {$bot_finish_on} {{^\^?(.*?)\$?$}} {
+        #var bfr_line {&2};
+    };
+    #if {"$bfr_line" != "" && "$bfr_line" == "$ride_info[$ride[name]][arrive]%*"} {
+        #var ride[bot_took] 0;
+        .ride_arrived;
+    };
+};
+
 #NOP -- bot_finish_on came. A paused bot finishes on its next step, once it carries on;
 #alias {.botFinishArrived} {
+    .botFinishRide;
     #if {"$bot[finish_wait]" != "1"} {
         #return;
     };

@@ -1,6 +1,6 @@
 # The Kayos Wars
 
-**Fantasy**, mob class 38 to 41.6M
+**Fantasy**, mob class 38 to 66.2M
 
 - **Creator:** Flaxen
 - **Align:** Neutral (with the boss being evil)

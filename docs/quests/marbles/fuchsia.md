@@ -8,7 +8,7 @@ From Chaos: `enter, 2e, s, 2e, look at hole, 2n, 2w, s, enter, kill rat`
     > **20k : Hissing Rat**\
     > **19k : Hissing Rat**
 
-`search twigs, get wand, out, n, 6e, 3n, enter` ...wait to be flushed and you'll randombly be placed inside the sewer
+`search twigs, get wand, out, n, 6e, 3n, enter` ...wait to be flushed and you'll randomly be placed inside the sewer
 
 Return to Chaos: `hold wand, click my heels`
 

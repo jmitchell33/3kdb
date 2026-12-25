@@ -12,3 +12,16 @@
 - **Bots:** alphateam2
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A bloodthirsty alien | 12,003,274 | 0 | 0 | 9 |  |
+| A hideous alien | 7,784,104 to 10,942,639 | 0 | 0 | 9 | Alien talon (sharp) |
+| A vile alien | 6,853,159 to 10,338,509 | 0 | 0 | 10 |  |
+| A very evil alien | 10,112,283 | 0 | 0 | 10 |  |
+| A vicious alien | 9,747,057 | 0 | 0 | 8 |  |
+| A nasty alien | 7,601,992 | 0 | 0 | 7 |  |

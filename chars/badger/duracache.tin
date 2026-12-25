@@ -235,7 +235,35 @@
     #else {
         .dc_echo {Durantalist hasn't come back in 3 minutes, back to the cache room for your items.};
     };
-    .dc_walk {w} {$dc_room} {.dc_back_start};
+    #var dc_again 0;
+    #NOP -- A Lucanus piece just out of his corpse is smuggled here first, with 3 seconds for it before the walk back;
+    .dc_smug_fresh;
+    #if {$dc_smug} {
+        #delay {dc_leave_go} {.dc_walk {w} {$dc_room} {.dc_back_start}} {3};
+    } {
+        .dc_walk {w} {$dc_room} {.dc_back_start};
+    };
+};
+
+#NOP -- .dc_smug_fresh: smuggle each fresh piece that is on you, not worn and the only copy. dc_smug is 1 when one went.;
+#NOP -- luc_fresh and luc_carry come from common/areas/lucanus.tin. The piece leaves luc_fresh, so it isn't done twice,;
+#NOP -- and goes in smug_luc_wait, so it is looked for once more when your items are back (.smug_luc_late).;
+#alias {.dc_smug_fresh} {
+    #var dc_smug 0;
+    #if {!&{luc_fresh} || "$smug[on]" != "1"} {
+        #return;
+    };
+    #foreach {*luc_fresh[]} {dc_lp} {
+        #format dc_ln {%d} {$luc_count[$dc_lp]};
+        #if {"$luc_carry[$dc_lp]" == "1" && "$luc_worn[$dc_lp]" != "1" && $dc_ln < 2} {
+            .dc_echo {smuggling the $dc_lp of lucanus before going back to the cache room.};
+            #send {unkeep $dc_lp of lucanus};
+            #send {smuggle $dc_lp of lucanus};
+            #var smug_luc_wait[$dc_lp] 1;
+            #unvar luc_fresh[$dc_lp];
+            #var dc_smug 1;
+        };
+    };
 };
 
 #NOP -- @dc_dead{}: 1 once he died in this fight. The bot counted a kill since it went in and the last death;
@@ -327,10 +355,15 @@
     #class {dc_inv} {kill};
     #undelay {dc_try};
     #echo {<faa>DURA CACHE STOPPED: %1. The bot stays paused.<088>};
-    #if {&dc[items][] > 0} {
-        #echo {<faa>Still in the cache: &dc[items][] items (dccache lists them). In the cache room ($dc_room) type dcback to take them out.<088>};
+    #if {"$dc_empty" == "1"} {
+        #echo {<faa>The cache is empty, everything else is back on you. Look for what is missing, on the ground here too.<088>};
+        #echo {<faa>Then type dcback in the cache room ($dc_room). It checks again and the bot carries on.<088>};
+        #return;
     };
-    #echo {<faa>Then dcreset and .. to carry on.<088>};
+    #if {&dc[items][] > 0} {
+        #echo {<faa>Not checked back yet: &dc[items][] items (dccache lists them). In the cache room ($dc_room) type dcback to take them out.<088>};
+    };
+    #echo {<faa>If the bot doesn't carry on after that: dcreset and .. for the next step.<088>};
 };
 
 #NOP -------------------------------------------------------------------;
@@ -371,7 +404,8 @@
     #NOP -- Each inventory gets its own numbered marker. A late marker from an earlier inventory is only gagged,;
     #NOP -- it must never end this one before its lines come in.;
     #math dc_inv_n {$dc_inv_n + 1};
-    #action {^There is no reason to 'dc_iend%d' here.$} {
+    #NOP -- The {\d+} is on purpose: the always-on one above says %d, and two actions with the same text replace each other, so the always-on one would be gone afterwards.;
+    #action {^There is no reason to 'dc_iend{\d+}' here.$} {
         #line gag;
         #if {%%1 == $dc_inv_n} {
             .dc_inv_done;
@@ -508,6 +542,9 @@
     #var dc_pass 0;
     #var dc_full 0;
     #var dc_tmo 0;
+    #var dc_empty 0;
+    #var dc_bout {};
+    #var dc[leave] {};
     #list dc_mine create {};
     .dc_echo {caching your items before Durantalist.};
     .dc_inv {.dc_cache_mine};
@@ -975,15 +1012,19 @@
 #alias {.dc_cache_list} {
     #var dc_cl_then {%1};
     #list dc_left create {};
+    #NOP -- dc_empty: 1 only when the game itself said the cache is empty, never because no answer came;
+    #var dc_empty 0;
     #class {dc_try} {kill};
     #class {dc_try} {open};
     #action {^>%+$} {
         #list dc_left add {{@dc_clean{%%1}}};
     } {1};
     #action {^Cache what?$} {
+        #var dc_empty 1;
         .dc_cache_list_end;
     } {1};
     #action {^There used to be items cached here...$} {
+        #var dc_empty 1;
         .dc_cache_list_end;
     } {1};
     #class {dc_try} {close};
@@ -1062,6 +1103,8 @@
     #class {dc_try} {open};
     #action {^You remove %* from your cache} {
         .dc_try_end;
+        #NOP -- dc_bout: names that did come out of the cache, so a missing one of these may lie on the ground;
+        #var dc_bout[$dc_bname] 1;
         .dc_back_get;
     } {1};
     #class {dc_try} {close};
@@ -1089,8 +1132,21 @@
     .dc_back_next;
 };
 
+#NOP -- dc_rot: words of items that rot over time. One that is gone from the cache never stops the bot.;
+#var dc_rot {ancient rune};
+#function {dc_rots} {
+    #var result 0;
+    #foreach {$dc_rot} {dc_rw} {
+        #if {"%0" == "%*$dc_rw%*"} {
+            #var result 1;
+        };
+    };
+};
+
 #NOP -- .dc_back_check: every cached item has to be on you and kept. One that is there but not kept is;
-#NOP -- kept by its full name. One that isn't there at all stops the bot.;
+#NOP -- kept by its full name. One that isn't there at all stops the bot, and dc[items] then lists only those.;
+#NOP -- An item that rots (dc_rot) can be gone from the cache by itself, so it is only reported.;
+#NOP -- dcback after a stop checks again and lets go of anything the empty cache never gave back.;
 #alias {.dc_back_check} {
     #list dc_missing create {};
     #foreach {$dc[items][%*]} {dc_it} {
@@ -1108,7 +1164,12 @@
             };
         };
         #if {!$dc_found} {
-            #list dc_missing add {{$dc_it[name]}};
+            #if {"$dc_empty" == "1" && "$dc_bout[$dc_it[name]]" != "1" && (@dc_rots{$dc_it[name]} || "$dc_again" == "1")} {
+                #echo {<faa>DURA CACHE: $dc_it[name] was gone from the cache before it was opened, going on without it.<088>};
+                #unvar dc_bneed[$dc_it[name]];
+            } {
+                #list dc_missing add {{$dc_it[name]}};
+            };
         };
     };
     #NOP -- Fewer copies kept than before: the keeps couldn't find a word for it, so say so;
@@ -1125,6 +1186,17 @@
         #foreach {$dc_missing[%*]} {dc_m} {
             #echo {<faa>DURA CACHE: not back on you: $dc_m<088>};
         };
+        #if {"$dc_empty" == "1"} {
+            #list dc_newitems create {};
+            #foreach {$dc[items][%*]} {dc_it} {
+                #foreach {$dc_missing[%*]} {dc_m} {
+                    #if {"$dc_m" == "$dc_it[name]"} {
+                        #list dc_newitems add {{$dc_it}};
+                    };
+                };
+            };
+            #var dc[items] {$dc_newitems};
+        };
         .dc_stuck {&dc_missing[] items are not back on you};
         #return;
     };
@@ -1133,7 +1205,9 @@
     #var mage_mat_hold 0;
     .dc_echo {every item is back and kept.};
     bagcount;
-    #NOP -- dcback by hand leaves the bot alone;
+    #NOP -- A fresh Lucanus piece that went through the cache is smuggled now (smuggle.tin), before the bot goes on;
+    #delay {smug_luc_late} {.smug_luc_late} {1};
+    #NOP -- dcback by hand leaves the bot alone, only after a stop it carries on;
     #if {"$dc[leave]" == ""} {
         #return;
     };
@@ -1189,7 +1263,13 @@
         .dc_echo {go to the cache room ($dc_room, west of Durantalist) first.};
         #return;
     };
-    #var dc[leave] {};
+    #NOP -- After a stop on the way back dc[leave] still says which step the bot is at, so the bot carries on;
+    #var dc_again 0;
+    #if {"$dc[state]" == "stuck" && "$dc[leave]" != ""} {
+        #var dc_again 1;
+    } {
+        #var dc[leave] {};
+    };
     .dc_back_start;
 };
 
@@ -1202,9 +1282,11 @@
     #class {dc_inv} {kill};
     #undelay {dc_try};
     #undelay {dc_walk};
+    #undelay {dc_leave_go};
     #var dc[state] {};
     #if {&dc[items][] == 0} {
         #var mage_mat_hold 0;
     };
+    #var smug_luc_wait {};
     .dc_echo {state cleared. Items still listed: &dc[items][] (dccache).};
 };

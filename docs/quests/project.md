@@ -61,7 +61,7 @@ Genetic engineering, the cornerstone of the new progressive age of human augment
     > Sarah says: NEWS! You've brought us enough proof to go system wide with this broadcast! We'll plaster this stuff all over the airwaves! Every network will carry it! This is sure gonna send the ratings through the roof!\
     > Sarah grabs the camcorder and data chip from you and hurries them off to the news room.
     A mudwide message will appear:
-    > You stand shocked and in awe at the atrocities revealed by Locrian's expert investigative reporting.
+    > You stand shocked and in awe at the atrocities revealed by Byron's expert investigative reporting.
 
 Quest complete!
 

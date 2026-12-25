@@ -87,6 +87,32 @@
     .bpAltarDone;
 } {4};
 
+#NOP -- The Avatar of Hatred can put you in a frenzy, and until it ends the game refuses all but fighting.;
+#NOP -- After the kill it refused the corpse steps and the look that moves the bot on, so both are done again.;
+#NOP -- Each refusal starts the wait over, so this repeats until the frenzy is gone.;
+#action {^The hatred filling your mind will not let you focus on anything other}
+{
+    #delay {bp_hatred} {.bpHatredOver} {2};
+} {4};
+
+#alias {.bpHatredOver}
+{
+    #if {!$bot[active] || $bot[paused] || $incombat}
+    {
+        #return;
+    };
+    #var corpseTrigDelayed 0;
+    #if {$corpsetrigStatus && &corpseActions[] > 0}
+    {
+        .corpse_trig_from 1;
+    };
+    #NOP -- A list with a delay in it moves the bot on by itself when it is done.;
+    #if {!$corpseTrigDelayed}
+    {
+        glance;
+    };
+};
+
 #NOP -- The door of green fire refused, so the center is left out.;
 #action {^The green fire flares, and you step back in apprehension.$}
 {

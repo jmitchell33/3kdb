@@ -28,7 +28,7 @@ Seek out the past of the evil one. Travel to the time when the immortal was only
 9. Visit the Gypsy - `open door, w` ...wait
     > Congratulations on surpassing my guardian your name here . Now, I know why you are here, please sit down and listen. I must tell you this. Before you start your quest, study your foe. You must think like he thinks, understand him and his goals. Follow the readings of darkness, faith, light, knowledge, moon, sun, escape, glory and history. Only they can help you now. CHOOSE and I will scry for you. If you feel ready, nod. Then your true quest will begin.
 10. As soon as this step ends, you are now on a time limit: `pray`
-    > Madame Eva chants in an arcane tongue. The lights in the room flicker and swoon. In a shimmer and a flash, Locrian is gone! Before you leave, Madame eva gives you something. Madame Eva whispers to you: Take this hourglass and pay it great heed, for you only have until the sands run out to complete the task. Good luck friend. You find yourself elsewhere...
+    > Madame Eva chants in an arcane tongue. The lights in the room flicker and swoon. In a shimmer and a flash, Byron is gone! Before you leave, Madame eva gives you something. Madame Eva whispers to you: Take this hourglass and pay it great heed, for you only have until the sands run out to complete the task. Good luck friend. You find yourself elsewhere...
 11. `enter, e, s, w, search organ`
 12. `w, s, w, search slits, get invitation`
 13. `e, n, 2e, n, 2w, ne, se, e` ...watch the wedding and killing until it says that you have to get the relics before Strahd does

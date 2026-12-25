@@ -3,6 +3,7 @@
 **Fantasy**, mob class 2k to 28k
 
 - **Creator:** Machina
+- **Align:** Evil - 1 (bukken)
 - **Rewards:** Jagged daggers from the Bukken. No coins (7/7 fleecing)
 - **Rooms:** 30
 - **Reset:** Natural, usually 30-50 minutes
@@ -12,15 +13,25 @@
 - **Mobs:** Bukken, Bukken Pack, Amphibious Bukken
 - **Bot mobs:** Bukken
 - **Bots:** bukkentunnels
+- **More:** In the eastern forests. Completely dark, one torch may not be enough. Avoid being caught in a dead end: once cornered you cannot leave until one side is dead.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 17 items.
+One bot round gave 0 coins (with 7/7 fleecing) and 18 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Bukken pack | 23,505 to 25,949 | 0 | 0 | 1 |  |
-| An amphibious Bukken | 12,784 to 23,255 | 0 | 0 | 1 |  |
+| A Bukken pack | 22,020 to 25,949 | 0 | 0 | 1 |  |
+| An amphibious Bukken | 12,513 to 23,255 | 0 | 0 | 1 |  |
 | A Bukken | 2,167 to 4,366 | 0 | 0 | 1 | A jagged dagger |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo bukkentunnels`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Bukken pack | 22,020 to 25,949 |  |  | hunts, breaks up into several single bukken when killed |
+| Bukken | 2,167 to 4,366 | evil |  | hunts, comes out of a killed pack |

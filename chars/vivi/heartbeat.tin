@@ -69,8 +69,8 @@
         #var bot_toggle 0;
         #NOP -- separate checks: one undefined variable (e.g. my[eternal][heal] without eternal) makes a whole tt++ #if false;
         #var shelter_need_wait $shelter_held_bot;
-        #if {$hpbar_mc < $mc_danger} {#var shelter_need_wait 1};
-        #if {$my[sp][current] < $sp_danger && !$my[immersion][count] && !$my[immersion][active] && !$my[hm][heal] && !$my[eternal][heal]} {#var shelter_need_wait 1};
+        #if {"$mc_regen_on" == "1" && $hpbar_mc < $mc_danger} {#var shelter_need_wait 1};
+        #if {"$sp_regen_on" == "1" && $my[sp][current] < $sp_danger && !$my[immersion][count] && !$my[immersion][active] && !$my[hm][heal] && !$my[eternal][heal]} {#var shelter_need_wait 1};
         #if {$bot[active] && $shelter_need_wait} {
             #var bot_toggle 1;
             #var shelter_bot_wait 1;
@@ -78,7 +78,7 @@
             #ticker {shelterBotResume} {
                 #NOP -- updated hpbar doesn't come through if you're regenning out of combat;
                 hp;
-                #if {($my[sp][current] > $sp_threshold || $my[immersion][active]) && $hpbar_mc > $mc_threshold} {
+                #if {($my[sp][current] > $sp_threshold || $my[immersion][active] || "$sp_regen_on" != "1") && ($hpbar_mc > $mc_threshold || "$mc_regen_on" != "1")} {
                     #var shelter_bot_wait 0;
                     #unticker {shelterBotResume};
                     #if {"$pausedtoregen" == "1"} {
@@ -172,7 +172,8 @@
                 };
             };
         };
-        #if {$bot[active] && $my[mental_cognition] < 85 && "$pausedtoregen" == "1"} {
+        #NOP -- This pause follows strategy mc_regen, like the guild one. Turning it off ends the wait;
+        #if {"$mc_regen_on" == "1" && $bot[active] && $my[mental_cognition] < $mc_regen_at && "$pausedtoregen" == "1"} {
             #if {"$roomvnum" != "54572" || "$zodiac_riftVnum" || "$zodiac_portalVnum"} {
                 #NOP -- bot already paused by someone else (a zodiac stepper): the MC > 97 resume leaves it to them;
                 #var regen_bot_foreign 0;
@@ -186,14 +187,18 @@
                 #var bot_toggle 1;
             };
         };
-        #if {$my[mental_cognition] > 97 && "$pausedtoregen" == "0"} {
+        #if {($my[mental_cognition] > $mc_regen_to || "$mc_regen_on" != "1") && "$pausedtoregen" == "0"} {
             #var pausedtoregen 1;
             #NOP -- while sheltered (or waiting after it) the shelter hands the bot back itself;
             #if {"$shelter_pause" == "1" && !$shelter_bot_wait} {
                 #var bot_toggle 0;
                 #if {$bot[active] && !$regen_bot_foreign} {
-                    #if {$my[sp][current] < $sp_danger && !$my[immersion][count] && !$my[immersion][active] && !$my[hm][heal] && !$my[eternal][heal]} {
+                    #NOP -- With strategy sp_regen off the guild heartbeat never pauses for SPs, so the bot goes on at once;
+                    checkStrategy {sp_regen} {#NOP} {#var sp_regen_on 0};
+                    #if {"$sp_regen_on" == "1" && $my[sp][current] < $sp_danger && !$my[immersion][count] && !$my[immersion][active] && !$my[hm][heal] && !$my[eternal][heal]} {
                         #NOP -- SPs are low: the guild heartbeat right after this pauses and resumes the bot for SPs;
+                        #NOP -- It skips a bot that is already paused, so the pause is cleared here first;
+                        #var bot[paused] 0;
                     } {
                         .unpause;glance;
                     };

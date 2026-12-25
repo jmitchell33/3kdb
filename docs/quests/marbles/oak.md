@@ -17,7 +17,7 @@ Area/Rating: Fantasy, Druid Copse \[Syd\], Monster class: 4k to 13k
     > It looks light.
 4. `plant sapling`
     > You plant the oak sapling firmly in the ground. It will probably take it a while to mature. Perhaps you should return later.
-5. Leave the area and come back in approximately 9 hours. It could be less time, but that is what has been recorded thus far. Please tell Locrian if you found a shorter growing time.
+5. Leave the area and come back in approximately 9 hours. It could be less time, but that is what has been recorded thus far. Please tell Byron if you found a shorter growing time.
     > Oak Tree\
     > This is a full grown oak tree. Although it looks fairly normal, an innate sense tells you that it is magical in nature. It is far too big to climb but there is a single acorn within reaching distance.\
     > You could easily pluck it out of the tree.\

@@ -4,7 +4,7 @@
 
 - **Creator:** Doh and Rumor
 - **Rewards:** Bitch Blade, Bitch Boots, Bitch Hide, Bitch Plate, Megabitch Plate, Midget Bitchmail, CyberBitch Dermal Plating, Pimp Shells, Purple and gold ceramic armour, Staff of Elemental Fury, Whips and Chains, digital plasticard voucher Coins - about 80,252 from 135 kills (5/5 fleecing)
-- **Align:** Evil Good
+- **Align:** Evil Good, neutral - 1 (netta the cyberwhore)
 - **Rooms:** 88
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 13e, 18n, 7e, bridge, 5e, n, w
@@ -17,28 +17,28 @@
 
 ## Counted kills
 
-One bot round gave 73,541 coins (with 7/7 fleecing) and 35 items, and 2,500 bonus eternal gxp was seen.
+One bot round gave 75,477 coins (with 7/7 fleecing) and 70 items, and 2,500 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Savon the Adept | 401,918 | 1,864 | 1,864 | 103 |  |
-| Guardian Whore | 309,552 to 354,859 | 1,773 | 1,869 | 104 | Whips and Chains |
-| An awfully tough whore | 281,590 to 316,388 | 1,613 | 1,788 | 104 | Bitch Blade, Bitch Boots, Purple and gold ceramic armour |
-| Bertolo the Master Pimp | 289,612 | 1,536 | 1,536 | 102 | Pimp Shells, A digital plasticard voucher, Slickness |
-| Candi the PleasureMaster | 274,255 | 1,480 | 1,480 | 102 |  |
-| Netta the CyberWhore | 247,657 | 1,444 | 1,444 | 102 | CyberBitch Dermal Plating |
-| A mentally disturbed homeless man | 223,385 | 84 | 84 | 3 | A Purple Heart Medallion |
-| A male midget whore | 198,480 | 1,536 | 1,536 | 103 |  |
-| A midget whore | 188,101 to 198,379 | 1,352 | 1,488 | 3 | Midget Bitchmail |
-| An expensive-looking whore | 177,289 to 197,258 | 1,839 | 1,867 | 102 | Bitch Boots, Bitch Plate |
-| A big fat whore | 178,213 to 192,920 | 1,465 | 1,528 | 101 | Bitch Plate |
-| Nigel Grant | 191,393 | 2,179 | 2,179 | 101 |  |
-| A cheap-looking whore | 189,246 to 190,101 | 597 | 638 | 102 | Bitch Hide |
-| Zachary Sheen | 180,016 | 2,431 | 2,431 | 101 |  |
-| A skinny whore | 152,746 to 164,540 | 1,584 | 1,584 | 103 | Bitch Boots |
-| An undressed male customer | 72,710 to 142,550 | 975 | 1,024 | 101 |  |
-| An old, wrinkled whore | 122,897 to 134,000 | 902 | 1,063 | 101 | Skoal, Bitch Boots |
-| A bitter homeless man | 91,792 to 103,822 | 21 | 38 | 102 |  |
-| A naked female customer | 76,509 to 78,183 | 1,244 | 1,272 | 1 |  |
-| A rich customer | 55,676 | 1,936 | 1,936 | 1 |  |
-| A New York pigeon | 25,056 to 25,537 | 0 | 0 | 1 |  |
+| Savon the Adept | 401,918 to 415,750 | 1,917 | 1,970 | 103 |  |
+| Guardian Whore | 309,552 to 354,859 | 1,838 | 2,028 | 104 | Whips and Chains, Megabitch Plate |
+| An awfully tough whore | 275,284 to 316,388 | 1,630 | 1,788 | 104 | Purple and gold ceramic armour, Bitch Blade, Bitch Boots |
+| Bertolo the Master Pimp | 286,040 to 289,612 | 1,582 | 1,629 | 102 | Pimp Shells, A digital plasticard voucher, Slickness |
+| Candi the PleasureMaster | 274,255 to 277,569 | 1,414 | 1,480 | 102 |  |
+| Netta the CyberWhore | 231,229 to 247,657 | 1,446 | 1,449 | 102 | CyberBitch Dermal Plating |
+| A mentally disturbed homeless man | 223,385 to 231,827 | 84 | 84 | 3 | A Purple Heart Medallion |
+| A cheap-looking whore | 189,246 to 207,415 | 653 | 751 | 102 | Bitch Hide, Bitch Boots |
+| A male midget whore | 198,480 to 198,956 | 1,471 | 1,536 | 103 | Midget Bitchmail |
+| A midget whore | 185,861 to 198,379 | 1,190 | 1,488 | 3 | Midget Bitchmail |
+| A big fat whore | 178,213 to 198,105 | 1,443 | 1,536 | 101 | Bitch Plate, Bitch Boots |
+| Nigel Grant | 191,393 to 197,545 | 2,221 | 2,263 | 101 |  |
+| An expensive-looking whore | 177,289 to 197,258 | 1,839 | 1,881 | 102 | Bitch Boots, Bitch Plate |
+| Zachary Sheen | 180,016 to 190,485 | 2,380 | 2,431 | 101 |  |
+| A skinny whore | 152,746 to 164,540 | 1,678 | 1,761 | 103 | Bitch Boots, Bitch Blade |
+| An undressed male customer | 72,710 to 144,938 | 915 | 1,070 | 101 | Bitch Plate, Bitch Boots, Skoal |
+| An old, wrinkled whore | 122,897 to 134,487 | 866 | 1,063 | 101 | Skoal, Bitch Boots |
+| A bitter homeless man | 91,792 to 105,301 | 21 | 38 | 102 |  |
+| A naked female customer | 76,092 to 78,183 | 1,318 | 1,533 | 1 | Bitch Plate |
+| A rich customer | 54,906 to 55,676 | 2,048 | 2,160 | 1 |  |
+| A New York pigeon | 25,056 to 26,226 | 0 | 0 | 1 |  |

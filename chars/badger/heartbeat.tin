@@ -109,6 +109,7 @@
 
 #NOP -- Sets sp_low_unhealed to 1 when SPs are under sp_danger and nothing (immersion, hm heal, eternal heal) will heal them;
 #NOP -- each check is its own #if: one undefined variable (e.g. my[eternal][heal] without eternal) makes a whole tt++ #if false;
+#NOP -- With strategy sp_regen off it stays 0, the guild heartbeat never pauses for SPs then, so nothing would start the bot again;
 #alias {_check_sp_low_unhealed} {
     #var sp_low_unhealed 0;
     #if {$my[sp][current] < $sp_danger} {
@@ -126,6 +127,7 @@
     #if {$my[eternal][heal]} {
         #var sp_low_unhealed 0;
     };
+    checkStrategy {sp_regen} {#NOP} {#var sp_low_unhealed 0};
 };
 
 #NOP -- Shelter takes the bot over from the mage SP/MC pause (common/guilds/mage/heartbeat.tin);
@@ -152,7 +154,7 @@
     } {
         #var bot_toggle 0;
         #var shelter_need_wait $shelter_held_bot;
-        #if {$hpbar_mc < $mc_danger} {#var shelter_need_wait 1};
+        #if {"$mc_regen_on" == "1" && $hpbar_mc < $mc_danger} {#var shelter_need_wait 1};
         _check_sp_low_unhealed;
         #if {$sp_low_unhealed} {
             #var shelter_need_wait 1;
@@ -172,7 +174,7 @@
                 } {
                     #NOP -- backup refresh of SPs/MC in case the hpbar is slow to update;
                     hp;
-                    #if {($my[sp][current] > $sp_threshold || "$my[immersion][active]" == "1") && $hpbar_mc > $mc_threshold} {
+                    #if {($my[sp][current] > $sp_threshold || "$my[immersion][active]" == "1" || "$sp_regen_on" != "1") && ($hpbar_mc > $mc_threshold || "$mc_regen_on" != "1")} {
                         #var shelter_bot_wait 0;
                         #unticker {shelterBotResume};
                         #if {"$pausedtoregen" == "1"} {
@@ -315,7 +317,7 @@
         #return;
     };
     _sp_heal_pending;
-    #NOP -- out of combat SPs just regen (the bot pauses for it), so no heals, golem or shelter;
+    #NOP -- out of combat SPs just regen (the bot pauses for it with strategy sp_regen on), so no heals, golem or shelter;
     #if {"$incombat" != "1"}
     {
         #return;
@@ -648,7 +650,8 @@
         #if {$shelter_want[sp] && !$sp_shelter_noted}
         {
             #var sp_shelter_noted 1;
-            #echo {<faa>SP low and nothing left to heal it, but it can't shelter right now (too few SPs, a walk is running, or the room won't allow it). The bot pauses to regen instead.<088>};
+            #echo {<faa>SP low and nothing left to heal it, but it can't shelter right now (too few SPs, a walk is running, or the room won't allow it).<088>};
+            checkStrategy {sp_regen} {#echo {<faa>The bot pauses to regen instead.<088>}};
         };
         #return;
     };
@@ -1148,11 +1151,12 @@
     .bbox_tick;
 };
 
-#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the Serinth ones and every Zodiac bot;
+#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the Serinth ones, every Zodiac bot;
+#NOP -- and every D.C. Megatech bot, 1.0 and 2.0. The walk back up its elevators takes over ten minutes;
 #function {bbox_no_morgue}
 {
     #var result @bbox_serinth_bot{};
-    #regex {$bot[alias]} {^czodiacs}
+    #regex {$bot[alias]} {^{czodiacs|dcmegatech}}
     {
         #var result 1;
     };
@@ -1730,7 +1734,14 @@
     };
     #if {$bid[full]}
     {
-        .bbox_echo {<faa>stopped after $bbox[loads] loads, the rest stays in the bags.<088>};
+        #if {$bid[got] == 0}
+        {
+            .bbox_echo {<faa>nothing more could be picked up, the rest stays in the bags.<088>};
+        };
+        #else
+        {
+            .bbox_echo {<faa>stopped after $bbox[loads] loads, the rest stays in the bags.<088>};
+        };
     };
     #var bid[state] idle;
     #var bagsFull 0;
@@ -1750,8 +1761,11 @@
         .bbox_tidy {<faa>still things on the floor after $bbox[max_passes] passes, leaving them.<088>};
         #return;
     };
+    #NOP -- Counts what this get picks up (bid[got]), .bbox_check stops the trip when it was nothing.;
+    .bid_full_on;
     get all;
-    put all in box;
+    #NOP -- By its full name, since a wooden crate or another box in the loot answers to box as well and would get everything.;
+    put all in mages box;
     .gid_sync .bbox_check;
 };
 
@@ -1759,6 +1773,7 @@
 #NOP -- a row that leave as much as before means it won't go (too heavy to carry, or the box won't take it);
 #alias {.bbox_check}
 {
+    #class {bident_full} {kill};
     #if {"$bbox[state]" != "box"}
     {
         #return;
@@ -1779,6 +1794,12 @@
     #if {$bbox[now] == 0}
     {
         .bbox_tidy {};
+        #return;
+    };
+    #NOP -- The first get picked up nothing at all since everything was too heavy, so more tries are no use.;
+    #if {$bbox[passes] == 1 && $bid[full] && $bid[got] == 0}
+    {
+        .bbox_abort {you carry too much to pick anything up, $bbox[now] things are still on the floor here};
         #return;
     };
     #if {$bbox[left] >= 0 && $bbox[now] >= $bbox[left]}
@@ -2494,8 +2515,8 @@
     };
 };
 
-#NOP -- Kill report trim: at report_reset_kills kills clear the 3kReport, and at dstats_reset_rounds rounds;
-#NOP -- reset dstats, so neither grows all session. 3kReport-clear misses a few lists, those are cleared here.;
+#NOP -- Kill report trim: at report_reset_kills kills clear the 3kreport, and at dstats_reset_rounds rounds;
+#NOP -- reset dstats, so neither grows all session. 3kreport-clear misses a few lists, those are cleared here.;
 #NOP -- No #return, this runs from the heartbeat;
 #var report_reset_kills 500;
 #var dstats_reset_rounds 3000;
@@ -2503,7 +2524,7 @@
 {
     #if {&deathSummary_mob[] >= $report_reset_kills}
     {
-        3kReport-clear;
+        3kreport-clear;
         #list deathSummary_mob_attacks_total clear;
         #list deathSummary_eternal_erad clear;
         #list deathSummary_summons_killed clear;
@@ -2592,7 +2613,8 @@
         #if {"$shelter_pause" == "0"} {
             _shelter_tick;
         };
-        #if {$bot[active] && $my[mental_cognition] < 85 && "$pausedtoregen" == "1"} {
+        #NOP -- This pause follows strategy mc_regen, like the guild one. Turning it off ends the wait;
+        #if {"$mc_regen_on" == "1" && $bot[active] && $my[mental_cognition] < $mc_regen_at && "$pausedtoregen" == "1"} {
             #if {("$roomvnum" != "54572" && "$roomvnum" != "56138") || "$zodiac_riftVnum" || "$zodiac_portalVnum"} {
                 #NOP -- bot already paused by someone else (a zodiac stepper): the MC > 97 resume leaves it to them;
                 #var regen_bot_foreign 0;
@@ -2612,7 +2634,7 @@
                 #var bot_toggle 1;
             };
         };
-        #if {$my[mental_cognition] > 97 && "$pausedtoregen" == "0"} {
+        #if {($my[mental_cognition] > $mc_regen_to || "$mc_regen_on" != "1") && "$pausedtoregen" == "0"} {
             #var pausedtoregen 1;
             _regen_release;
 
@@ -2624,6 +2646,8 @@
                     _check_sp_low_unhealed;
                     #if {$sp_low_unhealed} {
                         #NOP -- SPs are low: the guild heartbeat right after this pauses and resumes the bot for SPs;
+                        #NOP -- It skips a bot that is already paused, so the pause is cleared here first;
+                        #var bot[paused] 0;
                     } {
                         .unpause;glance;
                     };

@@ -185,7 +185,7 @@ Area: Rampage
 
 Directions from Fantasy: `portal, 12w, leave, 10w, s, trail, d, 2s, w, enter hole, walk like an egyptian, push right eye, say yes, kill twin`
 
-    > **4.4M : Locrian's evil twin**
+    > **4.4M : Byron's evil twin**
 
 `push surface, insert #, insert #, insert #, n, portal, kill gargoyle, get key (if there is one)`
 

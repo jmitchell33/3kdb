@@ -1,29 +1,30 @@
 # Serinth
 
-**Fantasy**, mob class 71 to 40k
+**Fantasy**, mob class 71 to 6.6M
 
 - **Creator:** Bran
-- **Align:** Evil - 1 (skeletal warrior)
+- **Align:** Evil - 1 (skeletal warrior), good - 1 (sholitia nothorin the unseen thief/mage)
+- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl
 - **Rooms:** 32
-- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, charter serinth
 - **Getting back:** board ferry, w, 8n, 7e, portal
-- **Bots:** `serinth`
+- **Note:** THIEF: Durantalist, on Devil's Isle. He steals coins, bags and kept items every round. +serinth fights every mob, Sopem, the vortex tower and both isles too. Sopem (go sopem1): sleep on the altar, push spike when you wake, and the floor drops you into the Foul smelling room. Hurinteon's door needs the silver key from the loose board a floor below (search boards). Relax on the Road of Raric for the vortex tower, its aerial servant guards the treasure room. The time travelers at the Port of Porih go to Devil's Isle (an energy field bounces you off the elven tower now and then) and Dragon Isle (seven dragon mothers, faerie dragons and the Stone Giant valley). Rubble on Desaren's stairs can drop you back down.
 - **Bot mobs:** The Stone Giant Chief, Skeletal Warrior Lord, Durantalist, Hurinteon, Tanary Treeheart, Syrena, Salinsha Maduric, Poritha Zican, Sholitia Nothorin, Satarus, Brytex, Gruntt, Sopem, An ogre guard, A very large Ogre, Royal Minotaur Guard, Minotaur Guard, Minotaur Citizen, Lizardman guard, Lizardman Warrior, Lizardman shaman, Common lizardman, Citizen of Keyloncia, Castle guard, Gate guard, A hill giant guard, A hill giant, Giant, Villager ghost, Villager, Young mage of the, Umber Hulk, Mind Flayer, Black dragon, A huge bugbear, Ebony werewolf, A wolf, A kobold, Forest goblin, An orc, Swamp troll, Swamp thing, Forest walker, Electrapede, Gonlom worm, Collioke Mosquito Trap, A whip vine, Torician beetle, Brownleaf gnome, Bogon lizard, Sedge viper, Red tetrihopper, Green tetrihopper, Yellow tetrihopper, Red-bellied sapsucker, Mouse deer, Mist snail, Eldainian meadow butterfly, Howler monkey, Griffon vulture, Toucan, Puma, Cow, Herder, Farmer, Hermit, Light keeper, Gray Ranger, A wealthy merchant, Skeletal Warrior, Small black bat, Tyler, Aerial servant, Young cleric of, A common elf, An elven guard, Elven scout, Elven sage, Savage Warrior, An ogre, A large gator, A fighter, Bron, the Blacksmith, Ardis, the Ranger, Sxithia, the Mother, Chlorritia, the Mother, Byrontiqua, the Mother, Euryla, the Mother, Sha'anikaar, the Mother, Sslyra, the Mother, Tyhhra, the Mother, Saoirse, the Shadow, Cherstil, the Green Faerie, Piristin, the Black Faerie, Spiri, the Blue Faerie, Zzylia, the Violet Faerie, Baby black dragon, Baby blue dragon, Baby red dragon, Baby sand dragon, Baby white dragon, Baby green dragon, Baby cave dragon, Small black dragon, Small blue dragon, Small red dragon, Small sand dragon, Small white dragon, Small green dragon, Small cave dragon, Large black dragon, Large blue dragon, Large red dragon, Large sand dragon, Large white dragon, Large green dragon, Large cave dragon
-- **Note:** Durantalist the master thief robs you, and it all comes back on his corpse. The bot also walks Sopem (`go sopem1`), the Raric vortex tower, and Devil's Isle and Dragon Isle by the time travelers at the Port of Porih. Left out, with no way in found: the manor, the Forest of Illusion, Vitaca, the treasure room past Satarus, the golden door in Wexsmuk, Desaren's workroom, the burning portal room, the rose tower room, the warded swamp south of Razorin and the Devil's Isle pond (its bushes need a dagger)
+- **Bots:** `serinth`
+- **More:** First made by Timescape, reworked by Bran. Holds the city of Raric, a few rooms, mid level, good for some extra money. Said to hide a potion shop. Immense island area with many sub-areas. Cities: Keyloncia (the capital), Raric (city of magicians and clerics), the port city Porih, and the towns Razorin, Wexsmuk, Waff, Flinia and Pieb. Also isolated dungeons and two separate islands. Travelers carry you to one of many destinations for 100 gold. Forests, plains and swamps. Most monsters run from 100 xp up to about 15k, good for lower levels who are careful, but some parts are truly deadly. A story underlies the land.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 54,342 coins (with 7/7 fleecing) and 243 items.
+One bot round gave 54,342 coins (with 7/7 fleecing) and 225 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Skeletal Warrior Lord | 6,575,123 | 295 | 295 | 9 | Pitch Black Cloak, Pitch Black Armour, Pitch Black Boots, Pitch Black Gloves |
 | Salinsha Maduric the Mirage Knight (paladin) | 893,275 | 0 | 0 | 4 | Cloth Cloak, Dragonscale Gloves |
-| Durantalist the master thief (quick) | 557,118 | 0 | 0 | 3 | bag of honey nut clusters, a chaos mall shopping bag, deep orange stone, sucker sap, parcel, A pale green potion, A ring of protection +2, Cloak of Displacement, poor fragment of rejuvenation, poor fragment of blasting, average fragment of rage, celestial satchel of balance |
+| Durantalist the master thief (quick) | 557,118 | 0 | 0 | 3 | a chaos mall shopping bag, deep orange stone, sucker sap, parcel, A pale green potion, A ring of protection +2, Cloak of Displacement, poor fragment of rejuvenation, poor fragment of blasting, average fragment of rage, tech ultra-cooler, a blank scroll |
 | Skeletal Warrior | 487,765 to 539,779 | 983 | 1,101 | 3 |  |
 | Poritha Zican the Mystical (mage) | 172,913 | 480 | 480 | 2 | Aluminum ring, Rune sword (enchanted) |
 | Sholitia Nothorin the Unseen Thief/Mage (good) | 130,917 | 422 | 422 | 1 | Cloth Cloak |
@@ -43,7 +44,7 @@ One bot round gave 54,342 coins (with 7/7 fleecing) and 243 items.
 | Lizardman shaman | 27,403 | 9 | 9 | 0 | Swamp boots, Lizard platemail |
 | A hill giant guard | 24,083 to 26,819 | 480 | 480 | 0 |  |
 | Lizardman guard | 24,007 to 26,805 | 288 | 520 | 0 |  |
-| Aerial servant | 24,704 | 0 | 0 | 0 | Diamond ring, Aluminum flask (topaz liquid), coins (5000) |
+| Aerial servant | 24,704 | ? | ? | 0 | Diamond ring, Aluminum flask (topaz liquid), coins (5000) |
 | Elven sage | 22,484 | 172 | 172 | 0 | Black oak staff (enchanted), Cloak of elvenkind |
 | An ogre guard | 17,756 to 18,995 | 1,200 | 1,200 | 0 |  |
 | Mind Flayer | 17,892 | 801 | 801 | 0 |  |
@@ -61,7 +62,7 @@ One bot round gave 54,342 coins (with 7/7 fleecing) and 243 items.
 | Syrena the high knight (queen) | 9,679 | 0 | 0 | 0 | Armour, Boots, Dragonscale Shield, A white rapier |
 | Giant | 9,274 | 780 | 780 | 0 | Stone Club |
 | Bogon lizard | 8,484 to 9,194 | 0 | 0 | 0 | Bogon Tail |
-| Light keeper | 8,761 | 0 | 0 | 0 | A suit of armor, A heavy, granite katana |
+| Light keeper | 8,761 | ? | ? | 0 | A suit of armor, A heavy, granite katana |
 | Gate guard | 7,827 to 8,496 | 0 | 0 | 0 | Halberd, Small shield, Chainmail armour |
 | Young cleric of Solaris | 7,590 to 8,491 | 306 | 439 | 0 |  |
 | Young mage of the Tyrian Vines school | 7,762 to 8,346 | 1,998 | 5,165 | 0 |  |
@@ -88,3 +89,17 @@ One bot round gave 54,342 coins (with 7/7 fleecing) and 243 items.
 | A kobold | 92 | 18 | 50 | 0 |  |
 | Mist snail | 92 | 0 | 0 | 0 |  |
 | A wolf | 71 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo serinth`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Dorthinick Autuick the Death Knight | 760k | evil | gloves of Lucanus, unholy symbol | Undead knight in a remote and hidden part of Serinth. The gloves of Lucanus are rare. The unholy symbol is more common, but not certain either. |
+| Durantalist | 1.4M |  | Cloak of Displacement | Master thief. Steals your equipment, corpses too, even before the fight starts. Hits around and hard, so a tank is no guarantee. Only sometimes drops the cloak. You have to find him first. |
+| Hurinteon | 1.2-1.3M |  |  | Powerful mage. Often calls lightning bolts that do huge damage and can hit you outside the room too. Rarely, perhaps once or twice a fight, summons you back to his room. Expect to heal a lot when tanking. You can wimpy, but there is no magical way out of the room. |
+| Sabrena | 61k |  |  | Mystic mage. Not very difficult, but strikes several times a round. Carries several treasures. |
+| Salinsha | 882k |  | Armour of Lucanus | Extremely tough fight. |
+| Sholitia Nothorin the Unseen Thief/Mage | 130,917 | good | Rune Sword | Skilled thief and mage, hidden deep within Serinth. |
+| clerics and mages | 7k |  |  | in Raric, not aggressive, do not hunt |

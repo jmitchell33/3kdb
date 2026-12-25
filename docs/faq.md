@@ -460,7 +460,7 @@ gag+ combat_generic
 
 ### How do I stop xp and coins showing after every kill?
 
-Type `toggle kill_stats`. 3kdb stops checking `xp`, `coins` and `(cstats` after kills. Kills still count, but xp and coins earned show 0 in the XP tracker, bot stats and `3kReport`. Mages still check `coins` for their familiar. Type it again to turn them back on.
+Type `toggle kill_stats`. 3kdb stops checking `xp`, `coins` and `(cstats` after kills. Kills still count, but xp and coins earned show 0 in the XP tracker, bot stats and `3kreport`. Mages still check `coins` for their familiar. Type it again to turn them back on.
 
 To keep the tracking but not see the lines, use `toggle hide_kill_xp` and `toggle hide_kill_coins` instead, and `toggle hide_kill_eternal` for the Eternal `HP: ... Energy: ... G2L:` line. They only hide the lines: the checks still run and still count. To turn one kind of tracking off instead, use `toggle xp_tracking`, `toggle coins_tracking` or `toggle eternal_tracking`. They only hide or stop the checks 3kdb sends after a kill, so an `xp`, `coins` or `(hp` you type still shows.
 

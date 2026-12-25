@@ -9,5 +9,15 @@
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, pick paris, s, sw, w
 - **Getting back:** e, ne, n, exit, s, 3w, s, 2w, 2n, 3w, vortex
 - **Note:** To gain full access to this area, travel '3w' from the entrance of the Paris: Theatre des Vampires entrance. At this point, 'search supports' and you'll encounter Santiago. 'kill santiago', he'll flee but also give you an invitation to visit the theatre.
+- **More:** Difficulty among Chaos areas: hard. Theatre entered by invitation only. Horrors hide behind the stage. The vampires' lair is easier to find than to leave. Said to hold many treasures. No teleport and no quit.
 
 [All areas](../areas.md)
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo paristheatredesvampires`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| vampire | 35k to 223k |  |  | Hunts you. |
+| shadow thing | 35k |  |  | Glides in the shadows, vanishes when revealed and defeated. |

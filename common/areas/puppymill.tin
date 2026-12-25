@@ -1,0 +1,90 @@
+#NOP -- Puppy Mill: the puppies in the pen can be rescued for 1000 coins each, which raises your Pinnacle Pound reputation.;
+#NOP -- The puppies bot does it when toggle puppy_rescue is on. With it off, the puppies are left to your corpse actions.;
+#NOP -- A puppy can't be picked up while anything in the pen is alive, and rescue only works on one you hold.;
+#class {puppymill} {kill};
+#class {puppymill} {open};
+
+#var pm_saved 0;
+
+#NOP -- @pm_on{}: 1 while the puppies bot runs with the toggle on.;
+#function {pm_on} {
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "puppies" && "$toggles[puppy_rescue]" == "1"} {
+        #return 1;
+    };
+    #return 0;
+};
+
+#NOP -- .pm_rescue: rescues every puppy the room showed, as many as your loose coins pay for.;
+#NOP -- When something in the pen is still alive after all, the game refuses each one and those answers are hidden.;
+#alias {.pm_rescue} {
+    #var pm_n 0;
+    #foreach {$room[items][%*]} {pm_item} {
+        #if {"$pm_item" == "%*puppy%*"} {
+            #var pm_add 1;
+            #regex {$pm_item} {7B{[0-9]+}} {
+                #var pm_add &1;
+            };
+            #math pm_n {$pm_n + $pm_add};
+        };
+    };
+    #math pm_max {$my[score][coins] / 1000};
+    #if {$pm_n > $pm_max} {
+        #echo {<ffa>Puppy Mill:<088> not enough coins on you to rescue every puppy (1000 each).};
+        #var pm_n $pm_max;
+    };
+    #if {$pm_n < 1} {
+        #return;
+    };
+    #class {pm_rescue} {kill};
+    #class {pm_rescue} {open};
+    #gag {^You cannot take that.$};
+    #gag {^There is no puppy here.$};
+    #gag {^There is no reason to 'rescue' here.$};
+    #class {pm_rescue} {close};
+    #delay {pm_rescue} {#class {pm_rescue} {kill}} {4};
+    #loop 1 $pm_n pm_i {
+        #send {get puppy};
+        #send {rescue puppy};
+    };
+};
+
+#NOP -- .pm_hold: runs at the top of corpse_trig (common/corpsetrig.tin), before any corpse action can bag a puppy.;
+#NOP -- room[mobs] is what the room last showed and room[kills] is what died since then, so this waits for the last one.;
+#alias {.pm_hold} {
+    #if {!@pm_on{}} {
+        #return;
+    };
+    #var pm_alive 0;
+    #foreach {$room[mobs][%*]} {pm_mob} {
+        #math pm_alive {$pm_alive + 1};
+    };
+    #if {$room[kills] >= $pm_alive} {
+        .pm_rescue;
+    };
+};
+
+#NOP -- .pm_move <direction>: a step of the bot inside the pen. It rescues what is still there, then moves on.;
+#alias {.pm_move} {
+    #if {@pm_on{}} {
+        .pm_rescue;
+    };
+    %1;
+};
+
+#action {^You decide to rescue the %* puppy!$} {
+    #if {@pm_on{}} {
+        #math pm_saved {$pm_saved + 1};
+        #var bot[finish_note] { Puppies rescued: $pm_saved.};
+    };
+};
+
+#NOP -- The bot ended (bot_release in common/bot/generic.tin): say how many were rescued.;
+#alias {.pm_release} {
+    #if {$pm_saved > 0} {
+        #math pm_cost {$pm_saved * 1000};
+        #echo {<ffa>Puppy Mill:<088> $pm_saved puppies rescued for @thousandsFormatNumber{$pm_cost} coins.};
+    };
+    #var pm_saved 0;
+};
+
+#class {puppymill} {close};

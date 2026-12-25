@@ -1,0 +1,49 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Gargoyle Lair};
+#var check_room 0;
+
+#var bot_message_1 '----  GARGOYLE LAIR STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- A small ring of caves off the bottom of the shaft in the Hell with the bottomless hole.;
+#NOP -- The way out is blocked until the whole den is dead, so trips wait until the bot is done here.;
+#var bot_notrip_rooms {all};
+#var {bot[path]} {e;.gl_door;e;s;e;e;n;w;e;n;w;w;glance};
+
+#NOP -- .gl_door: bot step through the wall east of the second cave. It is shut now and then even with nothing there.;
+#NOP -- Walking out to the first cave and back opens it, so a shut wall is tried again that way, up to three times.;
+#var gl_tries 0;
+#alias {.gl_door} {
+    .pause;
+    #var gl_tries 0;
+    #delay {gl_door} {..} {8};
+    e;
+};
+#action {^The wall closes behind %*!$} {
+    #undelay {gl_door};
+    #delay {gl_door} {..} {1};
+} {3};
+#action {^The path is blocked.$} {
+    #map get roomvnum gl_v;
+    #if {$gl_v >= 24053 && $gl_v <= 24054 && "$bot[paused]" == "1" && $gl_tries < 3} {
+        #math gl_tries {$gl_tries + 1};
+        #map goto 24053;
+        #undelay {gl_door};
+        #delay {gl_door} {..} {8};
+        #delay {gl_again} {w;e;e} {1};
+    };
+    #elseif {$gl_v >= 24048 && $gl_v <= 24063} {
+        .map_block gargoyle;
+    };
+} {1};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Gargoyle} {target} {gargoyle}}};
+#list botmobs add {{{long} {Iron Lich} {target} {lich}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

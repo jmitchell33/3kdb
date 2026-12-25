@@ -9,7 +9,7 @@ Area/Rating: Chaos, BBN Planet \[Oneiros\], Monster class: 3k to 19k
 #### Marble Instructions
 
 1. Turn off all ktrigs, reflexes, maybe even type autohp off.
-2. Find a friend that can summon (or ask Locrian), get in a party with them and have them on standby at Peeron's Castle, standing in front of Lena, to summon you there when you've retrieved the marble (follow steps 3, 4, and 7). If you cannot find a friend, continue with all of the steps below.
+2. Find a friend that can summon (or ask Byron), get in a party with them and have them on standby at Peeron's Castle, standing in front of Lena, to summon you there when you've retrieved the marble (follow steps 3, 4, and 7). If you cannot find a friend, continue with all of the steps below.
 3. Once inside BBN Planet - `e, search wires, look at labels, search purple wire, look at ooze, remove ooze`
 4. Tell your friend you're ready to be summoned, or go to the next step.
 5. VERY slowly, go `w, u, 2e, vortex, s, w, 2s, w, s, 3w, portal`

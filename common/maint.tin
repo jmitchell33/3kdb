@@ -40,7 +40,14 @@
     #if {"$maint_cfg[resume]" == "always"} {
         #if {"$_msaved" == "1"} {#var maint_active 1};
     } {
-        #if {"$_msaved" == "1" && "$login_linkdeath" == "1"} {#delay {maint_resume} {_maint_resume} {15}};
+        #NOP -- maint_boot is the boot maint was last on in. After a reboot the game can still say welcome back from linkdeath,;
+        #NOP -- but the spells and contingencies are gone, so _maint_resume_check looks at the boot number first.;
+        #var maint_boot {};
+        #if {&{xmaint[$guild][boot]}} {
+            #var maint_boot {$xmaint[$guild][boot]};
+        };
+        #var _mboot_tries 0;
+        #if {"$_msaved" == "1" && "$login_linkdeath" == "1"} {#delay {maint_resume} {_maint_resume_check} {15}};
         #NOP -- maint_cfg[login] = what the first maint after a fresh login runs when maint was on at logout;
         #NOP -- (mage: maint setup). It waits for you to type maint, a login only says so.;
         #if {"$_msaved" == "1" && "$login_linkdeath" != "1" && "$maint_cfg[login]" != ""} {
@@ -52,14 +59,53 @@
 };
 
 #alias {_maint_save} {
+    #if {!&{maint_boot}} {
+        #var maint_boot {};
+    };
+    #if {$maint_active && &{boot_start} && "$boot_number" != ""} {
+        #var maint_boot {$boot_number};
+    };
     #class global open;
     #var xmaint[$guild] {{sel}{$maint_sel}{active}{$maint_active}};
+    #if {"$maint_cfg[login]" != ""} {
+        #var xmaint[$guild][boot] {$maint_boot};
+    };
     #class global close;
 };
 
 #alias {_maint_login_hint} {
     #if {"$_maint_login_due" == "1"} {
         #echo {<dea>  maint was on before you logged out. Type <ffa>maint<dea> to set it up again.<088>};
+    };
+};
+
+#NOP -- boot_start is only set once the game answered uptime in this session (_get_boot, common/status.tin), so then boot_number is this boot's.;
+#NOP -- The answer can be late, so it is looked for three times. With no boot saved yet or no answer, maint is left off with a note, which is the safe side.;
+#NOP -- Only for guilds with a maint_cfg[login] (mage). The others come back on by themselves like before.;
+#alias {_maint_resume_check} {
+    #if {$maint_active} {
+        #return;
+    };
+    #if {"$maint_cfg[login]" == ""} {
+        _maint_resume;
+        #return;
+    };
+    #if {!&{boot_start} || "$boot_number" == ""} {
+        #math _mboot_tries {$_mboot_tries + 1};
+        #if {$_mboot_tries < 3} {
+            #delay {maint_resume} {_maint_resume_check} {10};
+            #return;
+        };
+    };
+    #elseif {"$maint_boot" == "$boot_number"} {
+        _maint_resume;
+        #return;
+    };
+    #var _maint_login_due 1;
+    #if {"$maint_boot" != "" && &{boot_start}} {
+        #echo {<faa>  maint stays off: the mud rebooted since you last had it on, so what it kept up is gone. Type <ffa>maint<faa> to set it up again.<088>};
+    } {
+        #echo {<faa>  maint stays off: no way to tell if the mud rebooted since you last had it on. Type <ffa>maint<faa> to set it up again.<088>};
     };
 };
 

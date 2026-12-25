@@ -3,6 +3,7 @@
 **Science**, mob class 179 to 51k
 
 - **Creator:** Syd
+- **Align:** Neutral - 5 (anti-technologist child, anti-technologist father, anti-technologist guard, anti-technologist mother, robert, high priest of the bomb worshippers)
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt Coins - 15,568
 - **Rooms:** 35
 - **Reputation:** Neutral - 1 (god)
@@ -13,6 +14,8 @@
 - **Note:** This is a non scaling dungeon with a relatively small number of mobs.
 - **Bot mobs:** A worshipper, An Anti-Technologist Guard, An Anti-Technologist Mother, An Anti-Technologist Child, An Anti-Technologist Father, Anti-Technologist Elite Guard, Police Chief Bailey, Robert, High Priest of the Bomb Worshippers
 - **Bots:** `bombfreaks`
+- **Reset:** 2 hours
+- **More:** Dungeon in the Badlands of the South. Under a small abbey are the living quarters of Anti-Tech people. Two or three Anti-Tech Guards hold the entrance, safe to wimpy from. Below, every two rooms going south have east and west exits to rooms with families. About ten rooms in are one or two Elite Guards. Poking around can bring much more than expected. For mid level parties. Dungeon, does not scale.
 
 [All areas](../areas.md)
 
@@ -23,10 +26,24 @@ One bot round gave 18,468 coins (with 7/7 fleecing) and 27 items.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Police Chief Bailey | 33,835 to 35,374 | 0 | 0 | 1 | An Antique Colt 45 Pistol |
-| Anti-Technologist Elite Guard | 23,299 to 23,882 | 336 | 412 | 1 | A Deputy's Badge |
-| An Anti-Technologist Guard | 17,820 to 19,226 | 881 | 1,363 | 1 | A Chunk of Depleted Uranium |
-| An Anti-Technologist Father | 15,398 to 17,990 | 201 | 381 | 1 | A Tome of 'Harnessing the Chaos', Volume I |
-| An Anti-Technologist Mother | 13,873 to 15,135 | 0 | 0 | 0 | A Chunk of Depleted Uranium |
-| A Worshipper | 4,797 to 9,598 | 714 | 808 | 0 | A Chunk of Depleted Uranium |
-| An Anti-Technologist Child | 5,825 to 6,242 | 949 | 1,096 | 0 |  |
-| Robert, High Priest of the Bomb Worshippers | 180 | 0 | 0 | 1 |  |
+| Anti-Technologist Elite Guard | 23,299 to 24,640 | 340 | 412 | 1 | A Deputy's Badge |
+| An Anti-Technologist Guard | 17,820 to 19,360 | 915 | 1,363 | 1 | A Chunk of Depleted Uranium |
+| An Anti-Technologist Father | 15,398 to 17,999 | 196 | 398 | 1 | A Tome of 'Harnessing the Chaos', Volume I |
+| An Anti-Technologist Mother | 13,873 to 15,389 | 0 | 0 | 1 | A Chunk of Depleted Uranium |
+| A Worshipper | 4,797 to 9,598 | 722 | 828 | 0 | A Chunk of Depleted Uranium |
+| An Anti-Technologist Child | 5,825 to 6,242 | 928 | 1,096 | 1 |  |
+| Robert, High Priest of the Bomb Worshippers | 179 to 180 | 0 | 0 | 1 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo bombfreaksabbey`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Anti-Tech Guard | 17k |  |  | safe to wimpy from |
+| Worshipper | 4,797 to 9,598 | neutral |  |  |
+| Father | 17k |  |  | may be aggressive depending on your charisma, safe to wimpy from |
+| Mother | 13k |  |  |  |
+| Child | 6k |  |  |  |
+| Anti-Tech Elite Guard | 23k |  |  | aggressive, hunts, hits like 60k or more |
+| Police Chief Bailey | 33,835 to 35,374 |  |  | aggressive, hunts, drains your sp |

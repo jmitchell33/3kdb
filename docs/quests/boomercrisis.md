@@ -26,7 +26,7 @@ or clan box, it may be helpful.
     > The train comes to a halt at the Mega-Tokyo station. The train doors open.
 3. `leave, 2s, u`
 4. Go to the Police Station and talk to the Chief - `e, 6n, w, enter building, s, open door, s, say hi`
-    > Ayako says: Hello Locrian. You really shouldn't be here, as this is a private office, but how can I be of assistance?
+    > Ayako says: Hello Byron. You really shouldn't be here, as this is a private office, but how can I be of assistance?
 5. `say quest`
     > Ayako says: My quest has always been to tumble the Yakuza. It's been a life long endeavor. If you could help, I would be very appreciative. I need to find out who the head of the Yakuza is and crush them once and for all.
 6. `say help`
@@ -67,7 +67,7 @@ or clan box, it may be helpful.
     > Ayako screeches in agony and falls to the ground, dead.\
     > As a ninja dart sticks out of the neck of the quickly decomposing body of Ayako, you realize that your quest just got a lot more complex.\
     > A large commotion can be heard outside the office.\
-    > Voice from other room says: Officers rally! Locrian just killed our chief.\
+    > Voice from other room says: Officers rally! Byron just killed our chief.\
     > Voice from other room says: All officers, use lethal force!\
     > Looks like you're on the run now. You'll have to prove your innocence, and provide your own proof to the judge to complete your quest.
 22. Go to the Genom building (Police Officers will attack you now) - `open door, out, n, exit, 9w, enter building`

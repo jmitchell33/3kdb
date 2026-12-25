@@ -1,0 +1,104 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {The Princess Bride};
+#var check_room 0;
+
+#var bot_message_1 '----  THE PRINCESS BRIDE STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends in the farmhouse (23698), the first room past the storyteller.;
+#NOP -- One round: the city, the castle, the Zoo of Death, the woods, the ship to the Cliffs, the Fire Swamps and the Revenge.;
+#NOP -- The wheel of the Revenge sails back to the dock.;
+#NOP -- The Thieves Forest stays out, its thieves take what you wear. So does the lightning sand, it kills at once.;
+#NOP -- The keys and the powder on the way are kept by .pb_hold (common/areas/princessbride.tin).;
+#var {bot[path]} {w;s;se;s;s;sw;s;s;w;n;w;s;w;w;n;e;n;e;e;w;n;w;w;s;e;e;n;e;w;s;s;s;e;s;w;s;n;w;w;s;w;u;u;u;d;d;w;e;n;w;e;n;u;u;d;d;s;s;d;n;n;e;n;d;u;s;s;e;e;n;s;w;w;s;w;u;n;n;.pb_door {yellin} {w} {1};e;s;s;d;n;n;nw;w;w;push knot;d;d;e;s;e;s;se;w;d;s;sw;e;e;se;u;d;flip switch;se;se;nw;nw;sw;w;open trapdoor;u;out;sw;board;climb up;u;u;w;nw;nw;w;sw;.pb_vizzini;s;d;se;enter;s;e;n;se;s;w;w;w;n;n;sw;s;s;e;e;e;e;sw;w;w;e;exit;board;fore;aft;open hatch;.pb_door {head} {enter} {1};{.pb_chest;exit};u;fore;turn wheel;ne;ne;n;n;e;n;n;ne;n;n;nw;n;e};
+
+#var pb_kept {};
+#var bot_release {.pb_release};
+
+#NOP -- .pb_door <key> <move> <steps>: go through a locked door. Without its key the room behind it is skipped,;
+#NOP -- together with that many steps after this one.;
+#alias {.pb_door} {
+    #if {"$pb_kept[%1]" == "1"} {
+        %2;
+        #return;
+    };
+    #echo {<ffa>The Princess Bride: no $pb_item[%1], the room behind that door is skipped.<088>};
+    #math bot[step] {$bot[step] + %3};
+    glance;
+};
+
+#NOP -- Vizzini can't be fought, he only loses to the powder, and he lets nobody past.;
+#NOP -- When he isn't there the way is free. There is no way back down the Cliffs, so without the powder the bot ends there.;
+#NOP -- His room line sets pb_vizzini_here.;
+#var pb_vizzini_here 0;
+#action {^Vizzini.$} {#var pb_vizzini_here 1} {3};
+
+#alias {.pb_vizzini} {
+    #if {"$pb_vizzini_here" != "1"} {
+        glance;
+        #return;
+    };
+    #var pb_vizzini_here 0;
+    #if {"$pb_kept[powder]" != "1"} {
+        #echo {<faa>The Princess Bride: Vizzini is here and there is no iocane powder. Inigo Montoya at the top of the Cliffs has it.<088>};
+        .stop;
+        #return;
+    };
+    .pause;
+    #var pb_kept[powder] 0;
+    #send {unkeep iocane powder};
+    mix powder;
+    #delay {pb_vizzini} {..} {4};
+};
+
+#NOP -- The silver key is lost in the floor when the chest opens, so there is nothing left to let go of.;
+#alias {.pb_chest} {
+    #if {"$pb_kept[silver]" == "1"} {
+        #var pb_kept[silver] 0;
+        unlock chest;
+    };
+};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Archdean of Florin} {target} {archdean}}};
+#list botmobs add {{{long} {A local citizen} {target} {citizen}}};
+#list botmobs add {{{long} {Florin Citizen} {target} {citizen}}};
+#list botmobs add {{{long} {Florin Merchant} {target} {merchant}}};
+#list botmobs add {{{long} {Florin Beggar} {target} {beggar}}};
+#list botmobs add {{{long} {Florin Hag} {target} {hag}}};
+#list botmobs add {{{long} {Castle Guard} {target} {guard}}};
+#list botmobs add {{{long} {Royal Guard} {target} {guard}}};
+#list botmobs add {{{long} {Yellin} {target} {yellin}}};
+#list botmobs add {{{long} {Servant} {target} {servant}}};
+#list botmobs add {{{long} {Page} {target} {page}}};
+#list botmobs add {{{long} {Chef} {target} {chef}}};
+#list botmobs add {{{long} {King Lotharon} {target} {lotharon}}};
+#list botmobs add {{{long} {Queen Bella} {target} {bella}}};
+#list botmobs add {{{long} {Archer} {target} {archer}}};
+#list botmobs add {{{long} {Count Rugen \(The Six Fingered Man\)} {target} {rugen}}};
+#list botmobs add {{{long} {Prince Humperdinck} {target} {humperdinck}}};
+#list botmobs add {{{long} {A Deadly Cheetah} {target} {cheetah}}};
+#list botmobs add {{{long} {An Angry Hippo} {target} {hippo}}};
+#list botmobs add {{{long} {A Hungry Alligator} {target} {alligator}}};
+#list botmobs add {{{long} {Arabian Garstini} {target} {garstini}}};
+#list botmobs add {{{long} {Gaboon Viper} {target} {viper}}};
+#list botmobs add {{{long} {Spitting Cobra} {target} {cobra}}};
+#list botmobs add {{{long} {King Bat} {target} {bat}}};
+#list botmobs add {{{long} {Blood Eagle} {target} {eagle}}};
+#list botmobs add {{{long} {Giant Squid} {target} {squid}}};
+#list botmobs add {{{long} {Albino} {target} {albino}}};
+#list botmobs add {{{long} {Miracle Max} {target} {max}}};
+#list botmobs add {{{long} {Valerie the Witch} {target} {valerie}}};
+#list botmobs add {{{long} {Inigo Montoya} {target} {inigo}}};
+#list botmobs add {{{long} {Fezzik} {target} {fezzik}}};
+#list botmobs add {{{long} {Rodent of Unusual Size} {target} {rodent}}};
+#list botmobs add {{{long} {Pirate} {target} {pirate}}};
+#list botmobs add {{{long} {Pierre the Pirate} {target} {pierre}}};
+#list botmobs add {{{long} {The Dread Pirate Roberts} {target} {roberts}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

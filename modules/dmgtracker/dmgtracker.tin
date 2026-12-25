@@ -135,6 +135,7 @@
     #var dmgt[count] 0;
     #var dmgt[high] 0;
     #var dmgt[dmg] 0;
+    #unvar dmgt[type];
 
     #var cmbt[affects][witchHat] 0;
     #var cmbt[affects][rune_sword_green_rune] 0;
@@ -174,6 +175,7 @@
     #var dmgt[count] 0;
     #var dmgt[high] 0;
     #var dmgt[dmg] 0;
+    #unvar dmgt[type];
 
     #foreach $cmbt[category][%*] item {
         #var cmbt[category][${item[name]}][curr] 0;
@@ -527,6 +529,11 @@ dreset;
     #math dmgt[dmg] {$dmgt[dmg] + $dmgAmount};
     #math dmgt[count] {$dmgt[count] + 1};
     #math dmgt[avg] {$dmgt[dmg] / $dmgt[count]};
+    #if {$dmgAmount > $dmgt[high]} {
+        #var dmgt[high] {$dmgAmount};
+    };
+    .rawHit {%1} {$dmgAmount};
+    .dmgTakenAdd {$rawHitType} {$dmgAmount};
     
     #line gag;
     #if {"$gags[combat_inumbers]" != "1"} {
@@ -541,6 +548,7 @@ dreset;
 
 #NOP -- If you've just conjured undeads with necromancer, ignore those;
 #act {{^You hit (.*) (\d+) (time|times) for (\d+) damage\.$}} {
+    .rawWaitOver;
     #var dmgTrackerNewRound 1;
     #if {$ewell_pending} {
         #var ewell_round 1;
@@ -699,6 +707,50 @@ dreset;
     
 
 
+
+#NOP -- .dmgTakenAdd <Melee or the type of a special> <damage>: the rows of DAMAGE TAKEN in dstats.;
+#alias {.dmgTakenAdd} {
+    #if {!&{dmgt[type][%1]}} {
+        #var dmgt[type][%1] {{count}{0}{dmg}{0}{high}{0}};
+    };
+    #math dmgt[type][%1][count] {$dmgt[type][%1][count] + 1};
+    #math dmgt[type][%1][dmg] {$dmgt[type][%1][dmg] + %2};
+    #if {%2 > $dmgt[type][%1][high]} {
+        #var dmgt[type][%1][high] {%2};
+    };
+};
+
+#NOP -- .dmgTakenShow: the DAMAGE TAKEN part of dstats, the biggest hits first.;
+#alias {.dmgTakenShow} {
+    #if {&{dmgt[type]} == 0} {
+        #return;
+    };
+    .dmgEchoTitle {DAMAGE TAKEN (@formatThousands{$dmgt[count]} Hits)} gap;
+    #format dmgHeader {%+15s %+9s %+9s %+9s %+9s} {} {Avg} {Total} {Best} {Hits};
+    #echo $dmgHeader;
+    #format dmgTotal {%M} {$dmgt[dmg]};
+    #replace dmgTotal {G} {B};
+    #format dmgSummary {%+15s %+9s %+9s %+9s %+9s} {Total} {@formatThousands{$dmgt[avg]}} {$dmgTotal} {@formatThousands{$dmgt[high]}} {@formatThousands{$dmgt[count]}};
+    .dmgEchoRow {none} {$dmgSummary};
+    #var dmgTakenRows {$dmgt[type]};
+    #while {&dmgTakenRows[] > 0} {
+        #var dmgTakenMax -1;
+        #foreach {*dmgTakenRows[]} {dmgTakenName} {
+            #if {$dmgTakenRows[$dmgTakenName][high] > $dmgTakenMax} {
+                #var dmgTakenMax {$dmgTakenRows[$dmgTakenName][high]};
+                #var dmgTakenBest {$dmgTakenName};
+            };
+        };
+        #math dmgAvg {$dmgTakenRows[$dmgTakenBest][dmg] / $dmgTakenRows[$dmgTakenBest][count]};
+        #format dmgName {%n} {$dmgTakenBest};
+        #format dmgTotal {%M} {$dmgTakenRows[$dmgTakenBest][dmg]};
+        #replace dmgTotal {G} {B};
+        #format dmgSummary {%+15s %+9s %+9s %+9s %+9s} {$dmgName} {@formatThousands{$dmgAvg}} {$dmgTotal} {@formatThousands{$dmgTakenMax}} {@formatThousands{$dmgTakenRows[$dmgTakenBest][count]}};
+        .dmgEchoRow {none} {$dmgSummary};
+        #unvar dmgTakenRows[$dmgTakenBest];
+    };
+    #echo {   <888>Everything except Melee is a special. Raw hits, before your defenses reduce them.<088>};
+};
 
 #alias {dstats} {
     #format dmgHeader {%+12s %+9s %+9s %+9s %+9s} {} {Avg} {Total} {Best} {% Rnds};
@@ -881,7 +933,8 @@ dreset;
         };
     };
 
-    #echo {\nDamage taken   : Average @formatThousands{$dmgt[avg]} over @formatThousands{$dmgt[count]} hits.  Total: @formatThousands{$dmgt[dmg]} damage.\n};
+    .dmgTakenShow;
+    #echo {};
 
     #math {dog[avg]} {$dog[dmg] / $dog[rnd]};
     #math {cmbt[totalavg]} {$dog[avg] + $cmbt[avg]};

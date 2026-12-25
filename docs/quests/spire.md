@@ -116,12 +116,12 @@ In recent years, many men and women have left their homes to start new lives. Th
 36. `say creation`
     > A voice in your head: It is what makes the birds wonderful...they create music, sculpture...it is why so many join their kind. But precisely for this same reason it is a pity, a shame that they are as they are.
 37. `say pity`
-    > A voice in your head: Please, Locrian, you must help my daughters and I...find them, find them both please, I know one has passed but her spirit can live through me... bring them here, return them...and they can take root in me...I can pass them all of my knowledge, all I have learned... I can tell them about their mother, about our life before the change...but I must have them with me before I myself pass on...
+    > A voice in your head: Please, Byron, you must help my daughters and I...find them, find them both please, I know one has passed but her spirit can live through me... bring them here, return them...and they can take root in me...I can pass them all of my knowledge, all I have learned... I can tell them about their mother, about our life before the change...but I must have them with me before I myself pass on...
 38. Go to Level 4 to get Michael's child - `e, 2u, e, pick plant`
     > You bend down and snap the plant from its roots...\
     > ...you hear a strange noise to the west, and when you turn around, you see a bizarre man behind you. He is made of bark it seems.
 39. Tell the man who sent you - `say michael`
-    > The man says: Good, take this girl to him then, Locrian.
+    > The man says: Good, take this girl to him then, Byron.
 40. Go to Level 6 to acquire Michael's other child - `w, 2u, 2w, insert cube into opening`
     > You gently insert the dense metal cube into the opening...\
     > The machine begins to drone almost imperceptibly...the wires begin to spark with electricity, and some of the parts begin to turn, or to oscillate.\
@@ -159,11 +159,11 @@ In recent years, many men and women have left their homes to start new lives. Th
     > Note: Previous qinfo states that if you skipped any of the above steps, this next step will port you to a room with no exit, which could be very disappointing.
 46. `bow` . . . wait, and it will bring you to the Ground floor of the spire
     > You bow before the Power, and it peacefully sends you to another place.\
-    > The voice of Michael: You have found our Power, Locrian.\
+    > The voice of Michael: You have found our Power, Byron.\
     > The voice of Michael: Our Power may seem monstrous, and what He does may seem inhuman...but this is our choice...\
     > The voice of Michael: We enter into this life through our own free will...we understand the conflicts that we must endure and the loved ones we must leave...but what we gain with the trees is immeasurable. It is good that you understand...\
     > The voice of Michael: You have found out much about us, about an existence very few have found, or understand...an existence of sorrow and war, but also of a strong, strong peace...\
-    > The voice of Michael: Take leave of us now, Locrian, exit our spire, our home...\
+    > The voice of Michael: Take leave of us now, Byron, exit our spire, our home...\
     > but do not forget about your experience here...I will not forget about you. I will always be in debt to you.\
     > You feel as though you are waking from an interminable dream, and find yourself elsewhere...
 

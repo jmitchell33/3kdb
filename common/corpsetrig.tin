@@ -59,17 +59,28 @@
 #NOP -- Ignore juggernaut mech dying;
 #action {^%* Jugger Support Mech{ (screeches in agony and falls to the ground, dead|gasps for breath, then slumps into death|gurgles in his own blood as he dies|gurgles in her own blood as she dies|gurgles in its own blood as it dies|gurgles in their own blood as they dies){1}\.$}} {#NOP} {1};
 
+#NOP -- .kb_line <killer>: for an action elsewhere that reads the killing blow line itself.;
+#NOP -- Only one action fires per line, so the oneshot below never sees that line and has to be told who made the kill.;
+#alias {.kb_line} {
+    #var deathReport[mob_killer] {%1};
+    _killerCheckIgnore;
+};
+
 #NOP -- The next line after this will have the killing blow message, which we'll capture as well;
 #action {%* {screeches in agony and falls to the ground, dead|gasps for breath, then slumps into death|gurgles in his own blood as he dies|gurgles in her own blood as she dies|gurgles in its own blood as it dies|gurgles in their own blood as they dies}.} {
     #NOP -- Set this to NA here and it will be picked up if the killer comes through on the next line;
     #var deathReport[mob_killer] NA;
     #var deathReport[mob_killed] %1;
     #if {&acidrain[]} {.acidrain_died {%1}};
+    #NOP -- Westersea: the note for An Unwelcome Visitor (common/areas/westersea.tin).;
+    #if {"%1" == "Ashton Nibble"} {get note from corpse};
     _cleanMobKilled;
     #NOP -- When the last mob died.;
     #format {last_kill_time} {%T};
     #NOP -- For the damage tracker's late lines (modules/dmgtracker/dmgtracker.tin);
     #if {&{dmgtracker}} {.dmg_mob_died {$deathReport[mob_killed]}};
+    #NOP -- toggle titan_challenge, see common/areas/deep_mountain.tin;
+    #if {&{dm_titan_out}} {.dm_titan_died {$deathReport[mob_killed]}};
     #var kbIgnore 0;
     #var fakeKill 0;
     _kbCheckIgnore;
@@ -97,6 +108,8 @@
             } {
                 corpse_trig;
             };
+            #NOP -- A step walk that stopped to kill a blocker goes on, see common/areas/stepwalk.tin;
+            #if {&{swalk}} {.swalk_mob_died};
             update_xp;
             update_coins;
             #if {"$eternal" == "1"} {_update_eternal_gxp};
@@ -162,11 +175,27 @@
     #NOP -- Using last round + 1 tends to be more accurate than mip[round] since it captures blicks and;
     #NOP -- instances that the mip data comes through with an update upon death to set the round to 0;
     #math deathReport[mob_rounds_to_kill] {$mip[last_round] + 1}; 
-    #NOP -- Rounds from before the mob broke off the fight and came back (.roundCarry, modules/mip/stats.tin);
-    #if {"$deathReport[mob_killed]" != "" && "$round_carry[name]" != ""} {
-        #regex {$round_carry[name]} {^$deathReport[mob_killed]} {
-            #math deathReport[mob_rounds_to_kill] {$deathReport[mob_rounds_to_kill] + $round_carry[base]};
-            #var round_carry {};
+    #NOP -- The fight's own count is better when there is one, it has the rounds from before the mob broke off and came back;
+    #NOP -- (.roundCarry, modules/mip/stats.tin). When the next mob's name is up already, the dead mob's count is in round_carry_keep.;
+    #if {"$deathReport[mob_killed]" != ""} {
+        #var tmpRoundsFound 0;
+        #if {"$round_carry[name]" != "" && $round_carry[peak] > 0} {
+            #regex {$round_carry[name]} {^$deathReport[mob_killed]{| \(.*}$} {
+                #var tmpRoundsFound 1;
+                #math deathReport[mob_rounds_to_kill] {$round_carry[base] + $round_carry[peak] - $round_carry[start]};
+                .roundCarryDied;
+            };
+        };
+        #if {!$tmpRoundsFound} {
+            #foreach {*round_carry_keep[]} {tmpRoundsName} {
+                #regex {$tmpRoundsName} {^$deathReport[mob_killed]{| \(.*}$} {
+                    #var deathReport[mob_rounds_to_kill] {$round_carry_keep[$tmpRoundsName]};
+                    #unvar round_carry_keep[$tmpRoundsName];
+                };
+            };
+        };
+        #if {$deathReport[mob_rounds_to_kill] < 1} {
+            #var deathReport[mob_rounds_to_kill] 1;
         };
     };
     #var deathReport[damage_dealt] 0;
@@ -599,6 +628,7 @@
 #var corpseTrigDelayed 0;
 
 #alias corpse_trig {
+    #math room[kills] {$room[kills] + 1};
     #if $corpsetrigStatus {
         #NOP -- Celestial Zodiacs: pick up the Rat's Nook door key and unlock the door before any action bags it;
         #NOP -- (common/areas/celestial_zodiacs.tin);
@@ -631,12 +661,18 @@
         .sc_hold;
         #NOP -- GenCorps: the sergeant's passcard, for the door to the store rooms, while the gencorps bot runs (common/areas/gencorps.tin);
         .gc_hold;
+        #NOP -- Jag's Bar: Bullfrog's steel key, for the door of Jag's office, while the jagsbar bot runs (common/areas/jagsbar.tin);
+        .jb_hold;
         #NOP -- Medlar Castle: a Storm Giant Guard's Guard Key, for the armoury door, while the medlarcastle bot runs (common/areas/medlar.tin);
         .md_hold;
+        #NOP -- Satellite Tracking Station: a guard's keycard, for the gate on the way out, while the satellite bot runs (common/areas/satellite.tin);
+        .st_hold;
         #NOP -- Gamal Island: Tho-razin's Talisman of the Dragon, for the arch to the dragon, while the gamalisland bot runs (common/areas/gamalisland.tin);
         .gm_hold;
         #NOP -- Atlanta: the door remover and the passcard, while the atlanta bot runs (common/areas/atlanta.tin);
         .at_hold;
+        #NOP -- The Princess Bride: two doors' keys, the chest's key and Vizzini's powder, while the princessbride bot runs (common/areas/princessbride.tin);
+        .pb_hold;
         #NOP -- Angelo: an off-duty guard's pool cue, for the gate of Castle Perplexus, while the angelo bot runs (common/areas/angelo.tin);
         .an_hold;
         #NOP -- Askar's Manor: the Precious Stone off the Death Beast, and Padrin's corpse, while the askarsmanor bot runs (common/areas/askarsmanor.tin);
@@ -653,6 +689,8 @@
         .av_hold;
         #NOP -- Chapel: what a Brigand Party stole is kept again before any action bags it, while the chapel bot runs (common/areas/chapel.tin);
         .chapel_hold;
+        #NOP -- Puppy Mill: rescue the puppies once the pen is clear, while the puppies bot runs with toggle puppy_rescue on (common/areas/puppymill.tin);
+        .pm_hold;
         #if {&corpseActions[] > 0} {
             #undelay {corpse_trig_delay};
             #var corpseTrigDelayed 0;

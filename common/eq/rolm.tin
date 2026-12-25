@@ -37,6 +37,11 @@
     .sz_cancel {you winched away};
     #NOP -- A ride still waited for (common/map/rides.tin) would move the map later on.;
     .ride_left {you winched away};
+    #NOP -- Rastafan Hell pulls you back to the plane you left, so remember the last room there (common/areas/rastafan_hell.tin).;
+    #map get roomname winch_name;
+    #regex {$winch_name} {^(?:-R-_)?{The \d+th Plane of Hell|The Chamber of Agony|The Cavern of Torment|Swirling Mists}} {
+        #map get roomvnum winch_from;
+    };
     #if {"$rolm[anchor_point]" != ""} {
         #map goto $rolm[anchor_point];
     };
@@ -47,6 +52,19 @@
 };
 
 #alias {port} {
+    #NOP -- Rastafan Hell keeps your soul and pulls you back in, so only walking out works there.;
+    #NOP -- Both the map and the last room the game showed are asked, since the map can be off in there.;
+    #map get roomname port_room;
+    #var port_hell 0;
+    #foreach {{$port_room}{$room_short}} {port_name} {
+        #regex {$port_name} {^(?:-R-_)?{The \d+th Plane of Hell|The Chamber of Agony|The Cavern of Torment|Swirling Mists}} {
+            #var port_hell 1;
+        };
+    };
+    #if {$port_hell} {
+        #echo {<faa>Hell: port does not work here, your soul stays behind. Leave on foot with go hell.<088>};
+        #return;
+    };
     touch winch rune;
 };
 

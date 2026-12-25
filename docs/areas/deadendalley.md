@@ -9,5 +9,6 @@
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road, s, 2e, s, w
 - **Getting back:** e, n, 2w, 2n, 12w, 3s, path, w, u, 3w, d, out
 - **Note:** One room, no mobs. The note in the corpse warns the gun is cursed and addicting.
+- **More:** Small area with no monsters. A cursed revolver can be found here.
 
 [All areas](../areas.md)

@@ -13,20 +13,45 @@
 - **Mobs:** Skeletal warrior, A spirit naga, Rotting Zombie, A Blood Golem, Vampire, Vampiric Mage, Vampiric Guard, Vampiric Lord, Large Mummy, Greater Mummy, Ancient Mummy, A Massive Sphinx, Skeletal knight, A hulking guardian daemon, Death knight, Lijak, the Necromantic Master
 - **Bot mobs:** Skeletal warrior, A spirit naga, Rotting Zombie, A Blood Golem, Vampire, Vampiric Mage, Vampiric Guard, Vampiric Lord, Large Mummy, Greater Mummy
 - **Bots:** necromancerslair (finds where the pool drops you, sweeps levels 1 to 3, opens and searches every coffin and sarcophagus, leaves through the mist)
+- **More:** Lair of the evil mage Lijak in the western forests of Fantasy. Five levels, each harder, with a guardian mob barring the way to each new one. Level 4 is a maze of one way doors that change all the time, no teleport and no followers, easy to get trapped in, with hunting Skeleton Knights. Has some useful items, unique mobs and secrets worth finding. Has five levels, each one harder than the last. Level 5 is in the group of areas that are often deadly even to the most skilled players.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 24 items.
+One bot round gave 0 coins (with 7/7 fleecing) and 28 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Greater Mummy | 65,538 | 0 | 0 | 1 | Sapphire Amulet |
-| A Vampire Lord | 59,344 | 0 | 0 | 1 | Cloak of the Vampire |
-| A Blood Golem | 53,300 | 0 | 0 | 1 |  |
-| A large mummy | 41,306 to 52,880 | 0 | 0 | 2 | Robes of Kalas, Golden amulet |
-| A Vampire | 41,871 to 48,779 | 0 | 0 | 2 | A heavy, silver machete (enchanted), Steel Shield, A nasty, mithril cudgel (enchanted), Cloak of the Vampire, A strong wooden staff, Helmet, An extremely sharp trident, A jagged, sardonyx khopesh, A nicked, maple staff (enchanted), Leather Girdle |
-| Rotting Zombie | 21,171 to 23,559 | 0 | 0 | 0 | A Rusty Handaxe, A golden chalice, An Old Shortsword, A Rusted Longsword, A Sharp Spear |
-| A spirit naga | 16,604 | 0 | 0 | 1 |  |
-| Skeletal warrior | 11,526 to 14,328 | 0 | 0 | 1 | A Rusted Longsword, A Rusty Handaxe, A Sharp Spear |
+| A Greater Mummy | 65,538 to 66,436 | 0 | 0 | 1 | Sapphire Amulet, A ruby necklace |
+| A Vampire Lord | 58,097 to 59,344 | 0 | 0 | 1 | Cloak of the Vampire |
+| A Blood Golem | 53,300 to 54,278 | 0 | 0 | 1 |  |
+| A large mummy | 41,306 to 53,371 | 0 | 0 | 2 | Robes of Kalas, Golden amulet |
+| A Vampire | 41,871 to 48,779 | 0 | 0 | 2 | Cloak of the Vampire, Armour, A heavy, silver machete (enchanted), Steel Shield, A nasty, mithril cudgel (enchanted), A strong wooden staff, Helmet, An extremely sharp trident, A jagged, sardonyx khopesh, A nicked, maple staff (enchanted), Leather Girdle, A razor-sharp, ebony two-handed sword |
+| Rotting Zombie | 21,171 to 23,843 | 0 | 0 | 0 | A Sharp Spear, A Rusty Handaxe, An Old Shortsword, A golden chalice, A Rusted Longsword, Small flute |
+| A spirit naga | 15,880 to 16,604 | 0 | 0 | 1 |  |
+| Skeletal warrior | 10,410 to 14,682 | 0 | 0 | 1 | A Rusted Longsword, A Rusty Handaxe, A Sharp Spear, An Old Shortsword |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo necromancerslair`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Death Knight | 80k |  | bone bracers | On the lowest level of Lijak's tomb, past a guardian. Not aggressive, hunts, several attacks, no specials seen. Peace works on it. The bone bracers seem unbreakable, but have negative AC and hurt you when you remove them. |
+| Guardian Daemon | 61k |  |  | Guards the entrance to the last level of Lijak's tomb. Several hard attacks a round, on the hard side for its class. Cannot be charmed. You can wimpy or teleport out, but after a wimpy the way back through the maze takes a while. |
+| Lijak | 62k | evil | Crown of Death | A bit smaller than his bodyguard, the Death Knight, but the stronger fight. Two attacks a round and now and then a damaging scream. the Arch-Lich, level 5, very hard to beat |
+| Skeleton Warriors | 10k |  |  | level 1, wander, randomly aggressive, carry random equipment |
+| rotting zombies | 19k |  |  | level 2, randomly aggressive, do not wander |
+| vampires | 20k |  |  | level 2, must be found, aggressive |
+| vampire guard | 25k |  |  | level 2, aggressive, assists the vampiric lord if still alive |
+| vampire mage | 43k |  |  | level 2, aggressive |
+| vampiric lord | 52k |  |  | level 2, hard to find, aggressive |
+| blood golem | 53,300 to 54,278 |  |  | must be fought to go down to level 3 |
+| mummies | 40k |  |  | level 3 |
+| large mummy | 41,306 to 53,371 | evil |  | level 3 |
+| Greater mummy | 65,538 to 66,436 |  |  | level 3 |
+| Ancient mummy | 57k |  |  | level 3, only reached through the lair's secrets |
+| Sphinx | about 200k |  |  | level 3, can be skipped |
+| Skeleton Knights | 50k |  |  | level 4, aggressive, hunt |
+| Skeleton Reaver |  |  |  | level 5, bodyguard of Lijak |

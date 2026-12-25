@@ -21,7 +21,7 @@
 } {4};
 
 #NOP -- Caps that keep every variable small. A very large variable crashes tt++ when it is copied.;
-#var mob_align_cfg {{max_mobs}{80}{max_areas}{300}{save_secs}{60}};
+#var mob_align_cfg {{max_mobs}{200}{max_areas}{550}{save_secs}{60}};
 #var mob_align_pending {};
 
 #alias {.mob_align_key} {
@@ -60,6 +60,7 @@
         #var mob_align_t {${mobAlign_$mob_align_k}};
     } {
         #if {&mobAlignAreas[] >= $mob_align_cfg[max_areas]} {
+            #echo {<faa>  Alignment list full ($mob_align_cfg[max_areas] areas), %1 was not saved. Raise max_areas in align_learn.tin.<088>};
             #return;
         };
         #var mob_align_t {};
@@ -68,6 +69,7 @@
         #return;
     };
     #if {"$mob_align_t[$mob_align_mob]" == "" && &mob_align_t[] >= $mob_align_cfg[max_mobs]} {
+        #echo {<faa>  Alignment list of this area is full ($mob_align_cfg[max_mobs] mobs), %1 was not saved.<088>};
         #return;
     };
     #var mob_align_t[$mob_align_mob] {%2};
@@ -384,7 +386,16 @@
 #NOP -- Names that end in a furniture word (sign, table, stools and the like) are never listed.;
 #NOP -- Room furniture answers the detect spells as well. Once kill gets the not a living thing answer, every name;
 #NOP -- from the last scan with that word in it is saved in alignItems and dalign leaves it out from then on.;
-#action {^%* is not a living thing.$} {.align_item {%1}} {5};
+#NOP -- While a bot is going for a mob, the line is about a dying body that still answers to its name, not furniture.;
+#NOP -- Then the bot's own step runs, which attacks the next one (.botNotLiving in common/bot/generic.tin).;
+#action {^%* is not a living thing.$} {
+    #if {"$bot[active]" == "1" && "$bot[foundmob]" == "1"} {
+        .botNotLiving;
+    };
+    #else {
+        .align_item {%1};
+    };
+} {5};
 
 #alias {.align_item} {
     #format alitem_word {%l} {%1};

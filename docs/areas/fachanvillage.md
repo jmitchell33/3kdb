@@ -12,5 +12,18 @@
 - **Getting there:** portal, 12n, leave, 2e, ne, 2e, 3se, 3s, 2w, s
 - **Getting back:** n, 2e, 4n, 6w, enter, 15w, portal
 - **Note:** This is a non scaling dungeon with a relatively small number of mobs.
+- **More:** Dungeon, does not scale. Dungeon that does not scale. One-legged, one-eyed Fachan under the dragon Cypress. All Fachan are aggressive to low charisma, the dragon is not. Faction: Wheel of Dragons, shared with the Dragon Realms.
 
 [All areas](../areas.md)
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo fachanvillage`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Cypress | 50k | evil |  | Black dragon. Three attacks a round, hits very hard, over 200 at times. Resists acid. dragon, hits quite hard, not aggressive |
+| Fachan Shaman | 18k | evil |  | aggressive to low charisma |
+| Fachan Leader | 25k | evil |  | aggressive to low charisma |
+| Fachan female | 17k | evil |  | only one, aggressive to low charisma |
+| Fachan guard | 6.5k | evil |  | aggressive to low charisma |

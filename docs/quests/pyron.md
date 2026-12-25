@@ -366,7 +366,7 @@ Pyron
     > From afar, Pyron knows you should always bow before him.\
     > From afar, Pyron smacks you upside the head!\
     > You black out and awaken elsewhere . . .\
-    > Locrian worships Pyron with all her heart and soul!
+    > Byron worships Pyron with all her heart and soul!
 
 ### Clock
 

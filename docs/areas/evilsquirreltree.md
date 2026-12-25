@@ -3,6 +3,7 @@
 **Chaos**, mob class 1k to 4k
 
 - **Creator:** Machina
+- **Align:** Evil - 3 (insane squirrel, squirrel king, squirrel shaman)
 - **Hit around:** No
 - **Rewards:** Sword of the Squirrel King and a piece of paper (a lore note) from the squirrel king, a crimson colored cloak from the squirrel shaman, a pair of pliers from the insane squirrel. No coins (7/7 fleecing)
 - **Rooms:** 10
@@ -13,15 +14,25 @@
 - **Mobs:** Evil Squirrel, Squirrel Shaman, Insane Squirrel, Squirrel King
 - **Bot mobs:** squirrel
 - **Bots:** evilsquirreltree
+- **More:** Difficulty among Chaos areas: fairly easy. Small area for lower levels.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 348 coins (with 7/7 fleecing) and 3 items.
+One bot round gave 348 coins (with 7/7 fleecing) and 4 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| The squirrel king | 3,550 | 0 | 0 | 0 | Sword of the Squirrel King, A piece of paper |
-| An insane squirrel | 1,882 | 168 | 168 | 0 | A pair of pliers |
+| The squirrel king | 3,499 to 3,550 | 0 | 0 | 0 | Sword of the Squirrel King, A piece of paper |
+| A squirrel shaman | 2,956 | 168 | 168 | 0 | A crimson colored cloak |
+| An insane squirrel | 1,882 to 2,248 | 168 | 168 | 0 | A pair of pliers |
 | An evil squirrel | 1,227 | 180 | 180 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo evilsquirreltree`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Squirrel |  | evil |  | Satan worshippers |

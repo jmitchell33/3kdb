@@ -219,6 +219,12 @@
 {
     #var sra[maxall] 400;
 };
+#NOP -- Some hidden ways only show to search with no word after it, and only after a few tries.;
+#NOP -- So sra sends it sra[plain] times, as the entry plain search (0 turns that off).;
+#if {!&{sra[plain]}}
+{
+    #var sra[plain] 10;
+};
 #if {!&{sra[batchwait]}}
 {
     #var sra[batchwait] 3;
@@ -463,13 +469,17 @@
             };
         };
     };
+    #var sra[words] &sra[queue][];
+    #if {$sra[plain] > 0} {
+        .sraQueue {plain search} {room} {1};
+    };
     #if {&sra[queue][] == 0} {
         .sraEcho {<faa>Nothing to search here. No room items came over MIP and the description had no words left.<088>};
         #var sra[state] idle;
         #return;
     };
-    #math sra[desc] {&sra[queue][] - $sra[items]};
-    .sraEcho {<fff>Searching <cfc>&sra[queue][]<fff> words: <cfc>$sra[items]<fff> room items and <cfc>$sra[desc]<fff> from the description. <088>(sra stop to stop)};
+    #math sra[desc] {$sra[words] - $sra[items]};
+    .sraEcho {<fff>Searching <cfc>$sra[words]<fff> words: <cfc>$sra[items]<fff> room items and <cfc>$sra[desc]<fff> from the description. <088>(sra stop to stop)};
     .sraNext;
 };
 
@@ -591,8 +601,14 @@
     .sraListen;
     #foreach {$sra[batch][%*]} {sraBW} {
         #math sra[count] {$sra[count] + 1};
-        #send {examine $sraBW in room};
-        #send {search $sraBW in room};
+        #if {"$sraBW" == "plain search"} {
+            #loop {1} {$sra[plain]} {sraP} {
+                #send {search};
+            };
+        } {
+            #send {examine $sraBW in room};
+            #send {search $sraBW in room};
+        };
         #send {zqsra$sra[count]};
     };
     #delay {sraWord} {.sraTimeout} {$sra[timeout]};

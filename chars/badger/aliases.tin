@@ -199,7 +199,7 @@
 
 #NOP -- view all 3kdb reports/trackers;
 #alias {ds} {
-    3kReport;
+    3kreport;
     istats;
     dstats;
 };
@@ -251,21 +251,21 @@
     study spellbook;
 };
 
-#NOP -- configure 3kReport;
+#NOP -- configure 3kreport;
 #alias {set3kreport} {
-    3kReport-clear;
-    3kReport+ killer;
-    3kReport+ rounds;
-    3kReport+ class;
-    3kReport+ xp;
-    3kReport+ xp_ratio;
-    3kReport+ coins;
-    3kReport+ dmg_dealt;
-    3kReport+ dmg_received;
+    3kreport-clear;
+    3kreport+ killer;
+    3kreport+ rounds;
+    3kreport+ class;
+    3kreport+ xp;
+    3kreport+ xp_ratio;
+    3kreport+ coins;
+    3kreport+ dmg_dealt;
+    3kreport+ dmg_received;
 };
 
 #alias {3kr} {
-    3kReport;
+    3kreport;
 };
 
 #NOP -- set variable for how many bags to cycle thru;
@@ -333,6 +333,50 @@
     #if {$bget_sewers} {
         #return;
     };
+    #NOP -- Bashnadderei in the drow maze drops a Demon Blade that can never be dropped, sold or boxed again. Only the armor is taken there.;
+    #map get roomvnum bget_room;
+    #if {"$bget_room" == "5075"} {
+        get armor;
+        #return;
+    };
+    #NOP -- The other areas with a black stone (stone_areas, modules/corpsemanager) are checked for one first.;
+    #if {("$area" != "" && &{stone_areas[$area]}) || ("$bget_area" != "" && &{stone_areas[$bget_area]})} {
+        .bget_stone_look;
+        #return;
+    };
+    .bget_take;
+};
+
+#NOP -- .bget_stone_look: examines a black stone by name before get all. The game shows its name when one lies here.;
+#NOP -- get bgetstone answers There is no bgetstone here. after it, and without a stone everything is taken then.;
+#NOP -- With a stone the loot stays on the floor, since get all would graft it to your hand.;
+#alias {.bget_stone_look} {
+    #var bget_stone 0;
+    #class {bget_stone} {kill};
+    #class {bget_stone} {open};
+    #action {^%i{(an? )?(large )?black stone|(an? )?(onyx )?stone of grafting}$} {
+        #var bget_stone 1;
+    } {1};
+    #action {^There is no bgetstone here.$} {
+        #line gag;
+        #undelay {bget_stone};
+        #class {bget_stone} {kill};
+        #if {$bget_stone} {
+            #echo {<faa>A black stone lies here, so the loot stays on the floor.<088>};
+        } {
+            .bget_take;
+        };
+    } {1};
+    #class {bget_stone} {close};
+    exa black stone;
+    get bgetstone;
+    #delay {bget_stone} {
+        #class {bget_stone} {kill};
+    } {5};
+};
+
+#NOP -- .bget_take: the get all itself, with the watch that drops a second corpse back.;
+#alias {.bget_take} {
     .bag_gag;
     #class {bget_watch} {kill};
     #class {bget_watch} {open};
@@ -376,10 +420,15 @@
     put all in @bagId{%1};
 };
 
+#NOP -- bag1: put all in the deep pocket first, then what doesn't fit there in the bags.;
+#NOP -- After a kill the corpse sets run bpocket before bag1, so there bag1 only does the bags.;
 #alias {bag1} {
     #NOP -- ident sell (ident.tin) is carrying things to the shops, a kill on the way mustn't bag them;
     #if {&{bid} && "$bid[state]" == "sell"} {
         #return;
+    };
+    #if {"$corpseTrigRunning" != "1"} {
+        bpocket;
     };
     #NOP -- no bags (bagcount 0 or unset): #loop 0 1 would put all in bag 0 and bag 1, so do nothing;
     #format tmpBagCount {%d} $bagcount;
@@ -539,12 +588,79 @@
     put all in deep pocket;
 };
 
+#NOP -- bag2: empty every bag onto the floor, then the deep pocket until nothing more comes out of it;
 #alias {bag2} {
+    .bag2_bags;
+    .bag2_pocket;
+};
+
+#NOP -- .bag2_pocket: a pocket can hold more than you can carry, so it is emptied in loads.;
+#NOP -- Each load is dropped before the next get, and get bag2mark marks the end of its answers.;
+#NOP -- It stops when a get brings nothing out. The {Ok[.]} and {heavy[.]} keep these actions apart from the ones in ident.tin.;
+#alias {.bag2_pocket} {
+    #if {"$deeppocket" != "1"} {
+        #return;
+    };
+    #var b2p[loads] 0;
+    #var b2p[heavy] 0;
+    #class {bag2_pocket} {kill};
+    #class {bag2_pocket} {open};
+    #action {{^(.+): Ok[.]$}} {
+        #math b2p[got] {$b2p[got] + 1};
+        #var inventory[encumberance] 0;
+    } {3};
+    #action {{^(.+): Too heavy[.]$}} {
+        #var b2p[heavy] 1;
+        #var inventory[encumberance] 100;
+    } {1};
+    #action {^There is no bag2mark here.$} {
+        #line gag;
+        .bag2_pocket_next;
+    } {1};
+    #class {bag2_pocket} {close};
+    .bag2_pocket_load;
+};
+
+#alias {.bag2_pocket_load} {
+    #math b2p[loads] {$b2p[loads] + 1};
+    #var b2p[got] 0;
+    #var b2p[heavy] 0;
+    get all from deep pocket;
+    drop all;
+    get bag2mark;
+    #delay {bag2_pocket} {
+        #class {bag2_pocket} {kill};
+        #echo {<faa>bag2: no answer from the game, the pocket may not be empty.<088>};
+    } {15};
+};
+
+#alias {.bag2_pocket_next} {
+    #undelay {bag2_pocket};
+    #if {$b2p[got] > 0 && $b2p[loads] < 50} {
+        .bag2_pocket_load;
+        #return;
+    };
+    #class {bag2_pocket} {kill};
+    #if {$b2p[heavy]} {
+        #echo {<faa>bag2: what is left in the pocket is too heavy for you to take out.<088>};
+    } {
+        #echo {<ceb>bag2:<088> the pocket is empty.};
+    };
+};
+
+#NOP -- .bag2_bags: only the bags. The gypsy trip (gypsyid.tin) uses this one and empties the pocket itself;
+#alias {.bag2_bags} {
     .bag_run_stop;
     #format tmpBagCount {%d} $bagcount;
     #if {$tmpBagCount < 1} {
         #return;
     };
+    #NOP -- An empty bag has nothing to drop, and the game answers that with this line once per bag;
+    #class {bag2_gag} {kill};
+    #class {bag2_gag} {open};
+    #gag {^...interrupted, 0 items dropped.$};
+    #class {bag2_gag} {close};
+    #delay {bag2_gag} {#class {bag2_gag} {kill}} {4};
     drop all;
     #loop @bag_first{} $tmpBagCount tmpBag {
         get all from @bagId{$tmpBag};
@@ -1217,6 +1333,8 @@ _mantle_cmd;
     strategy summon_mf;
     strategy spelltap;
     strategy gstrength;
+    strategy sp_regen;
+    strategy mc_regen;
     #nop strategy shoosummons;
     #NOP -- rolm only goes on with the rod wielded, the same check heartbeat.tin runs every tick;
     .brolm_strategy_check;
@@ -1344,6 +1462,11 @@ _mantle_cmd;
     corpsetrig+ study spellbook;
     corpsetrig+ study spellbook;
     corpsetrig-on;
+};
+
+#NOP -- mycorpsetrig-cz: short name for mycorpsetrig-zodiacs, for the Celestial Zodiacs without a bot;
+#alias {mycorpsetrig-cz} {
+    mycorpsetrig-zodiacs;
 };
 
 #alias {mycorpsetrig-sewers} {
@@ -1498,6 +1621,23 @@ _mantle_cmd;
 
 #alias {amy5} {crack;u;n;u;n;u;s;s;sw;se;s;w;d;s;s;s;sw;w;n};
 
+#NOP -- Last line of the cycle lists: takes out every bot in badger_thief_bots (config.tin), so a bot whose mobs;
+#NOP -- steal can't end up in the cycle, even when a line for it gets added again;
+#alias {.bcy_no_thieves}
+{
+    #foreach {$badger_thief_bots[%*]} {bcy_thief}
+    {
+        #var bcy_thief_at 0;
+        #list botcycle find {$bcy_thief} {bcy_thief_at};
+        #if {$bcy_thief_at > 0}
+        {
+            #list botcycle delete {$bcy_thief_at} {1};
+            #echo {<faa>$bcy_thief stays out of the cycle, its mobs steal.<088>};
+        };
+    };
+    _caption_data_bot_cycle;
+};
+
 #NOP -- Add the bots badger cycles to the bot cycle, sewers first. config.tin has them donate with no epowers.;
 #NOP -- It turns the morgue trip on once. amorgueoff after that keeps it off, bcycle-xp turns it off again;
 #alias {bcycle-donates}
@@ -1523,7 +1663,6 @@ _mantle_cmd;
     bcy+ carnegie2;
     bcy+ catacombs;
     bcy+ catacombs2;
-    bcy+ chapel;
     bcy+ cowville;
     bcy+ cowville-arena;
     bcy+ crydee;
@@ -1548,7 +1687,6 @@ _mantle_cmd;
     bcy+ spectralwarehouse;
     bcy+ simpsons;
     bcy+ simpsons2;
-    bcy+ kyoto;
     bcy+ darkmoore;
     bcy+ darkmoore-midian;
     bcy+ abbey;
@@ -1578,7 +1716,6 @@ _mantle_cmd;
     bcy+ dansgarage;
     bcy+ moseisleycantina;
     bcy+ quiethenge;
-    bcy+ disneyworld;
     bcy+ epcot;
     bcy+ ralintarostower;
     bcy+ dbz;
@@ -1612,12 +1749,10 @@ _mantle_cmd;
     bcy+ menhirs;
     bcy+ monkeytown;
     bcy+ mortimer;
-    bcy+ mtg;
     bcy+ murus1;
     bcy+ museum;
     bcy+ nomads;
     bcy+ observatory;
-    bcy+ orc-village;
     bcy+ panda1;
     bcy+ panda2;
     bcy+ pedes;
@@ -1630,7 +1765,6 @@ _mantle_cmd;
     bcy+ rimalkins;
     bcy+ seal;
     bcy+ seacave;
-    bcy+ serinth;
     bcy+ shadowtree;
     bcy+ solchem;
     bcy+ spookypines;
@@ -1647,7 +1781,6 @@ _mantle_cmd;
     bcy+ abandonedbuilding;
     bcy+ mountknivur;
     bcy+ mountknivurexpansion;
-    bcy+ rotc;
     bcy+ devourercavern;
     bcy+ hockeyarena;
     bcy+ uedinstallation;
@@ -1733,14 +1866,12 @@ _mantle_cmd;
     bcy+ bowlingcity;
     bcy+ demonsummoners;
     bcy+ funkytown;
-    bcy+ chaoscinemaplex;
     bcy+ dryadtree;
     bcy+ zithel;
     bcy+ forgottensewers;
     bcy+ willothorn;
     bcy+ airforcebase;
     bcy+ environmentalistcamp;
-    bcy+ magicthegathering;
     bcy+ mars;
     bcy+ midwaysspacestation;
     bcy+ mortalkombat;
@@ -1775,10 +1906,26 @@ _mantle_cmd;
     bcy+ woodsmanshut;
     bcy+ templeofthezombiegod;
     bcy+ pulpfiction;
-    bcy+ wayhaven;
     bcy+ islandoftapan;
+    bcy+ cybdominc;
+    bcy+ desertpath;
+    bcy+ landofthedinosaurs;
+    bcy+ satellite;
+    bcy+ cafeleo;
+    bcy+ kingdomofzanros;
+    bcy+ alley;
+    bcy+ templeofdrackonus;
+    bcy+ deepmountain;
+    bcy+ gargoylelair;
+    bcy+ magetower;
+    bcy+ helltensor;
+    bcy+ emacomplex;
+    bcy+ isleofequinity;
+    bcy+ mantisswamp;
+    bcy+ princessbride;
     bcy+ longshadow;
     amorgueon;
+    .bcy_no_thieves;
 };
 
 #NOP -- Add the bots that donate like bcycle-donates but take longer to clear to the bot cycle. config.tin has them;
@@ -1789,7 +1936,21 @@ _mantle_cmd;
     bcy+ ants;
     bcy+ banshees;
     bcy+ borg;
-    bcy+ cae;
+    bcy+ dragonrealms;
+    bcy+ drowkingdom;
+    bcy+ drowmaze;
+    bcy+ funkybathroom;
+    bcy+ barbarianplains;
+    bcy+ lairofthematriarch;
+    bcy+ theatreofsouls;
+    bcy+ trollalliance;
+    bcy+ voodooscavengers;
+    bcy+ erah;
+    bcy+ templeofalythra;
+    bcy+ dogpound;
+    bcy+ isleofao;
+    bcy+ dragonlabyrinth;
+    bcy+ rabbitfields;
     bcy+ carebears-all;
     bcy+ checkers;
     bcy+ chessboard;
@@ -1810,7 +1971,6 @@ _mantle_cmd;
     bcy+ knights;
     bcy+ mantis2;
     bcy+ murus2;
-    bcy+ puppies;
     bcy+ simpsons-plant;
     bcy+ smurfs;
     bcy+ summerset;
@@ -1821,9 +1981,9 @@ _mantle_cmd;
     bcy+ turkeys;
     bcy+ wsea-sewer;
     bcy+ wsea-slum;
-    bcy+ xaxis;
     bcy+ zelligars;
     amorgueon;
+    .bcy_no_thieves;
 };
 
 #NOP -- Add the xp bots to the bot cycle. Some are in it twice on purpose. config.tin gives them epowers.;
@@ -1948,6 +2108,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {mycorpsetrig-party} {type} {corpses} {desc} {Corpsetrig for partying. Turns off the shelters, golem tank and the mage box, shop, bank and morgue trips until the party ends or you pick another corpsetrig, then they are back as btoggle has them. A bot started while still in the party keeps it}}};
 #list badger3kdb add {{{name} {mycorpsetrig-sewers} {type} {corpses} {desc} {Corpsetrig for sewers: listed ground loot, then the bags, then the deep pocket}}};
 #list badger3kdb add {{{name} {mycorpsetrig-zodiacs} {type} {corpses} {desc} {Corpsetrig for the Celestial Zodiacs: the donates set, bag1 skips the satchel}}};
+#list badger3kdb add {{{name} {mycorpsetrig-cz} {type} {corpses} {desc} {Same as mycorpsetrig-zodiacs, to turn it on by hand without a bot}}};
 #list badger3kdb add {{{name} {corpseoff} {type} {corpses} {desc} {Turn corpsetrig off}}};
 #list badger3kdb add {{{name} {corpseon} {type} {corpses} {desc} {Turn corpsetrig on}}};
 #list badger3kdb add {{{name} {corpseclear} {type} {corpses} {desc} {Clear corpsetrig settings}}};
@@ -1967,8 +2128,8 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {cleardmg} {type} {combat} {desc} {clear all damage trackers}}};
 #list badger3kdb add {{{name} {ds} {type} {combat} {desc} {view all 3kdb trackers}}};
 #list badger3kdb add {{{name} {setup_reflex} {type} {combat} {desc} {Set reflexes: heal and immersion on low SP, corpse blast, focus mind, shoo summons}}};
-#list badger3kdb add {{{name} {3kr} {type} {combat} {desc} {Show the 3kReport kill stats}}};
-#list badger3kdb add {{{name} {set3kreport} {type} {combat} {desc} {Set 3kReport columns: killer, rounds, class, xp, coins, damage}}};
+#list badger3kdb add {{{name} {3kr} {type} {combat} {desc} {Show the 3kreport kill stats}}};
+#list badger3kdb add {{{name} {set3kreport} {type} {combat} {desc} {Set 3kreport columns: killer, rounds, class, xp, coins, damage}}};
 
 #NOP -- misc;
 #list badger3kdb add {{{name} {numoff} {type} {misc} {desc} {Turn numpad macros off}}};
@@ -1983,8 +2144,8 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {gagson} {type} {misc} {desc} {turn gags on}}};
 #list badger3kdb add {{{name} {gagsoff} {type} {misc} {desc} {turn gags off}}};
 #list badger3kdb add {{{name} {bagset} {type} {misc} {desc} {set # of bags to cycle thru}}};
-#list badger3kdb add {{{name} {bag1} {type} {misc} {desc} {put all into bags 1 through bagcount}}};
-#list badger3kdb add {{{name} {bag2} {type} {misc} {desc} {empty bags back to inventory}}};
+#list badger3kdb add {{{name} {bag1} {type} {misc} {desc} {Put all in the deep pocket, then what does not fit in the bags}}};
+#list badger3kdb add {{{name} {bag2} {type} {misc} {desc} {Empty the bags and then the deep pocket onto the floor}}};
 #list badger3kdb add {{{name} {bagget} {type} {misc} {desc} {Get an item out of every bag and keep it: bagget <item>}}};
 #list badger3kdb add {{{name} {bagsearch} {type} {misc} {desc} {Look in every bag and the deep pocket and print the lines with an item in them, nothing is taken out: bagsearch <item>}}};
 #list badger3kdb add {{{name} {mine1} {type} {misc} {desc} {mine: voidstone phasemetal chaostone}}};
@@ -2037,11 +2198,13 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {charm} {type} {areas} {desc} {Forest of charms steps: charm 1-8 or key, charm help}}};
 #list badger3kdb add {{{name} {smug1} {type} {areas} {desc} {Durantalist: smuggle gear, drop the rest before the fight}}};
 #list badger3kdb add {{{name} {smug2} {type} {areas} {desc} {Durantalist: take gear back out of smuggle after the fight}}};
+#list badger3kdb add {{{name} {invcheck} {type} {misc} {desc} {Every i shows what is gone or lost its keep since the last one, and keeps what you wear or hold: invcheck [on|off|history]}}};
 #list badger3kdb add {{{name} {dcstore} {type} {areas} {desc} {Durantalist: in the room west of him, cache your kept items (bots do it by themselves)}}};
 #list badger3kdb add {{{name} {dcback} {type} {areas} {desc} {Durantalist: in the room west of him, take every item out of the cache and keep yours}}};
 #list badger3kdb add {{{name} {dccache} {type} {areas} {desc} {Durantalist: show what is cached and the cache state}}};
 #list badger3kdb add {{{name} {dcreset} {type} {areas} {desc} {Durantalist: clear a stuck cache state, then .. to carry on the bot}}};
 #list badger3kdb add {{{name} {lucsome} {type} {areas} {desc} {Lucanus: want only amulet, bracelet, cloak, greaves, ring and sash, skip the rest}}};
+#list badger3kdb add {{{name} {lucothers} {type} {areas} {desc} {Lucanus: want the other pieces, boots, breastplate, gloves, helmet and shield, the ones you have too}}};
 #list badger3kdb add {{{name} {lucall} {type} {areas} {desc} {Lucanus: want every piece, the ones you have too (farm on)}}};
 #list badger3kdb add {{{name} {hell_pots} {type} {areas} {desc} {Jar puzzle: place fire/earth/water/air jars on shelves 1-4}}};
 #list badger3kdb add {{{name} {sr_holes} {type} {areas} {desc} {Put a hand in the left, centre and right holes}}};
@@ -2258,31 +2421,70 @@ _mantle_cmd;
 #read chars/$user/smuggle.tin;
 
 #NOP -- Lucanus wanted list at a new boot (common/areas/lucanus.tin). lucsome wants only the pieces in b_luc_some,;
-#NOP -- the rest are skipped. lucall wants every piece, the ones you have too (farm on).;
+#NOP -- the rest are skipped. A piece you carry, wear or smuggle, or got this boot, stays off that list.;
+#NOP -- lucothers wants all the pieces that are not in b_luc_some, the ones you have too, and skips the rest.;
+#NOP -- lucall wants every piece, the ones you have too (farm on).;
 #var b_luc_some {amulet;bracelet;cloak;greaves;ring;sash};
 #alias {lucsome} {
     .lucLoad;
-    .lucBootQuery {.b_luc_set some};
+    .lucBootQuery {.b_luc_look};
+};
+#alias {lucothers} {
+    .lucLoad;
+    .lucBootQuery {.lucScan {.b_luc_set others}};
 };
 #alias {lucall} {
     .lucLoad;
     .lucBootQuery {.b_luc_set all};
 };
+
+#NOP -- .b_luc_look: for lucsome, read the smuggle list, then the inventory, then make the wanted list;
+#alias {.b_luc_look} {
+    #var b_luc_smug {};
+    #class {b_luc_list} {kill};
+    #class {b_luc_list} {open};
+    #action {^> The {Amulet|Boots|Bracelet|Breastplate|Cloak|Gloves|Greaves|Helmet|Ring|Sash|Shield} of Lucanus%*$} {
+        #format b_ls {%l} {%%1};
+        #var b_luc_smug[$b_ls] 1;
+    } {1};
+    #class {b_luc_list} {close};
+    #send {smuggle};
+    #delay {b_luc_list} {
+        #class {b_luc_list} {kill};
+        .lucScan {.b_luc_set some};
+    } {3};
+};
+
 #alias {.b_luc_set} {
     #foreach {*luc_pieces[]} {b_lp} {
-        #var b_lw 1;
-        #if {"%1" == "some"} {
-            #var b_lw 0;
-            #foreach {$b_luc_some} {b_ls} {
-                #if {"$b_ls" == "$b_lp"} {
-                    #var b_lw 1;
-                };
+        #var b_lin 0;
+        #foreach {$b_luc_some} {b_ls} {
+            #if {"$b_ls" == "$b_lp"} {
+                #var b_lin 1;
             };
         };
-        #if {$b_lw} {
+        #var b_lw 1;
+        #if {("%1" == "some" && !$b_lin) || ("%1" == "others" && $b_lin)} {
+            #var b_lw 0;
+        };
+        #var b_lhas 0;
+        #if {"%1" == "some"} {
+            #if {"$luc_state[have][$b_lp]" == "1" && "$luc_state[skip][$b_lp]" != "1"} {
+                #var b_lhas 1;
+            };
+            #if {"$luc_carry[$b_lp]" == "1" || "$b_luc_smug[$b_lp]" == "1"} {
+                #var b_lhas 1;
+            };
+        };
+        #if {$b_lhas} {
+            #var luc_state[have][$b_lp] 1;
+            #var luc_state[skip][$b_lp] 0;
+        };
+        #elseif {$b_lw} {
             #var luc_state[have][$b_lp] 0;
             #var luc_state[skip][$b_lp] 0;
-        } {
+        };
+        #else {
             #var luc_state[have][$b_lp] 1;
             #var luc_state[skip][$b_lp] 1;
         };
@@ -2305,8 +2507,17 @@ _mantle_cmd;
 #NOP -- keepsnap: notes what is kept before a thief (Askar's Manor Padrin) and keeps it again after, see keepsnap.tin;
 #read chars/$user/keepsnap.tin;
 
+#NOP -- inventory check: every inventory listing is compared with the one before, worn and held items stay kept, see invcheck.tin;
+#read chars/$user/invcheck.tin;
+
+#NOP -- bot watch: a hidden inventory check after every bot, the Lucanus bot again after 3 minutes, a quiet alarm, see botwatch.tin;
+#read chars/$user/botwatch.tin;
+
 #NOP -- alignment learning for adata from protection from good and evil blocks, see align_learn.tin;
 #read chars/$user/align_learn.tin;
+
+#NOP -- Which map room each of the game's own room numbers is;
+#read chars/$user/room_learn.tin;
 
 #NOP -- item learning for idata: loot sources and examines, see item_examine.tin. ident uses it, so it is read first;
 #read chars/$user/item_examine.tin;

@@ -1,0 +1,172 @@
+#NOP -------------------------------------------------------------------;
+#NOP  BOT WATCH;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- Three helpers on one 5 second ticker, each with its own switch (btoggle invcheck, lucagain and quietalarm).;
+#NOP -- invcheck: when a bot ends, a hidden inventory is read and compared with the last one (invcheck.tin).;
+#NOP -- lucagain: the Lucanus bot goes out again 3 minutes after it finished at the tear, while pieces are still wanted.;
+#NOP -- quietalarm: a bot that is out with no room, kill or fight for 2 minutes gives a red line and the bell.;
+#NOP -- The alarm works for a paused bot too, since the bot's own stuck kick never runs while it is paused.;
+#NOP -- A bot that isn't paused gets one look from the alarm (..), which sends it on when only a room line was lost.;
+
+#class {badger_botwatch} {kill};
+#class {badger_botwatch} {open};
+
+#var bw_luc_again 1;
+#var bw_quiet_on 1;
+#NOP -- Seconds until the next Lucanus round, and seconds without anything happening until the alarm;
+#var bw_luc_wait 180;
+#var bw_quiet_secs 120;
+#NOP -- The room the Lucanus bot finishes in (the tear);
+#var bw_tear 27784;
+
+#var bw_id {};
+#var bw_alias {};
+#var bw_sig {};
+#var bw_seen 0;
+#var bw_told 0;
+
+#alias {.bw_say} {
+    #echo {<faa>BOT WATCH: %1<088>};
+};
+
+#ticker {bw_ticker} {.bw_tick} {5};
+
+#alias {.bw_tick} {
+    #var bw_new {};
+    #if {&{bot} && "$bot[active]" == "1"} {
+        #var bw_new {$bot[alias] $bot[start-time]};
+    };
+    #NOP -- Another bot, or none: the one before has ended. A loop of the same bot keeps its start time;
+    #if {"$bw_new" != "$bw_id"} {
+        #var bw_old {$bw_id};
+        #var bw_old_alias {$bw_alias};
+        #var bw_id {$bw_new};
+        #var bw_alias {};
+        #if {"$bw_new" != ""} {
+            #var bw_alias {$bot[alias]};
+            #undelay {bw_luc};
+        };
+        #var bw_sig {};
+        #if {"$bw_old" != ""} {
+            .bw_ended;
+        };
+    };
+    #if {"$bw_new" != ""} {
+        .bw_quiet;
+    };
+};
+
+#alias {.bw_ended} {
+    #delay {bw_inv} {.ic_silent} {2};
+    #if {"$bw_old_alias" == "lucanus" && "$bw_id" == ""} {
+        .bw_luc_ended;
+    };
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  THE LUCANUS BOT AGAIN;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- The bot only ends at the tear when it finished by itself. A .stop anywhere else is yours, so nothing starts again;
+#alias {.bw_luc_ended} {
+    #if {"$bw_luc_again" != "1" || "$lastBot[alias]" != "lucanus" || "$lastBot[pause_room]" != "$bw_tear"} {
+        #return;
+    };
+    #if {@lucWantedCount{} < 1} {
+        .bw_say {the Lucanus bot is done, you have every piece you want.};
+        #return;
+    };
+    #if {&{botcycle[]} > 0} {
+        #return;
+    };
+    .bw_say {the Lucanus bot goes out again in 3 minutes, still wanted: @lucWantedList{}. btoggle lucagain off stops it.};
+    #delay {bw_luc} {.bw_luc_go} {$bw_luc_wait};
+};
+
+#NOP -- Only when you are still where the bot finished and nothing else started, else it is left to you;
+#alias {.bw_luc_go} {
+    #if {"$bw_luc_again" != "1" || (&{bot} && "$bot[active]" == "1")} {
+        #return;
+    };
+    #if {@lucWantedCount{} < 1} {
+        #return;
+    };
+    #map get roomvnum bw_here;
+    #if {"$bw_here" != "$bw_tear"} {
+        .bw_say {you left the tear, so the Lucanus bot stays off. +lucanus starts it.};
+        #return;
+    };
+    #if {$incombat} {
+        #delay {bw_luc} {.bw_luc_go} {15};
+        #return;
+    };
+    +lucanus;
+};
+
+#NOP -------------------------------------------------------------------;
+#NOP  THE QUIET ALARM;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- Anything that moves counts: the room, the step, a kill, a fight, or a ride on its way (5 minutes at most).;
+#alias {.bw_quiet} {
+    #format bw_now {%T};
+    #map get roomvnum bw_here;
+    #var bw_newsig {$bw_here $bot[step] $bot[stats][mobs] $ride[state] $bot[paused]};
+    #if {"$bw_newsig" != "$bw_sig" || $incombat} {
+        #var bw_sig {$bw_newsig};
+        #var bw_seen $bw_now;
+        #var bw_told 0;
+        #return;
+    };
+    #if {"$bw_quiet_on" != "1" || $bw_told} {
+        #return;
+    };
+    #math bw_gap {$bw_now - $bw_seen};
+    #var bw_limit $bw_quiet_secs;
+    #if {"$ride[state]" == "wait"} {
+        #var bw_limit 300;
+    };
+    #if {"$dc[state]" == "wait"} {
+        #var bw_limit 240;
+    };
+    #if {$bw_gap < $bw_limit} {
+        #return;
+    };
+    #var bw_told 1;
+    #bell;
+    #if {"$bot[paused]" == "1"} {
+        #if {"$dc[state]" != ""} {
+            .bw_say {nothing for $bw_gap seconds. The Durantalist cache holds the bot (state $dc[state]). In the cache room dcback takes your items out.};
+        } {
+            .bw_say {nothing for $bw_gap seconds and the bot is paused at step $bot[step]. Type .. to go on.};
+        };
+        #return;
+    };
+    .bw_say {nothing for $bw_gap seconds at step $bot[step], looking once to get the bot going.};
+    ..;
+};
+
+#alias {alucagainon} {
+    #var bw_luc_again 1;
+    .bt_save {lucagain};
+    #echo {<cfa>The Lucanus bot goes out again by itself, 3 minutes after a round ends at the tear.<088>};
+};
+#alias {alucagainoff} {
+    #var bw_luc_again 0;
+    #undelay {bw_luc};
+    .bt_save {lucagain};
+    #echo {<cfa>The Lucanus bot no longer goes out again by itself.<088>};
+};
+#alias {aquietalarmon} {
+    #var bw_quiet_on 1;
+    .bt_save {quietalarm};
+    #echo {<cfa>Quiet alarm is on.<088>};
+};
+#alias {aquietalarmoff} {
+    #var bw_quiet_on 0;
+    .bt_save {quietalarm};
+    #echo {<cfa>Quiet alarm is off.<088>};
+};
+
+#class {badger_botwatch} {close};

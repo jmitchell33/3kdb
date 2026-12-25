@@ -450,10 +450,27 @@
     #map goto 49782;
 };
 
+#NOP -- Hell keeps your soul, so leaving any other way than on foot pulls you back a few seconds later.;
+#NOP -- You land in any room of the plane you left, so the map can only be put back near it.;
+#action {^You feel your body being sucked through a dimensional rift in an} {
+    .swalk_stop;
+    #line quiet {#path destroy};
+    #if {"$winch_from" != ""} {
+        #map goto {$winch_from};
+    };
+    glance;
+    #echo {<faa>Hell: your soul is still here, so you got pulled back in, to some room of the same plane.<088>};
+    #echo {<faa>Hell: the map may be off. Walk until you see a room with a portal, set the map there with #map goto, then go hell.<088>};
+};
+
 #action {^Ultimate relief overwhelms you as you feel your soul replaced into your} {
     #var hell[soul] {};
     #var hell[plane] 0;
-    #map goto 10377;
+    #NOP -- The soul also comes back on the way from the cavern to the River of Blood, and there the map is already right.;
+    #map get roomvnum hell_relief_v;
+    #if {$hell_relief_v != 48958 && $hell_relief_v != 48961} {
+        #map goto 10377;
+    };
     .hell_off;
 };
 
@@ -1190,6 +1207,192 @@
         #return;
     };
     .hell_go $hell_pick;
+};
+
+#NOP -- .styx_raft: the board of the styx_in and styx_out rides (common/map/rides.tin), the raft over the River Styx on the 9th plane.;
+#NOP -- The ferryman only takes someone who looks dead, so Adam's Death Shroud goes on first. It is not used up.;
+#NOP -- The raft comes about half a minute after the bell and leaves again about 10 seconds later.;
+#alias {.styx_raft} {
+    #NOP -- You are still on the shore until the raft takes you aboard.;
+    #var ride[boarded] 0;
+    #NOP -- Without the shroud the game has no reason to wear anything, and the walk stops here before the bell is rung.;
+    #class {styx_wear} {kill};
+    #class {styx_wear} {open};
+    #action {^There is no reason to 'wear' here.$} {
+        #class {styx_wear} {kill};
+        .styx_no_shroud;
+    } {1};
+    #class {styx_wear} {close};
+    #send {wear shroud};
+    #delay {styx_ring} {
+        #class {styx_wear} {kill};
+        #send {ring bell};
+    } {2};
+};
+
+#NOP -- The shroud only comes off again after the ride out, and only when the ride was what put it on.;
+#action {^You wear the shroud.$} {
+    #if {"$ride[state]" == "wait" && ("$ride[name]" == "styx_in" || "$ride[name]" == "styx_out")} {
+        #var styx_wore 1;
+    };
+};
+
+#action {^As you step onto the raft the raft begins to fade} {
+    #if {"$ride[name]" == "styx_out" && "$styx_wore" == "1"} {
+        #var styx_wore 0;
+        #delay {styx_unwear} {
+            #send {remove shroud};
+        } {2};
+    };
+};
+
+#action {^He beckons you to board his vessel.$} {
+    #if {"$ride[state]" == "wait" && ("$ride[name]" == "styx_in" || "$ride[name]" == "styx_out")} {
+        #send {board raft};
+    };
+};
+
+#NOP -- .styx_no_shroud: ends the ride and the walk at the dock, with the map on the shore you are standing on.;
+#alias {.styx_no_shroud} {
+    #undelay {styx_ring};
+    #var styx_shore 50755;
+    #if {"$ride[name]" == "styx_out"} {
+        #var styx_shore 50756;
+    };
+    #NOP -- With a bot waiting on this ride, giving the ride up also ends the bot or moves the cycle on.;
+    #if {"$ride[bot]" != "" || "$ride[bot_took]" == "1"} {
+        ridestop;
+    };
+    .ride_unboard;
+    .swalk_stop;
+    #map goto $styx_shore;
+    #echo {<faa>Hell: stopped at the ferry. The ferryman only takes you with Adam's Death Shroud on, and you don't have it (go deathshroud).<088>};
+};
+
+#action {^The figure says : You don't look dead to me.} {
+    #if {"$ride[state]" == "wait" && ("$ride[name]" == "styx_in" || "$ride[name]" == "styx_out")} {
+        .styx_no_shroud;
+    };
+};
+
+#NOP -- The raft left without you, like when a fight kept you busy, so ring for it again.;
+#action {^The boat begins to pull away from the shore.} {
+    #if {"$ride[state]" == "wait" && ("$ride[name]" == "styx_in" || "$ride[name]" == "styx_out")} {
+        #delay {styx_ring} {
+            #if {"$ride[state]" == "wait" && ("$ride[name]" == "styx_in" || "$ride[name]" == "styx_out")} {
+                #send {ring bell};
+            };
+        } {3};
+    };
+};
+
+#NOP -- .hell_climb_out: the board of the hell_out ride (common/map/rides.tin), the way out from the 6th plane.;
+#NOP -- The first portal leads to the entrance of the mists, and a second one from there to the Portal of Evil.;
+#NOP -- Cerberus or a devil there can hold on to you, so that one is killed before the portal is tried again.;
+#alias {.hell_climb_out} {
+    #var hell_out_held {};
+    #send {portal};
+    #delay {hell_out} {
+        .hell_out_tick;
+    } {1};
+};
+
+#action {^Cerberus prevents you from leaving this room.$} {
+    #var hell_out_held cerberus;
+} {3};
+
+#alias {.hell_out_tick} {
+    #if {!@ride_waiting{} || "$ride[name]" != "hell_out"} {
+        #return;
+    };
+    #delay {hell_out} {
+        .hell_out_tick;
+    } {1.5};
+    #if {"$incombat" == "1"} {
+        #return;
+    };
+    #if {"$hell_out_held" != ""} {
+        kill $hell_out_held;
+        #var hell_out_held {};
+        #return;
+    };
+    #send {portal};
+};
+
+#NOP -- .hell_dive: the board of the hell_mists ride (common/map/rides.tin), for a walk to somewhere past the mountain.;
+#NOP -- It goes in at the Portal of Evil and takes hnext steps down through all five planes to the mountain room.;
+#NOP -- The devils on the way block the next step until they are dead, so each one it meets is killed first.;
+#alias {.hell_dive} {
+    #var hell_dive_still 0;
+    #var hell_dive_fought 0;
+    #var hell_dive_held 0;
+    #send {enter portal};
+    #delay {hell_dive} {
+        .hell_dive_tick;
+    } {2};
+};
+
+#action {^The {Devil Lord|Devil Prince|Greater Devil|Large Devil|Lesser Devil|devil} prevents you from leaving.$} {
+    #var hell_dive_held 1;
+    #var hell_dive_fought 1;
+} {3};
+
+#alias {.hell_dive_tick} {
+    #if {!@ride_waiting{} || "$ride[name]" != "hell_mists"} {
+        #return;
+    };
+    #delay {hell_dive} {
+        .hell_dive_tick;
+    } {0.6};
+    #if {"$incombat" == "1"} {
+        #var hell_dive_still 0;
+        #var hell_dive_fought 1;
+        #return;
+    };
+    #NOP -- The list of mobs in the room only changes with a new look, so look again after every fight.;
+    #if {$hell_dive_fought} {
+        #var hell_dive_fought 0;
+        #if {$hell_dive_held} {
+            #NOP -- A devil held on to you, so that step never happened. Finding the room again puts the count right.;
+            #var hell_dive_held 0;
+            #list hell[queue] clear;
+            #undelay {hell_dive};
+            #delay {hell_dive} {
+                .hell_dive_tick;
+            } {4};
+            findhere-auto;
+        } {
+            glance;
+        };
+        #return;
+    };
+    #if {$hell[p5][step] == 5} {
+        .ride_arrived;
+        #return;
+    };
+    #if {!$hell[active] || &hell[queue][] || $hell[defer]} {
+        #NOP -- A move that never showed its room is forgotten after a while, and a look sets the room again.;
+        #math hell_dive_still {$hell_dive_still + 1};
+        #if {$hell_dive_still >= 15} {
+            #var hell_dive_still 0;
+            #list hell[queue] clear;
+            look;
+        };
+        #return;
+    };
+    #var hell_dive_still 0;
+    #var hell_dive_mob {};
+    #foreach {*room[mobs][]} {hell_x} {
+        #regex {$room[mobs][$hell_x][name]} {{Cerberus|Lesser Devil|Large Devil|Greater Devil|Devil Prince|Devil Lord|Ibnixis|Riioul|Rabsitho}} {
+            #format hell_dive_mob {%l} {&1};
+        };
+    };
+    #if {"$hell_dive_mob" != ""} {
+        #var hell_dive_fought 1;
+        kill $hell_dive_mob;
+        #return;
+    };
+    hnext;
 };
 
 #NOP -- .hell_check_pick {picker}: a pick the room doesn't have means the position was wrong, so;

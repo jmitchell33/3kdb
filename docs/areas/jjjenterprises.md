@@ -3,6 +3,7 @@
 **Chaos**, mob class 8k to 9k
 
 - **Creator:** Ploppy
+- **Align:** 1 - Good
 - **Rewards:** Quest - #63 Social Network
 - **Rooms:** 1
 - **Reset:** Natural, usually 30-50 minutes

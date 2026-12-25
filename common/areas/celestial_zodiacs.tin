@@ -223,10 +223,96 @@
     .zodiac_room_open {rift} {zodiac_riftVnum};
 } {2};
 
+#nop - The treasure rooms open somewhere else every time, so the map file has no exit to them.;
+#nop - .zodiac_room_link links the room it opened in and the treasure room both ways until the next one opens.;
+#nop - The map then follows you in and out, and go finds the way out from inside.;
+#nop - xzroom_portal and xzroom_rift keep the room it opened in, with the boot in xzroom_portal_boot and xzroom_rift_boot.;
+#nop - They are class global, so vars.tin saves them and .zodiac_relink links the map again at login and after a mapload.;
+#var zroom_in[portal] {{vnum} {56138} {cmd} {portal}};
+#var zroom_in[rift] {{vnum} {54572} {cmd} {fracture}};
+#alias {.zodiac_room_link} {
+    #map get roomarea zroom[area];
+    #if {"$zroom[area]" != "Celestial Zodiacs"} {
+        #return;
+    };
+    .zodiac_room_unlink {%1};
+    #class global open;
+    #var xzroom_%1 {$zroom[vnum]};
+    #var xzroom_%1_boot {$boot_number};
+    #class global close;
+    .zodiac_link_set {%1} {$zroom[vnum]};
+};
+
+#nop - .zodiac_link_set <portal or rift> <vnum>: the two map links;
+#alias {.zodiac_link_set} {
+    #line quiet {#map at {%2} {#map link {$zroom_in[%1][cmd]} {$zroom_in[%1][vnum]}}};
+    #line quiet {#map at {$zroom_in[%1][vnum]} {#map link {$zroom_in[%1][cmd]} {%2}}};
+};
+
+#nop - .zodiac_link_clear <portal or rift> <vnum>: takes the two map links away;
+#alias {.zodiac_link_clear} {
+    #line quiet {#map at {%2} {#map unlink {$zroom_in[%1][cmd]}}};
+    #line quiet {#map at {$zroom_in[%1][vnum]} {#map unlink {$zroom_in[%1][cmd]}}};
+};
+
+#nop - .zodiac_map_clean: off the map but still remembered, so mapsave doesn't write them to the shared map file;
+#alias {.zodiac_map_clean} {
+    #foreach {portal;rift} {zroom_k} {
+        #if {&{xzroom_$zroom_k}} {
+            #var zroom_old {${xzroom_$zroom_k}};
+            #if {"$zroom_old" != "" && "$zroom_old" != "0"} {
+                .zodiac_link_clear {$zroom_k} {$zroom_old};
+            };
+        };
+    };
+};
+
+#nop - .zodiac_room_unlink <portal or rift>: takes the links of the last one away and forgets it;
+#alias {.zodiac_room_unlink} {
+    #if {!&{xzroom_%1}} {
+        #return;
+    };
+    #var zroom_old {${xzroom_%1}};
+    #if {"$zroom_old" != "" && "$zroom_old" != "0"} {
+        .zodiac_link_clear {%1} {$zroom_old};
+    };
+    #class global open;
+    #var xzroom_%1 0;
+    #class global close;
+};
+
+#nop - .zodiac_relink: puts the saved links back on the map. A reboot closes both rooms, and the boot number is;
+#nop - only known a few seconds after login, so .zodiac_boot_check takes links from an older boot away again;
+#alias {.zodiac_relink} {
+    #foreach {portal;rift} {zroom_k} {
+        #if {&{xzroom_$zroom_k}} {
+            #var zroom_old {${xzroom_$zroom_k}};
+            #if {"$zroom_old" != "" && "$zroom_old" != "0"} {
+                .zodiac_link_set {$zroom_k} {$zroom_old};
+            };
+        };
+    };
+    #delay {zodiac_boot} {.zodiac_boot_check} {15};
+};
+
+#alias {.zodiac_boot_check} {
+    #if {!&{boot_start} || "$boot_number" == ""} {
+        #return;
+    };
+    #foreach {portal;rift} {zroom_k} {
+        #if {&{xzroom_$zroom_k}} {
+            #if {"${xzroom_${zroom_k}_boot}" != "$boot_number"} {
+                .zodiac_room_unlink {$zroom_k};
+            };
+        };
+    };
+};
+
 #nop - %1 is portal or rift, %2 the variable that keeps the room vnum (the bots and heartbeats use it);
 #alias {.zodiac_room_open} {
     #map get roomvnum zroom[vnum];
     #var {%2} {$zroom[vnum]};
+    .zodiac_room_link {%1};
     #format zroom[label] {%u} {%1};
     #echo {<fff>$zroom[label] ROOM OPEN!<088>};
     ptell %1 room open! roomvnum: $zroom[vnum];

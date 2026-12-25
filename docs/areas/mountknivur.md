@@ -3,6 +3,7 @@
 **Fantasy**, mob class 373 to 70k
 
 - **Creator:** Talismon
+- **Align:** Evil - 1 (orcish battallion commander) Neutral - 41 (deif, the under-paid dwarven miner, dim, knivur homeguard sentry, djuoif, the tired dwarven miner, dmioou, knivur homeguard sentry, dmuoh, knivur homeguard sentry, drunk dwarf, ...)
 - **Rewards:** Quest - #23 Orc Slayer
 - **Rooms:** 97
 - **Reset:** Natural, usually 30-50 minutes
@@ -11,6 +12,7 @@
 - **Note:** Behind the Gateway of Knivur, a dwarven city at war with the orcs. The arena pit holds four caged beasts, free goblin, troll, barbarian and dragon lets each one out. Gwain in the Command HQ drops the steel key that opens the door east to the upper level. The cave-in at the bottom of the mines needs a dwarven steel pick (the dwarves carry them), dig through the cave-in, then scale boulders leads up to the mining alcove, where a legionnaire drops the gold key for the prison east of the upper level (unlock door, open door). Push the green jewel to open the granite door to the dwarven crypt, where six named tombs each let out a spirit when opened. Waylan the shopkeeper and Otto the barkeeper are left out of the bot, Otto only dazes you and never dies. The bot keeps the keys and a pick it gets on the way and skips any part it has no way into.
 - **Bot mobs:** Tisha, the Homeguard Sentries, Legionnaires and Peacekeepers, Gwain, Brempa, Kaleen and the Councilmen, the Orcish Battallion Commander, miners, apprentice blacksmiths, dwarves, the four caged beasts and the crypt spirits
 - **Bots:** `mountknivur`
+- **More:** Knivur Ruins: Old ruins with little left. There is a death trap here, found by searching too much. Dwarven mountain kingdom, also called Borgur, that dislikes outsiders. You must fight past Gwain and the Legionare Guards to reach Kaleen. Small players should stay away from Kaleen. Dwarves are said to mine mithril in the mines under the kingdom. There is more than the first look shows.
 
 [All areas](../areas.md)
 
@@ -20,56 +22,114 @@ One bot round gave 6,837 coins (with 7/7 fleecing) and 55 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Kaleen, Dwarven High Elder | 65,104 | 0 | 0 | 1 | Medallion of Knivur, A mithril chainmail |
+| Kaleen, Dwarven High Elder | 65,104 to 67,110 | 0 | 0 | 2 | A mithril chainmail, Medallion of Knivur, A wooden shield |
 | The spirit of a dwarven king | 58,627 to 62,320 | 0 | 0 | 3 |  |
-| Orcish Battallion Commander | 60,871 | 0 | 0 | 1 | A crooked brown wand, Gold ring, Sword of cold winter night (enchanted) |
-| Gwain, The Dwarven Brigade Leader | 54,571 | 0 | 0 | 1 | Dwarven battle helm, Steel gauntlets, A dwarven chainmail, A dwarven battle axe (enchanted) |
-| The dwarven arch wizard Brempa | 44,735 | 0 | 0 | 1 | A dark blue pointy wizards hat |
-| Tisha, Captain of the Dwarven Homeguard | 41,746 | 0 | 0 | 1 | A dwarven chainmail, A dwarven battle axe (enchanted) |
+| Orcish Battallion Commander | 60,650 to 60,871 | 0 | 0 | 1 | A crooked brown wand, Gold ring, Sword of cold winter night (enchanted) |
+| Gwain, The Dwarven Brigade Leader | 31,089 to 54,571 | 0 | 0 | 1 | Dwarven battle helm, Steel gauntlets, A dwarven chainmail, A dwarven battle axe (enchanted) |
+| The dwarven arch wizard Brempa | 42,300 to 44,735 | 0 | 0 | 1 | A dark blue pointy wizards hat |
+| Tisha, Captain of the Dwarven Homeguard | 41,746 to 43,626 | 0 | 0 | 1 | A dwarven chainmail, A dwarven battle axe (enchanted) |
+| Yiis, Elite Knivur Peacekeeper | 38,542 | 0 | 0 | 0 | A dwarven steel axe |
 | Dqiux, Elite Knivur Peacekeeper | 38,450 | 0 | 0 | 1 | A dwarven steel axe |
+| Ldaams, Elite Knivur Peacekeeper | 38,062 | 0 | 0 | 0 | A dwarven steel axe |
+| Keo, Elite Knivur Peacekeeper | 35,912 | 0 | 0 | 0 | A dwarven steel axe |
 | Mfuete, Elite Knivur Peacekeeper | 35,684 | 0 | 0 | 2 | A dwarven steel axe |
+| Zoiq, Knivur Homeguard Sentry | 35,203 | 0 | 0 | 0 | A dwarven steel axe, A die |
 | Saq, Knivur Homeguard Sentry | 35,063 | 0 | 0 | 0 | A dwarven steel axe |
 | Bziad, Knivur Homeguard Sentry | 34,922 | 0 | 0 | 1 | A dwarven steel axe, A die |
+| Ltoeib, Knivur Homeguard Sentry | 34,342 | 0 | 0 | 0 |  |
 | Gfeopm, Elite Knivur Peacekeeper | 34,124 | 0 | 0 | 1 | A dwarven steel axe |
+| Xeoq, Elite Knivur Peacekeeper | 33,959 | 0 | 0 | 0 | A dwarven steel axe |
 | Zeg, Knivur Homeguard Sentry | 33,935 | 0 | 0 | 1 | A dwarven steel axe |
 | Xoar, Elite Knivur Peacekeeper | 33,758 | 0 | 0 | 1 | A dwarven steel axe |
 | Nies, Knivur Homeguard Sentry | 33,662 | 0 | 0 | 0 | A dwarven steel axe, A die |
+| Ggoile, Elite Knivur Peacekeeper | 33,182 | 0 | 0 | 0 | A dwarven steel axe |
 | Mluozq, Elite Knivur Peacekeeper | 33,110 | 0 | 0 | 1 | A dwarven steel axe |
 | Myuuf, Knivur Homeguard Sentry | 33,048 | 0 | 0 | 0 | A dwarven steel axe, A die |
+| Hyiuhw, Elite Knivur Peacekeeper | 32,623 | 0 | 0 | 0 | A dwarven steel axe |
+| Jzeov, Knivur Homeguard Legionnaire | 32,525 | 777 | 777 | 1 | A dwarven steel axe |
+| Dmuoh, Knivur Homeguard Sentry | 32,276 | 0 | 0 | 0 | A dwarven steel axe |
 | Qmiim, Knivur Homeguard Legionnaire | 32,003 | 777 | 777 | 1 | A dwarven steel axe |
+| Ltuet, Knivur Homeguard Sentry | 31,876 | 0 | 0 | 0 | A dwarven steel axe |
 | Nheiw, Knivur Homeguard Sentry | 31,743 | 0 | 0 | 0 | A dwarven steel axe |
 | Niid, Elite Knivur Peacekeeper | 31,742 | 0 | 0 | 1 | A dwarven steel axe |
 | Juf, Knivur Homeguard Legionnaire | 31,337 | 777 | 777 | 1 | A dwarven steel axe |
+| Mic, Knivur Homeguard Legionnaire | 31,337 | 777 | 777 | 1 | A dwarven steel axe |
+| Rgiiwo, Knivur Homeguard Sentry | 31,272 | 0 | 0 | 0 | A dwarven steel axe, A die |
 | Btoeo, Knivur Homeguard Legionnaire | 31,244 | 777 | 777 | 1 | A dwarven steel axe |
 | Qeek, Knivur Homeguard Sentry | 31,012 | 0 | 0 | 0 | A dwarven steel axe, A die |
 | Jfeagy, Knivur Homeguard Sentry | 30,881 | 0 | 0 | 0 | A dwarven steel axe |
+| Xneoxy, Knivur Homeguard Legionnaire | 30,590 | 777 | 777 | 1 | A dwarven steel axe |
 | Wuow, Knivur Homeguard Legionnaire | 29,869 | 777 | 777 | 1 | A dwarven steel axe |
+| Zil, Knivur Homeguard Legionnaire | 29,703 | 777 | 777 | 0 | A dwarven steel axe |
 | Wduusl, Knivur Homeguard Sentry | 29,659 | 0 | 0 | 0 | A dwarven steel axe |
+| Dmioou, Knivur Homeguard Sentry | 29,659 | 0 | 0 | 0 | A dwarven steel axe, A die |
 | Fiac, Knivur Homeguard Legionnaire | 29,542 | 777 | 777 | 1 | A dwarven steel axe |
 | Nnoejn, Knivur Homeguard Sentry | 29,278 | 0 | 0 | 0 | A dwarven steel axe |
 | Dfuirj, Knivur Homeguard Sentry | 29,177 | 0 | 0 | 2 | A dwarven steel axe, A die |
+| Scooj, Knivur Homeguard Legionnaire | 29,171 | 777 | 777 | 0 | A dwarven steel axe |
 | Bjaefc, Knivur Homeguard Legionnaire | 29,122 | 777 | 777 | 1 | A dwarven steel axe |
+| Fkiexp, Knivur Homeguard Sentry | 27,543 | 0 | 0 | 0 | A dwarven steel axe, A die |
+| Dim, Knivur Homeguard Sentry | 27,543 | 0 | 0 | 0 | A dwarven steel axe |
+| Lmaazx, Knivur Homeguard Sentry | 27,543 | 0 | 0 | 0 | A dwarven steel axe, A die |
 | Yniopv, Knivur Homeguard Sentry | 27,423 | 0 | 0 | 0 | A dwarven steel axe |
+| Nleane, Knivur Homeguard Sentry | 27,298 | 0 | 0 | 0 | A dwarven steel axe |
 | Jeq, a muscular apprentice blacksmith | 27,125 | 0 | 0 | 0 | A dwarven warhammer (enchanted) |
 | Ngauv, Knivur Homeguard Sentry | 26,827 | 0 | 0 | 0 | A dwarven steel axe |
+| Piic, Knivur Homeguard Sentry | 26,225 | 0 | 0 | 0 | A dwarven steel axe |
+| Heod, Knivur Homeguard Sentry | 25,995 | 0 | 0 | 0 | A dwarven steel axe |
+| Fbiie, a sweaty apprentice blacksmith | 25,412 | 0 | 0 | 0 | A dwarven warhammer (enchanted) |
 | Dbiibc, a bulky apprentice blacksmith | 24,909 | 0 | 0 | 0 | A dwarven warhammer (enchanted) |
+| Vuc, a muscular apprentice blacksmith | 24,681 | 0 | 0 | 0 | A dwarven warhammer (enchanted) |
+| Zveekd, a bulky apprentice blacksmith | 24,438 | 0 | 0 | 0 | A dwarven warhammer (enchanted) |
 | Fet, a titanic apprentice blacksmith | 22,991 | 0 | 0 | 0 | A dwarven warhammer (enchanted) |
+| A highland Barbarian | 10,309 to 20,504 | 0 | 0 | 1 |  |
+| Xiin, Councilman of Knivur | 17,647 | 808 | 808 | 0 |  |
+| A big ugly troll | 15,998 to 17,509 | 0 | 0 | 1 |  |
 | Qfiash, Councilman of Knivur | 17,116 | 808 | 808 | 1 |  |
-| A big ugly troll | 15,998 | 0 | 0 | 1 |  |
-| A baby dragon | 11,968 | 0 | 0 | 1 |  |
+| A baby dragon | 11,968 to 12,776 | 0 | 0 | 1 |  |
 | Xxiafk, the exhausted dwarven miner | 11,444 | 98 | 98 | 0 | A dwarven steel pick |
 | Boer, the under-paid dwarven miner | 11,343 | 98 | 98 | 0 | A dwarven steel pick |
-| A highland Barbarian | 10,309 | 0 | 0 | 1 |  |
 | Vood, the under-paid dwarven miner | 9,974 | 98 | 98 | 0 | A dwarven steel pick |
 | Haeex, the over-worked dwarven miner | 9,969 | 98 | 98 | 0 | A dwarven steel pick |
-| A big Goblin | 9,299 | 0 | 0 | 0 |  |
+| A big Goblin | 9,299 to 9,428 | 0 | 0 | 0 |  |
 | Neog, the over-worked dwarven miner | 8,972 | 98 | 98 | 0 | A dwarven steel pick |
+| Neh, the over-worked dwarven miner | 8,868 | 98 | 98 | 0 | A dwarven steel pick |
 | Deew, the under-paid dwarven miner | 8,202 | 98 | 98 | 0 | A dwarven steel pick |
 | Jtuekb, the tired dwarven miner | 7,945 | 98 | 98 | 0 | A dwarven steel pick |
 | Zaaf, the tired dwarven miner | 7,822 | 98 | 98 | 0 | A dwarven steel pick |
 | Dfaeh, the exhausted dwarven miner | 7,678 | 98 | 98 | 0 |  |
-| A dwarf | 6,183 to 6,817 | 26 | 129 | 0 |  |
+| Dvaiq, the exhausted dwarven miner | 7,334 | 98 | 98 | 0 | A dwarven steel pick |
+| Nuuv, the exhausted dwarven miner | 7,057 | 98 | 98 | 0 | A dwarven steel pick |
+| A dwarf | 6,183 to 6,817 | 27 | 129 | 0 |  |
+| Wuec, the over-worked dwarven miner | 6,667 | 98 | 98 | 0 | A dwarven steel pick |
 | Biim, the exhausted dwarven miner | 6,461 | 98 | 98 | 0 | A dwarven steel pick |
+| Cweunb, the over-worked dwarven miner | 6,459 | 98 | 98 | 0 | A dwarven steel pick |
+| Ksaeu, the tired dwarven miner | 6,455 | 98 | 98 | 0 | A dwarven steel pick |
+| Deif, the under-paid dwarven miner | 5,967 | 98 | 98 | 0 |  |
+| Zzaab, the over-worked dwarven miner | 5,538 | 98 | 98 | 0 | A dwarven steel pick |
+| Meov, the tired dwarven miner | 4,390 | 98 | 98 | 0 | A dwarven steel pick |
+| Djuoif, the tired dwarven miner | 4,250 | 98 | 98 | 0 | A dwarven steel pick |
 | Tieiv, the under-paid dwarven miner | 4,197 | 98 | 98 | 0 | A dwarven steel pick |
+| Xiub, the extremely snobby dwarf | 3,976 | 129 | 129 | 0 |  |
+| Syeoh, the lucky dwarf | 2,879 | 16 | 16 | 0 |  |
 | Goov, the lucky dwarf | 2,728 | 16 | 16 | 0 |  |
-| A drunk dwarf | 412 to 786 | 8 | 16 | 0 |  |
+| A drunk dwarf | 386 to 786 | 4 | 16 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo mountknivur`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Dwarf | 6,183 to 6,817 | neutral |  | Easy kill, all damage types work equally well. A Dwarven Patrol Guard (30k) in the same room joins the fight to defend him. wanders |
+| Hefa Oathbreaker | 110k |  | Bag of Major Sending | Wants to chat before he kills you. Sometimes carries an unidentified bag of major sending. One of the old inhabitants, found by looking closely. |
+| Rich Dwarf | 4k |  | coins | Has a few coins. Good for low to mid levels. |
+| Tisha, Dwarven Homeguard Captain | 19k |  |  | guards the entrance |
+| Dwarven Homeguard Sentry | 24k-27k |  |  | at the entrance and inside |
+| Dwarven Peacekeeper | 35k |  |  | wanders, assists any other dwarf attacked in the same room |
+| Miner | 8k |  |  |  |
+| Blacksmith | 21k |  |  |  |
+| Gwain Dwarven Brigade Leader | 31,089 to 54,571 | neutral |  | on the way to Kaleen, does not hunt |
+| Dwarven Legionare Guard | 35k |  |  | on the way to Kaleen, assists, does not hunt |
+| Kaleen, Dwarven High Elder | 65,104 to 67,110 | neutral |  | councilmen assist him and he assists them, his room is no teleport and no followers, wimpy works |
+| Knivur Councilman | 15k |  |  | joins when Kaleen is attacked |

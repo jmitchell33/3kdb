@@ -19,7 +19,7 @@ Rescue the town of Katin from the evil of the Zombie Lord. The mysterious ranger
     > **96 : A nightmare of you**
 2. Now, go towards the area with George Weathermay (he does wander around, and many people kill him, so he may not be easy to find) - `in, n, nw, e, 3n, nw, n, ne, n, 10w, s, 4sw, 6w, sw, s`
 3. `say journal`
-    > George says: Locrian! You know of the journal! Here, take it now and complete the quest!
+    > George says: Byron! You know of the journal! Here, take it now and complete the quest!
 4. `open journal` - and a brass key falls out and should now be in your inventory
 5. `read journal`
     > 3rd dawn, fifth moon\

@@ -1,0 +1,116 @@
+#NOP -------------------------------------------------------------------;
+#NOP  INVENTORY CHECK;
+#NOP -------------------------------------------------------------------;
+
+#NOP -- Every full inventory listing (i, also the ones scripts send, normal or in a shop) is compared with the one before.;
+#NOP -- What is gone or lost its keep is shown in red, then what you carry right now is saved for the next time.;
+#NOP -- Anything worn, wielded or held that isn't kept is kept again at once.;
+#NOP -- Only the header line has an action here. The items are read from the session log by invcheck.py in the background,;
+#NOP -- so no other inventory action (coffin, cooler, satchel) loses its line. It needs the session log (toggle sessionlog).;
+#NOP -- The saved lists are in logs/invcheck, <character>.json and <character>_history.txt.;
+#NOP -- invcheck: check now, invcheck off and invcheck on: stop and start it (the same as btoggle invcheck), invcheck history: the last changes.;
+#NOP -- When a bot ends, botwatch.tin runs .ic_silent, which does the same with the listing hidden.;
+
+#class {badger_invcheck} {kill};
+#class {badger_invcheck} {open};
+
+#var ic_on 1;
+
+#NOP -- The two headers. Priority 6, so a script that reads the listing itself goes first and this one stays out of its way.;
+#action {{^\s*# Item\s*$}} {
+    .ic_start;
+} {6};
+#action {{^#\s+Items\s+Sell Value}} {
+    .ic_start;
+} {6};
+
+#NOP -- .ic_start: wait for the end of the listing, then read it. Never while your items are in Durantalist's cache.;
+#alias {.ic_start} {
+    #if {"$ic_on" != "1"} {
+        #return;
+    };
+    #if {&{dc[state]} && "$dc[state]" != ""} {
+        #return;
+    };
+    #delay {invcheck} {.ic_read} {2};
+};
+
+#alias {.ic_read} {
+    #if {&{dc[state]} && "$dc[state]" != ""} {
+        #return;
+    };
+    #system {python3 chars/$user/invcheck.py $user >/dev/null 2>/dev/null &};
+    #delay {invcheck_result} {.ic_result} {1.5};
+};
+
+#NOP -- The result file only fills two lists: ic_out, lines to show, and ic_keep, what to keep (all equip, tome).;
+#NOP -- They are used after the read, since a quiet read hides everything shown inside it.;
+#alias {.ic_result} {
+    #list ic_out create {};
+    #list ic_keep create {};
+    #line quiet #read logs/invcheck/$user.tin;
+    #foreach {$ic_out[%*]} {ic_line} {
+        #echo {<faa>INVENTORY: $ic_line<088>};
+    };
+    #foreach {$ic_keep[%*]} {ic_word} {
+        #echo {<faa>INVENTORY: worn or held but not kept, keeping it: $ic_word<088>};
+        #send {keep $ic_word};
+    };
+};
+
+#NOP -- .ic_silent: a check with the listing hidden. Hidden lines aren't in the session log, so its lines go to a file of;
+#NOP -- their own. Those actions are only there for this one listing and never see the header or the blank end line,;
+#NOP -- which .inv_quiet (common/aliases.tin) needs. #send leaves the coffin and cooler counts as they are.;
+#NOP -- Priority 0.5 goes before every other action on an item line, like the freezer count, or that item would look gone.;
+#alias {.ic_silent} {
+    #if {"$ic_on" != "1"} {
+        #return;
+    };
+    #if {&{dc[state]} && "$dc[state]" != ""} {
+        #return;
+    };
+    #system {mkdir -p logs/invcheck && rm -f logs/invcheck/$user.raw};
+    .inv_quiet;
+    #line quiet .ic_raw_on;
+    #send {i};
+    #delay {ic_raw} {.ic_silent_read} {4};
+};
+
+#NOP -- Called through #line quiet, because tt++ warns about every priority under 1;
+#alias {.ic_raw_on} {
+    #class {ic_raw} {kill};
+    #class {ic_raw} {open};
+    #action {{^(?:\s{0,3}\d+\s|\s{3,}\S)}} {
+        #line log logs/invcheck/$user.raw;
+    } {0.5};
+    #class {ic_raw} {close};
+};
+
+#alias {.ic_silent_read} {
+    #class {ic_raw} {kill};
+    #system {python3 chars/$user/invcheck.py $user raw >/dev/null 2>/dev/null &};
+    #delay {invcheck_result} {.ic_result} {1.5};
+};
+
+#alias {invcheck} {
+    #switch {"%1"} {
+        #case {"off"} {
+            #var ic_on 0;
+            .bt_save {invcheck};
+            #echo {<cfa>Inventory check is off.<088>};
+        };
+        #case {"on"} {
+            #var ic_on 1;
+            .bt_save {invcheck};
+            #echo {<cfa>Inventory check is on.<088>};
+        };
+        #case {"history"} {
+            #system {tail -n 15 logs/invcheck/${user}_history.txt};
+        };
+        #default {
+            #send {i};
+        };
+    };
+};
+
+#class {badger_invcheck} {close};

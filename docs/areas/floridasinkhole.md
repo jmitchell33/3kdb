@@ -11,6 +11,8 @@
 - **Getting back:** u, 4n, 14w, path, w, u, 3w, d, out
 - **Note:** A sinkhole of six rooms going straight down (go floridasinkhole): below the rim, waterfalls with a small cave to the east where a scruffy wild boy lives, and the bottom. Mosquitoes bite near the bottom and can make you sick.
 - **Bots:** `floridasinkhole`
+- **More:** Sinkhole in the eastern swamplands of central Florida, full of plant life. See the small boy before going into the depths.
+- **Bot mobs:** A scruffy wild boy
 
 [All areas](../areas.md)
 
@@ -20,4 +22,12 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A scruffy wild boy | 435 | 0 | 0 | 0 |  |
+| A scruffy wild boy | 435 to 451 | 0 | 0 | 0 |  |
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo floridasinkhole`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| small boy |  |  |  | Lives in the sinkhole. Visit him before going deep. |

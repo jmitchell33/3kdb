@@ -83,7 +83,8 @@
         #action {^ {[a-z][a-z0-9 ]*[a-z0-9]}{\s+}{[0-9]+}{\s+}{[0-9]+}{\s+}{[0-9]+}{\s}} {#var _mknown_list[%%1] %%3;#line gag} {4};
         #action {^ Spell Name %s SpL } {#line gag} {4};
         #action {^ {-+\s+-+\s+-+\s+-+}} {#line gag} {4};
-        #action {^$} {#line gag} {4};
+        #NOP -- Not written as a bare blank line on purpose: gags.tin has an action on that text, and two actions with the same text replace each other, so the always-on one would be gone afterwards.;
+        #action {^{\s*}$} {#line gag} {1};
         #class {maint_known_gag} {close};
         #send {spells};
         #delay {maint_known} {_maint_known_done} {2};
@@ -116,6 +117,25 @@
         #echo {<faa>  Type <ffa>setup_3kdb_hpbar<faa> once (the game keeps it), then <ffa>maint<faa>.<088>};
     };
     $_mknown_next;
+};
+
+#NOP -- Called by the mage heartbeat. A stopped spell that the hpbar shows as up was never the problem, so maint keeps it again.;
+#NOP -- This happens after a death, since the hpbar stands still while you are dead and the game says the spell is already active.;
+#alias {_maint_unblock} {
+    #if {!$maint_active} {
+        #return;
+    };
+    #foreach {*_mblock[]} {_mu} {
+        #if {"$_mblock[$_mu]" == "1" && "$maint_sel[$_mu]" == "1"} {
+            _maint_isup $_mu;
+            #if {$_mupnow} {
+                #var _mblock[$_mu] 0;
+                #var _mstuck[$_mu] 0;
+                #var defs[$maint_spells[$_mu][defs]] 1;
+                #echo {<dea>  maint: $maint_spells[$_mu][name] is up after all, keeping it up again.<088>};
+            };
+        };
+    };
 };
 
 #alias {_maint_isup} {
@@ -224,6 +244,12 @@
         #echo {<faa>  Nothing picked yet. Pick spells first, e.g. <ffa>maint default<faa>, see <ffa>maint-help<faa>.<088>};
     } {
         _maint_tidy;
+        #NOP -- maint setup starts clean, so a spell maint had stopped recasting gets another try;
+        #var _mblock {};
+        #var _mstuck {};
+        #if {$maint_active} {
+            _maint_apply;
+        };
         #echo {<dea>  Checking your contingencies...<088>};
         _maint_known_fetch {_cont_fetch _maint_setup_plan};
     };
@@ -233,6 +259,7 @@
 #alias {_maint_login_setup} {
     #if {!$maint_active} {
         #echo {<dea>  First maint since you logged in, running maint setup.<088>};
+        #var _ms_login 1;
         maint_setup;
     };
 };
@@ -240,7 +267,13 @@
 #alias {_maint_setup_plan} {
     #if {!$cKnown} {
         #echo {<faa>  Your contingency lists did not come back, so nothing was changed. Try again.<088>};
+        #NOP -- Without the contingency spell there is no list. The first maint of a login still turns maint on, it casts the spells itself.;
+        #if {"$_ms_login" == "1" && !$maint_active} {
+            _maint_on;
+        };
+        #var _ms_login 0;
     } {
+        #var _ms_login 0;
         #NOP -- No greater contingency list = no greater contingency spell yet, normal ones only;
         #if {!$gcKnown || !$mage_has_gc} {#var gcMax 0};
         #var _ms_have {};
@@ -465,7 +498,7 @@
     #echo {  <ccc>    - one at a time, waiting for SP or immersion (2230 SP each)<088>};
     #echo {  <ccc>    - then turns maint on, which casts any spell that is down<088>};
     #echo {  <ccc>    - skips picks your spell level is too low for (sphere 125, mantle 145)<088>};
-    #echo {  <ccc> After a linkdead maint comes back on by itself. After a fresh login,<088>};
+    #echo {  <ccc> After a linkdead maint comes back on by itself. After a reboot or a fresh login,<088>};
     #echo {  <ccc> if maint was on when you left, the first <ffa>maint<ccc> you type runs <ffa>maint setup<ccc>.<088>};
     #echo {  <ccc> Running <ffa>maint setup<ccc> again is safe, it only adds what is missing.<088>};
     #echo {};
@@ -475,7 +508,7 @@
     #echo {  <ffa>   maint default<ccc>       Mindblank, Sphere, Mantle, Major Globe, Mag Shield,<088>};
     #echo {  <ccc>                       Armor, Stoneskin, Prot Good<088>};
     #echo {  <ffa>   maint setup<ccc>         7 greater contingencies (MB has none), then maint on<088>};
-    #echo {  <ccc> After that maint keeps it all up. After a fresh login, type maint to set it up again.<088>};
+    #echo {  <ccc> After that maint keeps it all up. After a reboot or a fresh login, type maint to set it up again.<088>};
     #echo {};
     #echo {  <fff>Why contingencies and maint?<088>};
     #echo {  <ccc> A contingency recasts its spell the moment it fails or runs out,<088>};

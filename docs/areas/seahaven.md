@@ -9,5 +9,6 @@
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 3nw, 6ne, 2e, n, e, n
 - **Getting back:** (d), s, 2w, s, 5w, 2n, portal
 - **Note:** Obtain the shovel from the southeast shores of Fantasy - Seacave ('portal, 12w, leave, 3w, 5s, se, e, 2se') Once inside, 'climb, cross bridge' you'll fall 'dig snow'. Gathering on the Seacave rocks is random, it turns up coins, oysters, driftwood and the corpse of a swimmer (the trunks) as well as the shovel, and a rock is cleaned out after a few tries until the area resets. Without the shovel the crevice is a trap with no exits, port out. climb glacier can slip a few times before it works.
+- **More:** Lost place that is very hard to find. Said that those who go looking never come back.
 
 [All areas](../areas.md)

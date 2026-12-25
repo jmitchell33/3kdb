@@ -72,10 +72,16 @@
     #math hp_percent {$my[hp][current] * 100 / $my[hp][max]};
     #var immersion_off 0;
     checkStrategy {no_immersion} {#var immersion_off 1};
+    #NOP -- The bot only pauses for low SPs with strategy sp_regen on, and for low MC with strategy mc_regen on;
+    #var sp_regen_on 0;
+    checkStrategy {sp_regen} {#var sp_regen_on 1};
+    #var mc_regen_on 0;
+    checkStrategy {mc_regen} {#var mc_regen_on 1};
 
 	#if !$idle_flag {
 		#NOP -- One defensive spell per beat, at least 2s apart, or the MUD says You may not cast another;
 		#NOP -- defensive spell so quickly. The next missing one goes on a later beat.;
+		_maint_unblock;
 		#format _mnow {%T};
 		#if {$_mnow - $_mlastcast < 2} {#var _mcast 1} {#var _mcast 0};
 		#if !$_mcast {#if $defs[MB] {#if !$my[prots][MB] {_mage_defcast MB {mindblank}} {#nop}}};
@@ -122,7 +128,7 @@
 
         #NOP -- Conditions to stop bot (low sps or low mental cognition (MC));
         #NOP -- only a bot that is walking: one you (or a death) paused stays paused, see bot[autopause] in .pause;
-        #if {$hpbar_mc < $mc_danger && !$bot_toggle && $bot[active] && !$bot[paused]} {
+        #if {$mc_regen_on && $hpbar_mc < $mc_danger && !$bot_toggle && $bot[active] && !$bot[paused]} {
             ptell Pausing to study spellbook.;
             #var bot_toggle 1;
             .pause;
@@ -130,7 +136,8 @@
             #ticker mcBotResume {
                 #NOP -- updated hpbar doesn't come through if you're regenning out of combat;
                 hp;
-                #if {$hpbar_mc > $mc_threshold} {
+                #NOP -- Turning strategy mc_regen off ends the wait too;
+                #if {$hpbar_mc > $mc_threshold || "$mc_regen_on" != "1"} {
                     #var bot_toggle 0;
                     #if {"$bot[autopause]" == "1"} {
                         #var bot[autopause] 0;
@@ -141,7 +148,7 @@
             } {2};
         };
 
-        #if {$my[sp][current] < $sp_danger && !$bot_toggle && $bot[active] && !$bot[paused] && (!$my[immersion][count] || $immersion_off) && "$my[immersion][active]" != "1"} {
+        #if {$sp_regen_on && $my[sp][current] < $sp_danger && !$bot_toggle && $bot[active] && !$bot[paused] && (!$my[immersion][count] || $immersion_off) && "$my[immersion][active]" != "1"} {
             #NOP -- quoted: a mage without eternal has no my[eternal][heal], and an unset one made the whole #if false;
             #if {"$my[hm][heal]" != "1" && "$my[eternal][heal]" != "1"} {
                 ptell Pausing to regenerate SPs.;
@@ -151,7 +158,8 @@
                 #ticker spBotResume {
                     #NOP -- updated hpbar doesn't come through if you're regenning out of combat;
                     hp;
-                    #if {$my[sp][current] > $sp_threshold || "$my[immersion][active]" == "1"} {
+                    #NOP -- Turning strategy sp_regen off ends the wait too;
+                    #if {$my[sp][current] > $sp_threshold || "$my[immersion][active]" == "1" || "$sp_regen_on" != "1"} {
                         #var bot_toggle 0;
                         #if {"$bot[autopause]" == "1"} {
                             #var bot[autopause] 0;

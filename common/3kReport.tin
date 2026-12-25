@@ -1,8 +1,8 @@
-#class 3kReport kill;
-#class 3kReport open;
+#class 3kreport kill;
+#class 3kreport open;
 
 #NOP --- Byron's Extravagant Reporting Machina ---;
-#NOP --- 3kReport to see the report            ---;
+#NOP --- 3kreport to see the report            ---;
 
 
 #NOP -- dreport is the object we use to select/customize which items to include in the report;
@@ -45,26 +45,26 @@
 
 #list dReportList indexate key;
 
-#NOP -- This section manages the aliases and toggling items in 3kReport;
-#alias format3kReportItem {
+#NOP -- This section manages the aliases and toggling items in 3kreport;
+#alias format3kreportItem {
     #format result {<acf>%+10s  %s<088>} {%1} {%2};
     #echo { $result};
 };
 
-#alias 3kReport-config {
-    #echo {<ffb>   Current 3kReport Settings   <088>\n};
-    format3kReportItem {Active} {Key};
+#alias 3kreport-config {
+    #echo {<ffb>   Current 3kreport Settings   <088>\n};
+    format3kreportItem {Active} {Key};
     #loop 1 &dReportList[] item {
         #if $dReportList[$item][active] {#var tmpActive <afb>ON<088>;} {#var tmpActive <caa>OFF<088>};
-        format3kReportItem {$tmpActive} {$dReportList[$item][key]};
+        format3kreportItem {$tmpActive} {$dReportList[$item][key]};
     };
     
-    #echo {\n  <cdc>3kReport<088> to view the 3k Kill Report};
-    #echo {\n  <efa>3kReport+<088> <bcc>key<088> to add an item to the Report};
-    #echo {  <efa>3kReport-<088> <bcc>key<088> to remove an item from the Report};
+    #echo {\n  <cdc>3kreport<088> to view the 3k Kill Report};
+    #echo {\n  <efa>3kreport+<088> <bcc>key<088> to add an item to the Report};
+    #echo {  <efa>3kreport-<088> <bcc>key<088> to remove an item from the Report};
 };
 
-#alias 3kReport- {
+#alias 3kreport- {
     #list dReportList indexate key;
     #if {"%0" != ""} {
         #list dReportList {find} {%0} {tempListIndex};
@@ -74,10 +74,10 @@
 
             #if $tempList[active] {
                 #var dReportList[+$tempListIndex][active] 0;
-                #echo {<caa>----  <fff> %0 <faa>removed <eee>from the <fff>3kReport <caa>  ----<088>};
+                #echo {<caa>----  <fff> %0 <faa>removed <eee>from the <fff>3kreport <caa>  ----<088>};
             } {
                 #var dReportList[+$tempListIndex][active] 0;
-                #echo {<caa>----  <fff> %0 <eee>is not currently on the <fff>3kReport  <caa>  ----<088>}   
+                #echo {<caa>----  <fff> %0 <eee>is not currently on the <fff>3kreport  <caa>  ----<088>}   
             };
         } {
             #echo { <caa>----  <fff> %0 <eee>is not an option.  Please check spelling of the "key" field.  <caa>  ----<088>};
@@ -85,7 +85,7 @@
     };
 };
 
-#alias 3kReport+ {
+#alias 3kreport+ {
     #list dReportList indexate key;
     #if {"%0" != ""} {
         #list dReportList {find} {%0} {tempListIndex};
@@ -94,10 +94,10 @@
             #var tempList $dReportList[+$tempListIndex];
 
             #if $tempList[active] {
-                #echo {<caa>----  <fff> %0 is already in the <fff>3kReport <caa>  ----<088>};
+                #echo {<caa>----  <fff> %0 is already in the <fff>3kreport <caa>  ----<088>};
             } {
                 #var dReportList[+$tempListIndex][active] 1;
-                #echo {<caa>----  <fff> %0 has been <bfd>added<088> to the <fff>3kReport  <caa>  ----<088>}   
+                #echo {<caa>----  <fff> %0 has been <bfd>added<088> to the <fff>3kreport  <caa>  ----<088>}   
             };
         } {
             #echo { <caa>----  <fff> %0 is not an option.  Please check spelling of the "key" field.  <caa>  ----<088>};
@@ -228,11 +228,12 @@
 };
 
 #alias _reportHeader1 {
-    #echo {<eef>   -=+=-  -=+=-              <088>    <cdc>3kReport-config<088> to customize    <eef>              -=+=-  -=+=-<088>};
-    #echo {<eef>   -=+=-                     <088>    <ecd>3kReport-clear<088>  to reset        <eef>                     -=+=-<088>};
+    #echo {<eef>   -=+=-  -=+=-              <088>    <cdc>3kreport-config<088> to customize    <eef>              -=+=-  -=+=-<088>};
+    #echo {<eef>   -=+=-                     <088>    <ecd>3kreport-clear<088>  to reset        <eef>                     -=+=-<088>};
+    .report_cap_note;
 };
 
-#alias 3kReport-clear {
+#alias 3kreport-clear {
     #list deathSummary_mob clear;
     #list deathSummary_killer clear;
     #list deathSummary_rounds clear;
@@ -264,6 +265,17 @@
 #NOP -- Over a long session they can get big enough to crash tt++, so at report_cap_kills kills the report clears itself.;
 #NOP -- toggle report_cap turns this off. Called from common/corpsetrig.tin after each kill is added.;
 #var report_cap_kills 1000;
+#NOP -- The last lines of the report: when it clears itself and why.;
+#alias {.report_cap_note} {
+    #if {"$toggles[report_cap]" == "0"} {
+        #echo {<ffa>%s<088>} {        It never clears itself, toggle report_cap is off. A very long one can crash tt++.};
+        #return;
+    };
+    #format reportCapKills {%g} {$report_cap_kills};
+    #format reportCapNow {%g} {&deathSummary_mob[]};
+    #echo {<ffa>%s<088>} {        Clears itself at $reportCapKills kills, because a report that keeps growing can crash tt++.};
+    #echo {<ffa>%s<088>} {        Kills in it now: $reportCapNow. To turn that off: toggle report_cap};
+};
 #alias {.report_cap_check} {
     #if {"$toggles[report_cap]" == "0"} {
         #return;
@@ -271,11 +283,11 @@
     #if {&deathSummary_mob[] < $report_cap_kills} {
         #return;
     };
-    3kReport-clear;
-    #echo {<ffa>3kReport: cleared after $report_cap_kills kills. A kill report that keeps growing all session can crash tt++, so it starts over. toggle report_cap turns this off.<088>};
+    3kreport-clear;
+    #echo {<ffa>3kreport: cleared after $report_cap_kills kills. A kill report that keeps growing all session can crash tt++, so it starts over. toggle report_cap turns this off.<088>};
 };
 
-#alias 3kReport {
+#alias 3kreport {
     #if {&deathSummary_mob[] == 0} {
         #echo {<eef>   -=+=-  -=+=-  -=+=-  -=+=-<088>      <eaa>NO KILLS YET YOU PACIFIST     <eef>-=+=-  -=+=-  -=+=-  -=+=-<088>};
         _reportHeader1;
@@ -507,4 +519,10 @@
     };
 };
 
-#class 3kReport close;
+#NOP -- Any mix of capitals works, like 3kReport or 3KREPORT-clear. The commands above go first, so this only sees the other spellings.;
+#alias {^%i3kreport{|\+|-|-clear|-config}{| .*}$} {
+    #format report_cmd {%l} {%1};
+    3kreport$report_cmd%2;
+} {9};
+
+#class 3kreport close;

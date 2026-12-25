@@ -606,11 +606,12 @@
 #NOP -- of it gets dropped, since it destroys what is put in it. Each item shows as "<item>: Ok." and the cooler's;
 #NOP -- reply comes after them, which ends the window (2 seconds at most). put prints "You put X in Y." so;
 #NOP -- bagging loot never sets it off, and your own bags are never dropped;
-#NOP -- In the Chaos Sewers a mob can carry the black stone, which grafts to your hand when taken. So there the;
+#NOP -- In the areas of stone_areas a mob can carry the black stone, which grafts to your hand when taken. So there the;
 #NOP -- corpse goes to the cooler as it is, and only when the cooler refuses it does .cooler_stone_check look;
 #NOP -- inside before emptying it;
+#var stone_areas {{Chaotic Sewers}{1}{Crystal Tunnel}{1}};
 #alias {.cooler_get_all} {
-	#if {"$area" == "Chaotic Sewers"} {
+	#if {"$area" != "" && &{stone_areas[$area]}} {
 		#return;
 	};
 	.cooler_empty;
@@ -703,7 +704,7 @@
 	#var cooler_emptied 1;
 	#format {cooler_refused} {%l} {%1};
 	#delay {cooler_refused} {.cooler_refused_clear} {10};
-	#if {"$area" == "Chaotic Sewers"} {
+	#if {"$area" != "" && &{stone_areas[$area]}} {
 		.cooler_stone_check;
 		#return;
 	};
@@ -804,10 +805,11 @@
 } {2};
 
 #NOP -- Corpse Management INVENTORY;
-#act {^You drop %* {corpse|remains}%*.$} {.corpses_inventory -1} {2};
-#act {^%* {corpse|remains}%*: Taken.} {.corpses_inventory +1} {2};
-#act {^%* {corpse|remains}%*: Ok.$} {.corpses_inventory +1} {2};
-#act {^%s%+1..d %* {corpse|remains}%*.$} {#if $corpse_check {.corpses_inventory +%2}} {2};
+#NOP -- "A bone from a corpse" is an item and no corpse, so a name that ends in "from a corpse" is never counted.;
+#act {^You drop %* {corpse|remains}{(?<!from a corpse)}%*.$} {.corpses_inventory -1} {2};
+#act {^%* {corpse|remains}{(?<!from a corpse)}%*: Taken.} {.corpses_inventory +1} {2};
+#act {^%* {corpse|remains}{(?<!from a corpse)}%*: Ok.$} {.corpses_inventory +1} {2};
+#act {^%s%+1..d %* {corpse|remains}{(?<!from a corpse)}%*.$} {#if $corpse_check {.corpses_inventory +%2}} {2};
 #act {%*Encumberance%s\[%s%d\/%s%d|%*%\|%s%dc]%*} {
 	#if $corpse_check {
 		#if {%9 != $corpses[inventory]} {

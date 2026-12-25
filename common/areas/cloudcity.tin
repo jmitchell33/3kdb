@@ -28,6 +28,52 @@
     %1;
 };
 
+#NOP -- .cc_dream {<steps>} {<office>}: bot step that asks a doctor for the hypnosis. With the doctor dead nothing answers, so after;
+#NOP -- 6 seconds the bot leaves out that many steps (the whole dream and the fight with the doctor) and the map goes back to the office.;
+#alias {.cc_dream} {
+    #var cc_skip {%1};
+    #var cc_office {%2};
+    .cc_sleep {n};
+    #class {cc_wait} {open};
+    #action {^You lie down on the couch and try to relax} {
+        #undelay {cc_nodoc};
+    } {3};
+    #class {cc_wait} {close};
+    #delay {cc_nodoc} {
+        #class {cc_wait} {kill};
+        #undelay {cc_wait};
+        #echo {<faa>Cloud City:<088> the doctor is not here, his dream is skipped.};
+        #map goto {$cc_office};
+        #math bot[step] {$bot[step] + $cc_skip};
+        ..;
+    } {6};
+};
+
+#NOP -- .cc_doctor {<name>}: bot step back in the office after the dream, now the doctor can be killed.;
+#alias {.cc_doctor} {
+    .pause;
+    #class {cc_wait} {kill};
+    #class {cc_wait} {open};
+    #action {^You attack The Eminent Dr.} {
+        #delay {cc_wait} {
+            #class {cc_wait} {kill};
+            ..;
+        } {60};
+    } {2};
+    #action {^%* dealt the killing blow to {Eminent |}Dr. {Frud|Fred}.$} {
+        .kb_line {%%1};
+        #class {cc_wait} {kill};
+        #undelay {cc_wait};
+        #delay {cc_step} {..} {3};
+    } {3};
+    #class {cc_wait} {close};
+    #delay {cc_wait} {
+        #class {cc_wait} {kill};
+        ..;
+    } {6};
+    kill @botKillTarget{%1};
+};
+
 #NOP -- .cc_do {<cmd>}: bot step for a puzzle command (it may bring out a mob, which the bot fights after the glance).;
 #alias {.cc_do} {
     .pause;
@@ -42,6 +88,7 @@
     #class {cc_wait} {kill};
     #class {cc_wait} {open};
     #action {^%* dealt the killing blow to {Right|Left} Brain.$} {
+        .kb_line {%%1};
         #class {cc_wait} {kill};
         #undelay {cc_wait};
         #delay {cc_step} {..} {3};
@@ -76,6 +123,7 @@
         } {60};
     } {3};
     #action {^%* dealt the killing blow to Problem {One|Two|Three}.$} {
+        .kb_line {%%1};
         #class {cc_wait} {kill};
         #undelay {cc_wait};
         #undelay {cc_step};
@@ -98,6 +146,7 @@
 #NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): stop any wait still running.;
 #alias {.cc_release} {
     #undelay {cc_step};
+    #undelay {cc_nodoc};
     #undelay {cc_wait};
     #class {cc_wait} {kill};
 };

@@ -1,0 +1,138 @@
+#class {carnegie} {kill};
+#class {carnegie} {open};
+
+#NOP -- Carnegie Hall (Science). 1.0 and 2.0 share one door on Seventh Avenue (map room 2152). With a Carnegie Hall Ticket on you it leads;
+#NOP -- to 2.0, without one to 1.0. The ticket isn't used up, so it has to go before 1.0.;
+#NOP -- Only the scruffy looking man (Ticket Scalper) sells it. He wanders the streets out front and is in Times Square most of the time.;
+#NOP -- The way into 2.0 is a ride (carnegie2_in in common/map/rides.tin), so the rest of a walk and a bot start wait until you are inside.;
+
+#var carnegie_ticket 0;
+#var carnegie_hunt 0;
+#var carnegie_dirs {{north}{n}{south}{s}{east}{e}{west}{w}{northeast}{ne}{northwest}{nw}{southeast}{se}{southwest}{sw}};
+#var carnegie_streets {2153;2081;2153;2157;2153;2152;2151;2152};
+
+#NOP -- .carnegie_in1: the map's enter exit. A walk or a bot that goes to 1.0 throws a leftover ticket away first.;
+#NOP -- Typed by hand it only enters, so a ticket you bought yourself still takes you to 2.0.;
+#alias {.carnegie_in1} {
+    #if {"$map_run_on" == "1"} {
+        #if {"$carnegie_ticket" == "1"} {
+            #echo {<cfc>Carnegie Hall:<088> throwing the ticket away, with it the door only leads to 2.0.};
+        };
+        #class {carnegie_toss} {kill};
+        #class {carnegie_toss} {open};
+        #action {^You have no carnegie hall ticket.$} {#line gag} {2};
+        #class {carnegie_toss} {close};
+        #delay {carnegie_toss} {#class {carnegie_toss} {kill}} {5};
+        #send {unkeep carnegie hall ticket};
+        #send {dispose carnegie hall ticket};
+        #var carnegie_ticket 0;
+    };
+    #send {enter};
+};
+
+#NOP -- .carnegie_board: the board of the carnegie2_in ride. The answer to keep tells whether you have a ticket.;
+#alias {.carnegie_board} {
+    #var carnegie_hunt 0;
+    #class {carnegie_board} {kill};
+    #class {carnegie_board} {open};
+    #action {^You have no carnegie hall ticket.$} {.carnegie_look} {2};
+    #action {^There is no reason to 'buy' here.$} {#delay {carnegie_next} {.carnegie_next} {0.8}} {2};
+    #action {^The scalper hands you a flimsy looking ticket} {.carnegie_bought} {2};
+    #action {^Ticket Scalper arrives.$} {.carnegie_buy} {2};
+    #action {^Ticket Scalper leaves %*.$} {.carnegie_follow {%%1}} {2};
+    #class {carnegie_board} {close};
+    #send {keep carnegie hall ticket};
+};
+
+#NOP -- The map already moved in through the door, so it goes back to the street before the search.;
+#alias {.carnegie_look} {
+    #if {!@ride_waiting{} || "$ride[name]" != "carnegie2_in" || $carnegie_hunt} {
+        #return;
+    };
+    #var carnegie_ticket 0;
+    #var carnegie_hunt 1;
+    #var carnegie_tries 0;
+    #map goto 2152;
+    #echo {<cfc>Carnegie Hall:<088> no ticket for 2.0, looking for the scruffy looking man who sells them.};
+    .carnegie_buy;
+};
+
+#alias {.carnegie_buy} {
+    #if {$carnegie_hunt} {
+        #undelay {carnegie_next};
+        #send {buy ticket};
+        #delay {carnegie_next} {.carnegie_next} {4};
+    };
+};
+
+#NOP -- He walked off before the ticket was bought, so go after him.;
+#alias {.carnegie_follow} {
+    #if {$carnegie_hunt && !$incombat} {
+        #undelay {carnegie_next};
+        #NOP -- The map only knows the short names of the ways out.;
+        #if {&{carnegie_dirs[%1]}} {
+            $carnegie_dirs[%1];
+        };
+        .carnegie_buy;
+    };
+};
+
+#NOP -- Not here, so on to the next street.;
+#alias {.carnegie_next} {
+    #if {!$carnegie_hunt} {
+        #return;
+    };
+    #if {!@ride_waiting{} || "$ride[name]" != "carnegie2_in"} {
+        .carnegie_end;
+        #return;
+    };
+    #if {$incombat} {
+        #delay {carnegie_next} {.carnegie_next} {2};
+        #return;
+    };
+    #math carnegie_tries {$carnegie_tries + 1};
+    #if {$carnegie_tries > 80} {
+        .carnegie_end;
+        #echo {<faa>Carnegie Hall:<088> the scruffy looking man is nowhere to be found, or you don't have the coins for a ticket.};
+        .ride_giveup;
+        #return;
+    };
+    #list carnegie_way create {$carnegie_streets};
+    #math carnegie_at {($carnegie_tries - 1) % &carnegie_way[] + 1};
+    #map run {$carnegie_way[$carnegie_at]};
+    .carnegie_buy;
+};
+
+#alias {.carnegie_bought} {
+    #var carnegie_ticket 1;
+    #undelay {carnegie_next};
+    #var carnegie_hunt 0;
+    #send {keep carnegie hall ticket};
+    #map get roomvnum carnegie_here;
+    #if {"$carnegie_here" != "2152"} {
+        #map run {2152};
+    };
+};
+
+#alias {.carnegie_end} {
+    #var carnegie_hunt 0;
+    #undelay {carnegie_next};
+    #class {carnegie_board} {kill};
+};
+
+#NOP -- You have the ticket. On the way to 2.0 that means go in, at any other time it is only noted.;
+#action {^You keep a Carnegie Hall Ticket.$} {
+    #var carnegie_ticket 1;
+    #if {@ride_waiting{} && "$ride[name]" == "carnegie2_in"} {
+        .carnegie_end;
+        #send {enter};
+    };
+} {2};
+
+#NOP -- The door let you into 2.0. The ride has its own action on this line, this one is for walking in by hand.;
+#action {^You flash your ticket at one of the ushers} {
+    #var carnegie_ticket 1;
+    #map goto 2254;
+} {4};
+
+#class {carnegie} {close};

@@ -12,6 +12,7 @@
 - **Note:** Two graveyards and the vaults of the mausoleum, behind a gated entrance
 - **Bot mobs:** A Crimson Edge Scout, A Crimson Edge Thief
 - **Bots:** `kellen`
+- **More:** Mobs 1.7k to 6k, 10 rooms. Home of the Crimson Edge group. A few mobs up to 6k. The tombs maybe hold loot.
 
 [All areas](../areas.md)
 
@@ -21,5 +22,5 @@ One bot round gave 0 coins (with 7/7 fleecing) and 6 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Crimson Edge Thief | 5,739 | 0 | 0 | 0 | A crimson coloured sash, A long, iron dirk |
-| A Crimson Edge Scout | 1,908 to 5,098 | 0 | 0 | 0 | A crimson coloured sash, A small, granite machete, A small, bronze main gauche |
+| A Crimson Edge Thief | 3,725 to 5,739 | 0 | 0 | 0 | A crimson coloured sash, A long, iron dirk, A hooked, platinum dirk (enchanted) |
+| A Crimson Edge Scout | 1,908 to 5,098 | 0 | 0 | 0 | A crimson coloured sash, A small, granite machete, A small, bronze main gauche, A light, silver machete (enchanted), A nasty, mithril main gauche (enchanted) |

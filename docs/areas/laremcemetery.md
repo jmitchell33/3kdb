@@ -21,6 +21,6 @@ One bot round gave 0 coins (with 7/7 fleecing) and 3 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Korondir the Anti-Paladin | 528,129 | 0 | 0 | 3 | Aruwile the broadsword (tainted) (enchanted), A large kite shield, A pair of chainmail boots |
-| A vampire | 178,887 to 196,624 | 0 | 0 | 2 |  |
-| A wandering vampire | 188,915 to 193,768 | 0 | 0 | 2 |  |
+| Korondir the Anti-Paladin | 481,658 to 528,129 | 0 | 0 | 5 | Aruwile the broadsword (tainted) (enchanted), A large kite shield, A pair of chainmail boots |
+| A vampire | 178,887 to 197,736 | 0 | 0 | 3 |  |
+| A wandering vampire | 187,544 to 194,823 | 0 | 0 | 3 |  |

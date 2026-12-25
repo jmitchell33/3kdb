@@ -29,11 +29,14 @@
     #list room[order] clear;
     #unvar room[name];
     #var room[updated] 0;
+    #NOP -- Counted up by corpse_trig (common/corpsetrig.tin), what died here since the room was last shown;
+    #var room[kills] 0;
     #var room_coins 0;
     #var room_tome 0;
     #var first_in_room 1;
 
     #if $bot[active] {
+        #var bot[room_seen] 1;
         #var bot[foundmob] 0;
         #var bot[foundobject] 0;
         #var bot[foundplayer] 0;
@@ -145,7 +148,9 @@
         #NOP -- Rastafan Hell learns its shuffled exit names here, before the bot picks a step, see common/areas/rastafan_hell.tin;
         #if {&{hell_area}} {.hell_room};
 
-        #if $bot[active] {
+        #NOP -- A room line from before the bot loaded can still be waiting for its prompt. Acting on it would walk past the mobs in the first room.;
+        #NOP -- So the bot does nothing here until its own first room line came (bot[room_seen]).;
+        #if {$bot[active] && "$bot[room_seen]" != "0"} {
             #if $debug[bot] {#echo {Prompt reached, calling .determineBotAction}};
             .determineBotAction
         };
@@ -409,6 +414,14 @@
 
     #list tmpMob {explode} { };
     #format mob[autoName] {%l} $tmpMob[&tmpMob[]];
+
+    #NOP -- A mob that attacks first never gives a You attack line, so alignment learning asks about it here.;
+    #NOP -- It only runs for a character that has align_try set, and only while a bot runs.;
+    #if {"$align_try" == "1" && "$bot[active]" == "1" && "$mob[aggressive]" == "1"} {
+        #if {"%0" != "%*[summons]%*"} {
+            .align_want {$mob[long]};
+        };
+    };
 };
 
 #NOP -- .mission_try <ask or return>: send the mission command, unless you are only walking past.;
@@ -569,13 +582,21 @@
                 #var tickler_mobhp 100;
                 #regex {%1} {[%d%]} {#var tickler_mobhp &1};
                 #var tickler_low 0;
-                #NOP -- A slain mob's ghost (Ghost of <name>) can't be fought, so it never matches a bot mob;
+                #NOP -- A slain mob's ghost (Ghost of <name>) can't be fought, so it only matches a bot mob that is listed as Ghost of itself;
                 #var bot_ghost 0;
-                #regex {%1} {^Ghost of } {#var bot_ghost 1};
+                #regex {%1} {^Ghost of } {#var bot_ghost 2};
                 #NOP -- Another mage's golem shows as Name (clay Golem). It is never a bot mob, even in an area full of golems;
                 #regex {%1} {(%w Golem)} {#var bot_ghost 1};
                 #foreach $bot[mobs][%*] botmob {
-                    #if {!$bot[foundmob] && !$tickler_low && !$bot_ghost} {
+                    #var bot_ghost_ok 0;
+                    #if {"$bot_ghost" == "0"} {
+                        #var bot_ghost_ok 1;
+                    };
+                    #NOP -- A pattern, since a name with quote marks in it breaks a comparison between quotes and the mob would be walked past;
+                    #if {"$bot_ghost" == "2"} {
+                        #regex {$botmob[long]} {^Ghost of } {#var bot_ghost_ok 1};
+                    };
+                    #if {!$bot[foundmob] && !$tickler_low && $bot_ghost_ok} {
                         #regexp {$mob[long]} {%i$botmob[long]} {
                             checkStrategy {tickler} {.ticklerRoomCheck};
                             #if {$tickler_low} {
@@ -604,8 +625,13 @@
             #if {$foundTimes == 1} {
                 #if {&room[mobs] > 0} {
                     #var tmpFound 0;
+                    #NOP -- Compared without their quote marks, which would break the check;
+                    #var tmpMobName {$mob[long]};
+                    #replace tmpMobName {"} {};
                     #foreach $room[mobs][%*] tmpItem {
-                        #if {"$tmpItem[name]" == "$mob[long]"} {
+                        #var tmpItemName {$tmpItem[name]};
+                        #replace tmpItemName {"} {};
+                        #if {"$tmpItemName" == "$tmpMobName"} {
                             #math mobIndex {$tmpItem[index] + 1};
                         };
                     };

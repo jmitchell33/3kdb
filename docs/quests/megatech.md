@@ -33,7 +33,7 @@ A group of concerned citizens has evidence that the president of D.C.Megatech ha
     > **43k : A toothless Megatech Security Enforcer**\
     > **42k : A fat Megatech Security Enforcer**
 5. `open door, w, release man`
-    > Locrian unties the man.\
+    > Byron unties the man.\
     > Fred says: Ahhhh. Thank you so much for untieing me. I owe you one pal.\
     > Fred says: Actually. Let me repay my debt to you now. Ask me about anything you want, I'll try to answer your questions.
 6. `say megatech`

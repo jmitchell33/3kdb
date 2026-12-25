@@ -9,5 +9,16 @@
 - **Getting there:** portal, 15e, leave, e, 2ne, w
 - **Getting back:** e, 2sw, w, enter, 15w, portal
 - **Note:** This small area is riddled with traps, but you will gain room exploration while being trapped under rocks, and jumping to your death. While inside the hole, if you 'move beam' three times, you'll become trapped under the debris.
+- **More:** A bridge with two trolls living somewhere under it.
 
 [All areas](../areas.md)
+
+## Mob info
+
+Not all of this was checked in game yet. In game: `adata mobinfo trollbridge`
+
+| Mob | Class | Align | Carries | Notes |
+|---|---|---|---|---|
+| Gwillim | 54k |  |  | River Troll hidden under the bridge in Fantasy, together with Merrem. Aggressive, regenerates, does not hunt. The two together are a tough fight, peace helps. |
+| Merrem | 55k |  |  | Female River Troll hidden under the bridge in Fantasy, together with Gwillim. Aggressive, regenerates, does not hunt. Weak to mind and energy. The two together are a tough fight, peace helps. |
+| River Troll |  |  |  | Two live beneath the bridge. Be careful. |

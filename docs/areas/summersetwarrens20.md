@@ -3,6 +3,7 @@
 **Chaos**, mob class 12M to 42M
 
 - **Creator:** Turnhold
+- **Align:** Neutral - 14 (centany, chestnut, cow, duckling, elven mercenary, hainthinnang, ...)
 - **Rewards:** Quest - 1. Marbles
 - **Rooms:** 142
 - **Getting there:** enter, 4w, e, n, w, pull fence
@@ -10,12 +11,13 @@
 - **Note:** Note titled 'A strange tale... (Someone, Sat May 20 16:47:58 2023): An adventurer has returned from the Realms of Chaos, with tales of a magical place where the cows and rabbits are life-threatening. Hidden ways: search brambles in the meadow with the cherry tree and a hole leads down to three tiny burrows. The barn on the farm opens with lift bar, then pull door, then barn. The barn puzzle works like the apple marble in Summerset 1.0: reposition hay and a horse steps out, beat blankets in the south part of the barn for a horse brush, then brush horse and it drops a saddle bag. The bag was empty for a player who already had the apple marble. The river crossing to the east is search reeds, then swim. The hill to the east is reached through the pasture to the northeast.
 - **Mobs:** Rabbit, Cow, Sheep, Duck, Duckling, Chestnut, Hainthinnang, Silfthan, Puffball, Nyreem, Centany, Hlessinen
 - **Bots:** summerset2
+- **Bot mobs:** Rabbit, Cow, Sheep, Duck, Duckling, Chestnut, Hainthinnang, Silfthan, Puffball, Nyreem, Centany, Hlessinen
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 11 items, and 3,600 bonus eternal gxp was seen.
+One bot round gave 0 coins (with 7/7 fleecing) and 11 items, and 3,600 bonus eternal gxp was seen (every scaler added up, `ddata bonus` shows what each one paid).
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|

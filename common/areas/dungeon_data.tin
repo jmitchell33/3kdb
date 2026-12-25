@@ -8,7 +8,7 @@
 #NOP -- dungeonInfo fields;
 #NOP --   key      short single word handle used on the command line;
 #NOP --   name     full area name as the site lists it;
-#NOP --   town     town the dungeon runs out of;
+#NOP --   town     who made the dungeon, shown as Creator;
 #NOP --   low      lowest class in the area at any scaler;
 #NOP --   high     highest class in the area at any scaler;
 #NOP --   scaling  1 when the scaler moves mob class, 0 for a fixed area;
@@ -53,7 +53,7 @@
 
 #NOP -------------------------- Scaling dungeons ----------------------------;
 
-.dd_area {aegis} {Aegis Global} {Kikipopo} {30k} {129M} {1} {} {Robots leave no corpses and the passcard is scaler specific so dispose of it on the way out};
+.dd_area {aegis} {Aegis Global} {Kikipopo} {30k} {196M} {1} {} {Robots leave no corpses and the passcard is scaler specific so dispose of it on the way out};
 .dd_step {aegis} {7} {7} {7} {300 - 3k} {300} {3000} {1};
 .dd_step {aegis} {15} {15} {15} {1k - 22k} {1000} {22000} {2};
 .dd_step {aegis} {17} {17} {17} {8k - 38k} {8000} {38000} {2};
@@ -283,7 +283,7 @@
 .dd_step {zodiacs} {110} {110} {110} {42M - 70M} {42000000} {70000000} {5};
 .dd_step {zodiacs} {115} {115} {115} {45M} {45000000} {45000000} {5};
 .dd_step {zodiacs} {120} {120} {120} {60M - 65M} {60000000} {65000000} {5};
-.dd_step {zodiacs} {125} {125} {125} {65M-70M} {65000000} {70000000} {5};
+.dd_step {zodiacs} {125} {125} {125} {65M - 70M} {65000000} {70000000} {5};
 .dd_step {zodiacs} {130} {130} {130} {126.5M - 131M} {126500000} {131000000} {6};
 .dd_step {zodiacs} {140} {140} {140} {~210M} {210000000} {210000000} {6};
 .dd_step {zodiacs} {145} {145} {145} {250M} {250000000} {250000000} {6};
@@ -419,7 +419,7 @@
 .dd_step {halo} {115} {115} {115} {5M - 6M} {5000000} {6000000} {4};
 .dd_step {halo} {120} {120} {120} {5.1M - 6.6M} {5100000} {6600000} {4};
 .dd_step {halo} {125} {125} {125} {7.6M - 9.1M} {7600000} {9100000} {4};
-.dd_step {halo} {130} {130} {130} {12.1 - 14.3M} {12} {14300000} {5};
+.dd_step {halo} {130} {130} {130} {12.1M - 14.3M} {12100000} {14300000} {5};
 .dd_step {halo} {135} {135} {135} {11M - 13M} {11000000} {13000000} {5};
 .dd_step {halo} {140} {140} {140} {12M - 15M} {12000000} {15000000} {5};
 .dd_step {halo} {145} {145} {145} {14.4M - 17.6M} {14400000} {17600000} {5};
@@ -497,7 +497,7 @@
 .dd_step {hotel} {149} {149} {149} {} {0} {0} {0};
 .dd_step {hotel} {150} {150} {150} {35.5M - 35.7M} {35500000} {35700000} {5};
 
-.dd_area {kayos} {Kayos Wars} {Flaxen} {38} {41.6M} {1} {} {Higher scalers pay more Vigilant reputation};
+.dd_area {kayos} {Kayos Wars} {Flaxen} {38} {66.2M} {1} {} {Higher scalers pay more Vigilant reputation};
 .dd_step {kayos} {15} {15} {15} {6k - 11k} {6000} {11000} {2};
 .dd_step {kayos} {20} {20} {20} {10k - 22k} {10000} {22000} {2};
 .dd_step {kayos} {26} {26} {26} {26k - 39k} {26000} {39000} {2};
@@ -531,7 +531,7 @@
 .dd_step {kayos} {145} {145} {145} {25M - 66M} {25000000} {66000000} {5};
 .dd_step {kayos} {150} {150} {150} {23.7M - 66.2M} {23700000} {66200000} {5};
 
-.dd_area {mahjongg} {Mahjongg} {Revelation} {30k} {208M} {1} {} {Flat at 29k to 41k from scaler 15 through 50 then it steps hard. Higher scaler pays more reputation};
+.dd_area {mahjongg} {Mahjongg} {Revelation} {30k} {264M} {1} {} {Flat at 29k to 41k from scaler 15 through 50 then it steps hard. Higher scaler pays more reputation};
 .dd_step {mahjongg} {15} {15} {15} {29k - 41k} {29000} {41000} {2};
 .dd_step {mahjongg} {17} {17} {17} {29k - 41k} {29000} {41000} {2};
 .dd_step {mahjongg} {20} {20} {20} {29k - 41k} {29000} {41000} {2};
@@ -835,29 +835,63 @@
     #echo {<bce>  ---------------------------------------------------------------------------<088>};
 } {2};
 
+#NOP -- .dd_rule_wide: the line for the wide tables and the help;
+#alias .dd_rule_wide {
+    #echo {<bce>  ----------------------------------------------------------------------------------------------------<088>};
+} {2};
+
+#NOP -- .dd_wrap <start of the first line> <indent> <text> <text width>: word wraps, later lines start under the text;
+#alias .dd_wrap {
+    #var ddStart {%1};
+    #var ddWrapText {%3};
+    #var ddPart {};
+    #format {ddPad} {%-%2s} {};
+    #list ddWords create {};
+    #replace {ddWrapText} { } {;};
+    #list ddWords create {$ddWrapText};
+    #foreach {$ddWords[%*]} {ddWord} {
+        #if {"$ddWord" == ""} {
+            #continue;
+        };
+        #if {"$ddPart" == ""} {
+            #var ddPart {$ddWord};
+            #continue;
+        };
+        #format {ddPartLen} {%L} {$ddPart $ddWord};
+        #if {$ddPartLen > %4} {
+            #echo {%s} {$ddStart<def>$ddPart<088>};
+            #var ddStart {$ddPad};
+            #var ddPart {$ddWord};
+        } {
+            #var ddPart {$ddPart $ddWord};
+        };
+    };
+    #echo {%s} {$ddStart<def>$ddPart<088>};
+} {2};
+
 #alias .dd_title {
     .dd_rule;
     #format {ddLine} {  <ffa>%-40s<eaf>%s<088>} {%1} {%2};
-    #echo {$ddLine};
+    #echo {%s} {$ddLine};
     .dd_rule;
 } {2};
 
-#NOP -- Index row. name town low high steps;
+#NOP -- Index row. name creator low high scalers;
 #alias .dd_idx_row {
-    #format {ddLine} {  <cff>%-28s <eaf>%-14s <fff>%+9s <ccc>to <fff>%-9s <ceb>%+5s<088>} {%1} {%2} {%3} {%4} {%5};
-    #echo {$ddLine};
+    #format {ddLine} {  <cff>%-28s <eaf>%-14s <fff>%+9s <ccc>to <fff>%-9s <ceb>%+7s<088>} {%1} {%2} {%3} {%4} {%5};
+    #echo {%s} {$ddLine};
 } {2};
 
 #NOP -- Step row inside one dungeon. scaler class tier marker;
 #alias .dd_step_row {
     #format {ddLine} {  <ceb>%+7s <ccc>:  $ddTierColor[%3]%-24s <fbb>%s<088>} {%1} {%2} {%4};
-    #echo {$ddLine};
+    #echo {%s} {$ddLine};
 } {2};
 
 #NOP -- Cross dungeon row. name scaler class marker;
 #alias .dd_cross_row {
     #format {ddLine} {  <cff>%-28s <ceb>%+10s <ccc>:  $ddTierColor[%4]%-24s <fbb>%s<088>} {%1} {%2} {%3} {%5};
-    #echo {$ddLine};
+    #echo {%s} {$ddLine};
 } {2};
 
 #NOP -- Reads a class size the way a person types it and leaves the integer in;
@@ -890,15 +924,15 @@
 #alias .dd_area_head {
     .dd_rule;
     #format {ddLine} {  <ffa>%-30s <eaf>[%s]<088>} {$dungeonInfo[%1][name]} {$dungeonInfo[%1][town]};
-    #echo {$ddLine};
+    #echo {%s} {$ddLine};
     #format {ddLine} {  <ccc>class <fff>%s <ccc>to <fff>%s<088>} {$dungeonInfo[%1][low]} {$dungeonInfo[%1][high]};
-    #echo {$ddLine};
+    #echo {%s} {$ddLine};
     #if {"$dungeonInfo[%1][note]" != ""} {
-        #echo {  <ceb>note  <def>$dungeonInfo[%1][note]<088>};
+        .dd_wrap {  <ceb>note  } {8} {$dungeonInfo[%1][note]} {69};
     };
     #local ddHeadKey {$dungeonInfo[%1][key]};
     #if {"$ddAreaKey[$ddHeadKey]" != ""} {
-        #echo {  <ceb>area  <def>directions, mobs, coins and notes: <fff>adata $ddAreaKey[$ddHeadKey]<088>};
+        #echo {%s} {  <ceb>area  <def>directions, mobs, coins and notes: <fff>adata $ddAreaKey[$ddHeadKey]<088>};
     };
     .dd_rule;
 } {2};
@@ -940,7 +974,7 @@
     {anchorman}{anchorman}
 };
 
-#NOP -- .dd_link <adata area key>: the ddata row on an area card. Shows the class at the scaler you are set to.;
+#NOP -- .dd_link <adata area key>: the ddata row on an area card. Shows the class from the nearest scaler we have data for, at or below your own.;
 #alias .dd_link {
     #var ddLinkKey {};
     #foreach {*ddAreaKey[]} {ddK} {
@@ -971,7 +1005,7 @@
         };
     };
     #if {$ddBest} {
-        .ad_row {ddata} {You are set to scaler $ddMine: mobs about $dungeonScaler[$ddBest][cls] (from scaler $dungeonScaler[$ddBest][sc]). Every scaler: ddata $ddLinkKey};
+        .ad_row {ddata} {Mobs are about $dungeonScaler[$ddBest][cls], from scaler $dungeonScaler[$ddBest][sc] data. Every scaler: ddata $ddLinkKey};
     } {
         .ad_row {ddata} {The mobs scale, see ddata $ddLinkKey for the class at each scaler};
     };
@@ -982,10 +1016,10 @@
 #NOP ---------------------------------------------------------------------------;
 
 #NOP -- Default view. Every area with its overall class span and how many;
-#NOP -- scaler steps we actually hold data for;
+#NOP -- scalers we have mob sizes for;
 #alias .dd_index {
     .dd_title {DUNGEON CLASS DATA} {&dungeonInfo[] areas};
-    .dd_idx_row {Dungeon} {Town} {Low} {High} {Steps};
+    .dd_idx_row {Dungeon} {Creator} {Low} {High} {Scalers};
     #loop 1 &dungeonInfo[] {ddI} {
         #var ddCount 0;
         #loop 1 &dungeonScaler[] {ddJ} {
@@ -1001,37 +1035,40 @@
         .dd_idx_row {$dungeonInfo[$ddI][name]} {$dungeonInfo[$ddI][town]} {$dungeonInfo[$ddI][low]} {$dungeonInfo[$ddI][high]} {$ddCount};
     };
     .dd_rule;
+    #echo {  <ceb>Scalers<088> is how many scaler levels we have mob sizes for, <ceb>fixed<088> never scales};
     #echo {  <cfc>ddata <fff><dungeon><cfc> for one area, <fff>ddata help<cfc> for every filter<088>};
 };
 
 #alias .dd_help_row {
     #format {ddLine} {  <cff>%-26s <def>%s<088>} {%1} {%2};
-    #echo {$ddLine};
+    #echo {%s} {$ddLine};
 } {2};
 
 #alias .dd_help {
-    .dd_title {DUNGEON CLASS DATA} {filters};
+    .dd_rule_wide;
+    #echo {  <ffa>DUNGEON CLASS DATA<088>};
+    .dd_rule_wide;
     .dd_help_row {ddata} {every area with its class span};
     .dd_help_row {ddata <dungeon>} {full scaler table for that area};
     .dd_help_row {ddata <dungeon> <scaler>} {class you will face there at that scaler};
     .dd_help_row {ddata scaler <n>} {every area at scaler n, side by side};
     .dd_help_row {ddata class <size>} {areas and scalers that field mobs that size};
-    .dd_help_row {ddata town <town>} {areas that run out of that town};
+    .dd_help_row {ddata creator <name>} {areas made by that creator};
     .dd_help_row {ddata jumps [dungeon]} {scalers where class at least doubles};
     .dd_help_row {ddata fixed} {areas the scaler does nothing to};
     .dd_help_row {ddata bonus} {scalers where kills paid bonus eternal gxp};
-    .dd_rule;
+    .dd_rule_wide;
     .dd_help_row {dungeon} {matches key or name, so hotel and transylvania both work};
     .dd_help_row {size} {takes 5m 5.2m 620k or a bare 5200000};
-    .dd_help_row {scaler} {falls back to the highest documented step at or below n};
-    .dd_rule;
-    #echo {  <cfc>keys:<088> <eaf>&dungeonInfo[] areas<088>};
-    #var ddLine {};
+    .dd_help_row {scaler} {uses the closest scaler we have at or below n};
+    .dd_rule_wide;
+    #var ddKeyText {};
     #loop 1 &dungeonInfo[] {ddI} {
-        #var ddLine {$ddLine $dungeonInfo[$ddI][key]};
+        #var ddKeyText {$ddKeyText $dungeonInfo[$ddI][key]};
     };
-    #echo {   <def>$ddLine<088>};
-    .dd_rule;
+    #format {ddLine} {  <cff>%-26s } {<dungeon> keys};
+    .dd_wrap {$ddLine} {29} {$ddKeyText} {70};
+    .dd_rule_wide;
 };
 
 #NOP -- Full scaler table for every area matching the needle. Rows where class;
@@ -1040,7 +1077,7 @@
 #alias .dd_show {
     .dd_match {%1};
     #if {&ddHits[] == 0} {
-        #echo {  <fab>No dungeon matches <efc>%1<fab>. Try <fff>ddata<fab> for the list<088>};
+        #echo {%s} {  <fab>No dungeon matches <efc>%1<fab>. Try <fff>ddata<fab> for the list<088>};
     } {
         #loop 1 &ddHits[] {ddH} {
             #var ddIx {$ddHits[$ddH]};
@@ -1070,7 +1107,11 @@
                     #echo {  <fab>No per scaler table published for this one<088>};
                 };
             } {
-                #echo {  <ceb>fixed <088>$dungeonInfo[$ddIx][fixed]};
+                #if {"$dungeonInfo[$ddIx][fixed]" != ""} {
+                    .dd_wrap {  <ceb>fixed } {8} {$dungeonInfo[$ddIx][fixed]} {69};
+                } {
+                    #echo {  <ceb>fixed <def>the scaler does nothing here<088>};
+                };
             };
             .dd_bonus_for {$dungeonInfo[$ddIx][key]};
             .dd_rule;
@@ -1083,7 +1124,7 @@
 #alias .dd_show_at {
     .dd_match {%1};
     #if {&ddHits[] == 0} {
-        #echo {  <fab>No dungeon matches <efc>%1<fab>. Try <fff>ddata<fab> for the list<088>};
+        #echo {%s} {  <fab>No dungeon matches <efc>%1<fab>. Try <fff>ddata<fab> for the list<088>};
     } {
         #loop 1 &ddHits[] {ddH} {
             #var ddIx {$ddHits[$ddH]};
@@ -1100,11 +1141,15 @@
             };
             .dd_area_head {$ddIx};
             #if {!$dungeonInfo[$ddIx][scaling]} {
-                #echo {  <ceb>fixed <088>$dungeonInfo[$ddIx][fixed]};
+                #if {"$dungeonInfo[$ddIx][fixed]" != ""} {
+                    .dd_wrap {  <ceb>fixed } {8} {$dungeonInfo[$ddIx][fixed]} {69};
+                } {
+                    #echo {  <ceb>fixed <def>the scaler does nothing here<088>};
+                };
             } {
                 #if {!$ddBest} {
                     #if {$ddNext} {
-                        #echo {  <fab>Nothing documented at or below scaler <efc>%2<fab>. Lowest we hold is <fff>$dungeonScaler[$ddNext][sc]<088>};
+                        #echo {%s} {  <fab>Nothing documented at or below scaler <efc>%2<fab>. Lowest we hold is <fff>$dungeonScaler[$ddNext][sc]<088>};
                         .dd_step_row {$dungeonScaler[$ddNext][sc]} {$dungeonScaler[$ddNext][cls]} {$dungeonScaler[$ddNext][tier]} {next up};
                     } {
                         #echo {  <fab>No per scaler table published for this one<088>};
@@ -1146,7 +1191,7 @@
             };
         };
         .dd_rule;
-        #echo {  <ceb>approx<088> means that step is the closest below <fff>%1<088> and not %1 itself};
+        #echo {%s} {  <ceb>approx<088> means that step is the closest below <fff>%1<088> and not %1 itself};
         #echo {  <ceb>fixed class areas are left out, see <fff>ddata fixed<088>};
         .dd_rule;
     };
@@ -1160,7 +1205,7 @@
     } {
         .dd_parse {%1};
         #if {$ddArgN == 0} {
-            #echo {  <fab>Could not read <efc>%1<fab> as a class size. Try <fff>5m<fab> <fff>620k<fab> or <fff>5200000<088>};
+            #echo {%s} {  <fab>Could not read <efc>%1<fab> as a class size. Try <fff>5m<fab> <fff>620k<fab> or <fff>5200000<088>};
         } {
             .dd_title {MOBS AROUND %1} {$ddArgN};
             .dd_cross_row {Dungeon} {Scaler} {Class} {0} {};
@@ -1185,21 +1230,21 @@
                 };
             };
             .dd_rule;
-            #echo {  <cfc>$ddFound rows. A wide range means the area mixes trash with bosses<088>};
+            #echo {%s} {  <cfc>$ddFound rows. A wide range means the area mixes trash with bosses<088>};
             .dd_rule;
         };
     };
 } {2};
 
-#NOP -- Areas that run out of one town, for when you are already standing there;
+#NOP -- Areas made by one creator. ddata town still works, that was its name before;
 #alias .dd_town {
     #if {"%1" == ""} {
-        #echo {  <fab>Give a town. <fff>ddata town turnhold<088>};
+        #echo {  <fab>Give a creator. <fff>ddata creator revelation<088>};
     } {
         #var ddNeedle {%1};
         #format {ddNeedle} {%l} {$ddNeedle};
-        .dd_title {DUNGEONS OUT OF %1} {};
-        .dd_idx_row {Dungeon} {Town} {Low} {High} {Steps};
+        .dd_title {DUNGEONS BY %1} {};
+        .dd_idx_row {Dungeon} {Creator} {Low} {High} {Scalers};
         #var ddFound 0;
         #loop 1 &dungeonInfo[] {ddI} {
             #format {ddHay} {%l} {$dungeonInfo[$ddI][town]};
@@ -1220,7 +1265,7 @@
             };
         };
         #if {!$ddFound} {
-            #echo {  <fab>No dungeon runs out of <efc>%1<088>};
+            #echo {%s} {  <fab>No dungeon was made by <efc>%1<088>};
         };
         .dd_rule;
     };
@@ -1273,7 +1318,7 @@
     };
     .dd_rule;
     #echo {  <ceb>Scaler column is the step you cross, class is what waits on the far side<088>};
-    #echo {  <ceb>Only steps within $ddJumpGap scaler levels of each other count, so a wide<088>};
+    #echo {%s} {  <ceb>Only steps within $ddJumpGap scaler levels of each other count, so a wide<088>};
     #echo {  <ceb>hole in the data cannot fake a wall. Read the full table before you trust one<088>};
     .dd_rule;
 } {2};
@@ -1282,10 +1327,15 @@
     .dd_title {FIXED CLASS DUNGEONS} {the scaler does nothing here};
     #loop 1 &dungeonInfo[] {ddI} {
         #if {!$dungeonInfo[$ddI][scaling]} {
-            #format {ddLine} {  <cff>%-22s <eaf>%-13s <fff>%s<088>} {$dungeonInfo[$ddI][name]} {$dungeonInfo[$ddI][town]} {$dungeonInfo[$ddI][fixed]};
-            #echo {$ddLine};
+            #format {ddLine} {  <cff>%-22s <eaf>%-13s } {$dungeonInfo[$ddI][name]} {$dungeonInfo[$ddI][town]};
+            #var ddFixedText {$dungeonInfo[$ddI][fixed]};
+            #if {"$ddFixedText" == ""} {
+                #var ddFixedText {$dungeonInfo[$ddI][low] to $dungeonInfo[$ddI][high]};
+            };
+            .dd_wrap {$ddLine} {39} {$ddFixedText} {38};
             #if {"$dungeonInfo[$ddI][note]" != ""} {
-                #echo {                         <ceb>$dungeonInfo[$ddI][note]<088>};
+                #format {ddLine} {%-39s} {};
+                .dd_wrap {$ddLine} {39} {$dungeonInfo[$ddI][note]} {38};
             };
         };
     };
@@ -1335,16 +1385,22 @@
 } {2};
 
 .dd_bonus {aegis} {150} {50 to 75} {221} {19};
-.dd_bonus {alphabet} {150} {3 to 4} {26} {0};
-.dd_bonus {anchorman} {150} {3 to 4} {9} {9};
-.dd_bonus {android} {150} {4 to 21} {15} {0};
+.dd_bonus {alphabet} {150} {4 to 7} {52} {0};
+.dd_bonus {anchorman} {150} {3 to 7} {28} {10};
+.dd_bonus {android} {150} {8 to 36} {34} {4};
 .dd_bonus {banshee} {150} {18 to 27} {32} {6};
-.dd_bonus {carnegie} {150} {0 to 2} {52} {0};
-.dd_bonus {deathtaco} {91} {3 to 5} {32} {0};
-.dd_bonus {halo} {150} {15 to 17} {19} {0};
+.dd_bonus {bombfreaks} {150} {0 to 1} {115} {0};
+.dd_bonus {carnegie} {150} {0 to 11} {89} {20};
+.dd_bonus {deathtaco} {91} {3 to 5} {64} {0};
+.dd_bonus {halo} {150} {15 to 32} {39} {0};
+.dd_bonus {icepeople} {150} {0} {476} {0};
 .dd_bonus {mahjongg} {150} {61 to 70} {365} {99};
+.dd_bonus {puppymill} {150} {0 to 5} {12} {3};
+.dd_bonus {rimalkins} {150} {14 to 29} {78} {7};
 .dd_bonus {sectionz} {71} {2 to 4} {973} {43};
 .dd_bonus {sectionz} {150} {41 to 47} {960} {112};
+.dd_bonus {summerset} {150} {12 to 19} {93} {36};
+.dd_bonus {treeoflife} {150} {8 to 18} {20} {0};
 .dd_bonus {zodiacs} {71} {3 to 5} {14473} {507};
 .dd_bonus {zodiacs} {150} {197 to 318} {146} {?};
 
@@ -1378,25 +1434,28 @@
                 #echo {  <ceb>bonus eternal gxp<088>};
             };
             .dd_bonus_text {$ddB};
-            #format {ddLine} {  <ceb>%+7s <ccc>:  <def>%s, a normal kill pays %s<088>} {$ddBonus[$ddB][sc]} {$ddBonusText} {$ddBonus[$ddB][usual]};
-            #echo {$ddLine};
+            #format {ddLine} {  <ceb>%+7s <ccc>:  } {$ddBonus[$ddB][sc]};
+            .dd_wrap {$ddLine} {13} {$ddBonusText, a normal kill pays $ddBonus[$ddB][usual]} {64};
         };
     };
 } {2};
 
 #NOP -- ddata bonus: every dungeon and scaler that was counted.;
 #alias .dd_bonus_list {
-    .dd_title {BONUS ETERNAL GXP} {by dungeon and scaler};
-    #format {ddLine} {  <cff>%-20s <ceb>%+6s  <fff>%-12s <def>%s<088>} {Dungeon} {Scaler} {Normal kill} {Bonus};
-    #echo {$ddLine};
+    .dd_rule_wide;
+    #format {ddLine} {  <ffa>%-40s<eaf>%s<088>} {BONUS ETERNAL GXP} {by dungeon and scaler};
+    #echo {%s} {$ddLine};
+    .dd_rule_wide;
+    #format {ddLine} {  <cff>%-22s <ceb>%+6s  <fff>%-12s <def>%s<088>} {Dungeon} {Scaler} {Normal kill} {Bonus};
+    #echo {%s} {$ddLine};
     #local ddB 0;
     #loop 1 &ddBonus[] {ddB} {
         .dd_key_name {$ddBonus[$ddB][key]};
         .dd_bonus_text {$ddB};
-        #format {ddLine} {  <cff>%-20s <ceb>%+6s  <fff>%-12s <def>%s<088>} {$ddName} {$ddBonus[$ddB][sc]} {$ddBonus[$ddB][usual]} {$ddBonusText};
-        #echo {$ddLine};
+        #format {ddLine} {  <cff>%-22s <ceb>%+6s  <fff>%-12s <def>%s<088>} {$ddName} {$ddBonus[$ddB][sc]} {$ddBonus[$ddB][usual]} {$ddBonusText};
+        #echo {%s} {$ddLine};
     };
-    .dd_rule;
+    .dd_rule_wide;
     #echo {  <cfc>A scaler that isn't listed was never counted. Mobs: <fff>adata bonus<cfc>, one dungeon: <fff>ddata <dungeon><088>};
 } {2};
 
@@ -1430,7 +1489,7 @@
                         #if {"$ddArg1" == "class"} {
                             .dd_by_class {$ddArg2};
                         } {
-                            #if {"$ddArg1" == "town"} {
+                            #if {"$ddArg1" == "{creator|town}"} {
                                 .dd_town {$ddArg2};
                             } {
                                 #if {"$ddArg2" == ""} {

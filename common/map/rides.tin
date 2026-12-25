@@ -1,6 +1,16 @@
 #class {map_rides} {kill};
 #class {map_rides} {open};
 
+#NOP -- HOW GO AND +BOT GET ANYWHERE FROM ANYWHERE;
+#NOP --   The map finds the shortest way from the room you are in to the room you asked for.;
+#NOP --   Every connection on the way has to be an exit on the map. Two things need more than an exit.;
+#NOP --   A RIDE is for a connection that takes time or has to be waited for (a shuttle, a boat, an elevator, a fall).;
+#NOP --     It is one exit on the map that runs .ride <name>, and the rides are listed in this file.;
+#NOP --     The walk holds until the ride lets you out, then goes on by itself.;
+#NOP --   A STEP ZONE is for rooms where something can stop a move (a guard, a slippery floor, wind).;
+#NOP --     It walks one room at a time, kills what is in the way and goes on. The zones are in common/areas/stepwalk.tin.;
+#NOP --   A place that can't be reached from everywhere is missing one of the three: an exit, a ride or a step zone.;
+#NOP --;
 #NOP -- Rides: trucks, shuttles, boats and the like that carry you somewhere and let you out a while later.;
 #NOP -- A speedwalk sends every move at once, so the moves after boarding would go out while you are still riding and fail.;
 #NOP -- So the map exit that boards a ride runs .ride <name> instead of the plain command.;
@@ -43,9 +53,16 @@
 #NOP -- Their boarding exits weigh 500 on the map, so a route only takes a bullet train when there is no way to walk there. The train can wait minutes, a walk is instant.;
 #NOP -- The disney monorail, the Houston to Midway shuttle, Cytel's ore shuttle and the Mega-Tokyo bullet train work that way. The monorail's emergency button puts you back where you boarded.;
 #NOP -- A craft that puts you ashore by itself, like the Wayhaven ferry, has inside (its room) and aboard (the start of the line when you get in) instead.;
+#NOP -- redbarchetta_song is the song at the CD shop of the Book Nook. It puts you on a train for a few seconds, and you leap off at the hill side.;
+#NOP -- The android_lift rides are the Android Showroom elevator. The button calls it, and the actions in maphelper.tin step in when the doors open.;
+#NOP -- cloudcity_cage is the way out through the Mouse Cage in Cloud City. The mouse runs you over and it takes about 4 seconds until you are back at the terminal.;
+#NOP -- woodsman_hollow is the climb down into the hollow of the Woodsman's Hut. It takes a few seconds, and a move sent before you are down breaks it off.;
 #NOP -- The pegasus rides are the 10 second flight between Heaven and the clouds above it.;
 #NOP -- disney_mansion and disney_gallery are the doors of the haunted mansion and the wall of its picture gallery.;
+#NOP -- The hell_out ride is the two portals from the 6th plane out to the Portal of Evil, and it kills Cerberus when he is in the way.;
+#NOP -- The styx rides are the raft over the River Styx in Hell. The bell calls it, and the ferryman wants the Death Shroud worn (common/areas/rastafan_hell.tin).;
 #NOP -- A ride with fumble sends its board command again when the game says that line, since boarding can fail.;
+#NOP -- deep_mountain_climb is the hidden way up in Deep Mountain. It searches until the illusionary ceiling shows, then climbs through it.;
 #NOP -- A ride with out sends that command when it arrives, before the rest of the walk.;
 #NOP -- A ride with find lets you out in a different room each time, like the Alpha Team escape pod.;
 #NOP -- findhere-auto works out where you landed, then the walk goes on to where it was headed (.map_run keeps it).;
@@ -58,6 +75,7 @@
 #NOP -- The tng rides are the Enterprise: the shuttle up and down, calling the turbolift in the shuttle bay, and saying where the turbolift goes.;
 #NOP -- The perplexus rides are the windy shaft on Mount Perplexus: shaft takes off and flies up, drop is the way down from the peak (common/areas/mountperplexus.tin).;
 #NOP -- dream_trapdoor is the Dreamville palace: the button in the knothole of the dais slides it away from a trapdoor.;
+#NOP -- carnegie2_in is the door into Carnegie Hall 2.0. It buys the ticket first when you have none (common/areas/carnegie.tin).;
 #NOP -- The megatech rides are the D.C. Megatech elevators. A call ride steps into the car, and when its doors are shut the button by the door calls it (modules/map/maphelper.tin). A lift ride is a floor button inside the car.;
 #NOP -- The megatech chutes are the mail chutes on floor 300, a drop of a few seconds into the mailroom on the ground floor.;
 #NOP -- roomline is the name of the room a ride ends in. The room reader takes the room line before any action here can see it,;
@@ -322,6 +340,7 @@
     {taslen_plank_e}{{board}{gangplank}{arrive}{{-D-_You are on a dock that extends east|-D-_You stand on a dock just east of the vast forest}}{room}{26740}{wait}{300}{find}{1}{retry}{taslen_ship}}
     {disney_kingdom}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14791}{wait}{360}}
     {disney_mansion}{{board}{e}{dock}{Mansion entrance.*e,}{docked}{The doors burst open suddenly}{arrive}{The doors slam shut behind you!}{room}{41443}{wait}{120}}
+    {cloudcity_cage}{{board}{open cage}{arrive}{you realize it was all just a dream.}{room}{19595}{wait}{20}}
     {disney_gallery}{{board}{s}{dock}{picture gallery.*s}{docked}{The wall to the south slides open}{hold}{4}{arrive}{The wall slides shut behind you!}{room}{41445}{wait}{180}}
     {disney_epcot}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14792}{wait}{360}}
     {disney_station}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14793}{wait}{360}}
@@ -331,12 +350,16 @@
     {equinity_xaxis}{{board}{board ship}{arrive}{You hop out onto the dock.}{room}{15875}{inside}{15912}{aboard}{You hop on board the giant airship}{wait}{120}}
     {pegasus_up}{{board}{mount pegasus}{arrive}{You dismount the pegasus.}{room}{45987}{inside}{45986}{aboard}{You mount the pegasus and it soars into the air.}{wait}{60}}
     {pegasus_down}{{board}{mount pegasus}{arrive}{You dismount the pegasus.}{room}{21188}{inside}{45986}{aboard}{You mount the pegasus and it soars into the air.}{wait}{60}}
-    {florin_ship}{{board}{board}{arrive}{At last, the Cliffs of Insanity tower above you!}{room}{23763}{wait}{150}}
-    {florin_back}{{board}{board}{arrive}{At last, the shore of Florin!}{room}{23737}{wait}{150}}
+    {florin_ship}{{board}{board}{aboard}{You're standing aboard a ship. It sails from}{arrive}{You hop out onto the dock.}{room}{23763}{inside}{23764}{wait}{150}}
+    {florin_back}{{board}{board}{aboard}{You're standing aboard a ship. It sails from}{arrive}{You hop out onto the dock.}{room}{23737}{inside}{23764}{wait}{150}}
     {temple_past}{{board}{portal}{arrive}{You open your eyes and... everything has changed!}{room}{24444}{wait}{60}}
     {temple_now}{{board}{portal}{arrive}{You open your eyes and... everything has changed!}{room}{24442}{wait}{60}}
     {fallout1}{{board}{.fallout_door 1}{arrive}{The door panel chimes}{room}{3051}{out}{e}{wait}{360}}
     {fallout2}{{board}{.fallout_door 2}{arrive}{The door panel chimes}{room}{3094}{out}{s}{wait}{360}}
+    {redbarchetta_song}{{board}{press play}{arrive}{You scream for joy as you leap from the train}{room}{42282}{wait}{30}}
+    {android_lift_up}{{board}{push button}{arrive}{The elevator jerks to a halt and the doors open.}{room}{22684}{out}{out}{wait}{60}}
+    {android_lift_down}{{board}{push button}{arrive}{The elevator jerks to a halt and the doors open.}{room}{5224}{out}{out}{wait}{60}}
+    {woodsman_hollow}{{board}{climb into hollow}{arrive}{You reach the bottom of the cliff face}{room}{8048}{wait}{20}}
     {zithel_enter}{{board}{.zith_enter}{arrive}{-D-_You stand in a circular room approximately 40 feet in diameter.  The}{room}{694}{wait}{900}}
     {seal_enter}{{board}{.seal_enter}{arrive}{{You reach out and touch the matrix.|When your eyes adjust, you find yourself elsewhere.}}{room}{31754}{wait}{420}}
     {seal_matrix}{{board}{.seal_matrix}{arrive}{{You reach out and touch the matrix.|When your eyes adjust, you find yourself elsewhere.}}{room}{31754}{wait}{300}}
@@ -351,6 +374,7 @@
     {comstar_midways}{{board}{board shuttle}{dock}{COMSTAR - Midway Shuttlecraft}{arrive}{The captain announces: Welcome to Midway Space Station.}{room}{42973}{wait}{360}}
     {mars_lift_down}{{board}{push down}{arrive}{You barely keep from falling as the elevator jerks to a stop}{room}{22822}{wait}{60}}
     {mars_lift_up}{{board}{push up}{arrive}{You stumble as the elevator jerks to a stop at the top of its run.}{room}{22774}{wait}{60}}
+    {carnegie2_in}{{board}{.carnegie_board}{arrive}{You flash your ticket at one of the ushers as you head into the hall.}{room}{2254}{wait}{240}}
     {mars_lift_in_top}{{board}{push button}{arrive}{The elevator doors woosh open.}{room}{22774}{out}{w}{wait}{30}}
     {mars_lift_in_bottom}{{board}{push button}{arrive}{The doors woosh open in response.}{room}{22822}{out}{w}{wait}{30}}
     {tv1}{{board}{.tv_enter 1}{arrive}{You feel your matter being erased and redrawn less realistically}{room}{28835}{wait}{600}}
@@ -394,10 +418,10 @@
     {dbz_taxi_out}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down into a clearing.}{room}{28943}{wait}{60}}
     {dbz_taxi_in}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down onto the landing pad.}{room}{28941}{wait}{60}}
     {dbz_boat_island}{{board}{boat}{arrive}{Finally, you pull up to the dock.}{room}{28999}{wait}{60}}
-    {bones_boat}{{board}{row boat}{arrive}{You land the boat on a small island beach}{room}{36629}{wait}{90}}
+    {bones_boat}{{board}{row boat}{arrive}{You land the boat on a small island beach}{room}{36629}{wait}{90}{out}{glance}}
     {lc_shaft_down}{{board}{enter shaft}{arrive}{With a final THUD, you fly out into a pile of metal!}{room}{24299}{wait}{60}}
     {lc_shaft_up}{{board}{climb shaft}{arrive}{With a bit of difficulty you make your way back up the shaft}{room}{24297}{wait}{60}}
-    {bones_boat_back}{{board}{row boat}{arrive}{You land the boat on a small protected mainland beach}{room}{25843}{wait}{90}}
+    {bones_boat_back}{{board}{row boat}{arrive}{You land the boat on a small protected mainland beach}{room}{25843}{wait}{90}{out}{glance}}
     {dbz_boat_back}{{board}{boat}{arrive}{Finally, you arrive at the shore.}{room}{28997}{wait}{60}}
     {tv_out}{{board}{.tv_out enter door}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
     {tv_out_vortex}{{board}{.tv_out enter vortex}{arrive}{TV: back at the Center of Chaos.}{room}{196}{wait}{60}}
@@ -416,6 +440,11 @@
     {tng_engineering}{{board}{say engineering}{arrive}{The doors whoosh open}{room}{5801}{wait}{60}}
     {tng_forward}{{board}{say ten forward}{arrive}{The doors whoosh open}{room}{30866}{wait}{60}}
     {tng_sickbay}{{board}{say sick bay}{arrive}{The doors whoosh open}{room}{56139}{wait}{60}}
+    {styx_in}{{board}{.styx_raft}{arrive}{light you find yourself in another place}{room}{50756}{wait}{180}}
+    {styx_out}{{board}{.styx_raft}{arrive}{light you find yourself in another place}{room}{50755}{wait}{180}}
+    {hell_out}{{board}{.hell_climb_out}{arrive}{being.$}{room}{10377}{wait}{180}}
+    {hell_mists}{{board}{.hell_dive}{arrive}{The mist seems to form around something here}{room}{50502}{wait}{900}}
+    {deep_mountain_climb}{{board}{search;climb wall}{arrive}{You climb up through the ceiling}{room}{37445}{fumble}{Whom do you wish to climb}{wait}{120}}
     {alpha_pod}{{board}{operate controls}{arrive}{Luckily you safely land here}{room}{823}{fumble}{{Nervously you fumble as you try to operate the controls!|You can't operate the controls with an alien present!}}{wait}{240}{find}{1}}
     {unicorn_swim}{{board}{swim}{arrive}{{washed up on a shore|and unusual place}}{room}{43474}{wait}{30}{find}{1}{again}{1}}
     {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}{busy}{1}}
@@ -693,19 +722,21 @@
         #line substitute {variables} {#action {^There is no reason to '$ride_board_word' here.$} {.ride_dock_missed} {3}};
     };
     #NOP -- Boarding can fail by chance, like the controls of the escape pod, so it is tried again until it works.;
+    #NOP -- Only one action fires per line, so this one goes before any hint another area has for the same line.;
     #if {"$ride_info[%1][fumble]" != ""} {
         #var ride_fumble {$ride_info[%1][fumble]};
-        #line substitute {variables} {#action {^$ride_fumble} {#delay {ride_fumble} {.ride_board_again} {2}} {3}};
+        #line substitute {variables} {#action {^$ride_fumble} {#delay {ride_fumble} {.ride_board_again} {2}} {1}};
     };
     #class {map_ride_wait} {close};
     #NOP -- Every ride was set up with the game's brief off, and some wait for a line of a room's description that brief on never shows.;
     #NOP -- So a player who plays with brief on gets it off before boarding, and back when the ride lands, gives up or is called off.;
     #NOP -- A setting not known yet is asked for first (findhere.tin keeps the answer in brief_user), and turned off once the answer is in.;
     #if {"$brief_user" == ""} {
-        #if {!$brief_walk_asked} {
-            #var brief_walk_asked 1;
+        #if {!$brief_asked} {
+            #var brief_asked 1;
             #send !brief;
         };
+        #var ride[brief_tries] 0;
         #delay {ride_brief} {.ride_brief_off} {1};
     } {
         .ride_brief_off;
@@ -740,9 +771,17 @@
     #if {"$mapping" == "on" || "$findhere_brief_ask" == "1" || "$map_brief_ask" == "1"} {
         #return;
     };
+    #NOP -- The answer can be late when the game lags, so it is looked for again for up to 20 seconds.;
+    #if {"$brief_user" == ""} {
+        #math ride[brief_tries] {$ride[brief_tries] + 1};
+        #if {$ride[brief_tries] < 20} {
+            #delay {ride_brief} {.ride_brief_off} {1};
+        };
+        #return;
+    };
     #regex {$brief_user} {^on %w$} {
         #var ride[brief] 1;
-        #math brief_walk_quiet {$brief_walk_quiet + 1};
+        #math brief_quiet {$brief_quiet + 1};
         #send !brief off &1;
     };
 };
@@ -753,14 +792,18 @@
         #return;
     };
     #var ride[brief] 0;
-    #math brief_walk_quiet {$brief_walk_quiet + 1};
+    #math brief_quiet {$brief_quiet + 1};
     #send !brief $brief_user;
 };
 
 #alias {.ride_board_again} {
     #if {"$ride[state]" == "wait"} {
         .ride_echo {that did not work, trying again.};
-        #send {$ride_info[$ride[name]][board]};
+        #NOP -- A board can be more than one command, like a search and then the climb, and send would join them into one.;
+        #NOP -- The boarding mark keeps a board that is also a map exit from starting the ride over.;
+        #var ride[boarding] {$ride[name]};
+        $ride_info[$ride[name]][board];
+        #var ride[boarding] {};
     };
 };
 
@@ -881,6 +924,27 @@
     $ride_info[$ride[name]][after];
 };
 
+#NOP -- .ride_release_bot: the ride landed, so the bot start it held goes on.;
+#NOP -- A step walk (common/areas/stepwalk.tin) can still have more of the way ahead, like the socket up to Da Freezer!.;
+#NOP -- The start is handed to that walk then, and the bot starts once it gets there.;
+#alias {.ride_release_bot} {
+    #if {"$ride[bot]" == ""} {
+        #return;
+    };
+    #if {"$swalk[state]" != "" && "$swalk[state]" != "idle"} {
+        #var swalk[botstart] {$ride[bot]};
+    };
+    #NOP -- The movie ticket is still being bought, and the booth starts the bot once the walk is done.;
+    #elseif {"$movie_door[state]" == "buying"} {
+        #var movie_door[bot] {$ride[bot]};
+    };
+    #else {
+        #NOP -- a delay keeps its command as written, so fill in the held bot start before clearing it.;
+        #line substitute {variables} {#delay {bot_start} {$ride[bot]} {4}};
+    };
+    #var ride[bot] {};
+};
+
 #alias {.ride_arrived} {
     #undelay {ride_timeout};
     .ride_brief_back;
@@ -942,6 +1006,10 @@
             #if {"$ride[state]" == "wait"} {
                 #var ride[rest] {$ride[rest]$ride_step;};
             };
+            #NOP -- The walk stopped at the Chaos Cinemaplex booth for a ticket, which walks the rest itself (common/areas/chaos_cinemaplex.tin).;
+            #elseif {"$movie_door[state]" == "buying"} {
+                #var movie_door[rest] {$movie_door[rest]$ride_step;};
+            };
             #else {
                 $ride_step;
             };
@@ -951,11 +1019,7 @@
         #return;
     };
     #var ride[rest] {};
-    #if {"$ride[bot]" != ""} {
-        #NOP -- a delay keeps its command as written, so fill in the held bot start before clearing it;
-        #line substitute {variables} {#delay {bot_start} {$ride[bot]} {4}};
-        #var ride[bot] {};
-    };
+    .ride_release_bot;
 };
 
 #NOP -- .ride_find: a ride with find landed somewhere random, so findhere-auto works out where.;
@@ -972,11 +1036,14 @@
     #var ride_find_tries 1;
     #class {map_ride_find} {kill};
     #class {map_ride_find} {open};
-    #action {YOU HAVE BEEN FOUND} {.ride_found} {3};
+    #NOP -- Its text differs from the one in chaos_sewers.tin on purpose. The same text would overwrite that action for good, even with this class gone.;
+    #action {^%sYOU HAVE BEEN FOUND} {.ride_found} {1};
     #action {findhere-auto: %*. Narrow it down} {.ride_find_again} {3};
     #action {Sorry, we were not able to find your room.} {.ride_find_again} {3};
     #class {map_ride_find} {close};
     .ride_echo {landed somewhere new, finding the room with findhere-auto.};
+    #NOP -- A findhere that never finished still has its rooms, and findhere-auto would carry on from those, so they go first.;
+    #unvar findroom;
     findhere-auto;
 };
 
@@ -1031,6 +1098,10 @@
             #if {"$ride[state]" == "wait"} {
                 #var ride[rest] {$ride[rest]$ride_step;};
             };
+            #NOP -- The walk stopped at the Chaos Cinemaplex booth for a ticket, which walks the rest itself (common/areas/chaos_cinemaplex.tin).;
+            #elseif {"$movie_door[state]" == "buying"} {
+                #var movie_door[rest] {$movie_door[rest]$ride_step;};
+            };
             #else {
                 $ride_step;
             };
@@ -1053,10 +1124,7 @@
         #var ride[find_rest] {};
         .ride_echo {<faa>landed somewhere the walk did not plan from, walk stopped. Use go again.<088>};
     };
-    #if {"$ride[bot]" != ""} {
-        #line substitute {variables} {#delay {bot_start} {$ride[bot]} {4}};
-        #var ride[bot] {};
-    };
+    .ride_release_bot;
 };
 
 #NOP -- .ride_unboard: ends a ride that was still waiting for its craft or door, and puts the map back in the room you stand in.;
@@ -1163,6 +1231,35 @@
     #var ship_on 0;
 } {2};
 
+#NOP -- .ship_not_here: board was sent away from the dock, since the desert wind blew the walk off course before it got there.;
+#NOP -- The ride ends right away, or it would hold every other walk for ten minutes. The map goes back to the desert, a look finds the room;
+#NOP -- and the walk goes on from there with the bot start it held. A second miss within a minute gives up.;
+#var ship_missed 0;
+#alias {.ship_not_here} {
+    #if {"$ride[name]" != "taslen_ship%*" || "$ride[state]" != "wait" || "$ship_on" == "1"} {
+        #return;
+    };
+    #if {"$ride[name]" != "taslen_ship_back" || "$ship_missed" == "1"} {
+        ridestop;
+        #return;
+    };
+    #var ship_missed 1;
+    #delay {ship_missed} {#var ship_missed 0} {60};
+    #var ship_bot {$ride[bot]};
+    #var ship_dest {$map_run_dest};
+    .ride_left {the ship is not here};
+    #map goto 26740;
+    #var taslen_lost 1;
+    #delay {ship_look} {glance} {1};
+    #if {"$ship_dest" != ""} {
+        #delay {ship_walk} {
+            #var swalk[botstart] {$ship_bot};
+            .swalk_back {$ship_dest};
+        } {3};
+    };
+};
+#action {^There is no reason to 'board' here.$} {.ship_not_here} {2};
+
 #action {^You would surely drown if you left while the ship was at sea.$} {
     #regex {$ride[name]} {^taslen_plank} {
         #var ship_plank_wait 1;
@@ -1196,7 +1293,11 @@
             #showme {Ship: docked at the far side.};
         };
         #else {
+            #NOP -- The desert wind can put the map back on the dock during the wait, where this board is a map exit too.;
+            #NOP -- The boarding mark keeps that exit from starting the ride over and losing the rest of the walk.;
+            #var ride[boarding] {$ride[name]};
             #send {board ship};
+            #var ride[boarding] {};
         };
     };
 } {2};
