@@ -134,8 +134,8 @@
     {Razorin}{{area}{Serinth: The 2nd Dimension}{start}{28150}{names}{A huge tree|Tree in Razorin|Inside a large tree|Wood and rope bridge|Inside a tree \((?!s\))|Top of tree|Throne room \(s,n\)|Wooden [Pp]ath|Shallow swamp|Swamp(?! \((w,e|s,w|n)\))}{out}{0}}
     {Sopem}{{area}{Serinth: The 2nd Dimension}{start}{28275}{names}{Foul smelling room|Dark corridor|A throne room|Dark room|Crystal room|Pool room|Dungeon}{out}{1}}
     {Sopem 1.0}{{area}{Serinth}{start}{26527}{names}{Foul smelling room|Dark corridor|A throne room|Dark room \(n\)|Crystal room|Pool room|Dungeon|Corridor \((n,s,w|n,s|n,w,e)\)|A strange room \(s\)}{out}{1}}
-    {Drow Maze}{{area}{The Drow Kingdom of fe dar Shad|fe dar Shad}{start}{4852}{names}{Fields \(|Stone Shed|Dark Stairs|Darker Stairs|Dark Landing|Underdark}{all}{fe dar Shad}{out}{0}{kill}{{[Dd]row|[Tt]roll|[Hh]ound|[Gg]uard}}{kill_rooms}{Stone Shed|Underdark \(sw,d,e\)|Maze - Level [12] \(d,[nw]\)|Drow Palace - Guard Room}{stop_at}{4953;5017;5072;5135}{gates}{4852;4953;4991;5159;37473}{beyond}{Neutral Dragon Realms|The Dragon Realms|The Abyss}}
-    {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad|Deep Mountain}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{all}{Deep Mountain}{out}{1}{gates}{4865;10377}{beyond}{Hell /|A Rastafan Area}}
+    {Drow Maze}{{area}{The Drow Kingdom of fe dar Shad|fe dar Shad}{start}{4852}{names}{Fields \(|Stone Shed|Dark Stairs|Darker Stairs|Dark Landing|Underdark}{all}{fe dar Shad}{out}{0}{kill}{{[Dd]row|[Tt]roll|[Hh]ound|[Gg]uard}}{kill_rooms}{Stone Shed|Underdark \(sw,d,e\)|Maze - Level [12] \(d,[nw]\)|Drow Palace - Guard Room}{stop_at}{4853;4856;4866;4953;5017;5072;5135}{gates}{4852;4864;4953;4991;5159;37473}{beyond}{Neutral Dragon Realms|The Dragon Realms|The Abyss|The Drow Kingdom of fe dar Shad / Temple Junction}}
+    {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad|Deep Mountain}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{all}{Deep Mountain}{out}{1}{stop_at}{4853;4856;4866}{gates}{4865;10377}{beyond}{Hell /|A Rastafan Area}}
     {Askar's Aviary}{{area}{Askar's Aviary}{start}{24467}{names}{}{out}{0}}
     {Hamilton Plant}{{area}{Hamilton Plant}{start}{3009}{names}{}{out}{1}}
     {Veggie Garden}{{area}{Veggie Garden|Freaky Fruit Orchard}{start}{17594}{names}{}{out}{1}{gates}{17594;19448;19470}{beyond}{Bennebroek Manor|Pinnacle / A (sunny farm|small shed)}}
@@ -501,7 +501,42 @@
     };
 };
 
+#NOP -- The hallway between the guards on the landing and the temple in the Underdark has a room weight of 1000 (4858) and an;
+#NOP -- avoid exit (4860 se), so walks to other places, like go beloch, take the Portal of Life instead. A walk to one of the;
+#NOP -- swalk_udark rooms (go udark1, udark2 and udark3) goes straight through the hallway.;
+#var swalk_udark {4853;4856;4866};
+
+#NOP -- .swalk_udark_open <vnum> and .swalk_udark_close: open the hallway while the path to one of those rooms is worked out,;
+#NOP -- and put the weight and the avoid flag back straight after.;
+#alias {.swalk_udark_open} {
+    #var swalk_udark_on 0;
+    #foreach {$swalk_udark} {swu_room} {
+        #if {"$swu_room" == "%1"} {
+            #var swalk_udark_on 1;
+        };
+    };
+    #if {$swalk_udark_on} {
+        #line quiet {#map at {4858} {#map set {roomweight} {1}}};
+        #line quiet {#map at {4860} {#map exit {se} {flags} {0}}};
+    };
+};
+
+#alias {.swalk_udark_close} {
+    #if {$swalk_udark_on} {
+        #line quiet {#map at {4858} {#map set {roomweight} {1000}}};
+        #line quiet {#map at {4860} {#map exit {se} {flags} {2}}};
+        #var swalk_udark_on 0;
+    };
+};
+
 #alias {.swalk_back} {
+    .swalk_udark_open {%1};
+    .swalk_back_start {%1};
+    .swalk_udark_close;
+};
+
+#NOP -- .swalk_back_start <vnum>: works out how to walk there and starts, for .swalk_back.;
+#alias {.swalk_back_start} {
     #NOP -- a held bot start carries on to the next part of the walk;
     #var swb_bot {$swalk[botstart]};
     .swalk_stop;
@@ -754,6 +789,7 @@
 
 #NOP -- .swalk_find: finds the path for the next step and leaves its length in swalk_len.;
 #alias {.swalk_find} {
+    .swalk_udark_open {$swalk[target]};
     #NOP -- Quiet, since a target past a ride has no plain path and the fallback below handles it.;
     #line quiet {#map find {$swalk[target]}};
     #path get length swalk_len;
@@ -763,6 +799,7 @@
         #line quiet {#map find {$swalk_zone[$swalk[zone]][start]}};
         #path get length swalk_len;
     };
+    .swalk_udark_close;
 };
 
 #NOP -- .swalk_blocked <mob>: runs from the block lines in modules/map/maphelper.tin, after mapUndo has put the;
