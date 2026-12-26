@@ -280,6 +280,7 @@
 #NOP -- No room line comes with the flash, so out glances.;
 #NOP -- megatokyo_train and megatokyo_train_back are the Trans-Pacific Bullet Train between the Houston platform in Science and Mega-Tokyo.;
 #NOP -- It is in for only a few seconds now and then, so the walk boards when it pulls in. leave gets you out once it stops at the far end, the next stop is back.;
+#NOP -- The amazon_plane rides are the cargo plane between the small airfield and the Amazon Research Center. It lets you out by itself about 4 seconds after it lands.;
 #NOP -- mouse_hole is the Mouse Trails Cottage hole: the old woman turns you into a mouse and the hole pulls you inside the walls.;
 #NOP -- The room line comes before the arrive line there, so out glances to give a bot the room it moves on with.;
 #var ride_info {
@@ -344,8 +345,8 @@
     {disney_gallery}{{board}{s}{dock}{picture gallery.*s}{docked}{The wall to the south slides open}{hold}{4}{arrive}{The wall slides shut behind you!}{room}{41445}{wait}{180}}
     {disney_epcot}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14792}{wait}{360}}
     {disney_station}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14793}{wait}{360}}
-    {poobah_shuttle}{{board}{enter shuttle}{dock}{rickety shuttle}{docked}{The shuttle lands noisily into the bay.}{call}{n;s}{arrive}{The pilot coughs: Welcome to Landing pad.}{room}{29377}{leave}{out}{land}{29378}{wait}{360}}
-    {poobah_shuttle_back}{{board}{enter shuttle}{dock}{rickety shuttle}{docked}{The shuttle lands noisily into the bay.}{call}{step platform;step platform}{arrive}{The pilot coughs: Welcome to Departure bay.}{room}{29377}{leave}{out}{land}{29376}{wait}{360}}
+    {poobah_shuttle}{{board}{enter shuttle}{dock}{rickety shuttle}{docked}{The shuttle lands noisily into the bay.}{call}{n;s}{arrive}{The pilot coughs: Welcome to Landing pad.}{room}{29377}{leave}{out}{land}{29378}{docked_inside}{1}{wait}{360}}
+    {poobah_shuttle_back}{{board}{enter shuttle}{dock}{rickety shuttle}{docked}{The shuttle lands noisily into the bay.}{call}{step platform;step platform}{arrive}{The pilot coughs: Welcome to Departure bay.}{room}{29377}{leave}{out}{land}{29376}{docked_inside}{1}{wait}{360}}
     {xaxis_equinity}{{board}{board ship}{arrive}{You hop out onto the dock.}{room}{15913}{inside}{15912}{aboard}{You hop on board the giant airship}{wait}{120}}
     {equinity_xaxis}{{board}{board ship}{arrive}{You hop out onto the dock.}{room}{15875}{inside}{15912}{aboard}{You hop on board the giant airship}{wait}{120}}
     {pegasus_up}{{board}{mount pegasus}{arrive}{You dismount the pegasus.}{room}{45987}{inside}{45986}{aboard}{You mount the pegasus and it soars into the air.}{wait}{60}}
@@ -363,7 +364,9 @@
     {zithel_enter}{{board}{.zith_enter}{arrive}{-D-_You stand in a circular room approximately 40 feet in diameter.  The}{room}{694}{wait}{900}}
     {seal_enter}{{board}{.seal_enter}{arrive}{{You reach out and touch the matrix.|When your eyes adjust, you find yourself elsewhere.}}{room}{31754}{wait}{420}}
     {seal_matrix}{{board}{.seal_matrix}{arrive}{{You reach out and touch the matrix.|When your eyes adjust, you find yourself elsewhere.}}{room}{31754}{wait}{300}}
+    {guppy_boat}{{board}{say crunch}{roomline}{Guppy Deck}{room}{22744}{wait}{60}}
     {nimh_haze}{{board}{enter haze}{arrive}{When you awaken you find yourself somewhere else!!}{room}{25936}{wait}{60}}
+    {nimh_council}{{board}{say johnathon}{arrive}{door on the opposite side of the room!}{room}{25989}{wait}{60}}
     {nimh_reflection}{{board}{touch reflection}{arrive}{You wake up and find yourself back in the lane of the farm!}{room}{25935}{wait}{60}}
     {alpha_jeep}{{board}{enter truck}{arrive}{The jeep comes to a *SCREECHING* halt as you arrive at the HQ!}{room}{34606}{wait}{90}}
     {cytel_mars}{{board}{board shuttle}{dock}{ore shuttle}{docked}{The shuttle drops into the landing area}{call}{s;n}{arrive}{The captain announces: Welcome to The Martian Colony.}{room}{22759}{wait}{360}}
@@ -564,6 +567,8 @@
     {yoshiko_up}{{board}{push button}{arrive}{With a blinding flash of light, you find yourself in another place.}{room}{35887}{out}{glance}{wait}{30}}
     {yoshiko_down}{{board}{push button}{arrive}{With a blinding flash of light, you find yourself in another place.}{room}{35843}{out}{glance}{wait}{30}}
     {mouse_hole}{{board}{look at hole}{arrive}{You are trapped!}{room}{18140}{out}{glance}{wait}{30}}
+    {amazon_plane}{{board}{board plane}{arrive}{Stretching your somewhat stiff legs you head out of the plane.}{room}{32572}{aboard}{With a squeaking whine the door of the cargo bay closes}{inside}{32571}{wait}{120}}
+    {amazon_plane_back}{{board}{board plane}{arrive}{Stretching your somewhat stiff legs you head out of the plane.}{room}{32570}{aboard}{With a squeaking whine the door of the cargo bay closes}{inside}{32571}{wait}{120}}
     {larissa_trampoline}{{board}{jump trampoline}{arrive}{Crashing through the floorboards of the house attic}{room}{48573}{wait}{60}}
 };
 
@@ -696,7 +701,10 @@
     #class {map_ride_wait} {open};
     #NOP -- the patterns are filled in now, an action pattern would not see this alias's %1;
     #var ride_arrive {$ride_info[%1][arrive]};
-    #line substitute {variables} {#action {^$ride_arrive} {.ride_arrived} {3}};
+    #NOP -- A ride that ends on its roomline has no arrive text, and an empty pattern would match every line.;
+    #if {"$ride_arrive" != ""} {
+        #line substitute {variables} {#action {^$ride_arrive} {.ride_arrived} {3}};
+    };
     #if {"$ride_info[%1][appear]" != ""} {
         #var ride_appear {$ride_info[%1][appear]};
         #line substitute {variables} {#action {^$ride_appear} {.ride_guard} {3}};
@@ -886,6 +894,10 @@
 #NOP -- Boards a ride with docked the moment the game says it has come in.;
 #alias {.ride_dock_board} {
     #if {"$ride[state]" != "wait"} {
+        #return;
+    };
+    #NOP -- docked_inside: on this ride the same line is heard on board when it lands, and there is nothing to board then.;
+    #if {"$ride_info[$ride[name]][docked_inside]" == "1" && "$ride[boarded]" == "1"} {
         #return;
     };
     #if {"$ride_info[$ride[name]][hold]" != ""} {

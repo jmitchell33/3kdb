@@ -259,8 +259,15 @@
 
     #if {"$draw[hpbar][active]" == "on"} {
         #list {hpbar[prompt]} {size} {hpbar[height]};
+        #NOP -- The XP line (toggle xpbar, common/xpbar.tin) takes one more row below the guild's own lines.;
+        #var hpbar[extra] 0;
+        #if {"$toggles[xpbar]" == "1"} {
+            #var hpbar[extra] 1;
+            #math hpbar[height] {$hpbar[height] + 1};
+        };
     } {
         #var hpbar[height] 0;
+        #var hpbar[extra] 0;
     };
 
     #NOP -- With the caption hidden, the map stretches down the whole right side. Its box ends on the row;
@@ -679,7 +686,11 @@
 
 #alias draw_hpbar {
     #loop 1 $hpbar[height] index {
-        #var prompt $hpbar[prompt][+$index];
+        #if {$hpbar[extra] && $index == $hpbar[height]} {
+            #var prompt $xpbar_line;
+        } {
+            #var prompt $hpbar[prompt][+$index];
+        };
         #math hpbar_line {$hpbar[top] + $index - 1};
         #draw {<eeb>} {tile} $hpbar_line 1 $hpbar_line -1 ${prompt};
     };

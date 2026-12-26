@@ -51,15 +51,26 @@
 };
 #var chat[outgoing] 0;
 
+#NOP -- .discord_note <hook> <text>: posts a NOTE to its own channel, webhook[url][<hook>], and postDiscord copies it to general.;
+#NOP -- Without a webhook of its own it goes to general only, and with neither it goes nowhere.;
+#alias {.discord_note} {
+	#if {&webhook[url][%1]} {
+		#var discordChannel $webhook[url][%1];
+		postDiscord %2;
+	};
+	#elseif {&webhook[url][general]} {
+		#var discordChannel $webhook[url][general];
+		postDiscord %2;
+	};
+};
+
 #alias postDiscord {
 	#NOP -- first paramater is webook destination, second is payload;
 	#var payload @sanitizePayload{%0};
 
 	#list payloadStack add {{{channel} {$discordChannel} {payload} {$payload}}};
-	#if {"$discordChannel" != "$webhook[url][general]"} {
-		#if {"$discordChannel" != "$webhook[url][worlddrops]" && "$discordChannel" != "$webhook[url][artifacts]"} {
-			#list payloadStack add {{{channel} {$webhook[url][general]} {payload} {$payload}}};
-		};
+	#if {&webhook[url][general] && "$discordChannel" != "$webhook[url][general]"} {
+		#list payloadStack add {{{channel} {$webhook[url][general]} {payload} {$payload}}};
 	};
 	
 
@@ -1098,11 +1109,12 @@
 	#if {&chat[general][] >= $chat[max]} {
 		#list chat[general] del 1;
 	};
-	#var chat[text]  <edc>NOTE: <ddd>%0<088>;
+	#NOP -- Called as .notify {text}, %0 would show the braces too;
+	#if {"%2" == ""} {#var notifyLine {%1}} {#var notifyLine {%0}};
+	#var chat[text]  <edc>NOTE: <ddd>$notifyLine<088>;
 	#format {timestamp_save} {%t} {[%H:%M] };
 	#format {datestamp} {%t} {%Y-%m-%d.log};
 	#line log {$chatlogDir/$datestamp} {$timestamp_save\};
-	#if {"%2" == ""} {#var notifyLine {%1}} {#var notifyLine {%0}};
 	#line log {$chatlogDir/$datestamp} {<edc>NOTE ($user_cap): <ddd>$notifyLine<088>};
 
 	#var chat[entry] ${timestamp}${chat[text]};

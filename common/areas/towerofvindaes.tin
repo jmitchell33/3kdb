@@ -1,0 +1,49 @@
+#class {towerofvindaes} {kill};
+#class {towerofvindaes} {open};
+
+#NOP -- Tower of Vindaes (Fantasy): the Spirit of Vindaes is in the chamber at the top, behind a locked door.;
+#NOP -- Vindaes, the Torture Master, drops the key. The map's u exit at the door unlocks it, opens it and goes in.;
+
+#var tv_key 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the key off the Torture Master, only while the towerofvindaes bot runs.;
+#alias {.tv_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "towerofvindaes"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Torture Master%*"} {
+        #return;
+    };
+    #class {tv_hold} {kill};
+    #class {tv_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the key in between. The keep line proves it is yours.;
+    #action {^You keep Vindaes' Key.$} {
+        #var tv_key 1;
+    } {3};
+    #class {tv_hold} {close};
+    #delay {tv_hold} {#class {tv_hold} {kill}} {5};
+    get vindaes' key from corpse;
+    keep vindaes' key;
+};
+
+#NOP -- .tv_door <steps>: bot step in front of the chamber door. With the key the bot goes in.;
+#NOP -- Without it the bot leaves out that many steps, into the chamber and back, and carries on.;
+#alias {.tv_door} {
+    .pause;
+    #if {"$tv_key" != "1"} {
+        #echo {<faa>Tower of Vindaes:<088> no key, the chamber is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    #delay {tv_door} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key.;
+#alias {.tv_release} {
+    #undelay {tv_door};
+    #if {"$tv_key" == "1"} {
+        unkeep vindaes' key;
+    };
+    #var tv_key 0;
+};
+
+#class {towerofvindaes} {close};

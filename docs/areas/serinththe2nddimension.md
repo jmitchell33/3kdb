@@ -3,7 +3,7 @@
 **Fantasy**, mob class 2k to 568M
 
 - **Creator:** Revelation
-- **Align:** Good - 3 (castle guard, salinsha, tanary treeheart)
+- **Align:** Good - 5 (castle guard, durantalist, poritha zican, salinsha, tanary treeheart) Evil - 3 (dorthinick autuick, satarus the lizardmen king (royal), skeletal warrior lord (extremely deadly))
 - **Rewards:** Gear
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, charter serinth, enter tear
@@ -14,3 +14,16 @@
 - **Rooms:** 651
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 10,859 coins (with 7/7 fleecing) and 0 items, and 100 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Skeletal Warrior Lord (extremely deadly) | 816,829,375 to 828,695,601 | 55 | 165 | 90 |  |
+| Dorthinick Autuick the Death Knight (extremely deadly) | 724,064,060 to 725,988,661 | 532 | 1,064 | 227 |  |
+| Satarus the Lizardmen King (royal) | 442,656,940 to 443,809,683 | 0 | 0 | 197 |  |
+| Skeletal Warrior (elite) | 162,759,264 to 188,180,556 | 861 | 2,086 | 76 |  |
+| Skeletal Warrior | 128,541,943 to 130,524,710 | 735 | 1,197 | 72 |  |
+| Lizardman guard | 33,086,243 to 46,417,477 | 157 | 167 | 139 |  |

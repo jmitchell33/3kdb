@@ -182,7 +182,7 @@
 #NOP -- The words come from two places.;
 #NOP -- The game sends the room's own items over MIP as you walk in (room[mipnouns], kept by modules/mip/room.tin).;
 #NOP -- Those are the things the room really lets you examine, so they go first. Then the other words of the room description follow.;
-#NOP -- Each word gets examine <word> in room and search <word> in room. Whatever the game says back is kept with that word.;
+#NOP -- Each word gets examine <word> in room and search <word>. A search with in room after it finds nothing in many rooms. Whatever the game says back is kept with that word.;
 #NOP -- A word that answers with more than a miss is a hit, and the words in its answer are searched next (up to sra[maxdepth] deep).;
 #NOP -- That is because hidden things often hide inside other things (a desk, then its drawer, then a note).;
 #NOP -- At the end it lists every hit and the lines that hint at something to do (pull, push, enter, ...).;
@@ -304,6 +304,11 @@
         #var result 1;
     };
     #regex {$sraN} {^You tell }
+    {
+        #var result 1;
+    };
+    #NOP -- Something a search woke up attacks: the fight and score lines are no answer to the word.;
+    #regex {$sraN} {{killing blow|slumps into death|gasps for breath|assists .* in the fight|dealt .* damage|You hit .* for|DMG|XP Gain|total xp|experience to achieve|coins in (loose|bags|the bank)|tendrils of shimmering|completely devastated|corpse explodes|no corpse here|fading magical|magical energy as you can}}
     {
         #var result 1;
     };
@@ -443,6 +448,7 @@
     #var sra[hits] {};
     #var sra[answer] {};
     #var sra[leads] {};
+    #var sra[leadseen] {};
     #var sra[misses] {};
     #var sra[count] 0;
     #var sra[bstart] 0;
@@ -458,6 +464,21 @@
         #foreach {$room[mipnouns][%*]} {sraW} {
             #format sraW {%l} {$sraW};
             #regex {$sraW} {^{[a-z][a-z -]*}$} {.sraQueue {$sraW} {item} {1}};
+        };
+    };
+    #NOP -- Things lying in the room. For those examine box in room only says it can't find room, so they are also examined by name alone.;
+    #var sra[floor] {};
+    #if {&room[items][] > 0} {
+        #var nounWork[src] {};
+        #foreach {$room[items][%*]} {sraW} {
+            #var sraFloorLine {$sraW};
+            #replace sraFloorLine {{^-i-}} {};
+            #cat nounWork[src] {$sraFloorLine };
+        };
+        .extractNouns;
+        #foreach {$nounWork[out][%*]} {sraW} {
+            #var sra[floor][$sraW] 1;
+            .sraQueue {$sraW} {item} {1};
         };
     };
     #var sra[items] &sra[queue][];
@@ -478,6 +499,9 @@
         #var sra[state] idle;
         #return;
     };
+    #NOP -- Many rooms answer every search with the same words. A made-up word goes first, so that answer is known and never counts as a hit.;
+    #var sra[common] {};
+    #list sra[queue] insert {1} {zqnothing};
     #math sra[desc] {$sra[words] - $sra[items]};
     .sraEcho {<fff>Searching <cfc>$sra[words]<fff> words: <cfc>$sra[items]<fff> room items and <cfc>$sra[desc]<fff> from the description. <088>(sra stop to stop)};
     .sraNext;
@@ -515,6 +539,9 @@
         #return;
     };
     .sraCleanLine;
+    #if {"$sraLine" == "Can't find room."} {
+        #return;
+    };
     #if {@sraNoise{$sraLine}}
     {
         #return;
@@ -607,11 +634,40 @@
             };
         } {
             #send {examine $sraBW in room};
-            #send {search $sraBW in room};
+            #if {"$sra[floor][$sraBW]" == "1"} {
+                #send {examine $sraBW};
+            };
+            #send {search $sraBW};
         };
         #send {zqsra$sra[count]};
     };
     #delay {sraWord} {.sraTimeout} {$sra[timeout]};
+};
+
+#NOP -- Takes the room's stock search answer off the end of this answer, as often as it is there. With nothing left it is no hit.;
+#alias .sraDropCommon {
+    #if {"$sra[common]" == "" || !$sra[hit]} {
+        #return;
+    };
+    #format sraCommonLen {%L} {$sra[common]};
+    #while {1} {
+        #format sraAnswerLen {%L} {$sra[answer]};
+        #if {$sraAnswerLen < $sraCommonLen} {
+            #break;
+        };
+        #format sraTail {%.-${sraCommonLen}s} {$sra[answer]};
+        #if {"$sraTail" !== "$sra[common]"} {
+            #break;
+        };
+        #math sraKeep {$sraAnswerLen - $sraCommonLen};
+        #if {$sraKeep < 1} {
+            #var sra[answer] {};
+            #var sra[hit] 0;
+            #break;
+        };
+        #format sra[answer] {%.${sraKeep}s} {$sra[answer]};
+        #format sra[answer] {%p} {$sra[answer]};
+    };
 };
 
 #NOP -- The answer for this word is in. Show it, keep it and queue the words it mentions;
@@ -622,6 +678,11 @@
     };
     #local sraW {$sra[word]};
     #format sraTag {%-16s} {$sraW};
+    #if {"$sraW" == "zqnothing"} {
+        #var sra[common] {$sra[answer]};
+        #return;
+    };
+    .sraDropCommon;
     #if {$sra[hit]} {
         #list sra[hits] add {$sraW};
         #var sra[said][$sraW] {$sra[answer]};
@@ -678,7 +739,7 @@
         #foreach {$sraSent[%*]} {sraS} {
             #format sraLow {%l} {$sraS};
             #regex {$sraLow} {{\b}{$sra[leadwords]}{\b}} {
-                #list sra[leads] add {{{word}{$sraW}{text}{$sraS}}};
+                .sraLead {$sraW};
             };
         };
         #unvar sraSent;
@@ -688,6 +749,29 @@
             #echo {<ceb>sra<088> <ddd>  -   $sraTag nothing<088>};
         };
     };
+};
+
+#NOP -- Keep the sentence in sraS as a lead of the word given. The same sentence is kept once, and one that only says;
+#NOP -- nothing was found is left out, unless it also hints at more (unless, until, perhaps and so on).;
+#alias .sraLead {
+    #var sraKey {$sraS};
+    #replace sraKey {{[^a-zA-Z0-9]}} {};
+    #if {"$sra[leadseen][k$sraKey]" != ""} {
+        #return;
+    };
+    #var sra[leadseen][k$sraKey] {1};
+    #var sraDull 0;
+    #regex {$sraLow} {{(don't|do not|doesn't|didn't|fail to|can't|cannot) (really )?(find|discover|see anything|spot|turn up|help)|empty handed|find(ing)? nothing|nothing (really |especially )?(useful|special|of interest|of use)|devoid of anything}} {
+        #var sraDull 1;
+    };
+    #regex {$sraLow} {{(unless|until|perhaps|maybe|without|if you (had|could|searched|looked))}} {
+        #var sraDull 0;
+    };
+    #if {!$sraDull} {
+        #list sra[leads] add {{{word}{%1}{text}{$sraS}}};
+    };
+    #unvar sraDull;
+    #unvar sraKey;
 };
 
 #NOP -- The report: the words that gave nothing first, then every hit with its answer and the leads.;
@@ -716,8 +800,25 @@
     };
     #if {&sra[hits][] > 0} {
         #echo {<ceb>-- What answered ---------------------------------------------------<088>};
+        #NOP -- Words that gave the same answer share one entry. The answer without its signs is the name they are grouped by.;
+        #var sraSame {};
         #foreach {$sra[hits][%*]} {sraW} {
-            #format sraTag {%-16s} {$sraW};
+            #var sraKey {$sra[said][$sraW]};
+            #replace sraKey {{[^a-zA-Z0-9]}} {};
+            #var sraKeys[$sraW] {k$sraKey};
+            #if {"$sraSame[k$sraKey]" == ""} {
+                #var sraSame[k$sraKey] {$sraW};
+            } {
+                #var sraSame[k$sraKey] {$sraSame[k$sraKey], $sraW};
+            };
+        };
+        #foreach {$sra[hits][%*]} {sraW} {
+            #var sraKey {$sraKeys[$sraW]};
+            #if {"$sraSame[$sraKey]" == ""} {
+                #continue;
+            };
+            #format sraTag {%-16s} {$sraSame[$sraKey]};
+            #var sraSame[$sraKey] {};
             #if {"$sra[from][$sraW]" == "item" || "$sra[from][$sraW]" == "room" || "$sra[from][$sraW]" == "asked"} {
                 #var sraWhere {$sra[from][$sraW]};
             } {
@@ -727,6 +828,9 @@
             #var sraText {$sra[said][$sraW]};
             .sraWrap;
         };
+        #unvar sraSame;
+        #unvar sraKeys;
+        #unvar sraKey;
     } {
         #echo {<faa>Nothing answered. Look for exits the room names, or try sra wait 20 on a slow link.<088>};
     };
@@ -766,25 +870,29 @@
     #var sraWords {$sraText};
     #list sraWords explode { };
     #var sraLine2 {};
+    #NOP -- sraHas says the line has words. Comparing the line itself fails on text with quote marks, which was then left out.;
+    #var sraHas 0;
     #foreach {$sraWords[%*]} {sraWd} {
         #format sraLen {%L} {$sraLine2 $sraWd};
-        #if {$sraLen > $sraWidth && "$sraLine2" != ""} {
+        #if {$sraLen > $sraWidth && $sraHas} {
             #showme {$sraLead$sraColor$sraLine2<088>};
             #var sraLead {$sraPad};
             #var sraLine2 {$sraWd};
         } {
-            #if {"$sraLine2" == ""} {
+            #if {!$sraHas} {
                 #var sraLine2 {$sraWd};
+                #var sraHas 1;
             } {
                 #var sraLine2 {$sraLine2 $sraWd};
             };
         };
     };
-    #if {"$sraLine2" != ""} {
+    #if {$sraHas} {
         #showme {$sraLead$sraColor$sraLine2<088>};
     };
     #unvar sraWords;
     #unvar sraLine2;
+    #unvar sraHas;
     #unvar sraLead;
     #unvar sraFirst;
     #unvar sraPad;

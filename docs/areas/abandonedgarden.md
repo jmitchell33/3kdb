@@ -3,6 +3,7 @@
 **Fantasy**, mob class 92 to 177
 
 - **Creator:** Salrylia
+- **Align:** Good - 2 (glossy blue-black bower bird, hovering protectively, tiny faerie, fluttering above your head)
 - **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
 - **Rooms:** 6
 - **Reset:** Natural, usually 30-50 minutes
@@ -12,11 +13,20 @@
 
 [All areas](../areas.md)
 
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| a tiny faerie, fluttering above your head | 184 | 0 | 0 | 0 |  |
+| A glossy blue-black bower bird, hovering protectively | 92 | 0 | 0 | 0 |  |
+
 ## Mob info
 
 Not all of this was checked in game yet. In game: `adata mobinfo abandonedgarden`
 
 | Mob | Class | Align | Carries | Notes |
 |---|---|---|---|---|
-| Small faerie | 200 |  |  |  |
-| Bower bird | 75 |  |  | in a hidden bower, found by searching |
+| tiny faerie | 200 | good | tiny golden bow |  |
+| bower bird | 75 | good |  | In the bushes south of the deserted pathway, search rosemary to get in. Guards the marble, weak. |

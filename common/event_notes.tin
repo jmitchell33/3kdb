@@ -1,0 +1,164 @@
+#class {common_event_notes} {kill};
+#class {common_event_notes} {open};
+
+#NOP -- NOTEs in the chat window and Discord general for things that happen on a clock.;
+#NOP -- Toggle sally_notify: Sally's missions in Erah can be done again after midnight, with a warning before it.;
+#NOP -- Toggle event_notify: the Kayos event, from the first word of it until its portal is gone.;
+
+#NOP -- .event_note <title> <text> <hook>: the NOTE, and Discord through webhook[url][<hook>] and general;
+#alias {.event_note} {
+    .notify {<fcb>%1<ddd> %2};
+    .discord_note {%3} {%1: %2};
+};
+
+#NOP ------------------------------ Sally missions ------------------------------;
+#NOP -- The missions reset at midnight on the game's clock (time), which is US Eastern. sally_next holds that moment;
+#NOP -- in epoch seconds, so it is right in every time zone.;
+#NOP -- sally_warn <minutes> sets sallyWarn, and vars.tin keeps it (common/status.tin). sallyWarned is the reset;
+#NOP -- that was already warned about, kept too, so a reconnect doesn't warn twice.;
+#var sally_warn_default 60;
+#if {!&{sallyWarned}} {
+    #var sallyWarned {};
+};
+
+#NOP -- @sallyWarn{}: the saved minutes, or the default when none are saved;
+#function {sallyWarn} {
+    #format result {%d} {$sallyWarn};
+    #if {$result < 1 || $result > 1439} {
+        #var result $sally_warn_default;
+    };
+};
+
+#NOP -- @sallySpan{minutes}: 90 becomes 1 hour 30 minutes;
+#function {sallySpan} {
+    #math sally_h {%1 / 60};
+    #math sally_m {%1 % 60};
+    #var result {};
+    #if {$sally_h == 1} {
+        #var result {1 hour};
+    };
+    #elseif {$sally_h > 1} {
+        #var result {$sally_h hours};
+    };
+    #if {$sally_m == 1} {
+        #var result {$result 1 minute};
+    };
+    #elseif {$sally_m > 1} {
+        #var result {$result $sally_m minutes};
+    };
+    #format result {%p} {$result};
+};
+
+#alias {.sally_next} {
+    #script {sally_script} {TZ=EST5EDT,M3.2.0,M11.1.0 date -d 'tomorrow 00:00' +%s};
+    #format sally_next {%d} {$sally_script[1]};
+};
+.sally_next;
+
+#NOP -- The game's clock can run a few seconds behind, so the reset NOTE waits 10 seconds past midnight.;
+#alias {.sally_check} {
+    #if {"$toggles[sally_notify]" == "" || $sally_next <= 0} {
+        #return;
+    };
+    #format sally_now {%T};
+    #math sally_left {$sally_next - $sally_now};
+    #if {$sally_left <= -10} {
+        #if {"$toggles[sally_notify]" == "1"} {
+            .event_note {SALLY MISSIONS} {Sally's missions in Erah have reset, they can be done again.} {sally};
+        };
+        .sally_next;
+        #return;
+    };
+    #if {$sally_left > 0 && $sally_left <= @sallyWarn{} * 60 && "$sallyWarned" != "$sally_next"} {
+        #if {"$toggles[sally_notify]" == "1"} {
+            #var sallyWarned $sally_next;
+            #math sally_min {($sally_left + 59) / 60};
+            .event_note {SALLY MISSIONS} {Sally's missions in Erah reset in @sallySpan{$sally_min}, at midnight US Eastern.} {sally};
+        };
+    };
+};
+#ticker {sally_check} {.sally_check} {10};
+
+#alias {sally_warn} {
+    #regex {%1} {{^\d{1,4}$}} {
+        #if {%1 < 1 || %1 > 1439} {
+            #echo {<faa>sally_warn: <088>pick 1 to 1439 minutes.};
+            #return;
+        };
+        #format sallyWarn {%d} {%1};
+        #NOP -- A time that is already past today starts tomorrow, in place of a warning right now.;
+        #format sally_now {%T};
+        #if {$sally_next - $sally_now <= $sallyWarn * 60} {
+            #var sallyWarned $sally_next;
+            #echo {<cfb>sally_warn: <088>the warning comes @sallySpan{$sallyWarn} before the reset. That is past for today, so it starts with the next reset.};
+        };
+        #else {
+            #var sallyWarned {};
+            #echo {<cfb>sally_warn: <088>the warning comes @sallySpan{$sallyWarn} before the reset.};
+        };
+        _variable_export;
+    } {
+        #echo {<cfb>sally_warn: <088>the warning comes @sallySpan{@sallyWarn{}} before Sally's missions in Erah reset at midnight US Eastern.};
+        #if {"$toggles[sally_notify]" == "0"} {
+            #echo {The toggle sally_notify is off, so no NOTE comes.};
+        };
+        #echo {<ffa>sally_warn <minutes><088> changes it, 1 to 1439. The default is $sally_warn_default.};
+    };
+};
+
+#NOP ------------------------------- Kayos event --------------------------------;
+#NOP -- The game tells everyone about the event on lines that start with <- and wrap onto indented lines. The place is;
+#NOP -- often on the second line, so all of them are joined first, and .event_read makes the NOTE.;
+#NOP -- In order: the event is detected, 5 minutes to the portal, the portal is open, 5 minutes to its collapse, it is gone.;
+#var event_text {};
+#var event_place {};
+
+#action {{^<- !.*! -> ?: +(.+)$}} {
+    #if {"$toggles[event_notify]" != "0"} {
+        #var event_line {%0};
+        #var event_text {%2};
+        #class {event_more} {kill};
+        #class {event_more} {open};
+        #action {{^ {10,}(\S.*)$}} {
+            #var event_text {$event_text %%2};
+        } {2};
+        #class {event_more} {close};
+        #delay {event_read} {.event_read} {0.5};
+    };
+} {2};
+
+#NOP -- In a pattern with double braces the first match is the whole line, so the part in ( ) is the second one.;
+#NOP -- event_say is the NOTE. It starts as the game's own words, so a line not seen before is passed on as it is.;
+#alias {.event_read} {
+    #class {event_more} {kill};
+    #var event_say {$event_text};
+    #var event_min 5;
+    #regex {$event_line} {{! (\d+)m !}} {
+        #var event_min &2;
+    };
+    #regex {$event_text} {{detected in (.+?)!}} {
+        #var event_place {&2};
+        #var event_say {An event is coming in $event_place. The portal opens in 5 to 10 minutes.};
+    };
+    #regex {$event_text} {getting close to stabilizing the portal} {
+        #if {"$event_place" == ""} {
+            #var event_say {The event portal opens in $event_min minutes.};
+        } {
+            #var event_say {The event portal opens in $event_min minutes in $event_place.};
+        };
+    };
+    #regex {$event_text} {{portal has been stabilized!\s+Make your way to (.+?) and assault}} {
+        #var event_place {&2};
+        #var event_say {The event is up! The portal is open in $event_place, for about 6 hours.};
+    };
+    #regex {$event_text} {is destabilizing!} {
+        #var event_say {The event is about to end, the portal collapses in $event_min minutes. Get out in time.};
+    };
+    #regex {$event_text} {has collapsed!} {
+        #var event_place {};
+        #var event_say {The event is over, the portal is gone. The next one comes in 6 to 11 hours.};
+    };
+    .event_note {KAYOS EVENT} {$event_say} {event};
+};
+
+#class {common_event_notes} {close};

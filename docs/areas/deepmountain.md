@@ -3,7 +3,7 @@
 **Fantasy**, mob class 326 to 257M
 
 - **Creator:** Rastafan
-- **Align:** Evil - 20 (aranow, carrion crawler (black), carrion crawler (blue), carrion crawler (green), carrion crawler (red), carrion crawler (white), ...) Neutral - 1 (enormous, vicious purple worm)
+- **Align:** Evil - 21 (aranow, carrion crawler (black), carrion crawler (blue), carrion crawler (green), carrion crawler (red), carrion crawler (white), ...) Neutral - 1 (enormous, vicious purple worm)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: A crooked black wand from a titan throw-back, Right side of a talisman and Enormous Worm Tooth (enchanted) from An enormous, vicious purple worm
 - **Rooms:** 51

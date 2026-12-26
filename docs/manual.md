@@ -1197,7 +1197,24 @@ Find the lines for the channels you want, and remove the `#NOP -- ` from the fro
 #var webhook[url][general] https://discord.com/api/webhooks/long_token;
 ```
 
-Every post goes to `general`, and also to its own channel when that one is set. Save with `Ctrl+O`, Enter, then `Ctrl+X`.
+Every post goes to `general`, and also to its own channel when that one is set.
+
+| Channel | What goes there |
+|---|---|
+| `general` | Everything |
+| `tells`, `clan`, `guild`, `party`, `high_mortal` | That kind of chat |
+| `worlddrops`, `artifacts` | World drops and guild artifacts found |
+| `zodiac` | Portal and fracture hours, and a zodiac room that opens |
+| `farsight` | Eternals: a mob you can see has reset |
+| `reforger` | You gained a reforge charge |
+| `death` | A player died |
+| `eternal_levels`, `mage_levels` | Someone reached a new eternal level or mage guild level |
+| `explorer` | You moved up the explorer list |
+| `sally` | Sally's missions in Erah reset, and the warning before it |
+| `event` | The Kayos event |
+| `junk_divvy` | Bards: the junk drawer was cashed out |
+
+Save with `Ctrl+O`, Enter, then `Ctrl+X`.
 
 **4. Turn it on in the game:**
 
@@ -1307,6 +1324,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `eternal_levels` | on | Puts the game's [BOOM!] line in your chat window (and Discord general) when anyone reaches a new eternal level |
 | `eternal_tracking` | on | Eternals: checks (hp after each kill for the G2L each fight gave in the kill report. Off: no check, the fight shows 0 G2L. Turning it back on reads G2L again first, so the next kill counts from there |
 | `ewell_echo` | on | Shows EWELL IS ACTIVE when the brilliant sphere flashes. Does nothing while the combat_generic gag hides the sphere's line |
+| `event_notify` | on | A NOTE in your chat window (and Discord general) for the Kayos event: when it is detected and where, 5 minutes before the portal opens, when it is up, 5 minutes before it ends, and when it is over |
 | `explorer_rank` | on | A NOTE in your chat window (and Discord general) when your place on the explorer list goes up. Checks with a hidden explorer every 10 minutes out of combat |
 | `familiar_check` | on | Mages from guild level 8: every 10 minutes out of combat, 20 seconds after login or linkdeath, checks your familiar is with you (hidden fcome) and casts find familiar to bring it back if a teleport or linkdeath left it behind. Right after a rolm port or crystal matrix teleport it casts find familiar straight away |
 | `farmlog` | off | Auto-farming logs every round, harvest and death to logs/farming.csv (farm_learn.py and farmreport read it) |
@@ -1373,6 +1391,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `rolm_runes` | on | Rod of Lordly Might: touches the angel rune for evil mobs or the demon rune for good ones, for the bot's mobs when a bot starts and again for each mob you fight whose alignment is known (common/areas/mob_alignments.tin). Off leaves the rune alone. Does nothing without the rod wielded or an attuned rune |
 | `rolm_runes_echo` | on | Rod of Lordly Might: says what rolm_runes did, like which rune it touched for a bot or a mob, that it was already set, or that no rod is wielded |
 | `rounds` | off | Counts your combat rounds and how many each guild level took, saved to logs/ every round. See rounds |
+| `sally_notify` | on | A NOTE in your chat window (and Discord general) when Sally's missions in Erah reset at midnight US Eastern, and a warning 1 hour before it. `sally_warn <minutes>` changes the warning time |
 | `shop_fetch` | off | Mages with no familiar (under guild level 8, or away and not coming back): during a bot, the gem under 90% or a golem summon with no materials pauses the bot, walks to the guild shop, buys them, walks back and resumes. With a familiar ffetch does it instead, so only one of the two ever runs. Without a bot it says what you need. At most one trip every 10 minutes, and none in the Chaos Sewers or inside Section Z |
 | `sound_bot` | off | Plays a sound (common/sounds/bot.wav) when a bot finishes and doesn't loop |
 | `sound_chat` | off | Plays a sound (common/sounds/chat.wav) for each channel line, like party, clan and guild |
@@ -1387,6 +1406,8 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `worlddrops2` | off | Grabs world drops right away, even off the floor (not in Pinnacle, and not ones you dropped). Doesn't check your bags or pause the bot |
 | `worlddrops_notify` | on | Puts a NOTE in your chat window when you find a world drop |
 | `xp_tracking` | on | Checks xp after each kill for the XP tracker, bot stats and 3kreport. Off: no check, kills still count but xp earned shows 0. Turning it back on reads your xp again first, so xp from while it was off isn't counted |
+| `xpbar` | off | Adds a line under the hpbar with your level, a bar of how full it is and the xp left. The game sends the numbers by itself during fights, so no command is sent. Works for every guild. See xpbar2 for the rest of the line |
+| `xpbar2` | on | The end of the xpbar line: xp per hour over the last 30 minutes, how long the next level takes at that pace and what your last fight gave. Off = the line stops after the xp left. Only matters with xpbar on |
 | `zel_headband` | on | Zelligar's Castle: picks up and keeps Zelligar's Headband after he dies, with a bot or without (it binds on pickup, a second one is left there) |
 
 ### Hide spam (gags)

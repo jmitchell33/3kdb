@@ -1,0 +1,230 @@
+#class {common_xpbar} {kill};
+#class {common_xpbar} {open};
+
+#NOP -- The XP line under the hpbar (toggle xpbar, off by default, works for every guild).;
+#NOP -- toggle xpbar2 hides or shows the end of the line: xp per hour, time left and last fight.;
+#NOP -- All of it comes from mipxp (modules/mip/stats.tin), which the game sends by itself, so nothing is sent to the game for it.;
+#NOP -- The heartbeat in common/miphp.tin runs .xpbar_update, and draw_hpbar in common/draw.tin puts xpbar_line on the last row.;
+#NOP -- hpbar[extra] is how many rows the hpbar has below the guild's own lines, init_screen sets it.;
+#if {!&{hpbar[extra]}} {
+    #var hpbar[extra] 0;
+};
+
+#NOP -- The bar's background colors from the left end to the right end, one small step at a time so it looks smooth.;
+#list {xpbar_colors} {create} {<CAE>;<CAF>;<BAF>;<BBF>;<ABF>;<ACF>;<ADF>;<AEF>;<AFF>;<AFE>;<AFD>;<AFC>;<AFB>;<BFA>;<CFA>;<DFA>;<EFA>;<FFA>;<FEA>;<FDA>};
+
+#NOP -- @xpbar_num{number}: short, like 1.79T, without the space the format puts in front of some.;
+#function {xpbar_num} {
+    #var result {@thousandsFormatNumber{%1}};
+    #replace result { } {};
+};
+
+#NOP -- xpb_times and xpb_totals hold one sample a minute for the last 30 minutes, for the xp per hour.;
+#alias {.xpbar_reset} {
+    #format xpb_now {%T};
+    #list {xpb_times} {create} {$xpb_now};
+    #list {xpb_totals} {create} {$mipxp[total]};
+    #var xpb_last {$mipxp[total]};
+    #var xpb_start {$mipxp[start]};
+    #var xpb_level {$mipxp[level]};
+    #var xpb_base {$mipxp[total]};
+    #var xpb_kills {$xptrack[mobs]};
+    #var xpb_settle 0;
+    #var xpb_gain {};
+    #var xpb_party_until 0;
+    #var xpb_tick 0;
+};
+
+#var xpbar_line {<g12>XP: shows up with your first fight<088>};
+#alias {.xpbar_update} {
+    #if {"$mipxp[total]" == "" || "$mipxp[next]" == "" || "$mipxp[start]" == ""} {
+        #var xpbar_line {<g12>XP: shows up with your first fight<088>};
+        #return;
+    };
+    #NOP -- A total that went down is a death or another character, so the counting starts over.;
+    #var xpb_fresh 0;
+    #if {!&{xpb_last}} {
+        #var xpb_fresh 1;
+    } {
+        #if {$mipxp[total] < $xpb_last} {
+            #var xpb_fresh 1;
+        };
+    };
+    #if {$xpb_fresh} {
+        .xpbar_reset;
+    };
+    #format xpb_now {%T};
+    #math xpb_tick {$xpb_tick + 1};
+    #NOP -- What the last fight gave: the total after a kill minus the total after the kill before it. It stays until the next kill.;
+    #NOP -- xptrack[mobs] counts every kill (modules/xptracker/xptracker.tin). The game can send the new total a moment after;
+    #NOP -- the kill, so the amount is still updated for the next 2 looks. Kills that close together show as one.;
+    #if {$xptrack[mobs] < $xpb_kills} {
+        #var xpb_kills {$xptrack[mobs]};
+    };
+    #if {$xptrack[mobs] > $xpb_kills} {
+        #if {$xpb_settle > 0} {
+            #var xpb_base {$xpb_last};
+        };
+        #var xpb_kills {$xptrack[mobs]};
+        #var xpb_settle 3;
+    };
+    #if {$xpb_settle > 0} {
+        #math xpb_gain {$mipxp[total] - $xpb_base};
+        #math xpb_settle {$xpb_settle - 1};
+        #if {$xpb_settle == 0} {
+            #var xpb_base {$mipxp[total]};
+        };
+    };
+    #var xpb_last {$mipxp[total]};
+    #if {$mipxp[level] > $xpb_level} {
+        #math xpb_party_until {$xpb_now + 60};
+    };
+    #var xpb_level {$mipxp[level]};
+    #if {$xpb_now - $xpb_times[-1] >= 60} {
+        #list {xpb_times} {add} {$xpb_now};
+        #list {xpb_totals} {add} {$mipxp[total]};
+        #if {&xpb_times[] > 31} {
+            #list {xpb_times} {delete} {1};
+            #list {xpb_totals} {delete} {1};
+        };
+    };
+
+    #NOP -- How full the level is in hundredths of a percent. Big numbers are made smaller first, so high levels don't overflow.;
+    #math xpb_range {$mipxp[next] - $mipxp[start]};
+    #math xpb_done {$mipxp[total] - $mipxp[start]};
+    #math xpb_left {$mipxp[next] - $mipxp[total]};
+    #if {$xpb_range > 1000000000} {
+        #math xpb_range {$xpb_range / 100000};
+        #math xpb_done {$xpb_done / 100000};
+    };
+    #var xpb_full 0;
+    #if {$xpb_range > 0} {
+        #math xpb_full {$xpb_done * 10000 / $xpb_range};
+    };
+    #if {$xpb_full < 0} {
+        #var xpb_full 0;
+    };
+    #if {$xpb_full > 10000 || $xpb_left <= 0} {
+        #var xpb_full 10000;
+    };
+    #math xpb_whole {$xpb_full / 100};
+    #math xpb_cents {$xpb_full % 100};
+    #if {$xpb_cents < 10} {
+        #var xpb_cents 0$xpb_cents;
+    };
+
+    #NOP -- XP per hour needs a minute of samples first. The time to the next level comes from it, at the pace you have now.;
+    #var xpb_rate 0;
+    #math xpb_age {$xpb_now - $xpb_times[1]};
+    #if {$xpb_age >= 60} {
+        #math xpb_rate {($mipxp[total] - $xpb_totals[1]) / $xpb_age * 3600};
+    };
+    #var xpb_eta {};
+    #if {$xpb_rate > 0 && $xpb_left > 0} {
+        #math xpb_mins {$xpb_left / ($xpb_rate / 60 + 1)};
+        #math xpb_d {$xpb_mins / 1440};
+        #math xpb_h {$xpb_mins % 1440 / 60};
+        #math xpb_m {$xpb_mins % 60};
+        #if {$xpb_d >= 36500} {
+            #var xpb_eta {100+ years};
+        };
+        #elseif {$xpb_d >= 365} {
+            #math xpb_y {$xpb_d / 365};
+            #math xpb_yt {$xpb_d % 365 * 10 / 365};
+            #var xpb_eta {$xpb_y.$xpb_yt years};
+        };
+        #elseif {$xpb_d > 0} {
+            #var xpb_eta {${xpb_d}d ${xpb_h}h};
+        };
+        #else {
+            #var xpb_eta {${xpb_h}h ${xpb_m}m};
+        };
+    };
+
+    #NOP -- The bar gets the room the text leaves: 40 cells on a wide screen, 12 on a phone.;
+    #var xpb_cells 40;
+    #if {$screen[width] < 120} {
+        #var xpb_cells 24;
+    };
+    #if {$screen[width] < 90} {
+        #var xpb_cells 12;
+    };
+    .xpbar_bar;
+
+    #var xpbar_line {<fea>LV $mipxp[level] $xpb_bar};
+    #math xpb_nextlevel {$mipxp[level] + 1};
+    #if {$xpb_now < $xpb_party_until} {
+        #math xpb_blink {$xpb_tick % 2};
+        #if {$xpb_blink} {
+            #cat xpbar_line {  <fea>★ LEVEL $mipxp[level]! ★};
+        } {
+            #cat xpbar_line {  <fcf>☆ LEVEL $mipxp[level]! ☆};
+        };
+    };
+    #elseif {$xpb_left <= 0} {
+        #cat xpbar_line {  <fea>★ READY FOR $xpb_nextlevel ★};
+    };
+    #else {
+        #cat xpbar_line {  <cef>@xpbar_num{$xpb_left} <g13>to $xpb_nextlevel};
+    };
+    #NOP -- toggle xpbar2 off ends the line here. Everything is still counted, so it is all there when it is turned on again.;
+    #if {"$toggles[xpbar2]" == "0"} {
+        #cat xpbar_line {<088>};
+        #return;
+    };
+    #if {$screen[width] >= 90} {
+        #if {$xpb_rate > 0} {
+            #cat xpbar_line {  <bfc>@xpbar_num{$xpb_rate}<g13>/hr};
+        };
+    };
+    #if {"$xpb_eta" != ""} {
+        #cat xpbar_line {  <ddf>$xpb_eta<g13> left};
+    };
+    #if {"$xpb_gain" != "" && $screen[width] >= 90} {
+        #cat xpbar_line {  <g13>last fight <ffb>+@xpbar_num{$xpb_gain}};
+    };
+    #cat xpbar_line {<088>};
+};
+
+#NOP -- Draws the bar into xpb_bar, one cell at a time. The colored part is what you have of this level, and the white;
+#NOP -- edge is where you are now. The dark part is what is left, with a line at 25, 50 and 75 percent.;
+#NOP -- The percent is written in the middle of the bar, one character in each cell.;
+#alias {.xpbar_bar} {
+    #math xpb_here {$xpb_full * $xpb_cells / 10000 + 1};
+    #if {$xpb_here > $xpb_cells} {
+        #var xpb_here {$xpb_cells};
+    };
+    #math xpb_quarter {$xpb_cells / 4};
+    #var xpb_text {$xpb_whole.$xpb_cents%};
+    #format xpb_len {%L} {$xpb_text};
+    #math xpb_from {($xpb_cells - $xpb_len) / 2 + 1};
+    #math xpb_to {$xpb_from + $xpb_len - 1};
+    #var xpb_bar {};
+    #loop {1} {$xpb_cells} {xpb_i} {
+        #math xpb_c {($xpb_i - 1) * &xpbar_colors[] / $xpb_cells + 1};
+        #math xpb_mark {$xpb_i % $xpb_quarter};
+        #var xpb_bg {<G05>};
+        #var xpb_fg {<fff>};
+        #if {$xpb_i < $xpb_here || $xpb_left <= 0} {
+            #var xpb_bg {$xpbar_colors[$xpb_c]};
+            #var xpb_fg {<aaa>};
+        };
+        #var xpb_ch { };
+        #if {$xpb_i >= $xpb_from && $xpb_i <= $xpb_to} {
+            #math xpb_n {$xpb_i - $xpb_from + 1};
+            #format xpb_ch {%.${xpb_n}s} {$xpb_text};
+            #format xpb_ch {%.-1s} {$xpb_ch};
+        };
+        #elseif {$xpb_i == $xpb_here && $xpb_left > 0} {
+            #var xpb_ch {▌};
+        };
+        #elseif {$xpb_i > $xpb_here && $xpb_mark == 0 && $xpb_i < $xpb_cells} {
+            #var xpb_fg {<g14>};
+            #var xpb_ch {┊};
+        };
+        #cat xpb_bar {$xpb_bg$xpb_fg$xpb_ch};
+    };
+    #cat xpb_bar {<088>};
+};
+
+#class {common_xpbar} {close};
