@@ -11,7 +11,7 @@
 - **Getting back:** u, n, e, 3s, vortex
 - **Note:** Note titled 'A new kind of cereal (Mimic, Thu Oct 19 23:33:53 2023): Whispers have spread throughout the town about a strange box within an old grocery store, where mischievous children gather to create colorful chaos. The box is a 10 room loop. tear spot in the rabbit room (Bottom of an Empty Box) drops into the Forest of Charms, climb comes back up. The Trix rabbit takes a bowl of cereal once per reset and can be killed after that. It drops a Color-changing spoon.
 - **Mobs:** Lemon, Little Kid, A Teenager, Trix rabbit, Mikey, Messy Kid
-- **Bot mobs:** Lemon, Little Kid, Messy Kid, Teenager, Mikey (the rabbit is left alone)
+- **Bot mobs:** Lemon, Little Kid, Messy Kid, Teenager, Mikey (the rabbit is left alone), Little kid, Messy kid, teenager
 - **Bots:** houseoftrix (trades the bowl with the rabbit and eats the cereal)
 
 [All areas](../areas.md)

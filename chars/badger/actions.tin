@@ -278,11 +278,39 @@
     #var leftover_wait 0;
     #send {dispose %1};
 };
+#NOP -- Food spoils in a bag, so it stays loose, and the game never says which food it means. Picked up during a bot it goes 10 seconds later.;
+#action {^{Vanilly Crunch|Punch Crunch|Peanut Butter Crunch|Choco Crunch|Red Crunchberry}: Ok.$} {
+    #if {"$bot[active]" == "1"} {
+        #delay {leftover_%1} {.leftover_toss {%1}} {10};
+    };
+} {2};
+#NOP -- Grocery Store snacks can't go in a bag either. Each has the word that throws it away, once idata has its examine.;
+#var badger_snacks {{Blue Diamond Marshmallow}{marshmallow}{Chicken Noodle}{noodle}{glass of milk}{milk}{Can of Diet Pepsi}{pepsi}{tall glass of cherry Kool-Aid}{kool-aid}{Klondike Bar}{klondike}{chocolate easter egg}{chocolate egg}};
+#action {^{An?} {Blue Diamond Marshmallow|Chicken Noodle|glass of milk|Can of Diet Pepsi|tall glass of cherry Kool-Aid|Klondike Bar|chocolate easter egg}: Ok.$} {
+    #if {"$bot[active]" == "1"} {
+        #delay {snack_%2} {.leftover_toss {$badger_snacks[%2]}} {10};
+    };
+} {2};
 #NOP -- The Ralintaro bot lets go of its scroll when it ends. The next run finds a new one, so this one is thrown away.;
 #NOP -- A kept scroll is never thrown away by dispose, so the other scroll you carry is safe.;
 #action {^You unkeep A scroll.$} {
     #if {"$bot[alias]" == "ralintarostower"} {
         #delay {ral_scroll} {.leftover_toss {scroll}} {5};
+    };
+} {2};
+#NOP -- Every guard of the Aurora Missile Base carries a Security Card, and one is enough. The bot keeps the first, and the ones that got bagged come out again and are thrown away.;
+#NOP -- The newest item comes first, so the toss takes the one just taken out, and dispose never takes a kept one.;
+#action {^You put {Security Card|Torn Piece of Paper} in *A very very very deep pocket (%d\%).$} {
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "auroramissilebase"} {
+        #format aur_extra {%l} {%1};
+        get $aur_extra from pocket;
+        dispose $aur_extra;
+    };
+} {2};
+#NOP -- When the bot ends it lets go of its own card, and the next run gets a new one from the guards at the entrance.;
+#action {^You unkeep Security Card.$} {
+    #if {"$bot[alias]" == "auroramissilebase"} {
+        #delay {aur_card} {.leftover_toss {security card}} {5};
     };
 } {2};
 #NOP -- The gills for the Epcot fish tank can't be dropped while you wear them, and the bot takes them off after, so those lines are only hidden.;

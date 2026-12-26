@@ -12,6 +12,8 @@
 - **Bots:** `tookwich`
 - **Note:** Search things by name (search books, search shelves), a plain search finds nothing here. TREASURY: Yeddo Pondwander's books and W. Wagglerun's books each hide a tattered page. With both, chant secret in the Took House gives the Black Skeleton Key. Turn sconce in the mayor's office drops you into the tunnel to the vault door (the mayor has to be dead, and there is no way back up). Four Orc Thieves attack inside, snatch spinel takes the gem off the pedestal, and up leads to the forest (e, n, path back to town). With Janbee dead, pull latch opens the tool shed, where search tools gives Nomlo's magic shovel for the Crystals of Ao quest. Search pantry at the J. Waggleruns' gives a hobbit cake once both of them are dead, and search shelves in the pipe shop a dragontooth pipe that never runs out. Doogle in the pub can't be fought, his bouncers throw you out.
 - **More:** Peaceful Hobbit town, safe to explore even for low levels.
+- **Wayhaven library:** The books place this hidden hobbit town in the northern forests.
+- **Bot mobs:** Delbo Brookenbill, Twyla Brookenbill, Melmo Brookenbill, Yeddo Pondwander, Happilot Wishwell, Dangee Leafwind, Janbee Leafwind, Pyma Wagglerun, Jumpa Wagglerun, Synda Wagglerun, Wumda Wagglerun, Lylah Hoppinstop, Glasla Gondolot, Qulp Twiggirt, Mayor Bowbil Took, Orc Thief, Doogle Fyremik
 
 [All areas](../areas.md)
 

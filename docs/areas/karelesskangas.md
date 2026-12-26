@@ -6,6 +6,7 @@
 - **Rooms:** 5
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'Arena Ticket' - grab ticket
+- **Way in roams:** `go karelesskangas` finds the way in and takes it, `chaosfind karelesskangas` only walks you to it (Arena Ticket).
 - **Getting back:** leave and you'll be dropped off somewhere randomly in Chaos
 - **More:** House of two boxing kangaroos somewhere in Chaos.
 

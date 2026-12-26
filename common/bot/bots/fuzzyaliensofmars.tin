@@ -1,0 +1,43 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Fuzzy Aliens of Mars};
+#var check_room 0;
+
+#var bot_message_1 '----  FUZZY ALIENS OF MARS STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends on the planet right below the landing platform (29379). The way there and back takes the rickety shuttle.;
+#NOP -- The aliens take corpses that lie around, so the Grand Poobah is only added once his aliens are dead (.poobahLast). Else one of them walks off with his body and the Staff of the Grand Poobah in it.;
+#NOP -- The locked vault (29415) is left out.;
+#var {bot[path]} {n;e;s;s;s;w;n;w;n;n;n;w;s;s;w;n;s;s;e;s;se;n;s;e;e;n;n;n;enter;s;s;n;e;s;n;n;.poobahLast;.poobahGone;w;n;n;n;s;e;w;s;out;n;n;w;n;e;w;w;s;s;e;s};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A %*, %* alien} {target} {alien}}};
+#list botmobs add {{{long} {A geneticist \(despairing\)} {target} {geneticist}}};
+
+#NOP -- .poobahLast: bot step in the throne room once the aliens there are dead. Adds the Grand Poobah as a target and looks again to fight him.;
+#alias {.poobahLast} {
+    #list bot[mobs] add {{{long} {The Grand Poobah} {target} {poobah}}};
+    glance;
+};
+
+#NOP -- .poobahGone: takes the Grand Poobah off the targets again, so the next loop leaves him for last too, and walks out.;
+#alias {.poobahGone} {
+    #var poobah_at 0;
+    #loop {1} {&bot[mobs][]} {poobah_i} {
+        #if {"$bot[mobs][$poobah_i][long]" == "The Grand Poobah"} {
+            #var poobah_at {$poobah_i};
+        };
+    };
+    #if {$poobah_at > 0} {
+        #list bot[mobs] delete {$poobah_at};
+    };
+    #unvar poobah_at;
+    s;
+};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

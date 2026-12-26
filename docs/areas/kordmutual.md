@@ -10,7 +10,7 @@
 - **Getting there:** enter, u, 3e, d, e, path, 12e, 3n, road, s, 4e, s
 - **Getting back:** n, 4w, 2n, 12w, 3s, path, w, u, 3w, d, out. From Science: Garage entrance - enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 4e, n. Return to Science: s, 4w, 6n, 12w, 3s, path, w, u, 3w, d, out
 - **Note:** Kord Mutual is the parking garage off Limestone Street in Atlanta (go kordmutual), five levels of cars that hunt you, their drivers, politicians and five-year-old delinquents. The front door on Elm Street only leads through a lobby into ICU. A steel door north on sub-level 5 has a card slot, the card hasn't turned up yet.
-- **Bot mobs:** the cars, their drivers, A typical commuter, A vile scum of a politician, A five-year-old delinquent, gang members
+- **Bot mobs:** the cars, their drivers, A typical commuter, A vile scum of a politician, A five-year-old delinquent, gang members, Porsche 944 turbo, driven by a psychotic maniac, Mitsubishi Nightliner driven by a couple of five-year-olds, Ares Roadster, trying to kill you, A 1973 Plymouth Duster, back from the dead, Giant Mack Truck, An Aztech Uno, Toyota-Chrysler Jackrabbit 2050, driven by your Dean of Students, A Volkswagon Emperor, A BMW Poleis, A typical male driver, A typical female driver, A typical fat driver, A typical teenage driver, A Rich Bastard Driver, Truck driver
 - **Bots:** `kordmutual`
 - **More:** Kord Mutual Insurance: Company building that is hard to get into. The parking garage can be explored. Watch out for the drivers.
 

@@ -35,6 +35,9 @@
 #NOP -- Balangool gear made in Section Z. The orange aura set is the list's scaler 150 set.;
 .id_same {Balangool Boots (Bright Orange Aura)} {balangoolboots150};
 
+#NOP -- The word after the name is the scaler level, the list has the item without one.;
+.id_same {String of Love and Happiness (beaming)} {stringofloveandhappiness};
+
 #NOP -- .id_lower <text>: leaves the text in lower case in idLow.;
 #alias {.id_lower} {
     #format {idLow} {%l} {%1};
@@ -714,6 +717,97 @@
     .id_foot;
 } {2};
 
+#NOP -- .id_get_any <key>: like .id_get, and an item that only has a card (common/eq/item_data_game.tin) gets its name and area from it.;
+#alias {.id_get_any} {
+    #if {&{idInfo_%1}} {
+        .id_get {%1};
+        #return;
+    };
+    #var idCur {{name}{}{type}{}{slot}{}{area}{}{akey}{}{mob}{}{note}{}{stats}{}{about}{}{total}{}};
+    #if {&{idGame_%1}} {
+        #var idG ${idGame_%1};
+        #var idCur[name] {$idG[name]};
+        #if {"$idG[damage]" != ""} {
+            #var idCur[type] {weapon};
+        };
+        #elseif {"$idG[res]" != ""} {
+            #var idCur[type] {armour};
+        };
+    };
+    #if {&{idSeen_%1}} {
+        #var idS ${idSeen_%1};
+        #if {"$idCur[name]" == ""} {
+            #var idCur[name] {$idS[name]};
+        };
+        #regex {$idS[from][1]} {{^(.+?) in (.+?)(?: \(room.*|, bot.*)?$}} {
+            #var idCur[mob] {&2};
+            #var idCur[area] {&3};
+        };
+    };
+} {2};
+
+#NOP -- .id_filter <key>: idOk goes to 0 when the item in idCur doesn't pass the filters in idF:;
+#NOP -- card 1 with a card, 0 without one, unknown what has to be missing, thief 1 and realm. idMiss lists what is missing.;
+#alias {.id_filter} {
+    #var idHasCard 0;
+    .ix_key {$idCur[name]};
+    #if {&{idGame_%1} || &{idGame_$ixKey}} {
+        #var idHasCard 1;
+    };
+    #if {"$idF[card]" != "" && "$idF[card]" != "$idHasCard"} {
+        #var idOk 0;
+        #return;
+    };
+    #if {"$idF[unknown]" != ""} {
+        #var idMiss {};
+        #if {"$idCur[area]$idSrcArea" == "" && !&{idSeen_%1} && !&{idSeen_$ixKey}} {
+            #var idMiss {$idMiss, area};
+        };
+        #if {"$idCur[mob]$idSrcMob" == "" && !&{idSeen_%1} && !&{idSeen_$ixKey}} {
+            #var idMiss {$idMiss, mob};
+        };
+        #if {"$idCur[type]" == "{weapon|armour}" && "$idCur[total]" == "" && !$idHasCard} {
+            #var idMiss {$idMiss, stats};
+        };
+        #replace {idMiss} {{^, }} {};
+        #if {"$idMiss" == ""} {
+            #var idOk 0;
+            #return;
+        };
+        #if {"$idF[unknown]" != "any" && ", $idMiss," != "%*, $idF[unknown],%*"} {
+            #var idOk 0;
+            #return;
+        };
+    };
+    #if {"$idF[thief]$idF[realm]" == ""} {
+        #return;
+    };
+    #var idAreaKey {$idCur[akey]};
+    #if {"$idAreaKey" == "" || !&{adInfo_$idAreaKey}} {
+        #var idAreaKey {$idSrcKey};
+    };
+    #if {"$idAreaKey" == "" && "$idCur[area]" != ""} {
+        .ad_map_key {$idCur[area]};
+        #var idAreaKey {$adKey};
+    };
+    #if {"$idAreaKey" == "" || !&{adInfo_$idAreaKey}} {
+        #var idOk 0;
+        #return;
+    };
+    .ad_thief {$idAreaKey};
+    #if {"$idF[thief]" == "1" && "$adThief" == ""} {
+        #var idOk 0;
+        #return;
+    };
+    #if {"$idF[realm]" != ""} {
+        .ad_get {$idAreaKey};
+        .id_lower {$adCur[realm]};
+        #if {"$idLow" != "%*$idF[realm]%*"} {
+            #var idOk 0;
+        };
+    };
+} {2};
+
 #NOP -- .id_search <words>: fills idHits with the keys that fit and shows them.;
 #alias {.id_search} {
     #var idAllMode 0;
@@ -728,7 +822,39 @@
     #replace {idAsk} { } {;};
     #list idAskList create {$idAsk};
     #var idTypePick {};
+    #var idF {{card}{}{unknown}{}{thief}{}{realm}{}};
+    #var idKind {};
     #foreach {$idAskList[%*]} {idW} {
+        #NOP -- The filter words, the rest are kinds, slots and words to look for.;
+        #var idIsFilter 1;
+        #if {"$idW" == "{card|cards}"} {
+            #var idF[card] {1};
+        };
+        #elseif {"$idW" == "{nocard|nocards}"} {
+            #var idF[card] {0};
+        };
+        #elseif {"$idW" == "unknown"} {
+            #var idF[unknown] {any};
+        };
+        #elseif {"$idW" == "{thief|thieves}"} {
+            #var idF[thief] {1};
+        };
+        #elseif {"$idKind" == "" && "$idW" == "{food|drink|alcohol|foods|drinks}"} {
+            #var idKind {$idW};
+            #replace {idKind} {{s$}} {};
+        };
+        #elseif {"$idW" == "{chaos|fantasy|science|pinnacle|newbieland}"} {
+            #var idF[realm] {$idW};
+        };
+        #elseif {"$idF[unknown]" == "any" && "$idW" == "{area|mob|stats}"} {
+            #var idF[unknown] {$idW};
+        };
+        #else {
+            #var idIsFilter 0;
+        };
+        #if {$idIsFilter} {
+            #continue;
+        };
         #NOP -- A kind word keeps one kind of item, a slot word one slot. Plurals work too (swords, bags).;
         #var idSingle {$idW};
         #regex {$idW} {{^(.+[^s])s$}} {
@@ -752,6 +878,10 @@
     };
     #list idWantList create {$idWant};
     #foreach {$idSlots} {idS} {
+        #NOP -- Food, drink and alcohol have a list of their own, gone through below.;
+        #if {"$idKind" != ""} {
+            #break;
+        };
         #NOP -- sword and axe take the two handed ones too (2hsword, 2haxe).;
         #if {"$idSlotPick" != "" && "$idS" != "$idSlotPick" && "$idS" != "2h$idSlotPick"} {
             #continue;
@@ -769,14 +899,53 @@
                     #regex {$idLow} {$idW} {#nop} {#var idOk 0};
                 };
             };
+            #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]" != ""} {
+                .id_filter {$idK};
+            };
             #if {$idOk} {
                 #list idHits add {$idK};
             };
         };
     };
+    #NOP -- Items with a card that aren't on the list are looked through too (idCards_<first letter> in common/eq/item_data_game.tin),;
+    #NOP -- unless a slot was asked for, since a card doesn't tell the slot.;
+    #if {"$idKind" != "" || ("$idSlotPick" == "" && "$idF[card]" != "0")} {
+        #var idScan {$idCardLetters};
+        #var idScanName {idCards};
+        #if {"$idKind" != ""} {
+            #var idScan {$idKind};
+            #var idScanName {idKind};
+        };
+        #foreach {$idScan} {idS} {
+            #foreach {${${idScanName}_$idS}} {idK} {
+                .id_get_any {$idK};
+                #if {"$idTypePick" != "" && "$idCur[type]" != "$idTypePick"} {
+                    #continue;
+                };
+                .id_source {$idK};
+                .id_lower {$idCur[name] $idCur[area] $idCur[mob] $idSrcArea $idSrcMob};
+                #var idOk 1;
+                #foreach {$idWantList[%*]} {idW} {
+                    #if {"$idW" != ""} {
+                        #regex {$idLow} {$idW} {#nop} {#var idOk 0};
+                    };
+                };
+                #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]" != ""} {
+                    .id_filter {$idK};
+                };
+                #if {$idOk} {
+                    #list idHits add {$idK};
+                };
+            };
+        };
+    };
     #NOP -- The list itself never holds more than the keys, and a long list is cut off to keep the screen readable.;
     #if {&idHits[] == 1} {
-        .id_show {$idHits[1]};
+        #if {&{idInfo_$idHits[1]}} {
+            .id_show {$idHits[1]};
+        } {
+            .id_card {$idHits[1]} {};
+        };
         #return;
     };
     #NOP -- An item learned in game but not on the list still has a card.;
@@ -805,7 +974,11 @@
     #if {"$idTypePick" == "bag"} {
         #var idPowHead {Daggers};
     };
-    #format {idOut} {  <ccf>%-4s %-44s %-11s %+7s  %s<088>} {No.} {Item} {Slot} {$idPowHead} {Area};
+    #var idLastHead {Area};
+    #if {"$idF[unknown]" != ""} {
+        #var idLastHead {Unknown};
+    };
+    #format {idOut} {  <ccf>%-4s %-44s %-11s %+7s  %s<088>} {No.} {Item} {Slot} {$idPowHead} {$idLastHead};
     #echo {%s} {$idOut};
     .id_rule_wide;
     #var idShown 0;
@@ -813,11 +986,21 @@
     #loop {1} {&idHits[]} {idI} {
         #math idShown {$idShown + 1};
         #var idK {$idHits[$idI]};
-        .id_get {$idK};
+        .id_get_any {$idK};
         .id_power;
+        #if {"$idKind" != ""} {
+            #format {idCur[slot]} {%n} {$idKind};
+        };
         #if {"$idCur[area]" == ""} {
             .id_source {$idK};
             #var idCur[area] {$idSrcArea};
+        };
+        #NOP -- With unknown the last column says what is missing instead of the area.;
+        #if {"$idF[unknown]" != ""} {
+            .id_source {$idK};
+            #var idOk 1;
+            .id_filter {$idK};
+            #var idCur[area] {no $idMiss};
         };
         .ad_fit {$idCur[name]} {44};
         #var idNameFit {$adFit};
@@ -980,6 +1163,13 @@
     .id_help_row {idata random <kind>} {one kind, and words work too (idata random swords, idata random ring +2)};
     .id_help_row {idata keys} {every key and passcard, what it opens and where it comes from};
     .id_help_row {idata keys <words>} {the keys of one area or mob (idata keys serinth, idata keys steel)};
+    .id_help_row {idata cards} {items with a card, what examine said in game. Slots and words work too};
+    .id_help_row {idata nocards} {items nobody has examined yet (idata nocards swords)};
+    .id_help_row {idata unknown} {items with no area, mob or stats yet, or one of them (idata unknown area)};
+    .id_help_row {idata <realm>} {items from one realm (idata fantasy rings, idata chaos nocards)};
+    .id_help_row {idata food} {what can be eaten. idata drink and idata alcohol too, words and realms work with them};
+    .id_help_row {idata thief} {items from areas with a mob that steals};
+    .id_help_row {short words} {three letters of a kind, slot or filter are enough (idata foo, idata hel, idata fan swo)};
     .id_help_row {idata <number>} {the card for that row of the last list};
     .id_rule_wide;
     #var idSlotText {$idSlots};
@@ -991,6 +1181,16 @@
 } {2};
 
 #alias {idata} {
+    #NOP -- Three letters of a keyword are enough. Stat words stay as they are, since idata ring cha looks for charisma.;
+    #if {"%0" == "" || " %0 " == "%i%* cha %*"} {
+        .idata_run %0;
+        #return;
+    };
+    .kw_line {food;drink;alcohol;random;cards;nocards;unknown;thief;chaos;fantasy;science;pinnacle;newbieland;weapon;armour;armor;bag;light;$idSlots} {keys;kills} {%0};
+    .idata_run $kwOut;
+};
+
+#alias {.idata_run} {
     #if {"%0" == "help"} {
         .id_help;
         #return;

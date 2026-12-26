@@ -56,6 +56,10 @@
     #if {"$mob_align_k" == "" || "$mob_align_mob" == ""} {
         #return;
     };
+    #NOP -- A line cut short can leave only the article of the name, which is no mob;
+    #if {"$mob_align_mob" == "{a|an|the}"} {
+        #return;
+    };
     #if {&{mobAlign_$mob_align_k}} {
         #var mob_align_t {${mobAlign_$mob_align_k}};
     } {
@@ -198,7 +202,8 @@
     #var alscan_side {%1};
     #var alscan_line {};
     #class {align_scan_read} {open};
-    #action {^%*$} {.align_line {%%1}} {1};
+    #NOP -- Just under priority 1, so chat and the other hidden lines of the client are read first and none is lost.;
+    #action {^%*$} {.align_line {%%1}} {1.001};
     #class {align_scan_read} {close};
     #delay {align_scan_stop} {#class {align_scan_read} {kill}} {2};
 } {1};
@@ -232,6 +237,16 @@
 #alias {.align_mark} {
     #regex {%1} {{\[|corpse}} {
         #var alscan_hit {};
+    };
+    #if {"$alscan_hit" == ""} {
+        #return;
+    };
+    #NOP -- Something is what the game calls anyone you can't see, so it is told once per answer and never learned.;
+    #regex {%1} {{^Something$}} {
+        #var alscan_hit {};
+        #if {"%2" != "radiates"} {
+            #showme {  <faa>Something you can't see is in the room.<088>};
+        };
     };
     #if {"$alscan_hit" == ""} {
         #return;

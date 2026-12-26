@@ -3,6 +3,7 @@
 **Fantasy**, mob class 35 to 152M
 
 - **Creator:** Revelation
+- **Align:** Good - 1 (guyahi, the banshee queen) Neutral - 3 (elven guardian (undead), loyal hound, yihan, the elven shade)
 - **Reset:** Both (Natural and Time) - First levels of area are natural resets, last level is time.
 - **Hit around:** No
 - **Timer:** 3 hours

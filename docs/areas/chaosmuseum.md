@@ -11,7 +11,7 @@
 - **Getting back:** e, 2s, 3w, vortex
 - **Note:** The wheel of death in the back room lands you in one of four rooms at random. Some spins hand out money or take a bite of your soul and leave you there. It only has so many spins until the area resets
 - **Wheel of death:** spin wheel in the back room throws you into Fear, Death, The Black Lodge or the Grey Walled Prison Cell at random, reality comes back. Some spins give money or take a bite of your soul instead, and after a few spins the wheel is spent until the area resets.
-- **Bot mobs:** Lesser Fear, Minor Death, A lost, scared, insane, and hungry adventurer
+- **Bot mobs:** Lesser Fear, Minor Death, A lost, scared, insane, and hungry adventurer, A being of pure Fear, An agent of death
 - **Bots:** `museum`
 - **More:** The obvious monsters are 6-15k. Has hidden rooms, secrets and more dangerous monsters. The Wheel of Death does not kill on every spin. Difficulty among Chaos areas: fairly easy.
 

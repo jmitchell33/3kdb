@@ -10,6 +10,7 @@
 - **Getting back:** portal, e, s, 2w, n, w, portal, e, s, sw, s, leave, 2n, 14w, portal
 - **Note:** This area is inside the Fire Giant Lair.
 - **More:** Deep below the caverns of the Fire Giants, past the guardians of the molten layer. Made of flame and lava.
+- **Bots:** `fire-giants`
 
 [All areas](../areas.md)
 

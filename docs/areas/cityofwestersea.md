@@ -3,7 +3,7 @@
 **Fantasy**, mob class 34 to 29.4M
 
 - **Creator:** Ink
-- **Align:** Evil - 3 (gigantic gelatinous cube, massive ochre jelly, small gelatinous cube)
+- **Align:** Evil - 3 (gigantic gelatinous cube, massive ochre jelly, small gelatinous cube) Neutral - 1 (massive anyphaenid sac spider)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins, XP and reputation from missions. Notable items: a sticky cocoon (armour), arachnid husk (shield).
 - **Reputation:** YES — The City of Westersea. Required to progress the main line.

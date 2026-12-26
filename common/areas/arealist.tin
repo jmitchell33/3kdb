@@ -98,12 +98,29 @@
         #var {alDd_$alNorm} {1};
     };
     #unvar al_qi;
+    #NOP -- Areas whose way in moves around, and areas with a mob that steals;
+    #foreach {*chaos_roam[];*roam_other[]} {al_n} {
+        #replace {al_n} {{^[Tt]he }} {};
+        .al_norm {$al_n};
+        #var {alRoam_$alNorm} {1};
+    };
+    #foreach {$adRealms} {al_r} {
+        #foreach {${adKeys_$al_r}} {al_k} {
+            .ad_thief {$al_k};
+            #if {"$adThief" != ""} {
+                #var al_n {$adCur[name]};
+                #replace {al_n} {{^[Tt]he }} {};
+                .al_norm {$al_n};
+                #var {alThief_$alNorm} {1};
+            };
+        };
+    };
     #var al[built] 1;
 } {2};
 
 #NOP -- The filters arealist takes: a realm, or a column with yes (bot) or without (nobot).;
 #NOP -- The start of a filter's name is enough (ch for chaos, qd for qdata), as long as no other filter starts the same way.;
-#var al_filters {chaos;fantasy;science;pinnacle;newbieland;go;nogo;bot;nobot;adata;noadata;dirs;nodirs;qdata;noqdata;ddata;noddata};
+#var al_filters {chaos;fantasy;science;pinnacle;newbieland;go;nogo;bot;nobot;adata;noadata;dirs;nodirs;qdata;noqdata;ddata;noddata;roaming;thief};
 
 #NOP -- .al_filter <word>: leaves the filter it stands for in alPick, empty when it is no filter;
 #alias {.al_filter} {
@@ -186,7 +203,7 @@
             };
         };
     };
-    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-18s<088> <acf>%-4s<088> <fca>%-8s<088> <cfa>%-5s<088> <fac>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata} {qdata} {ddata};
+    #format {al_head} {<fff>%+3s  %-30s %-8s <aca>%-20s<088> <acf>%-4s<088> <fca>%-8s<088> <cfa>%-5s<088> <fac>%s<088>} {No.} {Area} {Realm} {Speedrun} {Bot} {adata} {qdata} {ddata};
     #var al[list] 0;
     #if {"$al[filters]" == "" && "%0" != ""} {
         #send {arealist %0};
@@ -215,6 +232,11 @@
 #alias {.al_match} {
     #var al_ok 1;
     #format {al_rl} {%l} {%1};
+    #NOP -- Names are compared without The in front, some lists have it and some don't;
+    #var al_rn {$al_rowname};
+    #replace {al_rn} {{^[Tt]he }} {};
+    .al_norm {$al_rn};
+    #var al_rn {$alNorm};
     #foreach {$al[filters]} {al_f} {
         #switch {"$al_f"} {
             #case {"go"} {#if {"$al_go" == "-"} {#var al_ok 0}};
@@ -229,6 +251,8 @@
             #case {"noqdata"} {#if {"$al_qd" == "yes"} {#var al_ok 0}};
             #case {"ddata"} {#if {"$al_dd" != "yes"} {#var al_ok 0}};
             #case {"noddata"} {#if {"$al_dd" == "yes"} {#var al_ok 0}};
+            #case {"roaming"} {#if {!&{alRoam_$al_rn}} {#var al_ok 0}};
+            #case {"thief"} {#if {!&{alThief_$al_rn}} {#var al_ok 0}};
             #default {#if {"$al_rl" != "%*$al_f%*"} {#var al_ok 0}};
         };
     };
@@ -443,7 +467,7 @@
     #if {"$al_data" == "yes"} {#math al[dirs] {$al[dirs] + 1}};
     #if {"$al_qd" == "yes"} {#math al[qd] {$al[qd] + 1}};
     #if {"$al_dd" == "yes"} {#math al[dd] {$al[dd] + 1}};
-    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-18.18s<088> <acf>%-4.4s<088> <fca>%-8.8s<088> <cfa>%-5.5s<088> <fac>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data} {$al_qd} {$al_dd};
+    #format {al_row} {%+3s. <fff>%-30.30s<088> %-8.8s <aca>%-20.20s<088> <acf>%-4.4s<088> <fca>%-8.8s<088> <cfa>%-5.5s<088> <fac>%s<088>} {%2} {%4} {$al_rcol} {$al_go} {$al_bot} {$al_data} {$al_qd} {$al_dd};
     #echo {$al_row};
 } {4};
 
@@ -514,6 +538,7 @@
     };
     #echo {<fff>Realms:  <ccf>chaos  fantasy  science  pinnacle  newbieland<088>};
     #echo {<fff>Columns: <ccf>go  bot  adata  dirs  qdata  ddata<fff>, or <ccf>no<fff> in front for the ones without (<ccf>nobot<fff>, <ccf>noadata<fff>)<088>};
+    #echo {<fff>Also:    <ccf>roaming<fff> (the way in moves around)  <ccf>thief<fff> (a mob there steals)<088>};
     #echo {<ccc>A few letters are enough (<dfc>ch<ccc>, <dfc>sci<ccc>, <dfc>qd<ccc>). Mix them and add words from an area's name:<088>};
     #echo {<ccc><dfc>arealist ch nobot<ccc>, <dfc>arealist fan qdata<ccc>, <dfc>arealist sci castle<ccc>. One word alone, <dfc>arealist jazz<ccc>, shows that area<088>};
 } {2};

@@ -1,0 +1,171 @@
+#class {roam_find} {kill};
+#class {roam_find} {open};
+
+#NOP -- Ways in that roam outside Chaos: Geloe's Cottage on the roads of Fantasy and the Dusty Old Dunebuggy;
+#NOP -- on the Science wastelands. Chaos has its own search in common/areas/chaos_tv.tin.;
+#NOP -- .roam_enter <key> walks the tour in roam_info from its home room, one room at a time, until the thing shows;
+#NOP -- and then goes in. If it leaves first, the walk goes on. After 3 rounds it stops and says so.;
+#NOP -- .roam_out <key> leaves, finds the room you landed in and walks back to the home room.;
+#NOP -- The rides in common/map/rides.tin (geloe, dunebuggy and their _out ones) run both.;
+#NOP -- roamstop ends a search.;
+
+#NOP -- look is what shows in the room, do goes in, back leaves, inside is the map room you land in,;
+#NOP -- home is where the tour starts and ends and steps is the tour.;
+#var {roam_info} {
+    {geloe}{{name}{Geloe's Cottage}{look}{cottage on stilts}{do}{climb ladder}{back}{out}{inside}{36328}{home}{1535}{steps}{w;n;n;s;s;e;e;e;e;w;w;w;w;n;n;n;n;n;n;n;n;n;e;e;e;e;e;e;e;e;e;n;n;n;n;n;n;w;w;w;w;w;w;w;w;w;w;w;w;w;n;n;s;s;e;e;e;e;e;e;e;e;e;e;e;e;e;s;s;s;s;s;s;w;w;w;w;s;s;s;s;s;s;s;s;n;n;n;n;n;n;n;n;w;w;w;w;w;s;s;s;s;s;s;s;s;s;e}}
+    {dunebuggy}{{name}{the Dunebuggy}{look}{Dusty Old Dunebuggy}{do}{enter dunebuggy}{back}{out}{inside}{}{home}{14486}{steps}{s;w;w;s;w;s;w;n;n;w;s;n;w;n;e;e;e;s;n;e;e;n;w;w;w;w;w;s;w;e;e;n;n;e;n;e;s;e;s;e;e;e;s;e;n;s;s;s;s;s;w;w;w;s;w;e;e;n;n;n;n;n}}
+};
+
+#NOP -- roam_other: the areas outside Chaos whose way in roams, laid out like chaos_roam (common/areas/chaos_tv.tin) with their realm;
+#var {roam_other} {
+    {Geloe's Cottage}{{realm}{Fantasy}{show}{A strange cottage on stilts}{do}{climb ladder}{go}{geloescottage}}
+};
+
+#NOP -- @roam_realm{<area name>}: the realm of an area whose way in roams, empty for any other area;
+#function {roam_realm} {
+    #var result {};
+    #if {&{chaos_roam[%0]}} {
+        #var result {Chaos};
+    };
+    #elseif {&{roam_other[%0]}} {
+        #var result {$roam_other[%0][realm]};
+    };
+};
+
+#var {roam_now} {{state}{idle}};
+
+#alias {.roam_echo} {
+    #echo {<ceb>Roaming search:<088> %1};
+};
+
+#alias {.roam_enter} {
+    #var roam_now {{state}{search}{key}{%1}{step}{0}{laps}{0}{ticks}{0}{moving}{0}{room}{}};
+    #list roam_steps create {$roam_info[%1][steps]};
+    .roam_echo {looking for $roam_info[%1][name].};
+    #var room[updated] 0;
+    #send {glance};
+    #var roam_now[moving] 1;
+    #delay {roam_tick} {.roam_tick} {0.3};
+};
+
+#alias {.roam_end} {
+    #var roam_now[state] {idle};
+    #undelay {roam_tick};
+    #undelay {roam_try};
+    #map get roomvnum roam_v;
+    .ride_unboard;
+    #map goto $roam_v;
+};
+
+#alias {roamstop} {
+    #if {"$roam_now[state]" == "idle"} {
+        .roam_echo {no search is running.};
+        #return;
+    };
+    .roam_end;
+    .roam_echo {search stopped.};
+};
+
+#NOP -- @roam_here{}: 1 when the thing being looked for is in the room;
+#function {roam_here} {
+    #local rh_it {};
+    #var result 0;
+    #foreach {$room[items][%*]} {rh_it} {
+        #regexp {$rh_it} {$roam_info[$roam_now[key]][look]} {
+            #var result 1;
+        };
+    };
+};
+
+#NOP -- Each step waits for its room (room[updated] is set at the prompt) or 3 seconds.;
+#alias {.roam_tick} {
+    #if {"$roam_now[state]" != "search"} {
+        #return;
+    };
+    #if {$roam_now[moving]} {
+        #math roam_now[ticks] {$roam_now[ticks] + 1};
+        #if {!$room[updated] && $roam_now[ticks] < 30} {
+            #delay {roam_tick} {.roam_tick} {0.1};
+            #return;
+        };
+        #var roam_now[moving] 0;
+        #NOP -- The exit that starts the ride moves the map inside right after it, so the walk begins by putting it back at the home room.;
+        #if {$roam_now[step] == 0 && $roam_now[laps] == 0} {
+            #map goto $roam_info[$roam_now[key]][home];
+        };
+    };
+    #if {@roam_here{}} {
+        #map get roomvnum roam_v;
+        #var roam_now[room] {$roam_v};
+        #var roam_now[state] {enter};
+        #send {$roam_info[$roam_now[key]][do]};
+        #delay {roam_try} {.roam_lost} {4};
+        #return;
+    };
+    #math roam_now[step] {$roam_now[step] + 1};
+    #if {$roam_now[step] > &roam_steps[]} {
+        #var roam_now[step] 1;
+        #math roam_now[laps] {$roam_now[laps] + 1};
+        #if {$roam_now[laps] >= 3} {
+            .roam_echo {<faa>three rounds and no sign of it, search stopped.<088>};
+            .roam_end;
+            #return;
+        };
+    };
+    #var roam_now[ticks] 0;
+    #var room[updated] 0;
+    #var roam_now[moving] 1;
+    #NOP -- Sent as typed, not with #send, so the mapper follows the move.;
+    $roam_steps[$roam_now[step]];
+    #delay {roam_tick} {.roam_tick} {0.1};
+};
+
+#NOP -- A map no longer in that room means you got in and the ride moved the map, so the search is over.;
+#alias {.roam_lost} {
+    #if {"$roam_now[state]" != "enter"} {
+        #return;
+    };
+    #map get roomvnum roam_v;
+    #if {"$roam_v" != "$roam_now[room]"} {
+        #var roam_now[state] {idle};
+        #return;
+    };
+    .roam_echo {it moved on, looking again.};
+    #var room[items] {};
+    #var roam_now[state] {search};
+    #var roam_now[moving] 0;
+    #delay {roam_tick} {.roam_tick} {0.3};
+};
+
+#alias {.roam_out} {
+    #var roam_now {{state}{out}{key}{%1}{ticks}{0}};
+    #NOP -- The exit already moved the map to the home room, and a lookalike road would be taken for it. So the map waits inside.;
+    #if {"$roam_info[%1][inside]" != ""} {
+        #map goto $roam_info[%1][inside];
+    };
+    #send {$roam_info[%1][back]};
+    #delay {roam_tick} {
+        findhere-auto;
+        #delay {roam_tick} {.roam_out_wait} {1};
+    } {1.5};
+};
+
+#alias {.roam_out_wait} {
+    #if {"$roam_now[state]" != "out"} {
+        #return;
+    };
+    #math roam_now[ticks] {$roam_now[ticks] + 1};
+    #if {("$finding_here" == "on" || "$findauto" == "on") && $roam_now[ticks] < 60} {
+        #delay {roam_tick} {.roam_out_wait} {1};
+        #return;
+    };
+    #var roam_now[state] {idle};
+    #if {"$finding_here" == "on" || &findroom[$find_count][] != 1} {
+        .roam_echo {<faa>could not tell where you landed. Run findhere-auto, then go on from there.<088>};
+        #return;
+    };
+    #map run $roam_info[$roam_now[key]][home];
+    #showme {Back from $roam_info[$roam_now[key]][name].};
+};
+
+#class {roam_find} {close};

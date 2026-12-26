@@ -12,6 +12,7 @@
 - **Bot mobs:** A Slinky Ferret, A Swamp Fiend, A Swamp Scum, A Swamp Shadow, Swamp Master, Dream Demon, A Rat, A Dog, AA Cat, Aquiline Eagle, AA Crow
 - **Bots:** `dreamville`
 - **More:** Very hard area with many rooms and good xp. Mobs are randomly aggressive, hunt and can hit for over 250. Swamp gas does about 25 hp damage every few seconds the whole time you are in the area. Bring a tank. Many of the areas ranked this high are deadly even to the most skilled players.
+- **Wayhaven library:** The books place the town in the swamps south of Wayhaven.
 
 [All areas](../areas.md)
 

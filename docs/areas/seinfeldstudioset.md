@@ -10,7 +10,7 @@
 - **Getting back:** leave, s, 2w, 2n, 3w, vortex
 - **Rewards:** about 7.5k coins, Crab Bisque, bottle of Lithium, Kramer's Kool Jacket, Newman's Mailbag, Yankees Cap, Baseball Bat, High-Jumps sneakers, Marble Rye
 - **Note:** The Soup Nazi attacks when you order wrong. Lenny the shopkeeper runs the souvenir shop. The seinfeldstudioset bot walks all 36 rooms from the reception.
-- **Bot mobs:** A New York Yankee fan, An Old lady, Babu Bot, Crazy Joe Davola, Elaine Benes, Enzio, Estelle Costanza, Fat naked man, Frank Costanza, George Costanza, George Steinbrenner, Gino, Helen Seinfeld, Jerry Seinfeld, Jimmy the Jock, Kramer, Lenny the shopkeeper, Morty Seinfeld, Mr. Pitt, Newman, Poppy, The Soup Nazi, The Studio Audience, Uncle Leo
+- **Bot mobs:** A New York Yankee fan, An Old lady, Babu Bot, Crazy Joe Davola, Elaine Benes, Enzio, Estelle Costanza, Fat naked man, Frank Costanza, George Costanza, George Steinbrenner, Gino, Helen Seinfeld, Jerry Seinfeld, Jimmy the Jock, Kramer, Lenny the shopkeeper, Morty Seinfeld, Mr. Pitt, Newman, Poppy, The Soup Nazi, The Studio Audience, Uncle Leo, Kramer is leveling his apartment, A New York Yankee fan (gloating)
 - **Bots:** seinfeldstudioset
 - **More:** Difficulty among Chaos areas: medium. NBC studio set of the Seinfeld show. The main characters and most of their friends and relatives are around 6k. The big exceptions are Crazy Joe Davola, the Soup Nazi and the shopkeeper Lenny. Also seen there: Jerry, Elaine, George, Kramer.
 

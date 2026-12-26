@@ -420,12 +420,14 @@
     #var bid_target {$bid_todo[$bid[i]][$bid[try]]};
     #var bid[answer] {};
     #var bid[unid] {};
+    #var bid[idname] {};
     #class {bident_cast} {kill};
     #class {bident_cast} {open};
     #NOP -- only the new name is known now. The old one (malachite ring) is shared by rings and potions that;
     #NOP -- identify as something else, and the liquid colour is cleaned off it;
     #action {^You identify the %* as %*.$} {
         #var {bid_known[@bid_clean{%%2}]} {1};
+        #var bid[idname] {@bid_clean{%%2}};
         #var bid[unid] {%%1};
         #var bid[answer] ok;
         #delay {bid_wait} {.bid_answer} {0.3};
@@ -462,8 +464,12 @@
     #if {"$bid[answer]" == "ok"} {
         #math bid[done] {$bid[done] + 1};
         #NOP -- An item not examined before is examined for idata (item_examine.tin), then the next one.;
-        #if {"$ix_on" != "0" && !@ix_done{$bid_todo[$bid[i]][name]}} {
-            #var ix_src {$bid_todo[$bid[i]][name]};
+        #NOP -- Wands and rings of many kinds share one look, so the name identify gave decides if it was examined.;
+        #if {"$bid[idname]" == ""} {
+            #var bid[idname] {$bid_todo[$bid[i]][name]};
+        };
+        #if {"$ix_on" != "0" && !@ix_done{$bid[idname]}} {
+            #var ix_src {$bid[idname]};
             #NOP -- The name it had before identify, so idata shows the item had to be identified.;
             #var ix_unid {$bid[unid]};
             .ix_examine {$bid_target} {.bid_ident_next};
@@ -637,9 +643,13 @@
 #alias {.bid_check_inv} {
     #var bid[potions] 0;
     #var bid[smuggled] 0;
+    #var bid[newbags] 0;
     #foreach {*bid_inv[]} {bid_i} {
         #if {!$bid_inv[$bid_i][kept]} {
             #var bid_n {$bid_inv[$bid_i][name]};
+            #regex {$bid_n} {{(?i)chaos mall shopping bag|bag of honey nut clusters}} {
+                #math bid[newbags] {$bid[newbags] + $bid_inv[$bid_i][qty]};
+            };
             #regex {$bid_n} {{(?i)potion of experience}} {
                 #math bid[potions] {$bid[potions] + $bid_inv[$bid_i][qty]};
             };
@@ -656,17 +666,22 @@
         keep all potion of experience;
         .bid_echo {kept $bid[potions] potions of experience.};
     };
+    #NOP -- A new loot bag comes out of the pocket with the loot. Kept here, or drop all and the shops would take it.;
+    #if {$bid[newbags] > 0} {
+        keep all bag;
+        .bid_echo {kept $bid[newbags] new loot bags, bagcount counts them in.};
+    };
     #if {$bid[smuggled] > 0} {
         .bid_echo {smuggling $bid[smuggled] world drops and artifacts.};
     };
     .bid_sync {$bid[check_next]};
 };
 
-#NOP -- 1 for what is never sold or disposed of: potions of experience, world drops and artifacts;
+#NOP -- 1 for what is never sold or disposed of: potions of experience, loot bags, world drops and artifacts;
 #function {bid_protected} {
     #var bid_pr {%1};
     #var result 0;
-    #regex {$bid_pr} {{(?i)potion of experience|[a-z]+ flask [(]purple liquid[)]|phylactery|zot boon}} {
+    #regex {$bid_pr} {{(?i)potion of experience|chaos mall shopping bag|bag of honey nut clusters|[a-z]+ flask [(]purple liquid[)]|phylactery|zot boon}} {
         #var result 1;
     };
     #if {!$result && &worldDropNames && "$worldDropNames" != ""} {

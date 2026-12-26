@@ -44,10 +44,7 @@
         };
     };
     .notify {<faa>DEATH<ddd> $death_text};
-    #if {&webhook[url][general]} {
-        #var discordChannel $webhook[url][general];
-        postDiscord DEATH: $death_text;
-    };
+    .discord_note {death} {DEATH: $death_text};
 };
 
 #NOP -- The room part keeps its exits, like (e,w), off the end;
@@ -136,6 +133,35 @@
     #var death_tendrils_name {};
     #if {"$death_tendrils_by" != ""} {
         .death_note {$death_tendrils_by} {%1};
+    };
+};
+
+#NOP -- A necromancer who dies again gets a different message, and the killer's name can wrap onto the second line:;
+#NOP --   Once again, <name>'s corpse becomes lifeless, the blows of <killer>;
+#NOP --   being too much on his form.  Before the soul can be laid to;
+#NOP -- If the second line never matches, the note has the part of the killer's name the first line holds.;
+#action {{^Once again, (\w+)'s corpse becomes lifeless, the blows of\s*(.*?)\s*$}} {
+    #var death_again_name {%2};
+    #var death_again_by {%3};
+    #replace {death_again_by} {{\s*being\b.*$}} {};
+    #delay {death_again} {.death_again_end {$death_again_by}} {2};
+} {4};
+
+#action {{^(.*?)\s*being too much on (?:his|her|its|their) form\.}} {
+    #undelay {death_again};
+    .death_again_end {$death_again_by %2};
+} {4};
+
+#alias {.death_again_end} {
+    #var death_again_now {$death_again_name};
+    #var death_again_killer {%1};
+    #format death_again_killer {%p} {$death_again_killer};
+    #var death_again_name {};
+    #if {"$death_again_killer" == ""} {
+        #var death_again_killer {something};
+    };
+    #if {"$death_again_now" != ""} {
+        .death_note {$death_again_now} {$death_again_killer};
     };
 };
 

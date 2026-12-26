@@ -8,6 +8,7 @@
 - **Rooms:** 13
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter. Locate the roaming 'A plastic magnifying glass' gaze through glass
+- **Way in roams:** `go magicfungus` finds the way in and takes it, `chaosfind magicfungus` only walks you to it (A plastic magnifying glass).
 - **Getting back:** climb grass, vortex
 - **Note:** The way in is a roaming plastic magnifying glass in Chaos (gaze through glass), go magicfungus finds it. Climb grass goes back to the Center of Chaos. Climb the stem to the fungus head. Krotok and a Guardian Insect guard the east side, where pass through arch goes west to Queen Verloc's throne room. Fungusects walk the head.
 - **Bot mobs:** Krotok the Guardian Insect Captain, A Guardian Insect, A Fungusect, Queen Verloc

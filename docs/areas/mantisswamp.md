@@ -11,6 +11,7 @@
 - **Note:** The mantises attack on sight, in four sizes. Push branches at the east end (781) and bend reeds in the south (787) open the hidden rooms. The nuclear warhead (783) is the way to Mantis Swamp 2.0: open warhead, then enter wormhole.
 - **More:** In the Southeastern Swamps. Aggressive, hunting praying mantises in several growth stages, 50k to over 62k. Search the swamp to reach stronger ones. Mantis wings are the only loot. They hit for well over 100, some over 250 at once, and hit around the tank. Has a 2.0 version.
 - **Bots:** `mantisswamp`
+- **Bot mobs:** Praying Mantis, Flying Praying Mantis, Huge Praying Mantis, Giant Praying Mantis
 
 [All areas](../areas.md)
 

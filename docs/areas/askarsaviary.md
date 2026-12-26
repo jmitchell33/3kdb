@@ -10,7 +10,7 @@
 - **Getting there:** portal, 7w, 3n, 2e, enter, s, e, enter
 - **Getting back:** out, w, n, leave, 2w, 3s, 7e, portal
 - **Note:** Located within Askar's Manor, you can explore the beautiful scenery, and smell the flowers decorating the aviary. The cost is 50 coins to enter (optionally, kill the guard and proceed south).
-- **Bot mobs:** A Mintak guard, Gesten the Butler, ruby-hued hummingbird, exotic flamingo, preening firebird, black swan, vorcelhawk
+- **Bot mobs:** A Mintak guard, Gesten the Butler, ruby-hued hummingbird, exotic flamingo, preening firebird, black swan, vorcelhawk, Gesten, the Butler, A ruby-hued hummingbird, An exotic flamingo, A preening firebird, A black swan, A vorcelhawk
 - **Bots:** `aviary`
 - **More:** In the city of Wayhaven, entry costs 50 coins. The birds have more hp than usual for their class.
 

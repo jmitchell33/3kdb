@@ -13,6 +13,7 @@
 - **Bot mobs:** Steel Golem, Stone Golem, Sand Golem, A Snake Charmer, An Apprentice Mage, Citizen of Xaxis, A Silk Merchant, Tristar Auruetian, Supreme Archmage of the Golden Tower, A White Robed Cleric, Xill Warrior, A Fruit Merchant
 - **Bots:** `xaxis`
 - **More:** Floating city of gold, find the way up from the desert. The people are 11k to 48k, a few aggressive and many hunting. Much to study and search. Airships at the docks go to the Isle of Equinity. The tower is much harder than the rest, in the group of areas that are often deadly even to the most skilled players. Faction: Dominion of Darkness.
+- **Wayhaven library:** A floating city of gold over the desert, ruled by a mage from the tower in its heart. Its zeppelins fly to Equinity.
 
 [All areas](../areas.md)
 

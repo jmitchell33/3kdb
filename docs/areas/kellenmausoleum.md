@@ -13,6 +13,7 @@
 - **Bot mobs:** A Crimson Edge Scout, A Crimson Edge Thief
 - **Bots:** `kellen`
 - **More:** Mobs 1.7k to 6k, 10 rooms. Home of the Crimson Edge group. A few mobs up to 6k. The tombs maybe hold loot.
+- **Wayhaven library:** The Crimson Edge Thieves use the mausoleum of the Kellen family as their hideout.
 
 [All areas](../areas.md)
 

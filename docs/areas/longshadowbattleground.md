@@ -11,6 +11,7 @@
 - **Note:** This area is broken up into four sections of 300 rooms each and the enemies within this area are not aggressive. Additionally, there are two section that are said to be future expansions (west side - 90 potential rooms, and the east side - 94 potential rooms).
 - **Bot mobs:** Orc, Elf
 - **Bots:** `longshadow`, `longshadow-elf`, `longshadow-orc`
+- **Wayhaven library:** The battle was between the Longshadow Orcs and the Noldor Elves. The orc leader in the camp tells of it.
 
 [All areas](../areas.md)
 

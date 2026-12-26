@@ -13,6 +13,7 @@
 - **Bot mobs:** Isil, an Inyxx Warrior, Sharii, an Inyxx Warrior, Talon, the Inyxx Warrior, The Avatar of Despair, The Avatar of Fear, The Avatar of Hatred, The Avatar of Rage, Xtacth, the Inyxx Warrior
 - **Bots:** blackpyramid
 - **More:** Inyxx Pyramid: Also called the Black Pyramid. Survive the warriors on the outer path and learn the secrets of the four altars to get into the inner sanctum. There learn the secrets of the four portals, then challenge Inyxx. Bring a decent tank.
+- **Wayhaven library:** Made of inyxx, which looks like unmelting black ice. It is the center of the cult of Inyxx.
 
 [All areas](../areas.md)
 

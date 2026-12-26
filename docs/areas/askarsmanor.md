@@ -13,6 +13,7 @@
 - **Bots:** askarsmanor
 - **More:** In Wayhaven. Home of the retired adventurers of the Band of the Silver Egg. Easy guards at the entrance, but the inside is for mid levels. Many secrets.
 - **Bot mobs:** manor guard, butler, cook, dirty gardener, small sparrow, Kylithia, Kilanor, Askar, the barbarian priest, Death Beast
+- **Wayhaven library:** Askar leads the Band of the Silver Egg and is the one to ask about the bent sword Precious Stone.
 
 [All areas](../areas.md)
 

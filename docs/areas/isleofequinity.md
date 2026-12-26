@@ -11,6 +11,8 @@
 - **Note:** The airship from the Docks of Xaxis takes about half a minute each way. A walk to or from the island boards it by itself. Aracel is at the top of the silver tower in Fairdale (enter from her garden). Visit her before killing anything on the island, after that her tower throws you out. The bot starts in her garden for that reason. Say hello to Aracel and to Tyberius, both talk about the island (say maugwood, say aracel, say war), but neither has a quest. The castle in the Maugwood can't be entered, its portcullises are only scenery. The mud encrusted rake in the dead end of the meadow (15960) is a farming spot: grasp rake.
 - **More:** A bit of shore and a lot of forest, half blooming forest and half Maugwood. A tower and a castle stand in the forests.
 - **Bots:** `isleofequinity`
+- **Wayhaven library:** Home of a powerful light mage. The books say the zeppelins in Xaxis can take you there.
+- **Bot mobs:** A Golden Palomino, A Spotted Falabella, A Gray Andalusian, A Brown Haflinger, A White Lipizzan, A Light Dun, A Black Mustang, Red deer, Red stag, Maugwolf, Tyberius, Dark Knight of the Iron Lance, Aracel, Sorceress of Light
 
 [All areas](../areas.md)
 

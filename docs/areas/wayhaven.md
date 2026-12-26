@@ -13,6 +13,7 @@
 - **Bot mobs:** Wayhaven City Guard Sergeant, Wayhaven City Guard, A local citizen, Citizen, A bridge guard, A beggar, A Sailor, A Whore, A Drunk, A Hustler, A Farmer, A Thief, Bandit, A Repoogre, A Taxpayer, A Taxman, A Servant, A Pimp, A Fisherogre, A Rube, A Gambler, Kujab the bartering dwarf, A Student, A Scholar, A Priest, Merchant, Human Traveller, Elf Traveller
 - **Bots:** `wayhaven`
 - **More:** The big city at the heart of Fantasy, holding a number of smaller areas. The library has knowledge found nowhere else. New Wayhaven: Library area. Several monsters from 7k to 18k, all carrying some coins. The library has an index with useful information on certain topics. Has a shop. Factions: Thieves Alliance, Brotherhood of the Blade, Wayhaven Consortium, Knights of the Realm. Also seen there: merchant, mugger.
+- **Library:** `go wayhavenlibrary` is the main desk of the Aramathean Library. index lists its 151 topics and lookup <topic> shows one.
 
 [All areas](../areas.md)
 

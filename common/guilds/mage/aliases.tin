@@ -242,6 +242,7 @@
     _align_swap $mob_align prots;
 } {2};
 
+#var _afight_wait {};
 #NOP -- .mage_align_fight {<mob name>} {good|evil}: run by .mob_fight_align (common/areas/mob_align.tin) as a fight with a new mob starts.;
 #NOP -- With maint on and protection from good or evil picked, swaps to the side that mob needs. toggle maint_align turns it off.;
 #alias {.mage_align_fight} {
@@ -259,6 +260,13 @@
     #if {"$maint_sel[$_afight_pick]" == "1"} {
         #return;
     };
+    #NOP -- A swap reads the contingency list first, which takes about two seconds. Asking again for each new mob would start that over,;
+    #NOP -- and with fast kills the swap would never be done. So a swap to the same side that is still going is left to finish.;
+    #if {"$_afight_wait" == "%2"} {
+        #return;
+    };
+    #var _afight_wait {%2};
+    #delay {_afight_wait} {#var _afight_wait {}} {5};
     #echo {<dea>  maint: %1 is %2, switching to protection from %2.<088>};
     _align_swap %2 prots;
 } {2};

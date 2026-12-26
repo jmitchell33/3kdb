@@ -10,7 +10,7 @@
 - **Getting there:** enter, u, 4n, d, 5n, 20e, bunker
 - **Getting back:** leave, 20w, 5s, u, 4s, d, out
 - **Note:** Outpost troopers keep you off the hatch in the fort until they are killed, then `open hatch` leads down to the underground corridor and the oil field. General Krieger is in the main office and Sergeant Nachschub in the supply room.
-- **Bot mobs:** A machine gunner, An outpost trooper, An outpost guard, Sergeant Nachschub, General Krieger
+- **Bot mobs:** A machine gunner, An outpost trooper, An outpost guard, Sergeant Nachschub, General Krieger, An oilfield worker, Mr. Anzug
 - **Bots:** `bunker`
 - **More:** In the Coastal Wastelands of the South East. Tough soldiers with damaging gunfire. Only the Outpost Guard and Machine Gunner are aggressive, but the others may attack a player with low charisma. There may be a secret passage that explains the heavy guard.
 

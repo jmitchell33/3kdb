@@ -14,6 +14,7 @@
 - **Align:** Good - 2 (shirokane, the guardian, silver wolf)
 - **More:** Home of a small tribe of garou. Looks very small, but searching shows a larger area with several mobs. Good for low levels, no challenge for mid levels and up.
 - **Bot mobs:** Silver Wolf, Shirokane, the Guardian
+- **Wayhaven library:** The books place the cave in the mountains east of Wayhaven. Shirokane the Guardian tells the history of the Garou.
 
 [All areas](../areas.md)
 

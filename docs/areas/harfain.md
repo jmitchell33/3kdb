@@ -11,6 +11,7 @@
 - **Bots:** `harfain`
 - **Rewards:** Items - love potion, super love potion
 - **More:** Town for mid to high levels, with a Curio Shop, an apothecary, a garden, countryside to the southeast and a forest to the northeast. Every mob either wanders or hunts. Most of the area is no teleport. The northeast forest has a tower full of aggressive mobs. If a spot feels like one you should leave, leave it. Has a few secrets. Has a shop.
+- **Wayhaven library:** The town vanished in the days of King Castor. A ghostly figure was seen high in a cave in a range northwest of Wayhaven.
 
 [All areas](../areas.md)
 

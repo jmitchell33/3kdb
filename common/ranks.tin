@@ -6,18 +6,15 @@
 #NOP -- Toggle explorer_rank: a NOTE when your place on the explorer list goes up.;
 #NOP -- Toggle level_notify: a NOTE when anyone in the mage guild gains a guild level.;
 
-#NOP -- Posts a NOTE to the chat window and the same text to Discord general when a webhook is set.;
+#NOP -- _rank_post <note> <text> <hook>: a NOTE in the chat window, and the text to Discord (.discord_note, modules/mip/chatlog.tin).;
 #alias {_rank_post} {
     .notify {%1};
-    #if {&webhook[url][general]} {
-        #var discordChannel $webhook[url][general];
-        postDiscord %2;
-    };
+    .discord_note {%3} {%2};
 };
 
 #action {^[BOOM!] %w has eternally reached level %d!$} {
     #if {"$toggles[eternal_levels]" == "1"} {
-        _rank_post {<fcb>ETERNAL<ddd> %1 has eternally reached level %2!} {ETERNAL: %1 has eternally reached level %2!};
+        _rank_post {<fcb>ETERNAL<ddd> %1 has eternally reached level %2!} {ETERNAL: %1 has eternally reached level %2!} {eternal_levels};
     };
 };
 
@@ -25,7 +22,7 @@
 #NOP -- like "[[MAGE]] <name> has become an Arch-Mage level 165!". The title before level goes up with the guild level;
 #action {{^\[\[MAGE\]\] (\w+) has become an? (.+?) level (\d+)!$}} {
     #if {"$toggles[level_notify]" != "0"} {
-        _rank_post {<fcb>MAGE LEVEL<ddd> %2 has become %3 level %4!} {MAGE LEVEL: %2 has become %3 level %4!};
+        _rank_post {<fcb>MAGE LEVEL<ddd> %2 has become %3 level %4!} {MAGE LEVEL: %2 has become %3 level %4!} {mage_levels};
     };
 };
 
@@ -56,10 +53,10 @@
     #var explorerRooms {%2};
     #if {"$my[explorer_rank]" != "" && $explorerRankNew < $my[explorer_rank] && "$toggles[explorer_rank]" == "1"} {
         #if {"$explorerRooms" == ""} {
-            _rank_post {<fcb>EXPLORER<ddd> $user_cap moved up to explorer rank $explorerRankNew} {EXPLORER: $user_cap moved up to explorer rank $explorerRankNew};
+            _rank_post {<fcb>EXPLORER<ddd> $user_cap moved up to explorer rank $explorerRankNew} {EXPLORER: $user_cap moved up to explorer rank $explorerRankNew} {explorer};
         };
         #else {
-            _rank_post {<fcb>EXPLORER<ddd> $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms} {EXPLORER: $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms};
+            _rank_post {<fcb>EXPLORER<ddd> $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms} {EXPLORER: $user_cap moved up to explorer rank $explorerRankNew with $explorerRooms rooms} {explorer};
         };
     };
     #var my[explorer_rank] $explorerRankNew;

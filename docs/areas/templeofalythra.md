@@ -13,6 +13,7 @@
 - **Bot mobs:** Cultist
 - **Bots:** `templeofalythra`
 - **More:** Medium temple, no aggressive mobs. The cultists are trying to raise the god Alythra. The top floor has a pentagram said to summon Alythra.
+- **Wayhaven library:** Found after a fire in the eastern forest. Cultists there look for the scrolls to summon the goddess Alythra.
 
 [All areas](../areas.md)
 

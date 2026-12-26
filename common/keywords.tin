@@ -1,0 +1,96 @@
+#class {keywords} {kill};
+#class {keywords} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Short words for the data lists (idata, adata, qdata, ddata). Three letters or more of a keyword are enough.;
+#NOP -- .kw_line <keywords> <text keywords> <words>: puts the words in kwOut with each short keyword written out.;
+#NOP -- The first keyword in the list that starts with the letters is the one it takes.;
+#NOP -- A text keyword (mob, find, by) is followed by a name, so the words after it are left as they were typed.;
+#NOP ---------------------------------------------------------------------------;
+#var kwOut {};
+#alias {.kw_line} {
+    #var kwOut {};
+    #var kwNote {};
+    #var kwStop 0;
+    #var kwText {%3};
+    #replace {kwText} { } {;};
+    #list kwWords create {$kwText};
+    #loop {1} {&kwWords[]} {kwI} {
+        #var kwWord {$kwWords[$kwI]};
+        #if {"$kwWord" == ""} {
+            #continue;
+        };
+        #format {kwLow} {%l} {$kwWord};
+        #format {kwLen} {%L} {$kwLow};
+        #var kwFull {};
+        #var kwPlain 1;
+        #regex {$kwLow} {{[^a-z]}} {
+            #var kwPlain 0;
+        };
+        #if {!$kwStop && $kwPlain && $kwLen >= 3} {
+            #foreach {%1;%2} {kwKey} {
+                #if {"$kwKey" == "$kwLow"} {
+                    #var kwFull {$kwKey};
+                    #break;
+                };
+                #if {"$kwFull" == "" && "$kwKey" == "$kwLow%*"} {
+                    #var kwFull {$kwKey};
+                };
+            };
+        };
+        #if {"$kwFull" != ""} {
+            #var kwIsText 0;
+            #foreach {%2} {kwKey} {
+                #if {"$kwKey" == "$kwFull"} {
+                    #var kwIsText 1;
+                };
+            };
+            #if {$kwIsText} {
+                #var kwStop 1;
+                #NOP -- With nothing after it, a short text keyword is just a word to look for.;
+                #if {$kwI == &kwWords[]} {
+                    #var kwFull {$kwLow};
+                };
+            };
+            #if {"$kwFull" != "$kwLow"} {
+                #var kwNote {$kwNote, $kwWord = $kwFull};
+                #var kwWord {$kwFull};
+            };
+        };
+        #var kwOut {$kwOut $kwWord};
+    };
+    #replace {kwOut} {{^ +}} {};
+    #replace {kwNote} {{^, }} {};
+    #if {"$kwNote" != ""} {
+        #echo {%s} {  <cfc>short for: <fff>$kwNote<088>};
+    };
+} {2};
+
+#NOP -- .kw_first <first keywords> <second keywords> <words>: only the first word is written out, and the second when it follows a keyword.;
+#NOP -- The rest can be a name, so it is left alone.;
+#alias {.kw_first} {
+    #var kwRest {};
+    #var kwHead {%3};
+    #regex {%3} {{^(\S+) +(.+)$}} {
+        #var kwHead {&2};
+        #var kwRest {&3};
+    };
+    .kw_line {%1} {} {$kwHead};
+    #var kwHead {$kwOut};
+    #if {"$kwRest" != "" && "%2" != ""} {
+        #var kwKnown 0;
+        #foreach {%1} {kwKey} {
+            #if {"$kwKey" == "$kwHead"} {
+                #var kwKnown 1;
+            };
+        };
+        #if {$kwKnown} {
+            .kw_line {%2} {} {$kwRest};
+            #var kwRest {$kwOut};
+        };
+    };
+    #var kwOut {$kwHead $kwRest};
+    #replace {kwOut} {{ +$}} {};
+} {2};
+
+#class {keywords} {close};

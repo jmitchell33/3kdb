@@ -19,6 +19,9 @@
 #var bw_quiet_secs 120;
 #NOP -- The room the Lucanus bot finishes in (the tear);
 #var bw_tear 27784;
+#NOP -- 1 while the 3 minute wait runs, and 1 when lucstop said not to go out again after the round that is running;
+#var bw_luc_due 0;
+#var bw_luc_skip 0;
 
 #var bw_id {};
 #var bw_alias {};
@@ -46,6 +49,7 @@
         #if {"$bw_new" != ""} {
             #var bw_alias {$bot[alias]};
             #undelay {bw_luc};
+            #var bw_luc_due 0;
         };
         #var bw_sig {};
         #if {"$bw_old" != ""} {
@@ -62,6 +66,7 @@
     #if {"$bw_old_alias" == "lucanus" && "$bw_id" == ""} {
         .bw_luc_ended;
     };
+    #var bw_luc_skip 0;
 };
 
 #NOP -------------------------------------------------------------------;
@@ -80,12 +85,18 @@
     #if {&{botcycle[]} > 0} {
         #return;
     };
-    .bw_say {the Lucanus bot goes out again in 3 minutes, still wanted: @lucWantedList{}. btoggle lucagain off stops it.};
+    #if {$bw_luc_skip} {
+        .bw_say {the round is done and the Lucanus bot stays in, as you asked with lucstop. +lucanus starts it.};
+        #return;
+    };
+    #var bw_luc_due 1;
+    .bw_say {the Lucanus bot goes out again in 3 minutes, still wanted: @lucWantedList{}. lucstop stops it this time, btoggle lucagain off for good.};
     #delay {bw_luc} {.bw_luc_go} {$bw_luc_wait};
 };
 
 #NOP -- Only when you are still where the bot finished and nothing else started, else it is left to you;
 #alias {.bw_luc_go} {
+    #var bw_luc_due 0;
     #if {"$bw_luc_again" != "1" || (&{bot} && "$bot[active]" == "1")} {
         #return;
     };
@@ -98,10 +109,28 @@
         #return;
     };
     #if {$incombat} {
+        #var bw_luc_due 1;
         #delay {bw_luc} {.bw_luc_go} {15};
         #return;
     };
     +lucanus;
+};
+
+#NOP -- lucstop: no next round this time, the lucagain toggle stays on. In the wait it calls the next round off;
+#NOP -- and during a round the bot finishes that round first. The next +lucanus repeats by itself as before.;
+#alias {lucstop} {
+    #if {$bw_luc_due} {
+        #undelay {bw_luc};
+        #var bw_luc_due 0;
+        .bw_say {the next Lucanus round is called off. +lucanus starts it, the lucagain toggle is as it was.};
+        #return;
+    };
+    #if {"$bw_alias" == "lucanus"} {
+        #var bw_luc_skip 1;
+        .bw_say {the Lucanus bot finishes this round and then stays in. The lucagain toggle is as it was.};
+        #return;
+    };
+    .bw_say {no Lucanus round is running or waiting.};
 };
 
 #NOP -------------------------------------------------------------------;
@@ -155,6 +184,7 @@
 #alias {alucagainoff} {
     #var bw_luc_again 0;
     #undelay {bw_luc};
+    #var bw_luc_due 0;
     .bt_save {lucagain};
     #echo {<cfa>The Lucanus bot no longer goes out again by itself.<088>};
 };

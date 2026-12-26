@@ -8,6 +8,7 @@
 - **Rewards:** Coins - none, the mobs carry no gold Items - a flux capacitor (Dex Transformer), a micro-piston (Dexter, Rover), an apron (Dexter's Mom), a pair of rubber cleaning gloves (Dexter's Mom), a chupacabra fang (Charlie), a sheet of armor plating (Dex Transformer), a gear (Dexter), a cane (Dexter), a mechanical arm (enchanted) (Ultrabot)
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 3 enter screen
+- **Way in roams:** `go dexterslaboratory` finds the way in and takes it, `chaosfind dexterslaboratory` only walks you to it (TV, channel 3).
 - **Getting back:** enter door, it lets you out in Chaos wherever the TV is by then
 - **Note:** The way in is a roaming television set, turn its knob to channel 3. Dexter stops you pulling the book in his room while he is alive. The way out lands wherever the television is by then
 - **Bot mobs:** Dexter's Mother, Dexter's Dad, Dee Dee, Dexter, Dexter's dog, Rover, Charlie the Chupacabra, Ultrabot 6000, The Dex Transformer, Grandpa Dexter

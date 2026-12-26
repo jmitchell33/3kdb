@@ -1,0 +1,131 @@
+#class {quest_tracker} {kill};
+#class {quest_tracker} {open};
+
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Remembers which quests you have solved, so qdata todo can show the ones still to do.;
+#NOP -- The game's questlist marks every quest Complete or Not Done. Its list is caught here;
+#NOP -- and saved to logs/<character>/quests.tin, one file per character.;
+#NOP -- qdSolvedDone and qdSolvedTodo hold quest names in lower case with only letters and digits. The numbers;
+#NOP -- in questlist shift when a quest is added, so they can't be used. qdSolvedNames has the names still to do as the game writes them.;
+#NOP ---------------------------------------------------------------------------;
+
+#var {qdSolvedLoaded} {0};
+#var {qdSolvedGrab} {0};
+#var {qdSolvedSeen} {};
+#var {qdSolvedDone} {};
+#var {qdSolvedTodo} {};
+#var {qdSolvedNames} {};
+
+#NOP -- .qd_solved_load: reads this character's saved list once, the first time it is needed.;
+#alias .qd_solved_load
+{
+    #if {$qdSolvedLoaded}
+    {
+        #return;
+    };
+    #var {qdSolvedLoaded} {1};
+    #var {qdFileOk} {};
+    #script {qdFileOk} {test -f 'logs/$user/quests.tin' && echo yes || echo no};
+    #if {"$qdFileOk[1]" == "yes"}
+    {
+        #read {logs/$user/quests.tin};
+    };
+}
+
+#NOP -- .qd_solved_save: writes the list to this character's own file in logs.;
+#NOP -- A variable made outside the class is not written with it, so all four are made again inside.;
+#alias .qd_solved_save
+{
+    #class {quests_solved_saved} {kill};
+    #unvar {qdSolvedDone};
+    #unvar {qdSolvedTodo};
+    #unvar {qdSolvedNames};
+    #unvar {qdSolvedSeen};
+    #class {quests_solved_saved} {open};
+    #var {qdSolvedDone} {$qdSolvedNewDone};
+    #var {qdSolvedTodo} {$qdSolvedNewTodo};
+    #var {qdSolvedNames} {$qdSolvedNewNames};
+    #var {qdSolvedSeen} {1};
+    #class {quests_solved_saved} {close};
+    #var {qdSolvedLoaded} {1};
+    #system {mkdir -p 'logs/$user'};
+    #class {quests_solved_saved} {write} {logs/$user/quests.tin};
+}
+
+#NOP -- .qd_solved_key {<name>}: leaves the name in lower case with only letters and digits in qdSolvedKey.;
+#alias .qd_solved_key
+{
+    #format {qdSolvedKey} {%l} {%1};
+    #replace {qdSolvedKey} {{[^a-z0-9]}} {};
+}
+
+#NOP -- .qd_solved_is {<name>}: leaves done, todo or nothing (not on your questlist) in qdSolvedIs.;
+#alias .qd_solved_is
+{
+    #var {qdSolvedIs} {};
+    .qd_solved_key {%1};
+    #if {";$qdSolvedDone;" == "%*;$qdSolvedKey;%*"}
+    {
+        #var {qdSolvedIs} {done};
+    };
+    #elseif {";$qdSolvedTodo;" == "%*;$qdSolvedKey;%*"}
+    {
+        #var {qdSolvedIs} {todo};
+    };
+}
+
+#NOP -- .qd_solved_missing: the quests still to do that qdata doesn't have at all, in qdSolvedMissing.;
+#alias .qd_solved_missing
+{
+    #var {qdSolvedHave} {;};
+    #foreach {$qKeys} {qdK}
+    {
+        .qd_get {$qdK};
+        .qd_solved_key {$qdCur[name]};
+        #var {qdSolvedHave} {$qdSolvedHave$qdSolvedKey;};
+    };
+    #var {qdSolvedMissing} {};
+    #foreach {$qdSolvedNames} {qdK}
+    {
+        .qd_solved_key {$qdK};
+        #if {"$qdSolvedKey" != "" && "$qdSolvedHave" != "%*;$qdSolvedKey;%*"}
+        {
+            #var {qdSolvedMissing} {$qdSolvedMissing, $qdK};
+        };
+    };
+    #replace {qdSolvedMissing} {{^, }} {};
+}
+
+#NOP -- One row of the questlist, like: 104.  ( Complete ) [* 90*]  Evil God      Not solved this reboot.;
+#NOP -- The first row starts a new list. Its high priority puts it before the arealist rows, which start with a number too.;
+#action {{^ *[0-9]+\. +\( (Complete|Not Done) \) \[[^\]]*\] +(\S.*?)  +(?:Not solved|Solved).*$}}
+{
+    #if {!$qdSolvedGrab}
+    {
+        #var {qdSolvedGrab} {1};
+        #var {qdSolvedNewDone} {};
+        #var {qdSolvedNewTodo} {};
+        #var {qdSolvedNewNames} {};
+    };
+    .qd_solved_key {%3};
+    #if {"%2" == "Complete"}
+    {
+        #var {qdSolvedNewDone} {$qdSolvedNewDone;$qdSolvedKey};
+    };
+    #else
+    {
+        #var {qdSolvedNewTodo} {$qdSolvedNewTodo;$qdSolvedKey};
+        #var {qdSolvedNewNames} {$qdSolvedNewNames;%3};
+    };
+} {2}
+
+#action {^You have %d quest%S left unsolved out of %d.$}
+{
+    #if {$qdSolvedGrab}
+    {
+        #var {qdSolvedGrab} {0};
+        .qd_solved_save;
+    };
+} {6}
+
+#class {quest_tracker} {close};

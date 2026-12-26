@@ -14,6 +14,7 @@
 - **Bot mobs:** Flesh Golem, Clay Golem, Stone Golem, Iron Golem
 - **Bots:** towerofthemoon (keeps each golem's key, opens the coffin for the Amulet of the Moon when it has all four)
 - **More:** Refuge of the moon mage Akul, who was on the side of the Mages of Light and animates things with moon power. You fight through four golems to reach the top.
+- **Wayhaven library:** The books place it in the forest covered mountains of northwest Fantasy, the resting place of a powerful Moon-Mage. Thurand is looking for it.
 
 [All areas](../areas.md)
 

@@ -1,0 +1,36 @@
+#NOP -- Aurora Missile Base: the entrance only opens for a Security Card (swipe card), which the guards carry.;
+#class {aurora} {kill};
+#class {aurora} {open};
+
+#var am_card 0;
+
+#NOP -- .am_hold: runs at the top of corpse_trig (common/corpsetrig.tin), before any corpse action can bag the card.;
+#NOP -- Only while the auroramissilebase bot runs, and only from a guard.;
+#alias {.am_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "auroramissilebase" || "$am_card" == "1"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Security Guard%*"} {
+        #return;
+    };
+    #class {am_hold} {kill};
+    #class {am_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the card in between. The keep line proves it is yours.;
+    #action {^You keep Security Card.$} {
+        #var am_card 1;
+    } {3};
+    #class {am_hold} {close};
+    #delay {am_hold} {#class {am_hold} {kill}} {5};
+    get security card from corpse;
+    keep security card;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the card it held.;
+#alias {.am_release} {
+    #if {"$am_card" == "1"} {
+        unkeep security card;
+    };
+    #var am_card 0;
+};
+
+#class {aurora} {close};

@@ -14,6 +14,7 @@
 - **Align:** Repulsive and Loathsome - 1, evil - 1 (aiden tremayne, fallen prince of the clan dracul)
 - **More:** Aiden's Tomb: Tomb of the Fallen Prince of the Clan Dracul. Nothing inside is aggressive and it is safe to explore, but the way there goes through the deadly Treant Forest. For high levels.
 - **Bot mobs:** Aiden Tremayne
+- **Wayhaven library:** The books put the lost vampire clan's home through the heart of the northern forest of Ravenloft.
 
 [All areas](../areas.md)
 

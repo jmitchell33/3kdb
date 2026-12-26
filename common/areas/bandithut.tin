@@ -1,0 +1,84 @@
+#class {bandithut} {kill};
+#class {bandithut} {open};
+
+#NOP -- Bandit Hut (Fantasy): three doors in the tunnels are locked, and the bandithut bot gets the keys on its way.;
+#NOP -- A bandit in the tunnels has the black key, for the armory southwest of the west cave.;
+#NOP -- The small key from Fritz and the large key from Linus open the quarters east of the turn in the tunnel.;
+
+#var bh_kept {};
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the keys before any corpse action bags them, only while the bandithut bot runs.;
+#alias {.bh_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "bandithut"} {
+        #return;
+    };
+    #class {bh_hold} {kill};
+    #class {bh_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the key in between. The keep line proves it is yours.;
+    #action {^You keep {\*?}Black key.$} {
+        #var bh_kept[black] 1;
+    } {3};
+    #action {^You keep {\*?}Small key.$} {
+        #var bh_kept[small] 1;
+    } {3};
+    #action {^You keep {\*?}Large key.$} {
+        #var bh_kept[large] 1;
+    } {3};
+    #class {bh_hold} {close};
+    #delay {bh_hold} {#class {bh_hold} {kill}} {5};
+    #NOP -- Fritz and Linus can die in the same moment, so either corpse is checked for both keys.;
+    #if {"$deathReport[mob_killed]" == "%*{Linus|Fritz}%*"} {
+        #foreach {small;large} {bh_key} {
+            #if {"$bh_kept[$bh_key]" != "1"} {
+                get $bh_key key from corpse;
+                keep $bh_key key;
+            };
+        };
+    };
+    #elseif {"$bh_kept[black]" != "1"} {
+        get black key from corpse;
+        keep black key;
+    };
+};
+
+#NOP -- .bh_door <steps>: bot step in front of a locked door. Once the door is open the bot goes on.;
+#NOP -- If it stays shut the bot leaves out that many steps, the rooms behind the door, and carries on.;
+#alias {.bh_door} {
+    .pause;
+    #var bh_open 0;
+    #class {bh_door} {kill};
+    #class {bh_door} {open};
+    #action {^You open the door.$} {
+        #var bh_open 1;
+    } {3};
+    #action {^It is already open.$} {
+        #var bh_open 1;
+    } {3};
+    #class {bh_door} {close};
+    #send {unlock door};
+    #send {open door};
+    #delay {bh_door} {.bh_door_go {%1}} {2};
+};
+
+#alias {.bh_door_go} {
+    #class {bh_door} {kill};
+    #if {"$bh_open" != "1"} {
+        #echo {<faa>Bandit Hut:<088> this door stays locked, the rooms behind it are skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    ..;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the keys it kept.;
+#alias {.bh_release} {
+    #undelay {bh_door};
+    #class {bh_door} {kill};
+    #foreach {black;small;large} {bh_key} {
+        #if {"$bh_kept[$bh_key]" == "1"} {
+            unkeep $bh_key key;
+        };
+    };
+    #var bh_kept {};
+};
+
+#class {bandithut} {close};

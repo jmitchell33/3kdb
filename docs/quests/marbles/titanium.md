@@ -8,6 +8,8 @@ From Science to Satellite: `enter, 2u, board shuttle` ...wait `exit, 4w, 2u, 3sw
 
 Return to Science: `board shuttle` ...wait `exit, e, s, 3ne, 2d, 4e, board shuttle` ...wait `exit, 2d, out`
 
+Shortcut: `getmarble titanium`
+
 Area/Rating: Science, Weather Station \[Shadowlotus\], Monster class: 8k to 49k
 
 #### Marble Instructions

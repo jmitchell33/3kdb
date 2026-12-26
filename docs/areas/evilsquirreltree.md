@@ -9,6 +9,7 @@
 - **Rooms:** 10
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter. Locate the roaming Erratio Forest. enter forest, e, se, s, climb tree
+- **Way in roams:** `go evilsquirreltree` finds the way in and takes it, `chaosfind evilsquirreltree` only walks you to it (in the Erratio Forest).
 - **Getting back:** climb down, n, nw, w, 5s, enter gap (gets you back to where the forest is currently located at inside Chaos)
 - **Note:** While the squirrels are not inherently aggro, if you bring a dog with you into the area, they will attack the squirrels. Mobs: an evil squirrel, the squirrel shaman, the insane squirrel and the squirrel king at the top. The map has two branch rooms east and west off the middle of the trunk (one with pegs, one with a trophy case of small skulls), but the game shows no way onto them now. The speedrun finds the roaming forest
 - **Mobs:** Evil Squirrel, Squirrel Shaman, Insane Squirrel, Squirrel King

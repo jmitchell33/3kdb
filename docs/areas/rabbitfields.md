@@ -3,7 +3,7 @@
 **Fantasy**, mob class 7k to 1.5M
 
 - **Creator:** Rastafan
-- **Align:** Good - 1 (shamus) Evil - 3 (big vicious rabbit, ganderei cae, the evil alchemist, sun flower guardian)
+- **Align:** Good - 1 (shamus) Evil - 4 (big vicious rabbit, ganderei cae, the evil alchemist, king of all rabbits, sun flower guardian)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #96 Kill Bahamut (Shamus, in the shack: go rabbitfields, then 4w, s, w) Gear - Rabbit's Foot, 5 to every resistance (found lying in the field and the throne room), Long Green Vine (Sun Flower Guardian, at the center of the field) Items - Dark Black Potion with Yellow Floaties, more strength (Ganderei Cae: go cae2), Badger Fur (Vicious Badger)
 - **Rooms:** 101
