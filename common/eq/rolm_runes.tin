@@ -93,13 +93,22 @@
 #NOP -- .rolm_mob {<mob name>} {good|evil}: run by .mob_fight_align (common/areas/mob_align.tin) as a fight with a new mob starts.;
 #NOP -- An evil mob gets the angel rune and a good mob the demon rune. A rune already on that side is left alone.;
 #alias {.rolm_mob} {
-    #if {"$toggles[rolm_runes]" == "0" || "$rolm_grace" != "1"} {#return};
+    #if {"$toggles[rolm_runes]" == "0" || "$rolm_grace" == "0"} {#return};
     .rolm_check_wielded;
     #if {!$rolm_wielded} {#return};
     #if {"%2" == "evil"} {
         #var rolm_mob_want {angel};
     } {
         #var rolm_mob_want {demon};
+    };
+    #NOP -- After a login nobody knows yet if the rune is attuned, so the first fight examines the runes once and then touches the right one.;
+    #if {"$rolm_grace" == ""} {
+        #if {$rolm_exam} {#return};
+        #var rolm_bot {%1};
+        #var rolm_want {$rolm_mob_want};
+        #var rolm_exam 1;
+        .rolm_exam_quiet;
+        #return;
     };
     #if {"$rolm_side" == "$rolm_mob_want"} {#return};
     .rolm_say {touching the $rolm_mob_want rune for %1 (%2)};

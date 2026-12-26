@@ -13,12 +13,33 @@
 #action {Gary Bettman says: Which trophy is awarded for perseverance, sportsmanship} {say masterton} {2};
 #action {Gary Bettman says: Who is known of as the greatest captain of the most} {say jean beliveau} {2};
 
-#NOP -- stanely cup;
+#NOP -- Lord Stanley's Cup: starts on Mike Bolt, duplicates him, calms the room and kills the copy, so the original stays alive.;
+#NOP -- With no cup in the game first type rload cup, then wait a few rounds before dcup so the next power is ready.;
 #alias {dcup} {
+    #var hc_wait {1};
+    #delay {hc_wait} {#var hc_wait {0}} {120};
     kill mike;
     dc;
     touch dove rune;
     kill mike 1;
+};
+
+#NOP -- Corpse step (common/corpsetrig.tin): takes and keeps the cup before any corpse action bags it, only after dcup.;
+#NOP -- The cup works from the inventory, in a bag it does nothing.;
+#alias {.hc_hold} {
+    #if {"$hc_wait" != "1" || "$deathReport[mob_killed]" != "%*Mike Bolt%*"} {
+        #return;
+    };
+    #class {hc_hold} {kill};
+    #class {hc_hold} {open};
+    #action {Lord Stanley's Cup: Ok.} {
+        #class {hc_hold} {kill};
+        #var hc_wait {0};
+        keep all cup;
+    } {1};
+    #class {hc_hold} {close};
+    #delay {hc_hold} {#class {hc_hold} {kill}} {5};
+    get cup from corpse;
 };
 
 #class {area_hockey} {close};

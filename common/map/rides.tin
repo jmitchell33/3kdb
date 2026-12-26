@@ -67,6 +67,7 @@
 #NOP -- mine_cart is the runaway cart in the Mine. It crashes at the bottom, and there is no cart until the area resets.;
 #NOP -- mine_chasm is the fall into the pit of the Mine, which takes about 16 seconds.;
 #NOP -- hag_raft and hag_raft_back cross the lake in Sin'Jun's Cave, about 17 seconds each way.;
+#NOP -- heron_up and heron_down are the giant heron between the dock and the gods in the Myth Area, 13 and 7 seconds. The bell calls it when it is away.;
 #NOP -- A ride with out sends that command when it arrives, before the rest of the walk.;
 #NOP -- A ride with find lets you out in a different room each time, like the Alpha Team escape pod.;
 #NOP -- findhere-auto works out where you landed, then the walk goes on to where it was headed (.map_run keeps it).;
@@ -591,6 +592,8 @@
     {mouse_hole}{{board}{look at hole}{arrive}{You are trapped!}{room}{18140}{out}{glance}{wait}{30}}
     {amazon_plane}{{board}{board plane}{arrive}{Stretching your somewhat stiff legs you head out of the plane.}{room}{32572}{aboard}{With a squeaking whine the door of the cargo bay closes}{inside}{32571}{wait}{120}}
     {amazon_plane_back}{{board}{board plane}{arrive}{Stretching your somewhat stiff legs you head out of the plane.}{room}{32570}{aboard}{With a squeaking whine the door of the cargo bay closes}{inside}{32571}{wait}{120}}
+    {heron_up}{{board}{ring bell;ride heron;pinch heron}{arrive}{and braces himself for your dismount.}{room}{42907}{out}{dismount}{fumble}{There is no reason to 'ride' here.}{aboard}{The heron squawks and flutters its wings}{inside}{42906}{wait}{60}}
+    {heron_down}{{board}{ring bell;ride heron;pinch heron}{arrive}{to escort you.  Do come back!}{room}{42899}{out}{dismount}{fumble}{There is no reason to 'ride' here.}{aboard}{The heron squawks and flutters its wings}{inside}{49521}{wait}{60}}
     {larissa_trampoline}{{board}{jump trampoline}{arrive}{Crashing through the floorboards of the house attic}{room}{48573}{wait}{60}}
 };
 
@@ -778,6 +781,7 @@
         .ride_brief_off;
     };
     .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
+    .ride_echo {type <cfc>ridestop<088> to stop it and drop the rest of the walk.};
     #if {"$ride_info[%1][docked]" != ""} {
         .ride_echo {waiting for it to come in.};
         #send {glance};
@@ -1225,6 +1229,7 @@
     .ride_brief_back;
     #undelay {ride_dock};
     #undelay {ride_call};
+    #undelay {ride_fumble};
     #class {map_ride_wait} {kill};
     #if {"$ride[boarded]" == "0"} {
         #map undo;
@@ -1235,7 +1240,11 @@
     #var ride[bot] {};
     #if {"%1" == "gone"} {
         .ride_echo {<faa>the $ride[name] ride is not here now, walk stopped.<088>};
-    } {
+    };
+    #elseif {"%1" == "stop"} {
+        .ride_echo {<faa>the $ride[name] ride is stopped, and so is the walk. Use findhere if the map is off, then go again.<088>};
+    };
+    #else {
         .ride_echo {<faa>the $ride[name] ride never arrived, walk stopped. Use findhere and go again.<088>};
     };
     #NOP -- A bot that took the ride itself can't go on, so it ends here and a cycle takes the next one.;
@@ -1253,10 +1262,23 @@
     };
 };
 
-#NOP -- ridestop: give up waiting for a ride;
+#NOP -- ridestop: stop a ride, and the search when its way in has to be found first (chaos_tv.tin, roam_find.tin and erah.tin in common/areas).;
+#NOP -- The ride's own waiting steps look at ride[state] and end by themselves;
 #alias {ridestop} {
+    #if {"$ride[state]" != "wait"} {
+        .ride_echo {no ride is running.};
+        #return;
+    };
     #undelay {ride_timeout};
-    .ride_giveup;
+    #var tv[state] {idle};
+    #undelay {tv_tick};
+    #undelay {tv_knob};
+    #undelay {tv_chase};
+    #var roam_now[state] {idle};
+    #undelay {roam_tick};
+    #undelay {roam_try};
+    #class {erah_open_wait} {kill};
+    .ride_giveup {stop};
 };
 
 #NOP -- .ship_board: boards the old ship to Taslen. When it is out at sea the board is sent again once it docks here.;

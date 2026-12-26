@@ -18,12 +18,12 @@
 
 ## Counted kills
 
-One bot round gave 1,306 coins (with 7/7 fleecing) and 6 items.
+One bot round gave 1,306 coins (with 6/6 fleecing) and 6 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Mad Security Drone | 47,522 to 48,356 | 206 | 341 | 1 | Security Drone Plating {Cloak}, Security Drone Plating {Helmet}, Security Drone Plating {Body}, Security Drone Plating {Shield}, Security Drone Plating {Gloves}, Security Drone Plating {Boots} |
-| Malfunctioning Defense Drone | 12,152 to 12,604 | 485 | 489 | 1 |  |
+| Malfunctioning Defense Drone | 12,152 to 12,604 | 481 | 481 | 1 |  |
 | A man sits in the corner, with a horrified look on his face | 8,041 | 0 | 0 | 0 |  |
 
 ## Mob info

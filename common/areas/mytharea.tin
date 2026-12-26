@@ -1,0 +1,76 @@
+#class {mytharea} {kill};
+#class {mytharea} {open};
+
+#NOP -- Myth Area (Chaos): the palace and Jupiter's throne room are locked, and the mytharea bot gets the keys on its way.;
+#NOP -- The Lost Spirit under the tombstone has the gold key for the palace. Juno has the marble key for the throne room.;
+
+#var my_kept {};
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the keys before any corpse action bags them, only while the mytharea bot runs.;
+#alias {.my_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "mytharea"} {
+        #return;
+    };
+    #var my_key {};
+    #if {"$deathReport[mob_killed]" == "%*Spirit%*"} {
+        #var my_key {gold};
+    };
+    #elseif {"$deathReport[mob_killed]" == "%*Juno%*"} {
+        #var my_key {marble};
+    };
+    #if {"$my_key" == "" || "$my_kept[$my_key]" == "1"} {
+        #return;
+    };
+    #class {my_hold} {kill};
+    #class {my_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the key in between. The keep line proves it is yours.;
+    #action {^You keep {\*?}a gold key.$} {
+        #var my_kept[gold] 1;
+    } {3};
+    #action {^You keep {\*?}a marble key.$} {
+        #var my_kept[marble] 1;
+    } {3};
+    #class {my_hold} {close};
+    #delay {my_hold} {#class {my_hold} {kill}} {5};
+    get $my_key key from corpse;
+    keep $my_key key;
+};
+
+#NOP -- .my_door <steps>: bot step in front of a locked door. Once the door is open the bot goes on.;
+#NOP -- If it stays shut the bot leaves out that many steps, the rooms behind the door, and carries on.;
+#alias {.my_door} {
+    .pause;
+    #var my_open 0;
+    #class {my_door} {kill};
+    #class {my_door} {open};
+    #action {^{You open the door|The door is already open|It is already open|It's already open}.$} {
+        #var my_open 1;
+    } {3};
+    #class {my_door} {close};
+    #send {unlock door};
+    #send {open door};
+    #delay {my_door} {.my_door_go {%1}} {2};
+};
+
+#alias {.my_door_go} {
+    #class {my_door} {kill};
+    #if {"$my_open" != "1"} {
+        #echo {<faa>Myth Area:<088> this door stays locked, the rooms behind it are skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    ..;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the keys it kept.;
+#alias {.my_release} {
+    #undelay {my_door};
+    #class {my_door} {kill};
+    #foreach {gold;marble} {my_key} {
+        #if {"$my_kept[$my_key]" == "1"} {
+            unkeep $my_key key;
+        };
+    };
+    #var my_kept {};
+};
+
+#class {mytharea} {close};

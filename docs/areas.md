@@ -96,7 +96,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Erratio Forest](areas/erratioforest.md) |  |  |  |  |
 | [Evil Squirrel Tree](areas/evilsquirreltree.md) | 1k to 4k | Evil - 3 (insane squirrel, squirrel king, squirrel shaman) |  | evilsquirreltree |
 | [Fidohell](areas/fidohell.md) | 11k to 33k | Evil - 3 (crazed fidonian follower, fidonian high priest, hell hound) Neutral - 1 (weary adventurer) |  | fidohell |
-| [Forest of Charms](areas/forestofcharms.md) |  | All squirrels are evil |  | lucky-charms |
+| [Forest of Charms](areas/forestofcharms.md) |  | All squirrels are evil, good - 1 (thorn the guardian) |  | lucky-charms |
 | [Forest of Wolves](areas/forestofwolves.md) | 71 to 2k | Good - 1 (little red riding hood) Evil - 1 (small wolf) Neutral - 2 (chipmunk, squirrel) |  | forestofwolves |
 | [Fraggle Rock](areas/fragglerock.md) | 342 to 50k | Good Evil - 1 |  | fragglerock |
 | [Freaky Fruit Orchard](areas/freakyfruitorchard.md) | 5k to 29k |  |  |  |
@@ -109,7 +109,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Good Humor Truck](areas/goodhumortruck.md) | 18k to 91k | Neutral - 8 (candy center crunch bar, choco taco, fudgesicle bar, giant neapolitan sandwich, great white, orange sherbet pop-up, ...) |  | truck |
 | [Greenhouse](areas/greenhouse.md) | 58 to 20k |  |  |  |
 | [Gremlins](areas/gremlins.md) | 3k to 8k | Evil - 2 (intelligent-looking gremlin, punk gremlin) |  | gremlins |
-| [Grocery Store](areas/grocerystore.md) | 34 to 3k |  |  | groceries |
+| [Grocery Store](areas/grocerystore.md) | 34 to 3k | Neutral - 33 (annoying little girl, bill cosby, blonde, booming voice, brawny, the paper towel giant, brunette, ...) |  | groceries |
 | [Gug City](areas/gugcity.md) | 2k to 42k |  |  |  |
 | [Halo](areas/halo.md) | 373 to 18M | Neutral | yes | halo, halo-belt |
 | [Happy Ed's Chinchilla Farm 2.0](areas/happyedschinchillafarm20.md) | 67k to 114k |  |  | chin2 |
@@ -118,7 +118,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Hellpit](areas/hellpit.md) | 26k to 78k | Evil - 1 (shakkamar the pit lord) |  | hellpit |
 | [Hippie Commune](areas/hippiecommune.md) | 326 to 26k | Good - 21 (birch the handy hippie, charlie the hippie kitty, chicken, honeycomb the teaching hippie, horse, huge cow, ...) Neutral - 5 (ferrah the sewing hippie, lizzie the pottery hippie, magenta the artistic hippie, roan the groovy hippie, sally the sewing hippie) |  | hippies |
 | [Hockey Arena](areas/hockeyarena.md) | 13k to 40k | Neutral - 6 (angry referee, arena official, cyborg defenseman, excited fan, hockey goalie, skeleton right winger) |  | hockeyarena |
-| [Hockey Hall of Fame](areas/hockeyhalloffame.md) | 36k to 121k | Good - 5 (avalanche fan, canucks fan, coyotes fan, gary bettman, nhl commissioner, hurricanes fan) |  | hockeyhalloffame |
+| [Hockey Hall of Fame](areas/hockeyhalloffame.md) | 36k to 121k | Good - 6 (avalanche fan, canucks fan, coyotes fan, gary bettman, nhl commissioner, hurricanes fan, mike bolt, keeper of the cup) |  |  |
 | [Hotel Transylvania](areas/hoteltransylvania.md) | 34 to 616M | Neutral | yes | hoteltrans, hoteltrans2, hoteltrans3 |
 | [House of Trix](areas/houseoftrix.md) | 10k to 19k | Good - 2 (lemon, rabbit) Evil - 4 (little kid, messy kid, mikey, teenager) |  | houseoftrix |
 | [Humpty Dumpty](areas/humptydumpty.md) | 34 to 51k | Good - 10 (chef louis l'oeuf, free-range egg, fried egg, harden boyle, pi, king albert bumen the xii, king's man (eating lunch), ...) Evil - 29 (bad egg (extra large), bad egg (jumbo), bad egg (small), chocolate egg (medium), chocolate egg (small), cracked egg (medium), ...) Neutral - 4 (king's horse, unused egg (large), unused egg (peewee), unused egg (small)) |  | humpty |
@@ -160,7 +160,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Murky Swamps](areas/murkyswamps.md) | 27k to 116k |  |  |  |
 | [Mutations](areas/mutations.md) |  |  |  |  |
 | [Mystic Forest](areas/mysticforest.md) | 92 to 36k | Good - 6 (beautiful deer, bill the wanderer, fluffy rabbit, jumpy rabbit, majestic deer, small rabbit) Evil - 17 (ancient, clean-shaved bandit, elderly, earless bandit, grinning, square-faced bandit, huge wolf, huge, clean-shaved bandit, large wolf, ...) |  | mysticforest |
-| [Myth Area](areas/mytharea.md) | 8k to 121k |  |  |  |
+| [Myth Area](areas/mytharea.md) | 8k to 126k | mostly good |  | mytharea |
 | [NetHack](areas/nethack.md) | 37 to 78k |  |  |  |
 | [New Legoland](areas/newlegoland.md) | 126 to 12k |  |  |  |
 | [Night of Colour 2.0](areas/nightofcolour20.md) | 32M to 155M |  |  | colors, colors-all, colors-high, colors-safe |
@@ -288,7 +288,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Azziruth's Lair](areas/azziruthslair.md) | 574k to 599k |  |  | azziruthslair |
 | [Balooga Falls](areas/baloogafalls.md) | 43 to 3.5M |  |  |  |
 | [Balur's Cave](areas/balurscave.md) | 8k to 33k | Good - 1 (ghost of balur, master of stone) |  | balur |
-| [Bandit Hut](areas/bandithut.md) | 280 to 26k | evil |  | bandithut |
+| [Bandit Hut](areas/bandithut.md) | 280 to 26k | evil, neutral - 1 (two-headed dog) |  | bandithut |
 | [Banshee's Lair](areas/bansheeslair.md) | 35 to 152M | Good - 1 (guyahi, the banshee queen) Neutral - 3 (elven guardian (undead), loyal hound, yihan, the elven shade) | yes | banshees, banshees12, banshees2, banshees13 |
 | [Banyan Tree](areas/banyantree.md) | 17k to 59k |  |  |  |
 | [Barovia](areas/barovia.md) | 43 to 84k |  |  |  |
@@ -701,7 +701,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Satellite Tracking Station](areas/satellitetrackingstation.md) | 329 to 64k | Good Neutral |  | satellite |
 | [Schroedinger's Lab](areas/schroedingerslab.md) | 43k to 45k |  |  |  |
 | [Science Wastelands](areas/sciencewastelands.md) |  |  |  |  |
-| [Section Z](areas/sectionz.md) | 13k to 138M | Slightly Evil | yes | sectionz, sectionz-arcade, sectionz-fast, sectionz-20, sectionz-40 |
+| [Section Z](areas/sectionz.md) | 13k to 138M | Slightly Evil, neutral - 1 (massive generator) | yes | sectionz, sectionz-arcade, sectionz-fast, sectionz-20, sectionz-40 |
 | [Silicon Wraiths HQ](areas/siliconwraithshq.md) | 3k to 177k | Neutral - 8 (amazon of a female gang-member, bulky, heavily muscled gang-member, ex-military gang-member, grungy gang-member, hyper-alert gang member, intently concentrating gang-member, ...) |  | siliconwraithshq |
 | [SolChem](areas/solchem.md) | 92 to 46k | Neutral - 6 (dmr scientist, huge dmr member, huge rager member, righteous dmr member, slick dmr member, tough rager member) |  | solchem |
 | [Space Simulator](areas/spacesimulator.md) | 149 to 93k |  |  |  |

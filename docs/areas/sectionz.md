@@ -3,7 +3,7 @@
 **Science**, mob class 13k to 138M
 
 - **Creator:** Kikipopo
-- **Align:** Slightly Evil
+- **Align:** Slightly Evil, neutral - 1 (massive generator)
 - **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
 - **Hit around:** No
 - **Timer:** 8 hours

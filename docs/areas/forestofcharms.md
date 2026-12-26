@@ -3,7 +3,7 @@
 **Chaos**
 
 - **Creator:** Mimic
-- **Align:** All squirrels are evil
+- **Align:** All squirrels are evil, good - 1 (thorn the guardian)
 - **Reset:** Normal
 - **Hit around:** No
 - **Rewards:** Mskill boost Gear with multiple options

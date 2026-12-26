@@ -1,25 +1,26 @@
 #class {roomnum} {kill};
 #class {roomnum} {open};
 
-#NOP -- The game's own room numbers (MIP code BAH, see modules/mip/room.tin) and which room of our map each one is. Read by loadmap.;
-#NOP -- The known numbers are kept in small tables of 100, since one variable per room made logging in and saving slow with the whole mud in it.;
-#NOP -- roomnum_307 {{30793}{17743}} holds the numbers 30700 to 30799, each with its room on our map, 0 when it turned out unsure.;
-#NOP -- The game keeps its numbers for good, also after a reboot.;
+#NOP -- Two numbers name a room: game_roomnum is the one the game sends (MIP code BAH, see modules/mip/room.tin), roomvnum is the one on our map.;
+#NOP -- This file turns a game_roomnum into its roomvnum. Read by loadmap.;
+#NOP -- The known pairs are kept in small tables of 100, since one variable per room made logging in and saving slow with the whole mud in it.;
+#NOP -- vnum_by_game_307 {{30793}{17743}} holds every game_roomnum from 30700 to 30799 with its roomvnum, 0 when it turned out unsure.;
+#NOP -- A game_roomnum stays the same for good, also after a reboot.;
 
-#NOP -- .roomnum_find <variable>: the map room for the number of the room you are in, 0 when there is none we can trust.;
+#NOP -- .roomnum_find <variable>: the roomvnum of the room you are in, 0 when there is none we can trust.;
 #alias {.roomnum_find} {
     #var {%1} 0;
-    #if {!&{room[gamenum]} || "$room[gamenum]" == ""} {
+    #if {!&{room[game_roomnum]} || "$room[game_roomnum]" == ""} {
         #return;
     };
-    #math roomnum_group {$room[gamenum] / 100};
-    #if {!&{roomnum_${roomnum_group}[$room[gamenum]]}} {
+    #math roomnum_group {$room[game_roomnum] / 100};
+    #if {!&{vnum_by_game_${roomnum_group}[$room[game_roomnum]]}} {
         #return;
     };
-    #var {%1} {${roomnum_${roomnum_group}[$room[gamenum]]}};
+    #var {%1} {${vnum_by_game_${roomnum_group}[$room[game_roomnum]]}};
 };
 
-#NOP -- .roomnum_fits <map room> <variable>: 1 when that map room has the name and exits of the room findhere is looking at.;
+#NOP -- .roomnum_fits <roomvnum> <variable>: 1 when that map room has the name and exits of the room findhere is looking at.;
 #alias {.roomnum_fits} {
     #var {%2} 0;
     #var roomnum_name {};

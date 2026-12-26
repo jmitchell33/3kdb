@@ -8,7 +8,7 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 2n, 3w, enter
 - **Getting back:** leave, 3e, 2s, enter, 12s, portal
-- **Align:** evil
+- **Align:** evil, neutral - 1 (two-headed dog)
 - **More:** Search for a hut in the plains north of Wayhaven. Bandits are digging a tunnel to destroy the Muggers of Wayhaven. Often 2 or 3 bandits in each room.
 - **Way in:** Kill the old man, then `search rug` and `open door` for the trapdoor. A bandit has the key to the armory, Fritz and Linus have the keys to the quarters. In the leader's quarters `search mirror` opens the secret room, with coins in its chest. The bodyguard's chest has a wand (`search chest`), and the armory had two enchanted weapons.
 - **Bot mobs:** An old man is here, smiling at you, A bandit, Bruiser the bandit thug, Bubo the bandit scout, Butch the thug bandit, A two-headed dog, Fritz the professional bodyguard, Linus the bandit leader
@@ -18,7 +18,7 @@
 
 ## Counted kills
 
-One bot round gave 3,376 coins (with 7/7 fleecing) and 18 items.
+One bot round gave 3,376 coins (with 6/6 fleecing) and 18 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|

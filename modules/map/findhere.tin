@@ -11,9 +11,9 @@
 	#NOP -- Save the player's own brief setting so it can be put back when the search ends. A findhere run;
 	#NOP -- while a search is already going keeps the first one, since brief is already off by then;
 	#NOP -- A room number we know (modules/map/roomnum.tin) needs no description, so brief is left alone then;
-	#var findhere_numroom 0;
-	#if {"$finding_here" != "on" && "%1" != "nonumber"} {.roomnum_find findhere_numroom};
-	#if {$findhere_numroom == 0 && ("$finding_here" != "on" || !$findhere_brief_sent)} {
+	#var findhere_roomvnum 0;
+	#if {"$finding_here" != "on" && "%1" != "nonumber"} {.roomnum_find findhere_roomvnum};
+	#if {$findhere_roomvnum == 0 && ("$finding_here" != "on" || !$findhere_brief_sent)} {
 		#var findhere_brief {};
 		#var findhere_brief_ask 1;
 		#var findhere_brief_sent 1;
@@ -24,7 +24,7 @@
 	#var findstep {};
 	#var findblocked {};
 
-	#if {$findhere_numroom == 0} {
+	#if {$findhere_roomvnum == 0} {
 		rating;
 		#send !brief off yes;
 	};
@@ -58,7 +58,7 @@
 #var findhere_brief_ask 0;
 #NOP -- findhere_brief_sent is 1 while a search has your brief changed. A search by room number never changes it.;
 #var findhere_brief_sent 0;
-#var findhere_numroom 0;
+#var findhere_roomvnum 0;
 #NOP -- brief_quiet counts the brief changes a ride sent by itself (common/map/rides.tin), so their answers are hidden.;
 #NOP -- brief_asked is 1 while a ride waits for your setting. brief_user starts empty, since this login can be another character.;
 #var brief_quiet 0;
@@ -298,13 +298,13 @@
 	.findhere_exitsig;
 	#NOP -- The game's own room number settles it when the room we have for it still looks like this one.;
 	#NOP -- If it doesn't, the number is wrong, so search again the usual way with the description and all;
-	#if {$findhere_numroom > 0} {
+	#if {$findhere_roomvnum > 0} {
 		#var findnum_ok 0;
-		.roomnum_fits {$findhere_numroom} findnum_ok;
+		.roomnum_fits {$findhere_roomvnum} findnum_ok;
 		#if {$findnum_ok} {
 			#var findroom {};
-			#var findroom[$find_count][$findhere_numroom] {};
-			#var findhere_numroom 0;
+			#var findroom[$find_count][$findhere_roomvnum] {};
+			#var findhere_roomvnum 0;
 			.findhere_result;
 			#return;
 		};

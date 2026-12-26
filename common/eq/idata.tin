@@ -823,6 +823,7 @@
     #list idAskList create {$idAsk};
     #var idTypePick {};
     #var idF {{card}{}{unknown}{}{thief}{}{realm}{}};
+    #var idKind {};
     #foreach {$idAskList[%*]} {idW} {
         #NOP -- The filter words, the rest are kinds, slots and words to look for.;
         #var idIsFilter 1;
@@ -837,6 +838,10 @@
         };
         #elseif {"$idW" == "{thief|thieves}"} {
             #var idF[thief] {1};
+        };
+        #elseif {"$idKind" == "" && "$idW" == "{food|drink|alcohol|foods|drinks}"} {
+            #var idKind {$idW};
+            #replace {idKind} {{s$}} {};
         };
         #elseif {"$idW" == "{chaos|fantasy|science|pinnacle|newbieland}"} {
             #var idF[realm] {$idW};
@@ -873,6 +878,10 @@
     };
     #list idWantList create {$idWant};
     #foreach {$idSlots} {idS} {
+        #NOP -- Food, drink and alcohol have a list of their own, gone through below.;
+        #if {"$idKind" != ""} {
+            #break;
+        };
         #NOP -- sword and axe take the two handed ones too (2hsword, 2haxe).;
         #if {"$idSlotPick" != "" && "$idS" != "$idSlotPick" && "$idS" != "2h$idSlotPick"} {
             #continue;
@@ -900,9 +909,15 @@
     };
     #NOP -- Items with a card that aren't on the list are looked through too (idCards_<first letter> in common/eq/item_data_game.tin),;
     #NOP -- unless a slot was asked for, since a card doesn't tell the slot.;
-    #if {"$idSlotPick" == "" && "$idF[card]" != "0"} {
-        #foreach {$idCardLetters} {idS} {
-            #foreach {${idCards_$idS}} {idK} {
+    #if {"$idKind" != "" || ("$idSlotPick" == "" && "$idF[card]" != "0")} {
+        #var idScan {$idCardLetters};
+        #var idScanName {idCards};
+        #if {"$idKind" != ""} {
+            #var idScan {$idKind};
+            #var idScanName {idKind};
+        };
+        #foreach {$idScan} {idS} {
+            #foreach {${${idScanName}_$idS}} {idK} {
                 .id_get_any {$idK};
                 #if {"$idTypePick" != "" && "$idCur[type]" != "$idTypePick"} {
                     #continue;
@@ -973,6 +988,9 @@
         #var idK {$idHits[$idI]};
         .id_get_any {$idK};
         .id_power;
+        #if {"$idKind" != ""} {
+            #format {idCur[slot]} {%n} {$idKind};
+        };
         #if {"$idCur[area]" == ""} {
             .id_source {$idK};
             #var idCur[area] {$idSrcArea};
@@ -1149,7 +1167,9 @@
     .id_help_row {idata nocards} {items nobody has examined yet (idata nocards swords)};
     .id_help_row {idata unknown} {items with no area, mob or stats yet, or one of them (idata unknown area)};
     .id_help_row {idata <realm>} {items from one realm (idata fantasy rings, idata chaos nocards)};
+    .id_help_row {idata food} {what can be eaten. idata drink and idata alcohol too, words and realms work with them};
     .id_help_row {idata thief} {items from areas with a mob that steals};
+    .id_help_row {short words} {three letters of a kind, slot or filter are enough (idata foo, idata hel, idata fan swo)};
     .id_help_row {idata <number>} {the card for that row of the last list};
     .id_rule_wide;
     #var idSlotText {$idSlots};
@@ -1161,6 +1181,16 @@
 } {2};
 
 #alias {idata} {
+    #NOP -- Three letters of a keyword are enough. Stat words stay as they are, since idata ring cha looks for charisma.;
+    #if {"%0" == "" || " %0 " == "%i%* cha %*"} {
+        .idata_run %0;
+        #return;
+    };
+    .kw_line {food;drink;alcohol;random;cards;nocards;unknown;thief;chaos;fantasy;science;pinnacle;newbieland;weapon;armour;armor;bag;light;$idSlots} {keys;kills} {%0};
+    .idata_run $kwOut;
+};
+
+#alias {.idata_run} {
     #if {"%0" == "help"} {
         .id_help;
         #return;
