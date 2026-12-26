@@ -15,9 +15,11 @@
 
 ## Counted kills
 
+One bot round gave 5,717 coins (with 6/6 fleecing) and 3 items.
+
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Gate Guard | 56,666 | ? | 0 | 1 | A suit of armor, Dragonscale Shield, A spiked, silver blade |
+| Gate Guard | 56,666 | ? | ? | 1 | A suit of armor, Dragonscale Shield, A spiked, silver blade |
 | Villager (undead) | 51,818 to 54,278 | 0 | 0 | 1 |  |
 | Scared Villager | 25,888 to 28,844 | 661 | 800 | 1 |  |
 

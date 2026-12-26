@@ -121,7 +121,44 @@
     .map_run $bot[start_vnum];
 };
 
+#NOP -- .bot_known <name>: sets bot_known to 1 when there is a bot with that name. Without one it says so and lists the closest names,;
+#NOP -- because the start would go on with the bot used before, or with no bot at all.;
+#alias {.bot_known} {
+    #var bot_known 0;
+    #local bk_i 0;
+    #local bk_like {};
+    #local bk_want {%1};
+    #local bk_have {};
+    #replace bk_want {{[^A-Za-z0-9]}} {};
+    #loop 1 &botlist_alias[] bk_i {
+        #if {"$botlist_alias[$bk_i]" == "%1"} {
+            #var bot_known 1;
+            #return;
+        };
+        #local bk_have {$botlist_alias[$bk_i]};
+        #replace bk_have {{[^A-Za-z0-9]}} {};
+        #if {"$bk_want" != "" && "$bk_have" == "%*$bk_want%*"} {
+            #local bk_like {$bk_like $botlist_alias[$bk_i]};
+        };
+    };
+    #if {"$bk_want" == ""} {
+        #echo {<faa>Which bot? Type its name right after the + or -, like <cfc>+taslen<faa>.<088>};
+    } {
+        #format bk_want {%p} {%1};
+        #echo {<faa>There is no bot named %s.<088>} {$bk_want};
+    };
+    #if {"$bk_like" != ""} {
+        #format bk_like {%p} {$bk_like};
+        #echo {  <ccc>Did you mean:<088> %s} {$bk_like};
+    };
+    #echo {  <ccc>Type <cfc>botlist<ccc> to see every bot, or <cfc>botlist <words><ccc> to search.<088>};
+} {2};
+
 #alias {+%1} {
+    .bot_known {%1};
+    #if {!$bot_known} {
+        #return;
+    };
     #NOP -- This assumes your 3k location and the map location are in sync;
     
     #var bot[alias] %1;
@@ -161,6 +198,10 @@
 
 
 #ALIAS {-%1} {
+    .bot_known {%1};
+    #if {!$bot_known} {
+        #return;
+    };
     #var bot[alias] %1;
 
     #macro {1} {

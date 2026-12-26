@@ -40,7 +40,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [B Sharp Jazz Club](areas/bsharpjazzclub.md) | 23k to 72k |  |  |  |
 | [Barney's Studio](areas/barneysstudio.md) | 92 to 4k |  |  |  |
 | [BBN Planet](areas/bbnplanet.md) | 3k to 19k | Neutral - 6 (anal-retentive technician, dirty technician, dorky looking technician, overweight technician, short, greasy technician, troll-like technician) |  | bbnplanet |
-| [Beavis and Butthead](areas/beavisandbutthead.md) | 373 to 8k |  |  |  |
+| [Beavis and Butthead](areas/beavisandbutthead.md) | 373 to 8k | Good - 3 (anderson looks cool with his socks up, stewart wants to come out of the closet now, stewart's mum is crying) Neutral - 3 (beavis is here picking his nose, butthead is standing here, scratching his butt, cornholio, the almighty bunghole) |  | beavisandbutthead |
 | [Bennebroek Manor](areas/bennebroekmanor.md) | 8k to 16k |  |  |  |
 | [Big Red Shoe](areas/bigredshoe.md) | 156 to 2k | Good - 1 (big toe) |  | bigredshoe |
 | [Billy Bob's Big Top Circus](areas/billybobsbigtopcircus.md) | 8k to 103k | Good - 4 (elephant follower, elephant leader, horse trainer, motorcycle daredevil) Evil - 5 (albino tiger, dancing poodle, human cannonball, juggler, tightrope walker) Neutral - 2 (prancing horse, ring master) |  | bigtop |
@@ -87,7 +87,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Dragonball Z](areas/dragonballz.md) | 92 to 61k | Good - 7 (goku, krillin, scientist, street sweeper riding a zamboni, tien, yajirobe, ...) Evil - 1 (piccolo) Neutral - 4 (brontosaurus, filthy vulture, pterodactyl, sabertooth tiger) |  | dbz |
 | [Dragonlance Solace](areas/dragonlancesolace.md) | 92 to 6k | Good - 1 (tasslehoff burfoot) Evil - 1 (a rat) |  |  |
 | [Dundee Poachers](areas/dundeepoachers.md) | 751k to 16.8M | Neutral |  | dundee8, dundee63, dundee64, dundee65, dundee73, dundee83, dundee87, dundee1, dundee2, dundee12, dundee3, dundee13, dundee4, dundee14, dundee5, dundee6, dundee7, dundee15, dundee16, dundee17, dundee18 |
-| [Easter Bunny Academy](areas/easterbunnyacademy.md) | 373 to 41k |  |  |  |
+| [Easter Bunny Academy](areas/easterbunnyacademy.md) | 373 to 41k | Evil - 4 (apprentice easter bunny, bunny academy quartermaster, easter bunny guard, master easter bunny) |  | easterbunnyacademy |
 | [Einstein's Cottage](areas/einsteinscottage.md) | 13k to 241k |  |  |  |
 | [Electric Cave](areas/electriccave.md) | 31k to 34k | Evil |  | electriccave |
 | [Elemental Plane of Earth](areas/elementalplaneofearth.md) |  |  |  |  |
@@ -390,7 +390,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Hobgoblin Cave](areas/hobgoblincave.md) | 34 to 6k | Evil - 3 (hobgoblin kid, mean hobgoblin, ugly hobgoblin) Neutral - 1 (mad hobgoblin) |  | hobgoblin |
 | [Hole](areas/hole.md) | 80k to 83k |  |  |  |
 | [Houses of the Rich](areas/housesoftherich.md) | 3k to 22k |  |  |  |
-| [Hovel](areas/hovel.md) | 64k to 68k |  |  |  |
+| [Hovel](areas/hovel.md) | 64k to 68k | Evil - 1 (karticos, arch-mage of the pearl trident) |  | hovel |
 | [Hut](areas/hut.md) | 356k to 357k | Neutral - 1 (hermit) |  | hut |
 | [Hut](areas/hut2.md) |  |  |  |  |
 | [Ice Crevice](areas/icecrevice.md) |  |  |  |  |
@@ -426,7 +426,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mage Tower](areas/magetower.md) | 79 to 5.2M | Neutral : 3 Good : 15 Honorable : 7 |  | magetower |
 | [Marble Castle](areas/marblecastle.md) |  | Honorable |  |  |
 | [Marble Plinths](areas/marbleplinths.md) | 2M to 201M | Neutral - 1 (aspirant for the queen's favor) |  |  |
-| [Marsh Goblins](areas/marshgoblins.md) | 13k to 16k |  |  |  |
+| [Marsh Goblins](areas/marshgoblins.md) | 13k to 16k |  |  | marshgoblins |
 | [Masque](areas/masque.md) | 92k to 272k |  |  |  |
 | [Maze](areas/maze.md) | 6k to 29k |  |  |  |
 | [Medlar Castle](areas/medlarcastle.md) | 175 to 877k | Good - 3 (medlar guard captain (empowered), storm giant guard, wandering storm giant) Evil - 1 (celestial sorceress (darkened)) Neutral - 2 (rat, snowcat) |  | medlarcastle |
@@ -449,7 +449,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [New Arovian Graveyard](areas/newaroviangraveyard.md) | 391 to 27k | Evil - 5 (bloated alkanen, gibbering trist, malevolent pherale, malicious jendore, rift shadow) Neutral - 1 (some vines) |  | newaroviangraveyard |
 | [Nomad Camp](areas/nomadcamp.md) | 3k to 7k | Evil - 1 (fierce desert nomad) |  | nomadcamp |
 | [Norgrith Manor](areas/norgrithmanor.md) | 3k to 52k | Neutral Good |  | norgrithmanor |
-| [Orc Tunnel](areas/orctunnel.md) | 33k to 41k |  |  |  |
+| [Orc Tunnel](areas/orctunnel.md) | 33k to 41k | Evil - 4 (burly orc, orc bodyguard, orc commander, orc thief) |  | orctunnel |
 | [Orc Village](areas/orcvillage.md) | 7.5k to 155k | Evil |  | orc-village |
 | [Order of the Lost Knights - Knight Training Arena](areas/orderofthelostknightsknighttrainingarena.md) | 69k to 167M |  |  |  |
 | [Order of the Lost Knights](areas/orderofthelostknights.md) |  |  |  | knights |
