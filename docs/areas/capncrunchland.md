@@ -10,6 +10,8 @@
 - **Getting there:** enter, 3w, s, u, slide spoon
 - **Getting back:** boat, say crunch ...wait fore, kill cap'n 26k : Cap'n steer, plank, jump, w, nw, enter basket, d, n, 3e, vortex
 - **More:** Search for an eating implement in western Chaos to land on the beach. Explore the ship S. S. Guppy and sail to Crunchberry Island. For mid levels, many monsters. Most are safe to wimpy from, but two do not let you wimpy and fight well. Difficulty among Chaos areas: medium.
+- **Bot mobs:** Seadog, Harry S. Hippo, Smedley the Elephant, Cap'n Horatio Crunch, Chockle the Blob, Turtle, Shark, Wilma the White Whale, Jean La Foote, the Bare Foot Pirate, Crunchberry Beast, Alien Cap'n Crunch, Sidney Soggy, Sylvester Soggy, Squish the Sogmaster
+- **Bots:** `capncrunchland`
 
 [All areas](../areas.md)
 

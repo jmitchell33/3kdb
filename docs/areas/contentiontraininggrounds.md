@@ -10,7 +10,7 @@
 - **Getting there:** enter, u, 4n, d, 12n, 13w, se
 - **Getting back:** nw, 13e, 12s, u, 4s, d, out
 - **Note:** A fenced training field with sparring rings. The guard at the gate blocks the way in until it is killed. The fighters, boys, observers and the bookie don't attack first, and they leave no corpse or coins. The trailer shop keeper is left alone. The Ring of Contention north of the Center Divider has no way in from the field.
-- **Bot mobs:** Guard, Observer, Bookie, Boy, An Innocent Looking Boy, Boxer, Dude, Fighter, Wannabe Fighter, Weight Lifter, An Inconspicious Man
+- **Bot mobs:** Guard, Observer, Bookie, Boy, An Innocent Looking Boy, Boxer, Dude, Fighter, Wannabe Fighter, Weight Lifter, An Inconspicious Man, A guard stands lax against the gate, A man walks around observing, A bookie sits at the table, A boy trains with a chain, A boy lounges around, A boy lays on a bunk, A boy takes stance at you, A guy lifts weights, A fighter fumbles around with his small weapon, A fighter points a knife at you, An inconspicuous man
 - **Bots:** `contention`
 - **More:** Small area, mobs leave little or no gear or coins. The sparring rings are no teleport and no followers. After beating both rings, exploring further may turn up a hidden ring with the Challenge Fighter. Past that are the Green Lightning Member and the F.t.s Gang Member, who ask something, and the right answer may win a reward.
 

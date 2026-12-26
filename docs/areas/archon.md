@@ -9,7 +9,7 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, e, climb pipe, u
 - **Getting back:** d, slide, w, vortex
-- **Bot mobs:** An archer, A banshee, A basilisk, A benevolent wizard, A djinni, A dragon, An evil looking breed, An evil looking changeling, An evil looking juggernaut, An evil sorceress, A goblin, A Huge Fire Elemental, A knight, A manticore, A phoenix, A stone golem, A troll, A unicorn, A valkyrie
+- **Bot mobs:** An archer, A banshee, A basilisk, A benevolent wizard, A djinni, A dragon, An evil looking breed, An evil looking changeling, An evil looking juggernaut, An evil sorceress, A goblin, A Huge Fire Elemental, A knight, A manticore, A phoenix, A stone golem, A troll, A unicorn, A valkyrie, An evil looking mage
 - **Bots:** `archon`
 - **More:** An 8 by 8 board entered from the Chess Board, its second level, with larger pieces. Many monsters, some coins and a few items to donate. Staying too long can poison you and take away strength. A priest may cure it with 'cleanse'. Difficulty among Chaos areas: fairly easy.
 

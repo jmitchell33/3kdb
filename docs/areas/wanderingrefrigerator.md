@@ -7,6 +7,7 @@
 - **Rewards:** Quest - #1 Marbles
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'A HUGE Refrigerator' - open refrigerator
+- **Way in roams:** `go fridge` finds the way in and takes it, `chaosfind fridge` only walks you to it (A HUGE refrigerator).
 - **Getting back:** leave - you'll be dropped off in a random spot in Chaos.
 - **More:** Difficulty among Chaos areas: medium. Its Freezer is much harder. A fridge that moves around Chaos. Find it and open refrigerator. Dark inside, bring a light. Mostly food mobs, 8k to 28k, nearly all not aggressive, none hunt, but they hit somewhat hard. The bottom is easiest, jump to go up to harder levels. Chaos Refrigerator: The Freezer part, by Artex, is harder than the rest.
 
@@ -18,7 +19,7 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| The lightbulb | 27,568 to 27,674 | 0 | 0 | 1 |  |
+| The lightbulb | 26,610 to 27,674 | 0 | 0 | 1 |  |
 
 ## Mob info
 

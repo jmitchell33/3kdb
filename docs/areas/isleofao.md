@@ -13,6 +13,7 @@
 - **Bot mobs:** Mollig, Faelst, Zaubernuss, Spuue, Maelicious, Gibbergeist, Phester, Luerk, Aasgeier, Widerlich, Ubel, Gesundheit, Krug
 - **Bots:** `isleofao`
 - **More:** Jungle island for mid to high levels with a storyline. Mobs carry various gear.
+- **Wayhaven library:** Goblins who fled the Mage Wars settled here. The ferry service sails to it.
 
 [All areas](../areas.md)
 

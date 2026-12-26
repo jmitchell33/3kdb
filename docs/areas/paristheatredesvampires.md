@@ -3,6 +3,7 @@
 **Chaos**, mob class 9k to 213k
 
 - **Creator:** Santiago
+- **Align:** Evil - 2 (santiago, usher)
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 40
 - **Reset:** Natural, usually 30-50 minutes
@@ -12,6 +13,15 @@
 - **More:** Difficulty among Chaos areas: hard. Theatre entered by invitation only. Horrors hide behind the stage. The vampires' lair is easier to find than to leave. Said to hold many treasures. No teleport and no quit.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Santiago | 40,514 | 0 | 0 | 1 |  |
+| Usher | 21,823 | 0 | 0 | 1 |  |
 
 ## Mob info
 

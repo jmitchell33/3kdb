@@ -11,7 +11,7 @@
 - **Getting back:** w, s, 3w, vortex
 - **Note:** A very exciting area for a low-level character to explore. Many hidden enemies that jump out when you search things, and several fun pieces of equipment. Find all the pieces of Mr. Potato Head and attach them to his body to receive the Potato Sword. Be careful of the no-port trap room though.
 - **Trap:** enter hole beside the dresser drops you under a lego piece with no way out (no-port), the map avoids it.
-- **Bot mobs:** Centipede
+- **Bot mobs:** Centipede, A centipede, A big lego castle, Jaguar XJ220, French fries, Jack-in-a-box, Demonlips
 - **Bots:** `bedroom`
 - **More:** Difficulty among Chaos areas: fairly easy. You are small and run around a room under the furniture. Most mobs are 7k to 9k. Has a mini quest.
 

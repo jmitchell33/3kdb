@@ -11,7 +11,7 @@
 - **Rewards:** Coins - about 3,254 from 13 kills (5/5 fleecing) Items - Crescent Sword (enchanted) (Man), Mirror of Sending (charged) (Man), Superior Sword (enchanted) (Man), Scroll (Man)
 - **Rooms:** 23
 - **Note:** You need the ship both ways, wait for it at the dock
-- **Bot mobs:** Nomadic Man, Nomadic Woman, Shepherd, Goat, Artin, Said
+- **Bot mobs:** Nomadic Man, Nomadic Woman, Shepherd, Goat, Artin, Said, Artin (powerful), Said (scholarly)
 - **Bots:** `nomads`
 - **More:** Nomad camp. One part of a set of items may be found here, useful for new players.
 

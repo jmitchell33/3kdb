@@ -13,6 +13,7 @@
 - **Bots:** zithel
 - **Align:** Evil - 4 (the elven guards, Rahshaiya, Koh, the succubus in Cell 2), neutral - 2 (ghost-like servant hovers here, huge white canvas sheet)
 - **Bot mobs:** Zith-el elvish guard, Rahshaiya, An elf practicing martial arts, A woman chained to the wall
+- **Wayhaven library:** The hidden stronghold of Kumahl, a nethermancer who led armies of undead in the Mage Wars.
 
 [All areas](../areas.md)
 

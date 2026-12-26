@@ -10,7 +10,7 @@
 - **Rewards:** Coins - none, the mobs carry no gold Items - Dog collar (Dog)
 - **Rooms:** 21
 - **Note:** the dogs hunt you from room to room.
-- **Bot mobs:** Dog, Dog Pack, A pack of feral cats
+- **Bot mobs:** Dog, Dog Pack, A pack of feral cats, Feral cat, A red fox
 - **Bots:** `darklyndpark`
 - **More:** Small, dangerous park full of wild packs of former pets. Beat the pack first, then its single members attack. Only for those who can handle large groups.
 

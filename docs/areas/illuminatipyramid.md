@@ -7,6 +7,7 @@
 - **Rooms:** 22
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'An Illuminati Pyramid' - enter pyramid
+- **Way in roams:** `go illuminatipyramid` finds the way in and takes it, `chaosfind illuminatipyramid` only walks you to it (An Illuminati Pyramid).
 - **Getting back:** out - you'll be dropped off somewhere randomly inside Chaos
 - **Rewards:** Heavy Automatic Machine Gun (illuminated), Sniper Rifle (illuminated), Turquoise ring, Illuminati Conspiracy Theory Coins - about 5,240 from 16 kills (5/5 fleecing)
 - **Note:** The way in is a pyramid that roams the Chaos streets. go illuminatipyramid finds it and enters it, out lands wherever it has roamed to. About 17 mobs, some wander (Forrest Gump, Lee Harvey Oswald, Janet Reno). The Inner Sanctum portal in the Pyramid Chamber never opened, not even after killing the All-Seeing Illuminati Pyramid. The golden apple on the table, the emblems and passwords did nothing. Under the compound (d from the north yard) is blocked.

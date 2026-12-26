@@ -10,7 +10,7 @@
 - **Getting there:** portal, 12n, leave, 11n, path
 - **Getting back:** out, 2n, 4e, 6n, 7e, portal
 - **Speedrun:** `go hobgoblincave` (the cave entrance). Hobgoblins jump out there, grab you on the way down under the rock slab and guard the arcane chamber until they are dead.
-- **Bot mobs:** Hobgoblin, Hobgoblin mage
+- **Bot mobs:** Hobgoblin, Hobgoblin mage, A hobgoblin, A mean hobgoblin, An ugly hobgoblin, A mad hobgoblin, The hobgoblin mage
 - **Bots:** `hobgoblin`
 - **More:** Mobs 75 to 675, 20 rooms. Good for beginners. Fairly small, dark cave full of easy hobgoblins. Many crude weapons to donate.
 - **Note:** Two hobgoblins jump out at the cave entrance and block the way until you kill them, others inside grab you or shove you back. The rooms under the rock slab are d from the lair. The hobgoblin mage is the top mob at 6k. The Hobgoblin quest (qdata hobgoblin) plays out here.

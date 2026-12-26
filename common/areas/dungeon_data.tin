@@ -1054,6 +1054,8 @@
     .dd_help_row {ddata scaler <n>} {every area at scaler n, side by side};
     .dd_help_row {ddata class <size>} {areas and scalers that field mobs that size};
     .dd_help_row {ddata creator <name>} {areas made by that creator};
+    .dd_help_row {ddata realm <realm>} {areas in that realm, ddata fantasy works too};
+    .dd_help_row {ddata unknown} {areas that scale but have no mob sizes for any scaler yet};
     .dd_help_row {ddata jumps [dungeon]} {scalers where class at least doubles};
     .dd_help_row {ddata fixed} {areas the scaler does nothing to};
     .dd_help_row {ddata bonus} {scalers where kills paid bonus eternal gxp};
@@ -1268,6 +1270,67 @@
             #echo {%s} {  <fab>No dungeon was made by <efc>%1<088>};
         };
         .dd_rule;
+    };
+} {2};
+
+#NOP -- .dd_count_row <index>: the index row of one dungeon, with how many scalers have a class;
+#alias .dd_count_row {
+    #var ddCount 0;
+    #loop 1 &dungeonScaler[] {ddJ} {
+        #if {"$dungeonScaler[$ddJ][key]" == "$dungeonInfo[%1][key]" && "$dungeonScaler[$ddJ][cls]" != ""} {
+            #math ddCount {$ddCount + 1};
+        };
+    };
+    #if {!$dungeonInfo[%1][scaling]} {
+        #var ddCount {fixed};
+    };
+    #elseif {$ddCount == 0} {
+        #var ddCount {none};
+    };
+    #if {"%2" == "" || "%2" == "$ddCount"} {
+        #math ddFound {$ddFound + 1};
+        .dd_idx_row {$dungeonInfo[%1][name]} {$dungeonInfo[%1][town]} {$dungeonInfo[%1][low]} {$dungeonInfo[%1][high]} {$ddCount};
+    };
+} {2};
+
+#NOP -- ddata realm <realm>: the realm comes from adata, by the dungeon's name;
+#alias .dd_realm {
+    #var ddNeedle {%1};
+    #format {ddNeedle} {%l} {$ddNeedle};
+    #if {"$ddNeedle" == ""} {
+        #echo {  <fab>Give a realm. <fff>ddata realm fantasy<088>};
+        #return;
+    };
+    .dd_title {DUNGEONS IN REALM %1} {};
+    .dd_idx_row {Dungeon} {Creator} {Low} {High} {Scalers};
+    #var ddFound 0;
+    #loop 1 &dungeonInfo[] {ddI} {
+        .ad_map_key {$dungeonInfo[$ddI][name]};
+        #if {"$adKey" == ""} {
+            #continue;
+        };
+        .ad_get {$adKey};
+        #format {ddHay} {%l} {$adCur[realm]};
+        #if {"$ddHay" == "%*$ddNeedle%*"} {
+            .dd_count_row {$ddI} {};
+        };
+    };
+    .dd_rule;
+    #if {!$ddFound} {
+        #echo {%s} {  <fab>No dungeon in a realm called <efc>%1<fab>. The realms are <fff>chaos fantasy science pinnacle newbieland<088>};
+    };
+} {2};
+
+#alias .dd_unknown {
+    .dd_title {DUNGEONS WITH NO SCALER SIZES YET} {};
+    .dd_idx_row {Dungeon} {Creator} {Low} {High} {Scalers};
+    #var ddFound 0;
+    #loop 1 &dungeonInfo[] {ddI} {
+        .dd_count_row {$ddI} {none};
+    };
+    .dd_rule;
+    #if {!$ddFound} {
+        #echo {  <cfc>Every dungeon that scales has at least one scaler with mob sizes<088>};
     };
 } {2};
 
@@ -1491,7 +1554,17 @@
                         } {
                             #if {"$ddArg1" == "{creator|town}"} {
                                 .dd_town {$ddArg2};
-                            } {
+                            };
+                            #elseif {"$ddArg1" == "realm"} {
+                                .dd_realm {$ddArg2};
+                            };
+                            #elseif {"$ddArg1" == "{chaos|fantasy|science|pinnacle|newbieland}" && "$ddArg2" == ""} {
+                                .dd_realm {$ddArg1};
+                            };
+                            #elseif {"$ddArg1" == "unknown"} {
+                                .dd_unknown;
+                            };
+                            #else {
                                 #if {"$ddArg2" == ""} {
                                     .dd_show {$ddArg1};
                                 } {

@@ -11,6 +11,7 @@
 - **Mobs:** Slithering Death, Small Snake
 - **Rewards:** Coins - none Items - none seen
 - **More:** Tomb with tests of wisdom, knowledge and courage. Few monsters. No teleport. Take care not to get sealed inside.
+- **Wayhaven library:** The books place the tomb in Taslen. He was buried with only an ornamental hammer from his family of armour crafters.
 
 [All areas](../areas.md)
 

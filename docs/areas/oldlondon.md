@@ -11,6 +11,8 @@
 - **Getting back:** 3s, 3w, vortex
 - **Note:** Do the Jack the Ripper quest first if you still need it: the bot kills the suspects and the police you have to talk to.
 - **More:** 19th Century London: Difficulty among Chaos areas: easy. This part is easier than the part by Samiel. 19th Century London: Difficulty among Chaos areas: medium. London of the 1800s, for level 20 and up. Most residents are not aggressive, a few are very aggressive. Jack the Ripper is said to stalk the streets. Also called 19th Century London. Also seen there: matchgirls, cartwrights, coopers.
+- **Bot mobs:** P.C. Charlie Baker, P.C. James Harvey, P.C. Shaun O'Flaherty, P.C. William Jones, Superintendant Thomas Arnold, Chief Constable Adolphus Williamson, Sir Robert Anderson, Inspector Fred Aberline, Francis Tumblety, Joseph Barnett, Prince Albert Victor, Aaron Kosminski, Frederick Deeming, Old Nichol, Cooper
+- **Bots:** `oldlondon`
 
 [All areas](../areas.md)
 

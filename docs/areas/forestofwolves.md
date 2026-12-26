@@ -10,7 +10,7 @@
 - **Rewards:** Coins - about 4,352 from 35 kills (5/5 fleecing) Items - Acorn (Squirrel), A lumberjack's axe (Lumberjack)
 - **Rooms:** 36
 - **Note:** The cozy cabin is part of the area
-- **Bot mobs:** Small wolf, Squirrel, Chipmunk, Lumberjack
+- **Bot mobs:** Small wolf, Squirrel, Chipmunk, Lumberjack, Little Red Riding Hood
 - **Bots:** `forestofwolves`
 - **More:** Difficulty among Chaos areas: very easy, among the best for the lowest levels. Newbie forest. Nothing is aggressive and nothing hunts.
 

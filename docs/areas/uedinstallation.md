@@ -10,7 +10,7 @@
 - **Getting there:** enter, u, 4n, d, 6n, w, enter
 - **Getting back:** leave, e, 6s, u, 4s, d, out
 - **Note:** A small marine base in the Badlands: six named marines, sergeants, large tanks and civilians in 11 rooms. Low class, the whole base takes one short bot run.
-- **Bot mobs:** marines (random names), Sergeant, Large Tank, Civilian
+- **Bot mobs:** marines (random names), Sergeant, Large Tank, Civilian, the marine
 - **Bots:** `uedinstallation`
 - **More:** Military base with lots of loot that newbies can sell. There is more to it than you see at first, so pay attention.
 

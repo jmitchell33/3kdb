@@ -14,6 +14,7 @@
 - **Bot mobs:** Bukken
 - **Bots:** bukkentunnels
 - **More:** In the eastern forests. Completely dark, one torch may not be enough. Avoid being caught in a dead end: once cornered you cannot leave until one side is dead.
+- **Wayhaven library:** The books say the light mages burned the Bukken out of these tunnels from the great east forest.
 
 [All areas](../areas.md)
 

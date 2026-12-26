@@ -12,6 +12,7 @@
 - **Note:** The small passcard that opens the basement, stairs and garage doors is in the file cabinet east of the lobby: search bottom drawer, keep it, then open door. The guard in the basement and the admins upstairs block the way until they are dead. Basement: search east lockers three times (lab coat, three Delta Clips, machine gun), and search case in the north lab once its scientist is dead (EMA Riot Shield). Director's office: search sofa (Delta Clip). The Tin marble is in the bins on the garage shelves (getmarble tin). The west hall upstairs has a map of Atlanta to read, and the break room machine sells coca-cola for 50 coins (insert coins).
 - **More:** Small area for beginners. Has guns, and a nice surprise for those who explore it all. Also seen there: EMA worker, EMA admin.
 - **Bots:** `emacomplex`
+- **Bot mobs:** EMA Worker, EMA Guard, EMA Engineer, EMA Scientist, EMA Research Assistant, EMA Admin, EMA Agent, EMA Director, EMA Mechanic, EMA Driver, EMA Garage Foreman
 
 [All areas](../areas.md)
 

@@ -53,7 +53,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Burdog Gorge](areas/burdoggorge.md) | 8k to 95k | Evil - 3 (extremely calm looking indian squaw, huge gallows guard, wild eyed indian brave) |  | burdoggorge |
 | [Cafe Leo](areas/cafeleo.md) | 300 to 10k | Good - 2 (cute gray tabby cat, young adult (barely) who works here) |  | cafeleo |
 | [Calvin and Hobbes](areas/calvinandhobbes.md) | 8k to 25k | Good, evil - 4 (calvin, hobbes, moe, stupendous man) |  | calvinandhobbes |
-| [Cap'n Crunch Land](areas/capncrunchland.md) | 8k to 38k | Good - 1 (cap'n horatio crunch) Evil - 1 (jean la foote, the bare foot pirate) Neutral - 11 (alien cap'n crunch, chockle the blob, crunchberry beast, harry s. hippo, seadog, shark, ...) |  |  |
+| [Cap'n Crunch Land](areas/capncrunchland.md) | 8k to 38k | Good - 1 (cap'n horatio crunch) Evil - 1 (jean la foote, the bare foot pirate) Neutral - 11 (alien cap'n crunch, chockle the blob, crunchberry beast, harry s. hippo, seadog, shark, ...) |  | capncrunchland |
 | [Care Bears](areas/carebears.md) | 908 to 133M | 3 Honorable 24 Good 3 Neutral 4 Evil 3 Repulsive and Loathsome | yes | carebears, carebears-most, carebears-all |
 | [Carina's Observatory](areas/carinasobservatory.md) | 13k to 120k | Good - 10 (carina the leading astronomer, cepheus the stargazer, observatory scientist, observatory specialist, observatory technician, rude tourist, ...) |  | observatory |
 | [Chaos Candy Store](areas/chaoscandystore.md) | 92 to 20k | Good - 2 (golden haired girl, ice knight) Evil - 12 (bella the secretary, benny the goblin flunky, don ravioli, donny the goblin flunky, frankie the goblin flunky, johnny knuckles, ...) Neutral - 1 (frosty the snowman) |  | chaoscandystore |
@@ -167,14 +167,14 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Night of Colour](areas/nightofcolour.md) | 14k to 88k |  |  |  |
 | [Northern CowVille](areas/northerncowville.md) | 3k to 1.6M | Good - 5 (biscuit the altar calf, ferdinand the minister cow, granville the priestly cow, jerome the holy cow (!), poppy the praying cow) Neutral - 1 (horatio the doctor cow) |  |  |
 | [OJ Cow](areas/ojcow.md) | 7k to 73k |  |  |  |
-| [Old London](areas/oldlondon.md) | 290 to 29k | Good - 8 (chief constable adolphus williamson, inspector fred aberline, p.c. charlie baker, p.c. james harvey, p.c. shaun o'flaherty, p.c. william jones, ...) Evil - 5 (aaron kosminski, francis tumblety, frederick deeming, joseph barnett, prince albert victor) |  |  |
+| [Old London](areas/oldlondon.md) | 290 to 29k | Good - 8 (chief constable adolphus williamson, inspector fred aberline, p.c. charlie baker, p.c. james harvey, p.c. shaun o'flaherty, p.c. william jones, ...) Evil - 5 (aaron kosminski, francis tumblety, frederick deeming, joseph barnett, prince albert victor) |  | oldlondon |
 | [Old MacDonald's Farm](areas/oldmacdonaldsfarm.md) | 92 to 4k |  |  |  |
 | [Old Woman in the Shoe](areas/oldwomanintheshoe.md) | 155 to 2k | Good - 1 (susie) Evil - 4 (betsy, jimmy, johnny, julie) |  | oldwomanintheshoe |
 | [Otyugh Cave](areas/otyughcave.md) | 92 to 28k | Neutral : 12+ |  | otyughcave |
 | [Pandaemonium 2.0](areas/pandaemonium20.md) | 2.3M to 216M | Evil - 15 (baal, black guard \\x7bhellfire\\x7d, daemon guard \\x7bempowered\\x7d, daemon guard empowered, dagon, huge demon \\x7bblood-soaked\\x7d, ...) |  | panda2 |
 | [Pandaemonium](areas/pandaemonium.md) | 7.9k to 88k | Evil - 9 (black guard, daemon guard, hellhound, huge demon, isis, kardaak, ...) |  | panda1 |
-| [Paris: Eiffel Tower](areas/pariseiffeltower.md) | 356 to 22k | Evil - 6 (angry mime, drunk, happy mime, marcel marceau, quick mime, sad mime) |  |  |
-| [Paris: Theatre Des Vampires](areas/paristheatredesvampires.md) | 9k to 213k |  |  |  |
+| [Paris: Eiffel Tower](areas/pariseiffeltower.md) | 356 to 22k | Evil - 6 (angry mime, drunk, happy mime, marcel marceau, quick mime, sad mime) |  | pariseiffeltower |
+| [Paris: Theatre Des Vampires](areas/paristheatredesvampires.md) | 9k to 213k | Evil - 2 (santiago, usher) |  |  |
 | [Petting Zoo](areas/pettingzoo.md) | 1k to 6k |  |  |  |
 | [Pg's](areas/pgs.md) | 950 to 3.2k | Neutral Evil |  |  |
 | [Phantom of the Opera](areas/phantomoftheopera.md) | 73 to 26k | Good - 4 (actor, christine daae, mame giry, vicomte de chagny) Evil - 3 (carlotta, large brown rat, phantom of the opera) Neutral - 2 (m'sieur armand, m'sieur firmin) |  | phantomoftheopera |
@@ -221,7 +221,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [The Para-Elemental Plane of Soy](areas/paraelementalplaneofsoy.md) | 446 to 57k | Evil |  | soyplane |
 | [The Princess Bride](areas/princessbride.md) | 19k to 714k | Ranges from Good - unknown |  | princessbride |
 | [The Sausage Dimensions](areas/sausagedimensions.md) | 116 to 16k |  |  |  |
-| [The Secret of Nimh](areas/secretofnimh.md) | 8k to 213k | Good - 15 (auntie shrew, brown hare, brutus the rat guardian, cynthia brisby, field mouse, jeremy the crow, ...) Evil - 2 (jenner the rat chancellor, sullivan the rat councillor) |  |  |
+| [The Secret of Nimh](areas/secretofnimh.md) | 8k to 213k | Good - 15 (auntie shrew, brown hare, brutus the rat guardian, cynthia brisby, field mouse, jeremy the crow, ...) Evil - 2 (jenner the rat chancellor, sullivan the rat councillor) |  | secretofnimh |
 | [The Simpsons](areas/simpsons.md) | 175 to 470k | Good - 54 (barney gumble (drunk), bart is reading some comics, bea simmons, campy film director, carl (lazy), carl (undead and lazy), ...) Evil - 20 (actor troy mcclure, bart simpson, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #14b), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, ...) Neutral - 7 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), pack of cute puppies, police chief wiggum, ...) |  | simpsons |
 | [The Soda Jerk](areas/sodajerk.md) |  |  |  |  |
 | [The Tabard Inn](areas/tabardinn.md) | 3k to 130k |  |  |  |
@@ -264,7 +264,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [A Rastafan Area](areas/rastafanarea.md) |  |  |  |  |
 | [Abandoned Drow Temple](areas/abandoneddrowtemple.md) |  |  |  |  |
 | [Abandoned Forest Home](areas/abandonedforesthome.md) |  |  |  |  |
-| [Abandoned Garden](areas/abandonedgarden.md) | 92 to 177 | Good - 2 (glossy blue-black bower bird, hovering protectively, tiny faerie, fluttering above your head) |  |  |
+| [Abandoned Garden](areas/abandonedgarden.md) | 92 to 177 | Good - 2 (glossy blue-black bower bird, hovering protectively, tiny faerie, fluttering above your head) |  | abandonedgarden |
 | [Abbey](areas/abbey.md) | 57k to 1.6M | Good - 3 (ghost of sarnloc, high priest of tyr, sir gareth de'lyonsbane, champion of tyr, sir marcus, paladin of tyr) Evil - 3 (lord dakath, the silencer of zakata, sir fenick the skeletal knight, sir saren the skeletal knight) |  | abbey |
 | [Aiden's Crypt](areas/aidenscrypt.md) | 202k to 219k | Repulsive and Loathsome - 1, evil - 1 (aiden tremayne, fallen prince of the clan dracul) |  | aidenscrypt |
 | [Alagon's Hill](areas/alagonshill.md) | 2k to 20k | Good - 2 (ghost of a young boy, skeleton of a young boy) Evil - 1 (ghost of a young girl) |  | alagonshill |
@@ -288,7 +288,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Azziruth's Lair](areas/azziruthslair.md) | 574k to 599k |  |  | azziruthslair |
 | [Balooga Falls](areas/baloogafalls.md) | 43 to 3.5M |  |  |  |
 | [Balur's Cave](areas/balurscave.md) | 8k to 33k | Good - 1 (ghost of balur, master of stone) |  | balur |
-| [Bandit Hut](areas/bandithut.md) | 280 to 26k | evil |  |  |
+| [Bandit Hut](areas/bandithut.md) | 280 to 26k | evil |  | bandithut |
 | [Banshee's Lair](areas/bansheeslair.md) | 35 to 152M | Good - 1 (guyahi, the banshee queen) Neutral - 3 (elven guardian (undead), loyal hound, yihan, the elven shade) | yes | banshees, banshees12, banshees2, banshees13 |
 | [Banyan Tree](areas/banyantree.md) | 17k to 59k |  |  |  |
 | [Barovia](areas/barovia.md) | 43 to 84k |  |  |  |
@@ -304,7 +304,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Catacombs 2.0](areas/catacombs20.md) | 64k to 2.8M | Good - 5 (guide of catacombs, happy dwarf, old druid, skeleton (dwarven), small skeleton) Evil - 14 (a vampire, ancient skeleton, cloaked figure, duke of vampires, ghoul battle master, ghoul guard, ...) Neutral - 1 (statue of a dwarf) |  | catacombs2, catacombs2-easy |
 | [Catacombs](areas/catacombs.md) | 96 to 42k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 10 (ancient skeleton, duke of vampires, ghoul battle master, ghoul militia, goblin lord, goblin warrior, ...) Neutral - 1 (statue of a dwarf) |  | catacombs |
 | [Catapult](areas/catapult.md) | 59 to 59 | Neutral - 1 (stirge) |  | catapult |
-| [Cathedral](areas/cathedral.md) | 48k to 51k |  |  |  |
+| [Cathedral](areas/cathedral.md) | 48k to 51k | Neutral - 1 (statue of kovan, king of the gods) |  | cathedral |
 | [Cave Hideout](areas/cavehideout.md) | 18k to 45k | Evil - 1 (raszuk the changeling) |  | cavehideout |
 | [Cave in the Hills](areas/caveinthehills.md) |  |  |  |  |
 | [Cave](areas/cave.md) | 37k to 37k |  |  |  |
@@ -361,9 +361,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Forest of Types](areas/forestoftypes.md) | 176 to 58k | Good - 9 (amber tree, iron tree, kenyu tree, magma tree, mica tree, purple, three-legged rodent, ...) Neutral - 1 (cocodryllus) |  | forestoftypes |
 | [Fort in the Woods](areas/fortinthewoods.md) | 6k to 27k | Good, neutral - 1 (horse) |  | fortinthewoods |
 | [Frost Giant Lair](areas/frostgiantlair.md) | 3k to 12k | Neutral - 1 (frost giant chief) |  | frostgiantlair |
-| [Fwiffo's Cottage](areas/fwiffoscottage.md) | 19k to 45k |  |  |  |
+| [Fwiffo's Cottage](areas/fwiffoscottage.md) | 19k to 45k | Good - 1 (fwiffo, a metal slime) |  | fwiffoscottage |
 | [Gamal Island](areas/gamalisland.md) | 3k to 72k | Good - 6 (chieftain of the natives, giant lizard, largish ant hive, native child, native of the gamal islands (female), tropical bird) Evil - 4 (black ninja guard, grand master tho-razin, light ninja guard, red ninja guard) Neutral - 1 (giant sea turtle) |  | gamalisland |
-| [Gargoyle Den](areas/gargoyleden.md) | 4k to 26k |  |  |  |
+| [Gargoyle Den](areas/gargoyleden.md) | 4k to 26k |  |  | gargoyleden |
 | [Gargoyle Lair](areas/gargoylelair.md) |  | Evil - 1 (gargoyle (sharp)) |  | gargoylelair |
 | [Garou Cave](areas/garoucave.md) | 360 to 4k | Good - 2 (shirokane, the guardian, silver wolf) |  | garoucave |
 | [Garrison](areas/garrison.md) | 73 to 9k |  |  |  |
@@ -431,14 +431,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Maze](areas/maze.md) | 6k to 29k |  |  |  |
 | [Medlar Castle](areas/medlarcastle.md) | 175 to 877k | Good - 3 (medlar guard captain (empowered), storm giant guard, wandering storm giant) Evil - 1 (celestial sorceress (darkened)) Neutral - 2 (rat, snowcat) |  | medlarcastle |
 | [Menhirs](areas/menhirs.md) | 34 to 78k | Evil - 1 (dark cleric) Neutral - 4 (horned owl, small deer, small furry vole, small gray mouse) |  | menhirs |
-| [Mine](areas/mine.md) | 34k to 119k |  |  |  |
+| [Mine](areas/mine.md) | 34k to 119k | Good - 3 (dwarven miner, enslaved giant, troll prisoner) |  | mine |
 | [Momentory Keep](areas/momentorykeep.md) | 73 to 7k | Good Evil, neutral - 1 (bodyguard) |  | momentorykeep |
 | [Monte's Well](areas/monteswell.md) | 24k to 27k | neutral |  | monteswell |
 | [Mordenheim's Manor](areas/mordenheimsmanor.md) | 14k to 3.1M |  |  |  |
 | [Mount Knivur Expansion](areas/mountknivurexpansion.md) | 32k to 126k | Neutral - 5 (hirad bonedigger, kuthim, a dwarven archeologist, labour of moles, vicious mole, yadik, a dwarven archeologist) |  | mountknivurexpansion |
 | [Mount Knivur](areas/mountknivur.md) | 373 to 70k | Evil - 1 (orcish battallion commander) Neutral - 41 (deif, the under-paid dwarven miner, dim, knivur homeguard sentry, djuoif, the tired dwarven miner, dmioou, knivur homeguard sentry, dmuoh, knivur homeguard sentry, drunk dwarf, ...) |  | mountknivur |
 | [Mount Perplexus](areas/mountperplexus.md) | 21k to 368k | Evil - 9 (jeroen gutjahr, captain of the guard, pilar galan, high priest of xaba, susan turvey, apprentice mage, white drake, wilhelm muller, acolyte of xaba, xymethilyor fighter, ...) Neutral - 1 (ice golem - guarding) |  | mountperplexus |
-| [Mount Silvermoon](areas/mountsilvermoon.md) | 6k to 187k |  |  |  |
+| [Mount Silvermoon](areas/mountsilvermoon.md) | 6k to 187k | Good - 1 (arcadia silvermoon) Neutral - 2 (soulscorch, arcadia's phoenix, three of spades) |  | mountsilvermoon |
 | [Mountain](areas/mountain.md) | 30k to 117k |  |  |  |
 | [Murus Faralain 2.0](areas/murusfaralain20.md) | 12.2M to 57.8M |  |  | murus2 |
 | [Murus Faralain](areas/murusfaralain.md) | 101 to 68k | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 7 (alhoon, barbazu, blue erinyes, gray erinyes, green erinyes, osyluth, ...) Neutral - 4 (banana spider, black panther hunting in the dark, dark jaguarundi hunting in the dark, tropical fern) |  | murus1 |
@@ -475,7 +475,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Rilian's Alchemy Academy](areas/riliansalchemyacademy.md) | 3k to 29k | Neutral |  | rilians |
 | [Rimalkin Cave 2.0](areas/rimalkincave20.md) | 13M to 95M | Neutral |  | rimalkins |
 | [Rimalkin Cave](areas/rimalkincave.md) | 2k to 5k |  |  |  |
-| [Roc Nest](areas/rocnest.md) | 395 to 86k |  |  |  |
+| [Roc Nest](areas/rocnest.md) | 395 to 86k |  |  | rocnest |
 | [Roc's Nest](areas/rocsnest.md) | 71k to 74k |  |  |  |
 | [Rock Pile](areas/rockpile.md) | 24k to 24k |  |  |  |
 | [Rocky Hill](areas/rockyhill.md) | 3k to 41k | 8 - Evil |  |  |
@@ -492,14 +492,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Seal](areas/seal.md) | 14k to 27M | Good - 17 (abrevis the white, guardian of the order, aris the luminant, guardian of the order, calian, apprentice conjurer, catlen the morose, guardian of the order, destaul the venerable, guardian of the order, dostavel the wolf, guardian of the order, ...) Evil - 47 (adamantine hulk (bloody), anaxcleos the mad, fallen titan lord of ambragon, angelia, the water nymph, canacryla, the water nymph, craxolmx, field marshal of the infernal armies, disgusting jumbler, ...) Neutral - 7 (air elemental, arlane, supreme sorceress of the shining star, fire elemental, giant slug, giant stone warrior, water elemental, ...) |  | seal, banshees3 |
 | [Serinth: The 2nd Dimension](areas/serinththe2nddimension.md) | 2k to 568M | Good - 5 (castle guard, durantalist, poritha zican, salinsha, tanary treeheart) Evil - 3 (dorthinick autuick, satarus the lizardmen king (royal), skeletal warrior lord (extremely deadly)) |  | serinth-castle, serinth-castle-easy, serinth-wex, serinth2, lucanus |
 | [Serinth](areas/serinth.md) | 71 to 6.6M | Evil - 1 (skeletal warrior), good - 1 (sholitia nothorin the unseen thief/mage) |  | serinth |
-| [Shadow Dragon Lair](areas/shadowdragonlair.md) | 311k to 327k |  |  |  |
+| [Shadow Dragon Lair](areas/shadowdragonlair.md) | 311k to 327k | Evil - 1 (ancient shadow dragon) |  | shadowdragonlair |
 | [Shadow Tree](areas/shadowtree.md) | 28k to 35k | Evil - 1 (black mass, ripping at the fabric of reality) |  | shadowtree |
 | [Shadowborn Manor](areas/shadowbornmanor.md) |  |  |  |  |
 | [Shansabyk's Castle](areas/shansabykscastle.md) | 43k to 1.4M |  |  |  |
 | [Shaolin Temple](areas/shaolintemple.md) | 3k to 43k | Good Honorable |  |  |
 | [Shop of the Forger](areas/shopoftheforger.md) | 418 to 445 |  |  |  |
 | [Silversmith](areas/silversmith.md) |  |  |  |  |
-| [Sin'Jun's Cave](areas/sinjunscave.md) | 15k to 150k |  |  |  |
+| [Sin'Jun's Cave](areas/sinjunscave.md) | 15k to 150k | Evil - 1 (sin'jun songsinger (sea hag)) Neutral - 2 (immense barbarian, two of spades) |  | sinjunscave |
 | [Snake Pit](areas/snakepit.md) | 9k to 647k |  |  |  |
 | [Snowbeast Lair](areas/snowbeastlair.md) | 34k to 41k | Neutral - 1 (snowbeast) |  | snowbeastlair |
 | [Snowbeast](areas/snowbeast.md) | 43k to 43k | Neutral - 1 (snarling snowbeast) |  | snowbeast |
@@ -528,7 +528,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The City of Westersea](areas/cityofwestersea.md) | 34 to 29.4M | Evil - 3 (gigantic gelatinous cube, massive ochre jelly, small gelatinous cube) Neutral - 1 (massive anyphaenid sac spider) |  | wsea-slum, wsea-sewer, wsea-reports, cubes, jellies, wsea-box |
 | [The Dragon Realms](areas/dragonrealms.md) | 26k to 759k | Neutral - 1 (dragon guardian) |  |  |
 | [The Drow Kingdom of fe dar Shad](areas/drowkingdomoffedarshad.md) |  | Good - 1 (brave elven warrior) Evil - 36 (angry drow mob (about 470 members), armored demon, bandriggan predator demon, bashnadderei, big ugly, branatharus, the death demon, ...) Neutral - 4 (ghost of a titan, jibbering slime, tieran, unconscious dwarf) |  | drowkingdom, drowmaze |
-| [The Graveyard](areas/graveyard.md) | 44k to 240k |  |  |  |
+| [The Graveyard](areas/graveyard.md) | 44k to 240k | Evil - 2 (pytheria the gorgon monarch (medusa), shanarra the venomous (demon knight)) |  | graveyard |
 | [The Great Swamp](areas/greatswamp.md) |  |  |  |  |
 | [The Green Lion](areas/greenlion.md) |  |  |  |  |
 | [The Holy Shrine of Tarmatin](areas/holyshrineoftarmatin.md) | 40k to  |  |  |  |
@@ -538,11 +538,11 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Mews](areas/mews.md) | 4k to 389k | Neutral - 1 (mugger) |  |  |
 | [The Old Hermit](areas/oldhermit.md) |  |  |  |  |
 | [The Overlands](areas/overlands.md) | 359 to 9k | Good - 6 (red fox, sand crab, small bunny rabbit, small fuzzy squirrel, small lion, small sheep) Evil - 1 (python) Neutral - 2 (snapper turtle, strong mountain lion) |  | overlands |
-| [The Plane of Fire](areas/planeoffire.md) | 26k to 569k | Good - 1 (fire dragon) Evil - 5 (efreet, huge fire elemental, large fire elemental, salamander guard, salamander leader) |  |  |
+| [The Plane of Fire](areas/planeoffire.md) | 26k to 569k | Good - 1 (fire dragon) Evil - 5 (efreet, huge fire elemental, large fire elemental, salamander guard, salamander leader) |  | fire-giants |
 | [The Village of Erah](areas/villageoferah.md) | 113k to 341k | Neutral - 7 (burly elven soldier, cloth-wrapped elven skeleton, powerful elven soldier, short elven skeleton, slender elven soldier, strong elven soldier, ...) |  | erah |
 | [The Wayhaven Pub](areas/wayhavenpub.md) | 168k to 168k |  |  |  |
 | [Theatre of Souls](areas/theatreofsouls.md) | 38k to 60k | Repulsive and Loathsome - 1 Evil - 3 |  | theatreofsouls |
-| [Thistlebeard's Galleon](areas/thistlebeardsgalleon.md) | 3k to 15k | Good - 9 (billitin the storeman, captain killisyn thistlebeard, flindellus the sailor, jeggrom the cook, sevnifflin the lookout, tasset the artist, ...) |  |  |
+| [Thistlebeard's Galleon](areas/thistlebeardsgalleon.md) | 3k to 15k | Good - 9 (billitin the storeman, captain killisyn thistlebeard, flindellus the sailor, jeggrom the cook, sevnifflin the lookout, tasset the artist, ...) |  | thistlebeardsgalleon |
 | [Tomb Horrors](areas/tombhorrors.md) |  |  |  |  |
 | [Tomb of Almoni Ploni](areas/tombofalmoniploni.md) | 2.9k to 42k |  |  |  |
 | [Tomb of King Alaren](areas/tombofkingalaren.md) | 55k to 1.6M | Evil - 3 (alaren, last king of the arovians, captain of the arovian honor guard, mircarla, high priestess to king alaren) Neutral - 5 (harakir, champion of king alaren, hulking bone golem, mircarla, sumaren, vizier to king alaren, twilight guardian) |  | tombofkingalaren |
@@ -695,7 +695,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Rocky Mountainside](areas/rockymountainside.md) | 22k to 24k | Neutral |  |  |
 | [Ruined Barn](areas/ruinedbarn.md) | 53k to 59k |  |  |  |
 | [Ruined Bunker](areas/ruinedbunker.md) | 3k to 75k | Evil - 1 (technology scavenger) |  | ruinedbunker |
-| [Ruined Reactor](areas/ruinedreactor.md) | 7k to 10k |  |  |  |
+| [Ruined Reactor](areas/ruinedreactor.md) | 7k to 10k | Neutral - 1 (mutant reactor worker) |  | ruinedreactor |
 | [Samurai Showdown](areas/samuraishowdown.md) | 84 to 9k |  |  |  |
 | [Sandman's Oasis](areas/sandmansoasis.md) | 12k to 18k | Evil - 1 (sandman riding a furry animal) |  | sandmansoasis |
 | [Satellite Tracking Station](areas/satellitetrackingstation.md) | 329 to 64k | Good Neutral |  | satellite |
@@ -713,7 +713,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Swamp Tunnel](areas/swamptunnel.md) | 4k to 5k |  |  |  |
 | [Swede Research Center](areas/swederesearchcenter.md) | 92 to 59k | Evil - 1 (cybergenic robot) Neutral - 9 (berra svensson, a swedish scientist, big guardian dog, borje karlsson the computer scientist, gwiiis the research project, lars olsson the master scientist, old crow flying around, ...) |  | swederesearchcenter |
 | [Temple of Syrinx](areas/templeofsyrinx.md) | 502 to 39k | Good - 1 (pilgrim of syrinx) Evil - 2 (dictator of syrinx, priest of syrinx) |  | templeofsyrinx |
-| [The Amazon Research Center](areas/amazonresearchcenter.md) | 14k to 106k | Good - 9 (dr. alec davison, dr. dean champion, dr. sarah harrison, lt. louise donaldson, prof. scott devlin, pt. tom underwood, ...) Evil - 2 (dr. ian mcmahon, pt. jackson jones) |  |  |
+| [The Amazon Research Center](areas/amazonresearchcenter.md) | 14k to 106k | Good - 9 (dr. alec davison, dr. dean champion, dr. sarah harrison, lt. louise donaldson, prof. scott devlin, pt. tom underwood, ...) Evil - 2 (dr. ian mcmahon, pt. jackson jones) |  | amazonresearchcenter |
 | [The Fern Man](areas/fernman.md) | 7k to 7k |  |  |  |
 | [The Lost Submarine](areas/lostsubmarine.md) | 106k to 136k | Evil |  | lostsubmarine |
 | [The Rejected Game](areas/rejectedgame.md) | 363M to 2B | Evil |  | inductor, crack |
@@ -729,7 +729,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Warhammer 40,000](areas/warhammer40000.md) | 71 to 19k | Good - 15 (adeptus mechanicus, close combat eldar guardian, commissar hevok, eldar dire avenger, eldar swooping hawk, exarch swooping hawk, ...) Evil - 8 (big mob ork, crazed madboy, gretchin, ork painboy, orken runtherd, snotling, ...) |  | warhammer |
 | [Water Tower](areas/watertower.md) | 8k to 28k | 5 : Neutral |  |  |
 | [Wax Museum](areas/waxmuseum.md) | 15k to 70k | Repulsive and Loathsome Neutral Good |  |  |
-| [Weather Station](areas/weatherstation.md) | 8k to 49k | 6 : Neutral |  |  |
+| [Weather Station](areas/weatherstation.md) | 8k to 49k | 6 : Neutral |  | weatherstation, comstar |
 | [Whorehouse](areas/whorehouse.md) | 25k to 1.6M | Evil Good, neutral - 1 (netta the cyberwhore) |  | whores, whores-easy |
 | [X1S17 Stealth Tank](areas/x1s17stealthtank.md) | 10k to 21k | 1 - Neutral |  |  |
 

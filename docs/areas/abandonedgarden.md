@@ -10,6 +10,8 @@
 - **Getting there:** portal, 15e, leave, 17e, 6n. HM Directions: portal eforest, 6e, n
 - **Getting back:** s, 6w, portal
 - **More:** Garden in eastern Fantasy with many flowers. Helping a little friend there may earn an item to charm someone with. Searching finds a hidden bower with a bower bird worth a second look.
+- **Bot mobs:** a tiny faerie, fluttering above your head, A glossy blue-black bower bird, hovering protectively
+- **Bots:** `abandonedgarden`
 
 [All areas](../areas.md)
 

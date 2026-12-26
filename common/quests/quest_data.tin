@@ -54,7 +54,7 @@
             #var {qdNote} {<fba>no walkthrough yet};
         };
     };
-    #format {qdOut} {  <fff>%+3s  <cff>%-26.26s<ffa>%-2s<fff>%+5s <ddd>lvl <fff>%+4s <ddd>qp  <eaf>%-11s%s<088>} {$qdCur[num]} {$qdCur[name]} {$qdMark} {$qdCur[lvl]} {$qdCur[pts]} {$qdCur[realm]} {$qdNote};
+    #format {qdOut} {  <fff>%+3s  <cff>%-26.26s<ffa>%-1s<fff>%+6s <ddd>lvl <fff>%+4s <ddd>qp  <eaf>%-11s%s<088>} {$qdCur[num]} {$qdCur[name]} {$qdMark} {$qdCur[lvl]} {$qdCur[pts]} {$qdCur[realm]} {$qdNote};
     #echo {%s} {$qdOut};
 }
 
@@ -592,6 +592,22 @@
                     #list {qdHits} {add} {$qdK};
                 };
             };
+            #case {"unknown"}
+            {
+                #if {"$qdCur[status]" == "nopage"}
+                {
+                    #list {qdHits} {add} {$qdK};
+                };
+            };
+            #case {"{todo|done}"}
+            {
+                .qd_solved_is {$qdCur[name]};
+                #format {qdHay} {%l} {$qdCur[realm]};
+                #if {"$qdSolvedIs" == "%1" && ("%2" == "" || "$qdHay" == "%2%*" || "$qdHay" == "all realms")}
+                {
+                    #list {qdHits} {add} {$qdK};
+                };
+            };
             #case {"newbie"}
             {
                 #format {qdHay} {%l} {$qdCur[realm]};
@@ -814,6 +830,9 @@
     .dd_help_row {qdata <name>} {quests whose name has that text, one match shows it};
     .dd_help_row {qdata list} {every quest with its level, points and realm};
     .dd_help_row {qdata realm <realm>} {quests in one realm, a few letters will do};
+    .dd_help_row {qdata todo [realm]} {the quests you still need, after you typed questlist in game once};
+    .dd_help_row {qdata done [realm]} {the quests you have solved};
+    .dd_help_row {qdata unknown} {quests with no walkthrough yet};
     .dd_help_row {qdata level <level>} {quests made for that level or lower};
     .dd_help_row {qdata newbie} {quests newbies can do};
     .dd_help_row {qdata marbles} {the marble quest and every marble it knows};
@@ -852,7 +871,7 @@
         #case {"{list|all}"}
         {
             .qd_filter {all} {};
-            #var {qdWhy} {Every quest, the same numbers as questlist};
+            #var {qdWhy} {Every quest, with the numbers of questlist (a few are one off)};
             .qd_list;
         };
         #case {"realm"}
@@ -861,6 +880,61 @@
             .qd_filter {realm} {$qdWant};
             .qd_count {&qdHits[]} {quest} {quests};
             #var {qdWhy} {$qdCount in realm $qdWant, with the ones in every realm};
+            .qd_list;
+        };
+        #case {"{todo|need|left|done|solved}"}
+        {
+            #format {qdWant} {%l} {%2};
+            .qd_solved_load;
+            #if {"$qdSolvedSeen" == ""}
+            {
+                #echo {  <cfc>Type <fff>questlist<cfc> in game once, and qdata knows which quests you have solved<088>};
+                #return;
+            };
+            #if {"$qdWord" == "{done|solved}"}
+            {
+                .qd_filter {done} {$qdWant};
+                .qd_count {&qdHits[]} {quest} {quests};
+                #var {qdWhy} {$qdCount you have solved};
+            };
+            #else
+            {
+                .qd_filter {todo} {$qdWant};
+                .qd_count {&qdHits[]} {quest} {quests};
+                #var {qdWhy} {$qdCount you still need};
+            };
+            #if {"$qdWant" != ""}
+            {
+                #var {qdWhy} {$qdWhy in realm $qdWant};
+            };
+            .qd_list;
+            #if {"$qdWord" != "{done|solved}" && "$qdWant" == ""}
+            {
+                .qd_solved_missing;
+                #if {"$qdSolvedMissing" != ""}
+                {
+                    #echo {%s} {  <cfc>On your questlist but not in qdata yet: <fff>$qdSolvedMissing<088>};
+                };
+            };
+            #echo {  <cfc>This is from the last time you typed <fff>questlist<cfc>, type it again after solving more<088>};
+        };
+        #case {"unknown"}
+        {
+            .qd_filter {unknown} {};
+            .qd_count {&qdHits[]} {quest} {quests};
+            #var {qdWhy} {$qdCount with no walkthrough yet};
+            .qd_list;
+        };
+        #case {"{chaos|fantasy|science|pinnacle|newbieland}"}
+        {
+            #if {"%2" != ""}
+            {
+                .qd_query %0;
+                #return;
+            };
+            .qd_filter {realm} {$qdWord};
+            .qd_count {&qdHits[]} {quest} {quests};
+            #var {qdWhy} {$qdCount in realm $qdWord, with the ones in every realm};
             .qd_list;
         };
         #case {"{level|lvl}"}

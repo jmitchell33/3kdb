@@ -10,7 +10,7 @@
 - **Getting there:** portal, 12w, leave, 8w, 4s. HM Directions: portal desert, s
 - **Getting back:** n, portal
 - **Note:** The game area list calls it Desert Ruins. A great city in ruins, with the tomb of warriors under it (d from the center of the city, the exit is not shown). Sandspiders roam the city. The tomb crossing has three burial chambers: east is behind a cave-in (get stone 5 times, the stones are junk, drop them), west and north are behind a huge block (smash block about 6 times). Opening each sarcophagus lets out an Old Mummy, the treasure is inside. The sarcophagus inscription is a backwards Swedish joke.
-- **Bot mobs:** A small sandspider, A sandspider, Old Mummy
+- **Bot mobs:** A small sandspider, A sandspider, Old Mummy, A very old mummy
 - **Bots:** ruinsofanoldcity
 - **More:** Desert Ruins: Desert tomb with a few secrets, worth a thorough search. Open the sarcophagi to find the mummies.
 

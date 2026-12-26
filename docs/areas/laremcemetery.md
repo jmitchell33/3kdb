@@ -12,6 +12,7 @@
 - **Rewards:** A pair of chainmail boots, A large kite shield (Korondir), no coins
 - **Bot mobs:** A wandering vampire, A vampire, Korondir the Anti-Paladin
 - **Bots:** `larem-cemetery`
+- **Wayhaven library:** Korondir the Paladin was bitten here by the vampiress he hunted. An evil altar to the God Kalas is under the mausoleum. It lies near the western forest road.
 
 [All areas](../areas.md)
 

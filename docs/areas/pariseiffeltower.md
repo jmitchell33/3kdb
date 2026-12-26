@@ -11,6 +11,8 @@
 - **Getting back:** exit, s, 3w, s, 2w, 2n, 3w, vortex
 - **Note:** The tower is up from its entrance, `climb tower`. You may fall on the way down, for about 130 damage. See also Paris: Theatre des Vampires
 - **More:** Difficulty among Chaos areas: medium. Paris full of mimes, fine for mid levels. Also holds the entrance to the Theatre Des Vampires, where mobs hit a lot harder.
+- **Bot mobs:** Happy Mime, Quick Mime, Sad Mime, Angry Mime, Drunk, Jacko, Marcel Marceau, Black Pigeon, Spotted Pigeon, A beautiful woman, Werewolf
+- **Bots:** `pariseiffeltower`
 
 [All areas](../areas.md)
 
@@ -24,6 +26,8 @@ One bot round gave 2,500 coins (with 7/7 fleecing) and 6 items.
 | Marcel Marceau | 16,991 | 0 | 0 | 0 | Onyx Breastplate |
 | Jacko | 12,968 | 0 | 0 | 0 | Onyx Amulet |
 | Happy Mime | 8,224 to 11,184 | 1,250 | 2,500 | 0 | Onyx Boots |
+| Quick Mime | 10,504 | 0 | 0 | 0 | Onyx Shield |
+| Angry Mime | 9,965 | ? | ? | 0 | Onyx Gloves |
 | Drunk | 6,016 | 0 | 0 | 0 | A bottle of cheap red wine |
 | Sad Mime | 5,484 | 0 | 0 | 0 | Black Beret |
 | Black Pigeon | 3,254 | 0 | 0 | 0 |  |

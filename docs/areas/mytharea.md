@@ -7,6 +7,7 @@
 - **Rooms:** 93
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, chase fairy
+- **Way in roams:** `go mytharea` finds the way in and takes it, `chaosfind mytharea` only walks you to it (A fairy).
 - **Getting back:** leave
 - **More:** Land of Myths and Fables: Difficulty among Chaos areas: fairly hard. Land of Myths and Fables: Roman and Greek myths. In the forest, chase the mythical creature to a place where you take a nap and dream of Mount Olympus. Covers the gate, a town, a forest and the mountain, which is a ride on the heron away. Most mobs are not aggressive and are wimpy safe. For mid to high levels.
 

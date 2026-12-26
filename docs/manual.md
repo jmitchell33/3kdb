@@ -558,6 +558,11 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 - `adata reward <text>` matches rewards, like `quest`, `stat boost` or `coins`.
 - `adata find <text>` searches every field: notes, rewards, directions and mobs.
 - `adata dungeons` lists areas that scale, and `adata bots` lists areas that have a 3kdb bot.
+- `adata roaming` lists the areas whose way in moves around (the TV, the fairy and the bingo ball in Chaos, the cottage on stilts in Fantasy): what to look for, what to do with it, the `go` name and whether a bot runs there. Add a realm or any word, like `adata roaming fantasy`. `botlist roaming` lists the bots for them.
+- `adata thief` lists the areas with a mob that steals, and who it is.
+- `adata nobot` lists the areas that have no 3kdb bot.
+- `adata unknown` lists the areas where 3kdb is missing something, and what. `adata unknown class` (or `directions`, `align`, `creator`, `mobs`) lists just those, and `adata unknown parts` the areas with a spot nobody has solved yet.
+- A realm typed in full goes with any of these, like `adata fantasy 100k` or `adata chaos nobot`.
 - `adata realms` shows the realms and how many areas each has, plus the bots that search a whole realm (like `findtv` in Chaos and `findevent` in Fantasy). `adata realm <realm>` lists those bots under its areas too.
 
 Areas and mobs whose bot round was counted also have what they gave. Coins are with 7/7 fleecing, so less of it gives fewer.
@@ -595,6 +600,8 @@ Every area is also in [areas.md](areas.md), to read outside the game, and genera
 - `qdata realm <realm>` lists one realm's quests, plus the ones that run across every realm. A few letters will do, like `realm sci`.
 - `qdata level <level>` lists the quests made for that level or lower.
 - `qdata newbie` lists the quests newbies can do.
+- `qdata todo` lists the quests you still need and `qdata done` the ones you have solved, with a realm after it for just that realm. Type the game's `questlist` once first, 3kdb remembers it for your character (in `logs/<character>/quests.tin`).
+- `qdata unknown` lists the quests with no walkthrough yet.
 - `qdata marbles` shows the marble quest and every marble it knows. `qdata marbles <name>` shows one marble, by its color or by its area, like `qdata marbles agate` or `qdata marbles jaffa`.
 - `qdata marbles todo` lists the marbles you still need: the ones with walkthroughs and where they are, the ones the site only knows by name, and areas the site says hold a marble it has no walkthrough for. `qdata marbles done` lists the ones you've returned.
 - `qdata hunt <item>` shows one scavenger hunt item.
@@ -613,6 +620,8 @@ Every quest is also in [quests.md](quests.md), to read or search outside the gam
 `artdata` lists every guild artifact, grouped by guild, with what it does and any notes. `wddata` does the same for world drops. A word after either one keeps only the rows that have it somewhere, so `artdata necro` shows the necromancer ones and `wddata regen` the drops that give regen. `artdata help` and `wddata help` explain them. The details come from [wemudtogether.com](https://wemudtogether.com/artifacts-and-world-drops/), plus the items 3kdb watches for that the site doesn't list, marked with a note.
 
 `idata` looks up gear in 3kdb's own item data: 1667 weapons, armour, bags, light sources and other items (potions, wands, scrolls, books, food) built into 3kdb, plus what has been learned in game. `idata` on its own lists every item in a table (number, name, kind, slot, WC for weapons or AC for armour, area, and a * for items examined in game), with the commands at the bottom. `idata <words>` lists the items whose name, area, mob or note has all the words, and shows the full card when only one fits. A slot word lists that slot (`idata boots`, and `sword` or `axe` takes the two handed ones too) and can go with other words (`idata ring cha`). `idata kills 100k` lists what drops from mobs of 100k class and up, biggest first (a range like `idata kills 50k-120k` works too), and `idata kills halo` what drops in one area or from one mob. `idata random` lists the identified items that are random drops, the ones that only show as a plain sword or ring until they are identified, and which area drops the most of those. Add a kind or words, like `idata random swords` or `idata random sword +2`. `idata <number>` shows that row of the last list. The card shows which slot the item takes (Light body for a cloak, Wielded for a weapon), an `equip` row that says to wear or wield it and which weapon skill it uses, resists spelled out (or damage for weapons) by type, the WC (weapons) or AC (armour), binding, the mob class, the area and mob, and how to get there: the area's `go` speedrun and the walk from the portal and back when 3kdb has data for that area. Items examined in game also show the wc and resists from the game, level, legendary, bound, condition, weight, set, special, the whole examine text, how often each was looted and the mob, area and room it came from. Items that had to be identified also show the name they had before identify. A word in braces in the game's name, like `{unyielding}`, is the same as the list's `(unyielding)`. A few items the game names differently from the list (Balangool gear with a Bright Orange Aura is the list's scaler 150 set) show the list's card. A card with a `checked` row is an item nobody has held yet since it was added, so its details can be out of date. `idata items` lists the potions, wands, scrolls and other things you don't wear, and `idata potions`, `idata scrolls`, `idata wands`, `idata books` and `idata food` list one kind. `idata heavy body` lists the armour that goes on the heavy body. Unknown is a real slot in the game's eq list, while Misc holds everything that fits no other kind. `idata help` explains it.
+
+`idata cards` lists the items somebody has examined in game and `idata nocards` the ones nobody has. `idata unknown` lists the items with no area, mob or stats, and `idata unknown area` (or `mob`, `stats`) just one of those. A realm name keeps the items from that realm and `thief` the ones from areas with a mob that steals. All of them mix with a kind, a slot or words, like `idata fantasy nocards swords`.
 
 `idata keys` lists the keys and passcards known so far, with the door or chest each one opens and where it comes from. Two areas can have a key with the same name (a steel key opens doors in three), and then one entry shows a line for each. Words keep only some of them (`idata keys serinth`), and a key's own card shows the same lines.
 
@@ -1287,7 +1296,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
-| `death_notify` | on | A NOTE in your chat window (and Discord general) when any player dies: who died, to what and where, from the death channel, the guild channels, the Grim Reaper or buzzards taking the corpse, or divine judgment (a burst of them is one NOTE) |
+| `death_notify` | on | A NOTE in your chat window (and Discord general) when any player dies: who died, to what and where, from the death channel, the guild channels, the Grim Reaper or buzzards taking the corpse, a necromancer dying again, or divine judgment (a burst of them is one NOTE) |
 | `delivery_echo` | on | Shows SPECIAL DELIVERY!!!! with the item when a psicorps delivery lands on the ground in front of you |
 | `delivery_get` | off | Sends get all when a psicorps delivery lands in front of you, so it grabs everything else on the floor too |
 | `discord_post` | off | Sends your chat over to Discord |
@@ -2171,7 +2180,9 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `bot_report`: displays the progress and spoils of the current bot.
 - `playercheck`: toggles the playercheck.
 - `autocollect`: toggles picking up items on the grab list (`common/itemlist.tin`).
-- `botlist`: displays all available bots to run, filtered by type (dungeon, loop, here), realm or any word.
+- `botlist`: displays all available bots to run, filtered by type (dungeon, loop, here, roaming, thief, nothief), realm or any word.
+- `chaosfind`: walks Chaos until you stand next to the roaming thing that leads to an area, without going in. `chaosfind` alone lists them with numbers to pick from. Usage: `chaosfind [number or name]`
+- `roamstop`: stops the search for a roaming way in outside Chaos, like the cottage on stilts that `go geloescottage` looks for. In Chaos it is `tvsearch`.
 - `.stop`: stop and kill the bot.
 - `.pause`: pauses the bot.
 - `.unpause`: unpauses the bot.

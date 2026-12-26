@@ -255,8 +255,10 @@
 
 #NOP -- The filters botlist takes besides the realms (speedruns_realms in common/map/speedrun_logic.tin).;
 #NOP -- dungeon is a bot whose start room is in a dungeon, loop one that starts over by itself and here one;
-#NOP -- whose start room is in the area you're in;
-#list botlist_types create {dungeon;loop;here};
+#NOP -- whose start room is in the area you're in. roaming is one in an area whose way in moves around;
+#NOP -- (@roam_realm{} in common/areas/roam_find.tin);
+#NOP -- thief is one in an area with a mob that steals (the THIEF notes in common/areas/area_data.tin), nothief leaves those out;
+#list botlist_types create {dungeon;loop;here;roaming;thief;nothief};
 
 #NOP -- .botlist_filter <word>: leaves the type it stands for in botlistPickType, or the realm in botlistPickRealm.;
 #NOP -- The start of a filter's name is enough (ch for chaos, dun for dungeon), as long as no other filter starts the same way.;
@@ -360,8 +362,8 @@
     #return {};
 };
 
-#NOP -- .botlist_show <type> <realm> <words>: shows the bots that match all three, sorted by alias. Any of them;
-#NOP -- can be empty. Leaves how many it showed in botlistCount;
+#NOP -- .botlist_show <types> <realm> <words>: shows the bots that match all three, sorted by alias. Any of them;
+#NOP -- can be empty, and more than one type can be given with a space between. Leaves how many it showed in botlistCount;
 #alias .botlist_show
 {
     #local bl_i 0;
@@ -372,9 +374,29 @@
     #list bl_sorted copy botlist_alias;
     #list bl_sorted sort;
     #var bl_here {};
-    #if {"%1" == "here"}
+    #if {" %1 " == "%* here %*"}
     {
         #map get roomarea bl_here;
+    };
+    #NOP -- bl_thief holds the bots of every area whose note names a thief;
+    #if {" %1 " == "%* {thief|nothief} %*"}
+    {
+        #unvar bl_thief;
+        #foreach {$adRealms} {bl_k}
+        {
+            #foreach {${adKeys_$bl_k}} {bl_area}
+            {
+                .ad_thief {$bl_area};
+                #if {"$adThief" == "" || !&{adBots_$bl_area}}
+                {
+                    #continue;
+                };
+                #foreach {${adBots_$bl_area}} {bl_low}
+                {
+                    #var {bl_thief[$bl_low]} {1};
+                };
+            };
+        };
     };
     #loop 1 &bl_sorted[] bl_i
     {
@@ -387,15 +409,34 @@
                 #continue;
             };
         };
-        #if {"%1" == "loop" && "$botlist_loop[$bl_k]" != "1"}
+        #if {" %1 " == "%* loop %*" && "$botlist_loop[$bl_k]" != "1"}
         {
             #continue;
         };
-        #if {"%1" == "dungeon" && !@botlist_is_dungeon{$bl_k}}
+        #if {" %1 " == "%* dungeon %*" && !@botlist_is_dungeon{$bl_k}}
         {
             #continue;
         };
-        #if {"%1" == "here"}
+        #if {" %1 " == "%* {thief|nothief} %*"}
+        {
+            #if {" %1 " == "%* thief %*" && !&{bl_thief[$botlist_alias[$bl_k]]}}
+            {
+                #continue;
+            };
+            #if {" %1 " == "%* nothief %*" && &{bl_thief[$botlist_alias[$bl_k]]}}
+            {
+                #continue;
+            };
+        };
+        #if {" %1 " == "%* roaming %*"}
+        {
+            #map get roomarea bl_area {$botlist_start_vnum[$bl_k]};
+            #if {"$bl_area" == "" || "@roam_realm{$bl_area}" == ""}
+            {
+                #continue;
+            };
+        };
+        #if {" %1 " == "%* here %*"}
         {
             #map get roomarea bl_area {$botlist_start_vnum[$bl_k]};
             #if {"$bl_area" == "" || "$bl_area" != "$bl_here"}
@@ -436,9 +477,13 @@
             #continue;
         };
         .botlist_filter {$bl_word};
-        #if {"$botlistPickType" != "" && "$bl_type" == ""}
+        #if {"$botlistPickType" != ""}
         {
-            #local bl_type {$botlistPickType};
+            #if {"$bl_type" != ""}
+            {
+                #local bl_type {$bl_type };
+            };
+            #local bl_type {$bl_type$botlistPickType};
         };
         #elseif {"$botlistPickRealm" != "" && "$bl_realm" == ""}
         {
@@ -491,7 +536,7 @@
     {
         #echo {<ccf>  <fff>$botlistCount<ccf> of <fff>&botlist_alias[]<ccf> bots shown.    <088>};
     };
-    #echo {<fff>    Types:   <ccf>dungeon  loop  here    <088>};
+    #echo {<fff>    Types:   <ccf>dungeon  loop  here  roaming (the way in moves around)  thief  nothief    <088>};
     #echo {<fff>    Realms:  <ccf>chaos  fantasy  science  pinnacle  newbieland    <088>};
     #echo {<ccf>    A few letters are enough (<dfc>fan<ccf>, <dfc>sci<ccf>, <dfc>dun<ccf>, <dfc>lo<ccf>). Mix them and add words    <088>};
     #echo {<ccf>    from an alias or description: <dfc>botlist fan dun<ccf>, <dfc>botlist ch tree    <088>};

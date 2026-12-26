@@ -10,6 +10,8 @@
 - **Getting back:** gangplank, 9n, 7e, portal
 - **Note:** The diving helmet and the whaleskin suit for the ocean floor are armour that a mage can't wear. A short dive without them did no damage.
 - **More:** Exploration ship. Other monsters are mostly 5k to 6k, suits low to mid levels. Good place to practise searching.
+- **Bot mobs:** Yulli the Ship's Bosun, Captain Killisyn Thistlebeard, Jeggrom the Cook, Valtiggnen the Helmsman, Billitin the Storeman, Flindellus the Sailor, Valtagen the Engineer, Sevnifflin the Lookout, Tasset the Artist
+- **Bots:** `thistlebeardsgalleon`
 
 [All areas](../areas.md)
 
