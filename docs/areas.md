@@ -370,7 +370,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Geloe's Cottage](areas/geloescottage.md) | 73 to 9k |  |  |  |
 | [Giant Camp](areas/giantcamp.md) | 3k to 47k |  |  |  |
 | [Gnoll Outpost](areas/gnolloutpost.md) | 374 to 46k | Evil - 3 (enslaved hobgoblin, gnoll acolyte, scrawny gnoll commander) |  | gnolloutpost |
-| [Gnome House](areas/gnomehouse.md) | 11k to 26k |  |  |  |
+| [Gnome House](areas/gnomehouse.md) | 11k to 26k | Neutral - 6 (bill the master gnome, first half the teenage gnome, mendy the baby gnome, peg a teenage gnome, skinny the gnome cook, stanly the gnome butler) |  | gnomehouse |
 | [Grand Hall of Rohm Giddor](areas/grandhallofrohmgiddor.md) |  |  |  |  |
 | [Great Lighthouse](areas/greatlighthouse.md) | 26k to 3.5M | Evil - 1 (bugbear) |  | greatlighthouse |
 | [Great Well of Crenda](areas/greatwellofcrenda.md) | 18k to 24M | Good - 4 (ghost of abalone, ghost of nasturtium, ghost of quetzal, guard of the gods) |  | greatwellofcrenda |
@@ -485,7 +485,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ryogi-Pei](areas/ryogipei.md) |  |  |  |  |
 | [Sand Pit](areas/sandpit.md) | 30k to 35k | Evil - 1 (ganeshan the sand demon) |  | sandpit |
 | [Sarkath Khan](areas/sarkathkhan.md) | 34 to 10k | Good - 2 (cute chipmunk, cute squirrel) Evil - 3 (filthy warrior, hugur huggtand, ugly snottling) |  | sarkathkhan |
-| [Scorpion Caves](areas/scorpioncaves.md) | 2k to 3k |  |  |  |
+| [Scorpion Caves](areas/scorpioncaves.md) | 2k to 3k | Good - 2 (scorpion guard, scorpion queen) |  | scorpioncaves |
 | [Sea of Suffering](areas/seaofsuffering.md) | 16k to 144k | Good |  |  |
 | [Seacave](areas/seacave.md) | 8.6k to 102k | Evil - 2 (head of bartek, tentacle of bartek) Neutral - 3 (fur seal, sea lion, sea snake) |  | seacave |
 | [Seahaven](areas/seahaven.md) | 9k to 104k |  |  |  |
@@ -514,7 +514,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Symbearn Crypt](areas/symbearncrypt.md) | 35k to 309k | Good - 1 (mysterious robed figure) Evil - 1 (foul wight) Neutral - 1 (kathaelis, the master bladesinger) |  | symbearncrypt |
 | [Talbo's Forest Home](areas/talbosforesthome.md) | 168 to 4k |  |  |  |
 | [Taslen](areas/taslen.md) | 92 to 418k |  |  | taslen |
-| [Teek's Island](areas/teeksisland.md) | 26k to 57k |  |  |  |
+| [Teek's Island](areas/teeksisland.md) | 26k to 57k | Good - 2 (gate guard, scared villager) Evil - 1 (villager (undead)) |  | teeksisland |
 | [Temple of Alythra](areas/templeofalythra.md) | 19k to 40k | Evil - 2 (apprentice cultist, junior cultist) |  | templeofalythra |
 | [Temple of Drackonus](areas/templeofdrackonus.md) | 156 to 99k | Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 2 (death guardian, sinner) Neutral - 21 (bartender, black stallion, black stone gargoyle, blood general, blood shark, bouncer, ...) |  | templeofdrackonus |
 | [Temple of Light](areas/templeoflight.md) | 255 to 7k |  |  |  |
@@ -603,7 +603,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Alpha Team and Alien Ship 2.0](areas/alphateamandalienship20.md) | 48k to 92M |  |  |  |
 | [Antimammonist Vault](areas/antimammonistvault.md) | 43k to 328k | Neutral |  | antimammonist |
 | [Atlanta](areas/atlanta.md) | 71 to 79k | Evil - 11 (church police, cure gang member, cyberpriest, fcccp bible-beater, five-year-old delinquent, green lightning gang member, ...) Neutral - 19 (4th reich security guard, ares roadster, trying to kill you, atlanta metro police officer, bank teller, channel 59 news reporter, channel 62 news reporter, ...) |  | atlanta |
-| [Aurora Missile Base](areas/auroramissilebase.md) | 347 to 14k | Good |  |  |
+| [Aurora Missile Base](areas/auroramissilebase.md) | 347 to 14k | Good |  | auroramissilebase |
 | [Bandit Camp](areas/banditcamp.md) | 5k to 8k | 3 - Neutral |  | banditcamp |
 | [Battlestar Galactica](areas/battlestargalactica.md) | 48k to 133k |  |  |  |
 | [Bomb Shelter](areas/bombshelter.md) | 2k to 24k | Good - 2 Evil - 1 |  | bombshelter |

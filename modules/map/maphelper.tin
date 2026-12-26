@@ -84,6 +84,104 @@
 	#echo {hidemap / showmap - hide the map for more side panel room, or bring it back};
 };
 
+#NOP -- Areas where the game changes the room names, so a name that differs from the map means nothing there.;
+#var go_names_change {Catacombs;Catacombs 2;Ant Hole;Club Chaos;Struggling Realities;Taslen};
+
+#NOP -- .go_place_check: sets go_lost to 1 when the map is surely not in the room you are in. The game sends the name and exits;
+#NOP -- of each room to every player (MIP, modules/mip/room.tin). The room number list is only an extra for those who have one.;
+#NOP -- When there is no name to compare, or a walk is still under way, go_lost stays 0 and go works as always.;
+#alias {.go_place_check} {
+    #var go_lost 0;
+    #var go_game_room {};
+    #if {&{room[gamename]} && "$room[gamename]" != ""} {
+        #var go_game_room {$room[gamename]};
+    };
+    #elseif {&{room[name]} && "$room[name]" != ""} {
+        #var go_game_room {$room[name]};
+    };
+    #if {"$go_game_room" == ""} {
+        #return;
+    };
+    #NOP -- The map is ahead of you while the steps of a walk are still being sent through the game.;
+    #format go_check_time {%T};
+    #if {&{map_run_time} && $go_check_time - $map_run_time < 10} {
+        #return;
+    };
+    #var go_map_here 0;
+    #map get roomvnum go_map_here;
+    #if {"$go_map_here" == "" || "$go_map_here" == "0"} {
+        #var go_map_room {not on the map};
+        #var go_lost 1;
+        #return;
+    };
+    #var go_map_room {};
+    #var go_map_area {};
+    #map get roomname go_map_room;
+    #map get roomarea go_map_area;
+    #if {";$go_names_change;" == "%*;$go_map_area;%*"} {
+        #return;
+    };
+    #var go_name_game {@findhere_base{$go_game_room}};
+    #var go_name_map {@findhere_base{$go_map_room}};
+    #NOP -- A long exit list comes cut off with no closing bracket.;
+    #regex {$go_name_game} {{^(.*?) *\([^()]*$}} {
+        #var go_name_game {&2};
+    };
+    #replace go_name_game {{[^A-Za-z0-9]+}} {};
+    #replace go_name_map {{[^A-Za-z0-9]+}} {};
+    #if {"$go_name_game" == "" || "$go_name_map" == ""} {
+        #return;
+    };
+    #if {"$go_name_game" !== "$go_name_map"} {
+        #var go_lost 1;
+        #return;
+    };
+    #NOP -- Same name but other exits. A door changes only one of the two lists, so both must have an exit the other lacks.;
+    #var go_exits_game {@findhere_exits{$go_game_room}};
+    #var go_exits_map {@findhere_exits{$go_map_room}};
+    #replace go_exits_game {,} {;};
+    #replace go_exits_map {,} {;};
+    #var go_exits_game {@findhere_sig{$go_exits_game}};
+    #var go_exits_map {@findhere_sig{$go_exits_map}};
+    #local go_dir {};
+    #var go_only_game 0;
+    #var go_only_map 0;
+    #foreach {$go_exits_game} {go_dir} {
+        #if {"$go_dir" != "" && ";$go_exits_map;" != "%*;$go_dir;%*"} {
+            #var go_only_game 1;
+        };
+    };
+    #foreach {$go_exits_map} {go_dir} {
+        #if {"$go_dir" != "" && ";$go_exits_game;" != "%*;$go_dir;%*"} {
+            #var go_only_map 1;
+        };
+    };
+    #if {$go_only_game && $go_only_map} {
+        #var go_lost 1;
+        #return;
+    };
+    #NOP -- Rooms that look the same are told apart by the room number, for those who have it in their list.;
+    #var go_num_room 0;
+    .roomnum_find go_num_room;
+    #if {"$go_num_room" == "0" || "$go_num_room" == "" || "$go_num_room" == "$go_map_here"} {
+        #return;
+    };
+    #var go_num_name {};
+    #map get roomname go_num_name {$go_num_room};
+    #if {"@findhere_base{$go_num_name}" === "@findhere_base{$go_game_room}"} {
+        #var go_lost 1;
+    };
+};
+
+#NOP -- The warning is always shown, also with the go_echo toggle off.;
+#alias {.go_lost_warning} {
+    #echo {<faa>go %s did not start: the map is not in the room you are in.<088>} {%1};
+    #echo {  <ccc>You are in:<088>  %s} {$go_game_room};
+    #echo {  <ccc>The map has:<088> %s} {$go_map_room};
+    #echo {  <ccc>Type <cfc>findhere<ccc> to put the map right, or <cfc>findhere-auto<ccc> if more than one room fits. Then <cfc>go %s<ccc> again.<088>} {%1};
+    #echo {  <ccc>If the map is right after all, <cfc>go %s anyway<ccc> skips this check.<088>} {%1};
+} {2};
+
 #NOP -- Inside the Section Z game the walk out starts with pause game, which doesn't work in a fight, and the;
 #NOP -- rest of the walk would go from the wrong room. So in a fight there, go waits until it is over (the;
 #NOP -- arcade 24785 and title screen 24786 are outside the game);
@@ -104,6 +202,14 @@
         #if {&{swalk}} {.swalk_stop};
         #NOP -- and gives up a ride still waiting for its craft, so the map is back where you stand (common/map/rides.tin);
         .ride_unboard;
+        #NOP -- A walk from the wrong room would run through places nobody chose, so go stops here when the map is off;
+        #if {"%2" != "anyway"} {
+            .go_place_check;
+            #if {$go_lost} {
+                .go_lost_warning {%1};
+                #return;
+            };
+        };
         #map get roomarea go_area;
         #map get roomvnum go_vnum;
         #if {"$go_area" == "Section Z" && "$go_vnum" != "24785" && "$go_vnum" != "24786" && "$incombat" == "1"} {
@@ -1068,6 +1174,11 @@
         #NOP -- The map goes into the car first. From the hallway the step would follow the map exit and start the ride over, without the steps after it.;
         #map goto {$ride_info[$ride[name]][room]};
         $ride_info[$ride[name]][board];
+    };
+    #NOP -- The Aurora Missile Base elevator sends the same line, and only this action fires on it, so its ride is told from here.;
+    #elseif {@ride_waiting{} && "$ride[name]" == "aurora_lift_%*"}
+    {
+        .ride_arrived;
     };
 };
 #action {^The elevator doors {slide open|open}.$} {.megatech_doors_open} {2};
@@ -3674,6 +3785,16 @@
 #NOP CybDom Inc.;
 #NOP -- The cyberized guard at the camp gateway keeps you out of the building while he lives.;
 #action {^The guard stands in front of you, blocking your way east.} {.map_block guard} {2};
+
+#NOP Gnome House;
+#NOP -- The door stays locked until Bill was paged (gnomehouse_door in rides.tin).;
+#action {^You can't just walk into people's houses you must first$} {.mapStayed} {2};
+
+#NOP Aurora Missile Base;
+#NOP -- The entrance, the office door and the numbered doors turn a step away while they are shut.;
+#action {^You can't just walk into a secure base.} {.mapStayed} {2};
+#action {^The door is shut.$} {.mapStayed} {2};
+#action {^The door is locked.$} {.mapStayed} {2};
 
 #NOP Satellite Tracking Station;
 #NOP -- Lieutenant Johnson turns you back at the gate of the base while he lives.;

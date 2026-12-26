@@ -480,6 +480,8 @@ go_back
 
 If a bot is running, `go` pauses it first. With a bot loaded, `go_back` goes to the room the bot was paused in, even after more `go` trips or walking around in between.
 
+`go` checks first that the map is in the room you are in, by the room name and exits the game sends. When they don't match it stays put and shows both rooms, because a walk from the wrong room ends up anywhere. Type `findhere` to put the map right (`findhere-auto` when more than one room fits), then `go` again. If the map is right after all, `go <speedrun> anyway` skips the check. The warning also shows with the `go_echo` toggle off.
+
 Inside the Section Z game, `go` leaves by pausing the game, which doesn't work in a fight, so in a fight it waits until the fight is over. `go_back` takes you back in through the title screen with `unpause game`.
 
 In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.
@@ -560,6 +562,7 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 - `adata find <text>` searches every field: notes, rewards, directions and mobs.
 - `adata dungeons` lists areas that scale, and `adata bots` lists areas that have a 3kdb bot.
 - `adata roaming` lists the areas whose way in moves around (the TV, the fairy and the bingo ball in Chaos, the cottage on stilts in Fantasy): what to look for, what to do with it, the `go` name and whether a bot runs there. Add a realm or any word, like `adata roaming fantasy`. `botlist roaming` lists the bots for them.
+- `adata rides` lists every shuttle, boat, elevator and slow door the map can take: the room it leaves from, what to type, and where it goes. Add words to see fewer, like `adata rides mars`, `adata rides fantasy ferry` or `adata rides elevator`.
 - `adata thief` lists the areas with a mob that steals, and who it is.
 - `adata nobot` lists the areas that have no 3kdb bot.
 - `adata unknown` lists the areas where 3kdb is missing something, and what. `adata unknown class` (or `directions`, `align`, `creator`, `mobs`) lists just those, and `adata unknown parts` the areas with a spot nobody has solved yet.
@@ -2127,7 +2130,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `rohwear`: wears a Ring of Hearts by its number in rohscan, or the best one, also out of the box. Usage: `rohwear <number>`, `rohwear box <number>` or `rohwear best`
 - `rohget`: takes a Ring of Hearts out of the box in the room by its number in rohscan box. Usage: `rohget <number>` or `rohget best`
 - `curenow`: walks to the Disease Control Center doctor above the Pinnacle Hospital, pays to cure any disease he finds, then walks back.
-- `getmarble`: walks to a marble from anywhere and sends what gets it there, and says what to do first when a key or a kill is needed. `getmarble` alone lists the marbles it knows. Usage: `getmarble <name>`
+- `getmarble`: walks to a marble from anywhere and sends the commands to get it, and says what to do first when a key or a kill is needed. `getmarble` alone lists the marbles it knows. Usage: `getmarble <name>`
 
 ### Mapping
 
