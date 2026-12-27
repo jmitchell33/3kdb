@@ -2313,6 +2313,37 @@
 #action {^You tumble down the river and find yourself on a rocky bank inside} {#map goto 7613}
 #action {^The shade floats to block your path.$} {mapUndo};
 
+#NOP Samurai Showdown;
+#NOP -- The machine in the airport arcade turns higher levels away, so the map stays in front of it.;
+#action {^You start to play but then decide to leave it for the less$} {
+    .mapStayed;
+    #echo {<faa>Samurai Showdown:<088> the machine only lets levels up to 15 play.};
+} {2};
+
+#NOP Temple of Qiao Hou;
+#NOP -- The river under the lever rooms carries you out of the temple and onto the bank of the Fantasy plains.;
+#action {^You are ejected from the subterranean stream into the rapids of a river.$} {
+    #map goto {15455};
+    init_screen;
+} {2};
+
+#NOP New York City;
+#NOP -- .nyc_gate: the exits from both token booths (24167 and 24178) to their turnstiles buy the token the turnstile takes.;
+#alias {.nyc_gate} {
+    #send {buy token};
+    #send {%1};
+};
+#action {^You don't have a token.$} {.mapStayed} {2};
+#NOP -- The subway shuttle pulled out just before you got in, so the ride waits for the next one.;
+#action {^The train is not here at the moment.$} {
+    #if {@ride_waiting{}} {
+        .ride_dock_missed;
+    };
+    #else {
+        mapUndo;
+    };
+} {2};
+
 #NOP Night of Colour;
 #action {^The balloon softly touches down, basket bumps lightly.} {exit}
 #action {^You step out of the basket, into forest.} {
@@ -2831,8 +2862,16 @@
 #NOP -- Swede Research Center: three boards seal the bunker door and only come off with a crowbar.;
 #NOP -- Silicon Wraiths HQ: unlock drawer 2 in the main bedroom dresser with the small key opens the storage closet door.;
 #NOP -- Turning the key again closes it, so it is only turned when enter was refused.;
+#NOP -- Anywhere else it is an exit like enter valley that did nothing, handled the same way as every other refused word (.mapNoReason).;
+#NOP -- Boggart Vale: higher levels only find the valley with the Helm of special vision.;
 #action {^There is no reason to 'enter' here.$} {
 	#map get roomvnum enter_fail_room;
+	#if {"$enter_fail_room" == "45130"} {
+		#echo {<faa>Boggart Vale:<088> higher levels need the Helm of special vision to get in. A low level player has to fetch it from the monument inside.};
+	};
+	#if {"$enter_fail_room" != "{42495|42958}"} {
+		.mapNoReason {enter};
+	};
 	#if {"$enter_fail_room" == "42495"} {
 		#if {&{src_boards}} {
 			#unvar src_boards;

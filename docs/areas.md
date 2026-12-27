@@ -268,7 +268,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Abbey](areas/abbey.md) | 57k to 1.6M | Good - 3 (ghost of sarnloc, high priest of tyr, sir gareth de'lyonsbane, champion of tyr, sir marcus, paladin of tyr) Evil - 3 (lord dakath, the silencer of zakata, sir fenick the skeletal knight, sir saren the skeletal knight) |  | abbey |
 | [Aiden's Crypt](areas/aidenscrypt.md) | 202k to 219k | Repulsive and Loathsome - 1, evil - 1 (aiden tremayne, fallen prince of the clan dracul) |  | aidenscrypt |
 | [Alagon's Hill](areas/alagonshill.md) | 2k to 20k | Good - 2 (ghost of a young boy, skeleton of a young boy) Evil - 1 (ghost of a young girl) |  | alagonshill |
-| [Alchemist's House](areas/alchemistshouse.md) | 14k to 196k |  |  |  |
+| [Alchemist's House](areas/alchemistshouse.md) | 14k to 196k | Neutral - 1 (hovis the servant) |  |  |
 | [Alizarian Forest](areas/alizarianforest.md) | 123k to 160k | Evil - 6 (undead ghost, undead lich, undead mummy, undead reaper, undead vampire, undead werebeast) |  |  |
 | [Alizarian Tower](areas/alizariantower.md) | 16k to 138k | Evil - 3 (greater demon, lesser demon, planar spirit) |  | alizarian |
 | [Alley](areas/alley.md) | 2k to 3k |  |  | alley |
@@ -351,7 +351,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Epic](areas/epic.md) | 23k to 241k | Evil - 2 (razor warrior, undead dragon) |  |  |
 | [Ethereal Tower](areas/etherealtower.md) | 9k to 73k |  |  |  |
 | [Everlynd Park Maze](areas/everlyndparkmaze.md) | 92 to 47k | Good - 1 (faerie caretaker (sparkling)) Neutral - 17 (beautiful rose, bright marigold, cheery poinsettia, chirping larkspur, cute ladyfinger, dignified carnation, ...) |  | everlyndparkmaze |
-| [Excavation Site](areas/excavationsite.md) | 342 to 59k | Good - 2 (digging man) Neutral - 15 (followers, boar, crab, birds, priest, tiger, snake) Evil - 1 (dragon) |  |  |
+| [Excavation Site](areas/excavationsite.md) | 342 to 59k | Good - 2 (digging man) Neutral - 15 (followers, boar, crab, birds, priest, tiger, snake) Evil - 1 (dragon) |  | excavationsite |
 | [Explorer's Tomb](areas/explorerstomb.md) | 194 to 1k |  |  |  |
 | [Fachan Village](areas/fachanvillage.md) | 6k to 43k | 6 - Evil 1 - Repulsive and loathsome |  |  |
 | [Faerie Glade](areas/faerieglade.md) | 1k to 12k | 6 - Neutral |  |  |
@@ -518,7 +518,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Temple of Alythra](areas/templeofalythra.md) | 19k to 40k | Evil - 2 (apprentice cultist, junior cultist) |  | templeofalythra |
 | [Temple of Drackonus](areas/templeofdrackonus.md) | 156 to 99k | Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 2 (death guardian, sinner) Neutral - 21 (bartender, black stallion, black stone gargoyle, blood general, blood shark, bouncer, ...) |  | templeofdrackonus |
 | [Temple of Light](areas/templeoflight.md) | 255 to 7k |  |  |  |
-| [Temple of Qiao Hou](areas/templeofqiaohou.md) | 16k to 20k |  |  |  |
+| [Temple of Qiao Hou](areas/templeofqiaohou.md) | 16k to 20k | Neutral - 1 (toad spirit) |  |  |
 | [Temple of Rauthgar](areas/templeofrauthgar.md) | 71k to 83k | Neutral - 1 |  |  |
 | [Temple of the Zombie God](areas/templeofthezombiegod.md) | 33 to 53k | Good - 1 (wyk - the hobbled old necromancer) Evil - 6 (huge zombie, large zombie, strong zombie, thin zombie, weak zombie, zombie (glowing)) |  | templeofthezombiegod |
 | [The Abyss](areas/abyss.md) | 24k to 95.7M |  |  | abyss |
@@ -682,7 +682,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mos Eisley Cantina](areas/moseisleycantina.md) | 73 to 4k | Neutral - 9 (brown robed jawa, hammerhead ithorian, human, max rebo, rodian, shiny new stormtrooper, ...) |  | moseisleycantina |
 | [Murdock Chicken Plant](areas/murdockchickenplant.md) | 373 to 50k |  |  | chicken |
 | [NASTAR](areas/nastar.md) | 266 to 61k | 18 : Evil 11 : Neutral 30 : Good |  |  |
-| [New York City](areas/newyorkcity.md) |  |  |  |  |
+| [New York City](areas/newyorkcity.md) |  | Evil - 2 (baglady, truck driver) Neutral - 10 (busy pedestrian, giant mack truck, grubby white guy with big muscles, police officer, skinny white guy in a black trench coat, statue of prometheus, ...) |  |  |
 | [NYPD](areas/nypd.md) | 14k to 37k | 10 - Good |  | nypd |
 | [O'Hare International Airport](areas/ohareinternationalairport.md) | 16k to 50k |  |  |  |
 | [Oasis in the Badlands](areas/oasisinthebadlands.md) | 3k to 19k | Neutral - 4 (bandit, child, lieutenant briggs, private tylor) |  | oasisinthebadlands |

@@ -15,16 +15,16 @@
 
 ## Counted kills
 
-One bot round gave 2,062 coins (with 6/6 fleecing) and 11 items.
+One bot round gave 2,671 coins (with 6/6 fleecing) and 11 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Easter Bunny Guard | 37,277 | 57 | 57 | 1 |  |
-| The Easter Bunny is a lean mean egg throwing machine | 19,818 | 1,029 | 1,029 | 1 | A Green Easter Egg, A chocolate easter egg |
-| The Bunny Academy Quartermaster | 15,239 | 11 | 11 | 1 |  |
-| A Master Easter Bunny | 10,537 to 11,140 | 195 | 261 | 1 | A Green Easter Egg |
-| A bunny is here working on the front desk | 2,883 | 103 | 103 | 0 |  |
-| An Apprentice Easter Bunny | 385 to 398 | 138 | 211 | 0 | A chocolate easter egg |
+| Easter Bunny Guard | 37,277 to 37,731 | 30 | 57 | 1 |  |
+| The Easter Bunny is a lean mean egg throwing machine | 19,818 to 21,226 | 1,151 | 1,273 | 1 | A Green Easter Egg, A chocolate easter egg |
+| The Bunny Academy Quartermaster | 15,239 to 15,495 | 23 | 35 | 1 |  |
+| A Master Easter Bunny | 10,537 to 11,140 | 259 | 435 | 1 | A Green Easter Egg |
+| A bunny is here working on the front desk | 2,728 to 2,883 | 88 | 103 | 0 |  |
+| An Apprentice Easter Bunny | 385 to 760 | 148 | 211 | 0 | A chocolate easter egg |
 
 ## Mob info
 

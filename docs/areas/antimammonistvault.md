@@ -9,7 +9,7 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 6n, path
 - **Getting back:** path, 6s, u, 4s, d, out
-- **Note:** The blast doors take a code that changes every hour. The Inner Sanctum is behind the vault door, whose keypad code is not known
+- **Note:** The blast doors take a code that changes, and the door warden carries a datapad with the new one (`exa datapad`, then enter the code). They close behind you after a while, and `push button` on the inside opens them. The way on from the assembly hall is behind the curtains (ne). The Inner Sanctum is behind the vault door, whose keypad code is not known. In the surgery, kill the cybersurgeon and `click install` for a single dose of nanosurgeons, which are said to improve your regeneration
 - **Bots:** `antimammonist`
 - **More:** Cult stronghold in the central badlands. No teleport, except in one room where the shielding is broken. Guard stations in each hall, a surgeon near the center and the vault at the center. Monsters help each other, tend to be aggressive and hunt. The cultists carry no gold or belongings.
 - **Bot mobs:** A cybernetically enhanced door warden, A cybernetically enhanced guard, A tough looking cybernetically enhanced guard, Osaka Security Systems Vault Security Droid, A cybersurgeon
@@ -18,13 +18,13 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
+One bot round gave 54 coins (with 6/6 fleecing) and 2 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A cybernetically enhanced door warden | 73,761 to 75,671 | 0 | 0 | 1 | A small datapad |
-| A tough looking cybernetically enhanced guard | 69,451 to 72,105 | 0 | 0 | 2 | A small electronic datapad |
-| A cybernetically enhanced guard | 57,770 to 61,692 | 0 | 0 | 2 |  |
+| A cybernetically enhanced door warden | 73,757 to 75,671 | 27 | 54 | 2 | A small datapad |
+| A tough looking cybernetically enhanced guard | 67,691 to 72,488 | 0 | 0 | 2 | A small electronic datapad |
+| A cybernetically enhanced guard | 57,770 to 61,819 | 0 | 0 | 2 |  |
 | A cybersurgeon | 44,232 to 46,170 | 0 | 0 | 1 |  |
 
 ## Mob info
