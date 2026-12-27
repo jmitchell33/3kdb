@@ -88,7 +88,7 @@
 #var go_names_change {Catacombs;Catacombs 2;Ant Hole;Club Chaos;Struggling Realities;Taslen};
 
 #NOP -- .go_place_check: sets go_lost to 1 when the map is surely not in the room you are in. The game sends the name and exits;
-#NOP -- of each room to every player (MIP, modules/mip/room.tin). The room number list is only an extra for those who have one.;
+#NOP -- of each room to every player (MIP, modules/mip/room.tin).;
 #NOP -- When there is no name to compare, or a walk is still under way, go_lost stays 0 and go works as always.;
 #alias {.go_place_check} {
     #var go_lost 0;
@@ -159,17 +159,6 @@
     #if {$go_only_game && $go_only_map} {
         #var go_lost 1;
         #return;
-    };
-    #NOP -- Rooms that look the same are told apart by the room number, for those who have it in their list.;
-    #var go_num_room 0;
-    .roomnum_find go_num_room;
-    #if {"$go_num_room" == "0" || "$go_num_room" == "" || "$go_num_room" == "$go_map_here"} {
-        #return;
-    };
-    #var go_num_name {};
-    #map get roomname go_num_name {$go_num_room};
-    #if {"@findhere_base{$go_num_name}" === "@findhere_base{$go_game_room}"} {
-        #var go_lost 1;
     };
 };
 
@@ -2326,6 +2315,21 @@
     #map goto {15455};
     init_screen;
 } {2};
+
+#NOP -- .qh_sanctum: the exit from the shrine to the inner sanctum. The two rooms have the same name and exits,;
+#NOP -- so when the wall between them is shut the map has to be put back here by hand.;
+#alias {.qh_sanctum} {
+    #class {qh_sanctum} {open};
+    #action {^You cannot go east.$} {
+        #class {qh_sanctum} {kill};
+        .walk_blocked;
+        #map goto {47491};
+        #echo {<faa>Temple of Qiao Hou:<088> the wall is shut, put the two idols from the inscription on the pedestals first.};
+    } {1};
+    #class {qh_sanctum} {close};
+    #send {e};
+    #delay {qh_sanctum} {#class {qh_sanctum} {kill}} {3};
+};
 
 #NOP New York City;
 #NOP -- .nyc_gate: the exits from both token booths (24167 and 24178) to their turnstiles buy the token the turnstile takes.;

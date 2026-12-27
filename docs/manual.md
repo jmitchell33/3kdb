@@ -2021,7 +2021,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 
 ### General
 
-- `findhere`: finds where you are on the mud to correct map. It goes by the game's own room number first when that room is known, and otherwise by the room's name, description and exits.
+- `findhere`: finds where you are on the mud to correct map. It goes by the room's name, description and exits.
 - `go`: map run to speedrun. Pauses a running bot first, and inside the Section Z game waits for a fight to end. Usage: `go <speedrun>`
 - `setup_3kdb`: Recommended mud prefs and first-run 3kdb client setup.
 - `dblog`: recent 3kdb changes from GitHub, 10 at a time. dblog more, dblog all, dblog <words>, file, by, since, show <hash>, new. dblog help explains. Usage: `dblog [more|all|<count>|<words>|file <part>|by <name>|since <when>|show <hash>|new|help]`
