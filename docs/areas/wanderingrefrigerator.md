@@ -4,7 +4,7 @@
 
 - **Creator:** Ulme
 - **Align:** Evil - 1 (lightbulb)
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles (Peach)
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'A HUGE Refrigerator' - open refrigerator
 - **Way in roams:** `go fridge` finds the way in and takes it, `chaosfind fridge` only walks you to it (A HUGE refrigerator).

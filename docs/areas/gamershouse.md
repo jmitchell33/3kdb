@@ -18,9 +18,10 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Fred the lazy gamer | 7,254 to 7,528 | 0 | 0 | 0 |  |
+| A hungry hamper monster | 5,185 | 0 | 0 | 0 | A dirty shirt |
 | A discarded computer part | 1,431 | 0 | 0 | 0 |  |

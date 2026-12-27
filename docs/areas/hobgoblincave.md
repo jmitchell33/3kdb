@@ -4,7 +4,7 @@
 
 - **Creator:** Blackstaff and Pull / Mud
 - **Align:** Evil - 3 (hobgoblin kid, mean hobgoblin, ugly hobgoblin) Neutral - 1 (mad hobgoblin)
-- **Rewards:** Quest - #34 Hobgoblin Items - Wooden Spear (Hobgoblin), A small buckler (Hobgoblin), A glittering dagger (Hobgoblin)
+- **Rewards:** Quest - #40 Hobgoblin Items - Wooden Spear (Hobgoblin), A small buckler (Hobgoblin), A glittering dagger (Hobgoblin)
 - **Rooms:** 19
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, path

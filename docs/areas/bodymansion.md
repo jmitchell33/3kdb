@@ -4,7 +4,7 @@
 
 - **Creator:** Mischief
 - **Align:** Good - 3 (col. mustard, mrs. white, prof. plum) Evil - 1 (sgt. gray) Neutral - 8 (butler, didit, ghost of mr. body, m. brunette, madame rose, miss peach, miss scarlett, ...)
-- **Rewards:** About 1.1k coins from the butler, the suspects and the rooms only give the quest clues. Quest - #53 Whodunit
+- **Rewards:** About 1.1k coins from the butler, the suspects and the rooms only give the quest clues. Quest - #60 Whodunit
 - **Rooms:** 84
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 5s, out2, s

@@ -1,0 +1,77 @@
+#class {area_bop_gear} {kill};
+#class {area_bop_gear} {open};
+
+#NOP -- Gear that binds on pickup (BOP). A get all leaves it in the corpse and says "Skipping: <item> will bind on pickup.";
+#NOP -- With toggle bop_gear on it is picked up, with a bot running or not.;
+#NOP -- To add an area: put its map area name here, with the mob that drops the gear and the word to get it by.;
+#NOP -- A mob with two pieces has both words with a ~ between them. Add the area to areaToggles (common/toggles.tin) too, so the toggle shows on arrival.;
+#NOP -- Three areas have a pickup of their own under the same toggle: Zelligar's Castle, Elemental Planes and Section Z.;
+#var bopGear {
+    {Alien/Alpha} {{Alien Queen} {skin} {Amy} {freeway}}
+    {Alpha Team and Alien Ship 2.0} {{Alien Queen} {skin} {Amy} {freeway}}
+    {Ravenloft} {{Razor Warrior} {gloves}}
+};
+
+#NOP -- .bop_hold: a listed mob died. Its gear is taken before any corpse action uses up the corpse (common/corpsetrig.tin).;
+#alias {.bop_hold} {
+    #if {"$toggles[bop_gear]" == "0"} {
+        #return;
+    };
+    #var bopArea {};
+    #map get roomarea bopArea;
+    #if {"$bopArea" == "" || !&{bopGear[$bopArea]} || "$bopGear[$bopArea][$deathReport[mob_killed]]" == ""} {
+        #return;
+    };
+    #var bopWords {$bopGear[$bopArea][$deathReport[mob_killed]]};
+    #replace bopWords {~} {;};
+    #foreach {$bopWords} {bopWord} {
+        .bop_get {$bopWord};
+    };
+};
+
+#NOP -- .bop_skipped <item>: a get all left this in the corpse. In a listed area it is taken, whatever it is.;
+#alias {.bop_skipped} {
+    #if {"$toggles[bop_gear]" == "0"} {
+        #return;
+    };
+    #var bopArea {};
+    #map get roomarea bopArea;
+    #if {"$bopArea" == "" || !&{bopGear[$bopArea]}} {
+        #return;
+    };
+    #NOP -- The word is the last one in the name, without the tags in brackets.;
+    #var bopWord {@worldDropBaseName{%1}};
+    #replace bopWord {{[^a-z' -]}} {};
+    #replace bopWord {{^.* }} {};
+    #if {"$bopWord" != ""} {
+        .bop_get {$bopWord};
+    };
+};
+
+#NOP -- .bop_arm <word>: for 5 seconds, a piece with that word is kept when it binds, which flashes brilliantly.;
+#NOP -- The first copies of some gear don't bind, so those are picked up but not kept.;
+#alias {.bop_arm} {
+    #if {"$toggles[bop_gear]" == "0"} {
+        #return;
+    };
+    #class {bop_get_%1} {kill};
+    #class {bop_get_%1} {open};
+    #action {{(?i)^.*%1.* flashes brilliantly when picked up!$}} {
+        keep %1;
+    } {1};
+    #NOP -- The answers when it didn't drop are hidden.;
+    #action {{^There is no (?:%1 (?:in the corpse|here)|corpse here)\.$}} {
+        #line gag;
+    } {1};
+    #class {bop_get_%1} {close};
+    #delay {bop_get_%1} {#class {bop_get_%1} {kill}} {5};
+};
+
+#NOP -- .bop_get <word>: takes it from the corpse, or off the floor when the corpse is gone.;
+#alias {.bop_get} {
+    .bop_arm {%1};
+    get %1 from corpse;
+    get %1;
+};
+
+#class {area_bop_gear} {close};

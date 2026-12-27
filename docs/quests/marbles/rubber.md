@@ -12,6 +12,8 @@ Area/Rating: Fantasy, Rampage \[Vraal and Rampage\], Monster class: 2k to 11k
 
 #### Marble Instructions
 
+The ball jumps away as you walk, always to a room a few steps off, and it can roll further. It has been found again on West road and on Alchemy row in Pinnacle. Pick it up with `get ball` and walk at once, without stopping to look at it. The treasure room has only one ball per boot.
+
 Note: This may be a once per reboot marble.
 
 IMPORTANT: This 'rubber ball' will be jostled as you move from room to room and will bounce out of your inventory and possibly even into a few rooms away. Be very careful and try to pay attention. Reorient yourself as needed to stay on the path necessary to return the marble.

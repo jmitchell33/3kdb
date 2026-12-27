@@ -13,6 +13,15 @@
 
 [All areas](../areas.md)
 
+## Counted kills
+
+One bot round gave 616 coins (with 6/6 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Kount Licorice | 24,169 to 26,823 | 220 | 440 | 1 | Licorice |
+| Licorice Bat | 157 to 171 | 22 | 44 | 0 |  |
+
 ## Mob info
 
 Not all of this was checked in game yet. In game: `adata mobinfo kandymountain`

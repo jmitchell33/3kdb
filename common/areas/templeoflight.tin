@@ -1,0 +1,173 @@
+#class {area_templeoflight} {kill};
+#class {area_templeoflight} {open};
+
+#NOP -- The crystal puzzle in the Temple of Light. templecrystals solves it from the red platform, and getmarble rainbow walks there and starts it.;
+#NOP -- Each platform holds the crystal of another column, and a crystal makes a bridge from its platform to the column of its own colour.;
+#NOP -- At a reset the crystals are dealt out anew, but always so that the bridges make one ring through all six platforms.;
+#NOP -- So it first follows the ring from red and reads each crystal. The moves to solve it are then the same for every ring.;
+#NOP -- tl_steps has them. m is a move, g gets a crystal, i inserts one. The number is the place in the ring, 1 is red and 7 is white.;
+#var tl_steps {g2;m6;m5;m4;m3;m2;g3;i2;m7;g7;i3;m3;m4;m5;g6;i7;m7;g3;m5;m4;m3;g4;i3;m7;m5;m4;g5;i4;m7;m5;g7;i5;m7;i6;m6;m1;i7;m7;g6;m1;m6;g1;i6;m7;m1;g7;i1;m7;i7};
+#var tl_on 0;
+#var tl_ring {};
+#var tl_step 0;
+#var tl_tries 0;
+
+#alias {.tl_echo} {
+    #echo {<ffa>Temple of Light:<088> %1};
+};
+
+#alias {templecrystals} {
+    #if {"%1" == "stop"} {
+        .tl_stop {stopped.};
+        #return;
+    };
+    #if {$tl_on} {
+        .tl_echo {already working on it, templecrystals stop ends it.};
+        #return;
+    };
+    #var tl_on 1;
+    #list tl_ring create {red};
+    #var tl_step 0;
+    #var tl_tries 0;
+    .tl_echo {reading the crystals around the ring first. A ghost guards each one, so there are seven to kill.};
+    .tl_read;
+};
+
+#alias {.tl_stop} {
+    #class {tl_wait} {kill};
+    #undelay {tl_go};
+    #undelay {tl_late};
+    #var tl_on 0;
+    .tl_echo {%1};
+};
+
+#NOP -- .tl_read: what crystal is in this platform, and on over its bridge until the ring is back at red.;
+#alias {.tl_read} {
+    #class {tl_wait} {kill};
+    #class {tl_wait} {open};
+    #action {^It is filled by a bright %w crystal.$} {.tl_seen {%%1}} {1};
+    #class {tl_wait} {close};
+    #delay {tl_late} {.tl_stop {no crystal to read here. Start on the red platform, with all crystals still in their first places.}} {8};
+    #send {look at hole};
+};
+
+#alias {.tl_seen} {
+    #class {tl_wait} {kill};
+    #undelay {tl_late};
+    #list tl_ring size tl_size;
+    #if {"$tl_ring[1]" == "" || "%1" == "white"} {
+        .tl_stop {this is not a platform of the ring. Start on the red platform.};
+        #return;
+    };
+    #if {"%1" == "red"} {
+        #if {$tl_size != 6} {
+            .tl_stop {someone has moved crystals already, so this only works after a reset. qdata marbles rainbow tells how it is done.};
+            #return;
+        };
+        #list tl_ring add {white};
+        .tl_wait_line {red};
+        #send {red};
+        #return;
+    };
+    #if {$tl_size >= 6} {
+        .tl_stop {the crystals do not make one ring, so someone has moved them. qdata marbles rainbow tells how it is done.};
+        #return;
+    };
+    #list tl_ring add {%1};
+    .tl_wait_line {%1};
+    #send {%1};
+};
+
+#NOP -- .tl_wait_line <colour>: waits for the bridge walk, then reads the next platform or starts on the moves.;
+#alias {.tl_wait_line} {
+    #class {tl_wait} {kill};
+    #class {tl_wait} {open};
+    #action {^You cross the light bridge to the top of the %1 column.$} {
+        #class {tl_wait} {kill};
+        #undelay {tl_late};
+        #list tl_ring size tl_size;
+        #if {$tl_size == 7} {
+            .tl_echo {the ring is $tl_ring[1], $tl_ring[2], $tl_ring[3], $tl_ring[4], $tl_ring[5], $tl_ring[6]. Moving the crystals now.};
+            #delay {tl_go} {.tl_next} {0.5};
+        } {
+            #delay {tl_go} {.tl_read} {0.5};
+        };
+    } {1};
+    #class {tl_wait} {close};
+    #delay {tl_late} {.tl_stop {the bridge to the %1 column did not take you over.}} {8};
+};
+
+#alias {.tl_next} {
+    #math tl_step {$tl_step + 1};
+    #var tl_tries 0;
+    #list tl_steps size tl_size;
+    #if {$tl_step > $tl_size} {
+        .tl_reward;
+        #return;
+    };
+    .tl_do;
+};
+
+#alias {.tl_do} {
+    #if {!$tl_on} {
+        #return;
+    };
+    #if {"$incombat" == "1"} {
+        #delay {tl_go} {.tl_do} {1};
+        #return;
+    };
+    #var tl_now {$tl_steps[$tl_step]};
+    #replace tl_now {[a-z]} {};
+    #var tl_colour {$tl_ring[$tl_now]};
+    #class {tl_wait} {kill};
+    #class {tl_wait} {open};
+    #action {^As you reach down to take the crystal, a sudden %* haze coalesces before$} {
+        #class {tl_wait} {kill};
+        #undelay {tl_late};
+        #send {kill apparition};
+        #delay {tl_go} {.tl_do} {3};
+    } {1};
+    #action {^{You remove the $tl_colour crystal from the hole|You insert the $tl_colour crystal into the hole|You cross the light bridge to the top of the $tl_colour column}%*$} {
+        #class {tl_wait} {kill};
+        #undelay {tl_late};
+        #delay {tl_go} {.tl_next} {0.4};
+    } {1};
+    #class {tl_wait} {close};
+    #delay {tl_late} {.tl_again} {6};
+    #switch {"$tl_steps[$tl_step]"} {
+        #case {"g%*"} {#send {get $tl_colour crystal}};
+        #case {"i%*"} {#send {insert $tl_colour crystal}};
+        #default {#send {$tl_colour}};
+    };
+};
+
+#alias {.tl_again} {
+    #math tl_tries {$tl_tries + 1};
+    #if {$tl_tries > 5} {
+        .tl_stop {stuck at the $tl_colour crystal. qdata marbles rainbow has the rest.};
+        #return;
+    };
+    .tl_do;
+};
+
+#NOP -- The two gifts come about 20 seconds after the last crystal, on the white platform.;
+#alias {.tl_reward} {
+    .tl_echo {all seven crystals are home. Wait here, the gifts take about 20 seconds.};
+    #map goto 45606;
+    #class {tl_wait} {kill};
+    #class {tl_wait} {open};
+    #action {^multicoloured light. They gently lower to the crystal platform.$} {
+        #class {tl_wait} {kill};
+        #undelay {tl_late};
+        #var tl_on 0;
+        #send {get rainbow globe};
+        #send {keep rainbow globe};
+        #send {get rainbow amulet};
+        #send {keep rainbow amulet};
+        .tl_echo {the rainbow globe is the marble. The Rainbow Amulet is yours to keep.};
+    } {1};
+    #class {tl_wait} {close};
+    #delay {tl_late} {.tl_stop {no gifts came.}} {120};
+};
+
+#class {area_templeoflight} {close};

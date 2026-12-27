@@ -5,7 +5,7 @@
 - **Creator:** Stelari
 - **Align:** Neutral Good Evil
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #1 Marble Quest - #62 Scavenger Hunt
+- **Rewards:** Quest - #1 Marble Quest - #69 Scavenger Hunt
 - **Reputation:** Cow Haters Anonymous Cowville
 - **Rooms:** 113
 - **Getting there:** enter, 3e, 2s, ride cow

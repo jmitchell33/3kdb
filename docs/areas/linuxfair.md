@@ -3,7 +3,7 @@
 **Chaos**, mob class 12k to 24k
 
 - **Creator:** Miyuki
-- **Rewards:** Quest - #61 Pub Crawl
+- **Rewards:** Quest - #68 Pub Crawl
 - **Rooms:** 3
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3w, 3n, d, cave, squeeze between stalagmites, n, ne, nw, n, ne, kill phish, eat head, enter hole, n, pod 5

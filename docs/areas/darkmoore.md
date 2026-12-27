@@ -5,7 +5,7 @@
 - **Creator:** Drakacanus
 - **Align:** Good - 29 (alchemist, arachnomaniac, babette, baphomet, the baptiser, blob of living flesh, burly dockworker, ...) Evil - 11 (beautiful vampiress, cottonmouth snake, devil, evil spirit, evil-looking boggoblin, grave ghoul, ...) Neutral - 3 (barker, spider, wraith-form of cabal)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #96 Evil God Coins - none, the mobs carry no gold Items - A rattlesnake rattle (Snake), The bloated, half eaten remains of an adventurer (Boggoblin, Bat), A heavy pair of work gloves (Worker), A large crate (Worker), An amulet of the moon (Shifter), A staff with a strange holy symbol (Priest), A multicolored robe (Priest), A strange dagger (Man), A nasty, ash club (Peacekeeper), A lightly glowing, pine club (Peacekeeper)
+- **Rewards:** Quest - #1 Marbles (Saffron) Quest - #104 Evil God Coins - none, the mobs carry no gold Items - A rattlesnake rattle (Snake), The bloated, half eaten remains of an adventurer (Boggoblin, Bat), A heavy pair of work gloves (Worker), A large crate (Worker), An amulet of the moon (Shifter), A staff with a strange holy symbol (Priest), A multicolored robe (Priest), A strange dagger (Man), A nasty, ash club (Peacekeeper), A lightly glowing, pine club (Peacekeeper)
 - **Rooms:** 161
 - **Getting there:** enter, 3e, 2s, 2e, n, 4e
 - **Getting back:** 4w, s, 2w, 2n, 3w, vortex

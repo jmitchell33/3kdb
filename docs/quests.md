@@ -79,46 +79,47 @@ A `*` after a name means newbies can do it too.
 | 68 | [Pub Crawl](quests/pubcrawl.md) | 5+ | 35 | All Realms |
 | 69 | [Scavenger Hunt](quests/scavengerhunt.md) | 5+ | 35 | All Realms |
 | 70 | [The Social Network](quests/thesocialnetwork.md) | Varies | 35 | All Realms |
-| 71 | Blow Up Da School | - | - | Removed |
-| 72 | Cacodemon | - | - | Removed |
-| 73 | [Dragonball Z](quests/dragonballz.md) | 35+ | 40 | Chaos |
-| 74 | Goblinhead | - | - | Removed |
-| 75 | [Hidden Treasure](quests/hiddentreasure.md) | 25+ | 40 | Fantasy |
-| 76 | Jerusalem | - | - | Removed |
-| 77 | [Kimlark](quests/kimlark.md) | 35+ | 40 | Fantasy |
-| 78 | [Miyu](quests/miyu.md) | 35+ | 40 | Chaos |
-| 79 | [Ravenloft II](quests/ravenloftii.md) | 35+ | 40 | Fantasy |
-| 80 | [Covenant](quests/covenant.md) | 25+ | 45 | Chaos |
-| 81 | [Dragon Shell](quests/dragonshell.md) | 90+ | 45 | Fantasy |
-| 82 | [Mortal Kombat](quests/mortalkombat.md) | 35+ | 45 | Chaos |
-| 83 | [The Secret of Nimh](quests/secretofnimh.md) | 35+ | 45 | Chaos |
-| 84 | Predator | - | - | Removed |
-| 85 | [Boomer Crisis](quests/boomercrisis.md) | 40+ | 50 | Science |
-| 86 | [Cernunnos](quests/cernunnos.md) | 40+ | 50 | Fantasy |
-| 87 | [Dragon Egg](quests/dragonegg.md) | 75+ | 50 | Fantasy |
-| 88 | [Ring of Power](quests/ringofpower.md) | 35+ | 55 | Chaos |
-| 89 | [The Project](quests/project.md) | 35+ | 55 | Science |
-| 90 | Evil Artifact | 49+ | 60 | Fantasy |
-| 91 | [Rutha-Al](quests/ruthaal.md) | 70+ | 60 | Fantasy |
-| 92 | [Megatech](quests/megatech.md) | 45+ | 65 | Science |
-| 93 | Red Death | - | - | Removed |
-| 94 | [Prismatic Jewel](quests/prismaticjewel.md) | 40+ | 70 | Fantasy |
-| 95 | [Seahaven](quests/seahaven.md) | 50+ | 70 | Fantasy |
-| 96 | [Kill Bahamut](quests/killbahamut.md) | 40+ | 73 | Fantasy |
-| 97 | [Mira](quests/mira.md) | 25+ | 75 | Fantasy |
-| 98 | Perplexus | 50+ | 75 | Fantasy |
-| 99 | [Pyron](quests/pyron.md) | 40+ | 75 | Fantasy |
-| 100 | [Dragon Knight](quests/dragonknight.md) | 35+ | 80 | Fantasy |
-| 101 | [Vole the Hateful](quests/volethehateful.md) | 35+ | 80 | Fantasy |
-| 102 | [Crystals of Ao](quests/crystalsofao.md) | 60+ | 90 | Fantasy |
-| 103 | [Evil God](quests/evilgod.md) | 35+ | 90 | Chaos |
-| 104 | Halo of Truth | - | - | Removed |
-| 105 | [Balooga Falls](quests/baloogafalls.md) | 45+ | 92 | Fantasy |
-| 106 | [Wayhaven](quests/wayhaven.md) | 40+ | 95 | Fantasy |
-| 107 | [Bailout](quests/bailout.md) | 5+ | 100 | Pinnacle |
-| 108 | Balance | 50+ | 100 | Fantasy |
-| 109 | [Durskaen](quests/durskaen.md) | 55+ | 100 | All Realms |
-| 110 | [Epic](quests/epic.md) | 45+ | 100 | Fantasy |
-| 111 | Keylon Crown | 5+ | 100 | Fantasy |
-| 112 | Miritar | 42+ | 100 | Fantasy |
-| 113 | Ravenloft | 35+ | 100 | Fantasy |
+| 71 | [Better Late](quests/betterlate.md) | 60+ | 40 | Science |
+| 72 | Blow Up Da School | - | - | Removed |
+| 73 | Cacodemon | - | - | Removed |
+| 74 | [Dragonball Z](quests/dragonballz.md) | 35+ | 40 | Chaos |
+| 75 | Goblinhead | - | - | Removed |
+| 76 | [Hidden Treasure](quests/hiddentreasure.md) | 25+ | 40 | Fantasy |
+| 77 | Jerusalem | - | - | Removed |
+| 78 | [Kimlark](quests/kimlark.md) | 35+ | 40 | Fantasy |
+| 79 | [Miyu](quests/miyu.md) | 35+ | 40 | Chaos |
+| 80 | [Ravenloft II](quests/ravenloftii.md) | 35+ | 40 | Fantasy |
+| 81 | [Covenant](quests/covenant.md) | 25+ | 45 | Chaos |
+| 82 | [Dragon Shell](quests/dragonshell.md) | 90+ | 45 | Fantasy |
+| 83 | [Mortal Kombat](quests/mortalkombat.md) | 35+ | 45 | Chaos |
+| 84 | [The Secret of Nimh](quests/secretofnimh.md) | 35+ | 45 | Chaos |
+| 85 | Predator | - | - | Removed |
+| 86 | [Boomer Crisis](quests/boomercrisis.md) | 40+ | 50 | Science |
+| 87 | [Cernunnos](quests/cernunnos.md) | 40+ | 50 | Fantasy |
+| 88 | [Dragon Egg](quests/dragonegg.md) | 75+ | 50 | Fantasy |
+| 89 | [Ring of Power](quests/ringofpower.md) | 35+ | 55 | Chaos |
+| 90 | [The Project](quests/project.md) | 35+ | 55 | Science |
+| 91 | Evil Artifact | 49+ | 60 | Fantasy |
+| 92 | [Rutha-Al](quests/ruthaal.md) | 70+ | 60 | Fantasy |
+| 93 | [Megatech](quests/megatech.md) | 45+ | 65 | Science |
+| 94 | Red Death | - | - | Removed |
+| 95 | [Prismatic Jewel](quests/prismaticjewel.md) | 40+ | 70 | Fantasy |
+| 96 | [Seahaven](quests/seahaven.md) | 50+ | 70 | Fantasy |
+| 97 | [Kill Bahamut](quests/killbahamut.md) | 40+ | 73 | Fantasy |
+| 98 | [Mira](quests/mira.md) | 25+ | 75 | Fantasy |
+| 99 | Perplexus | 50+ | 75 | Fantasy |
+| 100 | [Pyron](quests/pyron.md) | 40+ | 75 | Fantasy |
+| 101 | [Dragon Knight](quests/dragonknight.md) | 35+ | 80 | Fantasy |
+| 102 | [Vole the Hateful](quests/volethehateful.md) | 35+ | 80 | Fantasy |
+| 103 | [Crystals of Ao](quests/crystalsofao.md) | 60+ | 90 | Fantasy |
+| 104 | [Evil God](quests/evilgod.md) | 35+ | 90 | Chaos |
+| 105 | Halo of Truth | - | - | Removed |
+| 106 | [Balooga Falls](quests/baloogafalls.md) | 45+ | 92 | Fantasy |
+| 107 | [Wayhaven](quests/wayhaven.md) | 40+ | 95 | Fantasy |
+| 108 | [Bailout](quests/bailout.md) | 5+ | 100 | Pinnacle |
+| 109 | Balance | 50+ | 100 | Fantasy |
+| 110 | [Durskaen](quests/durskaen.md) | 55+ | 100 | All Realms |
+| 111 | [Epic](quests/epic.md) | 45+ | 100 | Fantasy |
+| 112 | Keylon Crown | 5+ | 100 | Fantasy |
+| 113 | Miritar | 42+ | 100 | Fantasy |
+| 114 | Ravenloft | 35+ | 100 | Fantasy |

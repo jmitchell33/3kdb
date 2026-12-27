@@ -5,7 +5,7 @@
 - **Creator:** Pfunk
 - **Align:** Good - 9 (amber tree, iron tree, kenyu tree, magma tree, mica tree, purple, three-legged rodent, ...) Neutral - 1 (cocodryllus)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #42 Accipiter
+- **Rewards:** Quest - #48 Accipiter
 - **Rooms:** 34
 - **Getting there:** portal, 12n, leave, 6n, 8e, 11n, say father, get note, 9s, 17w, give note to grus ...wait enter opening
 - **Getting back:** out, 2n, w, portal. From Wayhaven Docks: portal, 7w, 8s, e (buy pass if you don't already have one) charter forest of types. Return to Wayhaven Docks: board ferry ...wait w, 8n, 7e, portal

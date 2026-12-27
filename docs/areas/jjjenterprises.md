@@ -4,7 +4,7 @@
 
 - **Creator:** Ploppy
 - **Align:** 1 - Good
-- **Rewards:** Quest - #63 Social Network
+- **Rewards:** Quest - #70 Social Network
 - **Rooms:** 1
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2n, e, enter frame

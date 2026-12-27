@@ -5,7 +5,7 @@
 - **Creator:** Mischief
 - **Align:** Good - 53 (aneko hana - mayor, annamalai mayfair, ano minoru - judge, ayako ikeda - police chief, bambi nubrier, boomer assembly technician, ...) Evil - 3 (boomer housekeeper (malodorous), ninja guard, norio ochi - retired) Neutral - 20 (boomer busboy (cleaning), boomer chef (cooking), boomer waitress (serving), cleaning boomer, dock worker boomer (working), dockside boomer, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #33 Boomer Crisis Quest - #1 Marbles. Goro Okada in the Hobo tent forges Boomer scrap into Cybernetic gear for 1000 coins each: a chunk of metal or plate from a Military Boomer gives Cybernetic armor or Cybernetic boots, a Boomer cranium unit (empty) gives a Cybernetic helmet. A Cybernetic Implant (Malfunctioning Boomer, Yoshiko) given to Goro starts Boomer Rampage instead. Drops: Ninja swords, police batons and kevlar, Yoshiko military gear, Enforcer's gun, Mayor's medallion, tomes. About 6k to 16k coins a bot round at 7/7 fleecing
+- **Rewards:** Quest - #86 Boomer Crisis Quest - #1 Marbles (Red). Goro Okada in the Hobo tent forges Boomer scrap into Cybernetic gear for 1000 coins each: a chunk of metal or plate from a Military Boomer gives Cybernetic armor or Cybernetic boots, a Boomer cranium unit (empty) gives a Cybernetic helmet. A Cybernetic Implant (Malfunctioning Boomer, Yoshiko) given to Goro starts Boomer Rampage instead. Drops: Ninja swords, police batons and kevlar, Yoshiko military gear, Enforcer's gun, Mayor's medallion, tomes. About 6k to 16k coins a bot round at 7/7 fleecing
 - **Rooms:** 633
 - **Getting there:** enter, u, 2w ...wait for train enter ...wait leave
 - **Getting back:** 2e, d, out. From Science via Midway: enter, 2u, board shuttle ...wait exit, w, 3sw, s, board shuttle ...wait exit, 2n, enter train ...wait leave. Return to Science via Midway: n, enter train ...wait leave, 2e, d, out
@@ -50,7 +50,7 @@ One bot round gave 57,839 coins (with 7/7 fleecing) and 99 items.
 | Boomer Waitress (serving) | 65,085 to 68,277 | 928 | 933 | 1 | Sexy black dress with white polka dots and a pink ribbon |
 | Dockside Boomer | 66,757 to 67,894 | 0 | 0 | 1 |  |
 | Genom Welcome Boomer | 67,301 to 67,436 | 0 | 0 | 1 | Ladies blue suit |
-| Mr. Chin - Dojo Master | 66,044 | 0 | 0 | 0 | Golden nunchaku |
+| Mr. Chin - Dojo Master | 66,041 to 66,044 | 0 | 0 | 1 | Golden nunchaku |
 | Boomer housekeeper (malodorous) | 65,097 to 65,278 | 0 | 0 | 2 |  |
 | Tomoko Taniguchi - Enforcer | 60,942 to 63,002 | 840 | 840 | 1 | Gun clip, Enforcer's gun, Yoshiko Military Suit |
 | Yoshiko Scientist | 60,409 to 62,610 | 632 | 672 | 2 | Lab coat |

@@ -4,7 +4,7 @@
 
 - **Creator:** Blizzard
 - **Align:** Neutral - 8 (atom, down quark, electron, gluon, molecule, neutron, ...)
-- **Rewards:** Quest - #6 Free Cho
+- **Rewards:** Quest - #10 Free Cho
 - **Rooms:** 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, e, turn knob, flip switch, push button

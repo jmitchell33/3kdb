@@ -28,7 +28,7 @@ One bot round gave 0 coins (with 7/7 fleecing) and 9 items.
 | An Enormous Radioactive Blob | 709,509 to 750,148 | 0 | 0 | 4 |  |
 | A Giant Radioactive Blob | 401,417 to 461,704 | 0 | 0 | 4 | Radioactive slime |
 | A Radioactive Blob | 209,462 to 225,878 | 0 | 0 | 2 |  |
-| A mad man | 63,011 | 0 | 0 | 1 | a dangerous-looking chainsaw |
+| A mad man | 62,804 to 63,011 | 0 | 0 | 1 | a dangerous-looking chainsaw |
 | A Radioactive Baby Blob | 54,719 | 0 | 0 | 0 |  |
 | A mean punk | 47,119 | 0 | 0 | 1 | a heavy baseball bat |
 | A Crazy | 27,671 to 28,637 | 0 | 0 | 1 | a small switchblade |

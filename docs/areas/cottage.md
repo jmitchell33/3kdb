@@ -3,7 +3,7 @@
 **Fantasy**, mob class 13k to 32k
 
 - **Creator:** Polanna
-- **Rewards:** Quest - #90 Mira
+- **Rewards:** Quest - #98 Mira
 - **Rooms:** 5
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 6e, 5n, enter

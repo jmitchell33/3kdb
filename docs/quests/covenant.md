@@ -1,4 +1,4 @@
-# 80. Covenant
+# 81. Covenant
 
 Covenant has turned away from his past, filled with dismay at what he has become. Step into his world and give him back his past. He won't thank you for it, but the Land needs him.
 

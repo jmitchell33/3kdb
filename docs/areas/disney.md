@@ -3,7 +3,7 @@
 **Newbieland**, mob class 71 to 163
 
 - **Creator:** Elana
-- **Rewards:** Quest - #17 Disney
+- **Rewards:** Quest - #21 Disney
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** 4s, u, 3n, enter mirror 6
 - **Getting back:** out, 3s, d, 4n

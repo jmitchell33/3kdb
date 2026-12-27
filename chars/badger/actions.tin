@@ -284,6 +284,10 @@
         #delay {leftover_%1} {.leftover_toss {%1}} {10};
     };
 } {2};
+#NOP -- Acorns always go, picked up by hand or by a bot. The game's own autodispose list is full.;
+#action {^{An acorn|Acorn}: {Ok|Taken}.$} {
+    #delay {acorn_toss} {.leftover_toss {acorn}} {3};
+} {2};
 #NOP -- Grocery Store snacks can't go in a bag either. Each has the word that throws it away, once idata has its examine.;
 #var badger_snacks {{Blue Diamond Marshmallow}{marshmallow}{Chicken Noodle}{noodle}{glass of milk}{milk}{Can of Diet Pepsi}{pepsi}{tall glass of cherry Kool-Aid}{kool-aid}{Klondike Bar}{klondike}{chocolate easter egg}{chocolate egg}};
 #action {^{An?} {Blue Diamond Marshmallow|Chicken Noodle|glass of milk|Can of Diet Pepsi|tall glass of cherry Kool-Aid|Klondike Bar|chocolate easter egg}: Ok.$} {
@@ -319,4 +323,19 @@
 #NOP -- The shop explaining why it pays a mage less only fills the screen.;
 #gag {^Due to the inherant uselessness of that object to a mage, its value$};
 #gag {^has been modified downward %d fold.$};
+#NOP -- Some kind of string can lie in the vents of the alien ships. It is picked up when it shows, and kept when it binds (common/areas/bop_gear.tin).;
+#NOP -- The game marks items on the floor with -a- in front, and the room item reader (common/room.tin) would take the line first.;
+#NOP -- Only a marked line counts, and only one try every 10 seconds, so the answer to the get can never set it off again.;
+#var string_wait 0;
+#action {{^-[iwao]-([\w' -]*\bstring\b[\w' ()-]*)\.$}} {
+    #var string_area {};
+    #map get roomarea string_area;
+    #if {"$string_area" == "{Alien/Alpha|Alpha Team and Alien Ship 2.0}" && "$string_wait" != "1"} {
+        #var string_wait 1;
+        #delay {string_wait} {#var string_wait 0} {10};
+        #echo {<ffa>Alien Ship: found %2, picking it up.<088>};
+        .bop_arm {string};
+        get string;
+    };
+} {1};
 #class {badger_leftovers} {close};

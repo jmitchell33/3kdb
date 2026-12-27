@@ -4,7 +4,7 @@
 
 - **Creator:** Ploppy
 - **Align:** Good - 4 (butch coolidge, donatsu masuta, fabienne, officer marvin nash) Evil - 64 (bambi brewster, black suited bodyguard, black suited goon, black suited hitman, black suited punk, bobbi jo haggard, ...) Neutral - 11 (acura nsx, black suited homeless guy, black suited junkie, bonnie dimmick, dean martin, ed sullivan, ...)
-- **Rewards:** Mission - For Sentimental Reasons, Poisoned Apples, Samurai Sucker Punch Quest - #45 Dogs and Diamonds
+- **Rewards:** Mission - For Sentimental Reasons, Poisoned Apples, Samurai Sucker Punch Quest - #51 Dogs and Diamonds
 - **Rooms:** 247
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, s, 2w, buy 3, theatre, n, sit on couch

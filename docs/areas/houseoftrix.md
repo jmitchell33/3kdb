@@ -22,9 +22,9 @@ One bot round gave 6,480 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Mikey | 17,360 | 1,620 | 1,620 | 0 |  |
-| Lemon | 16,717 to 16,721 | 720 | 720 | 0 | Lemon Wand |
+| Mikey | 17,360 to 18,571 | 1,620 | 1,620 | 1 |  |
+| Lemon | 15,514 to 16,721 | 720 | 720 | 0 | Lemon Wand |
+| Rabbit | 16,062 to 16,496 | 1,500 | 1,500 | 0 | Color-changing spoon |
 | A teenager | 15,070 to 16,250 | 1,260 | 1,260 | 0 |  |
-| Rabbit | 16,062 | 1,500 | 1,500 | 0 | Color-changing spoon |
-| Little kid | 10,434 to 12,013 | 1,440 | 1,440 | 1 |  |
-| Messy kid | 10,236 to 11,645 | 1,440 | 1,440 | 0 |  |
+| Little kid | 9,870 to 12,013 | 1,440 | 1,440 | 1 |  |
+| Messy kid | 10,236 to 11,836 | 1,440 | 1,440 | 0 |  |

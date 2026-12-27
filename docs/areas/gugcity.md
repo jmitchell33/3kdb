@@ -3,7 +3,7 @@
 **Chaos**, mob class 2k to 42k
 
 - **Creator:** Vraal
-- **Rewards:** Quest - #96 Evil God
+- **Rewards:** Quest - #104 Evil God
 - **Rooms:** 20
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 8e, 4s, kill caretaker 2k : The graveyard caretaker 2s, dig (continue digging in different rooms of the graveyard until you fall through to the city)

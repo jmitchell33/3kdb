@@ -4,7 +4,7 @@
 
 - **Creator:** Johnny
 - **Align:** Good - 2 (cute chipmunk, cute squirrel) Evil - 3 (filthy warrior, hugur huggtand, ugly snottling)
-- **Rewards:** Quest - #25 Sarkath Khan. About 1k coins a run, most from the crypt (Hugur Huggtand and the snottlings). Rusty old daggers, a Huge wooden club, a dirty robe, leather sandals, a Long wooden staff. Golden Brazier from the coffin once the quest is solved. Items - A Rusty old dagger (Snottling), A Shovel (Snottling), A Huge wooden club (Snottling), A pair of leather sandals (Snottling), A dirty robe (Snottling), A Long wooden staff (Snottling), A Pick (Snottling)
+- **Rewards:** Quest - #31 Sarkath Khan. About 1k coins a run, most from the crypt (Hugur Huggtand and the snottlings). Rusty old daggers, a Huge wooden club, a dirty robe, leather sandals, a Long wooden staff. Golden Brazier from the coffin once the quest is solved. Items - A Rusty old dagger (Snottling), A Shovel (Snottling), A Huge wooden club (Snottling), A pair of leather sandals (Snottling), A dirty robe (Snottling), A Long wooden staff (Snottling), A Pick (Snottling)
 - **Rooms:** 44
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 4w, 11n, path

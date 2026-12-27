@@ -15,6 +15,8 @@
 
 ## Counted kills
 
+One bot round gave 2,062 coins (with 6/6 fleecing) and 11 items.
+
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Easter Bunny Guard | 37,277 | 57 | 57 | 1 |  |

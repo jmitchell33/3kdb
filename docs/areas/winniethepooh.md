@@ -3,6 +3,7 @@
 **Chaos**, mob class 407 to 109k
 
 - **Creator:** Tuesdai
+- **Align:** Good - 1 (ant)
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 47
 - **Reset:** Natural, usually 30-50 minutes
@@ -12,6 +13,14 @@
 - **More:** Difficulty among Chaos areas: fairly hard. 100 Aker Wood. None of the big Pooh characters are aggressive, but they are tough. Level 30 and up should be fine with the robins, squirrels and chipmunks, level 40 with some named ones, level 50 for the biggest. Tigger and Piglet take some looking to find. You may be able to play Poohsticks. Also seen there: Tigger, Piglet.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 6/6 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Ant | 2,906 to 3,051 | 0 | 0 | 0 |  |
 
 ## Mob info
 

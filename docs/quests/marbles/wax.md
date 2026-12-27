@@ -8,6 +8,8 @@ Area/Rating: Pinnacle, Chapel, Monster class: - to -
 
 #### Marble Instructions
 
+The last time we looked, the altar in the chapel could not be searched and there was no candle.
+
 1. Important note: Do not pick up the candle when you find it, it must remain on the ground.
 2. Once inside the chapel, `search altar, light candle`
 3. Wait quite a while (like an hour or two - or more) for the candle to burn itself out. You do not have to wait in the room, you can leave and come back.

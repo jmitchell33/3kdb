@@ -4,7 +4,7 @@
 
 - **Creator:** Lorderon
 - **Align:** Evil - 3 (billy bob hudson, jaws hudson the cybernetic pit bull, tom hudson) Neutral - 2 (sam hudson, tracy hudson)
-- **Rewards:** Quest - #1 Marbles, about 1 coin (with 7/7 fleecing), a Hudson family frying pan from Tracy, a shotgun cybernetic implant and a 12ga shell clip from the lab Hudsons
+- **Rewards:** Quest - #1 Marbles, about 1 coin (with 7/7 fleecing), a Hudson family frying pan from Tracy, a shotgun cybernetic implant and a 12ga shell clip from the lab Hudsons, a jar of eyes from the kitchen refrigerator (open refrigerator, once per reset)
 - **Rooms:** 13
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 7n, 8w, enter
@@ -22,8 +22,8 @@ One bot round gave 0 coins (with 7/7 fleecing) and 5 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Tom Hudson | 18,454 to 20,033 | 0 | 0 | 2 | Cybernetic 12ga shotgun shell clip, Shotgun cybernetic implant, A bunch of tobacco |
-| Tracy Hudson | 12,993 to 13,351 | 0 | 0 | 0 | Hudson family frying pan |
+| Tom Hudson | 18,213 to 20,033 | 0 | 0 | 2 | Cybernetic 12ga shotgun shell clip, Shotgun cybernetic implant, A bunch of tobacco |
+| Tracy Hudson | 12,211 to 13,351 | 0 | 0 | 0 | Hudson family frying pan |
 | Billy Bob Hudson | 5,997 to 6,315 | 0 | 0 | 0 |  |
-| Jaws Hudson the Cybernetic Pit Bull | 5,699 to 5,788 | 0 | 0 | 0 |  |
+| Jaws Hudson the Cybernetic Pit Bull | 5,530 to 5,788 | 0 | 0 | 1 |  |
 | Sam Hudson | 2,076 to 2,808 | 0 | 0 | 0 | A metal bone |

@@ -7,7 +7,7 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 12e, 5n, w, s. HM Directions: portal eforest, s
 - **Getting back:** n, portal
-- **Note:** Once you've reached the area, travel 's, sw, w, nw, enter mist' ...wait and a nightmare of yourself will attack you (the class on this nightmare enemy is around 96). If this is the first time you're traveling to Ravenloft since reboot, you'll then need go 'in'
+- **Note:** Once you've reached the area, travel 's, sw, w, nw, enter mist' ...wait and a nightmare of yourself will attack you (the class on this nightmare enemy is around 96). If this is the first time you're traveling to Ravenloft since reboot, you'll then need go 'in'. In the Undead Dragon's cave, `search` finds a secret path down. The room below it (Behemoth) leads on down to the caverns of the Epic quest. When you are not on that quest you turn back terrified every time. The Razor Warrior's Glass Gloves bind when you pick them up (toggle `bop_gear` takes them).
 - **Align:** Neutral - 1 (nightmare), good - 1 (george weathermay)
 - **Rewards:** Items - holy potions
 - **More:** South of the east forest portal of Fantasy. Huge, mid to high level, leads to many other areas: a cave, Barovia, Treant Forest, Der'Thalas. Barovia in the center has a pub, a shop, the Blood of the Vine tavern and inn, a church and many secrets. The castle is west of Barovia. Several manors and castles, one in the east, and north near it a cave with a fearsome beast. The old abbey, reached from the forest at the entrance, is very hard. Also seen there: Strahd.
@@ -16,10 +16,12 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 2,647 coins (with 6/6 fleecing) and 3 items, and 100 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
+| skeletal horse | 121,214 | 0 | 0 | 100 |  |
+| A behemoth | 19,151 | 2,647 | 2,647 | 0 | A piece of blackrock, A sprig of mistletoe, Blacklight lantern |
 | A nightmare of you | 96 | 0 | 0 | 10 |  |
 
 ## Mob info

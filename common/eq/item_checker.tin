@@ -70,7 +70,8 @@
 };
 
 #NOP -- A get all from a corpse leaves out anything that binds on pickup and says "Skipping: <item> will bind on pickup.";
-#NOP -- Only world drops and artifacts are got on their own after that. Any other gear that binds on pickup stays in the corpse;
+#NOP -- World drops and artifacts are got on their own after that, and so is gear in the areas of common/areas/bop_gear.tin.;
+#NOP -- Anything else that binds on pickup stays in the corpse.;
 #action {^Skipping: %* will bind on pickup.$} {
     #if {$idle_flag} {
         #return;
@@ -93,8 +94,10 @@
     #if {"$toggles[artifacts]" == "1" && &{artifactNames} && "$artifactNames" != ""} {
         #regex {%1} {{(?i)^(?:(?:a|an|the) )?(?:$artifactNames)}} {
             .artifactSeen {%1} {1};
+            #return;
         };
     };
+    .bop_skipped {%1};
 } {2};
 
 #NOP -- A world drop you put down yourself isn't grabbed again off the floor this session;

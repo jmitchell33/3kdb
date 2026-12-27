@@ -8,6 +8,8 @@ Area/Rating: Science, Toy Store \[Smoof\], Monster class: 75 to 3k
 
 #### Marble Instructions
 
+The helicopter only has fuel for about 50 moves and there is one controller until the store resets. The balloon can come anywhere, so keep moving over the streets until the box falls.
+
 1. Once you're in the area, travel `e, n, search helicopter`
     > As you search around the helicopter, you knock a spare controller off the shelf and onto the floor.
 2. `get control`

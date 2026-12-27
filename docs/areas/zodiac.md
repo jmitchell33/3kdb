@@ -3,7 +3,7 @@
 **Chaos**, mob class 13k to 143k
 
 - **Creator:** Takamori
-- **Rewards:** Quest - #47 Heart of the Cosmos Stat Boost item
+- **Rewards:** Quest - #54 Heart of the Cosmos Stat Boost item
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, study horoscopes
 - **Way in roams:** `go thezodiac` finds the way in and takes it, `chaosfind thezodiac` only walks you to it (A piece of USA(r) Today).

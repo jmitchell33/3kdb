@@ -5,7 +5,7 @@
 - **Creator:** Mischief and Zix
 - **Align:** Evil - 1 (aboleth)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Tan Marble on the Deserted Isle, Stone ring and Ancient Steel Breastplate from the Aboleth. Quest - #18 Djinni
+- **Rewards:** Tan Marble on the Deserted Isle, Stone ring and Ancient Steel Breastplate from the Aboleth. Quest - #22 Djinni
 - **Rooms:** 39
 - **Getting there:** portal, 15e, leave, 4e, 2ne, n, 2ne, 6e, se, 4e, swim in the ocean, swim, ocean
 - **Getting back:** nw, cove, beach, 4w, nw, 3w, portal

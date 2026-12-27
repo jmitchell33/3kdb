@@ -3,7 +3,7 @@
 **Fantasy**, mob class 121 to 144k
 
 - **Creator:** Pfunk
-- **Rewards:** Quest - #52 Spire
+- **Rewards:** Quest - #59 Spire
 - **Rooms:** 23
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 6n, 8e, 12n, look at shadow, enter spire

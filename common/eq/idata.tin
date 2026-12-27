@@ -289,6 +289,20 @@
 } {2};
 
 #NOP -- .id_learned <key>: the rows for what was learned in game about an item.;
+#NOP -- .id_bind_row <key>: the card's bind row, in words.;
+#alias {.id_bind_row} {
+    .id_bind {%1};
+    #if {"$idBindNow" == "bop"} {
+        .id_row {bind} {BOP, binds to you when you pick it up};
+    };
+    #elseif {"$idBindNow" == "boe"} {
+        .id_row {bind} {BOE, binds to you when you wear or wield it};
+    };
+    #elseif {"$idBindNow" != ""} {
+        .id_row {bind} {$idBindNow};
+    };
+};
+
 #alias {.id_learned} {
     #if {&{idGame_%1}} {
         #var idG ${idGame_%1};
@@ -469,7 +483,7 @@
         .id_row {AC} {$idCur[total]};
     };
     .id_row {value} {$idCur[value]};
-    .id_row {bind} {$idCur[bind]};
+    .id_bind_row {%1};
     .id_row {area} {$idCur[area]};
     .id_row {mob} {$idCur[mob]};
     .id_source_rows {%1};
@@ -576,6 +590,10 @@
         #var idO ${idOpens_%1};
         #var idLName {$idO[name]};
     };
+    #elseif {&{idBind_%1}} {
+        #var idG ${idBind_%1};
+        #var idLName {$idG[name]};
+    };
     #else {
         #echo {<faa>  idata: nothing learned about that one yet, only that it drops.<088>};
         #return;
@@ -593,6 +611,10 @@
     #echo {%s} {$idOut};
     .id_rule;
     .id_row {equip} {$idEquip};
+    #var idCur[name] {$idLName};
+    #var idCur[bind] {};
+    #var idCur[note] {};
+    .id_bind_row {%1};
     .id_rod_rows {%1};
     .id_opens {%1};
     .id_learned {%1};
@@ -744,10 +766,52 @@
             #var idCur[area] {&3};
         };
     };
+    #if {"$idCur[name]" == "" && &{idBind_%1}} {
+        #var idG ${idBind_%1};
+        #var idCur[name] {$idG[name]};
+    };
+} {2};
+
+#NOP -- .id_bind <key>: idBindNow gets bop or boe for the item in idCur, or nothing, and idLegend 1 when it is legendary.;
+#NOP -- The list says it for some, the game for others (common/eq/item_binds.tin and what examine said).;
+#alias {.id_bind} {
+    #var idBindNow {};
+    #var idLegend 0;
+    .ix_key {$idCur[name]};
+    #var idBindSet {%1;$ixKey};
+    #if {&{idSameOf_%1}} {
+        #var idBindSet {%1;$ixKey;${idSameOf_%1}};
+    };
+    #foreach {$idBindSet} {idBK} {
+        #if {"$idBK" == ""} {
+            #continue;
+        };
+        #if {"$idBindNow" == "" && &{idBind_$idBK}} {
+            #var idG ${idBind_$idBK};
+            #var idBindNow {$idG[bind]};
+        };
+        #if {&{idGame_$idBK}} {
+            #var idG ${idGame_$idBK};
+            #if {"$idG[legendary]" != ""} {
+                #var idLegend 1;
+            };
+        };
+    };
+    #if {"$idBindNow" == "" && "$idCur[bind]" != ""} {
+        #format {idBindNow} {%l} {$idCur[bind]};
+    };
+    #if {"$idLegend" == "0"} {
+        #var idLowNote {};
+        #format {idLowNote} {%l} {$idCur[name] $idCur[note]};
+        #regex {$idLowNote} {{\blegendary\b}} {
+            #var idLegend 1;
+        };
+    };
 } {2};
 
 #NOP -- .id_filter <key>: idOk goes to 0 when the item in idCur doesn't pass the filters in idF:;
-#NOP -- card 1 with a card, 0 without one, unknown what has to be missing, thief 1 and realm. idMiss lists what is missing.;
+#NOP -- card 1 with a card, 0 without one, unknown what has to be missing, thief 1, realm, bind bop or boe and legendary 1.;
+#NOP -- idMiss lists what is missing.;
 #alias {.id_filter} {
     #var idHasCard 0;
     .ix_key {$idCur[name]};
@@ -775,6 +839,17 @@
             #return;
         };
         #if {"$idF[unknown]" != "any" && ", $idMiss," != "%*, $idF[unknown],%*"} {
+            #var idOk 0;
+            #return;
+        };
+    };
+    #if {"$idF[bind]$idF[legendary]" != ""} {
+        .id_bind {%1};
+        #if {"$idF[bind]" != "" && "$idF[bind]" != "$idBindNow"} {
+            #var idOk 0;
+            #return;
+        };
+        #if {"$idF[legendary]" != "" && "$idLegend" != "1"} {
             #var idOk 0;
             #return;
         };
@@ -822,7 +897,7 @@
     #replace {idAsk} { } {;};
     #list idAskList create {$idAsk};
     #var idTypePick {};
-    #var idF {{card}{}{unknown}{}{thief}{}{realm}{}};
+    #var idF {{card}{}{unknown}{}{thief}{}{realm}{}{bind}{}{legendary}{}};
     #var idKind {};
     #foreach {$idAskList[%*]} {idW} {
         #NOP -- The filter words, the rest are kinds, slots and words to look for.;
@@ -838,6 +913,12 @@
         };
         #elseif {"$idW" == "{thief|thieves}"} {
             #var idF[thief] {1};
+        };
+        #elseif {"$idW" == "{bop|boe}"} {
+            #var idF[bind] {$idW};
+        };
+        #elseif {"$idW" == "legendary"} {
+            #var idF[legendary] {1};
         };
         #elseif {"$idKind" == "" && "$idW" == "{food|drink|alcohol|foods|drinks}"} {
             #var idKind {$idW};
@@ -899,7 +980,7 @@
                     #regex {$idLow} {$idW} {#nop} {#var idOk 0};
                 };
             };
-            #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]" != ""} {
+            #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]$idF[bind]$idF[legendary]" != ""} {
                 .id_filter {$idK};
             };
             #if {$idOk} {
@@ -930,7 +1011,53 @@
                         #regex {$idLow} {$idW} {#nop} {#var idOk 0};
                     };
                 };
-                #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]" != ""} {
+                #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]$idF[bind]$idF[legendary]" != ""} {
+                    .id_filter {$idK};
+                };
+                #if {$idOk} {
+                    #list idHits add {$idK};
+                };
+            };
+        };
+    };
+    #NOP -- With bop or boe the items the game said bind are added too, when they are neither on the list nor have a card.;
+    #NOP -- The game doesn't tell their slot, so a slot or kind word leaves them out.;
+    #if {"$idF[bind]" != "" && "$idKind$idSlotPick$idTypePick$idF[card]$idF[unknown]$idF[thief]$idF[realm]$idF[legendary]" == ""} {
+        #foreach {$idBindKeys} {idK} {
+            #if {&{idInfo_$idK} || &{idGame_$idK} || &{idSame_$idK}} {
+                #continue;
+            };
+            .id_get_any {$idK};
+            .id_source {$idK};
+            .id_lower {$idCur[name] $idCur[area] $idCur[mob] $idSrcArea $idSrcMob};
+            #var idOk 1;
+            #foreach {$idWantList[%*]} {idW} {
+                #if {"$idW" != ""} {
+                    #regex {$idLow} {$idW} {#nop} {#var idOk 0};
+                };
+            };
+            #if {$idOk} {
+                .id_filter {$idK};
+            };
+            #if {$idOk} {
+                #list idHits add {$idK};
+            };
+        };
+    };
+    #NOP -- Nothing in that slot has the other words (barrier shield), so the names of the items with a card are gone through as well.;
+    #if {&idHits[] == 0 && "$idSlotPick" != "" && "$idWant" != "" && "$idF[card]" != "0"} {
+        #foreach {$idCardLetters} {idS} {
+            #foreach {${idCards_$idS}} {idK} {
+                .id_get_any {$idK};
+                .id_lower {$idCur[name]};
+                #var idOk 1;
+                #foreach {$idWantList[%*];$idSlotPick} {idW} {
+                    #if {"$idW" != ""} {
+                        #regex {$idLow} {$idW} {#nop} {#var idOk 0};
+                    };
+                };
+                #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]$idF[bind]$idF[legendary]" != ""} {
+                    .id_source {$idK};
                     .id_filter {$idK};
                 };
                 #if {$idOk} {
@@ -1168,6 +1295,8 @@
     .id_help_row {idata unknown} {items with no area, mob or stats yet, or one of them (idata unknown area)};
     .id_help_row {idata <realm>} {items from one realm (idata fantasy rings, idata chaos nocards)};
     .id_help_row {idata food} {what can be eaten. idata drink and idata alcohol too, words and realms work with them};
+    .id_help_row {idata bop} {what binds to you when you pick it up. idata boe for what binds when you wear or wield it};
+    .id_help_row {idata legendary} {legendary items, you can own only one of each (idata legendary rings)};
     .id_help_row {idata thief} {items from areas with a mob that steals};
     .id_help_row {short words} {three letters of a kind, slot or filter are enough (idata foo, idata hel, idata fan swo)};
     .id_help_row {idata <number>} {the card for that row of the last list};
@@ -1186,7 +1315,7 @@
         .idata_run %0;
         #return;
     };
-    .kw_line {food;drink;alcohol;random;cards;nocards;unknown;thief;chaos;fantasy;science;pinnacle;newbieland;weapon;armour;armor;bag;light;$idSlots} {keys;kills} {%0};
+    .kw_line {food;drink;alcohol;random;cards;nocards;unknown;thief;bop;boe;legendary;chaos;fantasy;science;pinnacle;newbieland;weapon;armour;armor;bag;light;$idSlots} {keys;kills} {%0};
     .idata_run $kwOut;
 };
 

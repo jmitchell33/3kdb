@@ -3,7 +3,7 @@
 **Chaos**, mob class 14k to 88k
 
 - **Creator:** Stelari
-- **Rewards:** Quest - #54 Silver/Blue
+- **Rewards:** Quest - #61 Silver/Blue
 - **Rooms:** 19
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, n, climb tower

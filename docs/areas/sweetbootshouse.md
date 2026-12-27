@@ -3,7 +3,7 @@
 **Chaos**, mob class 92 to 41k
 
 - **Creator:** Paradigm
-- **Rewards:** Quest - #58 Hide and Seek
+- **Rewards:** Quest - #65 Hide and Seek
 - **Rooms:** 41
 - **Reset:** Natural
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, 2w, 4n

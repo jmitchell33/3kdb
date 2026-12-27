@@ -3,7 +3,7 @@
 **Fantasy**
 
 - **Creator:** Thorin
-- **Rewards:** Quests - #40 Frozen Dude
+- **Rewards:** Quests - #46 Frozen Dude
 - **Rooms:** 45
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 3e, 10n, 4w, touch creature

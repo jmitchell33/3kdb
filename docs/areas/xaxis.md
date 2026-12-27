@@ -4,7 +4,7 @@
 
 - **Creator:** Rumor
 - **Align:** Good - 4 (fruit merchant, knight errant, silk merchant, snake charmer) Evil - 7 (apprentice mage, learned sorceress, sand golem, steel golem, stone golem, tristar auruetian, supreme archmage of the golden tower, ...) Neutral - 2 (citizen of xaxis, street urchin)
-- **Rewards:** Quest - #61 Pub Crawl, #102 Crystals of Ao
+- **Rewards:** Quest - #68 Pub Crawl, #103 Crystals of Ao
 - **Rooms:** 50
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 12w, s, rent carpet

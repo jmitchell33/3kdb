@@ -304,13 +304,24 @@
     #var run_then_ticks 0;
     #ticker {run_then_check} {.run_then_check} {1};
     .run_then_check;
-    #if {"$run_then_vnum" != ""} {.run_to %1};
+    #if {"$run_then_vnum" != ""} {
+        #NOP -- A room that go would step to one move at a time (common/areas/stepwalk.tin) is walked to the same way here.;
+        #if {("$bot[active]" != "1" || "$bot[paused]" == "1") && @swalk_go_needed{%1}} {
+            .swalk_back %1;
+        } {
+            .run_to %1;
+        };
+    };
 };
 
 #alias {.run_then_check} {
     #map get roomvnum run_then_here;
     #NOP -- A step walk can pass through the room, or only think it is there (Taslen wind), so wait until that walk has ended.;
     #var run_then_walking 0;
+    #NOP -- A step was turned back, so .walk_check first finds out if you got there at all.;
+    #if {&{walk_check_on} && "$walk_check_on" == "1"} {
+        #var run_then_walking 1;
+    };
     #if {&{swalk} && "$swalk[state]" != "idle" && "$swalk[target]" == "$run_then_vnum"} {
         #var run_then_walking 1;
     };
@@ -372,7 +383,69 @@
 #NOP -- let through. The path is worked out at once, so their avoid flags go back on straight after;
 #NOP -- map_run_dest keeps where the walk is headed, so a ride with find can walk on (common/map/rides.tin).;
 #NOP -- map_run_on is 1 only while the walk sends its steps, so a ride knows it was not taken by hand.;
+#NOP -- .walk_blocked: a step of a go or another map walk was turned back (mapUndo and .mapStayed call it).;
+#NOP -- A walk sends all its steps at once, so the check waits until two seconds after the last step that failed.;
+#NOP -- A running bot, a step walk and a ride look after their own steps.;
+#var walk_check_on 0;
+#alias {.walk_blocked} {
+    #if {!&{map_run_dest} || "$map_run_dest" == ""} {
+        #return;
+    };
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        #return;
+    };
+    #format walk_now {%T};
+    #if {!&{map_run_time} || $walk_now - $map_run_time > 10} {
+        #return;
+    };
+    #var walk_check_on 1;
+    #delay {walk_check} {.walk_check} {2};
+};
+
+#NOP -- .walk_check: says so when a blocked walk didn't reach its room. Commands that waited for the arrival are dropped,;
+#NOP -- since they would be sent in the wrong room.;
+#NOP -- walk_why: the reason, set by an action that knows what the way needs, like a door with a passcard.;
+#var walk_why {};
+#alias {.walk_check} {
+    #var walk_check_on 0;
+    #var walk_dest {$map_run_dest};
+    #if {&{ride[state]} && "$ride[state]" == "wait"} {
+        #return;
+    };
+    #if {&{swalk[state]} && "$swalk[state]" != "idle"} {
+        #return;
+    };
+    #var map_run_time 0;
+    .go_place_check;
+    #var walk_here 0;
+    #map get roomvnum walk_here;
+    #if {!$go_lost && "$walk_here" == "$walk_dest"} {
+        #return;
+    };
+    #var map_run_dest {};
+    #if {&{run_then_vnum} && "$run_then_vnum" != ""} {
+        #unticker {run_then_check};
+        #var run_then_vnum {};
+    };
+    #undelay {run_then_go};
+    #if {$go_lost} {
+        #echo {<faa>The walk went wrong: something blocked the way, and the map is not in the room you are in.<088>};
+        #echo {  <ccc>You are in:<088>  %s} {$go_game_room};
+        #echo {  <ccc>The map has:<088> %s} {$go_map_room};
+        #echo {  <ccc>Type <cfc>findhere<ccc> to put the map right, or <cfc>findhere-auto<ccc> if more than one room fits. Then start the walk again.<088>};
+        #return;
+    };
+    #if {"$walk_why" != ""} {
+        #echo {<faa>The walk stopped here: %s<088>} {$walk_why};
+        #var walk_why {};
+        #return;
+    };
+    #echo {<faa>The walk stopped here: something is in the way.<088>};
+    #echo {  <ccc>The lines above say what it is. Once it is out of the way, start the walk again.<088>};
+};
+
 #alias {.map_run} {
+    #var walk_why {};
     #var map_run_dest {%1};
     #format map_run_time {%T};
     #var map_run_lift 0;
@@ -536,6 +609,11 @@
 } {1};
 
 #NOP -- Its room line puts the map back in place, see .mapRoomLine at the bottom of this file.;
+
+#NOP Teenage Mutant Turtles;
+#NOP -- Donatello (29809) lets nobody west to Splinter, and Beebop (29811) lets nobody north to Shredder, while they live.;
+#action {^Donatello stands up and says: Hey, I'm sorry, I can't let you go back$} {.map_block donatello} {2};
+#action {^Beebop says: Nuuuh uh, nobody is allowed in without Boss's permission.$} {.map_block beebop} {2};
 
 #NOP Turks Turkey Farm;
 #action {The turkey farmer stomps his feet three times.} {#map goto 27716};
@@ -819,6 +897,9 @@
 #NOP Alien/Alpha and Alpha Team and Alien Ship 2.0;
 #NOP -- The doors east of either ship's south corridors are welded shut.;
 #action {^You can't go that way, because the doors are welded shut!$} {.map_block doors} {2};
+#NOP -- The aliens near the reactor keep you from going south, and the queen south of there keeps you in with her.;
+#action {^An alien blocks the passage making it impossible to reach the reactor!$} {.map_block alien} {2};
+#action {^The alien queen *SMACKS* you with her tail, blocking the exit.$} {.map_block queen} {2};
 
 #NOP Gamer's House;
 #NOP -- The vent in the west hallway stays on the wall until whatever lives in it comes out.;
@@ -932,7 +1013,10 @@
 
 #NOP EMA Complex;
 #NOP -- The three metal doors (basement, stairs, garage) stay shut without a passcard, so the map stays in the hallway.;
-#action {^You need a passcard to unlock the door!$} {.mapStayed} {2};
+#action {^You need a passcard to unlock the door!$} {
+    .mapStayed;
+    #var walk_why {this door needs the small passcard. It is in the file cabinet east of the lobby: search bottom drawer, keep passcard, then open door.};
+} {2};
 #NOP -- The guard in the basement security station keeps you out of the labs and offices while he lives.;
 #action {^You try to pass, but the Guard grabs you by the arm!$} {.map_block guard} {2};
 #NOP -- The admin in the office upstairs guards the door to the Director's office the same way.;
@@ -982,6 +1066,8 @@
 #action {^Cuthbert shoos you away from the door.$} {.mapStayed} {2};
 
 #NOP Military Bunker;
+#action {^A trooper stands in the way.$} {.map_block outpost trooper} {2};
+#action {^A trooper shoves you back.$} {.map_block outpost trooper} {2};
 #NOP -- The outpost troopers keep you off the hatch down to the underground corridor until they are killed.;
 #action {^A trooper shoves you back.$} {.map_block trooper} {2};
 
@@ -1068,8 +1154,6 @@
 #action {^Wyk says: That is Wyk's. Leave Wyk's things alone!$} {mapUndo} {2};
 #NOP -- A green light keeps you out of the Cult of the Veneratus Nex northeast of it.;
 #action {^A strange green light wavers in front of you.$} {mapUndo} {2};
-#NOP -- The stone door by the altar is locked, and the move does not happen.;
-#action {^A closed stone door blocks your way.$} {mapUndo} {2};
 
 #NOP Medlar Castle;
 #NOP -- After the Free Stag quest the courtyard keeps you out of the castle, so the move does not happen.;
@@ -1097,7 +1181,7 @@
 
 #NOP Innerspace;
 #NOP -- The secretary in the waiting room keeps you out of the doctor's office until she is dead, the move does not happen.;
-#action {^The secretary says: I'm sorry, I don't think you have an$} {mapUndo} {2};
+#action {^The secretary says: I'm sorry, I don't think you have an$} {.map_block secretary} {2};
 
 #NOP Norgrith Manor;
 #NOP -- The reinforced barricade keeps you out of the hedge maze until it is broken, the move does not happen.;
@@ -1258,6 +1342,72 @@
 #action {^You cannot evade the holy ones of Arcanarton.$} {.map_block priest} {2};
 #NOP -- The first stairs up in the tower have weak boards that drop you back down, the move just has to be tried again.;
 #action {^As you climb the stairs, you step on a weak board and fall through.$} {.mapSlip} {2};
+
+#NOP Pinnacle Candy Store;
+#NOP -- Ho-San keeps you out of the backroom while he lives.;
+#action {^Ho-San won't let you go %w.$} {.map_block ho-san} {2};
+
+#NOP Chaos Cinemaplex, the dream demons;
+#action {^The demons won't let you pass.$} {.map_block demon} {2};
+
+#NOP Isle of Ao;
+#action {^Maelicious stands in your way.$} {.map_block maelicious} {2};
+
+#NOP Cloud City;
+#NOP -- The math problems in the classrooms stand in the way until they are solved.;
+#action {^The problem stands in your way, not letting you pass.$} {.map_block problem} {2};
+
+#NOP The Village of Erah;
+#action {^The druidic witch blocks your way.$} {.map_block witch} {2};
+
+#NOP Epcot;
+#NOP -- The way to the Universe of Energy is shut.;
+#action {^A strange energy barrier prevents you from going that way.$} {.mapStayed} {2};
+
+#NOP DC Megatech;
+#action {^The Enforcer will NOT let you pass.$} {.map_block enforcer} {2};
+
+#NOP Garrison;
+#NOP -- A soldier at the Guardpost turns you back until he is dead or has walked off.;
+#action {^The soldier will not let you pass!$} {.map_block soldier} {2};
+#NOP -- The crank (lower rope does the same) raises the rope when it is down, and without it nobody can climb out of the well.;
+#NOP -- .garrison_well is the map's way into the well. It looks at the rope first and only turns the crank when the rope is up.;
+#alias {.garrison_well}
+{
+    #class {garrison_well} {kill};
+    #class {garrison_well} {open};
+    #action {^supports a raised rope}
+    {
+        #class {garrison_well} {kill};
+        #echo {<ffa>Garrison well:<088> the rope is up, turning the crank to lower it before going in.};
+        #send {turn crank};
+        #send {enter well};
+    } {1};
+    #action {^supports a lowered rope}
+    {
+        #class {garrison_well} {kill};
+        #echo {<ffa>Garrison well:<088> the rope is already down, leaving the crank alone.};
+        #send {enter well};
+    } {1};
+    #class {garrison_well} {close};
+    #delay {garrison_well} {#class {garrison_well} {kill}} {10};
+    look at well;
+};
+#action {^You leap into the well since there's nothing to climb down...$}
+{
+    #echo {<faa>Garrison well:<088> the rope is up, so you can't climb out of here.};
+    #echo {  Port out if you have something that ports, or ask someone at the top to turn the crank once.};
+} {2};
+#action {^The walls are far too slick to escape this hole and there$}
+{
+    mapUndo;
+    #echo {<faa>Garrison well:<088> the rope is up, so you can't climb out of here.};
+    #echo {  Port out if you have something that ports, or ask someone at the top to turn the crank once.};
+} {2};
+
+#NOP Dragon (Prismatia's Cavern);
+#NOP -- The bones on the cavern floor can trip you on the way out, and the next try gets through.;
+#action {^You trip over a pile of bones, not making it out!} {.mapSlip} {2};
 
 #NOP Pittsburgh;
 #NOP -- Al the survivalist at the camp won't let anyone north until he is dead.;
@@ -1969,6 +2119,24 @@
 #NOP The Lost Village of Willothorn;
 #action {^You swim for your life for the surface and end up back where} {#map goto 14087}
 
+#NOP Carina's Observatory;
+#NOP -- The door of the pod in the secret lab is shut now and then, and the button next to it opens it.;
+#NOP -- A walk through it is a ride (common/map/rides.tin), so the door is opened and the same move is sent again.;
+#alias {.pod_door}
+{
+    #if {!@ride_waiting{} || "$ride[name]" != "carina_pod_%*"}
+    {
+        .mapStayed;
+        #return;
+    };
+    #send {push button};
+    $ride_info[$ride[name]][board];
+};
+#action {^You walk right into the closed door.$} {.pod_door} {2};
+#action {^You run into the closed door.$} {.pod_door} {2};
+#NOP -- The capacitor takes you to the place the telescope is set to, and the map can't know which one that is.;
+#action {^{-D-_|}You have beamed directly onto an asteroid!} {#map goto {56144}} {2};
+
 #NOP MK ][ Machine;
 #NOP -- unplug leaves the Mortal Kombat game for the airport arcade from any of its rooms;
 #action {^The world goes black..$} {
@@ -1977,6 +2145,37 @@
 		#map goto 378;
 	};
 } {2};
+#NOP -- Once somebody unplugs it, the machine is out of order until an attendant plugs it back in, about five minutes later.;
+#action {^As you go to insert your coins you notice a small piece of$} {mapUndo} {2};
+#NOP -- Every round is fought in another room, and you are put there without a move. So the map looks the name up when a round starts.;
+#var mk_rooms {
+	{Acid Pit}{48712}
+	{Goro's Lair}{48713}
+	{Battlefield}{48714}
+	{The Pit}{48715}
+	{Armoury}{48716}
+	{Spike Room}{48780}
+	{Walkway of the Vortex}{48781}
+	{Forest of Eyes}{48782}
+	{Shao Khan's Tournament}{48783}
+	{Cloud Room}{53216}
+};
+#action {^FIGHT!$} {
+	#if {@ride_waiting{} && "$ride[name]" == "mk_round"} {
+		.ride_arrived;
+	};
+	#delay {mk_room} {.mk_room} {1};
+} {2};
+#alias {.mk_room} {
+	#map get roomarea mk_area;
+	#if {"$mk_area" != "MK ][ Machine" || !&{room[gamename]}} {
+		#return;
+	};
+	#var mk_name {@findhere_base{$room[gamename]}};
+	#if {&{mk_rooms[$mk_name]}} {
+		#map goto $mk_rooms[$mk_name];
+	};
+};
 
 #NOP Mystic Seal: earth elementals block some moves until they are dead, in a few wordings;
 #action {^The Elemental steps in the way as you %*}
@@ -2174,12 +2373,37 @@
 #action {^Something shimmers into view.} {#delay {rloftGoIn} {in} {6}};
 #action {^You find yourself complete once more.$} {#map goto 4315};
 
+#NOP Portal of Life;
+#action {^The Illithid prevents you from going that way!$} {.map_block illithid} {2};
+#action {^The mind flayer prevents you from going that way!$} {.map_block illithid} {2};
+#NOP Pinnacle Village Smithy;
+#NOP -- Searching his scrap bin when somebody already took the iron rod gets you thrown out onto the street.;
+#action {^Smithy boots you out of his shop.$} {#map goto {66}} {2};
+#NOP Jack's House;
+#NOP -- The climb up the beanstalk takes you on from its leaves to the top after a few seconds.;
+#action {^The view becomes obscured as you climb into the clouds.$} {#map goto {22751}} {2};
+#NOP NASTAR;
+#action {^The guard says: Funny, jerko, I don't remember telling you$} {.map_block guard} {2};
+
+#NOP Ancient Dolmen;
+#action {^One of the bandits stops you from going through the tunnel.$} {.map_block bandit} {2};
+#action {^Crushah stops you from going north.$} {.map_block crushah} {2};
+
+#NOP Vago's Stronghold;
+#action {^The massive golem exists solely to keep everyone that isn't its master out$} {.map_block golem} {2};
+
+#NOP Mordenheim's Manor;
+#NOP -- The trap door out of the Power Room is just out of reach now and then. It counts as a slip, so a bot or step walk climbs again.;
+#action {^You try with great effort to climb through the trap door,$} {.mapSlip} {2};
 #NOP Ravenloft Castle;
 #action {^You warily step out onto the cold, damp ground.} {#map goto 20756}
 #action {^You then step out of the coach and find yourself back} {#map goto 4631}
 
 #NOP Sausage Dimensions;
 #action {^The frankfurter SMACKS you so hard you wake up somewhere else!} {#map goto 17561}
+#action {^P.J. Kludgenstone probably wouldn't want you to sit in the chair$} {.map_block kludgenstone} {2};
+#NOP -- Killing the sergeant in the military office throws you back out to the corner of the field.;
+#action {^SERGEANT SAUSAGE EXPLODES ALL OVER THE DAMN PLACE, SENDING YOU FLYING!} {#map goto 41137} {4};
 
 #NOP Science Shuttle;
 #action {^The captain announces: Welcome to Midway Space Station.$} {exit;#map goto 8053}
@@ -2330,6 +2554,7 @@
 
 #alias mapUndo {
 	#map undo;
+	.walk_blocked;
 	#var map_block_name {$map_block_by};
 	#var map_block_by {};
 	#if {"$bot[active]" == "1" && "$bot[on_block]" != "" && "$map_block_name" != ""} {
@@ -2475,6 +2700,7 @@
 
 #NOP -- The name and the exits are both compared, so rooms that share a name (caves, mazes) still tell apart.;
 #alias {.mapStayed} {
+    .walk_blocked;
     #map get roomname map_closed_name;
     #var map_closed_here {$room_short};
     #replace map_closed_here {-R-_} {};
@@ -2497,7 +2723,7 @@
     #list map_stayed_exits collapse {,};
     #return {$map_stayed_name|$map_stayed_exits};
 };
-#action {^A closed door blocks your way.} {mapUndo} {2};
+#action {^A closed {(?:[a-z' -]+ )?}door blocks your way.$} {mapUndo} {2};
 #NOP -- The blood pool in the Temple of Drackonus says this for a way it has no exit;
 #action {^Maybe you should swim in that direction.} {
 	#if {$mapstatic} {
@@ -3606,7 +3832,7 @@
     };
 };
 #NOP -- Gruntt keeps you out of Zolifo at the east gate and only answers in ogre speech;
-#action {^Gruntt says: Ztyu lbxd et xd zty xyve cqsd.$} {mapUndo};
+#action {^Gruntt says: Ztyu lbxd et xd zty xyve cqsd.$} {.map_block gruntt};
 #NOP -- Going down the rubble stairs of the ruined tower can drop you to the bottom of the staircase;
 #action {^The Castle Guard blocks your entry.} {.map_block castle guard};
 #action {^The skeletal warrior blocks your passage.} {.map_block skeletal warrior};
@@ -3660,6 +3886,14 @@
 #NOP -- The High Priestess Guardian in the dark hallway of the drow temple keeps you out of the evil chambers, and off the stairs up, until she is dead.;
 #action {^The guardian stands in your way!$} {.map_block guardian} {2};
 #action {^The guardian grabs you and pulls you back!$} {.map_block guardian} {2};
+#action {^You can't go that way.$} {.mapStayed} {2};
+#NOP -- The lever of the first maze level isn't always there, and pull is a soul without it.;
+#action {^Perform pull at whom?$} {
+    #map get roomarea pull_area;
+    #if {"$pull_area" == "The Drow Kingdom of fe dar Shad"} {
+        .mapStayed;
+    };
+};
 #NOP -- The passage behind the altar there (move altar) is too narrow for anyone with a lot in their bags.;
 #action {^You are carrying far too much to get through.$} {mapUndo} {2};
 #action {^The troll will not let you pass.} {mapUndo};
@@ -3702,6 +3936,13 @@
 #action {You decide to fly north to Wayhaven, rather than hover above the waves.} {#map goto 7354} {2};
 
 #NOP Pinnacle;
+#NOP -- Two rooms off the Chamber of the Players' Council are for guild admins and staff only, so the move does not happen.;
+#action {^A magical force pushes you back.$} {mapUndo} {2};
+#NOP -- The gate into Newbieland turns high levels away. The rest of the walk hits it too, so it is explained once at the end.;
+#action {^You are too powerful to pass this gate.$} {
+    mapUndo;
+    #delay {newbie_gate} {#echo {<faa>Newbieland is closed to your level<088>, so you can't walk to its areas.}} {2.5};
+} {2};
 #action {^A voice chimes: You need the 'gswap' perk to enter the Rainbow Room.$} {mapUndo};
 #action {^Antonio says: Sorry, only house owners may go in there.$} {mapUndo};
 
@@ -3776,8 +4017,18 @@
 #NOP -- The tunnels east and west of the faerie court are too steep to climb, you slide back down into the court and the map stays put.;
 #action {^The tunnel is too steep to climb and you slide down to the floor below.$} {mapUndo} {2};
 
+#NOP Trivia Room;
+#NOP -- The way up from the Trivia and Puzzle Room is a portal that is shut most of the time.;
+#action {^The portal rejects your attempt at entry!$} {.mapStayed} {2};
+
+#NOP Public Restrooms;
+#NOP -- The coin slot lets men in through the west door and women through the east door, so the map follows the door that opens.;
+#action {^You insert %d coins, and hear a buzzing noise. The door to the west opens} {#map goto 30177} {4};
+#action {^You insert %d coins, and hear a buzzing noise. The door to the east opens} {#map goto 30178} {4};
+#action {^A locked door blocks your passage to the %w. You must insert the$} {.mapStayed} {2};
+
 #NOP The Outhouse;
-#NOP -- Al Bundy lets nobody flush the toilet, the only way out, while he lives.;
+#NOP -- Al Bundy lets nobody flush the toilet while he lives. The skylight is the other way out.;
 #action {^Al Bundy wouldn't dream of letting some scumbag who never$} {.map_block bundy} {2};
 #NOP -- The Brown Turds let nobody search the monolith, the way back to Chaos, while they live.;
 #action {^If you don't pay attention, you're going to have your hands full.  And$} {.map_block turd} {2};
@@ -3968,7 +4219,8 @@
 #NOP -- Talon, the ex-military gang-member on the first floor landing, shoves back anyone not authorized while he lives.;
 #action {^Talon shoves you hard in the chest!$} {.map_block talon} {2};
 
-#action {You fight against the current but are unable to move!} {mapUndo};
+#NOP -- The current in the Silicon Caverns holds you by chance, so the move is sent again.;
+#action {^You fight against the current but are unable to move!} {.mapSlip 40} {2};
 #NOP -- The weeds in the Veggie Garden and the Freaky Fruit Orchard hold you for a few seconds, so the move is sent again.;
 #action {The weeds tangle up your legs and you are stuck!} {.mapSlip};
 #action {You bounce off the energy field. The field shimmers.} {mapUndo};
@@ -3987,7 +4239,7 @@
 #action {^The door is closed.$} {.mapStayed} {2};
 #action {^You need to open it first.$} {.mapStayed} {2};
 #action {^The knight bars your way west.$} {mapUndo};
-#action {^The tank won't let you.$} {mapUndo};
+#action {^The tank won't let you.$} {.map_block tank};
 #action {^The Trooper blocks your way %w.} {mapUndo};
 #action {^These animals are so starved for attention, they're not going to} {mapUndo};
 #action {^The patient pushes you out of the way and shouts: Me first!!$} {mapUndo};
@@ -3996,5 +4248,20 @@
 #action {^Grundy grunts as he shoves you out of the way.$} {mapUndo};
 
 #action {^Like a bolt of lighting you shoot to Pinnacle in an instant.} {mapgo cot};
+
+#NOP -- The Eternal teleport goes to the Center of Town or to a party member. The map follows it only when the game shows the Center of Town.;
+#action {^You swirl a light-speckled void into the air!$}
+{
+    #delay {eternal_tp_map} {.map_eternal_tp} {0.7};
+};
+
+#alias {.map_eternal_tp}
+{
+    #regex {$room_short} {The Center of Town \(}
+    {
+        #map goto 1;
+        init_screen;
+    };
+};
 
 #class {maphelper} {close}

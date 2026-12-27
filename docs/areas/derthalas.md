@@ -3,7 +3,7 @@
 **Fantasy**, mob class 9k to 3.7M
 
 - **Creator:** Tensor
-- **Rewards:** Quest - #62 Scavenger Hunt
+- **Rewards:** Quest - #69 Scavenger Hunt
 - **Rooms:** 765
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist, n, nw, n, ne, n, nw, n, ne, n, 10w, s, 4sw, 6w, sw, s, sw

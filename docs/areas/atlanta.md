@@ -5,7 +5,7 @@
 - **Creator:** Cletus
 - **Align:** Evil - 11 (church police, cure gang member, cyberpriest, fcccp bible-beater, five-year-old delinquent, green lightning gang member, ...) Neutral - 19 (4th reich security guard, ares roadster, trying to kill you, atlanta metro police officer, bank teller, channel 59 news reporter, channel 62 news reporter, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #1 Marbles Quest - #59 Shadowrun Quest - #62, Scavenger Hunt Coins - about 5,700 a clear Items - A Hollings RX assault rifle, Partial security armour, A fragmentation grenade, An armoured longcoat
+- **Rewards:** Quest - #1 Marbles Quest - #66 Shadowrun Quest - #62, Scavenger Hunt Coins - about 5,700 a clear Items - A Hollings RX assault rifle, Partial security armour, A fragmentation grenade, An armoured longcoat
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 176
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road

@@ -4,7 +4,7 @@
 
 - **Creator:** Tensor
 - **Reset:** Some puzzles are once per boot
-- **Rewards:** Quest - #92 Pyron
+- **Rewards:** Quest - #100 Pyron
 - **Rooms:** 135
 - **Getting there:** portal, 12n, leave, n, 9ne, enter, n, nw, n, ne, n, d, sw
 - **Getting back:** ne, climb ...continue to climb (a lot) s, sw, s, se, s, leave, 19w, portal

@@ -3,6 +3,7 @@
 **Chaos**, mob class 126 to 12k
 
 - **Creator:** Vermillion
+- **Align:** Neutral - 1 (small orange lego bird)
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 50
 - **Reset:** Natural, usually 30-50 minutes
@@ -15,11 +16,11 @@
 
 ## Counted kills
 
-One bot round gave 818 coins (with 7/7 fleecing) and 3 items.
+One bot round gave 0 coins (with 6/6 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Contracted Hitman | 92,108 | 818 | 818 | 0 | Black Suit (new), 9mm Clip, Glock 17 Pistol |
+| A Small Orange Lego Bird | 271 | 0 | 0 | 0 |  |
 
 ## Mob info
 

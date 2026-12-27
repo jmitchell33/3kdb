@@ -15,6 +15,8 @@ Area/Rating: Chaos, Dragonbone Chair \[Slick\], Monster class: 2k to 113k
 3. `crack egg`
     > You crack the egg open to reveal a fiery orb.\
     > It burns your hands with its flame!!!
+
+    **Warning:** the marble burns you a little the whole time you carry it, 5 to 20 HP at a time. Return it to Lena right away.
 4. Return to Chaos: `out, e, ne, outside, w, 2s, tower, 4u, portal, s, 2sw, s, 2se, enter gap`
     You'll be dropped off somewhere in Chaos.
 

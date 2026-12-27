@@ -5,7 +5,7 @@
 - **Creator:** Requiem
 - **Align:** Evil - 7
 - **Reset:** Natural (30-45 minutes)
-- **Rewards:** Quest - #61 Pub Crawl
+- **Rewards:** Quest - #68 Pub Crawl
 - **Rooms:** 10
 - **Getting there:** portal, 15e, leave, 6e, 2s, 3w, in
 - **Getting back:** out, 3e, 2n, 6w, enter, 15w, portal

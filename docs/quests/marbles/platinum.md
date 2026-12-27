@@ -8,6 +8,8 @@ Area/Rating:
 
 #### Marble Instructions
 
+Alone it works too: follow the wraith through every exit it takes, out onto the roads if it goes there. After a while it "darts about, looking for an escape route", and then you can kill it. `getmarble platinum` does the whole chase.
+
 1. Note: It is highly recommended to get a friend to help during this marble hunt. The wraith flees any exit that does not have a player/NPC standing in it. Therefore, if you can follow the directions with a friend, this should be successful very quickly.
     From Pinnacle's Fantasy portal, travel `<portal, 12n, leave, 11n, 3e, 3n, 8w, s`
 2. Once you and your friend have followed the directions above, the wraith will be one south.

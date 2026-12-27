@@ -3,7 +3,7 @@
 **Science**, mob class 149 to 93k
 
 - **Creator:** Thumpson
-- **Rewards:** Quest - #62 Scavenger Hunt
+- **Rewards:** Quest - #69 Scavenger Hunt
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 26
 - **Reset:** Natural, usually 30-50 minutes

@@ -3,6 +3,7 @@
 **Chaos**, mob class 18k to 50k
 
 - **Creator:** Tharog
+- **Rewards:** Quest - #1 Marbles (Silk)
 - **Rooms:** 23
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, enter, 2n, e, open door, push button (twice when the first press turns it off), shift lever 1 to 3, shift lever 2 to 2, shift lever 3 to 1, enter wormhole
@@ -18,8 +19,9 @@ One bot round gave 0 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A huge spider with nine legs and a scorpion's tail | 49,367 | 0 | 0 | 0 |  |
-| A gigantic, hairy spider with huge fangs | 49,341 | 0 | 0 | 0 |  |
+| A huge spider with nine legs and a scorpion's tail | 49,367 to 50,017 | 0 | 0 | 0 |  |
+| A gigantic, hairy spider with huge fangs | 49,341 to 49,991 | 0 | 0 | 0 |  |
+| A giant spider with two heads | 32,073 | 0 | 0 | 0 |  |
 
 ## Mob info
 

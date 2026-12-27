@@ -1,0 +1,51 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {MK ][ Machine};
+#var check_room 0;
+
+#var bot_message_1 '----  MORTAL KOMBAT ][ MACHINE  ----';
+#var bot_message_2 '----  ALL 14 FIGHTERS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts at the machine in the airport arcade (378). Playing costs 25 coins and one player can play at a time.;
+#NOP -- There is nothing to walk. The next round starts about a minute after a win and puts you in another room with the next fighter.;
+#NOP -- The mk_round ride (common/map/rides.tin) holds the bot until the next round starts.;
+#NOP -- It ends in the last room and stays there, since the marble is taken there. unplug leads back to the arcade.;
+#var {bot[path]} {insert coins;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.ride mk_round;.mk_end};
+
+#NOP -- Khan's Bone Armour is kept by .mk_hold (common/areas/mkmachine.tin).;
+#var mk_kept {0};
+#var bot_release {.mk_release};
+
+#alias {.mk_end} {
+    #echo {<ffa>All rounds won. You are still in the last room, unplug takes you back to the arcade.<088>};
+};
+
+#NOP -- After an unplug the machine takes no coins for about five minutes, so the bot ends and says why.;
+#action {^this machine is currently out of order.  One of our highly skilled$} {
+    #echo {<ffa>The machine is unplugged. An attendant plugs it back in within about five minutes, then start again.<088>};
+    #class {gm_wait} {kill};
+    #undelay {gm_wait};
+    .botComplete;
+};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Kung Lao} {target} {lao}}};
+#list botmobs add {{{long} {Raiden} {target} {raiden}}};
+#list botmobs add {{{long} {Kitana} {target} {kitana}}};
+#list botmobs add {{{long} {Johnny Cage} {target} {cage}}};
+#list botmobs add {{{long} {Sub zero} {target} {zero}}};
+#list botmobs add {{{long} {Jax} {target} {jax}}};
+#list botmobs add {{{long} {Mileena} {target} {mileena}}};
+#list botmobs add {{{long} {Reptile} {target} {reptile}}};
+#list botmobs add {{{long} {Scorpion} {target} {scorpion}}};
+#list botmobs add {{{long} {Baraka} {target} {baraka}}};
+#list botmobs add {{{long} {Liu Kang} {target} {liu}}};
+#list botmobs add {{{long} {Shang Tsung} {target} {shang}}};
+#list botmobs add {{{long} {Kintaro} {target} {kintaro}}};
+#list botmobs add {{{long} {Shao Khan} {target} {shao}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

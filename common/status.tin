@@ -183,6 +183,11 @@
 };
 
 #alias _variable_export {
+    #NOP -- A session that never loaded the saved settings, like one cut off in the middle of its login, has only empty;
+    #NOP -- ones. Saving those would wipe vars.tin, so nothing is saved until _variable_import has run;
+    #if {"$vars_loaded" != "1"} {
+        #return;
+    };
     #if {"$guild" != ""} {
         #var strategyGuild[$guild] {$strategyActive};
         #var corpseGuild[$guild] {$corpseActions};
@@ -256,6 +261,7 @@
 
 #alias _variable_import {
     #read chars/$user/vars.tin;
+    #var vars_loaded 1;
     #var curvnum $xcurvnum;
     #var strategyActive $xstrategyActive;
     #var corpseActions $xcorpseActions;

@@ -4,7 +4,7 @@
 
 - **Creator:** Syd
 - **Align:** Neutral - 5 (anti-technologist child, anti-technologist father, anti-technologist guard, anti-technologist mother, robert, high priest of the bomb worshippers)
-- **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt Coins - 15,568
+- **Rewards:** Quest - #1 Marbles Quest - #69 Scavenger Hunt Coins - 15,568
 - **Rooms:** 35
 - **Reputation:** Neutral - 1 (god)
 - **Timer:** 2 hours

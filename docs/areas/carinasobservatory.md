@@ -5,7 +5,7 @@
 - **Creator:** Talismon
 - **Align:** Good - 10 (carina the leading astronomer, cepheus the stargazer, observatory scientist, observatory specialist, observatory technician, rude tourist, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Drops seen: Pyrite ring from Cepheus the Stargazer, A notebook and Lab coat from Observatory scientist, A polaroid camera and A vivitar elite from A belligerent tourist (mean), A small clipboard from Observatory specialist, A camera with someone's initials on it from A tourist that looks confused, A silver whistle from An agitated Tour Guide
+- **Rewards:** Quest - #1 Marbles (Sulfur) Drops seen: Pyrite ring from Cepheus the Stargazer, A notebook and Lab coat from Observatory scientist, A polaroid camera and A vivitar elite from A belligerent tourist (mean), A small clipboard from Observatory specialist, A camera with someone's initials on it from A tourist that looks confused, A silver whistle from An agitated Tour Guide
 - **Rooms:** 22
 - **Getting there:** enter, 2s, w
 - **Getting back:** e, 2n, vortex
@@ -24,7 +24,7 @@ One bot round gave 1,556 coins (with 7/7 fleecing) and 20 items.
 |---|---|---|---|---|---|
 | Carina the leading Astronomer | 95,377 | 4 | 4 | 1 | A scrap of paper, Carina's planisphere, Ebony flask (deep purple liquid) |
 | Cepheus the Stargazer | 45,049 to 48,372 | 70 | 115 | 1 | Pyrite ring, Bloodstone ring |
-| Observatory technician | 36,954 to 46,719 | 84 | 172 | 1 |  |
+| Observatory technician | 36,704 to 46,719 | 84 | 172 | 1 |  |
 | Observatory scientist | 40,005 to 44,133 | 97 | 160 | 1 | A notebook, Lab coat |
 | A tourist who forgot to shower | 19,782 to 41,173 | 94 | 98 | 1 | A 35mm super camera |
 | A belligerent tourist (mean) | 36,634 to 40,420 | 34 | 40 | 1 | A polaroid camera, A vivitar elite |

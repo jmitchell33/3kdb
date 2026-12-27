@@ -5,7 +5,7 @@
 - **Creator:** Aneki
 - **Align:** Good - 7 (goku, krillin, scientist, street sweeper riding a zamboni, tien, yajirobe, ...) Evil - 1 (piccolo) Neutral - 4 (brontosaurus, filthy vulture, pterodactyl, sabertooth tiger)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #66 Dragonball Z Coins - about 114 from 49 kills (5/5 fleecing) Items - a chunk of tyrannosaurus meat (Tyrannosaurus), a dynacap (A Capsule Corp Scientist), a chunk of brontosaurus meat (Brontosaurus), a chunk of tiger meat (Tiger), a chunk of pterodactyl meat (Pterodactyl), a silver key (Krillin)
+- **Rewards:** Quest - #74 Dragonball Z Coins - about 114 from 49 kills (5/5 fleecing) Items - a chunk of tyrannosaurus meat (Tyrannosaurus), a dynacap (A Capsule Corp Scientist), a chunk of brontosaurus meat (Brontosaurus), a chunk of tiger meat (Tiger), a chunk of pterodactyl meat (Pterodactyl), a silver key (Krillin)
 - **Rooms:** 134
 - **Getting there:** enter. Locate the roaming 'A Small ChaosBrand(tm) Television Set.' - turn knob to channel 1. Once it indicates you turn the knob to channel 1, enter screen
 - **Way in roams:** `go dragonballz` finds the way in and takes it, `chaosfind dragonballz` only walks you to it (TV, channel 1).

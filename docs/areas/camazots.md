@@ -5,7 +5,7 @@
 - **Creator:** Mischief
 - **Align:** 2 Good, 3 Evil
 - **Reset:** Natural reset (30m - 1h)
-- **Rewards:** Quest - #61 Pub Crawl
+- **Rewards:** Quest - #68 Pub Crawl
 - **Rooms:** 19
 - **Getting there:** enter, u, 4n, d, 11n, 2e, enter
 - **Getting back:** leave, 2w, 11s, u, 4s, d, out

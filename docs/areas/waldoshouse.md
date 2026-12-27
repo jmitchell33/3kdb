@@ -3,7 +3,7 @@
 **Chaos**, mob class 373 to 786
 
 - **Creator:** Aserena
-- **Rewards:** Quest - #41 Waldo
+- **Rewards:** Quest - #47 Waldo
 - **Rooms:** 14
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, 2e

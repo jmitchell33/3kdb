@@ -4,7 +4,7 @@
 
 - **Creator:** Flaxen
 - **Align:** Neutral - 10 (enormous polar bear, ferocious baby black puma, fierce lion warrior, gigantic brontosaurus, large panda, laughing hyena, ...)
-- **Rewards:** Quest - #81 Ring of Power Coins - none, the mobs carry no gold Items - Shield (Zooguard, Lion Warrior, Lion King), A shiny sword (enchanted) (Lion Warrior), A long, diamond blade (enchanted) (Lion King), A unicorn's horn (Lion King), A griffon's feather (Polar Bear), A scorpion's tail (Black Panther)
+- **Rewards:** Quest - #89 Ring of Power Coins - none, the mobs carry no gold Items - Shield (Zooguard, Lion Warrior, Lion King), A shiny sword (enchanted) (Lion Warrior), A long, diamond blade (enchanted) (Lion King), A unicorn's horn (Lion King), A griffon's feather (Polar Bear), A scorpion's tail (Black Panther)
 - **Rooms:** 43
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, 2w, 2n, 3e

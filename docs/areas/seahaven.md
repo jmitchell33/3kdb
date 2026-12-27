@@ -3,7 +3,7 @@
 **Fantasy**, mob class 9k to 104k
 
 - **Creator:** Cirrus
-- **Rewards:** Quest - #88 Seahaven
+- **Rewards:** Quest - #96 Seahaven
 - **Rooms:** 11
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 3nw, 6ne, 2e, n, e, n

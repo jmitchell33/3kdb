@@ -8,6 +8,8 @@ Area/Rating: Science, Military Bunker \[Chrome\], Monster class: 827 to 89k
 
 #### Marble Instructions
 
+The outpost troopers stand on the hatch and in the oil field and stop you, so they have to be killed. The mud is in the last field, one north of the drilling machine.
+
 1. Note: You will encounter at least 1 aggressive mob while obtaining this marble. Once you've arrived in the area, kill the aggressive guard.
     > **17k : An outpost guard**
 2. Travel `2n, kill trooper`

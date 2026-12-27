@@ -4,7 +4,7 @@
 
 - **Creator:** Glorfindel
 - **Align:** Evil - 3 (field mouse, owl, wolf)
-- **Rewards:** Quest - #9 Ralintaro Coins - about 548 from 17 kills (5/5 fleecing)
+- **Rewards:** Quest - #13 Ralintaro Coins - about 548 from 17 kills (5/5 fleecing)
 - **Rooms:** 33
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 3s, 2e, s

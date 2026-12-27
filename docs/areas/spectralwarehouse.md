@@ -5,7 +5,7 @@
 - **Creator:** Doh
 - **Align:** Good - 2 (nail, tulip)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #37 Perfection
+- **Rewards:** Quest - #43 Perfection
 - **Rooms:** 11
 - **Getting there:** enter, 4w, e, s, w, s, 2e, n, enter warehouse
 - **Getting back:** enter hole, s, 2w, n, e, n, 2w, 3e, vortex

@@ -5,7 +5,7 @@
 - **Creator:** Tensor
 - **Align:** Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 3 (loderia, primal centipede of density, mistral, primal centipede of steam, salinaal, primal centipede of salt)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #62 Scavenger Hunt
+- **Rewards:** Quest - #69 Scavenger Hunt
 - **Rooms:** 2893
 - **Getting there:** portal, 12n, leave, 11n, 9e, 7n, 5e, 2n, e, d
 - **Getting back:** u, w, 2s, 16w, 4s, 3w, portal

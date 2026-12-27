@@ -19,11 +19,11 @@
 
 ## Counted kills
 
-One bot round gave 441 coins (with 7/7 fleecing) and 0 items.
+One bot round gave 441 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A dryad stands here | 394,436 to 397,538 | 414 | 441 | 3 |  |
+| A dryad stands here | 394,436 to 398,153 | 414 | 441 | 3 | Amulet |
 | A boa constrictor preying on small critters... or players | 2,685 | 0 | 0 | 0 |  |
 
 ## Mob info

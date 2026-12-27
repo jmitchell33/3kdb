@@ -4,7 +4,7 @@
 
 - **Creator:** Rumor
 - **Align:** Good - 17 (dangee leafwind, delbo brookenbill, doogle fyremik, glasla gondolot, happilot wishwell, janbee leafwind, ...)
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles (Spinel)
 - **Rooms:** 27
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 10n, 7w, n, path
@@ -23,22 +23,23 @@ One bot round gave 5,449 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Mayor Bowbil Took | 39,994 | 422 | 422 | 0 | Sunslicer |
-| Qulp Twiggirt | 30,396 | 494 | 494 | 0 |  |
-| Janbee Leafwind | 25,760 | 259 | 259 | 0 |  |
-| Orc Thief | 18,044 to 25,154 | 312 | 357 | 0 |  |
-| Dangee Leafwind | 23,337 | 350 | 350 | 0 |  |
-| Wumda Wagglerun | 22,335 | 352 | 352 | 0 |  |
-| Melmo Brookenbill | 17,384 | 283 | 283 | 0 |  |
-| Jumpa Wagglerun | 16,259 | 276 | 276 | 0 |  |
-| Happilot Wishwell | 15,990 | 338 | 338 | 0 |  |
-| Glasla Gondolot | 15,835 | 288 | 288 | 0 |  |
-| Synda Wagglerun | 15,797 | 314 | 314 | 0 |  |
-| Yeddo Pondwander | 15,378 | 266 | 266 | 0 |  |
-| Pyma Wagglerun | 12,104 | 242 | 242 | 0 |  |
-| Twyla Brookenbill | 10,912 | 302 | 302 | 0 |  |
-| Lylah Hoppinstop | 9,344 | 326 | 326 | 0 |  |
-| Delbo Brookenbill | 8,762 | 0 | 0 | 0 |  |
+| Mayor Bowbil Took | 39,035 to 39,994 | 422 | 422 | 1 | Sunslicer |
+| Qulp Twiggirt | 30,396 to 33,088 | 494 | 494 | 1 |  |
+| Janbee Leafwind | 24,437 to 25,760 | 259 | 259 | 0 |  |
+| Orc Thief | 18,044 to 25,154 | 312 | 357 | 1 |  |
+| Dangee Leafwind | 22,690 to 23,337 | 350 | 350 | 0 |  |
+| Wumda Wagglerun | 18,702 to 22,335 | 352 | 352 | 0 |  |
+| Jumpa Wagglerun | 16,259 to 21,975 | 276 | 276 | 0 |  |
+| Yeddo Pondwander | 15,378 to 17,713 | 266 | 266 | 0 |  |
+| Melmo Brookenbill | 16,920 to 17,384 | 283 | 283 | 0 |  |
+| Happilot Wishwell | 15,990 to 16,749 | 338 | 338 | 0 |  |
+| Glasla Gondolot | 9,900 to 15,835 | 288 | 288 | 0 |  |
+| Synda Wagglerun | 14,718 to 15,797 | 314 | 314 | 0 |  |
+| Lylah Hoppinstop | 9,344 to 15,571 | 326 | 326 | 0 |  |
+| Delbo Brookenbill | 8,762 to 13,350 | 0 | 0 | 0 |  |
+| Pyma Wagglerun | 11,846 to 12,104 | 242 | 242 | 0 |  |
+| Twyla Brookenbill | 9,655 to 10,912 | 302 | 302 | 0 |  |
+| Troll | 2,022 | 0 | 0 | 0 |  |
 
 ## Mob info
 

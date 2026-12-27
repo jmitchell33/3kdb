@@ -3,12 +3,12 @@
 **Fantasy**, mob class 5k to 63k
 
 - **Creator:** Mosiah
-- **Rewards:** Drops seen: Silvery dagger from Rahshaiya, Elvish chainmail and Elvish shortsword and Elvish shield from Zith-el elvish guard
+- **Rewards:** Quest - #1 Marbles (Ectoplasm) Drops seen: Silvery dagger from Rahshaiya, Elvish chainmail and Elvish shortsword and Elvish shield from Zith-el elvish guard, Mace of Disruption from Kalandra
 - **Rooms:** 49
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** go zithel or +zithel does all of it from anywhere. By hand: say scroll to the old guy who wanders the Wayhaven Bazaar (portal, e, 2s) and keep his scroll. Get the skull from the top of the Dryad Tree (kill the dryad, climb tree, 3u, get skull). Go to the forest north of the tree, focus on skull, then incant Carash-melanasta!, incant Harkhonistrasmylikikumahli-olratohin kailistahk!, incant Ahlahspereojihezrahilkma beriosparath-mistokiai!, incant Sa-doora-na!  Open portal! (two spaces), enter portal
 - **Getting back:** trace rune, forest, 6n, 5w, portal
-- **Note:** The skull comes from the top of the Dryad Tree and is used up by the ritual. The old guy wanders the Wayhaven Bazaar. The ritual fails in the Fantasy entrance room, do it in an open Fantasy room such as the forest north of the Dryad Tree. The last incant has two spaces: incant Sa-doora-na!  Open portal! You land in the Circular chamber, trace rune leads back out to the bottom of the Dryad Tree. The cell doors are open, only Cell 2 needs open door. The woman chained in Cell 2 is a succubus who attacks when you leave. The anteroom door up to Kumahl's throne room is locked and its key was not found, so Kumahl, his office and bedroom are not reached. The zithel bot starts and ends in the Circular chamber.
+- **Note:** The skull comes from the top of the Dryad Tree and you keep it after the ritual. The old guy wanders the Wayhaven Bazaar. The ritual fails in the Fantasy entrance room, do it in an open Fantasy room such as the forest north of the Dryad Tree. The last incant has two spaces: incant Sa-doora-na!  Open portal! You land in the Circular chamber, trace rune leads back out to the bottom of the Dryad Tree. The cell doors are open, only Cell 2 needs open door. The woman chained in Cell 2 is a succubus who attacks when you leave. One of the five ghost servants, who start in the Servant quarters and wander, carries a dark blue key: unlock door in the Anteroom leads up to Kumahl. He drops a strangely glowing key for the office south of the hallway by the Library. In his bedroom enter south mirror leads to a hidden Seeing room, enter glass leads back. Touch the dark sphere on the desk of the office and Kalandra attacks. She leaves the Mace of Disruption and a drop of ectoplasm, the Ectoplasm marble. The zithel bot starts and ends in the Circular chamber.
 - **Mobs:** Zith-el elvish guard, Rahshaiya, An elf practicing martial arts, A woman chained to the wall
 - **Bots:** zithel
 - **Align:** Evil - 4 (the elven guards, Rahshaiya, Koh, the succubus in Cell 2), neutral - 2 (ghost-like servant hovers here, huge white canvas sheet)
@@ -19,16 +19,19 @@
 
 ## Counted kills
 
-One bot round gave 165 coins (with 7/7 fleecing) and 19 items.
+One bot round gave 165 coins (with 7/7 fleecing) and 28 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Rahshaiya | 55,045 | 0 | 0 | 1 | Silvery dagger |
-| A huge white canvas sheet | 29,896 to 30,640 | 0 | 0 | 1 |  |
-| An elf practicing martial arts | 28,151 | 165 | 165 | 1 |  |
-| A woman chained to the wall | 15,363 | 0 | 0 | 0 |  |
-| Zith-el elvish guard | 13,648 to 15,292 | 0 | 0 | 0 | Elvish shortsword, Elvish chainmail, Elvish shield |
-| A ghost-like servant hovers here | 5,537 to 7,556 | 0 | 0 | 0 | A dustmop, A dark blue key |
+| The spirit of Kalandra, high priestess of Selene | 60,502 | 0 | 0 | 1 |  |
+| Rahshaiya | 55,045 to 55,743 | 0 | 0 | 1 | Silvery dagger |
+| Kumahl the Nethermancer | 49,608 | 0 | 0 | 1 |  |
+| A huge white canvas sheet | 29,896 to 31,552 | 0 | 0 | 1 |  |
+| An elf practicing martial arts | 28,151 to 28,415 | 165 | 165 | 1 | Gloves |
+| A woman chained to the wall | 15,363 to 21,079 | 0 | 0 | 0 |  |
+| Zith-el elvish guard | 13,633 to 15,292 | 0 | 0 | 0 | Elvish shortsword, Elvish shield, Elvish chainmail |
+| A ghost-like servant hovers here | 5,264 to 7,556 | 0 | 0 | 0 | A dustmop, A dark blue key |
+| A Yellow City Taxi Cab | 184 | 0 | 0 | 0 |  |
 
 ## Mob info
 

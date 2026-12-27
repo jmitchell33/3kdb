@@ -3,7 +3,7 @@
 **Fantasy**, mob class 43k to 1.4M
 
 - **Creator:** Rastafan
-- **Rewards:** Quest - #74 Dragon Shell
+- **Rewards:** Quest - #82 Dragon Shell
 - **Rooms:** 11
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 11e, 11s, 8w, s

@@ -11,14 +11,17 @@
 
 #NOP -- look is what shows in the room, do goes in, back leaves, inside is the map room you land in,;
 #NOP -- home is where the tour starts and ends and steps is the tour.;
+#NOP -- One with a driver can't be entered while he is in it. The search then stays with it, follows it by the line;
+#NOP -- it sends as it drives off (drives), kills the driver once he hops out (driver, kill) and goes in.;
 #var {roam_info} {
     {geloe}{{name}{Geloe's Cottage}{look}{cottage on stilts}{do}{climb ladder}{back}{out}{inside}{36328}{home}{1535}{steps}{w;n;n;s;s;e;e;e;e;w;w;w;w;n;n;n;n;n;n;n;n;n;e;e;e;e;e;e;e;e;e;n;n;n;n;n;n;w;w;w;w;w;w;w;w;w;w;w;w;w;n;n;s;s;e;e;e;e;e;e;e;e;e;e;e;e;e;s;s;s;s;s;s;w;w;w;w;s;s;s;s;s;s;s;s;n;n;n;n;n;n;n;n;w;w;w;w;w;s;s;s;s;s;s;s;s;s;e}}
-    {dunebuggy}{{name}{the Dunebuggy}{look}{Dusty Old Dunebuggy}{do}{enter dunebuggy}{back}{out}{inside}{}{home}{14486}{steps}{s;w;w;s;w;s;w;n;n;w;s;n;w;n;e;e;e;s;n;e;e;n;w;w;w;w;w;s;w;e;e;n;n;e;n;e;s;e;s;e;e;e;s;e;n;s;s;s;s;s;w;w;w;s;w;e;e;n;n;n;n;n}}
+    {dunebuggy}{{name}{the Dunebuggy}{look}{Dusty Old Dunebuggy}{do}{enter dunebuggy}{drives}{A dusty creaking dunebuggy zooms off to the}{driver}{A grizzled man hops out of the dunebuggy}{kill}{man}{back}{out}{inside}{56145}{home}{14486}{steps}{s;w;w;s;w;s;w;s;s;s;s;w;n;n;n;n;w;s;s;w;n;n;w;s;s;s;w;w;w;w;w;w;w;w;w;w;w;w;w;w;w;w;w;w;w;s;s;w;s;s;s;s;w;s;s;e;n;n;e;w;w;n;n;n;e;n;n;e;e;e;e;e;e;e;e;e;e;e;e;s;w;w;w;s;s;n;w;n;w;w;e;s;e;e;e;n;e;e;e;n;e;e;e;e;e;e;e;s;w;w;n;n;n;e;n;n;w;s;w;s;w;n;n;w;s;s;w;w;n;e;n;n;e;e;e;s;n;e;e;e;e;e;e;e;n;w;w;w;w;w;w;w;w;w;w;n;e;e;e;e;e;e;e;e;e;e;e;s;n;e;e;n;w;w;w;w;w;w;w;w;w;w;w;w;w;w;s;w;s;s;e;w;w;n;w;s;w;s;w;s;s;w;w;w;w;w;w;e;n;e;e;e;e;n;w;w;n;s;e;e;e;n;e;n;n;e;e;n;n;n;e;s;s;n;e;n;n;n;n;n;n;n;e;s;e;e;s;s;s;s;e;s;s;w;w;w;n;e;n;n;n;w;s;s;w;w;w;w;w;n;e;e;e;n;w;w;w;w;s;n;n;e;n;w;w;s;n;w;n;e;e;e;w;n;w;w;n;e;e;n;w;w;w;e;e;e;e;w;s;s;s;s;s;s;e;e;e;e;n;e;e;e;e;e;s;s;s;e;s;s;e;n;e;s;e;n;e;s;e;n;e;s;e;n;s;e;s;e;e;e;s;n;e;w;w;w;w;w;w;w;n;n;n;w;w;w;w;e;e;e;n;s;w;w;w;w;w;n;n;w;w;n;n;n;w;n;s;s;w;s;s;s;s;s;s;s;s;w;w;w;w;n;w;s;n;n;w;n;s;e;s;s;e;s;s;s;w;s;s;s;e;e;e;e;n;s;e;e;s;s;n;w;w;w;w;w;w;w;w;w;w;w;s;w;e;n;e;e;e;e;e;e;e;e;e;e;e;e;e;e;e;e;e;n;n;e;e;e;e;s;e;s;s;n;n;e;n;e;n;e;w;s;w;s;w;w;n;n;n;n;e;e;n;n;e;e}}
 };
 
 #NOP -- roam_other: the areas outside Chaos whose way in roams, laid out like chaos_roam (common/areas/chaos_tv.tin) with their realm;
 #var {roam_other} {
     {Geloe's Cottage}{{realm}{Fantasy}{show}{A strange cottage on stilts}{do}{climb ladder}{go}{geloescottage}}
+    {Dunebuggy}{{realm}{Science}{show}{A Dusty Old Dunebuggy}{do}{enter dunebuggy}{go}{dunebuggy}}
 };
 
 #NOP -- @roam_realm{<area name>}: the realm of an area whose way in roams, empty for any other area;
@@ -48,10 +51,63 @@
     #delay {roam_tick} {.roam_tick} {0.3};
 };
 
+#NOP -- The chase after one with a driver. He hops out to change a tire now and then and is back in it about 15 seconds later.;
+#alias {.roam_chase} {
+    #var roam_now[state] {chase};
+    #undelay {roam_try};
+    .roam_echo {the driver is still in it, following until he gets out. It can take a few minutes.};
+    #var roam_drives {$roam_info[$roam_now[key]][drives]};
+    #var roam_driver {$roam_info[$roam_now[key]][driver]};
+    #class {roam_chase} {kill};
+    #class {roam_chase} {open};
+    #line substitute {variables} {#action {^$roam_drives %w.$} {.roam_follow {%%1}} {2}};
+    #line substitute {variables} {#action {^$roam_driver} {.roam_driver} {2}};
+    #class {roam_chase} {close};
+};
+
+#alias {.roam_follow} {
+    #if {"$roam_now[state]" != "chase"} {
+        #return;
+    };
+    #switch {"%1"} {
+        #case {"north"} {n};
+        #case {"south"} {s};
+        #case {"east"} {e};
+        #case {"west"} {w};
+        #default {.roam_echo {it drove off %1, that way can't be followed.}};
+    };
+};
+
+#NOP -- Once the driver is dead the thing stays where it is, so going in is tried every 3 seconds until it works.;
+#alias {.roam_driver} {
+    #if {"$roam_now[state]" != "chase"} {
+        #return;
+    };
+    kill @botKillTarget{$roam_info[$roam_now[key]][kill]};
+    #delay {roam_try} {.roam_board} {4};
+};
+
+#alias {.roam_board} {
+    #if {"$roam_now[state]" != "chase"} {
+        #return;
+    };
+    #NOP -- The ride arrives as soon as you are inside, and then the chase is over.;
+    #if {!@ride_waiting{}} {
+        #var roam_now[state] {idle};
+        #class {roam_chase} {kill};
+        #return;
+    };
+    #map get roomvnum roam_v;
+    #var roam_now[room] {$roam_v};
+    #send {$roam_info[$roam_now[key]][do]};
+    #delay {roam_try} {.roam_board} {3};
+};
+
 #alias {.roam_end} {
     #var roam_now[state] {idle};
     #undelay {roam_tick};
     #undelay {roam_try};
+    #class {roam_chase} {kill};
     #map get roomvnum roam_v;
     .ride_unboard;
     #map goto $roam_v;
@@ -167,5 +223,11 @@
     #map run $roam_info[$roam_now[key]][home];
     #showme {Back from $roam_info[$roam_now[key]][name].};
 };
+
+#action {^That isn't yours, you can't steal a man's dunebuggy$} {
+    #if {"$roam_now[state]" == "enter"} {
+        .roam_chase;
+    };
+} {2};
 
 #class {roam_find} {close};

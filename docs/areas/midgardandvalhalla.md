@@ -4,7 +4,7 @@
 
 - **Creator:** Ulme
 - **Reset:** Natural
-- **Rewards:** Quest - #62 Scavenger Hunt
+- **Rewards:** Quest - #69 Scavenger Hunt
 - **Rooms:** 90
 - **Getting there:** enter, 3w, s, read runes
 - **Getting back:** portal you'll be dropped off randomly inside Chaos

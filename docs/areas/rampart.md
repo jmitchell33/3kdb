@@ -3,7 +3,7 @@
 **Fantasy**
 
 - **Creator:** Tensor
-- **Rewards:** Quest - #24 Rampart
+- **Rewards:** Quest - #30 Rampart
 - **Rooms:** 9
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 17e, 2s, sinkhole

@@ -1,0 +1,56 @@
+#NOP -- Prismatia's Cavern: the dragon leaves her skin on the ground, and Glenwin at the cave opening trades it for the Breastplate of Dreams.;
+#NOP -- corpse_trig (common/corpsetrig.tin) calls .prism_hold before any corpse action, so the skin is kept and not bagged.;
+#NOP -- All of it works only while the prismatia bot runs.;
+#var prism_skin 0;
+#var prism_mail 0;
+
+#alias {.prism_hold} {
+    #if {"$bot[alias]" != "prismatia"} {
+        #return;
+    };
+    #map get roomvnum prism_vnum;
+    #if {"$prism_vnum" != "30485"} {
+        #return;
+    };
+    #NOP -- Other things you wear can answer to skin too, so it is only kept once the game says it was picked up.;
+    #NOP -- The newest thing you carry comes first, so keep and unkeep mean the dragon skin then.;
+    #line oneshot {#action {^skin: Taken.$} {
+        #var prism_skin 1;
+        #var bot_release {.prism_release};
+        keep skin;
+    } {1}};
+    #delay {prism_skin_wait} {#unaction {^skin: Taken.$}} {4};
+    get skin;
+};
+
+#NOP -- .prism_give: the bot's step at the cave opening. Without a skin nothing is given.;
+#alias {.prism_give} {
+    #if {"$prism_skin" == "1"} {
+        unkeep skin;
+        give skin to glenwin;
+    };
+};
+
+#action {^Glenwin places his dragon mail on the ground.$} {
+    #var prism_skin 0;
+    #unvar bot_release;
+    #if {"$bot[alias]" == "prismatia"} {
+        #var prism_mail 1;
+    };
+};
+
+#NOP -- .prism_mail_get: the bot's step when it comes back in, by then the mail is on the ground.;
+#alias {.prism_mail_get} {
+    #if {"$prism_mail" == "1"} {
+        #var prism_mail 0;
+        get breastplate;
+    };
+};
+
+#NOP -- Runs at the end of the bot when Glenwin never got the skin.;
+#alias {.prism_release} {
+    #if {"$prism_skin" == "1"} {
+        #var prism_skin 0;
+        unkeep skin;
+    };
+};

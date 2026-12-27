@@ -5,7 +5,7 @@
 - **Creator:** Tiro
 - **Align:** Neutral - 1 (mugger)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #99 Wayhaven
+- **Rewards:** Quest - #107 Wayhaven
 - **Rooms:** 30
 - **Getting there:** portal, 5e, n
 - **Getting back:** s, 5w, portal

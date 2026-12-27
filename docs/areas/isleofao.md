@@ -5,7 +5,7 @@
 - **Creator:** Rumor
 - **Align:** Evil - 11 (aasgeier, faelst, gesundheit, krug, mollig, phester, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #95 Crystals of Ao Medal - Champion of Ao
+- **Rewards:** Quest - #103 Crystals of Ao Medal - Champion of Ao
 - **Rooms:** 30
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay ao
 - **Getting back:** board ferry, w, 8n, 7e, portal
@@ -26,9 +26,9 @@ One bot round gave 1,110 coins (with 7/7 fleecing) and 17 items, and 100 bonus e
 | Gibbergeist | 153,562 | 0 | 0 | 101 | Skulkarver (enchanted), Goblinmail |
 | Maelicious | 95,095 | 0 | 0 | 1 | Energy Amulet, Goblin Shield, Goblin Spear |
 | Zaubernuss | 74,236 | 0 | 0 | 1 | a very small rock, Malachite ring, A Poison wand |
+| Luerk | 63,334 to 68,328 | 0 | 0 | 1 | Goblin Spear |
 | Ubel | 64,070 | 0 | 0 | 1 | Goblin Robe, Ebonite Staff (enchanted) |
-| Luerk | 63,334 | 0 | 0 | 1 | Goblin Spear |
-| Widerlich | 61,476 to 61,478 | 0 | 0 | 1 | Goblin Gauntlets |
+| Widerlich | 59,526 to 61,478 | 0 | 0 | 1 | Goblin Gauntlets |
 | Phester | 57,708 | 0 | 0 | 1 | Goblin Boots, Goblin Spear |
 | Gesundheit | 53,941 | 0 | 0 | 1 | Goblin Spear |
 | Faelst | 49,064 | ? | ? | 1 | Goblin Spear |

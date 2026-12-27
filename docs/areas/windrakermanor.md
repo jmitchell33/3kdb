@@ -4,7 +4,7 @@
 
 - **Creator:** Adalius
 - **Align:** Good Evil
-- **Rewards:** Quest - #62 Scavenger Hunt
+- **Rewards:** Quest - #69 Scavenger Hunt
 - **Rooms:** 9
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 3n, e, enter

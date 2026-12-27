@@ -5,7 +5,7 @@
 - **Creator:** Doh
 - **Align:** Good - 54 (barney gumble (drunk), bart is reading some comics, bea simmons, campy film director, carl (lazy), carl (undead and lazy), ...) Evil - 20 (actor troy mcclure, bart simpson, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #14b), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, ...) Neutral - 7 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), pack of cute puppies, police chief wiggum, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl, Mr. Burns' Wallet (about 5k coins), Radioactive Armour, Kevlar Composite Bulletproof Vest, Principal Platemail Bronx model, Willie's Kilt, Marge's Carving Knife, Kearney's Bully Knife, Metal Stinger, Ethereal Cloak, Itchy Mouse-ears hat, KrustyBrand Bible, U238, billy clubs, 20 to 1300 coins a kill
+- **Rewards:** Quest - #1 Marbles Quest - #68 Pub Crawl, Mr. Burns' Wallet (about 5k coins), Radioactive Armour, Kevlar Composite Bulletproof Vest, Principal Platemail Bronx model, Willie's Kilt, Marge's Carving Knife, Kearney's Bully Knife, Metal Stinger, Ethereal Cloak, Itchy Mouse-ears hat, KrustyBrand Bible, U238, billy clubs, 20 to 1300 coins a kill
 - **Rooms:** 130
 - **Getting there:** enter - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - turn knob until you get to channel 2 enter screen
 - **Way in roams:** `go simpsons` finds the way in and takes it, `chaosfind simpsons` only walks you to it (TV, channel 2).

@@ -5,7 +5,7 @@
 - **Creator:** Nanook
 - **Align:** Good - 10 (agitated looking colonist, awed tourist, bubbly hotel clerk, burly looking colonist, cytel miner, old man minding his store, ...) Evil - 4 (dr. gnolwrite, the cytel bioengineer, smiling customs agent, steroid pumped goon, tired looking man) Neutral - 13 (alluring dark haired woman, burly barkeep, cytel minebot, cytel mining guard, drunkard, lorna greever, owner of purgatory, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #82 The Project Quest - #1 Marbles
+- **Rewards:** Quest - #90 The Project Quest - #1 Marbles
 - **Rooms:** 189
 - **Getting there:** enter, u, 4n, d, n, 11w, n, nw
 - **Getting back:** se, s, 11e, s, u, 4s, d, out. Directions to area using the shuttle: From Science: enter, 2u, board shuttle ...wait exit, w, 3nw, n, board shuttle ...wait exit. Return to Science: board shuttle ...wait exit, s, 3se, e, board shuttle ...wait exit, 2d, out

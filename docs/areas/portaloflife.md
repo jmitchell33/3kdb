@@ -5,7 +5,7 @@
 - **Creator:** Keeble
 - **Align:** Good - 2 (queen's elite guardswoman, ragged peasant) Evil - 5 (baby dragon, black patrol guard, black patrol leader, shadow guard, sylvan elf) Neutral - 3 (demon mite, rabid wolf, wild stag)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #1 Marbles Quest - #93 Dragon Knight
+- **Rewards:** Quest - #1 Marbles Quest - #101 Dragon Knight
 - **Rooms:** 374
 - **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, e, ne, portal
 - **Getting back:** portal, 6w, sw, w, enter, 15w, portal
@@ -28,6 +28,7 @@ One bot round gave 6,993 coins (with 7/7 fleecing) and 110 items.
 | Black Patrol Leader | 26,197 to 27,762 | 1,127 | 1,188 | 2 |  |
 | Wild Stag | 19,572 to 22,845 | 0 | 0 | 2 | Stag Antlers |
 | Baby Dragon | 19,835 to 22,773 | 0 | 0 | 1 | Baby Dragon Talons |
+| Illithid | 19,714 to 20,914 | 0 | 0 | 1 | Illithid Cloak |
 | Wyvern | 16,720 to 18,987 | 0 | 0 | 1 | Wyvern Talons |
 | Sylvan Elf | 15,826 to 18,251 | 0 | 0 | 0 | Sylvan Sword |
 | Rabid Wolf | 14,665 to 16,626 | 0 | 0 | 1 | Wolf claws |

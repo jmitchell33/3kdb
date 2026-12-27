@@ -3,7 +3,7 @@
 **Chaos**, mob class 17k to 43k
 
 - **Creator:** Dozy
-- **Rewards:** Quest - #71 Miyu Coins - none, the mobs carry no gold Items - A ticket (Miyu the Vampiress), A golden chalice (Cop), A finely cut, adamantium blade (enchanted) (Walking Suit of Armour), A Statue of a Smiling Leprechaun (Cop), A short, ebony shortsword (enchanted) (Walking Suit of Armour), Axe (Miyu the Vampiress)
+- **Rewards:** Quest - #79 Miyu Coins - none, the mobs carry no gold Items - A ticket (Miyu the Vampiress), A golden chalice (Cop), A finely cut, adamantium blade (enchanted) (Walking Suit of Armour), A Statue of a Smiling Leprechaun (Cop), A short, ebony shortsword (enchanted) (Walking Suit of Armour), Axe (Miyu the Vampiress)
 - **Rooms:** 30
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter. Find A strange boy wandering around Chaos, trace symbol

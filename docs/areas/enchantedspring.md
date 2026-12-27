@@ -5,7 +5,7 @@
 - **Creator:** Tramane
 - **Align:** Honorable - 6 Good - 25 Neutral - 3 Evil - 3 Repulsive and Loathsome - 2
 - **Reset:** Natural
-- **Rewards:** Quest - #61 Pub Crawl
+- **Rewards:** Quest - #68 Pub Crawl
 - **Rooms:** 83
 - **Getting there:** portal, 15e, leave, 12e, 8n
 - **Getting back:** 3s, w, portal

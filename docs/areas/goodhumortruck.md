@@ -3,8 +3,8 @@
 **Chaos**, mob class 18k to 91k
 
 - **Creator:** Santiago
-- **Align:** Neutral - 8 (candy center crunch bar, choco taco, fudgesicle bar, giant neapolitan sandwich, great white, orange sherbet pop-up, ...)
-- **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
+- **Align:** Neutral - 11 (candy center crunch bar, choco taco, creamsicle bar, fudgesicle bar, giant neapolitan sandwich, great white, ...)
+- **Rewards:** Quest - #1 Marbles Quest - #69 Scavenger Hunt
 - **Rooms:** 9
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'The Good Humor, Ice Cream Truck' - enter truck
@@ -19,24 +19,26 @@
 
 ## Counted kills
 
-One bot round gave 1 coins (with 7/7 fleecing) and 8 items.
+One bot round gave 270 coins (with 6/6 fleecing) and 8 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Creamsicle Bar | 25,767 | 0 | 0 | 1 | Ice Cream Wrapper |
-| Spider-Man Bar | 25,643 | 0 | 0 | 1 | Ice Cream Wrapper |
-| Candy Center Crunch Bar | 24,592 | 0 | 0 | 0 | Ice Cream Wrapper |
-| Orange Sherbet Pop-Up | 23,763 | 0 | 0 | 0 | Ice Cream Wrapper |
-| The Great White | 23,473 | 0 | 0 | 0 | Ice Cream Wrapper |
-| Snow Cone | 21,991 | 0 | 0 | 0 | Ice Cream Wrapper |
-| Choco Taco | 21,751 | 0 | 0 | 0 | Ice Cream Wrapper |
+| Spider-Man Bar | 25,643 to 25,829 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Creamsicle Bar | 23,469 to 25,767 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Toasted Almond Bar | 20,211 to 25,744 | 0 | 0 | 1 | Ice Cream Wrapper |
+| King Cone Bar | 19,691 to 25,233 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Candy Center Crunch Bar | 23,359 to 24,592 | 270 | 270 | 1 | Ice Cream Wrapper |
+| Orange Sherbet Pop-Up | 19,492 to 23,763 | 0 | 0 | 2 | Ice Cream Wrapper |
+| The Great White | 23,002 to 23,473 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Chocolate Eclair Bar | 20,169 to 22,924 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Snow Cone | 20,387 to 21,991 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Giant Vanilla Sandwich | 21,769 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Choco Taco | 19,887 to 21,751 | 0 | 0 | 2 | Ice Cream Wrapper |
 | Rainbow Sherbet Pop-Up | 21,579 | 0 | 0 | 1 | Ice Cream Wrapper |
 | Strawberry Shortcake Bar | 18,921 to 21,516 | 0 | 0 | 1 | Ice Cream Wrapper |
-| Screw Ball | 20,431 | 0 | 0 | 1 | Ice Cream Wrapper |
-| Fudgesicle Bar | 20,389 | 0 | 0 | 0 | Ice Cream Wrapper |
-| Chocolate Eclair Bar | 20,169 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Screw Ball | 20,132 to 20,431 | 0 | 0 | 1 | Ice Cream Wrapper |
+| Fudgesicle Bar | 19,765 to 20,389 | 0 | 0 | 1 | Ice Cream Wrapper |
 | Giant Neapolitan Sandwich | 18,954 to 20,045 | 0 | 0 | 1 | Ice Cream Wrapper |
-| King Cone Bar | 19,691 | 1 | 1 | 1 | Ice Cream Wrapper |
 
 ## Mob info
 

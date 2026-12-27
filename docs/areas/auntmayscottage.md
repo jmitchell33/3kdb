@@ -5,7 +5,7 @@
 - **Creator:** Casso
 - **Align:** Good - 3 (aunt may, honey dewdrop, petal autumfall) Neutral - 4 (leaf floatingseeds, little floatingseeds, little rosethorn, sparkle summerblossom)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #36 Macabre Collector Coins - none Items - fairy wings, a handful of fairy dust
+- **Rewards:** Quest - #42 Macabre Collector Coins - none Items - fairy wings, a handful of fairy dust
 - **Rooms:** 28
 - **Getting there:** portal, 12w, leave, 5w, 8n, enter
 - **Getting back:** leave, 3n, 4w, portal

@@ -279,6 +279,32 @@
 #NOP -- The caverns under Ao (Dragon Labyrinth) hand their descriptions out again at every reboot;
 #var findhere_desc_random {Chaotic Sewers;Dragon Labyrinth};
 
+#NOP -- The open land of the three realms gets new descriptions at every reboot, so there a match by description is only luck.;
+#NOP -- .findhere_land_drop takes those rooms out after a search by description, and .findhere_land_count sets findland to how many have this name.;
+#var findhere_land {Science;Fantasy;Chaos};
+#alias {.findhere_land_drop} {
+	#local fv {};
+	#local fa {};
+	#var findkeep {};
+	#foreach *findroom[$find_count][] fv {
+		#map at $fv #map get roomarea fa;
+		#if {";$findhere_land;" != "%*;$fa;%*"} {#var findkeep[$fv] {}};
+	};
+	#var findroom[$find_count] {};
+	#foreach *findkeep[] fv {#var findroom[$find_count][$fv] {}};
+};
+
+#alias {.findhere_land_count} {
+	#var findland 0;
+	#local fa {};
+	#foreach {$findhere_land} {fa} {
+		#var findland_rooms {};
+		#map list {roomarea} {$fa} {roomname} {$findpattern} {variable} {findland_rooms};
+		#math findland {$findland + &findland_rooms[]};
+	};
+	#unvar findland_rooms;
+};
+
 #NOP -- Search strictest first: area, name and description, then drop the area, then the description alone,;
 #NOP -- then the name without the description.;
 #NOP -- If no room's exits match (e.g. a hidden exit), fall back to the first rooms the name search found;
@@ -324,11 +350,13 @@
 	#if {"$finddesc" != ""} {
 		#var findroom[$find_count] {};
 		#map list {roomarea} {$area} {roomname} {$findpattern} {roomdesc} {%*$finddesc%*} {variable} {findroom[$find_count]};
+		.findhere_land_drop;
 		.findhere_check;
 	};
 	#if {!$finddone && "$finddesc" != ""} {
 		#var findroom[$find_count] {};
 		#map list {roomname} {$findpattern} {roomdesc} {%*$finddesc%*} {variable} {findroom[$find_count]};
+		.findhere_land_drop;
 		.findhere_check;
 	};
 	#NOP -- The description alone, before the name alone: some areas are mapped with no room names (the Celestial;
@@ -337,9 +365,12 @@
 	#if {!$finddone && "$finddesc" != ""} {
 		#var findroom[$find_count] {};
 		#map list {roomdesc} {%*$finddesc%*} {variable} {findroom[$find_count]};
+		.findhere_land_drop;
 		.findhere_check;
 	};
-	#if {!$finddone} {
+	#NOP -- The open land shows no area name on arrival, so area can still be the last place you were. A name from the land is looked up in all areas.;
+	.findhere_land_count;
+	#if {!$finddone && $findland == 0} {
 		#var findroom[$find_count] {};
 		#map list {roomarea} {$area} {roomname} {$findpattern} {variable} {findroom[$find_count]};
 		.findhere_check;
@@ -533,6 +564,7 @@
 	};
 	#var findauto_left {%1};
 	#if {"$findauto_left" == ""} {#var findauto_left 12};
+	#var findauto_waits 0;
 	#if {"$finding_here" == "on" && &findroom[$find_count][] > 1} {
 		#var findauto on;
 		.findhere_auto_step;
@@ -553,10 +585,17 @@
 #NOP -- and exits where it leads), smallest wins. Going straight back only wins if nothing else is as good;
 #alias {.findhere_auto_step} {
 	#if {"$findauto" != "on" || &findroom[$find_count][] < 2} {#return};
+	#NOP -- A fight still counts for a few seconds after the last kill, so wait for it to end, up to 30 seconds.;
 	#if {"$incombat" == "1"} {
-		.findhere_auto_stop {a fight started};
+		#math findauto_waits {$findauto_waits + 1};
+		#if {$findauto_waits > 15} {
+			.findhere_auto_stop {a fight started};
+			#return;
+		};
+		#delay {findhere_auto} {.findhere_auto_step} {2};
 		#return;
 	};
+	#var findauto_waits 0;
 	#if {$findauto_left < 1} {
 		.findhere_auto_stop {out of steps with &findroom[$find_count][] rooms left};
 		#return;

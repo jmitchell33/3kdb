@@ -5,7 +5,7 @@
 - **Creator:** Cletus
 - **Align:** Evil - 4 (five-year-old delinquent, truck driver, typical fat driver, typical male driver) Neutral - 2 (1973 plymouth duster, back from the dead, mitsubishi nightliner driven by a couple of five-year-olds)
 - **Reset:** Normal
-- **Rewards:** Quest - #59 Shadowrun Coins - about 4,540 from 86 kills (5/5 fleecing)
+- **Rewards:** Quest - #66 Shadowrun Coins - about 4,540 from 86 kills (5/5 fleecing)
 - **Rooms:** 52
 - **Getting there:** enter, u, 3e, d, e, path, 12e, 3n, road, s, 4e, s
 - **Getting back:** n, 4w, 2n, 12w, 3s, path, w, u, 3w, d, out. From Science: Garage entrance - enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 4e, n. Return to Science: s, 4w, 6n, 12w, 3s, path, w, u, 3w, d, out

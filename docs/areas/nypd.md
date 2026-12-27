@@ -22,12 +22,12 @@ One bot round gave 5,345 coins (with 7/7 fleecing) and 2 items.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Captain Starsky | 35,023 | 0 | 0 | 1 | Captain Starsky's Badge |
-| A Subway Pickpocket | 24,541 | 1,200 | 1,200 | 1 | Kombat Key, a deep orange stone |
-| A convicted mugger | 18,406 | 1,423 | 1,423 | 1 |  |
+| A Subway Pickpocket | 24,541 to 25,164 | 1,200 | 1,200 | 1 | Kombat Key, a deep orange stone |
+| A convicted mugger | 18,248 to 18,406 | 1,423 | 1,423 | 1 |  |
 | Officer Baker | 16,138 | 1,200 | 1,200 | 0 |  |
+| Officer Richards | 14,970 to 15,698 | 357 | 357 | 0 | powder |
 | Officer Swope | 15,479 | 1,159 | 1,159 | 0 |  |
 | Officer Brown | 15,258 | 1,200 | 1,200 | 1 |  |
-| Officer Jones | 15,236 | 271 | 271 | 0 | A large iron key |
-| Officer Richards | 14,970 | 357 | 357 | 0 |  |
+| Officer Jones | 14,367 to 15,236 | 271 | 271 | 0 | A large iron key |
 | Officer Mitten | 14,671 | 1,072 | 1,072 | 0 |  |
 | Officer Allen | 14,563 | 86 | 86 | 0 |  |

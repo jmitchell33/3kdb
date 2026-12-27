@@ -31,6 +31,8 @@
 #cat roomNounStopWords {somewhere anywhere everywhere nowhere apparent excessive echoing echoed };
 #cat roomNounStopWords {spotted flows flowing carrying carried created creating sticking };
 #cat roomNounStopWords {designed winding surviving survive attempt attempts imagine cannot however due };
+#NOP -- Looking at the sun can blind you, so it is never examined;
+#cat roomNounStopWords {sun sunlight };
 
 
 #NOP -- Expand the stop word string into a table so each lookup is a single index;
@@ -678,6 +680,12 @@
     };
     #local sraW {$sra[word]};
     #format sraTag {%-16s} {$sraW};
+    #NOP -- Blind, every word answers the same, so the search ends;
+    #if {"$sra[answer]" == "%*You are blind.%*"} {
+        .sraEcho {<faa>You are blind, search stopped.<088>};
+        sra stop;
+        #return;
+    };
     #if {"$sraW" == "zqnothing"} {
         #var sra[common] {$sra[answer]};
         #return;
@@ -730,6 +738,8 @@
                 };
             };
         };
+        #NOP -- An answer like "There are 3 couches, which would you like to look at?" means more things share the word.;
+        .sraWhich {$sraW};
         #NOP -- sentences that name something to do are leads;
         #local sraS {};
         #var sraSent {$sra[answer]};
@@ -751,11 +761,53 @@
     };
 };
 
+#NOP -- .sraWhich <word>: when the answer asks which one is meant, queue the word with 1, 2 and 3 after it, and with every;
+#NOP -- direction or word the answer puts in front of it (north door, red towel).;
+#alias .sraWhich {
+    #if {$sra[depth][%1] >= $sra[maxdepth]} {
+        #return;
+    };
+    #var sraAsk 0;
+    #format sraLowA {%l} {$sra[answer]};
+    #regex {$sraLowA} {{\bwhich\b.*\?|more specific}} {
+        #var sraAsk 1;
+    };
+    #if {!$sraAsk} {
+        #return;
+    };
+    #math sraD {$sra[depth][%1] + 1};
+    #var sraOne {%1};
+    #regex {%1} {^{[a-z -]+[^s]}s$} {
+        #var sraOne {&1};
+    };
+    #replace sraLowA {{[^a-z ]}} { };
+    #replace sraLowA {{ +}} {;};
+    #list sraParts create {$sraLowA};
+    #var sraPrev {};
+    #foreach {$sraParts[]} {sraP} {
+        #if {"$sraP" == "{north|south|east|west|northern|southern|eastern|western|left|right|first|second|third}"} {
+            .sraQueue {$sraP $sraOne} {%1} {$sraD};
+        };
+        #if {"$sraP" == "{$sraOne|%1}" && "$sraPrev" != "{|the|a|an|of|which|one|this|that|two|three|four|or|and|what|these|those|are|is|many|several}"} {
+            .sraQueue {$sraPrev $sraOne} {%1} {$sraD};
+        };
+        #var sraPrev {$sraP};
+    };
+    #loop {1} {3} {sraP} {
+        .sraQueue {$sraOne $sraP} {%1} {$sraD};
+    };
+    #unvar sraParts;
+    #unvar sraPrev;
+    #unvar sraOne;
+    #unvar sraAsk;
+};
+
 #NOP -- Keep the sentence in sraS as a lead of the word given. The same sentence is kept once, and one that only says;
 #NOP -- nothing was found is left out, unless it also hints at more (unless, until, perhaps and so on).;
 #alias .sraLead {
     #var sraKey {$sraS};
     #replace sraKey {{[^a-zA-Z0-9]}} {};
+    #format sraKey {%.200s%L} {$sraKey} {$sraKey};
     #if {"$sra[leadseen][k$sraKey]" != ""} {
         #return;
     };
@@ -805,6 +857,9 @@
         #foreach {$sra[hits][%*]} {sraW} {
             #var sraKey {$sra[said][$sraW]};
             #replace sraKey {{[^a-zA-Z0-9]}} {};
+            #NOP -- A long text, like a board or a registration desk, is too long for a variable name, so the name is its;
+            #NOP -- start and its length;
+            #format sraKey {%.200s%L} {$sraKey} {$sraKey};
             #var sraKeys[$sraW] {k$sraKey};
             #if {"$sraSame[k$sraKey]" == ""} {
                 #var sraSame[k$sraKey] {$sraW};

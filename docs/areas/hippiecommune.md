@@ -4,7 +4,7 @@
 
 - **Creator:** Xiola
 - **Align:** Good - 21 (birch the handy hippie, charlie the hippie kitty, chicken, honeycomb the teaching hippie, horse, huge cow, ...) Neutral - 5 (ferrah the sewing hippie, lizzie the pottery hippie, magenta the artistic hippie, roan the groovy hippie, sally the sewing hippie)
-- **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
+- **Rewards:** Quest - #1 Marbles Quest - #69 Scavenger Hunt
 - **Rooms:** 44
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, e, n, climb vine

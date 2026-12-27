@@ -4,7 +4,7 @@
 
 - **Creator:** Ryft
 - **Align:** Good - 1 (faerie caretaker (sparkling)) Neutral - 17 (beautiful rose, bright marigold, cheery poinsettia, chirping larkspur, cute ladyfinger, dignified carnation, ...)
-- **Rewards:** Quest - #62, Scavenger Hunt (A pair of foxgloves, A red bow tie) Coins - about 850 a clear (7/7 fleecing) Items - a wand, rod or staff from each faerie caretaker
+- **Rewards:** Quest - #1 Marbles (Rose) Quest - #62, Scavenger Hunt (A pair of foxgloves, A red bow tie) Coins - about 850 a clear (6/6 fleecing) Items - a wand, rod or staff from each faerie caretaker
 - **Rooms:** 38
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 3n, w, 2n

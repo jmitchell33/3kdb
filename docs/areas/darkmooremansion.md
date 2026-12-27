@@ -3,7 +3,7 @@
 **Chaos**, mob class 502 to 49k
 
 - **Creator:** Vraal
-- **Rewards:** Quest - #96 Evil God
+- **Rewards:** Quest - #104 Evil God
 - **Rooms:** 24
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 7e, n, mansion

@@ -14,6 +14,14 @@
 
 [All areas](../areas.md)
 
+## Counted kills
+
+One bot round gave 0 coins (with 6/6 fleecing) and 2 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Taliesin, Phantarch of the Realm | 12,436 | 0 | 0 | 0 | A Staff of Rowan, Oak Sapling |
+
 ## Mob info
 
 Not all of this was checked in game yet. In game: `adata mobinfo druidcopse`

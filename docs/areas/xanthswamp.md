@@ -5,7 +5,7 @@
 - **Creator:** Lipscom
 - **Align:** Good - 1 (ogre mage) Evil - 6 (large ogre, medium-sized ogre, monstrous ogre, small ogre, young adult ogre, young ogre) Neutral - 1 (huge ogre)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** About 14k coins for a full clear (with 7/7 fleecing), clubs and leather armour from the ogres, a large spoon from the Ogress, the Staff of the Ogre Mage from the ogre Mage
+- **Rewards:** Quest - #1 Marbles (Sepia) About 14k coins for a full clear (with 7/7 fleecing), clubs and leather armour from the ogres, a large spoon from the Ogress, the Staff of the Ogre Mage from the ogre Mage
 - **Rooms:** 38
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, w, s
 - **Getting back:** n, e, n, 3w, s, 2w, 2n, 3w, vortex

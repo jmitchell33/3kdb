@@ -60,6 +60,7 @@
 #NOP -- The pegasus rides are the 10 second flight between Heaven and the clouds above it.;
 #NOP -- disney_mansion and disney_gallery are the doors of the haunted mansion and the wall of its picture gallery.;
 #NOP -- The hell_out ride is the two portals from the 6th plane out to the Portal of Evil, and it kills Cerberus when he is in the way.;
+#NOP -- The jigokudani rides are the climb up the icy mountainside to the hot springs and the slide back down.;
 #NOP -- The styx rides are the raft over the River Styx in Hell. The bell calls it, and the ferryman wants the Death Shroud worn (common/areas/rastafan_hell.tin).;
 #NOP -- A ride with fumble sends its board command again when the game says that line, since boarding can fail.;
 #NOP -- deep_mountain_climb is the hidden way up in Deep Mountain. It searches until the illusionary ceiling shows, then climbs through it.;
@@ -93,6 +94,17 @@
         #delay {ride_arrived} {.ride_arrived} {0};
     } {
         #send {%0};
+    };
+};
+
+#NOP -- The carina rides are the Transporter Pod in the secret lab of Carina's Observatory. The button of the pod opens and shuts its door.;
+#NOP -- A shut door is opened first (.pod_door in modules/map/maphelper.tin). The technicians guard the way in, so they are killed.;
+#NOP -- carina_pod_back is the transponder from the souvenir stand. A flash comes after 10 seconds, but you only land in the pod after about 25.;
+#NOP -- mk_round is the minute between two rounds in the MK ][ Machine. Nothing is sent, the next round comes by itself.;
+#NOP -- The FIGHT! action in modules/map/maphelper.tin lands it and finds the room.;
+#alias {.mk_ready} {
+    #if {"$toggles[go_echo]" != "0"} {
+        #echo {<ffa>Waiting for the next round, it starts about a minute after a win.<088>};
     };
 };
 
@@ -293,6 +305,8 @@
 #NOP -- The room line comes before the arrive line there, so out glances to give a bot the room it moves on with.;
 #var ride_info {
     {rloft_mist}{{board}{enter mist}{arrive}{You find yourself }{room}{4315}{wait}{120}{appear}{Something shimmers into view.}{kill}{nightmare}{dead}{dealt the killing blow to Nightmare.}{after}{in}}
+    {jigokudani_climb}{{board}{climb}{arrive}{  You swing your leg over the ledge, pull yourself up, and arrive at}{room}{34260}{wait}{90}}
+    {jigokudani_slide}{{board}{d}{arrive}{You stumble to your feet and try to take in your new surroundings}{room}{1786}{wait}{90}}
     {glacier_climb}{{board}{climb glacier}{arrive}{You finally reach the top}{room}{37224}{wait}{60}}
     {glacier_slope}{{board}{slope}{arrive}{Exhilarated! You look back up the slope}{room}{23971}{wait}{60}}
     {hell_shaft}{{board}{d}{arrive}{You land on the hard stone ground with a}{room}{24048}{wait}{60}}
@@ -335,6 +349,10 @@
     {pod_startrek}{{board}{enter}{arrive}{You gaze about as the room solidifies about you}{room}{1563}{wait}{60}}
     {pod_dune}{{board}{enter}{arrive}{You smell the faint odor of the spice as}{room}{29157}{wait}{60}}
     {pod_starwars}{{board}{enter}{arrive}{You step slightly closer to the craft}{room}{29129}{wait}{60}}
+    {mk_round}{{quiet}{1}{board}{.mk_ready}{arrive}{}{room}{48712}{wait}{100}}
+    {carina_pod_in}{{board}{#send {enter pod}}{arrive}{You walk into the metallic Pod!}{room}{34558}{wait}{120}{appear}{The technician prevents you from entering the pod chamber.}{kill}{technician}{dead}{dealt the killing blow to Technician.}{after}{#send {enter pod}}}
+    {carina_pod_out}{{board}{#send {out}}{arrive}{You exit the pod chamber and sigh in relief.}{room}{34545}{wait}{30}}
+    {carina_pod_back}{{board}{#send {swipe thumb}}{arrive}{and you now realize what that pulling force was.}{room}{34558}{wait}{60}}
     {mos_flight}{{board}{#send {n}}{arrive}{You disembark the Transport and head}{room}{29130}{wait}{60}}
     {mos_flight_back}{{board}{#send {s}}{arrive}{You disembark the Transport and shake}{room}{29129}{wait}{60}}
     {rloft_coach}{{board}{say home}{arrive}{You warily step out onto the cold, damp ground.}{room}{20756}{wait}{150}}
@@ -408,8 +426,8 @@
     {erratio_out}{{board}{.tv_out enter gap}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {alizarian_slow}{{board}{recite teleuteiu}{arrive}{Suddenly everything goes black.}{room}{23544}{wait}{60}}
     {alizarian_rug}{{board}{search rug}{arrive}{Suddenly everything goes black.}{room}{1650}{wait}{60}}
-    {alizarian_slope}{{board}{search slope}{arrive}{Forest Outside the Tower}{room}{23543}{wait}{60}}
-    {alizarian_hill}{{board}{search slope}{arrive}{Bottom of the hill}{room}{30602}{wait}{60}}
+    {alizarian_slope}{{board}{search slope}{roomline}{Forest Outside the Tower}{room}{23543}{wait}{60}}
+    {alizarian_hill}{{board}{search slope}{roomline}{Bottom of the hill}{room}{30602}{wait}{60}}
     {truck}{{board}{.truck_enter}{arrive}{You enter the truck with one thing on your mind}{room}{25241}{wait}{600}}
     {truck_out}{{board}{.tv_out out}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {pgs}{{board}{.pgs_enter}{arrive}{You eat the hamburger and your environment changes!}{room}{22330}{wait}{600}}
@@ -457,6 +475,8 @@
     {plant_out}{{board}{.tv_out_quiet follow trail}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {geloe}{{board}{.roam_enter geloe}{roomline}{Inside the odd cottage}{room}{36328}{wait}{600}}
     {geloe_out}{{board}{.roam_out geloe}{arrive}{Back from Geloe's Cottage.}{room}{1535}{wait}{90}}
+    {dunebuggy}{{board}{.roam_enter dunebuggy}{roomline}{Inside a Dunebuggy}{room}{56145}{wait}{1500}}
+    {dunebuggy_out}{{board}{.roam_out dunebuggy}{arrive}{Back from the Dunebuggy.}{room}{14486}{wait}{90}}
     {tv_out}{{board}{.tv_out enter door}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {tv_out_vortex}{{board}{.tv_out enter vortex}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {tv_out_computer}{{board}{.tv_out enter computer}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
@@ -788,8 +808,11 @@
     } {
         .ride_brief_off;
     };
-    .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
-    .ride_echo {type <cfc>ridestop<088> to stop it and drop the rest of the walk.};
+    #NOP -- A ride with quiet says something of its own when it is boarded, like the wait between two rounds in the MK ][ Machine.;
+    #if {"$ride_info[%1][quiet]" == ""} {
+        .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
+        .ride_echo {type <cfc>ridestop<088> to stop it and drop the rest of the walk.};
+    };
     #if {"$ride_info[%1][docked]" != ""} {
         .ride_echo {waiting for it to come in.};
         #send {glance};
@@ -844,9 +867,15 @@
     #send !brief $brief_user;
 };
 
+#var ride_again_said {};
 #alias {.ride_board_again} {
     #if {"$ride[state]" == "wait"} {
-        .ride_echo {that did not work, trying again.};
+        #NOP -- Said once a ride, since aliens or other company can keep a board from working for a while.;
+        #if {"$ride_again_said" != "$ride[name]"} {
+            #var ride_again_said {$ride[name]};
+            .ride_echo {that did not work, trying again until it does.};
+            #delay {ride_again_said} {#var ride_again_said {}} {60};
+        };
         #NOP -- A board can be more than one command, like a search and then the climb, and send would join them into one.;
         #NOP -- The boarding mark keeps a board that is also a map exit from starting the ride over.;
         #var ride[boarding] {$ride[name]};
@@ -1044,7 +1073,7 @@
         };
     };
     #NOP -- A ride with no walk after it says so too, so anything waiting on it knows it landed.;
-    #if {"$ride[rest]" == ""} {
+    #if {"$ride[rest]" == "" && "$ride_info[$ride[name]][quiet]" == ""} {
         .ride_echo {arrived.};
     };
     #if {"$ride[rest]" != ""} {
@@ -1285,6 +1314,7 @@
     #var roam_now[state] {idle};
     #undelay {roam_tick};
     #undelay {roam_try};
+    #class {roam_chase} {kill};
     #class {erah_open_wait} {kill};
     .ride_giveup {stop};
 };

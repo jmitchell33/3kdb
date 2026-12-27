@@ -12,6 +12,14 @@
 
 [All areas](../areas.md)
 
+## Counted kills
+
+One bot round gave 0 coins (with 6/6 fleecing) and 4 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A crazed soldier | 14,293 to 14,532 | 0 | 0 | 1 | an M16 assault rifle, An MP Passcard |
+
 ## Mob info
 
 Not all of this was checked in game yet. In game: `adata mobinfo militarycamp`

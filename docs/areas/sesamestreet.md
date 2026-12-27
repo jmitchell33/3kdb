@@ -3,7 +3,8 @@
 **Chaos**, mob class 80 to 786
 
 - **Creator:** Xiola
-- **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
+- **Align:** Good - 1 (big bird)
+- **Rewards:** Quest - #1 Marbles Quest - #69 Scavenger Hunt
 - **Rooms:** 28
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2w, s, count 123
@@ -12,6 +13,14 @@
 - **More:** Difficulty among Chaos areas: very easy, among the best for the lowest levels. All monsters except the shopkeeper are under class 500, good for low levels. Known for toys such as the waterhose and postcards. Also seen there: Big Bird, Mr. Snuffleupagus.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 323 coins (with 6/6 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Big Bird | 385 | 323 | 323 | 0 |  |
 
 ## Mob info
 

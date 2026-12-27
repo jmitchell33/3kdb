@@ -4,7 +4,7 @@
 
 - **Creator:** Talismon
 - **Align:** Evil - 1 (orcish battallion commander) Neutral - 41 (deif, the under-paid dwarven miner, dim, knivur homeguard sentry, djuoif, the tired dwarven miner, dmioou, knivur homeguard sentry, dmuoh, knivur homeguard sentry, drunk dwarf, ...)
-- **Rewards:** Quest - #23 Orc Slayer
+- **Rewards:** Quest - #29 Orc Slayer
 - **Rooms:** 97
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 8n, 4e, 6n, 13w, 2n, path, enter. Note: Once you complete the quest, you may enter freely. Until then, you'll have to kill the guards.

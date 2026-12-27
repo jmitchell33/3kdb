@@ -1,0 +1,179 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {The Dragonbone Chair};
+#var check_room 0;
+
+#var bot_message_1 '----  THE DRAGONBONE CHAIR STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#var {bot[path]} {glance;w;e;e;w;n;s;s;n;d;d;balcony;landing;d;d;{search tapestry;enter};s;s;n;n;out;u;u;{open door;enter door};deeper;back;out;d;d;out1;n;n;writing;out;e;hall;sw;door;out;w;door;out;w;nw;enter;w;u;window;s;n;{clamber window};d;throne;leave;hall;outside;garden;{climb oak};d;in;u;d;in;courtyard;s;dining;kitchen;refectory;out;gatehouse;out;gate;commons;armoury;barracks;outside;stables;u;d;out;smithy;outside;refectory;d;d;{.db_sacks};u;u;kitchen;outside;{.db_gate 10};enter gate;d;u;door;out;u;door;out;d;gate;kitchen;refectory;d;d;d;{.db_cells 12};enter;further;further;cell3;out;cell2;out;cell1;out;back;back;door;u;u;{twist rim;enter};w;w;ne;n;enter;out;morgenes;in;{.db_map};enter;{.db_foundry 9};s;door;door;enter;w;w;s;s;n;w;s;w;n;n;s;e;e;s;w;w;w;w;n;e;e;s;s;e;w;s;s;s;n;out;leave;out;s;s;tower;u;u;u;u};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Inch} {target} {inch}}};
+#list botmobs add {{{long} {A boy} {target} {boy}}};
+#list botmobs add {{{long} {A monk} {target} {monk}}};
+#list botmobs add {{{long} {Barnabas the Sexton} {target} {barnabas}}};
+#list botmobs add {{{long} {Jeremias, the chandler's assistant} {target} {jeremias}}};
+#list botmobs add {{{long} {Jakob the chandler} {target} {jakob}}};
+#list botmobs add {{{long} {Skali of Kaldskryke} {target} {skali}}};
+#list botmobs add {{{long} {A Rimmersman soldier} {target} {soldier}}};
+#list botmobs add {{{long} {A soldier, wearing the grey livery of Josua} {target} {soldier}}};
+#list botmobs add {{{long} {Prince Gwythinn} {target} {gwythinn}}};
+#list botmobs add {{{long} {Fluiren of Nabban} {target} {fluiren}}};
+#list botmobs add {{{long} {Fengbald, the Earl of Falshire} {target} {fengbald}}};
+#list botmobs add {{{long} {Sangfugol the harper} {target} {sangfugol}}};
+#list botmobs add {{{long} {Rebah, a kitchen maid} {target} {rebah}}};
+#list botmobs add {{{long} {A Nabbanai Legionnaire} {target} {legionnaire}}};
+#list botmobs add {{{long} {Benigaris of Nabban} {target} {benigaris}}};
+#list botmobs add {{{long} {Towser the Jester} {target} {towser}}};
+#list botmobs add {{{long} {Lector Ranessin} {target} {ranessin}}};
+#list botmobs add {{{long} {Father Dinivan} {target} {dinivan}}};
+#list botmobs add {{{long} {Father Dreosan} {target} {dreosan}}};
+#list botmobs add {{{long} {Hepzibah} {target} {hepzibah}}};
+#list botmobs add {{{long} {Judith the cook} {target} {judith}}};
+#list botmobs add {{{long} {Deornoth, one of Josua's Knights} {target} {deornoth}}};
+#list botmobs add {{{long} {Shem Horsegroom} {target} {horsegroom}}};
+#list botmobs add {{{long} {Caleb the horse boy} {target} {caleb}}};
+#list botmobs add {{{long} {Ruben the Bear} {target} {ruben}}};
+#list botmobs add {{{long} {A kitten} {target} {kitten}}};
+#list botmobs add {{{long} {Josua Lackhand} {target} {lackhand}}};
+#list botmobs add {{{long} {Doctor Morgenes} {target} {morgenes}}};
+#list botmobs add {{{long} {A baby bird} {target} {bird}}};
+#list botmobs add {{{long} {Helfcene, the King's Chancellor} {target} {helfcene}}};
+#list botmobs add {{{long} {Princess Miriamele} {target} {miriamele}}};
+#list botmobs add {{{long} {Guthwulf of Utanyeat, the King's Hand} {target} {guthwulf}}};
+#list botmobs add {{{long} {King Elias} {target} {elias}}};
+#list botmobs add {{{long} {Duke Isgrimnur} {target} {isgrimnur}}};
+#list botmobs add {{{long} {Count Eolair of Nad Mullach} {target} {eolair}}};
+#list botmobs add {{{long} {Simon, a scullion} {target} {simon}}};
+#list botmobs add {{{long} {Rachel the dragon, Mistress of Chambermaids} {target} {rachel}}};
+#list botmobs add {{{long} {An Erkynguard} {target} {erkynguard}}};
+#list botmobs add {{{long} {A spider} {target} {spider}}};
+
+#NOP -- .db_map: a map of the tunnels falls out of the books in Morgenes' chamber, once for each reset.;
+#NOP -- It is the only way to the Foundry and is kept while the bot runs, so every lap can use it.;
+#alias {.db_map}
+{
+    #class {db_map} {kill};
+    #class {db_map} {open};
+    #action {^You keep A map of the tunnels.$}
+    {
+        #var db_map 1;
+    } {3};
+    #class {db_map} {close};
+    #send {examine books in room};
+    #send {get map};
+    #send {keep map};
+    glance;
+};
+
+#NOP -- .db_foundry <steps>: the map only works at the start of the tunnels and puts you by the waterfall next to the Foundry.;
+#NOP -- When the books held no map, the bot leaves out that many steps and just walks the tunnels.;
+#alias {.db_foundry}
+{
+    .pause;
+    #var db_skip {%1};
+    #var db_open 0;
+    #class {db_way} {kill};
+    #class {db_way} {open};
+    #action {^You follow the map through the tunnels and eventually reach a room near}
+    {
+        #var db_open 1;
+        #map goto {39496};
+    } {3};
+    #class {db_way} {close};
+    #NOP -- go is a 3kdb command too, so this one is sent past it.;
+    #send {go Foundry};
+    #delay {db_way} {.db_go_on} {1.5};
+};
+
+#NOP -- .db_sacks: the key to Hjeldin's tower lies among the sacks, once for each reset. It is kept while the bot runs.;
+#alias {.db_sacks}
+{
+    #class {db_key} {kill};
+    #class {db_key} {open};
+    #action {^You find a key amongst the sacks.}
+    {
+        #var db_key 1;
+        #send {keep key};
+    } {3};
+    #class {db_key} {close};
+    #send {search sacks};
+    glance;
+};
+
+#NOP -- .db_gate <steps>: Hjeldin's tower. When the gate stays locked the bot leaves out that many steps, the whole tower.;
+#alias {.db_gate}
+{
+    .pause;
+    #var db_skip {%1};
+    #var db_open 0;
+    #class {db_way} {kill};
+    #class {db_way} {open};
+    #action {^{With a turn of the key, the gate unlocks.|It's not locked.}$}
+    {
+        #var db_open 1;
+    } {3};
+    #class {db_way} {close};
+    #send {unlock gate};
+    #send {open gate};
+    #delay {db_way} {.db_go_on} {1.5};
+};
+
+#NOP -- .db_cells <steps>: the word opens the glowing wall to the cells. The game gives the same answer when it is open already,;
+#NOP -- and after a reset it can stay shut, so the look tells. When it stays shut the bot leaves out that many steps, all the cells.;
+#alias {.db_cells}
+{
+    .pause;
+    #var db_skip {%1};
+    #var db_open 0;
+    #class {db_way} {kill};
+    #class {db_way} {open};
+    #action {^{As you speak a word, the rectangle glares|Where there used to be a glowing rectangle}}
+    {
+        #var db_open 1;
+    } {3};
+    #class {db_way} {close};
+    #send {speak open};
+    #send {look};
+    #delay {db_way} {.db_go_on} {1.5};
+};
+
+#NOP -- The way opened or it did not, so carry on with the next step or with the one after the part left out.;
+#alias {.db_go_on}
+{
+    #class {db_way} {kill};
+    #if {"$db_open" != "1"}
+    {
+        #math bot[step] {$bot[step] + $db_skip};
+    };
+    ..;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key and the map it kept.;
+#alias {.db_release}
+{
+    #undelay {db_way};
+    #class {db_way} {kill};
+    #class {db_key} {kill};
+    #class {db_map} {kill};
+    #if {"$db_map" == "1"}
+    {
+        unkeep map;
+    };
+    #var db_map 0;
+    #if {"$db_key" == "1"}
+    {
+        unkeep key;
+    };
+    #var db_key 0;
+};
+#var db_key 0;
+#var db_map 0;
+#var bot_release {.db_release};
+
+#class {bot} {close}
+#read common/bot/generic.tin;
