@@ -15,13 +15,13 @@
 
 ## Counted kills
 
-One bot round gave 720 coins (with 7/7 fleecing) and 11 items.
+One bot round gave 720 coins (with 7/7 fleecing) and 12 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Ferdinand the Minister Cow | 68,824 to 72,838 | 360 | 360 | 1 | Priestly Robes, Cowskin Cap, Cowskin Jerkin |
-| Jerome the Holy Cow (!) | 60,470 to 62,468 | 240 | 240 | 2 | Priestly Robes, Cowskin Boots, Cowskin Bow Tie |
-| Granville the Priestly Cow | 51,823 to 54,153 | 0 | 0 | 3 | Priestly Robes, Cowskin Ring, Cowskin Boots |
-| Horatio the Doctor Cow | 48,755 to 49,563 | 0 | 0 | 2 | A cold stethoscope, White Overcoat, Cowskin Gloves, Cowskin Pants |
-| Poppy the Praying Cow | 32,824 to 32,900 | 0 | 0 | 2 | Cowskin Pants, Cowskin Cap |
-| Biscuit the Altar Calf | 9,108 to 13,065 | 120 | 120 | 0 | Cowskin Cap, Cowskin Trenchcoat |
+| Ferdinand the Minister Cow | 68,782 to 72,838 | 360 | 360 | 1 | Priestly Robes, Cowskin Cap, Cowskin Jerkin, Cowskin Gloves, Cowskin Bow Tie |
+| Jerome the Holy Cow (!) | 60,470 to 64,863 | 240 | 240 | 2 | Priestly Robes, Cowskin Boots, Cowskin Bow Tie |
+| Granville the Priestly Cow | 51,823 to 58,154 | 0 | 0 | 3 | Priestly Robes, Cowskin Ring, Cowskin Boots, Cowskin Shield |
+| Horatio the Doctor Cow | 44,946 to 49,563 | 0 | 0 | 2 | A cold stethoscope, White Overcoat, Cowskin Pants, Cowskin Gloves, Cowskin Ring |
+| Poppy the Praying Cow | 29,924 to 32,900 | 0 | 0 | 2 | Cowskin Pants, Cowskin Cap, Cowskin Boots |
+| Biscuit the Altar Calf | 9,076 to 13,065 | 120 | 120 | 2 | A cow doll (suspiciously Stelari-shaped), Cowskin Cap, Cowskin Trenchcoat, Cowskin Boots, Cowskin Gloves |

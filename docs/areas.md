@@ -70,7 +70,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Cloud City](areas/cloudcity.md) | 34 to 277k | Good - 2 (eminent dr. fred, eminent dr. frud) Evil - 2 (jealousy, large bully) Neutral - 1 (beautiful young woman) |  | cloudcity |
 | [Club Chaos](areas/clubchaos.md) | 460 to 43k | Neutral Good Evil |  | clubchaos |
 | [CowVille Moofia](areas/cowvillemoofia.md) | 17k to 74k | Evil |  |  |
-| [CowVille](areas/cowville.md) | 7k to 425k | Neutral Good Evil |  | cowville, cowville-arena |
+| [CowVille](areas/cowville.md) | 7k to 425k | Neutral Good Evil |  | cowville, cowville-arena, isleofcows |
 | [Crydee](areas/crydee.md) | 78 to 14k | Good - 12 (city guard, cook, elven merchant, girl, mage (meditating), mage (practicing), ...) Evil - 2 (dungeon guard, very strong guard) Neutral - 3 (boy, large rat, servant (working)) |  | crydee |
 | [Da Freezer!](areas/dafreezer.md) | 23k to 39k | Evil - 1 (ice cube commando) Neutral - 2 (ice cube leader, popsicle) |  | freezer |
 | [Darkmoore Mansion](areas/darkmooremansion.md) | 502 to 49k |  |  |  |
@@ -155,7 +155,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Mortal Kombat](areas/mortalkombat.md) | 352 to 512k | Good - 12 (brandon lee, bruce lee, danny inosato, empress of the outworld, enormous black man, female peasant, ...) Evil - 7 (ninja warrior, ogre magi, oriental dragon, oriental vampire, riot cop, yakuza guard, ...) Neutral - 5 (ancient, bolo yeung, centaurian, master caine, sho kosugi) |  | mortalkombat |
 | [Mouse House](areas/mousehouse.md) | 92 to 418 | Evil - 9 (barn swallow, brown toad, cute chipmunk, green snake, large grey spider, large, black mouse, ...) |  | mousehouse |
 | [Mouse Trails Cottage](areas/mousetrailscottage.md) | 11k to 28k | Good - 4 (blue jay, ferret, little old woman, praying mantis) Evil - 7 (beetle, black widow, cockroach, garden snake, hissing rat, slug, ...) |  | mousetrailscottage |
-| [MP3 CD](areas/mp3cd.md) | 90k to 903k |  |  |  |
+| [MP3 CD](areas/mp3cd.md) | 384 to 897k | Evil - 1 (devil) Neutral - 17 (deck of cards, dracula (gettin' on down), dracula jr. (jivin'), ferret, floyd the pict, hare, ...) |  | mp3cd |
 | [Mud Puddle](areas/mudpuddle.md) |  |  |  |  |
 | [Murky Swamps](areas/murkyswamps.md) | 27k to 116k |  |  |  |
 | [Mutations](areas/mutations.md) |  |  |  |  |
@@ -163,8 +163,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Myth Area](areas/mytharea.md) | 8k to 126k | Mostly good, evil - 7 (centaur guard, chimaera, gorgon, hades, harpy, huge griffin, medusa) Neutral - 6 (the Duchess of Hyperborea, the Lord's wife, the four Seasons) |  | mytharea |
 | [NetHack](areas/nethack.md) | 37 to 78k |  |  |  |
 | [New Legoland](areas/newlegoland.md) | 126 to 12k | Neutral - 1 (small orange lego bird) |  |  |
-| [Night of Colour 2.0](areas/nightofcolour20.md) | 32M to 155M |  |  | colors, colors-all, colors-high, colors-safe |
-| [Night of Colour](areas/nightofcolour.md) | 14k to 88k |  |  |  |
+| [Night of Colour 2.0](areas/nightofcolour20.md) | 32M to 155M | Good - 8 (darting glimmer, paragon, peace, radiance, rapid, resilient, ...) Evil - 6 (bulwark, dismal, gloom, hostile, impediment, shadow) |  | colors, colors-all, colors-high, colors-safe |
+| [Night of Colour](areas/nightofcolour.md) | 14k to 88k | Good - 8 (light, paragon, peace, radiance, rapid, resilient, ...) Evil - 8 (bulwark, dismal, furtive, gloom, grey, hostile, ...) |  | nightofcolour |
 | [Northern CowVille](areas/northerncowville.md) | 3k to 1.6M | Good - 5 (biscuit the altar calf, ferdinand the minister cow, granville the priestly cow, jerome the holy cow (!), poppy the praying cow) Neutral - 1 (horatio the doctor cow) |  |  |
 | [OJ Cow](areas/ojcow.md) | 7k to 73k |  |  |  |
 | [Old London](areas/oldlondon.md) | 290 to 29k | Good - 8 (chief constable adolphus williamson, inspector fred aberline, p.c. charlie baker, p.c. james harvey, p.c. shaun o'flaherty, p.c. william jones, ...) Evil - 5 (aaron kosminski, francis tumblety, frederick deeming, joseph barnett, prince albert victor) |  | oldlondon |
@@ -195,7 +195,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Shady Oaks Asylum](areas/shadyoaksasylum.md) | 92 to 786 |  |  |  |
 | [Silicon Caverns](areas/siliconcaverns.md) | 11k to 73k |  |  |  |
 | [Simpsons 2.0](areas/simpsons20.md) | 39k to 1.7B | Good - 56 (barney gumble (drunk), bart is playing 3k, bart is reading some comics, bart is sitting on the curb (bored), bea simmons, campy film director, ...) Evil - 19 (actor troy mcclure, bart is writing something clever on the blackboard, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, dolph the bully (wicked nasty), ...) Neutral - 9 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), large attack hound, pack of cute puppies, ...) |  | simpsons-plant, simpsons-plant-short, simpsons2 |
-| [Sin City](areas/sincity.md) | 149 to 18k | Evil - 6 (envy, gluttony, greed, lust, pride, sloth) |  |  |
+| [Sin City](areas/sincity.md) | 149 to 18k | Evil - 8 (envy, gluttony, greed, lust, pride, sloth, ...) |  | sincity |
 | [Smileyland](areas/smileyland.md) | 615 to 22k | Primarily good, evil - 3 ( d:), :1, p)) |  | smileyland |
 | [Smurfland](areas/smurfland.md) | 3k to 40M | Smurfs - Good Castle - Evil | yes | smurfs, smurfcastle |
 | [Spaceport](areas/spaceport.md) | 175 to 16k |  |  |  |
@@ -220,7 +220,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [The Outhouse](areas/outhouse.md) | 1k to 7k | Good - 2 (al bundy, brown turd) |  |  |
 | [The Para-Elemental Plane of Soy](areas/paraelementalplaneofsoy.md) | 446 to 57k | Evil |  | soyplane |
 | [The Princess Bride](areas/princessbride.md) | 19k to 714k | Ranges from Good - unknown |  | princessbride |
-| [The Sausage Dimensions](areas/sausagedimensions.md) | 116 to 16k | Neutral - 6 (>(  sergeant sausage  )<, huge lump of sausage meat, meat man, p.j. kludgenstone, the frankfurter tycoon, small lump of sausage meat, tiny lump of sausage meat) |  |  |
+| [The Sausage Dimensions](areas/sausagedimensions.md) | 116 to 16k | Neutral - 7 (sergeant sausage, carcass (huge) (frozen), huge lump of sausage meat, meat man, p.j. kludgenstone, the frankfurter tycoon, small lump of sausage meat, ...) |  | sausagedimensions |
 | [The Secret of Nimh](areas/secretofnimh.md) | 8k to 213k | Good - 15 (auntie shrew, brown hare, brutus the rat guardian, cynthia brisby, field mouse, jeremy the crow, ...) Evil - 2 (jenner the rat chancellor, sullivan the rat councillor) |  | secretofnimh |
 | [The Simpsons](areas/simpsons.md) | 175 to 470k | Good - 54 (barney gumble (drunk), bart is reading some comics, bea simmons, campy film director, carl (lazy), carl (undead and lazy), ...) Evil - 20 (actor troy mcclure, bart simpson, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #14b), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, ...) Neutral - 7 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), pack of cute puppies, police chief wiggum, ...) |  | simpsons |
 | [The Soda Jerk](areas/sodajerk.md) |  |  |  |  |
@@ -518,7 +518,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Temple of Alythra](areas/templeofalythra.md) | 19k to 40k | Evil - 2 (apprentice cultist, junior cultist) |  | templeofalythra |
 | [Temple of Drackonus](areas/templeofdrackonus.md) | 156 to 99k | Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 2 (death guardian, sinner) Neutral - 21 (bartender, black stallion, black stone gargoyle, blood general, blood shark, bouncer, ...) |  | templeofdrackonus |
 | [Temple of Light](areas/templeoflight.md) | 255 to 7k |  |  |  |
-| [Temple of Qiao Hou](areas/templeofqiaohou.md) | 16k to 20k | Neutral - 1 (toad spirit) |  |  |
+| [Temple of Qiao Hou](areas/templeofqiaohou.md) | 16k to 20k | Neutral - 2 (monkey spirit, toad spirit) |  |  |
 | [Temple of Rauthgar](areas/templeofrauthgar.md) | 71k to 83k | Neutral - 1 |  |  |
 | [Temple of the Zombie God](areas/templeofthezombiegod.md) | 33 to 53k | Good - 1 (wyk - the hobbled old necromancer) Evil - 6 (huge zombie, large zombie, strong zombie, thin zombie, weak zombie, zombie (glowing)) |  | templeofthezombiegod |
 | [The Abyss](areas/abyss.md) | 24k to 95.7M |  |  | abyss |

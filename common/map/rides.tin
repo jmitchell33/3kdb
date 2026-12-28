@@ -64,6 +64,10 @@
 #NOP -- The jigokudani rides are the climb up the icy mountainside to the hot springs and the slide back down.;
 #NOP -- The styx rides are the raft over the River Styx in Hell. The bell calls it, and the ferryman wants the Death Shroud worn (common/areas/rastafan_hell.tin).;
 #NOP -- A ride with fumble sends its board command again when the game says that line, since boarding can fail.;
+#NOP -- The colour_balloon rides are the silver balloon between the tower in Chaos and Night of Colour. It is boarded if it is there, and whistled for if not (modules/map/maphelper.tin).;
+#NOP -- The colour2_balloon rides are the same trip to Night of Colour 2.0, from the tower behind the loose brick.;
+#NOP -- The cow_boat rides are the HMS Pasture between the CowVille wharf and the Isle of Cows. The bell calls it, and boarding is tried again until it is in.;
+#NOP -- The cow_rocket rides are the rocket between CowVille and the Moo-n, with one map room inside it for each end. The in and back rides board it, and the button on the post calls it from the other end. The up and down rides are the launch.;
 #NOP -- The bungee rides are the jump on a vine from Hacketoff's Bridge. Flapping your arms only works after the vine has pulled you out of the river, so it is sent again until then.;
 #NOP -- deep_mountain_climb is the hidden way up in Deep Mountain. It searches until the illusionary ceiling shows, then climbs through it.;
 #NOP -- A ride with gone gives up at once when the game sends that line, for a craft that is not there.;
@@ -505,6 +509,16 @@
     {deep_mountain_climb}{{board}{search;climb wall}{arrive}{You climb up through the ceiling}{room}{37445}{fumble}{Whom do you wish to climb}{wait}{120}}
     {alpha_pod}{{board}{operate controls}{arrive}{Luckily you safely land here}{room}{823}{fumble}{{Nervously you fumble as you try to operate the controls!|You can't operate the controls with an alien present!}}{wait}{240}{find}{1}}
     {unicorn_swim}{{board}{swim}{arrive}{{washed up on a shore|and unusual place}}{room}{43474}{wait}{30}{find}{1}{again}{1}}
+    {colour_balloon}{{board}{board balloon}{arrive}{You step out of the basket, into forest.}{room}{16359}{fumble}{There is no reason to 'board' here}{wait}{180}}
+    {colour_balloon_back}{{board}{board balloon}{arrive}{You step out of the basket, into chaos.}{room}{16307}{fumble}{There is no reason to 'board' here}{wait}{180}}
+    {colour2_balloon}{{board}{board balloon}{arrive}{You step out of the basket, into forest.}{room}{16530}{fumble}{There is no reason to 'board' here}{wait}{180}}
+    {colour2_balloon_back}{{board}{board balloon}{arrive}{You step out of the basket, into chaos.}{room}{16527}{fumble}{There is no reason to 'board' here}{wait}{180}}
+    {cow_boat}{{board}{#send {ring bell};#send {board}}{arrive}{The boat pulls up at the Isle of Cows.}{room}{43750}{out}{exit}{fumble}{There is no reason to 'board' here.}{aboard}{-D-_Painted a gleaming green, the HMS Pasture}{inside}{30762}{wait}{240}}
+    {cow_boat_back}{{board}{#send {ring bell};#send {board}}{arrive}{The boat pulls up at the Cowville Wharf.}{room}{30761}{out}{exit}{fumble}{There is no reason to 'board' here.}{aboard}{-D-_Painted a gleaming green, the HMS Pasture}{inside}{30762}{wait}{240}}
+    {cow_rocket_in}{{board}{enter}{dock}{small rocket}{docked}{A rocket touches down!}{call}{push button}{arrive}{-D-_The inside of the rocket is quite small}{room}{53016}{wait}{120}}
+    {cow_rocket_up}{{board}{launch}{arrive}{The rocket bounces lightly as it touches down on the moo-n.}{room}{53018}{out}{exit}{wait}{60}}
+    {cow_rocket_back}{{board}{enter}{dock}{small rocket}{docked}{A rocket touches down!}{call}{push button}{arrive}{-D-_The inside of the rocket is quite small}{room}{22671}{wait}{120}}
+    {cow_rocket_down}{{board}{launch}{arrive}{The rocket touches down heavily on the landing pad.}{room}{53015}{out}{exit}{wait}{60}}
     {bungee_down}{{board}{say interested}{arrive}{Hacketoff picks you up and throws you off the bridge}{room}{19948}{gone}{Hacketoff says: Sorry, you have tried to fly recently{.*}}{wait}{40}}
     {bungee_up}{{board}{flap arms}{arrive}{Your feet hit the bottom of the bridge}{room}{19945}{fumble}{Whom do you wish to flap}{wait}{120}}
     {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}{busy}{1}}
@@ -958,7 +972,7 @@
     #if {"$ride[state]" != "wait" || "$ride[boarded]" != "0"} {
         #return;
     };
-    .ride_echo {stepping out and back in to call it.};
+    .ride_echo {calling it.};
     #list ride_call_steps create {$ride_info[$ride[name]][call]};
     #foreach {$ride_call_steps[%*]} {ride_call_one} {
         #send {$ride_call_one};

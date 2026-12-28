@@ -1,6 +1,6 @@
 #class {bot} {open}
 
-#var {area} {Night of Colour};
+#var {area} {Night of Colour 2.0};
 #var check_room 1;
 
 #var bot_message_1 '---- NIGHT OF COLORS STEPPER     ----';
@@ -40,21 +40,48 @@ n;n;n;n;se;s;s;s;s;s;s;s;ne;n;n;n;n;n;se;s;n;se;s;s;s;s;s;se;sw;ne;nw;ne;n;n;n;s
 
 
     
+#NOP -- .check_room: a Shadow hides and no room line shows it, so each room with nothing else in it is checked for one.;
+#NOP -- Check what? is the game's answer when none hides here. The bot walks on as soon as it comes, and the line is hidden.;
+#NOP -- If no answer comes, the bot walks on after 3 seconds.;
+#var noc_check 0;
 #alias {.check_room} {
+    #var noc_check 1;
     considerx shadow;
-	#var foundshadow 0;
-    #act {^Monster class: Really Big (18).$} {
-        #undelay bot_kick;
+    #delay {noc_walk_on} {#if {"$bot[active]" == "1"} {.noc_walk_on}} {3};
+};
+#alias {.noc_walk_on} {
+    #undelay {noc_walk_on};
+    #NOP -- A Furtive can jump out of its web during the check. The client counts as fighting for a moment after its death, so this waits for that.;
+    #if {$incombat} {
+        #delay {noc_walk_on} {#if {"$bot[active]" == "1"} {.noc_walk_on}} {1};
+        #return;
+    };
+    #var noc_check 0;
+    #NOP -- The idle check can look during this short wait and take the bot for stuck, so its kick is called off.;
+    #undelay {bot_kick};
+    #if {"$bot[active]" == "1" && !$bot[paused] && !$bot[foundmob]} {
+        #var bot[walk] 1;
+        .botStep;
+    };
+};
+#action {^Check what?$} {
+    #if {$noc_check} {
+        #line gag;
+        .noc_walk_on;
+    };
+} {1};
+#action {^Monster class: %*$} {
+    #if {$noc_check} {
+        #var noc_check 0;
+        #undelay {noc_walk_on};
+        #undelay {bot_kick};
         #var bot[walk] 0;
         #var bot[foundmob] 1;
         #var mob[target] shadow;
         #var mob[foundtimes] 1;
-        kill $mob[target];
-        #unaction {^Monster class: Really Big (18).$}
+        kill shadow;
     };
-	#delay {.4} {#if {!$foundshadow && !$bot[foundmob]} {#var bot[walk] 1;.botStep;};}
-}
-
+} {1};
 #act {^-i-{White web}} {
 	#if {"%1" == "White web" && $corpses[total] > 10} {
         #var bot[foundobject] 1;#var object_action {shake web}

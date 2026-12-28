@@ -80,8 +80,13 @@
 };
 
 #NOP -- bcy delay <seconds>: how long nextarea waits before the next bot, 3 or more. Saved at once;
+#NOP -- bcy delay default puts it back to the default;
 #alias {.cycle_delay_set} {
-	#regex {%1} {^\d+$} {
+	#if {"%1" == "default"} {
+		.cycle_delay_set {$cycle_delay_default};
+		#return;
+	};
+	#regex {%1} {{^\d+$}} {
 		#format cd_new {%d} {%1};
 		#if {$cd_new < $cycle_delay_min} {
 			#echo {<fbb> -+- <088> <fdc>The lowest is $cycle_delay_min seconds, the last kill's corpse actions and the bot report need that. <fbb> -+- <088>};
@@ -91,7 +96,7 @@
 			#echo {<bfa> +++ <088> <efe>The next bot in the cycle starts $cd_new seconds after the last one ends. <bfa> +++ <088>};
 		};
 	} {
-		#echo {<fbb> -+- <088> <fdc>Usage: bcy delay <seconds>, $cycle_delay_min or more. Default $cycle_delay_default. <fbb> -+- <088>};
+		#echo {<fbb> -+- <088> <fdc>Usage: bcy delay <seconds>, $cycle_delay_min or more, or bcy delay default to go back to $cycle_delay_default. <fbb> -+- <088>};
 	};
 };
 
@@ -154,6 +159,7 @@
 	};
 	#elseif {"%1" == "delay"} {
 		.cycle_delay_set {%2};
+		#echo {<228> +-----------------------------------------+}<088>;
 	};
 	#else {
 		#if {&{botcycle[]} == 0} {
@@ -164,6 +170,7 @@
 		#format cd_show {%-40s} {Next bot after: @cycleDelay{} seconds};
 		#echo {<228> |<ddd> $cd_show<228>|<088>};
 		#echo {<228> |<ddd>  bcy delay <seconds> to change it (3+)  <228>|<088>};
+		#echo {<228> |<ddd>  bcy delay default to go back to $cycle_delay_default      <228>|<088>};
 		#echo {<228> +-----------------------------------------+}<088>;
 	};
 };

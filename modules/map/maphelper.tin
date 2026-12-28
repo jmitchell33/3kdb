@@ -85,7 +85,7 @@
 };
 
 #NOP -- Areas where the game changes the room names, so a name that differs from the map means nothing there.;
-#var go_names_change {Catacombs;Catacombs 2;Ant Hole;Club Chaos;Struggling Realities;Taslen};
+#var go_names_change {Catacombs;Catacombs 2;Ant Hole;Club Chaos;Struggling Realities;Taslen;Night of Colour;Night of Colour 2.0;The Sausage Dimensions;CowVille};
 
 #NOP -- .go_place_check: sets go_lost to 1 when the map is surely not in the room you are in. The game sends the name and exits;
 #NOP -- of each room to every player (MIP, modules/mip/room.tin).;
@@ -2349,7 +2349,37 @@
 } {2};
 
 #NOP Night of Colour;
-#action {^The balloon softly touches down, basket bumps lightly.} {exit}
+#NOP -- The same line comes when the balloon lands with you in it and when it comes in for you, so only someone in the basket gets out.;
+#NOP -- On a balloon ride (common/map/rides.tin) that is waiting for it, this boards it.;
+#action {^The balloon softly touches down, basket bumps lightly.} {
+    #if {"$room_short" == "%*A balloon of silver%*"} {
+        exit;
+    };
+    #elseif {"$ride[state]" == "wait" && "$ride[name]" == "colour%*balloon%*"} {
+        #undelay {balloon_call};
+        #var ride[boarded] 1;
+        #NOP -- The map has an exit with the same words, and the boarding mark keeps it from starting another ride.;
+        #var ride[boarding] {$ride[name]};
+        board balloon;
+        #var ride[boarding] {};
+    };
+};
+#NOP -- The balloon is at the other end, so a balloon ride whistles for it. It takes some seconds to come.;
+#NOP -- A whistle is lost while the balloon is still flying, so it whistles again every 20 seconds until it is there.;
+#action {^Board what?$} {
+    #if {"$ride[state]" == "wait" && "$ride[name]" == "colour%*balloon%*"} {
+        #line gag;
+        #var ride[boarded] 0;
+        .ride_echo {the balloon is away, whistling for it.};
+        .balloon_call;
+    };
+};
+#alias {.balloon_call} {
+    #if {"$ride[state]" == "wait" && "$ride[name]" == "colour%*balloon%*" && "$ride[boarded]" == "0"} {
+        #send {whistle};
+        #delay {balloon_call} {.balloon_call} {20};
+    };
+};
 #action {^You step out of the basket, into forest.} {
 	#map get {roomarea} {area};
 	#if {"$area" == "Night of Colour"} {
@@ -3159,6 +3189,10 @@
     };
     .rideEndLine {%1};
     .rideRoomLine {%1};
+    #NOP -- The MP3 CD plays its scenes in a shuffled order, see common/areas/mp3cd.tin;
+    #if {"$_mrl_area" == "MP3 CD"} {
+        .cd_room {%1};
+    };
     #if {"%1" == "{L|l}ego Chaos%*"} {
         .lego_step {%1};
     };

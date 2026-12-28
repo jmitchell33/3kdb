@@ -776,7 +776,7 @@ This is the bot cycler:
 - `bcy+ <bot>` adds a bot to the list, such as `bcy+ smurfs`.
 - `bcy- <bot>` removes one.
 - `bcy` shows the next 30 bots, how many are left in the cycle and how long the next bot waits after one ends. `bcy all` lists every one.
-- `bcy delay <seconds>` sets that wait, 8 seconds by default and 3 at the lowest. It is saved.
+- `bcy delay <seconds>` sets that wait, 8 seconds by default and 3 at the lowest. It is saved. `bcy delay default` puts it back to 8.
 - `botclear` clears it.
 - `nextarea` starts the next area.
 
@@ -2045,6 +2045,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `.gswap`: reload 3kdb's scripts for another guild without swapping in the game, and switch to that guild's saved strategies, mob kill actions and corpse actions. gswap runs it for you after a swap. Usage: `.gswap <guild>`
 - `gswap`: swap guild in game (needs the gswap perk), then load its scripts once the game confirms and save it for next login. Strategies, mob kill actions and corpse actions are kept per guild. Reflexes, ktrig, panic and repeat are saved for the old guild before the swap and the new guild's set is sent after it. Usage: `gswap <guild>`
 - `prys_exit`: exit prysmyia room.
+- `cdsing`: MP3 CD: sing the song of the scene you are in, which takes you to the next one.
 - `dcup`: Hockey Hall of Fame: duplicate Mike Bolt, kill the copy and keep the cup, the original lives.
 - `beepon`: turn on terminal beep on events (toggle beep).
 - `beepoff`: turn off terminal beep on events (toggle beep).
@@ -2201,7 +2202,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `..`: tells the bot to walk if it stopped and you don't know why.
 - `.skip`: leave the mob in this room alone and walk on, the bot fights the next mob it finds.
 - `3kdb`: share current bot status on party line.
-- `bcy`: the next 30 bots in the cycler, how many are left, and the wait before the next bot. Usage: `bcy`, `bcy all` (every bot), `bcy delay <seconds>` (3 or more, default 8)
+- `bcy`: the next 30 bots in the cycler, how many are left, and the wait before the next bot. Usage: `bcy`, `bcy all` (every bot), `bcy delay <seconds>` (3 or more), `bcy delay default` (back to 8)
 - `bcy+`: add bot to cycler list. Usage: `bcy+ <botalias> - Ex: bcy+ smurfs`
 - `bcy-`: remove bot from cycler list. Usage: `bcy+ <botalias> - Ex: bcy- smurfs`
 - `botclear`: clears bot cycler.

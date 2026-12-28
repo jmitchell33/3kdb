@@ -3,7 +3,7 @@
 **Fantasy**, mob class 16k to 20k
 
 - **Creator:** Thyros
-- **Align:** Neutral - 1 (toad spirit)
+- **Align:** Neutral - 2 (monkey spirit, toad spirit)
 - **Rooms:** 134
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, 5nw, n, 2ne, enter, 5se, 5ne, 2nw, d, 2se, 4sw, enter

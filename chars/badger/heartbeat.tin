@@ -1678,6 +1678,7 @@
     };
     #var bbox[state] box;
     #var bbox[passes] 0;
+    #var bbox[single] 0;
     #var bbox[left] -1;
     #var bbox[stuck] 0;
     keep all worn;
@@ -1783,6 +1784,31 @@
     .gid_sync .bbox_check;
 };
 
+#NOP -- .bbox_single: gets each thing on the floor and puts it in the box before the next one, for when you carry too much for get all.;
+#alias {.bbox_single}
+{
+    #var bbox[single] $bbox[now];
+    #math bbox[passes] {$bbox[passes] + 1};
+    .bbox_echo {too heavy to pick up all at once, putting $bbox[now] things in the box one by one.};
+    #foreach {$room[items][%*]} {bbox_item}
+    {
+        #var bbox_n 1;
+        #regex {$bbox_item} {7B{[0-9]+}} {#var bbox_n &1};
+        #NOP -- The plain name, with no marker in front, stack number, brackets, dot or article.;
+        #var bbox_name {};
+        #regex {$bbox_item} {{^(?:-i-)?(?:An? |The )?([A-Za-z' -]+?) *(?:[.(\x7B].*)?$}} {#var bbox_name {&2}};
+        #if {"$bbox_name" != "" && "$bbox_name" != "mages box"}
+        {
+            #loop 1 $bbox_n bbox_i
+            {
+                #send {get $bbox_name};
+                #send {put $bbox_name in mages box};
+            };
+        };
+    };
+    .gid_sync .bbox_check;
+};
+
 #NOP -- Count what is still on the floor, leaving out the box itself. Nothing left means done. Two passes in;
 #NOP -- a row that leave as much as before means it won't go (too heavy to carry, or the box won't take it);
 #alias {.bbox_check}
@@ -1810,8 +1836,14 @@
         .bbox_tidy {};
         #return;
     };
-    #NOP -- The first get picked up nothing at all since everything was too heavy, so more tries are no use.;
+    #NOP -- The get picked up nothing at all since it was too heavy. One thing at a time can still go, see .bbox_single.;
     #if {$bbox[passes] == 1 && $bid[full] && $bid[got] == 0}
+    {
+        .bbox_single;
+        #return;
+    };
+    #NOP -- One at a time moved nothing either, so more tries are no use.;
+    #if {$bbox[passes] == 2 && $bbox[single] > 0 && $bbox[now] >= $bbox[single]}
     {
         .bbox_abort {you carry too much to pick anything up, $bbox[now] things are still on the floor here};
         #return;

@@ -1,0 +1,84 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Night of Colour};
+#var check_room 1;
+
+#var bot_message_1 '----  NIGHT OF COLOUR 1.0 STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- This is the original Night of Colour. The colors bots are for Night of Colour 2.0, which has the same map and much bigger monsters.;
+#NOP -- Starts and ends where the balloon lands, and walks every room of the light and the dark forest.;
+#NOP -- On the north shore phase takes it to the light island, where Light is, and back.;
+#NOP -- The people of the Silver/Blue quest are left alone. Grey slithers out of reach of every attack unless Bronze sent you after him.;
+#var {bot[path]} {n;n;se;n;n;enter;d;d;u;u;u;se;s;sw;s;se;n;n;se;s;s;se;n;e;nw;e;e;ne;w;w;w;nw;e;nw;n;se;se;e;e;e;nw;w;w;nw;e;e;e;se;d;d;u;u;e;s;se;s;se;sw;enter;s;n;exit;ne;nw;ne;nw;e;ne;w;w;ne;w;n;sw;w;ne;n;sw;n;sw;w;ne;ne;enter;out;nw;s;sw;sw;w;ne;ne;n;n;nw;s;w;se;s;nw;w;se;s;sw;w;nw;ne;s;ne;s;sw;sw;sw;nw;nw;e;rock;backward;sw;se;s;s;sw;s;nw;ne;n;n;sw;s;sw;s;s;s;nw;n;nw;e;ne;w;w;w;nw;nw;enter;exit;e;se;e;nw;nw;ne;s;se;se;e;ne;n;sw;w;nw;n;se;e;ne;w;w;nw;ne;phase;n;e;w;w;e;n;s;s;phase;s;e;se;s;e;ne;nw;e;nw;e;nw;n;ne;climb;u;u;d;d;d;sw;s;se;s;s;s;se;s};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Bulwark} {target} {bulwark}}};
+#list botmobs add {{{long} {Dismal} {target} {dismal}}};
+#list botmobs add {{{long} {Furtive} {target} {furtive}}};
+#list botmobs add {{{long} {Glimmer} {target} {glimmer}}};
+#list botmobs add {{{long} {Gloom} {target} {gloom}}};
+#list botmobs add {{{long} {Hostile} {target} {hostile}}};
+#list botmobs add {{{long} {Impediment} {target} {impediment}}};
+#list botmobs add {{{long} {Light} {target} {light}}};
+#list botmobs add {{{long} {Mud} {target} {mud}}};
+#list botmobs add {{{long} {Paragon} {target} {paragon}}};
+#list botmobs add {{{long} {Peace} {target} {peace}}};
+#list botmobs add {{{long} {Radiance} {target} {radiance}}};
+#list botmobs add {{{long} {Rapid} {target} {rapid}}};
+#list botmobs add {{{long} {Resilient} {target} {resilient}}};
+#list botmobs add {{{long} {Shadow} {target} {shadow}}};
+#list botmobs add {{{long} {Snare} {target} {snare}}};
+#list botmobs add {{{long} {Swoop} {target} {swoop}}};
+#list botmobs add {{{long} {Timorous} {target} {timorous}}};
+#list botmobs add {{{long} {Swishing movement, circling} {target} {gloom}}};
+#list botmobs add {{{long} {A dark shape, fading in and out of the shadows} {target} {hostile}}};
+
+#NOP -- .check_room: a Shadow hides and no room line shows it, so each room with nothing else in it is checked for one.;
+#NOP -- Check what? is the game's answer when none hides here. The bot walks on as soon as it comes, and the line is hidden.;
+#NOP -- If no answer comes, the bot walks on after 3 seconds.;
+#var noc_check 0;
+#alias {.check_room} {
+    #var noc_check 1;
+    considerx shadow;
+    #delay {noc_walk_on} {#if {"$bot[active]" == "1"} {.noc_walk_on}} {3};
+};
+#alias {.noc_walk_on} {
+    #undelay {noc_walk_on};
+    #NOP -- A Furtive can jump out of its web during the check. The client counts as fighting for a moment after its death, so this waits for that.;
+    #if {$incombat} {
+        #delay {noc_walk_on} {#if {"$bot[active]" == "1"} {.noc_walk_on}} {1};
+        #return;
+    };
+    #var noc_check 0;
+    #NOP -- The idle check can look during this short wait and take the bot for stuck, so its kick is called off.;
+    #undelay {bot_kick};
+    #if {"$bot[active]" == "1" && !$bot[paused] && !$bot[foundmob]} {
+        #var bot[walk] 1;
+        .botStep;
+    };
+};
+#action {^Check what?$} {
+    #if {$noc_check} {
+        #line gag;
+        .noc_walk_on;
+    };
+} {1};
+#action {^Monster class: %*$} {
+    #if {$noc_check} {
+        #var noc_check 0;
+        #undelay {noc_walk_on};
+        #undelay {bot_kick};
+        #var bot[walk] 0;
+        #var bot[foundmob] 1;
+        #var mob[target] shadow;
+        #var mob[foundtimes] 1;
+        kill shadow;
+    };
+} {1};
+
+#class {bot} {close}
+#read common/bot/generic.tin;
