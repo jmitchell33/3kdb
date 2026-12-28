@@ -2,7 +2,7 @@
 
 General things about 3Kingdoms that help any character. Some of it is old and was not checked again in game yet.
 
-One area at a time is in [Areas](areas.md) and in the game with `adata`. Items are in `idata`.
+One area at a time is in [Areas](areas.md) and in the game with `adata`. Items are in [Items](items.md) and in the game with `idata`.
 
 ## Realm of Chaos layout
 

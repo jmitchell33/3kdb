@@ -6,6 +6,17 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 4s, touch card
 - **Getting back:** nw, ne, n, nw, sit bench, 4n, 3w, vortex
-- **More:** Difficulty among Chaos areas: medium. Small playing card area in eastern Chaos for new players. Nothing above 4k. A lot to look at.
+- **More:** Difficulty among Chaos areas: medium. Small playing card area in eastern Chaos for new players. Nothing above 4k. A lot to look at. The Looking-Glass on the south side leads to Looking-Glass Land, touch mirror takes you there.
+- **Bot mobs:** The Queen of Hearts, A Gardener, the numbered cards of hearts
+- **Bots:** `queenofheartsgarden`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 193 coins (with 6/6 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| The Queen of Hearts | 1,779 | 193 | 193 | 0 |  |
+| A Gardener | 156 | 0 | 0 | 0 | Gardening Shovel |

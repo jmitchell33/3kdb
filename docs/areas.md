@@ -5,7 +5,7 @@ there and back, rewards and notes. The same data is in the game with `adata` (se
 Area details come from the realm pages of wemudtogether.com/areas. Bot mobs and
 bots come from 3kdb's own bots.
 
-Each area has its own page in [areas/](areas/). General facts and tips are in [facts.md](facts.md).
+Each area has its own page in [areas/](areas/). The items from each area are in [items.md](items.md). General facts and tips are in [facts.md](facts.md).
 
 ## Realms
 

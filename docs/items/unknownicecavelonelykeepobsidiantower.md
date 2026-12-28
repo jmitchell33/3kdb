@@ -1,0 +1,57 @@
+# Items: Unknown (Ice Cave, Lonely Keep, Obsidian Tower)
+
+Items from [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](../areas/unknownicecavelonelykeepobsidiantower.md) in Fantasy. In the game: `idata unknown (ice cave, lonely keep, obsidian tower)`
+
+| Item | Kind | WC or AC | From |
+|---|---|---|---|
+| cow platemail | Heavy body | AC 180 | Undead Cow |
+| Shortsword of quickness (ensharpened) | Sword | WC 48 | A knight |
+| sturdy platemail | Heavy body | AC 55 | A knight |
+| Sword of Light (enchanted) | Sword | WC 50 | A Knight |
+| Talisman of Honor | Amulet | AC 30 | A knight |
+
+## Details
+
+### cow platemail
+
+- **Resists:** edged 45, blunt 45, fire 45, acid 45
+- **Mob:** Undead Cow
+- **Mob class:** 380k
+- **Spawns:** two resets
+- **About:** Very good physical protection. Can break. Changes how you look. The owner is hard.
+
+### Shortsword of quickness (ensharpened)
+
+- **Damage:** edged 48
+- **Mob:** A knight
+- **Mob class:** 400k+
+- **Spawns:** this or the Sword of Light. every reset
+- **Stats:** 1 extra attack every round
+- **About:** One of the finest weapons. Also called ssq. Good weapon class. The knight is very tough and sometimes loads with a Sword of Light instead. Other monsters may hold one too.
+
+### sturdy platemail
+
+- **Resists:** edged 30, blunt 25
+- **Mob:** A knight
+- **Mob class:** 400k+
+- **Spawns:** every reset
+- **About:** Unbreakable. Fairly good vs physical damage, no protection vs non-physical. Difficult fight.
+
+### Sword of Light (enchanted)
+
+- **Damage:** edged 50
+- **Mob:** A Knight
+- **Mob class:** 400k+
+- **Spawns:** sometimes in place of the Shortsword of Quickness. random reset
+- **Stats:** 1 extra attack every round
+- **About:** One of the finest weapons. High quality weapon that has secrets to work out. The knight is very difficult and so is the area.
+
+### Talisman of Honor
+
+- **Resists:** ice 10, mind 10, energy 10
+- **Mob:** A knight
+- **Mob class:** 400k+
+- **Spawns:** random
+- **About:** Worn in combat it shifts your alignment deep into good. While worn, hold talisman gives several nice heals, which reset every time the talisman grows warm. Protects only vs mind, energy and ice. Very tough owner.
+
+[All items](../items.md)

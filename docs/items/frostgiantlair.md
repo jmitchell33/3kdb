@@ -1,0 +1,36 @@
+# Items: Frost Giant Lair
+
+Items from [Frost Giant Lair](../areas/frostgiantlair.md) in Fantasy. In the game: `idata frost giant lair`
+
+| Item | Kind | WC or AC | From |
+|---|---|---|---|
+| A bloody blackjack | Weapon | WC 3 | Frost Giant |
+| A heavy, oak club |  |  | Frost Giant |
+| Ice club | Mace |  | Frost Giant Chief |
+| A light, silver jo (enchanted) |  |  | Frost Giant |
+| A long club | Weapon | WC 3 | Frost Giant |
+| A short, steel blackjack (enchanted) |  |  | Frost Giant |
+
+## Details
+
+### A bloody blackjack
+
+- **Before identify:** club
+- **WC in game:** 3 (blunt)
+- **Weight:** light
+- **Examine:** An icky old blackjack. This weapon is in perfect condition. This weapon's classifications: 3 (blunt) This weapon deals blunt damage. It looks light.
+
+### Ice club
+
+- **Mob:** Frost Giant Chief
+- **Mob class:** 9k
+- **About:** A club carried by the chief.
+
+### A long club
+
+- **Before identify:** club
+- **WC in game:** 3 (blunt)
+- **Weight:** light
+- **Examine:** An icky old club. This weapon is in perfect condition. This weapon's classifications: 3 (blunt) This weapon deals blunt damage. It looks light.
+
+[All items](../items.md)

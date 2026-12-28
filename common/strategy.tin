@@ -124,7 +124,7 @@
 #NOP -- When that happens, polymorph other is cast on your target, so the rest turn on it.;
 #NOP -- It is cast again after 10 rounds while others still attack.;
 #NOP -- With only one mob left attacking you nothing is cast and the fight goes on normally.;
-#NOP -- pmo[on] is set for a minute after each cast, so corpsetrig counts a kill made by another mob.;
+#NOP -- pmo[on] is set at a cast and stays on until a minute after the fighting, so corpsetrig counts a kill made by another mob.;
 #NOP -- pmo_need: when set (a regex of mob name starts), polymorph is cast only while a mob in the room matches it.;
 #NOP -- So a character can keep it for the rooms where it helps most.;
 #var pmo {{enemy}{}{round}{0}{on}{0}};
@@ -185,6 +185,10 @@
     #if {!$incombat || "$enemy[name]" == "" || "$enemy[name]" == "0"} {
         #var pmo_seen {};
         #return;
+    };
+    #NOP -- The turned mobs can take a few minutes to kill the target, so the minute starts again every round;
+    #if {"$pmo[on]" == "1"} {
+        #delay {pmo_on} {#var pmo[on] 0} {60};
     };
     #NOP -- The round count starting over is a new fight, the next mob with the same name can be cast at again;
     #if {"$enemy[name]" == "$pmo[enemy]" && $mip[round] < $pmo[round]} {
@@ -247,6 +251,15 @@
         #format pmo_mt {%l} {$mob[target]};
         #if {"$pmo_mt" != "" && "$pmo_en" == "%*$pmo_mt%*"} {
             #var pmo_kw {$mob[target]};
+        };
+    };
+    #NOP -- A bot can list a word that isn't in the name at all (card for The 5 of Hearts), so its mob list is checked next;
+    #if {"$pmo_kw" == "" && "$bot[active]" == "1"} {
+        #foreach {$botmobs[%*]} {pmo_m} {
+            #format pmo_ml {%l} {$pmo_m[long]};
+            #if {"$pmo_kw" == "" && ("$pmo_ml" == "$pmo_en" || "$pmo_ml" == "the $pmo_en" || "the $pmo_ml" == "$pmo_en")} {
+                #var pmo_kw {$pmo_m[target]};
+            };
         };
     };
     #if {"$pmo_kw" == ""} {

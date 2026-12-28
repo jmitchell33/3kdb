@@ -1,0 +1,16 @@
+# Items: Gnome House
+
+Items from [Gnome House](../areas/gnomehouse.md) in Fantasy. In the game: `idata gnome house`
+
+| Item | Kind | WC or AC | From |
+|---|---|---|---|
+| A twisted green wand |  |  | Bill |
+
+## Details
+
+### A twisted green wand
+
+- **Weight:** light
+- **Examine:** A green length of wood, twisted and bent with age. Most of its surface has been polished, with the exception of the thin end of the wand, which is blackened and scorched. To use this wand you must hold it. It looks light.
+
+[All items](../items.md)
