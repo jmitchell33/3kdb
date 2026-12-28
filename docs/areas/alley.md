@@ -9,7 +9,7 @@
 - **Rooms:** 9
 - **Getting there:** portal, 12e, 2n, 4w, 2n, e. Once inside the area, 3e, force grate, d to explore more of the area.
 - **Getting back:** w, 2s, 4e, 2s, 12w, portal
-- **Note:** Force the grate at the end of the alley (force grate) to get into the sewer. The alligator hides in the pool to the west and only comes out when you search the water's edge (search edge). The Butcher of the Sewers is in the north and attacks on sight, he drops the Hunting Knife. The gate in the south and the collapsed tunnel in the east do not open
+- **Note:** Dark, bring a light. Force the grate at the end of the alley (force grate) to get into the sewer. The alligator hides in the pool to the west and only comes out when you search the water's edge (search edge). The Butcher of the Sewers is in the north and attacks on sight, he drops the Hunting Knife. The gate in the south and the collapsed tunnel in the east do not open
 - **Bot mobs:** A giant albino alligator, The Butcher of the Sewers
 - **Bots:** `alley`
 - **More:** Filthy Wayhaven Alley: Low level area. A dark alley inside the city of Wayhaven that has to be searched to find what makes people disappear.

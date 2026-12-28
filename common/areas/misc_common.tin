@@ -96,17 +96,111 @@
 #alias {makering-green} {bow;plant green seed;plant green seed;plant hammer;chop tree;whittle ring;get ring};
 
 #NOP -- Prysmyia Exit;
-#alias prys_exit {
-    #class exit_prys kill;
-    #class exit_prys open;
-    #action {There is no reason to 'light,%*' here.} {%%1} {1};
-    #action {Prysmyia forces you back from that path.} {look;#delay 2 $exitStr} {1};
-    #action {The colors turn to darkness and resist you.} {look;#delay 2 $exitStr} {1};
-    #action {The colors shimmer slightly.} {look;#delay 2 $exitStr} {1};
-    #action {You pass through the shimmering colors.} {#class exit_prys kill} {1};
-    light;
-    #class exit_prys close;
+#NOP -- The exits of the Radiance room change all the time. Prysmyia pushes you back from light, and the other exit, like rindal or garnet, leads out.;
+#NOP -- prys_exit looks at the exits of the moment and sends the other one before it changes. It sends light only when that is the only exit.;
+#NOP -- It works by itself, and the prys_out ride (common/map/rides.tin) runs it when a walk starts in there.;
+#alias {prys_exit} {
+    #class {exit_prys} {kill};
+    #undelay {prys_look};
+    #undelay {prys_try};
+    .prys_here;
+    #if {!$prys_in} {
+        #echo {<faa>prys_exit only works in Prysmyia's room, behind the Crystal Gateway in the Ant Hole.<088>};
+        #delay {prys_not_there} {
+            #if {"$ride[state]" == "wait" && "$ride[name]" == "prys_out"} {
+                #undelay {ride_timeout};
+                .ride_giveup {gone};
+            };
+        } {0.3};
+        #return;
+    };
+    #var prys_ride 0;
+    #if {"$ride[state]" == "wait" && "$ride[name]" == "prys_out"} {
+        #var prys_ride 1;
+    };
+    #var prys_tries 0;
+    #class {exit_prys} {open};
+    #action {^Prysmyia forces you back from that path.} {.prys_again} {1};
+    #action {^The colors turn to darkness and resist you.} {.prys_again} {1};
+    #action {^The colors shimmer slightly.} {.prys_again} {1};
+    #action {^There is no reason to '%w' here.} {.prys_again} {1};
+    #class {exit_prys} {close};
+    #echo {<fca>Trying to get out of Prysmyia's room. The exits keep changing, so this can take a little while.<088>};
+    .prys_look;
 };
+
+#NOP -- .prys_here: sets prys_in to 0 when you are in another room than Radiance.;
+#NOP -- The room name is empty for a moment after the room pushes you back, and that still counts as being inside.;
+#alias {.prys_here} {
+    #var prys_in 1;
+    #regex {$room[name]} {^{.+}$} {
+        #var prys_in 0;
+    };
+    #regex {$room[name]} {^Radiance} {
+        #var prys_in 1;
+    };
+};
+
+#NOP -- .prys_again: the exits changed or the way out was shut, so the try that was waiting is dropped and the room is looked at again.;
+#alias {.prys_again} {
+    #undelay {prys_try};
+    #delay {prys_look} {.prys_look} {1};
+};
+
+#NOP -- .prys_look: looks for the exits of the moment. It ends when you are out, when the ride was stopped, or after 240 looks, about 4 minutes.;
+#alias {.prys_look} {
+    #math prys_tries {$prys_tries + 1};
+    .prys_here;
+    #if {$prys_ride} {
+        #if {"$ride[state]" != "wait"} {
+            #var prys_in 0;
+        };
+    };
+    #if {!$prys_in} {
+        #class {exit_prys} {kill};
+        #return;
+    };
+    #if {$prys_tries > 240} {
+        #class {exit_prys} {kill};
+        #echo {<faa>The way out never opened. Type prys_exit to try again.<088>};
+        #return;
+    };
+    #send {look};
+    #delay {prys_try} {.prys_try} {0.4};
+};
+
+#NOP -- .prys_try: sends the exit that is not light, or light when it is alone, and looks again a little later if nothing came of it.;
+#alias {.prys_try} {
+    #NOP -- A walk moves the map past the exit right after it starts the ride, and you are still inside until the way out opens.;
+    #map goto {28879};
+    #var prys_go {};
+    #var prys_text {$exitStr};
+    #replace {prys_text} {,} {;};
+    #list prys_exits create {$prys_text};
+    #foreach {$prys_exits[%*]} {prys_x} {
+        #if {"$prys_x" != "" && ("$prys_go" == "" || "$prys_go" == "light")} {
+            #var prys_go {$prys_x};
+        };
+    };
+    #if {"$prys_go" != ""} {
+        #send {$prys_go};
+    };
+    #delay {prys_look} {.prys_look} {3};
+};
+
+#NOP -- The gateway leads back to the cavern in the Ant Hole, and the map follows. A walk that waited for it goes on from there.;
+#action {^You pass through the shimmering colors.} {
+    #class {exit_prys} {kill};
+    #undelay {prys_look};
+    #undelay {prys_try};
+    #if {"$ride[state]" == "wait" && "$ride[name]" == "prys_out"} {
+        .ride_arrived;
+    };
+    #else {
+        #map goto {12050};
+        #echo {<fca>You are out of Prysmyia's room.<088>};
+    };
+} {1};
 
 
 #NOP -- Xenolocles;

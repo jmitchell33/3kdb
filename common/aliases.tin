@@ -59,7 +59,10 @@
     };
 };
 
-#NOP -- .bag_run <bags>: bags your loot after a kill, five bags at a time, from the last bag down to the first.;
+#NOP -- .bag_run <bags>: bags your loot after a kill, from the last bag down to the first, and stops as soon as nothing is left to bag.;
+#NOP -- It tries one bag first. Only when something was too heavy for that bag (bagrun[left]) the other bags get a turn, five at a time.;
+#NOP -- A character whose put all in deep pocket just went out sets bagrun[pocket] 1. Then not even one bag is tried when the pocket took it all.;
+#NOP -- A bag number you don't have (no bags on you after a boot) halves the number, so a wrong bagcount costs a few commands and not one per bag.;
 #NOP -- Every item that can't go in a bag answers one line per bag. A few kills at once with many bags made over 1600 lines;
 #NOP -- in one burst, and tt++ 2.02 crashes when more than about 50 KB of text comes in as one piece.;
 #NOP -- So the next group only goes out once the answers to the last one are in (get bagrunmark marks their end).;
@@ -68,24 +71,80 @@
 #var bagrun[again] 0;
 #var bagrun[next] 0;
 #var bagrun[max] 0;
+#var bagrun[left] 0;
+#var bagrun[pocket] 0;
+#var bagrun[probe] 0;
+#var bagrun[missing] 0;
 
 #alias {.bag_run} {
     #format bagrun[max] {%d} {%1};
     #if {"$bagrun[on]" == "1"} {
         #var bagrun[again] 1;
+        #var bagrun[pocket] 0;
         #return;
     };
     #var bagrun[on] 1;
+    #var bagrun[missing] 0;
     #var bagrun[again] 0;
     #var bagrun[next] $bagrun[max];
+    #var bagrun[left] 0;
+    #var bagrun[probe] 1;
     #class {bag_run} {kill};
     #class {bag_run} {open};
     #action {^There is no bagrunmark here.$} {
         #line gag;
-        .bag_run_next;
+        .bag_run_answer;
     } {1};
+    #NOP -- A character file with its own action on the too heavy line has to set bagrun[left] 1 there, since only one action runs per line.;
+    #action {{^(.+) is too heavy for (.+)\.$}} {
+        #var bagrun[left] 1;
+    } {8};
+    #action {{^That doesn't fit in the (.+)!$}} {
+        #var bagrun[left] 1;
+    } {8};
+    #action {{^There are no (.+)s here!$}} {
+        #var bagrun[left] 1;
+    } {8};
+    #action {{^There are no bag ([0-9]+)s here!$}} {
+        #var bagrun[left] 1;
+        #if {"$bagrun[probe]" == "1"} {
+            #math bagrun[next] {%%2 / 2};
+            #var bagrun[missing] 1;
+        };
+    } {3};
     #class {bag_run} {close};
+    #NOP -- The pocket went first, so its answers alone show whether anything is left for the bags.;
+    #if {"$bagrun[pocket]" == "1"} {
+        #var bagrun[pocket] 0;
+        get bagrunmark;
+        #delay {bag_run_wait} {.bag_run_next} {3};
+        #return;
+    };
     .bag_run_next;
+};
+
+#NOP -- .bag_run_answer: all answers of the last group are in. Nothing was too heavy, so nothing is left to bag and the run ends here.;
+#NOP -- Another kill meanwhile starts it over with one bag.;
+#alias {.bag_run_answer} {
+    #if {"$bagrun[left]" == "1"} {
+        #if {"$bagrun[missing]" == "1"} {
+            #var bagrun[missing] 0;
+        } {
+            #if {$bagrun[next] < $bagrun[max]} {
+                #var bagrun[probe] 0;
+            };
+        };
+        .bag_run_next;
+        #return;
+    };
+    #if {"$bagrun[again]" == "1"} {
+        #var bagrun[again] 0;
+        #var bagrun[next] $bagrun[max];
+        #var bagrun[probe] 1;
+        .bag_run_next;
+        #return;
+    };
+    .bag_run_stop;
 };
 
 #NOP -- The delay sends the next group anyway when no answer to the marker came in 3 seconds.;
@@ -101,16 +160,23 @@
         };
         #var bagrun[again] 0;
         #var bagrun[next] $bagrun[max];
+        #var bagrun[probe] 1;
     };
     .bag_gag;
-    #math bagrun[to] {$bagrun[next] - 4};
+    #var bagrun[left] 0;
+    #if {"$bagrun[probe]" == "1"} {
+        #var bagrun[to] $bagrun[next];
+    } {
+        #math bagrun[to] {$bagrun[next] - 4};
+    };
     #if {$bagrun[to] < @bag_first{}} {
         #var bagrun[to] @bag_first{};
     };
-    #loop $bagrun[next] $bagrun[to] bagrun_i {
+    #var bagrun[from] $bagrun[next];
+    #math bagrun[next] {$bagrun[to] - 1};
+    #loop $bagrun[from] $bagrun[to] bagrun_i {
         .bag_put $bagrun_i;
     };
-    #math bagrun[next] {$bagrun[to] - 1};
     get bagrunmark;
     #delay {bag_run_wait} {.bag_run_next} {3};
 };

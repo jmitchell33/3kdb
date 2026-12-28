@@ -2044,7 +2044,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `gag-clear`: disable every gag group in the list.
 - `.gswap`: reload 3kdb's scripts for another guild without swapping in the game, and switch to that guild's saved strategies, mob kill actions and corpse actions. gswap runs it for you after a swap. Usage: `.gswap <guild>`
 - `gswap`: swap guild in game (needs the gswap perk), then load its scripts once the game confirms and save it for next login. Strategies, mob kill actions and corpse actions are kept per guild. Reflexes, ktrig, panic and repeat are saved for the old guild before the swap and the new guild's set is sent after it. Usage: `gswap <guild>`
-- `prys_exit`: exit prysmyia room.
+- `prys_exit`: gets you out of Prysmyia's room in the Ant Hole. `go` from in there uses it by itself.
 - `cdsing`: MP3 CD: sing the song of the scene you are in, which takes you to the next one.
 - `dcup`: Hockey Hall of Fame: duplicate Mike Bolt, kill the copy and keep the cup, the original lives.
 - `beepon`: turn on terminal beep on events (toggle beep).

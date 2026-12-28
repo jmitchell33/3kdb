@@ -202,7 +202,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Spooky Pines](areas/spookypines.md) | 8k to 17k | Evil - 4 (golf cart (possessed), golf pro (undead), pair of flying golf shoes (animated), stinky caddy (rotting)) |  | spookypines |
 | [Starbuck's Coffee](areas/starbuckscoffee.md) | 827 to 7k |  |  |  |
 | [Stonemaze Pass](areas/stonemazepass.md) | 7M to 10M | Neutral, evil - 1 (quartz specter) |  | stonemaze |
-| [Stranger's Treehouse](areas/strangerstreehouse.md) | 153 to 2k |  |  |  |
+| [Stranger's Treehouse](areas/strangerstreehouse.md) | 153 to 2k | Good - 1 (nobu, stranger's pet bird) Evil - 2 (lucifer, stranger's pet dog, oliver, stranger's pet cat) |  |  |
 | [Struggling Realities](areas/strugglingrealities.md) | 326 to 339 | Neutral - 6 (feathery gobler (mutator), feathery hobler (mutator), oily bobbler (mutator), red topler (mutator), small flashing nibbler (mutator), small squeeler (mutator)) |  | strugglingrealities |
 | [Summerset Warrens 2.0](areas/summersetwarrens20.md) | 12M to 42M | Neutral - 14 (centany, chestnut, cow, duckling, elven mercenary, hainthinnang, ...) |  | summerset2 |
 | [Summerset Warrens](areas/summersetwarrens.md) | 4k to 62k | Neutral - 10 (centany, chestnut, cow, duckling, hainthinnang, hlessinen, ...) |  | summerset |
@@ -681,7 +681,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mortimer's Church](areas/mortimerschurch.md) | 12k to 17k | Evil - 1 (lizard man (mutated)) |  | mortimer |
 | [Mos Eisley Cantina](areas/moseisleycantina.md) | 73 to 4k | Neutral - 9 (brown robed jawa, hammerhead ithorian, human, max rebo, rodian, shiny new stormtrooper, ...) |  | moseisleycantina |
 | [Murdock Chicken Plant](areas/murdockchickenplant.md) | 373 to 50k |  |  | chicken |
-| [NASTAR](areas/nastar.md) | 266 to 61k | 18 : Evil 11 : Neutral 30 : Good |  |  |
+| [NASTAR](areas/nastar.md) | 266 to 61k | 18 : Evil 11 : Neutral 30 : Good |  | nastar |
 | [New York City](areas/newyorkcity.md) |  | Evil - 2 (baglady, truck driver) Neutral - 10 (busy pedestrian, giant mack truck, grubby white guy with big muscles, police officer, skinny white guy in a black trench coat, statue of prometheus, ...) |  |  |
 | [NYPD](areas/nypd.md) | 14k to 37k | 10 - Good |  | nypd |
 | [O'Hare International Airport](areas/ohareinternationalairport.md) | 16k to 50k |  |  |  |

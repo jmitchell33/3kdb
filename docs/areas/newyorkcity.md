@@ -26,7 +26,7 @@ One bot round gave 2,706 coins (with 6/6 fleecing) and 2 items.
 | Truck driver | 997 to 1,661 | 165 | 660 | 0 |  |
 | A UN Diplomat | 399 | 0 | 0 | 0 |  |
 | A Yellow City Taxi Cab | 177 to 184 | 0 | 0 | 0 |  |
-| A yellow Checker Taxi Cab | 177 | 718 | 718 | 0 |  |
+| A yellow Checker Taxi Cab | 176 to 177 | 359 | 718 | 0 |  |
 | A young punk | 92 | 0 | 0 | 0 |  |
 | A busy pedestrian | 92 | 22 | 22 | 0 |  |
 | A Baglady | 92 | ? | ? | 0 | A shopping bag from Macy's, A knife |

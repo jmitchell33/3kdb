@@ -9,7 +9,7 @@
 - **Rooms:** 2893
 - **Getting there:** portal, 12n, leave, 11n, 9e, 7n, 5e, 2n, e, d
 - **Getting back:** u, w, 2s, 16w, 4s, 3w, portal
-- **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675.
+- **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675. The Crystal Gateway (speedrun crystal_gateway) leads to Prysmyia, and prys_exit or go gets you out again.
 - **Bot mobs:** Garnet, Quartz, Sapphire, Jade, Ruby, Spinel, Aquamarine, Amber, Emerald, Amethyst, Kyanite, Diamond, Spider beast, Arachnid soldier, Arachnid warrior, Arachnid beast, Spider creature, Mandible brute, Man-spider, Guardian ant, Warrior ant, Ant guard, Ant warrior, Man-ant, Primal Centipede of, Centipede, Mantid, Spawn of Scythius, Scorpanite, Scythius, Primordial Scorpion, Toxylia, Hellswarm, Hellwasp, Swarm
 - **Bots:** `crystals1`, `crystals4`, `crystals-all`, `ants`, `pedes`, `big_pedes`, `swarms`
 - **More:** Ant Caves: A cave in the northeastern part of Fantasy, do not mistake Tiamat's cave for it. Huge area, no teleport anywhere, many twists, so map it. If you start to fall down a hole, climb quickly to get out. Plenty of decent equipment to use or sell. The first 3 levels suit prepared mid to high levels, bigger monsters live deep down. Also seen there: ants.

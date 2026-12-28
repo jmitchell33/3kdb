@@ -2464,6 +2464,56 @@
 #action {^The view becomes obscured as you climb into the clouds.$} {#map goto {22751}} {2};
 #NOP NASTAR;
 #action {^The guard says: Funny, jerko, I don't remember telling you$} {.map_block guard} {2};
+#action {^The guard says: Hey Jack!! Where do you think you're going?} {.map_block guard} {2};
+#action {^The guard says:  Like I said chump...you ain't goin' anywhere.$} {.map_block guard} {2};
+#action {^The guard says no, and you decide to listen.$} {.map_block guard} {2};
+#NOP -- The nastar_jump ride (common/map/rides.tin) is the jump from the helicopter. Without a parachute the jump kills you.;
+#NOP -- So the ride puts the parachute on first, and jumps only once the game says it is on.;
+#alias {.nastar_jump} {
+    #var nastar_chute 0;
+    #send {wear parachute};
+};
+#NOP -- .nastar_chute: used in the room with the box of parachutes. Takes one only when you have none, then walks out.;
+#NOP -- nastar_has_chute is 1 afterwards when a parachute is on, and 0 when the box was empty.;
+#alias {.nastar_chute} {
+    #var nastar_chute 1;
+    #var nastar_has_chute 0;
+    #send {wear parachute};
+};
+#alias {.nastar_chute_on} {
+    #var nastar_has_chute 1;
+    #if {"$nastar_chute" == "{1|2}"} {
+        #var nastar_chute 0;
+        out;
+    };
+    #elseif {@ride_waiting{} && "$ride[name]" == "nastar_jump"} {
+        #send {jump from helicopter};
+    };
+};
+#action {^You don the parachute and feel like you could jump$} {.nastar_chute_on} {2};
+#action {^You already wear the parachute!$} {.nastar_chute_on} {2};
+#NOP -- This is the answer when you wear one parachute and carry another. Other scripts read the same line for a while, so they go first.;
+#action {^Worn armour: {\*|}A parachute (worn).$} {.nastar_chute_on} {6};
+#NOP -- No $ at the end of this one, since the River Styx ride has an action with the same words that it removes again.;
+#action {^There is no reason to 'wear' here.} {
+    #if {"$nastar_chute" == "1"} {
+        #var nastar_chute 2;
+        #send {retrieve parachute from box};
+        #send {wear parachute};
+    };
+    #elseif {"$nastar_chute" == "2"} {
+        #var nastar_chute 0;
+        #echo {<faa>The box has no parachute left, so there is no flight to the island this time.<088>};
+        out;
+    };
+    #elseif {@ride_waiting{} && "$ride[name]" == "nastar_jump"} {
+        #echo {<faa>You have no parachute, so there is no jump. There are some in the NASTAR game room on the second floor:<088>};
+        #echo {<cfc>move bb5<088> at the chessboard, then <cfc>retrieve parachute from box<088>.};
+        .ride_gone;
+    };
+} {2};
+#NOP -- A jump made by hand lands in the middle of the village too. It comes after the ride's own action (3) for the same line.;
+#action {^You land in a village...$} {#map goto 42364} {4};
 
 #NOP Ancient Dolmen;
 #action {^One of the bandits stops you from going through the tunnel.$} {.map_block bandit} {2};
