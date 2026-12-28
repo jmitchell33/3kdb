@@ -60,6 +60,6 @@ Items from [Everlynd Park Maze](../areas/everlyndparkmaze.md) in Fantasy. In the
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** wand
 - **Weight:** light
-- **Examine:** This bone appears to have once been the thighbone of a large humanoid creature. Feathers have been attached to one end, kept in place by strips of dyed leather. Carvings cover the length of the bone, many of which seem to spell out the phrase "wytyzubi". To use this wand you must hold it. It looks light.
+- **Examine:** This bone appears to have once been the thighbone of a large humanoid creature. Feathers have been attached to one end, kept in place by strips of dyed leather. Carvings cover the length of the bone, many of which seem to spell out the phrase "josenide". To use this wand you must hold it. It looks light.
 
 [All items](../items.md)

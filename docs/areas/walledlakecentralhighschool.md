@@ -3,6 +3,7 @@
 **Chaos**, mob class 373 to 51k
 
 - **Creator:** Arrion
+- **Align:** Good - 10 (bill, dr. cox, dumb jock, miss perfetti, mrs. ervin, mrs. rexroat, ...) Evil - 8 (christen, punk-rock queen, er something..., crowd, heather the elitist, inept counselor, miss burt, mr. ervin, ...) Neutral - 19 (amazonian librarian, brian the freak, dave the freak, disgusting couple, doc, the uberjanitor, ethel, duke of hall monitors, ...)
 - **Rewards:** Quest - retired
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2n, e, enter mist, onward

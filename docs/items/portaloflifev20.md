@@ -68,6 +68,11 @@ Items from [Portal of Life v2.0](../areas/portaloflifev20.md) in Fantasy. In the
 - **Weight:** not too heavy
 - **Examine:** This strange looking blade was obviously made by an expert. Its blade is in the shape of a long leaf and the hilt looks like a small tree trunk. It is apparently a sword made by a sylvan elf. This weapon is in perfect condition. This weapon's classifications: 29 (edged) This weapon gains benefits from your sword weapon skill. You must be level 17 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
 
+### A Tome of 'Enhancing Enchanting', Volume I
+
+- **Weight:** light
+- **Examine:** The many colours on this gaudy book dance before your very eyes. Every now and then the colours condense to form words of power describing methods to infuse gems with incredible power. The most common word formed seems to be 'SEBASTIEN', over and over again. And over again. Perhaps you can read it? Tradeskill : Enchanter Minimum Skill: 1 Trivial Skill: 33 It looks light.
+
 ### A Tome of 'To Serve Man', Volume II
 
 - **Weight:** light

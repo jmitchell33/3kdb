@@ -3,6 +3,7 @@
 **Fantasy**, mob class 9k to 3.7M
 
 - **Creator:** Tensor
+- **Align:** Evil - 38 (dark treant (adult), dark treant (elder), dark treant (young), dark wraith (elven), deer (undead), der'thalas guard (ghostly), ...) Neutral - 2 (will o' wisp (hovering), young dark treant)
 - **Rewards:** Quest - #69 Scavenger Hunt, #1 Marbles, moonlight marble
 - **Rooms:** 913
 - **Reset:** Natural, usually 30-50 minutes
@@ -17,7 +18,7 @@
 
 ## Counted kills
 
-One bot round gave 45,477 coins (with 6/6 fleecing) and 60 items, and 2,100 bonus eternal gxp was seen.
+One bot round gave 45,477 coins (with 6/6 fleecing) and 64 items, and 2,500 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
@@ -26,39 +27,46 @@ One bot round gave 45,477 coins (with 6/6 fleecing) and 60 items, and 2,100 bonu
 | elven vampire (undead) | 1,755,709 | 2,794 | 2,794 | 8 | bag |
 | elven vampiress (undead) | 1,561,910 | 2,250 | 2,250 | 106 | bag |
 | Elven Huntress-killer | 598,879 | 1,511 | 1,511 | 103 | Der'Thalasian armbands, gray mithril key, Der'Thalasian boots, A cannister-topped cannon |
-| dark treant (elder) | 444,700 to 454,094 | 1,494 | 1,535 | 103 | a shard of treant bark |
+| dark treant (elder) | 444,700 to 475,761 | 1,307 | 1,603 | 103 | a shard of treant bark |
+| skeletal elven hunter | 277,474 to 291,059 | 575 | 893 | 2 | Der'Thalasian armbands, Der'Thalasian helm, Pearl ring |
+| elven hunter (undead) | 209,777 to 291,009 | 1,374 | 2,362 | 102 | Der'Thalasian helm, Dark elven mace, Der'Thalasian armbands, A cannister-topped cannon, A rifle |
 | Elven Hunter-killer | 288,141 | 2,600 | 2,600 | 1 | Dark elven rapier, Der'Thalasian armbands, Der'Thalasian gauntlets, Clay flask (topaz liquid) |
 | undead elven hunter | 274,505 to 274,806 | 599 | 761 | 102 | Der'Thalasian boots, Dark elven rapier, Der'Thalasian gauntlets, Der'Thalasian helm |
 | Der'Thalas guard (ghostly) | 230,984 to 256,610 | 1,186 | 3,447 | 103 |  |
-| elven hunter (undead) | 209,777 | 970 | 970 | 102 | Der'Thalasian helm |
+| dark treant (adult) | 184,320 to 199,056 | 1,692 | 2,138 | 102 | a shard of treant bark |
+| undead bear | 195,421 | 0 | 0 | 101 |  |
 | a skeletal bear | 185,460 | 0 | 0 | 102 |  |
-| dark treant (adult) | 184,320 | 1,247 | 1,247 | 102 | a shard of treant bark |
-| an elven ghast | 167,902 | 1,095 | 1,577 | 101 | Der'Thalasian gauntlets |
-| dark wraith (elven) | 137,966 to 166,538 | 597 | 1,790 | 2 | Dark elven rapier, Der'Thalasian chainmail |
-| a ghast (elvish) | 163,766 to 166,309 | 1,399 | 1,434 | 101 |  |
+| elvish ghast | 183,768 | 409 | 409 | 1 | Dark elven rapier, Der'Thalasian boots |
+| an elven ghast | 153,995 to 167,902 | 835 | 1,577 | 101 | Der'Thalasian gauntlets, Dark elven rapier |
+| dark wraith (elven) | 137,966 to 166,538 | 448 | 1,790 | 2 | Der'Thalasian chainmail, Dark elven rapier |
+| a ghast (elvish) | 153,414 to 166,309 | 996 | 1,859 | 101 | Der'Thalasian armbands, Dark elven rapier, Der'Thalasian boots |
 | a bear topiary | 159,172 | 0 | 0 | 101 |  |
-| elven wraith | 132,598 to 151,574 | 0 | 0 | 101 | pottery |
-| wolf beast (undead) | 96,365 to 131,367 | 0 | 0 | 102 |  |
-| wolf zombie | 106,718 to 117,458 | 0 | 0 | 101 |  |
-| mountain lion (undead) | 102,290 | 0 | 0 | 1 |  |
-| undead wolf | 79,390 to 99,391 | 0 | 0 | 2 |  |
+| elven wraith | 124,927 to 151,574 | 0 | 0 | 101 | Der'Thalasian chainmail, pottery |
+| wolf beast (undead) | 80,127 to 131,367 | 0 | 0 | 102 |  |
+| undead wolf | 79,390 to 129,244 | 0 | 0 | 2 |  |
+| undead mountain lion | 128,543 | 0 | 0 | 1 |  |
+| wolf zombie | 106,718 to 117,684 | 0 | 0 | 101 |  |
+| Will o' wisp (hovering) | 116,471 | 0 | 0 | 104 |  |
+| mountain lion (undead) | 88,691 to 102,290 | 0 | 0 | 1 |  |
 | mountain lion zombie | 84,591 | 0 | 0 | 1 |  |
 | dark treant (young) | 78,306 to 79,300 | 374 | 679 | 1 | a shard of treant bark |
-| undead elf | 59,437 to 73,872 | 827 | 1,698 | 2 | Dark elven mace, Der'Thalasian boots, Der'Thalasian gauntlets, Der'Thalasian armbands, Dark elven rapier, Der'Thalasian helm |
-| an elf (undead) | 60,206 to 71,277 | 415 | 1,309 | 2 | Der'Thalasian armbands, Dark elven rapier, Dark elven mace, Der'Thalasian helm, Der'Thalasian gauntlets |
-| a zombie deer | 58,146 to 65,483 | 40 | 437 | 101 | Dark elven mace, Der'Thalasian gauntlets |
-| a deer (undead) | 59,314 to 64,752 | 0 | 0 | 1 |  |
-| rotted deer buck | 56,606 to 64,159 | 0 | 0 | 2 |  |
-| an elven ghoul | 50,240 to 63,714 | 1,396 | 2,151 | 1 | Der'Thalasian armbands, Der'Thalasian helm, Dark elven rapier, Dark elven mace, Der'Thalasian gauntlets, ancient pottery |
-| a ghoul (elvish) | 55,881 to 63,471 | 291 | 653 | 1 | Dark elven rapier, Der'Thalasian helm, Der'Thalasian boots, Der'Thalasian armbands |
-| zombie elf | 45,079 to 58,852 | 85 | 1,537 | 2 | Der'Thalasian helm |
-| elven zombie (undead) | 44,339 to 58,385 | 301 | 913 | 2 | Dark elven mace, Der'Thalasian armbands |
-| elven zombie | 44,061 to 57,559 | 171 | 1,702 | 2 | Dark elven mace, Der'Thalasian helm, Der'Thalasian boots |
+| an elf (undead) | 60,206 to 73,967 | 459 | 1,309 | 2 | Der'Thalasian armbands, Dark elven rapier, Der'Thalasian gauntlets, Der'Thalasian helm, Dark elven mace |
+| undead elf | 59,437 to 73,872 | 790 | 1,720 | 2 | Dark elven mace, Der'Thalasian boots, Der'Thalasian armbands, Der'Thalasian gauntlets, Dark elven rapier, Der'Thalasian helm |
+| rotted deer buck | 56,606 to 71,115 | 0 | 0 | 2 |  |
+| a ghoul (elvish) | 55,881 to 67,075 | 273 | 653 | 1 | Dark elven rapier, Der'Thalasian helm, Der'Thalasian boots, Der'Thalasian armbands |
+| a zombie deer | 55,787 to 65,483 | 31 | 437 | 101 | Dark elven mace, Der'Thalasian gauntlets |
+| a deer (undead) | 56,698 to 64,752 | 78 | 776 | 2 | Dark elven rapier |
+| an elven ghoul | 50,240 to 63,714 | 1,160 | 2,151 | 1 | Der'Thalasian armbands, Der'Thalasian helm, Dark elven rapier, Dark elven mace, Der'Thalasian gauntlets, ancient pottery, Der'Thalasian boots, ceramic vase |
+| zombie elf | 44,636 to 58,852 | 61 | 1,537 | 2 | Der'Thalasian helm |
+| elven zombie (undead) | 43,064 to 58,385 | 151 | 913 | 2 | Dark elven mace, Der'Thalasian armbands |
+| elven zombie | 44,061 to 57,559 | 207 | 1,702 | 2 | Dark elven mace, Der'Thalasian helm, Der'Thalasian boots, Dark elven rapier, Der'Thalasian gauntlets, plastic torso-plates |
 | elvish ghoul | 50,714 to 55,462 | 510 | 1,476 | 1 | Der'Thalasian boots |
-| skeletal elf | 34,767 to 43,985 | 12 | 195 | 2 | Dark elven rapier |
-| elven skeleton (undead) | 34,757 to 43,811 | 0 | 0 | 1 | Ethereal pearl, A blue sparkling gem, pottery |
-| Elven Skeleton | 0 | 0 | 0 | 2 | ceramic vase, A little hand held cross |
+| elven skeleton (undead) | 34,757 to 44,193 | 0 | 0 | 2 | Ethereal pearl, A blue sparkling gem, pottery, A spear (enchanted), A bone wand |
+| skeletal elf | 34,767 to 44,109 | 6 | 195 | 2 | Dark elven rapier, A shining, sardonyx warhammer (enchanted) |
+| skeletal bat | 28,567 | 0 | 0 | 0 | a shard of treant bark |
+| Elven Skeleton | 0 | 0 | 0 | 2 | ceramic vase, A little hand held cross, A Tome of 'Enhancing Enchanting', Volume I |
 | Rotted Deer | 0 | 0 | 0 | 1 |  |
+| Wolf Beast | 0 | 0 | 0 | 2 |  |
 
 ## Mob info
 

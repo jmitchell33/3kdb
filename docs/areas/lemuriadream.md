@@ -3,6 +3,7 @@
 **Fantasy**, mob class 8k to 30k
 
 - **Creator:** Talimar
+- **Align:** Good - 1 (longshoreman) Evil - 1 (merchant) Neutral - 4 (guardsman, ruffian, sailor, street kid)
 - **Rooms:** 11
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 6n, 12w, 2n, nw, n, enter, request lemuria

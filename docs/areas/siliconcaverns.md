@@ -3,6 +3,7 @@
 **Chaos**, mob class 11k to 73k
 
 - **Creator:** Takamori
+- **Align:** Neutral - 5 (enormous silicoid, huge silicoid, large silicoid, small silicoid, tiny silicoid)
 - **Rewards:** Quest - #1 Marbles (Silicone)
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, w, fit inside

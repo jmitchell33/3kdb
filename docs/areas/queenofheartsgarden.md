@@ -3,6 +3,7 @@
 **Chaos**, mob class 150 to 2k
 
 - **Creator:** Takamori
+- **Align:** Evil - 1 (queen of hearts) Neutral - 3 (5 of hearts, 8 of hearts, gardener)
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 4s, touch card
 - **Getting back:** nw, ne, n, nw, sit bench, 4n, 3w, vortex

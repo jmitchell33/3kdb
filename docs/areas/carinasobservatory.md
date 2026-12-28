@@ -3,7 +3,7 @@
 **Chaos**, mob class 13k to 120k
 
 - **Creator:** Talismon
-- **Align:** Good - 10 (carina the leading astronomer, cepheus the stargazer, observatory scientist, observatory specialist, observatory technician, rude tourist, ...)
+- **Align:** Good - 12 (belligerent tourist (mean), carina the leading astronomer, cepheus the stargazer, observatory scientist, observatory specialist, observatory technician, ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #1 Marbles (Sulfur) Drops seen: Pyrite ring from Cepheus the Stargazer, A notebook and Lab coat from Observatory scientist, A polaroid camera and A vivitar elite from A belligerent tourist (mean), A small clipboard from Observatory specialist, A camera with someone's initials on it from A tourist that looks confused, A silver whistle from An agitated Tour Guide
 - **Rooms:** 22

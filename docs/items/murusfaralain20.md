@@ -25,12 +25,17 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Mob class:** 36.7m
 - **Stats:** +1 cha
 - **Note:** (sometimes) can't be removed without quitting, so zos or string or xmute, but it regens sps when you get hit
+- **Resists in game:** 10 energy, 10 radiation
+- **Weight:** not too heavy
+- **Examine:** A thick cloak, which seems to absorb all light which reflects upon it. The heavy material would likely provide adequate protection, but what really interests you is the faint golden symbols, sewn into the purple material. The cloak is obviously magical, but as to its effect, you have no idea. The cloak is in perfect condition. It has a magical glow about it. This armor has the following resistances: 10 energy, 10 radiation It doesn't look too heavy.
 
 ### Ethereal Ring
 
 - **Resists:** mind 15, energy 15, poison -1, radiation -1
 - **Mob:** A Translucent Figure
 - **Mob class:** 21.6m
+- **Weight:** light
+- **Examine:** A shimmering ring, translucent in the light. You wonder at its origin, for it seems that it exists between the material plane and some other realm. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: 5 mind, 5 energy, -1 poison, -1 radiation It looks light.
 
 ### Ethereal Staff (enchanted)
 
@@ -38,6 +43,10 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Mob:** A Translucent Figure
 - **Mob class:** 21.6m
 - **Note:** 2h, min lvl 25
+- **WC in game:** 1 (blunt) 27 (energy)
+- **Level:** 17
+- **Weight:** not too heavy
+- **Examine:** This large weapon shimmers before your eyes. Existing primarily in the Ethereal Plane, it's translucent and difficult to see. You shudder when you consider the force of magic required to drive an item into another plane. While there's little weight to the staff, you'd need two hands to control the long weapon. This weapon is in perfect condition. This weapon's classifications: 1 (blunt) 27 (energy) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. You must be level 17 to wield this weapon. This weapon deals blunt and magic damage. It doesn't look too heavy.
 
 ### A light purple cloak
 
@@ -55,6 +64,9 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Stats:** +6 con
 - **Note:** nobreak, SMD, lvl 25
 - **About:** Part of the glowing blue myril set, found on random mobs throughout the demon haunted rubble.
+- **Resists in game:** 4 edged, 4 blunt, 4 mind, 4 energy, 4 radiation
+- **Weight:** heavy
+- **Examine:** A set of deep cobalt blue plate armour. This item will bind to you when equipped. The armour is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. This armor has the following resistances: 4 edged, 4 blunt, 4 mind, 4 energy, 4 radiation It looks heavy.
 
 ### Myril Aura
 

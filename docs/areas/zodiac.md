@@ -3,6 +3,7 @@
 **Chaos**, mob class 13k to 143k
 
 - **Creator:** Takamori
+- **Align:** Neutral - 13 (aquarius the water bearer, aries the ram, cancer the crab, capricorn the sea-goat, eternus, the smith of the cosmos, gemini brother, ...)
 - **Rewards:** Quest - #54 Heart of the Cosmos Stat Boost item
 - **Rooms:** 38
 - **Reset:** Natural, usually 30-50 minutes

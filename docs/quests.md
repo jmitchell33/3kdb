@@ -121,5 +121,5 @@ A `*` after a name means newbies can do it too.
 | 110 | [Durskaen](quests/durskaen.md) | 55+ | 100 | All Realms |
 | 111 | [Epic](quests/epic.md) | 45+ | 100 | Fantasy |
 | 112 | Keylon Crown | 5+ | 100 | Fantasy |
-| 113 | Miritar | 42+ | 100 | Fantasy |
+| 113 | [Miritar](quests/miritar.md) | 42+ | 100 | Fantasy |
 | 114 | Ravenloft | 35+ | 100 | Fantasy |

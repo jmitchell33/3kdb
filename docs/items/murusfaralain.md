@@ -9,6 +9,7 @@ Items from [Murus Faralain](../areas/murusfaralain.md) in Fantasy. In the game: 
 | Explorer's Pith Helmet | Helmet | AC 15 | Archaeologist, Explorer |
 | Fern tendril |  |  | Fern |
 | A green oxidized bronze obelisk |  |  | Erinyes |
+| A hand |  |  | Spinagon |
 | A huge shrubbery |  |  | Erinyes, Spider, Fern |
 | Isleth the Widowmaker | Sword | WC 85 | Kathaelis |
 | A jaguar pelt | Cloak | AC 174 | Jaguar |
@@ -16,6 +17,7 @@ Items from [Murus Faralain](../areas/murusfaralain.md) in Fantasy. In the game: 
 | A jaguarundi pelt (2.0) | Cloak | AC 121 | Dark jaguarundi |
 | Long handled shovel | Weapon | WC 25 | Adventurer |
 | Myril Amulet | Amulet |  | Random mobs |
+| Myril Armour | Heavy body | AC 350 | Jaguarundi |
 | Myril Aura | Other | AC 150 | Osyluth |
 | Myril Boots | Boots | AC 150 | Hamatula |
 | Myril Cloak | Cloak | AC 0 | Abishai |
@@ -62,6 +64,11 @@ Items from [Murus Faralain](../areas/murusfaralain.md) in Fantasy. In the game: 
 
 - **Examine:** A enormous weathered obelisk stands here somewhat enigmatically. An object of obvious power, the green oxidized bronze spire shows some signs of aging but is otherwise quite beautiful and well preserved. The carved lettering on its base is still quite clear. An industrial crane might move this behemoth.
 
+### A hand
+
+- **Weight:** light
+- **Examine:** A mummified human hand, severed below the wrist. The fingers are blackened and gnarled. Someone left Murus Faralain with a bleeding stump. It looks light.
+
 ### A huge shrubbery
 
 - **Examine:** A huge Lilac bush grows here in the deep grasses of the park. Once a lovely flowering shrub, it is so overgrown that it is now almost unrecognizable as an ornamental. It is in desperate need of a trim. An industrial crane might move this behemoth.
@@ -102,6 +109,18 @@ Items from [Murus Faralain](../areas/murusfaralain.md) in Fantasy. In the game: 
 - **Spawns:** limited
 - **Stats:** +5 str
 - **About:** Part of the glowing blue myril set, found on random mobs throughout the demon haunted rubble.
+
+### Myril Armour
+
+- **Resists:** edged 60, blunt 60, fire 60, ice 30, acid 30, electric 30, mind 30, energy 30, poison 10, radiation 10
+- **Bind:** BOE, binds when you wear or wield it
+- **Spawns:** limited
+- **Stats:** +6 con
+- **Note:** nobreak, SMD, lvl 25
+- **About:** Part of the glowing blue myril set, found on random mobs throughout the demon haunted rubble.
+- **Resists in game:** 4 edged, 4 blunt, 4 mind, 4 energy, 4 radiation
+- **Weight:** heavy
+- **Examine:** A set of deep cobalt blue plate armour. This item will bind to you when equipped. The armour is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. This armor has the following resistances: 4 edged, 4 blunt, 4 mind, 4 energy, 4 radiation It looks heavy.
 
 ### Myril Aura
 

@@ -2151,7 +2151,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **About:** Hold it and type haven to be teleported to a safe place.
 - **Before identify:** wand
 - **Weight:** light
-- **Examine:** This bone appears to have once been the thighbone of a large humanoid creature. Feathers have been attached to one end, kept in place by strips of dyed leather. Carvings cover the length of the bone, many of which seem to spell out the phrase "wytyzubi". To use this wand you must hold it. It looks light.
+- **Examine:** This bone appears to have once been the thighbone of a large humanoid creature. Feathers have been attached to one end, kept in place by strips of dyed leather. Carvings cover the length of the bone, many of which seem to spell out the phrase "josenide". To use this wand you must hold it. It looks light.
 
 ### A wand of stoning (10)
 

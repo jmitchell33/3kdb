@@ -1,6 +1,6 @@
 # Items
 
-The 5,040 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,077 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -10,12 +10,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 ## Realms
 
 - [Chaos](#chaos) (165 areas)
-- [Fantasy](#fantasy) (214 areas)
+- [Fantasy](#fantasy) (216 areas)
 - [Science](#science) (82 areas)
 - [Pinnacle](#pinnacle) (1 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (282 items)
-- [Area not known](items/noarea.md) (823 items)
+- [Area not known](items/noarea.md) (837 items)
 
 ## Chaos
 
@@ -209,6 +209,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Askar's Aviary](items/askarsaviary.md) | 1 |
 | [Askar's Manor](items/askarsmanor.md) | 29 |
 | [Aunt May's Cottage](items/auntmayscottage.md) | 2 |
+| [Azra's Tunnel](items/azrastunnel.md) | 2 |
 | [Balooga Falls](items/baloogafalls.md) | 23 |
 | [Balur's Cave](items/balurscave.md) | 1 |
 | [Bandit Hut](items/bandithut.md) | 12 |
@@ -230,13 +231,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Chapel](items/chapel.md) | 15 |
 | [Colosseum](items/colosseum.md) | 3 |
 | [Cottage](items/cottage.md) | 1 |
-| [Cove of the Three](items/coveofthethree.md) | 4 |
+| [Cove of the Three](items/coveofthethree.md) | 7 |
 | [Crevice in the Hills](items/creviceinthehills.md) | 1 |
 | [Crystal Tunnel](items/crystaltunnel.md) | 5 |
 | [Darklynd Park](items/darklyndpark.md) | 3 |
 | [Deep Mountain](items/deepmountain.md) | 34 |
 | [Demon Summoners](items/demonsummoners.md) | 1 |
-| [Der'Thalas](items/derthalas.md) | 28 |
+| [Der'Thalas](items/derthalas.md) | 32 |
 | [Desert Keep](items/desertkeep.md) | 2 |
 | [Desert Nomad Village](items/desertnomadvillage.md) | 10 |
 | [Desert Palace](items/desertpalace.md) | 7 |
@@ -257,6 +258,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Encampment](items/encampment.md) | 5 |
 | [Enchanted Spring](items/enchantedspring.md) | 57 |
 | [Epic](items/epic.md) | 2 |
+| [Ethereal Tower](items/etherealtower.md) | 4 |
 | [Everlynd Park Maze](items/everlyndparkmaze.md) | 10 |
 | [Excavation Site](items/excavationsite.md) | 7 |
 | [Fachan Village](items/fachanvillage.md) | 1 |
@@ -325,7 +327,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Mount Perplexus](items/mountperplexus.md) | 15 |
 | [Mount Silvermoon](items/mountsilvermoon.md) | 7 |
 | [Mountain](items/mountain.md) | 4 |
-| [Murus Faralain](items/murusfaralain.md) | 25 |
+| [Murus Faralain](items/murusfaralain.md) | 27 |
 | [Murus Faralain 2.0](items/murusfaralain20.md) | 10 |
 | [Naiad Lair](items/naiadlair.md) | 1 |
 | [Necromancer's Lair](items/necromancerslair.md) | 40 |
@@ -469,7 +471,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [NYPD](items/nypd.md) | 2 |
 | [O'Hare International Airport](items/ohareinternationalairport.md) | 1 |
 | [Oasis in the Badlands](items/oasisinthebadlands.md) | 5 |
-| [Outlaw's Train](items/outlawstrain.md) | 1 |
+| [Outlaw's Train](items/outlawstrain.md) | 17 |
 | [Pittsburgh](items/pittsburgh.md) | 13 |
 | [Redneck Trailer](items/rednecktrailer.md) | 6 |
 | [Ruined Bunker](items/ruinedbunker.md) | 1 |

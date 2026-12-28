@@ -3,7 +3,7 @@
 **Fantasy**, mob class 373 to 70k
 
 - **Creator:** Talismon
-- **Align:** Evil - 1 (orcish battallion commander) Neutral - 41 (deif, the under-paid dwarven miner, dim, knivur homeguard sentry, djuoif, the tired dwarven miner, dmioou, knivur homeguard sentry, dmuoh, knivur homeguard sentry, drunk dwarf, ...)
+- **Align:** Evil - 1 (orcish battallion commander) Neutral - 75 (bsoiaa, a generous dwarf, caay, knivur homeguard sentry, coip, the under-paid dwarven miner, cot, a muscular apprentice blacksmith, deif, the under-paid dwarven miner, deul, knivur homeguard legionnaire, ...)
 - **Rewards:** Quest - #29 Orc Slayer
 - **Rooms:** 97
 - **Reset:** Natural, usually 30-50 minutes

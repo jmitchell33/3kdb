@@ -3,6 +3,7 @@
 **Chaos**, mob class 20M to 71M
 
 - **Creator:** Takamori
+- **Align:** Neutral - 10 (10 of hearts, 2 of hearts, 3 of hearts, 4 of hearts, 5 of hearts, 6 of hearts, ...)
 - **Rooms:** 10
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 4s, tear card

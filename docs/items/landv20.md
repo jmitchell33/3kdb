@@ -374,6 +374,11 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 - **Weight:** not too heavy
 - **Examine:** These are the long, needle-like teeth of a healthy and powerful creature of The Land. This weapon is in perfect condition. This weapon's classifications: 20 (edged) 12 (poison) You must be level 10 to wield this weapon. This weapon deals edged and poison damage. It doesn't look too heavy.
 
+### A Tome of 'Enhancing Enchanting', Volume I
+
+- **Weight:** light
+- **Examine:** The many colours on this gaudy book dance before your very eyes. Every now and then the colours condense to form words of power describing methods to infuse gems with incredible power. The most common word formed seems to be 'SEBASTIEN', over and over again. And over again. Perhaps you can read it? Tradeskill : Enchanter Minimum Skill: 1 Trivial Skill: 33 It looks light.
+
 ### Translucent Amulet
 
 - **Resists:** fire 6, ice 6, electric 8, energy 8, poison 7

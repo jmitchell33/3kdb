@@ -3,6 +3,7 @@
 **Fantasy**, mob class 155 to 3k
 
 - **Creator:** Takamori
+- **Align:** Good - 3 (pilgrim, priest of kecyc, priestess of kecyc)
 - **Rooms:** 7
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, e, 7n, path

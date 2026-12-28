@@ -3,6 +3,7 @@
 **Fantasy**, mob class 51k to 1.7M
 
 - **Creator:** Talismon
+- **Align:** Evil - 3 (brenan ovranam, warlock of the demoniac triad, raqna klaver, warlock of the demoniac triad, tyra janera, warlock of the demoniac triad)
 - **Rewards:** Stats - Wis +6, Con +5, Int +5, Cha +4 from Velica
 - **Rooms:** 11
 - **Reset:** Natural, usually 30-50 minutes
@@ -15,13 +16,13 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 6/6 fleecing) and 6 items, and 200 bonus eternal gxp was seen.
+One bot round gave 0 coins (with 6/6 fleecing) and 6 items, and 400 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Tyra Janera, Warlock of the Demoniac Triad | 202,559 | 0 | 0 | 101 | A radiant spinel gem, Ruinic Cloak of the Triad (ensorcelled) |
-| Raqna Klaver, Warlock of the Demoniac Triad | 199,902 | 0 | 0 | 101 | A radiant diamond gem, Ruinic Cloak of the Triad (ensorcelled) |
-| Brenan Ovranam, Warlock of the Demoniac Triad | 55,321 | 0 | 0 | 1 | A radiant aquamarine gem, Ruinic Cloak of the Triad (ensorcelled) |
+| Raqna Klaver, Warlock of the Demoniac Triad | 199,902 to 275,925 | 0 | 0 | 101 | Ruinic Cloak of the Triad (ensorcelled), A radiant diamond gem, A radiant quartz gem |
+| Tyra Janera, Warlock of the Demoniac Triad | 202,559 to 211,591 | 0 | 0 | 101 | Ruinic Cloak of the Triad (ensorcelled), A radiant spinel gem, A radiant corundum gem |
+| Brenan Ovranam, Warlock of the Demoniac Triad | 52,293 to 55,321 | 0 | 0 | 1 | Ruinic Cloak of the Triad (ensorcelled), A radiant aquamarine gem, A radiant chrysonberyl gem |
 
 ## Mob info
 

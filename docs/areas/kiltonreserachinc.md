@@ -3,6 +3,7 @@
 **Science**, mob class 18k to 724k
 
 - **Creator:** Takamori
+- **Align:** Neutral - 19 (amanda, a cute secretary, bill, a rugged teamster, catherine, a cute secretary, frantic researcher, john, a rugged teamster, large bright blue frog, ...)
 - **Rooms:** 75
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 13e, enter

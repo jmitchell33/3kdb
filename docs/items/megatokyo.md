@@ -428,6 +428,11 @@ Items from [Mega-Tokyo](../areas/megatokyo.md) in Science. In the game: `idata m
 - **Weight:** light
 - **Examine:** This cordless microphone has the words 'Techno-Karaoke Bar' engraved in the side of it. Its handle is quite worn from use and probably wouldn't make anyone sound very good. Not that anybody sounds good durning Karaoke. It looks light.
 
+### A Tome of 'Enhancing Enchanting', Volume I
+
+- **Weight:** light
+- **Examine:** The many colours on this gaudy book dance before your very eyes. Every now and then the colours condense to form words of power describing methods to infuse gems with incredible power. The most common word formed seems to be 'SEBASTIEN', over and over again. And over again. Perhaps you can read it? Tradeskill : Enchanter Minimum Skill: 1 Trivial Skill: 33 It looks light.
+
 ### A Tome of 'Forge and Hammer', Volume II
 
 - **Weight:** light

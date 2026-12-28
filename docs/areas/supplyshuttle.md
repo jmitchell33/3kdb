@@ -3,6 +3,7 @@
 **Science**, mob class 189k to 189k
 
 - **Creator:** Talimar
+- **Align:** Neutral - 1 (robot)
 - **Rooms:** 5
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2u, 3se, door, sw, enter shuttle

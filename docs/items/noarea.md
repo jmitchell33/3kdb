@@ -25,6 +25,7 @@ Nobody has written down yet where these come from.
 | anal donut |  |  |  |
 | An ancient chipped vase |  |  |  |
 | An ancient dwarven battleaxe (glowing) (enchanted) | Axe | WC 39 |  |
+| An ancient paper scroll (unrolled) |  |  |  |
 | An ancient vellum scroll (unrolled) |  |  |  |
 | Arc Welder (enchanted) | Exotic | WC 70 |  |
 | Archdemon Skull | Helmet | AC 60 |  |
@@ -131,6 +132,7 @@ Nobody has written down yet where these come from.
 | Cigar trimmer |  |  |  |
 | The circlet of the Coronal | Helmet | AC 26 |  |
 | Clay flask (black liquid) |  |  |  |
+| Clay Potion of Flying (topaz liquid) |  |  |  |
 | A claymore | Sword | WC 25 |  |
 | A climbing rope |  |  |  |
 | Cloak of Cowardice | Cloak |  |  |
@@ -150,6 +152,7 @@ Nobody has written down yet where these come from.
 | Colonial Pistol (enhanced) | Gun | WC 25 |  |
 | Color-changing spoon (blue) | Other |  |  |
 | Computer Disk |  |  |  |
+| Copper Ring of Adornment |  |  |  |
 | Coral chainmail boots | Boots | AC 58 |  |
 | The core of a platinum wraith |  |  |  |
 | Crelbane | Sword | WC 20 |  |
@@ -207,6 +210,7 @@ Nobody has written down yet where these come from.
 | EMA Riot Shield | Shield |  |  |
 | Engraved Invitation |  |  |  |
 | An environmental suit |  |  |  |
+| Ethereal Potion |  |  |  |
 | Exceptional long sword \[Socketed\] | Sword | WC 18 |  |
 | An expensive ladies wristwatch | Other | AC 20 |  |
 | An expensive wool pashmina | Cloak | AC 72 |  |
@@ -304,6 +308,7 @@ Nobody has written down yet where these come from.
 | Guild Lights: Sii | Light |  |  |
 | Guild Lights: Sorcerer | Light |  |  |
 | A gummi rat |  |  |  |
+| A handful of precious gems |  |  |  |
 | Haplo's bra | Bra |  |  |
 | Hard, round wad of gum |  |  |  |
 | Harfain Armour | Heavy body | AC 18 |  |
@@ -328,6 +333,7 @@ Nobody has written down yet where these come from.
 | Horned Archdemon Skull | Helmet | AC 88 |  |
 | Hotspot Magazine |  |  |  |
 | A hover board |  |  |  |
+| Hover Pack | Armour |  |  |
 | an ice cold can of coca-cola |  |  |  |
 | Ice Marble |  |  |  |
 | Icebrand (Crystalizer) (enchanted) | Sword | WC 50 |  |
@@ -434,6 +440,7 @@ Nobody has written down yet where these come from.
 | A military style duffle |  |  |  |
 | MindBender (enchanted) | Dagger | WC 50 |  |
 | Missile Storage Case |  |  |  |
+| The mites continue to bite you! |  |  |  |
 | Module |  |  |  |
 | Moon Blade (enchanted) | Sword | WC 26 |  |
 | Multi Component Armour | Other |  |  |
@@ -455,6 +462,7 @@ Nobody has written down yet where these come from.
 | Oil of Armour Dissolving | Misc |  |  |
 | an old broom |  |  |  |
 | An Old-Fashioned Oak Paddle 2.0 | Misc | WC 46 |  |
+| A Olotech 4000 Napalm Hucker (9) |  |  |  |
 | Orange Almondine Garnet |  |  |  |
 | Orbital Mallet Putter (17) |  |  |  |
 | Orc Captain's Shield | Shield | AC 130 |  |
@@ -475,6 +483,7 @@ Nobody has written down yet where these come from.
 | parchment journal |  |  |  |
 | A peace pipe | Weapon | WC 11 |  |
 | Pearl Marble |  |  |  |
+| Pearl Ring of Focus |  |  |  |
 | Peasant's Ragged Hat | Helmet | AC 2 |  |
 | Peasant's Rags (Cloak) | Cloak | AC 1 |  |
 | A PeerCorp HWT-300 freeze cannon | Gun | WC 5 |  |
@@ -653,6 +662,7 @@ Nobody has written down yet where these come from.
 | A small ball of mud |  |  |  |
 | A small ball of silk |  |  |  |
 | A small feather |  |  |  |
+| A small figurine |  |  |  |
 | A small glass sphere with a hamster in it |  |  |  |
 | A small gold key |  |  |  |
 | A small ivory pendant | Amulet | AC 4 |  |
@@ -679,6 +689,7 @@ Nobody has written down yet where these come from.
 | A square of brownie |  |  |  |
 | A stack of magic cards |  |  |  |
 | The staff of despair (enchanted) | Polearm | WC 5 |  |
+| A staff of energy (7) |  |  |  |
 | The Staff of Nawglan | Polearm | WC 15 |  |
 | Staff of Prudence | Staff | WC 5 |  |
 | A staff of slinging (14) |  |  |  |
@@ -696,6 +707,7 @@ Nobody has written down yet where these come from.
 | Storm Boots | Boots |  |  |
 | Storm Cloak | Cloak |  |  |
 | Storm Gloves | Gloves |  |  |
+| storm inc. tu-580 laser rifle | Gun | WC 11 |  |
 | A strangely glowing key |  |  |  |
 | stranger ring (dark) | Ring | AC 40 |  |
 | studded leather armour \[Socketed\] | Heavy body | AC 67 |  |
@@ -808,6 +820,7 @@ Nobody has written down yet where these come from.
 | Wide shield of the star | Shield | AC 100 |  |
 | Wide shield of the sun | Shield | AC 100 |  |
 | Wide shield of the tempest | Shield | AC 100 |  |
+| Will o' wisp (hovering) |  |  |  |
 | A worn and tattered scroll |  |  |  |
 | Worn breeches | Greaves | AC 2 |  |
 | Woven Chinchilla Cloak | Cloak | AC 124 |  |
@@ -824,6 +837,7 @@ Nobody has written down yet where these come from.
 | Zinc Potion of Heroism (beige liquid) |  |  |  |
 | Zino cigar |  |  |  |
 | Zirconian Ring of Adornment |  |  |  |
+| Zirconian Ring of Regeneration |  |  |  |
 | Zirconian Ring of Slow Digestion |  |  |  |
 | A Zydecon JWK-12 flame pistol | Gun | WC 6 |  |
 | A Zydecon N-6500 flame pistol | Gun | WC 6 |  |
@@ -929,6 +943,11 @@ Nobody has written down yet where these come from.
 - **Level:** 17
 - **Weight:** heavy
 - **Examine:** A masterpiece of ancient dwarven weaponsmiths, this powerful weapon gleams with an inner light of its own. The long haft is carefully tooled to provide a firm grip even when slick with blood. The double bladed head shines in the light, a testament to the ancient dwarven craftsmen. This weapon is in perfect condition. This weapon's classifications: 39 (edged) This weapon has extended capabilities. You must be level 17 to wield this weapon. This weapon deals edged damage. It looks heavy.
+
+### An ancient paper scroll (unrolled)
+
+- **Weight:** light
+- **Examine:** An ancient paper scroll with flakes of silver wax upon it, the remnants of a broken seal indicating that it has been unrolled. In a flowing script across the top, ancient characters combine to give you the impression that the inscribed spell may serve to heal you. It looks light.
 
 ### An ancient vellum scroll (unrolled)
 
@@ -1426,6 +1445,12 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This clay flask contains a strange black liquid. An identification spell or experimentation are probably your only means of uncovering its true nature. It looks light.
 
+### Clay Potion of Flying (topaz liquid)
+
+- **Before identify:** potion
+- **Weight:** light
+- **Examine:** This potion may allow a bold adventurer to soar amongst the clouds. There's no telling what may happen once it wears off, however. It looks light.
+
 ### A claymore
 
 - **WC in game:** 25 (edged)
@@ -1512,6 +1537,12 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** This disk holds important data for the base. The disk can only be read by a special drive that will supply the user with a lot of information. It looks light.
+
+### Copper Ring of Adornment
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Coral chainmail boots
 
@@ -1785,6 +1816,11 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** A high tech piece of clothing if ever there was one, this suit will cover your entire body and protect you from the rigors of the Martian landscape. Without this suit, you will surely perish on the planet's surface. It looks light.
+
+### Ethereal Potion
+
+- **Weight:** light
+- **Examine:** A shimmering, smoky looking liquid, contained in a stoppered glass vial. It is completely odourless, you wonder what it would taste like ... It looks light.
 
 ### Exceptional long sword \[Socketed\]
 
@@ -2243,6 +2279,11 @@ Nobody has written down yet where these come from.
 - **Area:** Guilds
 - **Note:** Light source. Cost: 100 fettle Light: cast firefly Extra: Duration of light will depend on the level of your Strength stat.
 
+### A handful of precious gems
+
+- **Weight:** light
+- **Examine:** A few precious gems, that will bring a pretty price at any reputable jeweler. The don't seem to have any magical or spiritual powers, but they do sparkle nicely in the light. You can identify several of the small stones\\; a small ruby, two tiny diamonds, and a few emeralds. Most are only semi-precious, though. It looks light.
+
 ### Haplo's bra
 
 - **Resists in game:** 1 edged, 1 blunt
@@ -2370,6 +2411,13 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This is a small, two foot long hover board. It looks hand-made. There are no decorations and the parts look like the were thrown together rather quickly. The button on the side can be used to activate and deactivate the board. It looks light.
 
+### Hover Pack
+
+- **Before identify:** armour
+- **Resists in game:** 1 edged, 1 blunt, 4 acid, 4 electric
+- **Weight:** not too heavy
+- **Examine:** This is a set of two plastic plates that strap to the front and back of your torso. Attached to each plate is a strange device. You will have to have this contraption identified to understand fully what is does. This device consists of plastic plates that strap to the front and back of your torso. Attached to each plate is an ion-pulse hover module. These modules will allow the wearer to effortlessly float above the ground. To activate the modules, put the pack on then "activate". To deactivate them, just "deactivate". The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 1 edged, 1 blunt, 4 acid, 4 electric It doesn't look too heavy.
+
 ### an ice cold can of coca-cola
 
 - **Weight:** light
@@ -2429,6 +2477,10 @@ Nobody has written down yet where these come from.
 ### Javelin of Lightning (enchanted)
 
 - **Damage:** edged 7, electric 7
+- **Before identify:** spear
+- **WC in game:** 7 (edged) 7 (electric)
+- **Weight:** not too heavy
+- **Examine:** This javelin is a weapon imbued with magical powers allowing ranged attacks. When thrown from at least three rooms away, it will streak through the sky much akin to a bolt of lightning and inflict horrible electrical damage upon its target. To operate this wondrous item, just type: 'throw javelin \<direction\>'. Note: You must type the full direction name to use. This weapon is in perfect condition. This weapon's classifications: 7 (edged) 7 (electric) This weapon gains benefits from your polearm weapon skill. This weapon deals edged and electric damage. It doesn't look too heavy.
 
 ### Jeffrey Hamilton's Brain
 
@@ -2859,6 +2911,12 @@ Nobody has written down yet where these come from.
 - **Weight:** not too heavy
 - **Examine:** This case stores ten missiles to be use with the missile launcher. In order to carry missiles you need to have this case made out of solid steel. The case is held together with metal strips riveted together. It has 30 remaining. It doesn't look too heavy.
 
+### The mites continue to bite you!
+
+- **Before identify:** wand
+- **Weight:** light
+- **Examine:** Wand of fear (3) A single branch of hickory, its handle wrapped in thick brown leather. The body of this wand is warped and crooked, almost bending back on itself in several places. There are a set of small scratches on the wand that spell out the word "kyhereca". To use this wand you must hold it. It looks light.
+
 ### Module
 
 - **Weight:** light
@@ -2963,6 +3021,12 @@ Nobody has written down yet where these come from.
 
 - **Damage:** edged 46
 
+### A Olotech 4000 Napalm Hucker (9)
+
+- **Before identify:** cannon
+- **Weight:** light
+- **Examine:** This Olotech 4000 Napalm Hucker is composed of two pieces, the barrel and the tank. The barrel is a two-foot long metal tube with a four-inch diameter. Extending from the side of the barrel, is a handle with a push-button trigger device. There is also a small LCD screen on the side of the barrel indicating the number of napalm charges that remain. The tank section of the hucker is a eight-inch diameter tank that contains the napalm. On top of the tank is a small, one-way valve that sucks air into the tank to compress the napalm so that it can be hucked. To use the hucker just "huck \<target\>." To use this cannon you must hold it. It looks light.
+
 ### Orange Almondine Garnet
 
 - **Before identify:** misc
@@ -3046,6 +3110,12 @@ Nobody has written down yet where these come from.
 ### Pearl Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little pearl bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
+
+### Pearl Ring of Focus
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** This nearly perfect circle is smooth and cool to the touch. It is without markings and is made of a dark gray steel. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Peasant's Ragged Hat
 
@@ -3828,6 +3898,11 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This is your reward for trying to fly. Looking back on it, you can't quite recapture the thrill you experienced, but this feather is a nice reminder. It is about three inches long, and looks like it may have come from a jay. If you want to practice your flying skills, you could probably try to 'flap using feather', as Hacketoff said it would help. It looks light.
 
+### A small figurine
+
+- **Weight:** light
+- **Examine:** A small figurine of an ancient gargoyle. The painted visage of statue sends shivers running through your body. The talons of gargoyle are made from ivory and the wings from metal. This is a supreme piece of artwork and you wonder if there is any other use for it rather than just to look at. It looks light.
+
 ### A small glass sphere with a hamster in it
 
 - **Examine:** This is a small glass sphere on a pedestal with a hamster in it. The hamster is running on a tiny golden wheel. Its head is arched back and its mouth is open. A can of beer rests on top of the sphere. There must be a hole in the can and the glass sphere because occasionally a drop of beer falls into the sphere down into the hamster's open mouth. There is a small plaque on the pedestal underneath the glass sphere.
@@ -3942,6 +4017,12 @@ Nobody has written down yet where these come from.
 
 - **Damage:** edged 5
 
+### A staff of energy (7)
+
+- **Before identify:** staff
+- **Weight:** light
+- **Examine:** This tall oak staff almost shines in the light, its surface polished till it gleams. Thin platinum wire has been wound around the base of the staff, and the rest of its surface has been carved with intricate runes. Most of the runes are unintelligable, but there is one that is readable that says "energize". To use this staff you must hold it. It looks light.
+
 ### The Staff of Nawglan
 
 - **WC in game:** 15 (blunt)
@@ -4018,6 +4099,13 @@ Nobody has written down yet where these come from.
 - **Area:** Temple of Kourlyn Level 3
 - **Spawns:** semi-unique
 - **About:** Unbreakable. Reward for finding and clearing the shrine on level 3. You cannot wield a weapon with them, but they do their own damage attack instead.
+
+### storm inc. tu-580 laser rifle
+
+- **Before identify:** gun
+- **WC in game:** 11 (radiation)
+- **Weight:** not too heavy
+- **Examine:** A Storm Inc. TU-580 laser rifle The TU-580 laser rifle, manufactured by Storm Inc., has a long, metal barrel attached to a carbon-fiber butt and grip. Extending from the grip, is a short trigger. This weapon creates a highly focused beam of light that can burn a hole through some of the strongest materials. This weapon is in perfect condition. This weapon's classifications: 11 (radiation) This weapon has extended capabilities. This weapon gains benefits from your gun weapon skill. This weapon deals radiation damage. The rifle is currently not loaded. It doesn't look too heavy.
 
 ### A strangely glowing key
 
@@ -4529,6 +4617,10 @@ Nobody has written down yet where these come from.
 - **Resists:** edged 30, blunt 30, electric 40
 - **Note:** lvl 10
 
+### Will o' wisp (hovering)
+
+- **Examine:** A creature of otherworldly legend, the Will o' wisp is a small sphere of sentient energy. Not unlike a ball of living electricity, it is an extremely dangerous foe to combat, due to both its speed and natural immunities to most every damage you can throw at it.
+
 ### A worn and tattered scroll
 
 - **Weight:** light
@@ -4611,6 +4703,12 @@ Nobody has written down yet where these come from.
 - **Before identify:** ring
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
+### Zirconian Ring of Regeneration
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Zirconian Ring of Slow Digestion
 

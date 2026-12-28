@@ -3,7 +3,7 @@
 **Chaos**, mob class 326 to 26k
 
 - **Creator:** Xiola
-- **Align:** Good - 21 (birch the handy hippie, charlie the hippie kitty, chicken, honeycomb the teaching hippie, horse, huge cow, ...) Neutral - 5 (ferrah the sewing hippie, lizzie the pottery hippie, magenta the artistic hippie, roan the groovy hippie, sally the sewing hippie)
+- **Align:** Good - 24 (birch the handy hippie, charlie the hippie kitty, chicken, grampa the old hippie, granny the nagging hippie, honeycomb the teaching hippie, ...) Neutral - 7 (ferrah the sewing hippie, ironbark the tree-hugging hippie, lizzie the pottery hippie, magenta the artistic hippie, maryjane the skipping hippie, roan the groovy hippie, ...)
 - **Rewards:** Quest - #1 Marbles Quest - #69 Scavenger Hunt
 - **Rooms:** 44
 - **Reset:** Natural, usually 30-50 minutes

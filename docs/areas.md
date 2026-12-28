@@ -55,7 +55,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Calvin and Hobbes](areas/calvinandhobbes.md) | 8k to 25k | Good, evil - 4 (calvin, hobbes, moe, stupendous man) |  | calvinandhobbes |
 | [Cap'n Crunch Land](areas/capncrunchland.md) | 8k to 38k | Good - 1 (cap'n horatio crunch) Evil - 1 (jean la foote, the bare foot pirate) Neutral - 11 (alien cap'n crunch, chockle the blob, crunchberry beast, harry s. hippo, seadog, shark, ...) |  | capncrunchland |
 | [Care Bears](areas/carebears.md) | 908 to 133M | 3 Honorable 24 Good 3 Neutral 4 Evil 3 Repulsive and Loathsome | yes | carebears, carebears-most, carebears-all |
-| [Carina's Observatory](areas/carinasobservatory.md) | 13k to 120k | Good - 10 (carina the leading astronomer, cepheus the stargazer, observatory scientist, observatory specialist, observatory technician, rude tourist, ...) |  | observatory |
+| [Carina's Observatory](areas/carinasobservatory.md) | 13k to 120k | Good - 12 (belligerent tourist (mean), carina the leading astronomer, cepheus the stargazer, observatory scientist, observatory specialist, observatory technician, ...) |  | observatory |
 | [Chaos Candy Store](areas/chaoscandystore.md) | 92 to 20k | Good - 2 (golden haired girl, ice knight) Evil - 12 (bella the secretary, benny the goblin flunky, don ravioli, donny the goblin flunky, frankie the goblin flunky, johnny knuckles, ...) Neutral - 1 (frosty the snowman) |  | chaoscandystore |
 | [Chaos Cinemaplex](areas/chaoscinemaplex.md) | 951 to 44k | Good - 30 (the victims, strippers, school girl, orderly, Spencer and the shredded wizard) Evil - 15 (Freddy Krueger and his Freds, Jason Voorhees, Michael Meyers, Leatherface, Chucky, Cujo, Dolen, a janitor, a hanging victim) Neutral - 2 (Jaws, the blob) |  | chaoscinemaplex |
 | [Chaos Laundry](areas/chaoslaundry.md) | 8k to 27k | Neutral (1) Evil (2) Repulsive and loathsome (1) |  |  |
@@ -116,7 +116,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Happy Ed's Chinchilla Farm](areas/happyedschinchillafarm.md) | 5k to 36k | Neutral - 1 (baby chinchilla) |  | chin1 |
 | [Haunted House](areas/hauntedhouse.md) | 2k to 44k | Evil - 6 (banshee, bat, ghost, lich, skeleton, zombie) |  | hauntedhouse |
 | [Hellpit](areas/hellpit.md) | 26k to 78k | Evil - 1 (shakkamar the pit lord) |  | hellpit |
-| [Hippie Commune](areas/hippiecommune.md) | 326 to 26k | Good - 21 (birch the handy hippie, charlie the hippie kitty, chicken, honeycomb the teaching hippie, horse, huge cow, ...) Neutral - 5 (ferrah the sewing hippie, lizzie the pottery hippie, magenta the artistic hippie, roan the groovy hippie, sally the sewing hippie) |  | hippies |
+| [Hippie Commune](areas/hippiecommune.md) | 326 to 26k | Good - 24 (birch the handy hippie, charlie the hippie kitty, chicken, grampa the old hippie, granny the nagging hippie, honeycomb the teaching hippie, ...) Neutral - 7 (ferrah the sewing hippie, ironbark the tree-hugging hippie, lizzie the pottery hippie, magenta the artistic hippie, maryjane the skipping hippie, roan the groovy hippie, ...) |  | hippies |
 | [Hockey Arena](areas/hockeyarena.md) | 13k to 40k | Neutral - 6 (angry referee, arena official, cyborg defenseman, excited fan, hockey goalie, skeleton right winger) |  | hockeyarena |
 | [Hockey Hall of Fame](areas/hockeyhalloffame.md) | 36k to 121k | Good - 6 (avalanche fan, canucks fan, coyotes fan, gary bettman, nhl commissioner, hurricanes fan, mike bolt, keeper of the cup) |  |  |
 | [Hotel Transylvania](areas/hoteltransylvania.md) | 34 to 616M | Neutral | yes | hoteltrans, hoteltrans2, hoteltrans3 |
@@ -182,8 +182,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Prehistoric Earth](areas/prehistoricearth.md) | 17k to 39k |  |  |  |
 | [Pulp Fiction](areas/pulpfiction.md) | 3k to 176k | Good - 4 (butch coolidge, donatsu masuta, fabienne, officer marvin nash) Evil - 64 (bambi brewster, black suited bodyguard, black suited goon, black suited hitman, black suited punk, bobbi jo haggard, ...) Neutral - 11 (acura nsx, black suited homeless guy, black suited junkie, bonnie dimmick, dean martin, ed sullivan, ...) |  | pulpfiction |
 | [Puppy Mill](areas/puppymill.md) | 96 to 4.5M | Evil | yes | puppies |
-| [Queen of Hearts' Garden 2.0](areas/queenofheartsgarden20.md) | 20M to 71M |  |  |  |
-| [Queen of Hearts' Garden](areas/queenofheartsgarden.md) | 150 to 2k |  |  |  |
+| [Queen of Hearts' Garden 2.0](areas/queenofheartsgarden20.md) | 20M to 71M | Neutral - 10 (10 of hearts, 2 of hearts, 3 of hearts, 4 of hearts, 5 of hearts, 6 of hearts, ...) |  |  |
+| [Queen of Hearts' Garden](areas/queenofheartsgarden.md) | 150 to 2k | Evil - 1 (queen of hearts) Neutral - 3 (5 of hearts, 8 of hearts, gardener) |  |  |
 | [R'lyeh](areas/rlyeh.md) | 373 to 35k | Neutral - 9 Evil - 82 Repulsive and Loathsome - 1 |  | rlyeh |
 | [Radioactive Sewer](areas/radioactivesewer.md) | 92 to 417 | Neutral - 7 (big black fly (mutator), fat transparent worm (mutator), floating thingie (mutator), mosquito buzzing about (mutator), mutation (mutator), scrawler scrawling about (mutator), ...) |  | radioactivesewer |
 | [Rampage of the Piggies](areas/rampageofthepiggies.md) | 2k to 35k | Good - 2 (gordon the guard, grundy) |  |  |
@@ -193,7 +193,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Seinfeld Studio Set](areas/seinfeldstudioset.md) | 92 to 31k | Good - 15 (babu bot, elaine benes, enzio, estelle costanza, fat naked man, frank costanza, ...) Evil - 3 (george costanza, george steinbrenner, soup nazi) Neutral - 1 (new york yankee fan (gloating)) |  | seinfeldstudioset |
 | [Sesame Street](areas/sesamestreet.md) | 80 to 786 | Good - 1 (big bird) |  |  |
 | [Shady Oaks Asylum](areas/shadyoaksasylum.md) | 92 to 786 |  |  |  |
-| [Silicon Caverns](areas/siliconcaverns.md) | 11k to 73k |  |  | siliconcaverns |
+| [Silicon Caverns](areas/siliconcaverns.md) | 11k to 73k | Neutral - 5 (enormous silicoid, huge silicoid, large silicoid, small silicoid, tiny silicoid) |  | siliconcaverns |
 | [Simpsons 2.0](areas/simpsons20.md) | 39k to 1.7B | Good - 56 (barney gumble (drunk), bart is playing 3k, bart is reading some comics, bart is sitting on the curb (bored), bea simmons, campy film director, ...) Evil - 19 (actor troy mcclure, bart is writing something clever on the blackboard, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, dolph the bully (wicked nasty), ...) Neutral - 9 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), large attack hound, pack of cute puppies, ...) |  | simpsons-plant, simpsons-plant-short, simpsons2 |
 | [Sin City](areas/sincity.md) | 149 to 18k | Evil - 8 (envy, gluttony, greed, lust, pride, sloth, ...) |  | sincity |
 | [Smileyland](areas/smileyland.md) | 615 to 22k | Primarily good, evil - 3 ( d:), :1, p)) |  | smileyland |
@@ -207,7 +207,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Summerset Warrens 2.0](areas/summersetwarrens20.md) | 12M to 42M | Neutral - 14 (centany, chestnut, cow, duckling, elven mercenary, hainthinnang, ...) |  | summerset2 |
 | [Summerset Warrens](areas/summersetwarrens.md) | 4k to 62k | Neutral - 10 (centany, chestnut, cow, duckling, hainthinnang, hlessinen, ...) |  | summerset |
 | [Sweetboots' House](areas/sweetbootshouse.md) | 92 to 41k | Good - 3 (cobra commander, elliot shoemaker, fred schneider) Evil - 3 (marilyn roast, o.j. simpson, tun-gai hirroshima) Neutral - 2 (broom, steve roast) |  | sweetbootshouse |
-| [Tao Te Cheng](areas/taotecheng.md) | 15k to 222M |  |  | tao |
+| [Tao Te Cheng](areas/taotecheng.md) | 15k to 222M | Good - 13 (beauty, bigmind, death, emptiness, everything, insubstance, ...) Evil - 14 (birth, dark, discord, earth, harmony, heaven, ...) |  | tao |
 | [Teenage Mutant Turtles](areas/teenagemutantturtles.md) | 2k to 32k | Good - 2 (sewer rat, spider) Evil - 1 (evil shredder) Neutral - 14 (april o'neil, ace reporter, beebop, casey jones, donatello, foot clan member, horrible sewer monster, ...) |  |  |
 | [Tencho](areas/tencho.md) |  |  |  |  |
 | [Terra's Terrific Treehouse](areas/terrasterrifictreehouse.md) | 8k to 720M | Neutral | yes | treehouse, treehouse-easy, treehouse-blue, treehouse-red, treehouse-green, treehouse-white, treehouse-hammer, treehouse-purple, treehouse-poop |
@@ -226,7 +226,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [The Soda Jerk](areas/sodajerk.md) |  |  |  |  |
 | [The Tabard Inn](areas/tabardinn.md) | 3k to 130k |  |  |  |
 | [The Ten Commandments](areas/tencommandments.md) | 3k to 866k | Good - 1 (small sheep) |  | tencommandments |
-| [The Zodiac](areas/zodiac.md) | 13k to 143k |  |  |  |
+| [The Zodiac](areas/zodiac.md) | 13k to 143k | Neutral - 13 (aquarius the water bearer, aries the ram, cancer the crab, capricorn the sea-goat, eternus, the smith of the cosmos, gemini brother, ...) |  |  |
 | [Toddler House](areas/toddlerhouse.md) | 15k to 22k | Neutral - 4 (crayon drawing monster, diaper pail monster, dirty clothes monster, toy monster) |  | toddlerhouse |
 | [Tornado](areas/tornado.md) | 71 to 13k |  |  |  |
 | [Toy Factory](areas/toyfactory.md) | 2k to 23k | Good - 3 (rudolph the red nosed reindeer, santa claus, toy soldier) Neutral - 1 (santa claus's little elf) |  | toyfactory |
@@ -238,9 +238,9 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Unknown](areas/unknown.md) |  |  |  |  |
 | [Used Car Lot](areas/usedcarlot.md) | 5k to 8k | 4 : Evil |  | usedcarlot |
 | [Veggie Garden](areas/veggiegarden.md) | 6k to 26k |  |  |  |
-| [Vidaria](areas/vidaria.md) | 59k to 291k |  |  |  |
+| [Vidaria](areas/vidaria.md) | 59k to 291k | Evil - 2 (aineras deshaine, jaminian spiderling) |  |  |
 | [Waldo's House](areas/waldoshouse.md) | 373 to 786 |  |  |  |
-| [Walled Lake Central High School](areas/walledlakecentralhighschool.md) | 373 to 51k |  |  | walledlake |
+| [Walled Lake Central High School](areas/walledlakecentralhighschool.md) | 373 to 51k | Good - 10 (bill, dr. cox, dumb jock, miss perfetti, mrs. ervin, mrs. rexroat, ...) Evil - 8 (christen, punk-rock queen, er something..., crowd, heather the elitist, inept counselor, miss burt, mr. ervin, ...) Neutral - 19 (amazonian librarian, brian the freak, dave the freak, disgusting couple, doc, the uberjanitor, ethel, duke of hall monitors, ...) |  | walledlake |
 | [Wandering Refrigerator](areas/wanderingrefrigerator.md) | 8k to 31k | Evil - 1 (lightbulb) |  |  |
 | [Warner Bros Inuit Village](areas/warnerbrosinuitvillage.md) | 9k to 24k |  |  |  |
 | [Winnie the Pooh](areas/winniethepooh.md) | 407 to 109k | Good - 1 (ant) |  |  |
@@ -259,7 +259,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 |---|---|---|---|---|
 | [A Forest Trail](areas/foresttrail.md) | 22k to 41k |  |  |  |
 | [A Hidden Crevice](areas/hiddencrevice.md) | 1k to 18k | Neutral - 1 (small, agile bat) |  | hiddencrevice |
-| [A Missionary Camp](areas/missionarycamp.md) | 155 to 3k |  |  |  |
+| [A Missionary Camp](areas/missionarycamp.md) | 155 to 3k | Good - 3 (pilgrim, priest of kecyc, priestess of kecyc) |  |  |
 | [A Quiet Henge](areas/quiethenge.md) | 2k to 32k | Good - 3 (aurelan sidhe, herald of summer, dancing fae, silvana sidhe, herald of winter) Evil - 2 (hunched fae, twisted fae) Neutral - 1 (smiling fae) |  | quiethenge |
 | [A Rastafan Area](areas/rastafanarea.md) |  |  |  |  |
 | [Abandoned Drow Temple](areas/abandoneddrowtemple.md) |  |  |  |  |
@@ -283,7 +283,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Askar's Manor](areas/askarsmanor.md) | 43 to 150k |  |  | askarsmanor |
 | [Attrition](areas/attrition.md) | 34 to 373 |  |  |  |
 | [Aunt May's Cottage](areas/auntmayscottage.md) | 373 to 8k | Good - 3 (aunt may, honey dewdrop, petal autumfall) Neutral - 4 (leaf floatingseeds, little floatingseeds, little rosethorn, sparkle summerblossom) |  | auntmay |
-| [Azra's Tunnel](areas/azrastunnel.md) | 13k to 68k |  |  |  |
+| [Azra's Tunnel](areas/azrastunnel.md) | 13k to 68k | Evil - 1 (skeletal figure) |  |  |
 | [Azral's Tower](areas/azralstower.md) | 30k to 32k | Evil - 1 (ghost of azral) |  | azralstower |
 | [Azziruth's Lair](areas/azziruthslair.md) | 574k to 599k |  |  | azziruthslair |
 | [Balooga Falls](areas/baloogafalls.md) | 43 to 3.5M |  |  |  |
@@ -316,14 +316,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Clear Falls Valley](areas/clearfallsvalley.md) | 2k to 7k | 7 - Neutral |  | clearfallsvalley |
 | [Colosseum](areas/colosseum.md) |  | Good - 1 (guard) |  | colosseum |
 | [Cottage](areas/cottage.md) | 13k to 32k |  |  |  |
-| [Cove of the Three](areas/coveofthethree.md) | 51k to 1.7M |  |  |  |
+| [Cove of the Three](areas/coveofthethree.md) | 51k to 1.7M | Evil - 3 (brenan ovranam, warlock of the demoniac triad, raqna klaver, warlock of the demoniac triad, tyra janera, warlock of the demoniac triad) |  |  |
 | [Crevice in the Hills](areas/creviceinthehills.md) | 13k to 47k |  |  |  |
 | [Crystal Tunnel](areas/crystaltunnel.md) | 13k to 137k | Neutral - 5 (crystalline lady, crystalline warrior, crystalline worker, onyxx, the crystalline overseer, quartz, the crystalline warleader) |  | crystaltunnel |
 | [Dark Cavern](areas/darkcavern.md) | 13k to 84k |  |  |  |
 | [Darklynd Park](areas/darklyndpark.md) | 3k to 9k | Good - 1 (pack of feral cats) Evil - 1 (feral dog) Neutral - 1 (red fox) |  | darklyndpark |
 | [Deep Mountain](areas/deepmountain.md) | 326 to 257M | Evil - 21 (aranow, carrion crawler (black), carrion crawler (blue), carrion crawler (green), carrion crawler (red), carrion crawler (white), ...) Neutral - 1 (enormous, vicious purple worm) |  | deepmountain |
 | [Demon Summoners](areas/demonsummoners.md) | 9k to 74k | Evil - 1 (rathanon, master summoner of the seventh circle) |  | demonsummoners |
-| [Der'Thalas](areas/derthalas.md) | 9k to 3.7M |  |  | derthalas, derthalas-easy |
+| [Der'Thalas](areas/derthalas.md) | 9k to 3.7M | Evil - 38 (dark treant (adult), dark treant (elder), dark treant (young), dark wraith (elven), deer (undead), der'thalas guard (ghostly), ...) Neutral - 2 (will o' wisp (hovering), young dark treant) |  | derthalas, derthalas-easy |
 | [Desert Keep](areas/desertkeep.md) | 11k to 42k |  |  |  |
 | [Desert Nomad Village](areas/desertnomadvillage.md) | 18k to 48k | Good - 5 (nomadic man, nomadic woman, said (scholarly), shepherd, young girl) Neutral - 1 (goat) |  | nomads |
 | [Desert Palace](areas/desertpalace.md) | 8k to 73k | 2 - Evil 4 - Neutral 3 - Good |  | desertpalace |
@@ -417,7 +417,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Lair of the Ogre](areas/lairoftheogre.md) |  |  |  |  |
 | [Land of the Ice People](areas/landoftheicepeople.md) | 71 to 110k | Neutral - 5 (crystal elder, ice child, ice man, ice woman, ice youth) |  | icyblue |
 | [Larem Cemetery](areas/laremcemetery.md) | 177k to 536k | Evil - 8 Repulsive and Loathsome - 1 |  | larem-cemetery |
-| [Lemuria Dream](areas/lemuriadream.md) | 8k to 30k |  |  |  |
+| [Lemuria Dream](areas/lemuriadream.md) | 8k to 30k | Good - 1 (longshoreman) Evil - 1 (merchant) Neutral - 4 (guardsman, ruffian, sailor, street kid) |  |  |
 | [Lleera's Tree](areas/lleerastree.md) | 9.9k to 11k |  |  |  |
 | [Longshadow Battleground](areas/longshadowbattleground.md) | 68k to 16.3M* |  |  | longshadow, longshadow-elf, longshadow-orc |
 | [Longshadow Camp](areas/longshadowcamp.md) | 375k to 4M |  |  |  |
@@ -427,7 +427,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Marble Castle](areas/marblecastle.md) |  | Honorable |  |  |
 | [Marble Plinths](areas/marbleplinths.md) | 2M to 201M | Neutral - 1 (aspirant for the queen's favor) |  |  |
 | [Marsh Goblins](areas/marshgoblins.md) | 13k to 16k |  |  | marshgoblins |
-| [Masque](areas/masque.md) | 92k to 272k |  |  |  |
+| [Masque](areas/masque.md) | 92k to 272k | Good - 1 (lost and bewildered knight) Evil - 4 (crysania, mistress of the dark waters, ghoul of the damned, phantom, shade) |  |  |
 | [Maze](areas/maze.md) | 6k to 29k |  |  |  |
 | [Medlar Castle](areas/medlarcastle.md) | 175 to 877k | Good - 3 (medlar guard captain (empowered), storm giant guard, wandering storm giant) Evil - 1 (celestial sorceress (darkened)) Neutral - 2 (rat, snowcat) |  | medlarcastle |
 | [Menhirs](areas/menhirs.md) | 34 to 78k | Evil - 1 (dark cleric) Neutral - 4 (horned owl, small deer, small furry vole, small gray mouse) |  | menhirs |
@@ -436,12 +436,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Monte's Well](areas/monteswell.md) | 24k to 27k | neutral |  | monteswell |
 | [Mordenheim's Manor](areas/mordenheimsmanor.md) | 14k to 3.1M | Evil - 1 (flesh golem) |  |  |
 | [Mount Knivur Expansion](areas/mountknivurexpansion.md) | 32k to 126k | Neutral - 5 (hirad bonedigger, kuthim, a dwarven archeologist, labour of moles, vicious mole, yadik, a dwarven archeologist) |  | mountknivurexpansion |
-| [Mount Knivur](areas/mountknivur.md) | 373 to 70k | Evil - 1 (orcish battallion commander) Neutral - 41 (deif, the under-paid dwarven miner, dim, knivur homeguard sentry, djuoif, the tired dwarven miner, dmioou, knivur homeguard sentry, dmuoh, knivur homeguard sentry, drunk dwarf, ...) |  | mountknivur |
+| [Mount Knivur](areas/mountknivur.md) | 373 to 70k | Evil - 1 (orcish battallion commander) Neutral - 75 (bsoiaa, a generous dwarf, caay, knivur homeguard sentry, coip, the under-paid dwarven miner, cot, a muscular apprentice blacksmith, deif, the under-paid dwarven miner, deul, knivur homeguard legionnaire, ...) |  | mountknivur |
 | [Mount Perplexus](areas/mountperplexus.md) | 21k to 368k | Evil - 9 (jeroen gutjahr, captain of the guard, pilar galan, high priest of xaba, susan turvey, apprentice mage, white drake, wilhelm muller, acolyte of xaba, xymethilyor fighter, ...) Neutral - 1 (ice golem - guarding) |  | mountperplexus |
 | [Mount Silvermoon](areas/mountsilvermoon.md) | 6k to 187k | Good - 1 (arcadia silvermoon) Neutral - 2 (soulscorch, arcadia's phoenix, three of spades) |  | mountsilvermoon |
 | [Mountain](areas/mountain.md) | 30k to 117k |  |  |  |
 | [Murus Faralain 2.0](areas/murusfaralain20.md) | 12.2M to 57.8M |  |  | murus2 |
-| [Murus Faralain](areas/murusfaralain.md) | 101 to 68k | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 7 (alhoon, barbazu, blue erinyes, gray erinyes, green erinyes, osyluth, ...) Neutral - 4 (banana spider, black panther hunting in the dark, dark jaguarundi hunting in the dark, tropical fern) |  | murus1 |
+| [Murus Faralain](areas/murusfaralain.md) | 101 to 68k | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 8 (alhoon, barbazu, blue erinyes, gray erinyes, green erinyes, osyluth, ...) Neutral - 5 (banana spider, black panther hunting in the dark, dark jaguarundi hunting in the dark, guardian beholder, tropical fern) |  | murus1 |
 | [Naiad Lair](areas/naiadlair.md) | 6k to 12k | Neutral - 3 (a gorgeous naiad, a large catfish, a moving water plant) |  | naiadlair |
 | [Necromancer's Lair](areas/necromancerslair.md) | 10k to 204k | Evil Neutral Repulsive and loathsome |  | necromancerslair |
 | [Necropolis](areas/necropolis.md) | 1M to 339M |  |  |  |
@@ -660,8 +660,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Impact Crater](areas/impactcrater.md) |  |  |  |  |
 | [Incinerator](areas/incinerator.md) | 8k to 45k | Evil |  |  |
 | [Jeremy's Swamp](areas/jeremysswamp.md) | 7k to 14k | 2 - Neutral |  |  |
-| [Kilton Research Inc. 2.0](areas/kiltonresearchinc20.md) | 1.4M to 2.6M |  |  | kiltonresearch20 |
-| [Kilton Research Inc.](areas/kiltonreserachinc.md) | 18k to 724k |  |  | kiltonresearch |
+| [Kilton Research Inc. 2.0](areas/kiltonresearchinc20.md) | 1.4M to 2.6M | Neutral - 22 (alan, a rugged teamster, amanda, a cute secretary, bill, a rugged teamster, catherine, a cute secretary, frantic researcher, gabe, a rugged teamster, ...) |  | kiltonresearch20 |
+| [Kilton Research Inc.](areas/kiltonreserachinc.md) | 18k to 724k | Neutral - 19 (amanda, a cute secretary, bill, a rugged teamster, catherine, a cute secretary, frantic researcher, john, a rugged teamster, large bright blue frog, ...) |  | kiltonresearch |
 | [Kord Mutual](areas/kordmutual.md) | 18k to 22k | Evil - 4 (five-year-old delinquent, truck driver, typical fat driver, typical male driver) Neutral - 2 (1973 plymouth duster, back from the dead, mitsubishi nightliner driven by a couple of five-year-olds) |  | kordmutual |
 | [Last Chance Truck Stop](areas/lastchancetruckstop.md) | 15k to 60k | 3 : Evil 1 : Neutral 1 : Good |  | lastchancetruckstop |
 | [Lost City](areas/lostcity.md) | 8k to 156k | 4 - Good 10 - Neutral 13 - Evil |  | lostcity |
@@ -689,7 +689,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Oil Storage Cave](areas/oilstoragecave.md) | 12k to 13k |  |  |  |
 | [Old Guard Tower](areas/oldguardtower.md) | 984 to 5k |  |  |  |
 | [Old Sewers](areas/oldsewers.md) |  |  |  |  |
-| [Outlaw's Train](areas/outlawstrain.md) | 4k to 37k |  |  |  |
+| [Outlaw's Train](areas/outlawstrain.md) | 4k to 37k | Neutral - 4 (captain zook, hobo, old train engineer, quip captain of the guard) |  |  |
 | [Patisserie](areas/patisserie.md) | 1.3M to 1.3M |  |  |  |
 | [Pittsburgh](areas/pittsburgh.md) | 34 to 73k | Neutral |  | pittsburgh |
 | [Redneck Trailer](areas/rednecktrailer.md) | 2k to 20k | Evil - 3 (billy bob hudson, jaws hudson the cybernetic pit bull, tom hudson) Neutral - 2 (sam hudson, tracy hudson) |  | rednecktrailer |
@@ -709,7 +709,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Starcraft:Broodwar](areas/starcraftbroodwar.md) | 20k to 2B |  |  | starcraft2 |
 | [Stonemaze Pass](areas/stonemazepass3.md) |  |  |  |  |
 | [Subway Sandwich Shop](areas/subwaysandwichshop.md) | 71 to 163 |  |  |  |
-| [Supply Shuttle](areas/supplyshuttle.md) | 189k to 189k |  |  |  |
+| [Supply Shuttle](areas/supplyshuttle.md) | 189k to 189k | Neutral - 1 (robot) |  |  |
 | [Swamp Lake](areas/swamplake.md) | 11k to 20k | 2 - Evil |  | swamplake |
 | [Swamp Tunnel](areas/swamptunnel.md) | 4k to 5k |  |  |  |
 | [Swede Research Center](areas/swederesearchcenter.md) | 92 to 59k | Evil - 1 (cybergenic robot) Neutral - 9 (berra svensson, a swedish scientist, big guardian dog, borje karlsson the computer scientist, gwiiis the research project, lars olsson the master scientist, old crow flying around, ...) |  | swederesearchcenter |
