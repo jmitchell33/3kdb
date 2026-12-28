@@ -207,15 +207,15 @@
 
 #NOP -- .botRideGo: a ride the bot took has landed. Normally its room sends the next step, else the bot looks.;
 #NOP -- bot[ride_held] is the step it landed with. While that step is still unsent it looks again every 4 seconds, up to 10 times,;
-#NOP -- because one look can get lost and the bot would stand there for good. A fight is waited out first.;
+#NOP -- because one look can get lost and the bot would stand there for good. A fight is waited out first and uses up none of them.;
 #alias {.botRideGo} {
     #if {!$bot[active] || $bot[paused] || @ride_waiting{} || "$bot[ride_held]" != "$bot[step]" || $bot[ride_tries] >= 10} {
         #var bot[ride_held] 0;
         #var bot[ride_tries] 0;
         #return;
     };
-    #math bot[ride_tries] {$bot[ride_tries] + 1};
     #if {!$incombat} {
+        #math bot[ride_tries] {$bot[ride_tries] + 1};
         glance;
     };
     #NOP -- The bot can be done by then, and .botRideGo is gone with it.;
@@ -860,16 +860,21 @@
     };
 } {2};
 
-#NOP -- The last step is on its way. Hold until bot_finish_on shows up, or 60 seconds in case it never does;
+#NOP -- The last step is on its way. Hold until bot_finish_on shows up, or 60 seconds in case it never does.;
+#NOP -- A bot whose finish line takes longer sets bot_finish_max to its own number of seconds.;
 #alias {.botFinishWait} {
     #var bot[finish_wait] 1;
+    #var bot_finish_secs 60;
+    #if {&{bot_finish_max}} {
+        #var bot_finish_secs {$bot_finish_max};
+    };
     #echo {<ffa>Last step sent, the bot finishes once it gets there.<088>};
     #delay {bot_finish} {
         #if {"$bot[finish_wait]" == "1"} {
             #echo {<faa>The bot's finish line never came, finishing here.<088>};
             .botFinishArrived;
         };
-    } {60};
+    } {$bot_finish_secs};
 };
 
 #NOP -- bot_finish_vnum came: the room line names the same room as the map room the bot finishes in.;

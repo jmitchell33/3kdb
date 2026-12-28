@@ -2546,6 +2546,38 @@
 #NOP Mordenheim's Manor;
 #NOP -- The trap door out of the Power Room is just out of reach now and then. It counts as a slip, so a bot or step walk climbs again.;
 #action {^You try with great effort to climb through the trap door,$} {.mapSlip} {2};
+#NOP Der'Thalas;
+#NOP -- The dungeon gate and the oak door of the aviary storeroom in the ruined keep stay shut without a key, and rubble seals two doorways of the gatehouse.;
+#action {^You don't have the key to open the {door|gate}.$} {mapUndo} {2};
+#action {^The collapsed stone wall has sealed the %w passageway shut.$} {mapUndo} {2};
+
+#NOP Masque;
+#NOP -- The graveyard gate needs a figurine on the shadow of its emblem and opens three seconds later. The masque_gate ride (rides.tin) waits for that.;
+#action {^slowly opens up to the north.$}
+{
+    #if {"$ride[state]" == "wait" && "$ride[name]" == "masque_gate"}
+    {
+        #send {n};
+    };
+} {2};
+#action {^You have no figurine to use.$}
+{
+    #if {"$ride[state]" == "wait" && "$ride[name]" == "masque_gate"}
+    {
+        #delay {masque_gate} {.masque_no_figurine} {2};
+    };
+} {2};
+#alias {.masque_no_figurine}
+{
+    #if {"$ride[state]" == "wait" && "$ride[name]" == "masque_gate"}
+    {
+        #echo {<faa>The gate is shut and you have no figurine for it.<088>};
+        #echo {  A small boy hides at the river bank, one step south of the path. <cfc>search willows<088> finds him.};
+        #echo {  Attack him once (<cfc>kill raymond<088>) and he runs off and drops the figurine.};
+        .ride_giveup;
+    };
+};
+
 #NOP Ravenloft Castle;
 #action {^You warily step out onto the cold, damp ground.} {#map goto 20756}
 #action {^You then step out of the coach and find yourself back} {#map goto 4631}
@@ -2887,6 +2919,10 @@
     #regex {%0} {^{.*} \({[^()]*}\)$} {
         #var map_stayed_name {&1};
         #var map_stayed_exits {&2};
+    };
+    #NOP -- The trails in the woods of Ravenloft get one of these names at random on each visit, so they count as one.;
+    #if {"$map_stayed_name" == "shadowy path" || "$map_stayed_name" == "overgrown trail"} {
+        #var map_stayed_name {forgotten path};
     };
     #list map_stayed_exits explode {,};
     #list map_stayed_exits sort;

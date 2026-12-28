@@ -107,6 +107,7 @@ The Great Marble Quest Peeron has wandered Three Kingdoms since its most rudimen
 - [Magenta (Fantasy, Phantom Ship)](marbles/magenta.md)
 - [Maroon (Fantasy, Catapult)](marbles/maroon.md)
 - [Mercury (Fantasy, Rilian's Alchemy Academy)](marbles/mercury.md)
+- [Moonlight - Moonlight Marble (Fantasy, Der'Thalas)](marbles/moonlight.md)
 - [Moonstone (Chaos, Paris: Eiffel Tower)](marbles/moonstone.md)
 - [Moss (Chaos, Land of the Dinosaurs)](marbles/moss.md)
 - [Mud (Chaos, Murky Swamps)](marbles/mud.md)

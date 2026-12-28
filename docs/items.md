@@ -1,6 +1,6 @@
 # Items
 
-The 5,016 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,040 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -10,12 +10,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 ## Realms
 
 - [Chaos](#chaos) (165 areas)
-- [Fantasy](#fantasy) (212 areas)
+- [Fantasy](#fantasy) (214 areas)
 - [Science](#science) (82 areas)
 - [Pinnacle](#pinnacle) (1 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (282 items)
-- [Area not known](items/noarea.md) (827 items)
+- [Area not known](items/noarea.md) (823 items)
 
 ## Chaos
 
@@ -230,12 +230,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Chapel](items/chapel.md) | 15 |
 | [Colosseum](items/colosseum.md) | 3 |
 | [Cottage](items/cottage.md) | 1 |
+| [Cove of the Three](items/coveofthethree.md) | 4 |
 | [Crevice in the Hills](items/creviceinthehills.md) | 1 |
 | [Crystal Tunnel](items/crystaltunnel.md) | 5 |
 | [Darklynd Park](items/darklyndpark.md) | 3 |
 | [Deep Mountain](items/deepmountain.md) | 34 |
 | [Demon Summoners](items/demonsummoners.md) | 1 |
-| [Der'Thalas](items/derthalas.md) | 12 |
+| [Der'Thalas](items/derthalas.md) | 28 |
 | [Desert Keep](items/desertkeep.md) | 2 |
 | [Desert Nomad Village](items/desertnomadvillage.md) | 10 |
 | [Desert Palace](items/desertpalace.md) | 7 |
@@ -312,13 +313,14 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Lovers](items/lovers.md) | 1 |
 | [Mage Tower](items/magetower.md) | 6 |
 | [Marble Plinths](items/marbleplinths.md) | 1 |
+| [Masque](items/masque.md) | 10 |
 | [Medlar Castle](items/medlarcastle.md) | 10 |
 | [Menhirs](items/menhirs.md) | 7 |
 | [Mine](items/mine.md) | 3 |
 | [Momentory Keep](items/momentorykeep.md) | 6 |
 | [Monte's Well](items/monteswell.md) | 1 |
 | [Mordenheim's Manor](items/mordenheimsmanor.md) | 1 |
-| [Mount Knivur](items/mountknivur.md) | 16 |
+| [Mount Knivur](items/mountknivur.md) | 17 |
 | [Mount Knivur Expansion](items/mountknivurexpansion.md) | 5 |
 | [Mount Perplexus](items/mountperplexus.md) | 15 |
 | [Mount Silvermoon](items/mountsilvermoon.md) | 7 |

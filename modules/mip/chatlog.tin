@@ -574,6 +574,13 @@
 	};
 };
 
+#NOP -- .tell_sound <who>: mobs send tells too, some over and over. A player's name is one word, so a name with a space makes no sound.;
+#alias {.tell_sound} {
+	#if {"%0" == "{\S+}"} {
+		.sound tell;
+	};
+};
+
 #NOP -- Shared alt tell handler: runs the blacklist check, then sends to the chat window, tells discord and the log;
 #alias {.processAltTell} {
 	#undelay {altTellFlush};
@@ -910,7 +917,7 @@
 								} {
 									update_chat <178>$mip[comm][source] + $chat[group]<088>: $mip[comm][data];
 								};
-								.sound tell;
+								.tell_sound {$mip[comm][source]};
 							};
 						} {
 							#var tf_same 1;
@@ -936,7 +943,7 @@
 									} {
 										update_chat <178>$mip[comm][source] + $chat[group]<088>: $mip[comm][data];
 									};
-									.sound tell;
+									.tell_sound {$mip[comm][source]};
 								};
 							} {
 								#NOP -- The tell action did not register this sender, so the tell was dropped here;
@@ -1031,7 +1038,7 @@
 			} {
 				update_chat <178>$tf_src + $tf_group<088>: $tf_data;
 			};
-			.sound tell;
+			.tell_sound {$tf_src};
 		};
 	};
 	#var chat[tell_wait] {};

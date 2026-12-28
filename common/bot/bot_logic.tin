@@ -154,6 +154,17 @@
     #echo {  <ccc>Type <cfc>botlist<ccc> to see every bot, or <cfc>botlist <words><ccc> to search.<088>};
 } {2};
 
+#NOP -- .bot_let_go: a bot started on top of one that still runs. The running one never reached its end, where bot_release lets go;
+#NOP -- of what it kept for its run (common/bot/generic.tin), so that happens here before the new bot file is read.;
+#alias {.bot_let_go}
+{
+    #if {&{bot_release} && "$bot_release" != ""}
+    {
+        $bot_release;
+    };
+    #unvar bot_release;
+};
+
 #alias {+%1} {
     .bot_known {%1};
     #if {!$bot_known} {
@@ -174,9 +185,10 @@
             #var bot[avoid_mobs] {};
             #NOP -- The bcy loop setting, for a bot the cycle starts (common/bot/bot_cycle.tin).;
             .cycle_loop_apply {$index};
-            .bot_run_start;
         };
     };
+    #NOP -- Outside the loop, so a bot that is in the list twice still walks to its start room only once.;
+    .bot_run_start;
     
     #NOP -- .stop only exists once a bot is loaded, so until then it cancels this start instead;
     #if {"$bot[active]" != "1"} {
@@ -193,6 +205,7 @@
         };
     };
     #delay {bot_start} {
+        .bot_let_go;
         #read common/bot/bots/$bot[file].tin;
         update_xp start;
         .pre_bot_check;
@@ -211,6 +224,7 @@
     #macro {1} {
         .bot_run_start;
         #delay {bot_start} {
+            .bot_let_go;
             #read common/bot/bots/$bot[file].tin;
             update_xp start;
             .pre_bot_check;
@@ -224,6 +238,7 @@
     #macro {2} {
         #map goto $bot[start_vnum];
         #delay {bot_start} {
+            .bot_let_go;
             #read common/bot/bots/$bot[file].tin;
             update_xp start;
             .pre_bot_check;
@@ -258,6 +273,7 @@
     };
 
     #delay .2 {#if {$curvnum == $bot[start_vnum]} {
+        .bot_let_go;
         #read common/bot/bots/$bot[file].tin;
         update_xp start;
         .pre_bot_check;
@@ -269,6 +285,7 @@
         #if $cycle {
             .bot_run_start;
             #delay {bot_start} {
+                .bot_let_go;
                 #read common/bot/bots/$bot[file].tin;
                 update_xp start;
                 .pre_bot_check;

@@ -19,6 +19,7 @@ Items from [Mount Knivur](../areas/mountknivur.md) in Fantasy. In the game: `ida
 | Steel gauntlets | Gloves |  | Gwain, Dwarven Brigade Leader |
 | A steel key | Key |  |  |
 | Sword of cold winter night (enchanted) | Sword | WC 29 | Orcish Commander |
+| A thin shiny staff |  |  | Orcish Commander |
 | A wooden shield |  |  | Kaleen, Dwarven High Elder |
 
 ## Details

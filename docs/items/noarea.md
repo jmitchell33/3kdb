@@ -169,7 +169,6 @@ Nobody has written down yet where these come from.
 | A Cyan Key Card |  |  |  |
 | The Cyber Mop 2600 | Exotic | WC 46 |  |
 | The Cyber Mop 2600 (overclocked) (enchanted) | Exotic | WC 70 |  |
-| Dark elven mace | Mace | WC 40 |  |
 | Dark Green Amulet | Amulet |  |  |
 | Dark Green Boots | Boots |  |  |
 | Dark Green Gloves | Gloves |  |  |
@@ -182,7 +181,6 @@ Nobody has written down yet where these come from.
 | Demon Skull | Helmet | AC 32 |  |
 | Dented helm | Helmet | AC 40 |  |
 | Deprinaut Main Armour | Heavy body | AC 3 |  |
-| Der'Thalasian buckler | Shield | AC 64 |  |
 | A designer business suit | Armour |  |  |
 | Diamond Anklet |  |  |  |
 | Diamond Earrings |  |  |  |
@@ -597,7 +595,6 @@ Nobody has written down yet where these come from.
 | Ruby gem |  |  |  |
 | Ruby tinted cloak | Cloak | AC 106 |  |
 | A ruined steel helmet |  |  |  |
-| Ruinic Cloak of the Triad (ensorcelled) | Cloak | AC 21 |  |
 | A sachet of powdered egg |  |  |  |
 | Saffron Marble |  |  |  |
 | Scalemail +1 | Armour |  |  |
@@ -642,7 +639,6 @@ Nobody has written down yet where these come from.
 | Sienna Marble |  |  |  |
 | Silicon Marble |  |  |  |
 | Silk Gloves of Nobility | Gloves | AC 12 |  |
-| silken robe | Cloak | AC 10 |  |
 | A silver dime |  |  |  |
 | Silver Dragon Scale (magical) | Heavy body | AC 92 |  |
 | Silver Flute | Misc |  |  |
@@ -1608,10 +1604,6 @@ Nobody has written down yet where these come from.
 
 - **Damage:** poison 70
 
-### Dark elven mace
-
-- **Damage:** blunt 30, mind 10
-
 ### Dark Green Amulet
 
 - **Stats:** +7 str
@@ -1667,10 +1659,6 @@ Nobody has written down yet where these come from.
 ### Deprinaut Main Armour
 
 - **Resists:** edged 3
-
-### Der'Thalasian buckler
-
-- **Resists:** edged 12, blunt 12, mind 40
 
 ### A designer business suit
 
@@ -3580,10 +3568,6 @@ Nobody has written down yet where these come from.
 
 - **Bind:** BOP, binds when you pick it up
 
-### Ruinic Cloak of the Triad (ensorcelled)
-
-- **Resists:** edged 1, blunt 1, fire 3, ice 3, acid -3, electric 9, mind -2, energy 9
-
 ### A sachet of powdered egg
 
 - **Weight:** light
@@ -3787,10 +3771,6 @@ Nobody has written down yet where these come from.
 ### Silk Gloves of Nobility
 
 - **Resists:** edged 4, fire 4, ice 4
-
-### silken robe
-
-- **Resists:** edged 1, blunt 1, fire 1, ice 1, acid 1, electric 1, mind 1, energy 1, poison 1, radiation 1
 
 ### A silver dime
 
