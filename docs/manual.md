@@ -777,6 +777,8 @@ This is the bot cycler:
 - `bcy- <bot>` removes one.
 - `bcy` shows the next 30 bots, how many are left in the cycle and how long the next bot waits after one ends. `bcy all` lists every one.
 - `bcy delay <seconds>` sets that wait, 8 seconds by default and 3 at the lowest. It is saved. `bcy delay default` puts it back to 8.
+- `bcy loop on` makes the bots the cycle starts repeat their lap until one finds nothing to kill, even a bot that normally does one lap. `bcy loop off` gives each bot one lap. `bcy loop default` goes back to each bot's own setting. It is saved and counts from the next bot the cycle starts. Dungeon bots still do one lap with `on`, and a bot you start by hand keeps its own setting.
+- `bcy loop <bot> <laps>` gives one bot its own number of laps, from 1 to 99, and wins over the setting for the rest. With `bcy loop off` and `bcy loop sewers 3` the sewers bot does 3 laps and every other bot 1. A lap that finds nothing to kill is always the last one. `on` and `off` work in place of the number, and `bcy loop sewers default` takes it off again. `bcy` shows the laps of every bot in a column on the right.
 - `botclear` clears it.
 - `nextarea` starts the next area.
 
@@ -2202,7 +2204,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `..`: tells the bot to walk if it stopped and you don't know why.
 - `.skip`: leave the mob in this room alone and walk on, the bot fights the next mob it finds.
 - `3kdb`: share current bot status on party line.
-- `bcy`: the next 30 bots in the cycler, how many are left, and the wait before the next bot. Usage: `bcy`, `bcy all` (every bot), `bcy delay <seconds>` (3 or more), `bcy delay default` (back to 8)
+- `bcy`: the next 30 bots in the cycler, how many are left, and the wait before the next bot. Usage: `bcy`, `bcy all` (every bot), `bcy delay <seconds>` (3 or more), `bcy delay default` (back to 8) `bcy loop on`, `bcy loop off` or `bcy loop default` sets whether the cycle's bots repeat their lap, and `bcy loop <bot> <laps>` does it for one bot.
 - `bcy+`: add bot to cycler list. Usage: `bcy+ <botalias> - Ex: bcy+ smurfs`
 - `bcy-`: remove bot from cycler list. Usage: `bcy+ <botalias> - Ex: bcy- smurfs`
 - `botclear`: clears bot cycler.

@@ -193,7 +193,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Seinfeld Studio Set](areas/seinfeldstudioset.md) | 92 to 31k | Good - 15 (babu bot, elaine benes, enzio, estelle costanza, fat naked man, frank costanza, ...) Evil - 3 (george costanza, george steinbrenner, soup nazi) Neutral - 1 (new york yankee fan (gloating)) |  | seinfeldstudioset |
 | [Sesame Street](areas/sesamestreet.md) | 80 to 786 | Good - 1 (big bird) |  |  |
 | [Shady Oaks Asylum](areas/shadyoaksasylum.md) | 92 to 786 |  |  |  |
-| [Silicon Caverns](areas/siliconcaverns.md) | 11k to 73k |  |  |  |
+| [Silicon Caverns](areas/siliconcaverns.md) | 11k to 73k |  |  | siliconcaverns |
 | [Simpsons 2.0](areas/simpsons20.md) | 39k to 1.7B | Good - 56 (barney gumble (drunk), bart is playing 3k, bart is reading some comics, bart is sitting on the curb (bored), bea simmons, campy film director, ...) Evil - 19 (actor troy mcclure, bart is writing something clever on the blackboard, burns laboratories winged monkey (experiment #11d), burns laboratories winged monkey (experiment #9a), disgruntled cameraman, dolph the bully (wicked nasty), ...) Neutral - 9 (burnstech(tm) deluxe robotic guard (100% loyal), burnstech(tm) robotic guard (95% loyal), generically animated springfield citizen, gigantic electric bumblebee (buzzing), large attack hound, pack of cute puppies, ...) |  | simpsons-plant, simpsons-plant-short, simpsons2 |
 | [Sin City](areas/sincity.md) | 149 to 18k | Evil - 8 (envy, gluttony, greed, lust, pride, sloth, ...) |  | sincity |
 | [Smileyland](areas/smileyland.md) | 615 to 22k | Primarily good, evil - 3 ( d:), :1, p)) |  | smileyland |
@@ -240,7 +240,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Veggie Garden](areas/veggiegarden.md) | 6k to 26k |  |  |  |
 | [Vidaria](areas/vidaria.md) | 59k to 291k |  |  |  |
 | [Waldo's House](areas/waldoshouse.md) | 373 to 786 |  |  |  |
-| [Walled Lake Central High School](areas/walledlakecentralhighschool.md) | 373 to 51k |  |  |  |
+| [Walled Lake Central High School](areas/walledlakecentralhighschool.md) | 373 to 51k |  |  | walledlake |
 | [Wandering Refrigerator](areas/wanderingrefrigerator.md) | 8k to 31k | Evil - 1 (lightbulb) |  |  |
 | [Warner Bros Inuit Village](areas/warnerbrosinuitvillage.md) | 9k to 24k |  |  |  |
 | [Winnie the Pooh](areas/winniethepooh.md) | 407 to 109k | Good - 1 (ant) |  |  |
@@ -271,7 +271,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Alchemist's House](areas/alchemistshouse.md) | 14k to 196k | Neutral - 1 (hovis the servant) |  |  |
 | [Alizarian Forest](areas/alizarianforest.md) | 123k to 160k | Evil - 6 (undead ghost, undead lich, undead mummy, undead reaper, undead vampire, undead werebeast) |  |  |
 | [Alizarian Tower](areas/alizariantower.md) | 16k to 138k | Evil - 3 (greater demon, lesser demon, planar spirit) |  | alizarian |
-| [Alley](areas/alley.md) | 2k to 3k |  |  | alley |
+| [Alley](areas/alley.md) | 2k to 3k | Evil - 1 (butcher of the sewers) Neutral - 1 (giant albino alligator) |  | alley |
 | [Altar of the Elements](areas/altaroftheelements.md) |  |  |  |  |
 | [An Amethyst Tower](areas/anamethysttower.md) |  |  |  |  |
 | [Ancient Dolmen](areas/ancientdolmen.md) | 156 to 6k | Evil - 3 (bandits) Good - 2 (children) |  | ancientdolmen |
@@ -339,7 +339,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Dragon](areas/dragon.md) | 51k to 102k |  |  | prismatia |
 | [Dreamville](areas/dreamville.md) | 71 to 374k |  |  | dreamville |
 | [Drow Training Grounds](areas/drowtraininggrounds.md) |  |  |  |  |
-| [Druid Copse](areas/druidcopse.md) | 4k to 13k | Good |  |  |
+| [Druid Copse](areas/druidcopse.md) | 4k to 13k | Good |  | druidcopse |
 | [Dryad Tree](areas/dryadtree.md) | 2k to 423k | Good - 1 (a dryad stands here), neutral - 1 (boa constrictor preying on small critters... or players) |  | dryadtree |
 | [Dune Cave](areas/dunecave.md) | 21k to 63k |  |  | dunecave |
 | [Durhal's Ant Caves](areas/durhalsantcaves.md) | 15k to 24k | Evil |  | durhalsantcaves |
@@ -375,7 +375,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Great Lighthouse](areas/greatlighthouse.md) | 26k to 3.5M | Evil - 1 (bugbear) |  | greatlighthouse |
 | [Great Well of Crenda](areas/greatwellofcrenda.md) | 18k to 24M | Good - 4 (ghost of abalone, ghost of nasturtium, ghost of quetzal, guard of the gods) |  | greatwellofcrenda |
 | [Grindur](areas/grindur.md) | 3k to 4k | Good - 5 (boggor the shopkeeper, borin the dwarven carter, cart driver, dundur the dwarven quarry worker, gwili the master stonemason) Neutral - 1 (bajuk, a dwarven trader from knivur) |  | grindur |
-| [Grue Cave](areas/gruecave.md) | 5k to 19k |  |  |  |
+| [Grue Cave](areas/gruecave.md) | 5k to 19k |  |  | gruecave |
 | [Guiles Forest](areas/guilesforest.md) | 33k to 44k | Evil - 2 (huge orcish guard, ugly orcish guard) |  | guilesforest |
 | [Guiles Mansion](areas/guilesmansion.md) | 32k to 376k |  |  |  |
 | [Hacketoff's Bridge](areas/hacketoffsbridge.md) | 184 to 192 |  |  |  |
@@ -522,7 +522,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Temple of Rauthgar](areas/templeofrauthgar.md) | 71k to 83k | Neutral - 1 |  |  |
 | [Temple of the Zombie God](areas/templeofthezombiegod.md) | 33 to 53k | Good - 1 (wyk - the hobbled old necromancer) Evil - 6 (huge zombie, large zombie, strong zombie, thin zombie, weak zombie, zombie (glowing)) |  | templeofthezombiegod |
 | [The Abyss](areas/abyss.md) | 24k to 95.7M |  |  | abyss |
-| [The Angel Garden](areas/angelgarden.md) | 424 to 9k |  |  |  |
+| [The Angel Garden](areas/angelgarden.md) | 424 to 9k | Good - 1 (eseperoth) Evil - 5 (blue hatted gnome, green hatted gnome, purple hatted gnome, red hatted gnome, yellow hatted gnome) |  | angelgarden |
 | [The Barbarian Plains](areas/barbarianplains.md) | 92 to 42k | Good - 8 (dark barbarian man, fat barbarian boy, huge barbarian woman, lean barbarian woman, little barbarian boy, pesky barbarian boy, ...) Neutral - 6 (barbarian hunter, barbarian jemadar, barbarian mystical seer, groundhog, red fox, small black beetle) |  | barbarianplains |
 | [The City of Westersea (Sewer)](areas/cityofwesterseasewer.md) | 997 to  |  |  |  |
 | [The City of Westersea](areas/cityofwestersea.md) | 34 to 29.4M | Evil - 3 (gigantic gelatinous cube, massive ochre jelly, small gelatinous cube) Neutral - 1 (massive anyphaenid sac spider) |  | wsea-slum, wsea-sewer, wsea-reports, cubes, jellies, wsea-box |
@@ -607,7 +607,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Bandit Camp](areas/banditcamp.md) | 5k to 8k | 3 - Neutral |  | banditcamp |
 | [Battlestar Galactica](areas/battlestargalactica.md) | 48k to 133k |  |  |  |
 | [Bomb Shelter](areas/bombshelter.md) | 2k to 24k | Good - 2 Evil - 1 |  | bombshelter |
-| [Bombfreaks' Abbey](areas/bombfreaksabbey.md) | 179 to 51k | Neutral - 5 (anti-technologist child, anti-technologist father, anti-technologist guard, anti-technologist mother, robert, high priest of the bomb worshippers) |  | bombfreaks |
+| [Bombfreaks' Abbey](areas/bombfreaksabbey.md) | 179 to 51k | Neutral - 7 (anti-technologist child, anti-technologist elite guard, anti-technologist father, anti-technologist guard, anti-technologist mother, police chief bailey, ...) |  | bombfreaks |
 | [The Better Late](areas/betterlate.md) | 527k to 2.7M | Evil - 1 (echo) Neutral - 7 (late captain pell, late doctor quill, late merle, late oda finch, late tibbs, late young harlan, ...) |  | betterlate |
 | [Borg Cube](areas/borgcube.md) | 9k to 10k |  |  | borg |
 | [Bots 'R' Us](areas/botsrus.md) | 8k to 41k |  |  |  |
@@ -660,8 +660,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Impact Crater](areas/impactcrater.md) |  |  |  |  |
 | [Incinerator](areas/incinerator.md) | 8k to 45k | Evil |  |  |
 | [Jeremy's Swamp](areas/jeremysswamp.md) | 7k to 14k | 2 - Neutral |  |  |
-| [Kilton Research Inc. 2.0](areas/kiltonresearchinc20.md) | 1.4M to 2.6M |  |  |  |
-| [Kilton Reserach Inc.](areas/kiltonreserachinc.md) | 18k to 724k |  |  |  |
+| [Kilton Research Inc. 2.0](areas/kiltonresearchinc20.md) | 1.4M to 2.6M |  |  | kiltonresearch20 |
+| [Kilton Research Inc.](areas/kiltonreserachinc.md) | 18k to 724k |  |  | kiltonresearch |
 | [Kord Mutual](areas/kordmutual.md) | 18k to 22k | Evil - 4 (five-year-old delinquent, truck driver, typical fat driver, typical male driver) Neutral - 2 (1973 plymouth duster, back from the dead, mitsubishi nightliner driven by a couple of five-year-olds) |  | kordmutual |
 | [Last Chance Truck Stop](areas/lastchancetruckstop.md) | 15k to 60k | 3 : Evil 1 : Neutral 1 : Good |  | lastchancetruckstop |
 | [Lost City](areas/lostcity.md) | 8k to 156k | 4 - Good 10 - Neutral 13 - Evil |  | lostcity |
@@ -783,7 +783,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Pinnacle Arena](areas/pinnaclearena.md) |  |  |  |  |
 | [Pinnacle Bank](areas/pinnaclebank.md) |  |  |  |  |
 | [Pinnacle Bank Vault](areas/pinnaclebankvault.md) |  |  |  |  |
-| [Pinnacle Casino](areas/pinnaclecasino.md) | 97 to 98 | 17 - Neutral |  |  |
+| [Pinnacle Casino](areas/pinnaclecasino.md) | 97 to 98 | 17 - Neutral |  | pinnaclecasino |
 | [Pinnacle Hospital](areas/pinnaclehospital.md) |  |  |  |  |
 | [Pinnacle Humidor](areas/pinnaclehumidor.md) |  |  |  |  |
 | [Pinnacle Law Office](areas/pinnaclelawoffice.md) |  |  |  |  |

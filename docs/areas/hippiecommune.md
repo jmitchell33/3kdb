@@ -9,7 +9,7 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, e, n, climb vine
 - **Getting back:** 2s, w, vortex
-- **Bot mobs:** Hippie, A Mole, Child, A Rabbit, A Mouse, A Raccoon, A Horse, A little sheepie, A huge cow, A chicken
+- **Bot mobs:** Jobe the Harvesting Hippie, Hippie, A Mole, Child, A Rabbit, A Mouse, A Raccoon, A Horse, A little sheepie, A huge cow, A chicken
 - **Bots:** `hippies`
 - **More:** Difficulty among Chaos areas: fairly easy. Hippies of mixed difficulty, some easy, some a real problem. Small players should set wimpy high. A small garden behind the commune is for low levels.
 - **Note:** Climb tree goes up to the children's treehouse and d back down, and door, gate and barn are exits you type by name. Hippies, their children and the farm animals (rabbits, mice, moles, raccoons, sheep, a cow, a horse) wander the huts and fields. Maryjane the Skipping Hippie carries the small red ribbon for the scavenger hunt, and the hemp marble is from here too.
@@ -22,6 +22,7 @@ One bot round gave 13,314 coins (with 7/7 fleecing) and 22 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
+| Jobe the Harvesting Hippie | 23,836 | 376 | 376 | 1 |  |
 | Roan the Groovy Hippie | 13,698 to 14,457 | 1,227 | 1,228 | 0 | A pot pipe (full) |
 | Birch the Handy Hippie | 9,184 to 11,098 | 0 | 0 | 0 | A Chisel |
 | Lizzie the Pottery Hippie | 8,337 to 8,352 | 856 | 931 | 0 |  |

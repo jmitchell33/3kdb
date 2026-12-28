@@ -15,6 +15,39 @@
 		#var result $cycle_delay_default;
 	};
 };
+
+#NOP -- @cycleLoop{}: the saved bcy loop setting (on or off), or default when nothing else is saved.;
+#function {cycleLoop} {
+	#var result default;
+	#if {"$cycleLoop" == "{on|off}"} {
+		#var result $cycleLoop;
+	};
+};
+
+#NOP -- .cycle_say and .cycle_warn show a message, one argument for each line. Every line is padded so the marks on both sides line up.;
+#alias {.cycle_say} {
+	#foreach {{%1}{%2}{%3}{%4}{%5}} {cs_text} {
+		#if {"$cs_text" != ""} {
+			#format cs_text {%-46s} {$cs_text};
+			#echo {%s} {<bfa> +++ <efe> $cs_text <bfa> +++<088>};
+		};
+	};
+};
+
+#alias {.cycle_warn} {
+	#foreach {{%1}{%2}{%3}{%4}{%5}} {cs_text} {
+		#if {"$cs_text" != ""} {
+			#format cs_text {%-46s} {$cs_text};
+			#echo {%s} {<fbb> -+- <fdc> $cs_text <fbb> -+-<088>};
+		};
+	};
+};
+
+#NOP -- cycle_start_now: 1 only while the cycle itself starts a bot, so a bot you start by hand keeps its own loop setting.;
+#var cycle_start_now 0;
+#NOP -- cycle_laps_now: the laps left of a bot that is started again for its next lap (.botLoopBack in generic.tin).;
+#var cycle_laps_now 0;
+
 #NOP Initialize botcycle as an empty list;
 #var botcycle [];
 
@@ -27,9 +60,9 @@
 		#list {botcycle} {add} {$tmpName};
 		#NOP -- A list of bcy+ lines rebuilds the caption once, after the last one, and not once per bot;
 		#delay {bcy_caption} {_caption_data_bot_cycle} {0};
-		#echo {<bfa> +++ +++ <088> <efe>%0 added to bot cycle <bfa> +++ +++ <088>};
+		.cycle_say {%0 was added to the bot cycle.};
 	} {
-		#echo {<fbb> -+- <088> <fdc>This was not found in the botlist.  Verify the alias <ded>%0<088><fdc> and try again. <fbb> -+- <088>};
+		.cycle_warn {%0 is not in the botlist.} {Check the name and try again.};
 	};
 };
 
@@ -47,18 +80,18 @@
 			#if {&{botcycle[]} == 0} {
 				#NOP Reset cycle if no areas remain;
 				#var cycle 0;
-				#echo {<fbb> -+- <088> <dfe>Bot cycle is now empty. Thanks for shopping! <fbb> -+- <088>};	
+				.cycle_warn {Bot cycle is now empty. Thanks for shopping!};	
 			} {
 				#if {%1 < $cycle} {
 					#math {cycle} {$cycle - 1};
 				};
-				#echo {<fbb> -+- <088> <ded>$tmpName <fdc>removed from the bot cycle. <fbb> -+- <088>};	
+				.cycle_warn {$tmpName was removed from the bot cycle.};	
 			};
 		} {
-			#echo {<fbb> -+- <088> <fdc>This was not found in the botlist.  Verify the alias <ded>$tmpName<088><fdc> and try again. <fbb> -+- <088>};
+			.cycle_warn {$tmpName is not in the botlist.} {Check the name and try again.};
 		};
 	} {
-		#echo {<fbb> -+- <088> <fdc>There are no areas in the cycles to remove. <fbb> -+- <088>};
+		.cycle_warn {There are no areas in the cycle to remove.};
 	};
 
 	_caption_data_bot_cycle;
@@ -66,16 +99,12 @@
 
 
 #alias {nextarea} {
-	#var tmpIndex 0;
 	#list {botcycle} {get} {1} {currentarea};
-	#list {botlist_alias} {get} {$currentarea} {tmpIndex};
-	
-	#delay {nextarea} {+$currentarea} {@cycleDelay{}};
 
-	#NOP -- If the area is not 'looped' then remove it from the botlist;
-	#if $botlist_loop[$tmpIndex] {#NOP} {
-		#list botcycle {delete} {1};
-	};
+	#delay {nextarea} {#var cycle_start_now 1;+$currentarea} {@cycleDelay{}};
+
+	#NOP -- Every bot leaves the list when it starts, a looping one too. Its laps are up to the bot (.botComplete in generic.tin).;
+	#list {botcycle} {delete} {1};
 	_caption_data_bot_cycle;
 };
 
@@ -89,30 +118,168 @@
 	#regex {%1} {{^\d+$}} {
 		#format cd_new {%d} {%1};
 		#if {$cd_new < $cycle_delay_min} {
-			#echo {<fbb> -+- <088> <fdc>The lowest is $cycle_delay_min seconds, the last kill's corpse actions and the bot report need that. <fbb> -+- <088>};
+			.cycle_warn {The lowest is $cycle_delay_min seconds. The last corpse and} {the bot report need that long.};
 		} {
 			#var cycleDelay $cd_new;
 			_variable_export;
-			#echo {<bfa> +++ <088> <efe>The next bot in the cycle starts $cd_new seconds after the last one ends. <bfa> +++ <088>};
+			.cycle_say {The next bot in the cycle now starts} {$cd_new seconds after the last one ends.};
 		};
 	} {
-		#echo {<fbb> -+- <088> <fdc>Usage: bcy delay <seconds>, $cycle_delay_min or more, or bcy delay default to go back to $cycle_delay_default. <fbb> -+- <088>};
+		.cycle_warn {bcy delay <seconds>  $cycle_delay_min or more} {bcy delay default    back to $cycle_delay_default seconds};
 	};
 };
 
+#NOP -- bcy loop on, off or default: whether the bots the cycle starts repeat their lap, whatever each bot has set itself. Saved at once;
+#NOP -- bcy loop <bot> <laps>, on, off or default does the same for one bot, and wins over the setting for the rest.;
+#alias {.cycle_loop_set} {
+	#format cl_new {%l} {%1};
+	#if {"$cl_new" != "{on|off|default}"} {
+		.cycle_loop_bot {%1} {%2};
+		#return;
+	};
+	#var cycleLoop $cl_new;
+	_variable_export;
+	#if {"$cl_new" == "on"} {
+		.cycle_say {Bots in the cycle now loop until nothing is} {left to kill. Dungeon bots still do one lap.};
+	};
+	#elseif {"$cl_new" == "off"} {
+		.cycle_say {Bots in the cycle now do one lap each.};
+	};
+	#else {
+		.cycle_say {Bots in the cycle now use their own setting.};
+	};
+	.cycle_say {It counts from the next bot the cycle starts.};
+};
+
+#alias {.cycle_loop_usage} {
+	.cycle_warn {For every bot in the cycle:} {  bcy loop on, off or default} {For one bot:} {  bcy loop <bot> <laps from 1 to 99>} {  bcy loop <bot> on, off or default};
+};
+
+#NOP -- cycleLaps[<bot>]: how many laps that bot does in a cycle, or on to repeat until a lap finds nothing to kill.;
+#alias {.cycle_loop_bot} {
+	#if {"%1" == "" || "%2" == ""} {
+		.cycle_loop_usage;
+		#return;
+	};
+	.bot_known {%1};
+	#if {!$bot_known} {
+		#return;
+	};
+	#format cl_laps {%l} {%2};
+	#if {"$cl_laps" == "off"} {
+		#var cl_laps 1;
+	};
+	#var cl_ok 0;
+	#regex {$cl_laps} {{^(on|default|[1-9][0-9]?)$}} {#var cl_ok 1};
+	#if {!$cl_ok} {
+		.cycle_loop_usage;
+		#return;
+	};
+	#if {"$cl_laps" == "default"} {
+		#unvar cycleLaps[%1];
+		.cycle_say {%1} {follows the setting for the whole cycle again.};
+	};
+	#else {
+		#var cycleLaps[%1] $cl_laps;
+		#if {"$cl_laps" == "on"} {
+			.cycle_say {%1} {now loops until nothing is left to kill.};
+		};
+		#else {
+			.cycle_say {%1} {now does @cycleLapsText{$cl_laps} in the cycle.};
+		};
+	};
+	_variable_export;
+	.cycle_say {It counts the next time the cycle starts it.} {A lap with nothing to kill is always the last.};
+};
+
+#function {cycleLapsText} {
+	#switch {"%1"} {
+		#case {"on"} {#var result {loops}};
+		#case {"1"} {#var result {1 lap}};
+		#default {#var result {%1 laps}};
+	};
+};
+
+#NOP -- .cycle_loop_apply <index in the bot list>: runs from the + alias (bot_logic.tin) and gives a bot the cycle started the bcy loop setting.;
+#NOP -- A bot file is read after this, so a bot that has to end after one lap still sets bot[loop] to 0 itself.;
+#NOP -- bot[laps_left]: the laps still to do, this one included, for a bot with its own number (.botLapDone in generic.tin counts down).;
+#alias {.cycle_loop_apply} {
+	#var bot[from_cycle] $cycle_start_now;
+	#var bot[laps_left] $cycle_laps_now;
+	#var cycle_start_now 0;
+	#var cycle_laps_now 0;
+	#if {"$bot[from_cycle]" != "1"} {
+		#var bot[laps_left] 0;
+		#return;
+	};
+	#var cl_set @cycleLoop{};
+	#var cl_own {};
+	#if {&{cycleLaps[$bot[alias]]}} {
+		#var cl_own {$cycleLaps[$bot[alias]]};
+	};
+	#if {$bot[laps_left] > 0} {
+		#var cl_own $bot[laps_left];
+	};
+	#if {"$cl_own" == "on"} {
+		#var bot[loop] 1;
+	};
+	#elseif {"$cl_own" == "1"} {
+		#var bot[loop] 0;
+		#var bot[laps_left] 0;
+	};
+	#elseif {"$cl_own" != ""} {
+		#var bot[loop] 1;
+		#var bot[laps_left] $cl_own;
+	};
+	#elseif {"$cl_set" == "off"} {
+		#var bot[loop] 0;
+	};
+	#elseif {"$cl_set" == "on" && !@botlist_is_dungeon{%1}} {
+		#var bot[loop] 1;
+	};
+};
+
+#NOP -- cycle_cleared: 1 after the whole list was cleared by hand, for scripts that want to know.;
 #alias {botclear} {
 	#var botcycle [];
+	#var cycle_cleared 1;
 	#var cycle 0;
 	_caption_data_bot_cycle;
-	#echo {<fbb> -+- <088> <dfe>Bot cycle is now empty. Thanks for shopping! <fbb> -+- <088>};
+	.cycle_warn {Bot cycle is now empty. Thanks for shopping!};
 };
 
 #alias {.cycler_help_file} {
 	#echo {<228> |<fab>             No areas loaded             <228>|<088>};
-	#echo {<228> |<178>  bcy+ bot_alias<dfe>   to add an area.       <228>|<088>};
-	#echo {<228> |<178>  bcy- bot_alias<dfe>   remove an area.       <228>|<088>};
-	#echo {<228> |<178>  botlist <dfe>       to see available bots.  <228>|<088>};
+	#echo {<228> |<cfc>  bcy+ bot_alias<dfe>   to add an area.       <228>|<088>};
+	#echo {<228> |<cfc>  bcy- bot_alias<dfe>   remove an area.       <228>|<088>};
+	#echo {<228> |<cfc>  botlist <dfe>       to see available bots.  <228>|<088>};
 	#echo {<228> +-----------------------------------------+}<088>;
+};
+
+#NOP -- .cycle_row_laps <bot>: how often the cycle runs that bot, in cyc_laps, and its colour in cyc_col. A bot with its own number is yellow.;
+#alias {.cycle_row_laps} {
+	#var cyc_col {<efe>};
+	#if {&{cycleLaps[%1]}} {
+		#var cyc_laps {$cycleLaps[%1]};
+	};
+	#else {
+		#var cyc_col {<ddd>};
+		#var cyc_set @cycleLoop{};
+		#var cyc_laps 1;
+		#var cyc_at 0;
+		#list botlist_alias find {%1} {cyc_at};
+		#if {"$cyc_set" == "default" && "$botlist_loop[$cyc_at]" == "1"} {
+			#var cyc_laps on;
+		};
+		#if {"$cyc_set" == "on" && !@botlist_is_dungeon{$cyc_at}} {
+			#var cyc_laps on;
+		};
+	};
+	#switch {"$cyc_laps"} {
+		#case {"on"} {#var cyc_laps {loops}};
+		#case {"1"} {#var cyc_laps {1 lap}};
+		#default {#var cyc_laps {$cyc_laps laps}};
+	};
 };
 
 #NOP -- .cycler_list_bots [all]: the next $cycle_list_max bots, from the one the cycle is on. The rest are counted at the;
@@ -131,17 +298,21 @@
 	#while {$cnt <= $cyc_last} {
 		#if {$cnt == $cycle} {
 			#format {cntnum} {%+8s} {<cff>--> $cnt\.<088>};
-			#format {area_display} {%-29s} {<cff>$botcycle[$cnt]<088>};
+			#format {area_display} {%-20.20s} {$botcycle[$cnt]};
+			#var area_display {<cff>$area_display<088>};
 		} {
 			#format {cntnum} {%+8s} {<178>$cnt\.<088>};
-			#format {area_display} {%-29s} {<ddd>$botcycle[$cnt]<088>};
+			#format {area_display} {%-20.20s} {$botcycle[$cnt]};
+			#var area_display {<ddd>$area_display<088>};
 		};
-		#echo { <228>| $cntnum $area_display <228>|<088>};
+		.cycle_row_laps {$botcycle[$cnt]};
+		#format cyc_laps {%+11s} {$cyc_laps};
+		#echo { <228>|$cntnum $area_display $cyc_col$cyc_laps <228>|<088>};
 		#math {cnt} {$cnt + 1};
 	};
 	#echo {<228> +-----------------------------------------+}<088>;
 	#if {$cyc_more > 0} {
-		#format cyc_line {%-40s} {and $cyc_more more (bcy all lists them)};
+		#format cyc_line {%-40s} {and $cyc_more more (<cfc>bcy all<ddd> lists them)};
 		#echo {<228> |<ddd> $cyc_line<228>|<088>};
 	};
 	#format cyc_line {%-40s} {Bots left in the cycle: &botcycle[]};
@@ -155,10 +326,15 @@
 	#if {"%1" == "clear"} {
 		#echo {       <fab>  Bot cycler has been cleared. <088>};
 		#unvar botcycle;
+		#var cycle_cleared 1;
 		_caption_data_bot_cycle;
 	};
 	#elseif {"%1" == "delay"} {
 		.cycle_delay_set {%2};
+		#echo {<228> +-----------------------------------------+}<088>;
+	};
+	#elseif {"%1" == "loop"} {
+		.cycle_loop_set {%2} {%3};
 		#echo {<228> +-----------------------------------------+}<088>;
 	};
 	#else {
@@ -168,9 +344,26 @@
 			.cycler_list_bots %1;
 		};
 		#format cd_show {%-40s} {Next bot after: @cycleDelay{} seconds};
-		#echo {<228> |<ddd> $cd_show<228>|<088>};
-		#echo {<228> |<ddd>  bcy delay <seconds> to change it (3+)  <228>|<088>};
-		#echo {<228> |<ddd>  bcy delay default to go back to $cycle_delay_default      <228>|<088>};
+		#echo {<228> |<efe> $cd_show<228>|<088>};
+		#echo {<228> |<cfc>  bcy delay <seconds><ddd> to change it (3+)  <228>|<088>};
+		#echo {<228> |<cfc>  bcy delay default<ddd> to go back to $cycle_delay_default      <228>|<088>};
+		#var cl_show {each bot's own setting};
+		#if {"@cycleLoop{}" == "on"} {
+			#var cl_show {on, loop until nothing is left};
+		};
+		#elseif {"@cycleLoop{}" == "off"} {
+			#var cl_show {off, one lap each};
+		};
+		#format cl_show {%-40s} {Loop: $cl_show};
+		#echo {<228> |<efe> $cl_show<228>|<088>};
+		#if {&{cycleLaps[]} > 0} {
+			#foreach {*cycleLaps[]} {cl_bot} {
+				#format cl_show {%-40s} {  $cl_bot: @cycleLapsText{$cycleLaps[$cl_bot]}};
+				#echo {<228> |<efe> $cl_show<228>|<088>};
+			};
+		};
+		#echo {<228> |<cfc>  bcy loop on<ddd>, <cfc>off<ddd> or <cfc>default<ddd> for all    <228>|<088>};
+		#echo {<228> |<cfc>  bcy loop <bot> <laps><ddd> for one bot      <228>|<088>};
 		#echo {<228> +-----------------------------------------+}<088>;
 	};
 };

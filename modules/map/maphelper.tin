@@ -2462,6 +2462,22 @@
 #NOP Jack's House;
 #NOP -- The climb up the beanstalk takes you on from its leaves to the top after a few seconds.;
 #action {^The view becomes obscured as you climb into the clouds.$} {#map goto {22751}} {2};
+#NOP Kilton Research Inc.;
+#NOP -- The restroom stalls only let in characters of the matching gender, so the map steps back.;
+#action {^You don't feel comfortable doing that in a %w restroom.%*$} {.map_block} {2};
+#NOP -- The floating robots on the top floor let nobody by until they are dead.;
+#action {^A Large Floating {Pyramid|Sphere|Cube|Cone|Cylinder} is not going to let you by.%*$} {.map_block robot} {2};
+
+#NOP Walled Lake Central High School;
+#NOP -- The librarian blocks the way east into the library shelves until she is dead.;
+#action {^The Librarian blocks your way!%*$} {.map_block librarian} {2};
+
+#NOP Starship Battle;
+#NOP -- The holodeck doors stay shut until someone has wagered 200 coins at the touchpad, so the map steps back.;
+#action {^The purse must be at least 200 coins to begin a game.$} {.map_block};
+#NOP -- The captain can't walk off the bridge before the battle is over.;
+#action {^You are commander, please don't leave until the game$} {.map_block};
+
 #NOP NASTAR;
 #action {^The guard says: Funny, jerko, I don't remember telling you$} {.map_block guard} {2};
 #action {^The guard says: Hey Jack!! Where do you think you're going?} {.map_block guard} {2};
@@ -2746,6 +2762,7 @@
 #NOP -- A slip stops a move by chance, so unlike a blocked exit it shouldn't count towards BOT BLOCKED after;
 #NOP -- 5 tries. Step back, wait a second and try again, and only pause after 20 slips on the same step.;
 #NOP -- .mapSlip <number> allows that many slips instead, for a move that works only now and then.;
+#NOP -- .mapSlip <number> <seconds> also sets how long a bot waits before it sends the move again (1 without it).;
 #NOP -- With the bot paused (a walk back or walk out) it is a plain mapUndo, which also fixes the step when;
 #NOP -- the slipped move was the bot's own, sent just before it paused;
 #NOP -- bot[walk] stays 1 during the wait, so bot_ticker doesn't call it stuck and send its own glance;
@@ -2755,13 +2772,31 @@
 	#if {"%1" != ""} {
 		#var slip_max {%1};
 	};
+	#var slip_wait 1;
+	#if {"%2" != ""} {
+		#var slip_wait {%2};
+	};
 	#if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
 		#map undo;
 		#var bot[await] 0;
 		#var bot[move_sent] 0;
 		#undelay {bot_kick};
 		#undelay {bot_restart};
-		#math bot[step] {$bot[step] - 1};
+		#NOP -- The lap already started over and the lost move was the last step of the old one (bot[loop_wait] in .botComplete).;
+		#NOP -- That step is sent again first, or the whole new lap would walk one room off. The kill count of 1 makes it loop again after that.;
+		#if {"$bot[loop_wait]" == "1"} {
+			#var bot[loop_wait] 0;
+			#undelay {bot_loop};
+			#var bot[step] &bot[steps][];
+			#var bot[stats][loop][mobs] 1;
+			#NOP -- That lap was already taken off a bot with a number of laps, so it is put back.;
+			#if {&{bot[laps_left]} && "$bot[laps_left]" != "0"} {
+				#math bot[laps_left] {$bot[laps_left] + 1};
+				#var bot[loop] 1;
+			};
+		} {
+			#math bot[step] {$bot[step] - 1};
+		};
 		#if {"$bot[slip][step]" == "$bot[step]"} {
 			#math bot[slip][count] {$bot[slip][count] + 1};
 		} {
@@ -2777,7 +2812,7 @@
 				#var bot[walk] 0;
 				#var bot[slip][wait] 0;
 				.mapSlipRetry;
-			} {1};
+			} {$slip_wait};
 		};
 	} {
 		mapUndo;
@@ -4362,7 +4397,7 @@
 #action {^Talon shoves you hard in the chest!$} {.map_block talon} {2};
 
 #NOP -- The current in the Silicon Caverns holds you by chance, so the move is sent again.;
-#action {^You fight against the current but are unable to move!} {.mapSlip 40} {2};
+#action {^You fight against the current but are unable to move!} {.mapSlip 40 0.2} {2};
 #NOP -- The weeds in the Veggie Garden and the Freaky Fruit Orchard hold you for a few seconds, so the move is sent again.;
 #action {The weeds tangle up your legs and you are stuck!} {.mapSlip};
 #action {You bounce off the energy field. The field shimmers.} {mapUndo};

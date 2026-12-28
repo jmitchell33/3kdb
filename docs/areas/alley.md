@@ -3,6 +3,7 @@
 **Fantasy**, mob class 2k to 3k
 
 - **Creator:** Rakk
+- **Align:** Evil - 1 (butcher of the sewers) Neutral - 1 (giant albino alligator)
 - **Rewards:** Drops seen: Hunting Knife from The Butcher of the Sewers
 - **Reset:** Natural, usually 30-50 minutes
 - **Reputation:** The Butcher: Wayhaven Consortium +10, Brotherhood of the Blade -10
@@ -18,12 +19,12 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
+One bot round gave 0 coins (with 7/7 fleecing) and 2 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | The Butcher of the Sewers | 3,150 to 3,364 | 0 | 0 | 0 | Hunting Knife |
-| A giant albino alligator | 2,098 to 2,295 | 0 | 0 | 0 |  |
+| A giant albino alligator | 2,098 to 2,309 | 0 | 0 | 0 |  |
 
 ## Mob info
 

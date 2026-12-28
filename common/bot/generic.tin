@@ -967,6 +967,15 @@
 #NOP -- The wait leaves time for the last kill's corpse actions, and .stop cancels it.;
 #alias {.botLoopBack} {
     #var bot_again {$bot[alias]};
+    #NOP -- A bot the cycle started keeps the bcy loop setting on every lap.;
+    #var bot_again_cycle 0;
+    #if {"$bot[from_cycle]" == "1"} {
+        #var bot_again_cycle 1;
+    };
+    #var bot_again_laps 0;
+    #if {&{bot[laps_left]}} {
+        #var bot_again_laps $bot[laps_left];
+    };
     #echo {<dfa>The lap ended away from the start of the bot, going back there for the next one.<088>};
     .stop;
     #alias {.stop} {
@@ -974,7 +983,19 @@
         #unalias {.stop};
         #echo {Bot start cancelled.};
     };
-    #delay {bot_again} {+$bot_again} {4};
+    #delay {bot_again} {#var cycle_start_now $bot_again_cycle;#var cycle_laps_now $bot_again_laps;+$bot_again} {4};
+};
+
+#NOP -- A lap of a bot with a number of laps is done (bcy loop <bot> <laps>, bot_cycle.tin). The last one ends like that of a bot without a loop.;
+#alias {.botLapDone} {
+    #if {!&{bot[laps_left]} || "$bot[laps_left]" == "0"} {
+        #return;
+    };
+    #math bot[laps_left] {$bot[laps_left] - 1};
+    #echo {<dfa>Laps left: $bot[laps_left]<088>};
+    #if {$bot[laps_left] <= 1} {
+        #var bot[loop] 0;
+    };
 };
 
 #NOP -- Bot end actions;
@@ -1019,6 +1040,7 @@
                 #var temp_xp $bot[stats][xp];
                 #send {ptell $tmpName Bot Complete. Mobs Killed: $bot[stats][mobs] XP Gained: @thousandsFormatNumber{$temp_xp} ($xp_rate_str)$bot[finish_note]};
                 #echo {<dfa>Coins Earned: $bot[stats][coins]<088>};
+                .botLapDone;
                 .botLoopBack;
             };
             #elseif {$bot[stats][loop][mobs]} {
@@ -1026,6 +1048,7 @@
                 #var bot[stats][loop][xp] 0;
                 #var bot[stats][loop][coins] 0;
                 #echo {\nLooping bot.};
+                .botLapDone;
                 #NOP -- No .bot right away. The last step's move is still on its way, and its room starts step 1.;
                 #NOP -- A glance now would show a second room, so the bot would send two moves and stay one move;
                 #NOP -- ahead for the whole loop. Then a slip or a blocked move sends the next one from the wrong room.;

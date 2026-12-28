@@ -30,7 +30,7 @@ One bot round gave 50 coins (with 6/6 fleecing) and 79 items.
 | Snarling Dog | 36,356 | 0 | 0 | 1 | Super Conducting Dog Collar |
 | Mainframe | 29,941 | 0 | 0 | 1 |  |
 | 4-Armed Guard | 25,104 to 28,351 | 2 | 50 | 2 | Robotic arm (enchanted), Silicon armour |
-| A mean soldier | 25,427 to 27,483 | 0 | 0 | 1 | A canteen (empty) |
+| A mean soldier | 25,427 to 27,640 | 0 | 0 | 1 | A canteen (empty) |
 | Fighting Master | 25,080 to 26,454 | 0 | 0 | 1 |  |
 | A young red headed man | 18,317 | 0 | 0 | 1 |  |
 | A Mean Janitor (mean) | 16,935 | 0 | 0 | 0 |  |
@@ -38,11 +38,11 @@ One bot round gave 50 coins (with 6/6 fleecing) and 79 items.
 | The village shaman | 13,313 | 0 | 0 | 0 |  |
 | A young lady | 7,225 | 0 | 0 | 0 |  |
 | Robotic sparring partner | 6,297 to 7,150 | 0 | 0 | 2 |  |
-| Video-Camera | 6,423 | 0 | 0 | 0 |  |
+| Video-Camera | 5,941 to 6,423 | 0 | 0 | 1 |  |
 | A goat | 6,044 to 6,076 | 0 | 0 | 0 |  |
 | Clerk of NASTAR | 4,651 to 4,667 | 0 | 0 | 0 | A note |
 | A disease ridden scum | 3,378 to 3,566 | 0 | 0 | 0 |  |
-| A chicken | 1,297 to 1,729 | 0 | 0 | 0 |  |
+| A chicken | 1,297 to 1,965 | 0 | 0 | 0 |  |
 | A pig | 376 to 402 | 0 | 0 | 0 |  |
 | An angry bee | 267 to 281 | 0 | 0 | 0 |  |
 | A young blind boy | 92 | 0 | 0 | 0 |  |
