@@ -291,7 +291,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Bandit Hut](areas/bandithut.md) | 280 to 26k | evil, neutral - 1 (two-headed dog) |  | bandithut |
 | [Banshee's Lair](areas/bansheeslair.md) | 35 to 152M | Good - 1 (guyahi, the banshee queen) Neutral - 3 (elven guardian (undead), loyal hound, yihan, the elven shade) | yes | banshees, banshees12, banshees2, banshees13, banshees3 |
 | [Banyan Tree](areas/banyantree.md) | 17k to 59k |  |  |  |
-| [Barovia](areas/barovia.md) | 43 to 84k |  |  |  |
+| [Barovia](areas/barovia.md) | 43 to 84k | Good - 7 (barovian man, burgomaster, donavich the priest, dr. rudolph van richten, ireena kolyana, ismark the villager, ...) Evil - 1 (xithe the priest) Neutral - 2 (horse, small boy) |  |  |
 | [Beach](areas/beach.md) | 4k to 5k | Evil - 1 (tiburon) |  |  |
 | [Bear Cave](areas/bearcave.md) | 92 to 28k |  |  |  |
 | [Bell Tower](areas/belltower.md) | 31k to 59k |  |  |  |
@@ -349,7 +349,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Encampment](areas/encampment.md) |  | Good - 1 (champion of the western hill) Evil - 1 (champion of the eastern hill) Neutral - 3 (supreme combatant, waight, warrior in training) |  | encampment |
 | [Enchanted Spring](areas/enchantedspring.md) | 14k to 1.5M | Honorable - 6 Good - 25 Neutral - 3 Evil - 3 Repulsive and Loathsome - 2 |  | enchanted-spring |
 | [Epic](areas/epic.md) | 23k to 241k | Evil - 2 (razor warrior, undead dragon) |  |  |
-| [Ethereal Tower](areas/etherealtower.md) | 9k to 73k |  |  |  |
+| [Ethereal Tower](areas/etherealtower.md) | 9k to 73k | Evil - 3 (chained woman, translucent figure, zombie) |  |  |
 | [Everlynd Park Maze](areas/everlyndparkmaze.md) | 92 to 47k | Good - 1 (faerie caretaker (sparkling)) Neutral - 17 (beautiful rose, bright marigold, cheery poinsettia, chirping larkspur, cute ladyfinger, dignified carnation, ...) |  | everlyndparkmaze |
 | [Excavation Site](areas/excavationsite.md) | 342 to 59k | Good - 2 (digging man) Neutral - 15 (followers, boar, crab, birds, priest, tiger, snake) Evil - 1 (dragon) |  | excavationsite |
 | [Explorer's Tomb](areas/explorerstomb.md) | 194 to 1k |  |  |  |
@@ -382,7 +382,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Hall of Kings](areas/hallofkings.md) | 51k to 230k | Good - 1 (zaldaen, guardian of the obsidian shield) |  |  |
 | [Harfain](areas/harfain.md) | 34 to 76k |  |  | harfain |
 | [Harpy Forest](areas/harpyforest.md) | 373 to 2M | Good - 1 (wandering adventurer) Evil - 9 (baby harpy, demon harpy, furious harpy, harpy guard, harpy warrior, large harpy, ...) Neutral - 1 (small harpy) |  | harpyforest |
-| [Haunted Manor](areas/hauntedmanor.md) | 7k to 71k |  |  |  |
+| [Haunted Manor](areas/hauntedmanor.md) | 7k to 71k | Evil - 3 (ghost of a woman, ghost of a young boy, ghost of a young girl) |  |  |
 | [Heaven](areas/heaven.md) | 4k to 175k | Good - 20 (angel, choir conductor, choir member, dove, finch, gentle lion, ...) Neutral - 2 (adam, eve) |  | heaven |
 | [Hell](areas/hell.md) | 47 to 32M | Evil - 11 (barrakith, blood beast, briexeq, devil prince, cerberus, the guardian of the gates of hell, devil guard, drailic, devil prince, ...) Neutral - 4 (black ooze, demon mite, havarn, jibbering slime) |  | hell, hell2 |
 | [Hell](areas/hell2.md) | 538k to 10.5M | Evil - 2 (dispater (arch-devil), mammon (arch-devil)) |  | helltensor |
@@ -467,9 +467,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Rabbit Fields](areas/rabbitfields.md) | 7k to 1.5M | Good - 1 (shamus) Evil - 4 (big vicious rabbit, ganderei cae, the evil alchemist, king of all rabbits, sun flower guardian) |  | cae, rabbitfields |
 | [Ralintaro's Tower](areas/ralintarostower.md) | 84 to 73k | Evil - 3 (field mouse, owl, wolf) |  | ralintarostower |
 | [Rampart](areas/rampart.md) |  |  |  |  |
-| [Ravenloft Castle](areas/ravenloftcastle.md) | 151 to 12.8M |  |  |  |
+| [Ravenloft Castle](areas/ravenloftcastle.md) | 151 to 12.8M | Evil - 4 (dark wraith, malfiest the shadow demon (celestial), red dragon, skeleton knight) Neutral - 3 (death entity (ghostly), golem, skeleton guard) |  |  |
 | [Ravenloft of the Past](areas/ravenloftofthepast.md) |  |  |  |  |
-| [Ravenloft](areas/ravenloft.md) | 39 to 494k | Neutral - 1 (nightmare), good - 1 (george weathermay) |  |  |
+| [Ravenloft](areas/ravenloft.md) | 39 to 494k | Neutral - 1 (nightmare), good - 1 (george weathermay), evil - 2 (coffer corpse, vampire bat) |  |  |
 | [Realm of the Verbeeg](areas/realmoftheverbeeg.md) | 3k to 262k |  |  |  |
 | [Rich Mansion](areas/richmansion.md) | 12k to 32k | Neutral - 1 (red caped guard) |  | richmansion |
 | [Rilian's Alchemy Academy](areas/riliansalchemyacademy.md) | 3k to 29k | Neutral |  | rilians |
@@ -529,9 +529,9 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Dragon Realms](areas/dragonrealms.md) | 26k to 759k | Neutral - 1 (dragon guardian) |  |  |
 | [The Drow Kingdom of fe dar Shad](areas/drowkingdomoffedarshad.md) |  | Good - 1 (brave elven warrior) Evil - 43 (angry drow mob (about 470 members), armed demon, armored demon, arriana, drow princess, bandriggan predator demon, bashnadderei, ...) Neutral - 4 (ghost of a titan, jibbering slime, tieran, unconscious dwarf) |  | drowkingdom, drowmaze |
 | [The Graveyard](areas/graveyard.md) | 44k to 240k | Evil - 2 (pytheria the gorgon monarch (medusa), shanarra the venomous (demon knight)) |  | graveyard |
-| [The Great Swamp](areas/greatswamp.md) |  |  |  |  |
+| [The Great Swamp](areas/greatswamp.md) | 2k to 20k | Evil - 1 (small, pointy-nosed troll) |  |  |
 | [The Green Lion](areas/greenlion.md) |  |  |  |  |
-| [The Holy Shrine of Tarmatin](areas/holyshrineoftarmatin.md) | 40k to  |  |  |  |
+| [The Holy Shrine of Tarmatin](areas/holyshrineoftarmatin.md) | 40k to 40k |  |  |  |
 | [The Kayos Wars](areas/kayoswars.md) | 38 to 66.2M | Neutral (with the boss being evil) | yes | kayos |
 | [The Library of Elandra](areas/libraryofelandra.md) | 7k to 9k | Good - 5 (young instructor is here, studying business, young scholar is here, researching botany, young scholar is here, studying psychology, young scholar is here, studying zoology, young student is here, researching agriculture) |  | libraryofelandra |
 | [The Lost Village of Willothorn](areas/lostvillageofwillothorn.md) |  | Good - 6 (farmer working his field, little boy playing happily, willothorn citizen tending her garden, willothorn elder staring at you, willothorn farmer, willothorn guard eyeing you closely) |  | willothorn |
@@ -665,7 +665,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Kord Mutual](areas/kordmutual.md) | 18k to 22k | Evil - 4 (five-year-old delinquent, truck driver, typical fat driver, typical male driver) Neutral - 2 (1973 plymouth duster, back from the dead, mitsubishi nightliner driven by a couple of five-year-olds) |  | kordmutual |
 | [Last Chance Truck Stop](areas/lastchancetruckstop.md) | 15k to 60k | 3 : Evil 1 : Neutral 1 : Good |  | lastchancetruckstop |
 | [Lost City](areas/lostcity.md) | 8k to 156k | 4 - Good 10 - Neutral 13 - Evil |  | lostcity |
-| [Luddite Commune](areas/ludditecommune.md) | 19k to 26k |  |  |  |
+| [Luddite Commune](areas/ludditecommune.md) | 19k to 26k | Neutral - 7 (clean farmer, dirty farmer, grocer, lazy weaver, sturdy blacksmith, trained medic, ...) |  |  |
 | [Mantis Swamp 2.0](areas/mantisswamp20.md) | 10M to 13M | Neutral - 3 (flying praying mantis (interdimensional), giant praying mantis (interdimensional), huge praying mantis (interdimensional)) |  | mantis2 |
 | [Mantis Swamp](areas/mantisswamp.md) | 47k to 62k | Neutral - 2 (flying praying mantis, huge praying mantis) |  | mantisswamp |
 | [Mantle Corps](areas/mantlecorps.md) | 14k to 37k | Evil - 13 (deadly 3-6 mafia gang member, deadly aryan knucklehood gang member, deadly los vatos gang member, huge 3-6 mafia gang member, huge aryan knucklehood gang member, huge golden dragons gang member, ...) |  | mantlecorps |

@@ -1,6 +1,6 @@
 # Items
 
-The 5,077 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,114 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -10,12 +10,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 ## Realms
 
 - [Chaos](#chaos) (165 areas)
-- [Fantasy](#fantasy) (216 areas)
-- [Science](#science) (82 areas)
+- [Fantasy](#fantasy) (217 areas)
+- [Science](#science) (83 areas)
 - [Pinnacle](#pinnacle) (1 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (282 items)
-- [Area not known](items/noarea.md) (837 items)
+- [Area not known](items/noarea.md) (844 items)
 
 ## Chaos
 
@@ -214,7 +214,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Balur's Cave](items/balurscave.md) | 1 |
 | [Bandit Hut](items/bandithut.md) | 12 |
 | [Banshee's Lair](items/bansheeslair.md) | 69 |
-| [Barovia](items/barovia.md) | 2 |
+| [Barovia](items/barovia.md) | 7 |
 | [Beach](items/beach.md) | 1 |
 | [Black Pyramid](items/blackpyramid.md) | 17 |
 | [Blingdenwood Village](items/blingdenwoodvillage.md) | 3 |
@@ -257,7 +257,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Elven Woods](items/elvenwoods.md) | 17 |
 | [Encampment](items/encampment.md) | 5 |
 | [Enchanted Spring](items/enchantedspring.md) | 57 |
-| [Epic](items/epic.md) | 2 |
+| [Epic](items/epic.md) | 4 |
 | [Ethereal Tower](items/etherealtower.md) | 4 |
 | [Everlynd Park Maze](items/everlyndparkmaze.md) | 10 |
 | [Excavation Site](items/excavationsite.md) | 7 |
@@ -344,8 +344,8 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Portal of Life v2.0](items/portaloflifev20.md) | 21 |
 | [Portal of Life v3.0](items/portaloflifev30.md) | 10 |
 | [Rabbit Fields](items/rabbitfields.md) | 4 |
-| [Ravenloft](items/ravenloft.md) | 21 |
-| [Ravenloft Castle](items/ravenloftcastle.md) | 3 |
+| [Ravenloft](items/ravenloft.md) | 25 |
+| [Ravenloft Castle](items/ravenloftcastle.md) | 18 |
 | [Realm of the Verbeeg](items/realmoftheverbeeg.md) | 4 |
 | [Rich Mansion](items/richmansion.md) | 2 |
 | [Rilian's Alchemy Academy](items/riliansalchemyacademy.md) | 10 |
@@ -382,6 +382,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [The Dragon Realms](items/dragonrealms.md) | 3 |
 | [The Drow Kingdom of fe dar Shad](items/drowkingdomoffedarshad.md) | 73 |
 | [The Graveyard](items/graveyard.md) | 2 |
+| [The Great Swamp](items/greatswamp.md) | 1 |
 | [The Lost Village of Willothorn](items/lostvillageofwillothorn.md) | 5 |
 | [The Mews](items/mews.md) | 1 |
 | [The Overlands](items/overlands.md) | 4 |
@@ -448,7 +449,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Fuzzy Aliens of Mars](items/fuzzyaliensofmars.md) | 2 |
 | [Gas Station](items/gasstation.md) | 3 |
 | [GenCorps](items/gencorps.md) | 12 |
-| [Genlab](items/genlab.md) | 1 |
+| [Genlab](items/genlab.md) | 4 |
 | [Global Merc, Detroit](items/globalmercdetroit.md) | 4 |
 | [Hamilton Plant](items/hamiltonplant.md) | 2 |
 | [HTC Northern Expansion Terminal](items/htcnorthernexpansionterminal.md) | 4 |
@@ -457,6 +458,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Kilton Research Inc. 2.0](items/kiltonresearchinc20.md) | 4 |
 | [Last Chance Truck Stop](items/lastchancetruckstop.md) | 7 |
 | [Lost City](items/lostcity.md) | 1 |
+| [Luddite Commune](items/ludditecommune.md) | 3 |
 | [Mantis Swamp 2.0](items/mantisswamp20.md) | 1 |
 | [Mantle Corps](items/mantlecorps.md) | 3 |
 | [Mars](items/mars.md) | 15 |

@@ -4,7 +4,7 @@
 
 - **Creator:** Ryft
 - **Align:** Good - 1 (geneticist (despairing)) Evil - 2 (fuzzy alien (any name and color), grand poobah)
-- **Rewards:** Quest - #1, Marbles (Jet) Quest - #62, Scavenger Hunt (A bottle made of a strange material) Coins - about 1,080 a clear (7/7 fleecing) Items - Staff of the Grand Poobah
+- **Rewards:** Quest - #1, Marbles (Jet) Quest - #69 Scavenger Hunt (A bottle made of a strange material) Coins - about 1,080 a clear (7/7 fleecing) Items - Staff of the Grand Poobah
 - **Rooms:** 43
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, e, enter pod

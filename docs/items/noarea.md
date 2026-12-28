@@ -59,7 +59,6 @@ Nobody has written down yet where these come from.
 | A Beretta Pistol | Gun | WC 14 |  |
 | Big Club | Mace | WC 15 |  |
 | A black briefcase |  |  |  |
-| a black cube (pulsing) |  |  |  |
 | Black Dragon Ring | Ring | AC 8 |  |
 | Black Hessonite Garnet |  |  |  |
 | A black licorice rope |  |  |  |
@@ -158,7 +157,6 @@ Nobody has written down yet where these come from.
 | Crelbane | Sword | WC 20 |  |
 | Crimson Cloak of the Dark Mystic | Skin |  |  |
 | A crimson red gem |  |  |  |
-| crucifix | Amulet | AC 40 |  |
 | Cruel Cabbage Shield | Shield | AC 5 |  |
 | Cruelty of a thousand children | Exotic | WC 16 |  |
 | Crystal casing (pinkish) | Breastplate | AC 75 |  |
@@ -188,6 +186,7 @@ Nobody has written down yet where these come from.
 | Diamond Anklet |  |  |  |
 | Diamond Earrings |  |  |  |
 | Diamond Ring of Levitation |  |  |  |
+| A Digital Computer Tape |  |  |  |
 | A Dilithium Crystal |  |  |  |
 | A dirty red amulet | Amulet |  |  |
 | Doggie Biscuit | Misc |  | Petunia |
@@ -317,7 +316,6 @@ Nobody has written down yet where these come from.
 | Hattori Hanzo Samurai Sword | 2h Sword | WC 35 |  |
 | Healing Brew |  |  |  |
 | Healing Herbs |  |  |  |
-| A heavy black cloak | Cloak | AC 80 |  |
 | Heavy Grey Cloak | Cloak |  |  |
 | Heavy work gloves | Gloves |  |  |
 | A heavy, platinum cudgel (enchanted) | Mace | WC 16 |  |
@@ -393,6 +391,7 @@ Nobody has written down yet where these come from.
 | Legendary titanium helmet | Helmet | AC 78 |  |
 | Legendary titanium shield | Shield | AC 106 |  |
 | lego wyvern eye |  |  |  |
+| A Letter Opener | Dagger | WC 5 |  |
 | Lierbeast Jaws | Exotic | WC 16 |  |
 | A light dispenser |  |  |  |
 | A light, jade cudgel +1 (enchanted) | Mace | WC 16 |  |
@@ -421,6 +420,7 @@ Nobody has written down yet where these come from.
 | magic shovel |  |  |  |
 | A Magical Aura (shining brightly) | Other | AC 100 |  |
 | Magnum Flashlight (illuminated) | Misc | WC 12 |  |
+| Malachite Ring of Adornment |  |  |  |
 | Mantis Wings | Cloak | AC 92 |  |
 | Mantis Wings (irradiated) | Cloak | AC 192 |  |
 | Manual of Vindaes |  |  |  |
@@ -429,6 +429,7 @@ Nobody has written down yet where these come from.
 | A marshmallow |  |  |  |
 | Master ninja katana (enchanted) | Sword | WC 50 |  |
 | Maul of the Titans | Mace | WC 10 |  |
+| Medical tape |  |  |  |
 | Medlar Guard Armor | Heavy body | AC 30 |  |
 | Mega-Tokyo fireman's jumpsuit | Heavy body | AC 97 |  |
 | A Megatech Taser Stick ™ | Exotic | WC 25 |  |
@@ -443,6 +444,7 @@ Nobody has written down yet where these come from.
 | The mites continue to bite you! |  |  |  |
 | Module |  |  |  |
 | Moon Blade (enchanted) | Sword | WC 26 |  |
+| MUAHAHAHAHAH!!!! |  |  |  |
 | Multi Component Armour | Other |  |  |
 | A multi-purpose wrench |  |  |  |
 | MultiComponent Armour: Lower Arm Casing Component |  |  |  |
@@ -661,6 +663,7 @@ Nobody has written down yet where these come from.
 | A slime-covered key |  |  |  |
 | A small ball of mud |  |  |  |
 | A small ball of silk |  |  |  |
+| A Small Crucifix | Amulet |  |  |
 | A small feather |  |  |  |
 | A small figurine |  |  |  |
 | A small glass sphere with a hamster in it |  |  |  |
@@ -759,7 +762,9 @@ Nobody has written down yet where these come from.
 | Theldon's wand of Acid Arrows (7) |  |  |  |
 | thick black rubber chest shield | Heavy body | AC 85 |  |
 | A throbbing rod |  |  |  |
+| A Tin Can |  |  |  |
 | Tin Potion of Vitality (golden liquid) |  |  |  |
+| Tin Ring of Regeneration |  |  |  |
 | a tiny crystal key |  |  |  |
 | A tiny metal key | Key |  |  |
 | a tiny vial of red powder |  |  |  |
@@ -793,6 +798,7 @@ Nobody has written down yet where these come from.
 | Vortex Mail (Prismal) | Heavy body | AC 285 |  |
 | A VR helmet | Helmet |  |  |
 | A wallchart of Constellations |  |  |  |
+| The wand of backfire (25) |  |  |  |
 | Wand of Illumination | Light |  | Arundin |
 | A wand of illumination (29) |  |  |  |
 | Wand of Libra (18) |  |  |  |
@@ -821,6 +827,7 @@ Nobody has written down yet where these come from.
 | Wide shield of the sun | Shield | AC 100 |  |
 | Wide shield of the tempest | Shield | AC 100 |  |
 | Will o' wisp (hovering) |  |  |  |
+| A wooden chair | Weapon | WC 6 |  |
 | A worn and tattered scroll |  |  |  |
 | Worn breeches | Greaves | AC 2 |  |
 | Woven Chinchilla Cloak | Cloak | AC 124 |  |
@@ -1095,10 +1102,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** An aging briefcase of synthetic leather. The clasps are beginning to lose their gold paint, and the handle looks like it's beginning to tear a bit. It looks light.
-
-### a black cube (pulsing)
-
-- **Examine:** A very dark cube about one inch in size. There is a word etched into the side 'engulf'
 
 ### Black Dragon Ring
 
@@ -1569,14 +1572,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** A crimson red translation gem. It allows you to gaze through it at a cryptic message and translate it to a language you understand. It looks light.
 
-### crucifix
-
-- **Resists:** fire 10, ice 10, energy 20
-- **Resists in game:** 10 fire, 10 ice, 20 energy
-- **Level:** 10
-- **Weight:** light
-- **Examine:** A sparkling silver cross, it feels warm to your touch. The amulet is in perfect condition. It looks more durable than other armors of its type. It has a magical glow about it. You must be level 10 to wear this. This armor has the following resistances: 10 fire, 10 ice, 20 energy It looks light.
-
 ### Cruel Cabbage Shield
 
 - **Resists:** blunt 3, radiation 2
@@ -1712,6 +1707,11 @@ Nobody has written down yet where these come from.
 - **Before identify:** ring
 - **Weight:** light
 - **Examine:** This ring will allow you to float above the ground, protecting from the dangers of pit traps and perhaps even drowning. Be forewarned though as the ring will not allow you to pick up items while you're floating. You'll also find that you'll have a more difficult reacting quickly to circumstances which involve speed such as combat. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
+### A Digital Computer Tape
+
+- **Weight:** light
+- **Examine:** A small three inch magnetic tape that may contain data that would be of value to a modern day scientist, or to a historian. It looks light.
 
 ### A Dilithium Crystal
 
@@ -2320,10 +2320,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This deer meat looks like it is very healthy and good to eat. It looks light.
 
-### A heavy black cloak
-
-- **Resists:** edged 10, blunt 10, electric 30, mind 30
-
 ### Heavy Grey Cloak
 
 - **About:** Cursed. Takes gear out of your inventory and makes it vanish.
@@ -2514,6 +2510,10 @@ Nobody has written down yet where these come from.
 ### A Jeweled Dagger
 
 - **Damage:** edged 18
+- **WC in game:** 18 (edged)
+- **Level:** 10
+- **Weight:** light
+- **Examine:** This ancient jeweled wicked-looking dagger has a blade permanently stained with blood. Used by a possessed merchant to kill his family, it reeks of the evil that possessed him. This blade would likely corrupt any who use it. The gems in the hilt might fetch a fair price if it were sold, but better to toss such an evil artifact deep in the ocean, than to let it corrupt another. This weapon is in perfect condition. This weapon's classifications: 18 (edged) This weapon has extended capabilities. This weapon gains benefits from your dagger weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks light.
 
 ### Jupiter's Thunderbolt
 
@@ -2686,6 +2686,12 @@ Nobody has written down yet where these come from.
 
 - **Examine:** It is a strange, round lego with a bump on one end, and a depression on the other. It appears to be made out of that pretty transparent plastic and is red in color. You have a weird suspicion that there is more to this spherical object, than meets the eye.
 
+### A Letter Opener
+
+- **WC in game:** 5 (edged)
+- **Weight:** light
+- **Examine:** This ancient jeweled letter opener would likely bring a fine price. In a pinch, it could also be used for defense, but the dull blade would only be good for impaling your foes. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon has extended capabilities. This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
+
 ### Lierbeast Jaws
 
 - **Damage:** edged 16
@@ -2829,6 +2835,12 @@ Nobody has written down yet where these come from.
 
 - **Damage:** blunt 12
 
+### Malachite Ring of Adornment
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
 ### Mantis Wings
 
 - **Resists:** edged 17, blunt 16, fire 16, ice 10, energy 16, radiation 17
@@ -2862,6 +2874,11 @@ Nobody has written down yet where these come from.
 
 - **WC in game:** 10 (blunt)
 - **Examine:** The fabled Maul of the Titans, once able to destroy the most powerful monster in a single strike, it appears to have lost most of its magic. Perhaps it could still magically dig, like it once could. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) This weapon gains benefits from your mace weapon skill. This weapon deals blunt damage. You'll most likely herniate a disc lifting this.
+
+### Medical tape
+
+- **Weight:** light
+- **Examine:** This roll of cloth tape isn't very sticky. It looks light.
 
 ### Medlar Guard Armor
 
@@ -2930,6 +2947,10 @@ Nobody has written down yet where these come from.
 - **Level:** 10
 - **Weight:** light
 - **Examine:** This is the exotic Moon Blade. One of the most beautiful weapons ever created. Its blade is made of some glowing white material that is inlaid with bright blue celtic patterning that seems to float either above or below the surface of the blade. The hilt is of two crescent moons, one beneath the other. As you grasp the hilt you can see sparks and flares of white fire and light arcing from the blade. You can tell this is a finely crafted weapon. This weapon is in perfect condition. This weapon's classifications: 18 (edged) 8 (energy) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged and magic damage. It looks light.
+
+### MUAHAHAHAHAH!!!!
+
+- **Examine:** A piece of granite A small block of granite stone. Its marbled surface is a mixture of greys, black, and white, with a strange vein of pink running through it.
 
 ### Multi Component Armour
 
@@ -3893,6 +3914,12 @@ Nobody has written down yet where these come from.
 
 - **Examine:** This dried-up ball of spider's silk is made up of hundreds of glistening threads, all packed together tightly.
 
+### A Small Crucifix
+
+- **Resists in game:** 2 mind, 2 energy
+- **Weight:** light
+- **Examine:** A small golden crucifix, inset with precious stones. It seems to radiate a faint aura of goodness and purity. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 2 mind, 2 energy It looks light.
+
 ### A small feather
 
 - **Weight:** light
@@ -4329,11 +4356,22 @@ Nobody has written down yet where these come from.
 
 - **Bind:** BOP, binds when you pick it up
 
+### A Tin Can
+
+- **Weight:** light
+- **Examine:** A small tin can with a magical length of string attached. This device links you to all other can holders, and allows you to talk to them and hear them by holding the can up to your mouth or ear. Type \`canlink' for details. It looks light.
+
 ### Tin Potion of Vitality (golden liquid)
 
 - **Before identify:** potion
 - **Weight:** light
 - **Examine:** This small vial contains a shimmering liquid that glows with a soft, golden light. The potion looks incredibly pure and magical, with the faint scent of herbs and honey rising from it. It is said that drinking this elixir can restore vitality and heal wounds. It looks light.
+
+### Tin Ring of Regeneration
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### a tiny crystal key
 
@@ -4484,6 +4522,12 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** The wall chart lists the many constellations of the stars in the sky. You look at how certain stars map out various pictures of either Roman gods or warriors, zodiac signs, and general animal shapes. One of the most interesting is Orion's belt. You are intrigued at how the design of the belt was formed. It is utterly amazing at all the wonders of the stars above. \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* It looks light.
 
+### The wand of backfire (25)
+
+- **Before identify:** wand
+- **Weight:** light
+- **Examine:** This small wand is made from branches for a weeping willow, twined together in an intricate pattern. The thicker end of the wand is wrapped in copper wire, whose surface is slightly corroded. The wands command word appears to have been written into the wire. You can make out the word "fire". To use this wand you must hold it. It looks light.
+
 ### Wand of Illumination
 
 - **Area:** Various
@@ -4620,6 +4664,12 @@ Nobody has written down yet where these come from.
 ### Will o' wisp (hovering)
 
 - **Examine:** A creature of otherworldly legend, the Will o' wisp is a small sphere of sentient energy. Not unlike a ball of living electricity, it is an extremely dangerous foe to combat, due to both its speed and natural immunities to most every damage you can throw at it.
+
+### A wooden chair
+
+- **WC in game:** 6 (blunt)
+- **Weight:** not too heavy
+- **Examine:** A solid oak chair, covered with a simple red leather cushion. The cushion is tacked into place with brass tacks. Remembering an old circus performance, you suppose that you could use it as a weapon, if you were desperate and attacked by lions. Otherwise it has little more than shop value. This weapon is in perfect condition. This weapon's classifications: 6 (blunt) This weapon deals blunt damage. It doesn't look too heavy.
 
 ### A worn and tattered scroll
 

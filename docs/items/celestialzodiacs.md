@@ -18,6 +18,11 @@ Items from [Celestial Zodiacs](../areas/celestialzodiacs.md) in Fantasy. In the 
 - **Opens:** the door north of the Rat's Nook
 - **Comes from:** the Warrior of the Rat
 
+### Blackened Soul of the Zodiac
+
+- **Weight:** very light
+- **Examine:** A jagged fragment of darkness, no larger than a pebble, pulses with a dark energy. Its surface exudes an aura of dread, and touching it sends shivers down your spine. It embodies the darkest depths of the abyss, carrying with it the malice and hatred of a thousand tormented souls, reminding you that danger lurks in the shadows. It looks very light.
+
 ### Celestial Tome of Aeonos (transcendent)
 
 - **Legendary:** yes

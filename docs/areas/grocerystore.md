@@ -4,7 +4,7 @@
 
 - **Creator:** Sioux
 - **Align:** Neutral - 33 (annoying little girl, bill cosby, blonde, booming voice, brawny, the paper towel giant, brunette, ...)
-- **Rewards:** Quest - #1 Marbles (Teal) Quest - #62, Scavenger Hunt (A Box of Trix Cereal) Mission - Eliminate the Competition
+- **Rewards:** Quest - #1 Marbles (Teal) Quest - #69 Scavenger Hunt (A Box of Trix Cereal) Mission - Eliminate the Competition
 - **Rooms:** 30
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3n

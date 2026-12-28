@@ -122,4 +122,4 @@ A `*` after a name means newbies can do it too.
 | 111 | [Epic](quests/epic.md) | 45+ | 100 | Fantasy |
 | 112 | Keylon Crown | 5+ | 100 | Fantasy |
 | 113 | [Miritar](quests/miritar.md) | 42+ | 100 | Fantasy |
-| 114 | Ravenloft | 35+ | 100 | Fantasy |
+| 114 | [Ravenloft](quests/ravenloft.md) | 35+ | 100 | Fantasy |

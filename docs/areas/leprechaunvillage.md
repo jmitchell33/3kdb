@@ -4,7 +4,7 @@
 
 - **Creator:** Druss
 - **Align:** Good - 5 (adult leprechaun, cormac o'riodan, king of the leprechauns, eoin mac neilis, the leprechaun fiddler, leprechaun child, leprechaun warrior) Evil - 1 (banshee)
-- **Rewards:** Quest - #62, Scavenger Hunt Coins - about 863 from 33 kills (5/5 fleecing) Items - little green linen cloak (Leprechaun), little green linen suit (Leprechaun), little green boots (Leprechaun), A hurley stick (Warrior), little green felt hat (Leprechaun), A large shillelagh (glowing) (enchanted) (Cormac), A small shillelagh (Adult)
+- **Rewards:** Quest - #69 Scavenger Hunt Coins - about 863 from 33 kills (5/5 fleecing) Items - little green linen cloak (Leprechaun), little green linen suit (Leprechaun), little green boots (Leprechaun), A hurley stick (Warrior), little green felt hat (Leprechaun), A large shillelagh (glowing) (enchanted) (Cormac), A small shillelagh (Adult)
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 26
 - **Reset:** Natural, usually 30-50 minutes

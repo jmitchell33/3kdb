@@ -647,6 +647,10 @@
 		mapUndo;
 		#echo {<fca>You need a rope and grappling hook for the inn: go shop11, then buy rope.<088>};
 	};
+	#NOP -- The attic of the Haunted Manor, when its stairs did not come down.;
+	#elseif {"$angelo_climb_v" == "35774"} {
+		.hm_no_stairs;
+	};
 } {2};
 #NOP -- Castle Perplexus: a pool cue from an off-duty guard in town raises the gate (insert cue in slot).;
 #action {^The gate is down, you must raise it first.$} {
@@ -826,6 +830,8 @@
 #NOP -- Sir Arruns Thelton keeps anyone who is not a knight out of the castle. You stay outside and the walk stops.;
 #NOP -- Sometimes he then takes you into the chapel, and only that line moves the map there.;
 #action {^Sir Arruns Thelton steps in front of you, blocking the entrance to the castle.$} {.map_block arruns} {2};
+#NOP -- The garden gate west of the statues needs a key, the move does not happen.;
+#action {^You bump into the closed and locked gate.$} {mapUndo} {2};
 #action {^Sir Arruns Thelton flourishes and welcomes you into the Knights' Chapel.$} {#map goto 138} {2};
 
 #NOP Priest Guild;
@@ -1167,6 +1173,10 @@
 {
     #delay {detroit_current} {findhere} {2};
 } {2};
+
+#NOP Luddite Commune;
+#NOP -- The door of the big brick building only opens from the inside, the move does not happen.;
+#action {^You slam into a closed door.$} {mapUndo} {2};
 
 #NOP Innerspace;
 #NOP -- The secretary in the waiting room keeps you out of the doctor's office until she is dead, the move does not happen.;
@@ -4029,8 +4039,24 @@
 #NOP Ravenloft;
 #action {^You try to go down, but suddenly feel more terrified than} {mapUndo};
 #action {^The trees move together and bar your path!} {mapUndo};
+#action {^The monster blocks the entire cave floor.$} {mapUndo} {2};
 #action {^A deathly chill blows from the south, blasting into} {mapUndo};
-#action {^Four dragons swoop down from the rafters and attack, blocking the way west!} {mapUndo};
+#NOP -- Madame Eva sends you from her wagon to the forest road when the Ravenloft quest starts.;
+#action {^see great peril ahead.  Seek westward to find your way.$} {#map goto {4608}} {2};
+#NOP -- Leaving Ravenloft Castle: the stone dragons of the entryway come alive and block the way out until they are dead.;
+#NOP -- A go to a place outside has set up the coach ride by then, so that ride is stopped and the map goes back to the entryway.;
+#action {^Four dragons swoop down from the rafters and attack, blocking the way west!} {
+	#if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+		mapUndo;
+		#return;
+	};
+	#path destroy;
+	#if {"$ride[state]" == "wait"} {
+		ridestop;
+	};
+	#map goto {20761};
+	#echo {<fca>The dragons block the way out of the castle. Kill all four, then go again.<088>};
+};
 
 #NOP Rocky Hill;
 #action {^Waving their rusty scimitars and growling loudly, the jackalmen} {mapUndo};

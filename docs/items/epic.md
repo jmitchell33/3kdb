@@ -4,10 +4,16 @@ Items from [Epic](../areas/epic.md) in Fantasy. In the game: `idata epic`
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| a black cube (pulsing) |  |  | Behemoth |
+| A piece of granite |  |  | Behemoth |
 | A piece of ivory |  |  | Razor Warrior |
 | Staff of Freedom |  |  | Razor Warrior |
 
 ## Details
+
+### a black cube (pulsing)
+
+- **Examine:** A very dark cube about one inch in size. There is a word etched into the side 'engulf'
 
 ### A piece of ivory
 

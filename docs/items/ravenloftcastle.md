@@ -4,11 +4,55 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| An ancient bottle of vintage wine |  |  | Bastellus |
+| an ancient iron key |  |  | Nightmare |
+| a black cube (pulsing) |  |  | Bastellus, Spirit, Myrra |
+| black warhammer (enchanted) |  |  | Strahd Zombie, Undead Priest |
+| a chip of the purest silver |  |  | Skeleton Knight |
+| gold rock |  |  | Golem |
+| A heavy black cloak | Cloak | AC 80 | Wraith |
+| Pledge of Valyn | Misc |  | Myrra |
 | Prince's Field Platemail | Heavy body |  | Death Entity (ghostly) |
+| red amulet |  |  | The Vampire Lord |
+| rotten human skin | Cloak |  | Wight |
+| silk cape | Cloak |  | The Vampire Lord |
+| a spider fang |  |  | Spider |
 | Valyn's Maul (enchanted) | Mace |  | Death Entity (ghostly) |
+| velvet gloves | Gloves |  | The Vampire Lord |
+| Whip of Lightning | Exotic |  | Myrra |
+| Whip of Lightning (enchanted) | Exotic | WC 50 | Myrra |
 | Wraithvein (enchanted) (((()))) | Exotic | WC 100 | Debaucherat |
 
 ## Details
+
+### An ancient bottle of vintage wine
+
+- **Weight:** light
+- **Examine:** A bottle of Chateau de' Barov. It looks light.
+
+### a black cube (pulsing)
+
+- **Examine:** A very dark cube about one inch in size. There is a word etched into the side 'engulf'
+
+### gold rock
+
+- **Weight:** not too heavy
+- **Examine:** You see a hunk of gold. It shines brightly and looks extremely beautiful, as well as valuable. It doesn't look too heavy.
+
+### A heavy black cloak
+
+- **Resists:** edged 10, blunt 10, electric 30, mind 30
+- **Resists in game:** 10 edged, 10 blunt, 30 electric, 30 mind
+- **Level:** 17
+- **Weight:** light
+- **Examine:** The black cloak worn as a sign of inherent evil The cloak is in perfect condition. It looks more durable than other armors of its type. It has a magical glow about it. You must be level 17 to wear this. This armor has the following resistances: 10 edged, 10 blunt, 30 electric, 30 mind It looks light.
+
+### Pledge of Valyn
+
+- **Bind:** BOP, binds when you pick it up
+- **Mob:** Myrra
+- **Mob class:** 176k
+- **About:** A small square of grey cloth with a V on it, the partner of Valyn's Maul. You can't wear or wield it, it just sits in your inventory and works together with the Maul for the heals. It lies on the floor of Myrra's nook or she carries it, and she attacks. go myrra walks there. By hand from the castle entryway it is 4 e to the chapel, then sw, w and d to the wine cellar stairs, crack to slip into the wine cellar, and n into the nook. The door there can be locked.
 
 ### Prince's Field Platemail
 
@@ -17,13 +61,51 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 - **Spawns:** rare
 - **About:** High protection vs edged, blunt, fire and ice. Has regeneration powers. Very sought after.
 
+### rotten human skin
+
+- **Resists in game:** 3 blunt, 3 acid
+- **Examine:** A horrible pelt of rotted human skin. The cloak is in pristine condition. This armor has the following resistances: 3 blunt, 3 acid An industrial crane might move this behemoth.
+
+### silk cape
+
+- **Resists in game:** 2 edged, 3 blunt, 2 ice
+- **Weight:** light
+- **Examine:** A beautifully crafted black silken cape with blood-red lining. The cloak is in perfect condition. This armor has the following resistances: 2 edged, 3 blunt, 2 ice It looks light.
+
+### a spider fang
+
+- **Weight:** light
+- **Examine:** The fang from a giant spider. You notice that the fang still contains some of the arachnid's venom. It looks as though you could drink the sickly yellow fluid if you desired. It looks light.
+
 ### Valyn's Maul (enchanted)
 
 - **Mob:** Death Entity (ghostly)
 - **Mob class:** 800k
 - **Spawns:** rare
 - **Stats:** two-handed
-- **About:** Two-handed hammer, does not break, high weapon class, heals. Together with a Pledge of Valyn its blue flash heals you fully and raises sp to five times over the maximum. Where the pledge is has to be found out.
+- **About:** Two-handed hammer, does not break, high weapon class, heals. Together with a Pledge of Valyn its blue flash heals you fully and raises sp to five times over the maximum. The Death Entity stands in the tomb of Sergei in the catacombs and does not always carry it (he had only a bag when we looked), so it can take several kills. He leaves no corpse. go death\_entity walks there. To get there kill Malfiest, go down the trap door, put the stone from hand 7 of the Ornate Room in the brazier and take centerdoor. The pledge is in Myrra's nook in the same castle, see idata pledge.
+
+### velvet gloves
+
+- **Resists in game:** 5 blunt, 5 ice
+- **Weight:** light
+- **Examine:** Very strong gloves made of the finest velvet. The gloves are in perfect condition. This armor has the following resistances: 5 blunt, 5 ice It looks light.
+
+### Whip of Lightning
+
+- **Mob:** Myrra
+- **Mob class:** 176k
+- **Spawns:** limited reset
+- **Stats:** many hp and sp heals
+- **About:** One of the most valuable weapons. Type health for a hit point heal and magic for a spell point heal, it holds a very large number of both. Type check for a bar chart of how many are left. Another power uses an unknown word starting with p. Myrra is in a hidden nook of the castle, idata pledge has the way.
+
+### Whip of Lightning (enchanted)
+
+- **WC in game:** 50 (electric)
+- **Level:** 25
+- **Legendary:** yes
+- **Weight:** not too heavy
+- **Examine:** This is the legendary Whip of Lightning. This powerful artifact was a comissioned work of Vlad Draco, lord of Falconia. The weapon is a lightweight handle made of pure diamond. Welling forth from the hilt is a slender strand of pulsating electricity. The Whip was thought lost for years when it was stolen during Draco's 3rd assault upon Derith in the year 215. Unbeknownst to either Draco or Azakiel, the artifact was recovered by the vampire lord and hidden in his castle. Looking closely at the hilt, you can see some lettering engraved into the glittering diamond, perhaps if you studied the hilt, you would learn more. This weapon is in perfect condition. This weapon's classifications: 50 (electric) This weapon has extended capabilities. This weapon gains benefits from your exotic weapon skill. You must be level 25 to wield this weapon. This weapon deals electric damage. It doesn't look too heavy.
 
 ### Wraithvein (enchanted) (((())))
 

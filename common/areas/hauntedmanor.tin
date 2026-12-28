@@ -1,0 +1,26 @@
+#NOP ===== Haunted Manor =====;
+#NOP -- The attic stairs only come down when you hold the wooden chair from the hall while you pull the lever.;
+#NOP -- The way up on the map pulls the lever first. Without the chair the stairs stay up and there is nothing to climb.;
+#NOP -- The game's answer to that comes in through the climb action in modules/map/maphelper.tin.;
+#alias {.hm_no_stairs}
+{
+    #map goto {35767};
+    #if {"$bot[active]" != "1" || "$bot[paused]" == "1"}
+    {
+        mapUndo;
+        #map goto {35767};
+        #echo {<fca>Haunted Manor: the attic stairs are up. Get the chair in the hall downstairs, then come back.<088>};
+        #return;
+    };
+    .pause;
+    #var bot[await] 0;
+    #var bot[move_sent] 0;
+    #echo {<fca>Haunted Manor: no chair to reach the lever, the bot skips the attic.<088>};
+    #NOP -- The first downstairs in the path is the way out of the attic, the bot goes on right after it.;
+    #list bot[steps] find {downstairs} hm_i;
+    #if {$hm_i > 0}
+    {
+        #math bot[step] {$hm_i + 1};
+    };
+    #delay {hm_go} {..} {1};
+};

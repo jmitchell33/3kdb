@@ -36,6 +36,10 @@ Items from [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](../areas/unknownice
 - **Mob class:** 400k+
 - **Spawns:** every reset
 - **About:** Unbreakable. Fairly good vs physical damage, no protection vs non-physical. Difficult fight.
+- **Resists in game:** 25 edged, 30 blunt
+- **Level:** 17
+- **Weight:** heavy
+- **Examine:** A very good suit of platemail, kept in excellent condition. The armour is in perfect condition. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 25 edged, 30 blunt It looks heavy.
 
 ### Sword of Light (enchanted)
 

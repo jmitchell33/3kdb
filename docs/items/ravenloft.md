@@ -5,6 +5,7 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
 | Armband of the Ancients | Shield | AC 76 | George Weathermay |
+| A Battleaxe | Axe | WC 15 | Vistani Scout |
 | A BatWing Helmet | Helmet | AC 140 |  |
 | Black cube | Misc |  | Ravenloft random monsters |
 | Blacklight lantern |  |  | Behemoth |
@@ -14,6 +15,7 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 | The Glass Helmet | Helmet | AC 150 | Guardian Portrait |
 | Glimmering full platemail | Heavy body | AC 183 | George Weathermay |
 | Ice Scythe | Polearm |  | Malfiest, Shadow Demon |
+| Large club | Weapon | WC 10 | Wood Golem |
 | Magical Grey Belt | Bag |  | Kaiser Stormguard |
 | Metal Gauntlets | Gloves | AC 8 | Kaiser Stormguard |
 | a pair of doeskin boots (magical) | Boots | AC 90 | George Weathermay |
@@ -21,10 +23,12 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 | Scroll of Axis | Scroll |  | Leif Lipseige |
 | Shadowblade | Sword |  | Shadow Demon |
 | Shimmering Platemail | Heavy body |  |  |
+| A shiny, gold ear ring | Other |  | Vistani Scout, Vistani |
+| Splintmail | Armour |  | Vistani |
+| sturdy platemail | Heavy body | AC 55 | Vistani Scout |
 | Symbol of Ravenkind | Amulet |  | Sergei |
 | Tattered scalemail | Heavy body | AC 46 | Kaiser Stormguard |
 | Weathermay gloves (magical) | Gloves | AC 90 | George Weathermay |
-| Whip of Lightning | Exotic |  | Myrra |
 
 ## Details
 
@@ -35,6 +39,12 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 - **Mob class:** 483k
 - **Spawns:** limited reset
 - **About:** A shield with superb protection from physical attacks.
+
+### A Battleaxe
+
+- **WC in game:** 15 (edged)
+- **Weight:** heavy
+- **Examine:** A nifty looking Battleaxe. You could really mess someone up with this. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It looks heavy.
 
 ### A BatWing Helmet
 
@@ -109,6 +119,14 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 - **Spawns:** limited, semi-unique
 - **About:** Decent weapon class. It makes darkness. Held by a fearsome foe in a dangerous place.
 
+### Large club
+
+- **Random drop:** yes, it can drop in other places too
+- **Before identify:** club
+- **WC in game:** 10 (blunt)
+- **Weight:** not too heavy
+- **Examine:** This a large wooden club. Not very impressive, but you don't doubt that it could be very potent when used in battle. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) This weapon deals blunt damage. It doesn't look too heavy.
+
 ### Magical Grey Belt
 
 - **Mob:** Kaiser Stormguard
@@ -158,6 +176,28 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 - **Spawns:** unique
 - **About:** Unbreakable, some of the best protection in the game. No mob holds it. Very hard to find, in a very dangerous part of the area.
 
+### A shiny, gold ear ring
+
+- **Resists in game:** 10 fire, 10 ice, 10 energy
+- **Weight:** light
+- **Examine:** A large ring made of gold. The other is in pristine condition. It has a magical glow about it. This armor has the following resistances: 10 fire, 10 ice, 10 energy It looks light.
+
+### Splintmail
+
+- **Resists in game:** 5 edged, 5 blunt, 2 fire, 1 ice, 5 acid, 5 electric, 3 mind, 2 energy, 2 poison, 3 radiation
+- **Weight:** not too heavy
+- **Examine:** A suit of splintmail armour. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 5 edged, 5 blunt, 2 fire, 1 ice, 5 acid, 5 electric, 3 mind, 2 energy, 2 poison, 3 radiation It doesn't look too heavy.
+
+### sturdy platemail
+
+- **Resists:** edged 30, blunt 25
+- **Spawns:** every reset
+- **About:** Unbreakable. Fairly good vs physical damage, no protection vs non-physical. Difficult fight.
+- **Resists in game:** 25 edged, 30 blunt
+- **Level:** 17
+- **Weight:** heavy
+- **Examine:** A very good suit of platemail, kept in excellent condition. The armour is in perfect condition. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 25 edged, 30 blunt It looks heavy.
+
 ### Symbol of Ravenkind
 
 - **Mob:** Sergei
@@ -181,13 +221,5 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 - **Spawns:** limited resets
 - **Stats:** + str, extra attacks. +1 str
 - **About:** Magical, very nice protection from certain schools. The owner is deep within the forests and is a very hard fight. The bonus is listed for the magical version.
-
-### Whip of Lightning
-
-- **Mob:** Myrra
-- **Mob class:** 176k
-- **Spawns:** limited reset
-- **Stats:** many hp and sp heals
-- **About:** One of the most valuable weapons. Type health for a hit point heal and magic for a spell point heal, it holds a very large number of both. Type check for a bar chart of how many are left. Another power uses an unknown word starting with p. Well hidden in a very dangerous area.
 
 [All items](../items.md)

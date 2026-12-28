@@ -23,13 +23,13 @@ One bot round gave 5,172 coins (with 7/7 fleecing) and 22 items, and 200 bonus e
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Xymethilyor, the great white wyrm | 365,007 to 367,847 | 1,800 | 1,800 | 103 | Scale of a white dragon |
-| Ice Golem - Guarding | 122,138 to 126,693 | 0 | 0 | 102 |  |
-| Jeroen Gutjahr, Captain of the guard | 41,294 to 43,249 | 444 | 444 | 1 | A well used axe |
-| Pilar Galan, High Priest of Xaba | 37,993 to 39,898 | 540 | 540 | 1 | Ruby staff |
-| White drake | 32,008 to 37,113 | 0 | 0 | 2 | Claws of a white drake |
-| Xymethilyor fighter | 22,660 to 25,811 | 228 | 228 | 1 | Xymethilor guard boots, Xymethilor guard helm |
-| Xymethilyor Guard | 22,410 to 25,539 | 324 | 384 | 2 | Xymethilor guard gloves, Xymethilor guard cloak, Bearskin cloak, Battle club, A large strip of dried meat |
+| Xymethilyor, the great white wyrm | 344,055 to 367,847 | 1,800 | 1,800 | 103 | Scale of a white dragon |
+| Ice Golem - Guarding | 122,138 to 126,925 | 0 | 0 | 102 |  |
+| Jeroen Gutjahr, Captain of the guard | 39,649 to 43,249 | 444 | 444 | 1 | A well used axe |
+| Pilar Galan, High Priest of Xaba | 37,504 to 39,898 | 540 | 540 | 1 | Ruby staff |
+| White drake | 32,008 to 37,575 | 0 | 0 | 2 | Claws of a white drake |
+| Xymethilyor fighter | 22,660 to 25,811 | 228 | 228 | 2 | Xymethilor guard boots, Xymethilor guard helm |
+| Xymethilyor Guard | 22,410 to 25,539 | 324 | 384 | 2 | Bearskin cloak, Battle club, Xymethilor guard gloves, Xymethilor guard cloak, A large strip of dried meat |
 | Xymethilyor's head cook | 20,074 to 21,027 | 156 | 156 | 1 | A long leather whip |
-| Wilhelm Muller, acolyte of Xaba | 9,971 to 11,081 | 444 | 444 | 0 | A bone wand, A short green wand |
-| Susan Turvey, apprentice mage | 9,199 to 10,899 | 228 | 228 | 0 | Ring of armament |
+| Wilhelm Muller, acolyte of Xaba | 9,835 to 11,081 | 444 | 444 | 0 | A bone wand, A short green wand |
+| Susan Turvey, apprentice mage | 9,199 to 10,899 | 228 | 228 | 1 | Ring of armament |
