@@ -18,14 +18,25 @@
 
 #NOP ***** Combined Stats Data *****;
 #ALIAS {.mipProcessFFF} {
-	#VAR {mip[FFF][rest]} {%1};
-	#WHILE {"$mip[FFF][rest]" != ""} {
-		#REGEX {$mip[FFF][rest]} {{^([A-Z])~(.*?)~([A-Z]~.*)$}} {
-			.mipProcessFFFSub {&2} {&3};
-			#VAR {mip[FFF][rest]} {&4};
-		} {
-			#REGEX {$mip[FFF][rest]} {{^([A-Z])~(.+)$}} {.mipProcessFFFSub {&2} {&3}};
-			#VAR {mip[FFF][rest]} {};
+	#IF {"%1" == "%*\\%*"} {
+		#VAR {mip[FFF][rest]} {%1};
+		#WHILE {"$mip[FFF][rest]" != ""} {
+			#REGEX {$mip[FFF][rest]} {{^([A-Z])~(.*?)~([A-Z]~.*)$}} {
+				.mipProcessFFFSub {&2} {&3};
+				#VAR {mip[FFF][rest]} {&4};
+			} {
+				#REGEX {$mip[FFF][rest]} {{^([A-Z])~(.+)$}} {.mipProcessFFFSub {&2} {&3}};
+				#VAR {mip[FFF][rest]} {};
+			};
+		};
+	} {
+		#VAR {mip[FFF][list]} {%1};
+		#LIST {mip[FFF][list]} explode {~};
+		#MATH {mip[FFF][pairs]} {(&mip[FFF][list][] + 1) / 2};
+		#LOOP {1} {$mip[FFF][pairs]} {mip_fi} {
+			#MATH {mip_fk} {$mip_fi * 2 - 1};
+			#MATH {mip_fv} {$mip_fk + 1};
+			.mipProcessFFFSub {$mip[FFF][list][$mip_fk]} {$mip[FFF][list][$mip_fv]};
 		};
 	};
     #if {$bot[active] && $incombat} {checkStrategy {tickler} {.ticklerRound}};
@@ -41,120 +52,129 @@
 };
 
 #NOP ***** Separated Stats Data *****;
-#NOP Current/max for hp,sp,gp1,gp2 set here from MIP FFF (A/B=hp C/D=sp E/F=gp1 G/H=gp2). Only update when %2 non-empty to avoid clearing display;
+#NOP Current/max for hp,sp,gp1,gp2 set here from MIP FFF (A/B=hp C/D=sp E/F=gp1 G/H=gp2). Only update when the value is non-empty to avoid clearing display;
 #NOP All numeric FFF values are sanitized with #format {%d} so ANSI/color codes in the stream never get stored (fixes hpbar/graph corruption);
+#VAR {mip[FFF][known]} {{A}{1}{B}{1}{C}{1}{D}{1}{E}{1}{F}{1}{G}{1}{H}{1}{I}{1}{J}{1}{K}{1}{L}{1}{N}{1}};
 #ALIAS {.mipProcessFFFSub} {
-	#SWITCH {"%1"} {
-		#NOP A = Hit Points current;
-		#CASE {"A"} {
-			#if {"%2" != ""} {
-				#format _mip_num {%d} {%2};
-				#math my[hp][change] {$_mip_num - $my[hp][current]};
-				#VAR {my[hp][current]} {$_mip_num};
-				#math my[hp][percent] {1.00 * $my[hp][current] / $my[hp][max]};
-			};
-		};
-		#NOP B = Hit Points maximum;
-		#CASE {"B"} {#if {"%2" != ""} {#format _mip_num {%d} {%2}; #VAR {my[hp][max]} {$_mip_num};};};
-		#NOP C = Spell Points current;
-		#CASE {"C"} {
-			#if {"%2" != ""} {
-				#format _mip_num {%d} {%2};
-				#math my[sp][change] {$_mip_num - $my[sp][current]};
-				#VAR {my[sp][current]} {$_mip_num};
-				#math my[sp][percent] {1.00 * $my[sp][current] / $my[sp][max]};
-			};
-		};
-		#NOP D = Spell Points maximum;
-		#CASE {"D"} {#if {"%2" != ""} {#format _mip_num {%d} {%2}; #VAR {my[sp][max]} {$_mip_num};};};
-		#NOP E = Guild Points1 current;
-		#CASE {"E"} {
-			#if {"%2" != ""} {
-				#format _mip_num {%d} {%2};
-				#math my[gp1][change] {$_mip_num - $my[gp1][current]};
-				#VAR {my[gp1][current]} {$_mip_num};
-				#math my[gp1][percent] {1.00 * $my[gp1][current] / $my[gp1][max]};
-			};
-		};
-		#NOP F = Guild Points1 maximum;
-		#CASE {"F"} {#if {"%2" != ""} {#format _mip_num {%d} {%2}; #VAR {my[gp1][max]} {$_mip_num};};};
-		#NOP G = Guild Points2 current;
-		#CASE {"G"} {
-			#if {"%2" != ""} {
-				#format _mip_num {%d} {%2};
-				#math my[gp2][change] {$_mip_num - $my[gp2][current]};
-				#VAR {my[gp2][current]} {$_mip_num};
-				#math my[gp2][percent] {1.00 * $my[gp2][current] / $my[gp2][max]};
-			};
-		};
-		#NOP H = Guild Points2 maximum;
-		#CASE {"H"} {#if {"%2" != ""} {#format _mip_num {%d} {%2}; #VAR {my[gp2][max]} {$_mip_num};};};
-		#NOP I = Primary guild line (gline 1);
-		#CASE {"I"} {.mipProcessGline {1} {%2};};
-		#NOP J = Secondary guild line (gline 2);
-		#CASE {"J"} {.mipProcessGline {2} {%2};};
-		#NOP K = Mob fighting (enemy name/target);
-		#CASE {"K"} {.mipProcessFFFK {%2};};
-		#NOP L = Mob health - only update when non-empty so display keeps last good value;
-		#CASE {"L"} {
-			#if {"%2" != ""} {
-				#math enemy[hp_change] {$enemy[hp] - %2};
-				#format {enemy[hp]} {%d} {%2};
-			};
-		};
-		#NOP M = Mob image file;
-		#CASE {"M"} {};
-		#NOP N = Combat round and round-based state;
-		#CASE {"N"} {
-			#NOP -- defaults_on clears mip[round] at login. The first round seen after that only sets the start, it isn't a new round;
-			#NOP -- After ld MIP sends a round number even out of combat, and it counted as a fight, so combat checks like illume fired;
-			#if {&mip[round]} {
-				#var {mip[last_round]} {$mip[round]};
-				#NOP -- %d like the others, a colour code left on the number kept incombat at 1 forever;
-				#format {mip[round]} {%d} {%2};
-			} {
-				#format {mip[round]} {%d} {%2};
-				#var {mip[last_round]} {$mip[round]};
-			};
-			#NOP If round same or 0 you are no longer in combat. Ticker also checks since this does not always fire at fight end;
-			#if {$mip[round] == $mip[last_round] || $mip[round] == 0} {
-				#var incombat 0;
-				#var dmgTrackerNewRound 0;
-				#var summonDmgNewRound 0;
-			} {
-				#var incombat 1;
-				#var summonDmgNewRound 1;
-				#var dmgTrackerNewRound 1;
-				#var my[dead] 0;
-			};
-			#if {$mip[round] < $mip[last_round]} {#var last_fight_rounds $mip[last_round]};
-			.roundCarry;
+	#IF {"%1" != "" && &mip[FFF][known][%1]} {.mipFFF_%1 {%2}};
+};
 
-			#NOP Combat round counter;
-			#if !$total_rounds {#var total_rounds 1} {#math total_rounds {$total_rounds + 1};};
-			#format total_rounds_string {%g} {$total_rounds};
-			#NOP Round tracker (modules/roundlog), only while toggle rounds is on;
-			#if {"$toggles[rounds]" == "1"} {.roundlog_round};
-
-			#NOP Average first 10 rounds to detect fast vs long fight for some powers;
-			#if {$mip[round] <= 10 && $mip[round] > 1 && $mip[round] > $mip[last_round]} {
-				#var enemy[hp_change] @max{$enemy[hp_change];1};
-				#math enemy[kill_rate][${enemy[kill_rate_avg_count]}] {100 / $enemy[hp_change]};
-				#format {enemy[last_round]} {%d} {$mip[round]};
-				#var tempAvg 0;
-				#foreach $enemy[kill_rate][%*] index {
-					#math tempAvg {$tempAvg + $index};
-				};
-				#math enemy[kill_rate_avg] {$tempAvg / &enemy[kill_rate][%*]};
-				#math enemy[kill_rate_avg_count] {$enemy[kill_rate_avg_count] + 1};
-			};
-
-			#NOP Redundant round reset for damage tracker if "You hit x for y" string is botched;
-			#if $dmgtracker {.dmg_round_reset};
-		};
-		#NOP Unhandled FFF sub-flag;
-		#DEFAULT {};
+#NOP A = Hit Points current;
+#ALIAS {.mipFFF_A} {
+	#if {"%1" != ""} {
+		#format _mip_num {%d} {%1};
+		#math my[hp][change] {$_mip_num - $my[hp][current]};
+		#VAR {my[hp][current]} {$_mip_num};
+		#math my[hp][percent] {1.00 * $my[hp][current] / $my[hp][max]};
 	};
+};
+
+#NOP B = Hit Points maximum;
+#ALIAS {.mipFFF_B} {#if {"%1" != ""} {#format _mip_num {%d} {%1}; #VAR {my[hp][max]} {$_mip_num};};};
+
+#NOP C = Spell Points current;
+#ALIAS {.mipFFF_C} {
+	#if {"%1" != ""} {
+		#format _mip_num {%d} {%1};
+		#math my[sp][change] {$_mip_num - $my[sp][current]};
+		#VAR {my[sp][current]} {$_mip_num};
+		#math my[sp][percent] {1.00 * $my[sp][current] / $my[sp][max]};
+	};
+};
+
+#NOP D = Spell Points maximum;
+#ALIAS {.mipFFF_D} {#if {"%1" != ""} {#format _mip_num {%d} {%1}; #VAR {my[sp][max]} {$_mip_num};};};
+
+#NOP E = Guild Points1 current;
+#ALIAS {.mipFFF_E} {
+	#if {"%1" != ""} {
+		#format _mip_num {%d} {%1};
+		#math my[gp1][change] {$_mip_num - $my[gp1][current]};
+		#VAR {my[gp1][current]} {$_mip_num};
+		#math my[gp1][percent] {1.00 * $my[gp1][current] / $my[gp1][max]};
+	};
+};
+
+#NOP F = Guild Points1 maximum;
+#ALIAS {.mipFFF_F} {#if {"%1" != ""} {#format _mip_num {%d} {%1}; #VAR {my[gp1][max]} {$_mip_num};};};
+
+#NOP G = Guild Points2 current;
+#ALIAS {.mipFFF_G} {
+	#if {"%1" != ""} {
+		#format _mip_num {%d} {%1};
+		#math my[gp2][change] {$_mip_num - $my[gp2][current]};
+		#VAR {my[gp2][current]} {$_mip_num};
+		#math my[gp2][percent] {1.00 * $my[gp2][current] / $my[gp2][max]};
+	};
+};
+
+#NOP H = Guild Points2 maximum;
+#ALIAS {.mipFFF_H} {#if {"%1" != ""} {#format _mip_num {%d} {%1}; #VAR {my[gp2][max]} {$_mip_num};};};
+
+#NOP I = Primary guild line (gline 1);
+#ALIAS {.mipFFF_I} {.mipProcessGline {1} {%1};};
+
+#NOP J = Secondary guild line (gline 2);
+#ALIAS {.mipFFF_J} {.mipProcessGline {2} {%1};};
+
+#NOP K = Mob fighting (enemy name/target);
+#ALIAS {.mipFFF_K} {.mipProcessFFFK {%1};};
+
+#NOP L = Mob health - only update when non-empty so display keeps last good value;
+#ALIAS {.mipFFF_L} {
+	#if {"%1" != ""} {
+		#math enemy[hp_change] {$enemy[hp] - %1};
+		#format {enemy[hp]} {%d} {%1};
+	};
+};
+
+#NOP N = Combat round and round-based state;
+#ALIAS {.mipFFF_N} {
+	#NOP -- defaults_on clears mip[round] at login. The first round seen after that only sets the start, it isn't a new round;
+	#NOP -- After ld MIP sends a round number even out of combat, and it counted as a fight, so combat checks like illume fired;
+	#if {&mip[round]} {
+		#var {mip[last_round]} {$mip[round]};
+		#NOP -- %d like the others, a colour code left on the number kept incombat at 1 forever;
+		#format {mip[round]} {%d} {%1};
+	} {
+		#format {mip[round]} {%d} {%1};
+		#var {mip[last_round]} {$mip[round]};
+	};
+	#NOP If round same or 0 you are no longer in combat. Ticker also checks since this does not always fire at fight end;
+	#if {$mip[round] == $mip[last_round] || $mip[round] == 0} {
+		#var incombat 0;
+		#var dmgTrackerNewRound 0;
+		#var summonDmgNewRound 0;
+	} {
+		#var incombat 1;
+		#var summonDmgNewRound 1;
+		#var dmgTrackerNewRound 1;
+		#var my[dead] 0;
+	};
+	#if {$mip[round] < $mip[last_round]} {#var last_fight_rounds $mip[last_round]};
+	.roundCarry;
+
+	#NOP Combat round counter;
+	#if !$total_rounds {#var total_rounds 1} {#math total_rounds {$total_rounds + 1};};
+	#format total_rounds_string {%g} {$total_rounds};
+	#NOP Round tracker (modules/roundlog), only while toggle rounds is on;
+	#if {"$toggles[rounds]" == "1"} {.roundlog_round};
+
+	#NOP Average first 10 rounds to detect fast vs long fight for some powers;
+	#if {$mip[round] <= 10 && $mip[round] > 1 && $mip[round] > $mip[last_round]} {
+		#var enemy[hp_change] @max{$enemy[hp_change];1};
+		#math enemy[kill_rate][${enemy[kill_rate_avg_count]}] {100 / $enemy[hp_change]};
+		#format {enemy[last_round]} {%d} {$mip[round]};
+		#var tempAvg 0;
+		#foreach $enemy[kill_rate][%*] index {
+			#math tempAvg {$tempAvg + $index};
+		};
+		#math enemy[kill_rate_avg] {$tempAvg / &enemy[kill_rate][%*]};
+		#math enemy[kill_rate_avg_count] {$enemy[kill_rate_avg_count] + 1};
+	};
+
+	#NOP Redundant round reset for damage tracker if "You hit x for y" string is botched;
+	#if $dmgtracker {.dmg_round_reset};
 };
 
 #NOP ***** Combat Mob Name *****;
