@@ -40,8 +40,9 @@ Items from [Carina's Observatory](../areas/carinasobservatory.md) in Chaos. In t
 
 ### lab coat
 
+- **Resists in game:** 1 fire, 1 ice, 10 radiation
 - **Weight:** light
-- **Examine:** This white lab coat has several coffee and soda stains on it, and doesn't appear to have been washed for quite some time. The right chest pocket is slightly torn, and there is a heavy stain around the collar. It does still do its duty in protecting underclothes from dirt though. The coat is in pristine condition. It looks light.
+- **Examine:** A small white lab coat that many observatory scientists wear. It has a small pocket in it to hold whatever pens and pencils the scientists needs to record strange space anomilies. It drapes down about to your knees and could offer some small protection against the elements. The lab coat is in perfect condition. This armor has the following resistances: 1 fire, 1 ice, 10 radiation It looks light.
 
 ### Moon Rocks
 

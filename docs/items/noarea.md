@@ -20,7 +20,6 @@ Nobody has written down yet where these come from.
 | Amulet of Concupiscence | Amulet |  |  |
 | Amulet of Cornucopience | Amulet |  |  |
 | The Amulet of Lucanus | Amulet | AC 100 |  |
-| Amulet of Scorpio | Amulet | AC 10 |  |
 | Amulet of the Frog | Amulet |  |  |
 | Amulet of Voraxis | Amulet | AC 100 |  |
 | anal donut |  |  |  |
@@ -118,6 +117,7 @@ Nobody has written down yet where these come from.
 | Celestial Shield | Shield | AC 49 |  |
 | Centipedal bracers of density | Other | AC 100 |  |
 | Centipedal ring of smoke | Ring | AC 55 |  |
+| Ceramic Ring of Adornment |  |  |  |
 | Ceremonial Crab Shell |  |  |  |
 | Chainmail +3 | Heavy body | AC 58 |  |
 | a chalky white shield (glowing) | Shield | AC 120 |  |
@@ -238,7 +238,6 @@ Nobody has written down yet where these come from.
 | G.D.S. Shirt | Heavy body | AC 150 |  |
 | Garnet Ring of Adornment |  |  |  |
 | Gauntlets of Fumbling | Gloves |  |  |
-| Gemini Gloves | Gloves | AC 32 |  |
 | General's helmet | Helmet | AC 25 |  |
 | Genom security helmet | Helmet | AC 22 |  |
 | Gimp Boots | Boots | AC 20 |  |
@@ -322,8 +321,6 @@ Nobody has written down yet where these come from.
 | A heavy, steel cutlass +2 (enchanted) | Sword | WC 13 |  |
 | The Helmet of Lucanus (glowing) | Helmet |  |  |
 | Helmet of the Vikings | Helmet |  |  |
-| The Hide of Leo | Heavy body | AC 74 |  |
-| High-Energy Bow (pulsing) | Bow | WC 43 |  |
 | hobbit cake |  |  |  |
 | Hobbit Pipe | Misc |  | A Smallish Hobbit |
 | Holy Avenger | Sword | WC 15 |  |
@@ -619,7 +616,6 @@ Nobody has written down yet where these come from.
 | Sharp Dirk | Dagger | WC 5 |  |
 | Sharp Pollaxe | Axe | WC 50 |  |
 | A sheathed sword in an ancient scabbard |  |  |  |
-| Shield of Libra | Shield | AC 58 |  |
 | The Shield of Lucanus (glowing) | Shield |  |  |
 | Shield of the Spirit | Shield | AC 41 |  |
 | Shield of the Spirit (radiant) | Shield | AC 110 |  |
@@ -754,7 +750,6 @@ Nobody has written down yet where these come from.
 | Tensor Marble |  |  |  |
 | Theldon's wand of Acid Arrows (7) |  |  |  |
 | thick black rubber chest shield | Heavy body | AC 85 |  |
-| A Thick Golden Cloak | Cloak | AC 24 |  |
 | A throbbing rod |  |  |  |
 | Tin Potion of Vitality (golden liquid) |  |  |  |
 | a tiny crystal key |  |  |  |
@@ -784,8 +779,8 @@ Nobody has written down yet where these come from.
 | A vest made from a gorilla chest | Other | AC 150 |  |
 | A vial of mutagen |  |  |  |
 | Vibro-Ax | Axe | WC 45 |  |
+| Vidarian FireAura (ensorcelled) | Fireaura |  |  |
 | violet parchment |  |  |  |
-| Virgo's Slippers | Boots | AC 19 |  |
 | Viridian Marble |  |  |  |
 | Vortex Mail (Prismal) | Heavy body | AC 285 |  |
 | A VR helmet | Helmet |  |  |
@@ -798,7 +793,6 @@ Nobody has written down yet where these come from.
 | A wand of witchfire (17) |  |  |  |
 | war hammer \[Socketed\] | Mace | WC 15 |  |
 | a warrior's bandolier | Unknown | AC 0 |  |
-| A Water Urn | Helmet | AC 36 |  |
 | Weapons of Knowledge | Misc |  |  |
 | Westersea guard gauntlets | Gloves | AC 55 |  |
 | Westersea guard helmet | Helmet | AC 64 |  |
@@ -909,10 +903,6 @@ Nobody has written down yet where these come from.
 - **Resists:** edged 20, blunt 20, fire 5, ice 5, acid 5, electric 5, mind 10, energy 10, poison 10, radiation 10
 - **Bind:** BOE, binds when you wear or wield it
 - **Note:** nobreak, legendary, SMD, stat boost available by wearing 2 items = +10 stat bonus, 4 items = +20 stat bonus
-
-### Amulet of Scorpio
-
-- **Resists:** poison 10
 
 ### Amulet of the Frog
 
@@ -1379,6 +1369,12 @@ Nobody has written down yet where these come from.
 ### Centipedal ring of smoke
 
 - **Resists:** edged 10, blunt 10, fire 20, energy 15
+
+### Ceramic Ring of Adornment
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Ceremonial Crab Shell
 
@@ -1943,10 +1939,6 @@ Nobody has written down yet where these come from.
 - **Stats:** -2 dex
 - **About:** Cursed. Makes you randomly drop items from your inventory.
 
-### Gemini Gloves
-
-- **Resists:** edged 8, blunt 8, fire 6, ice 6, poison 4
-
 ### General's helmet
 
 - **Resists:** edged 10, blunt 10, ice 5
@@ -2341,14 +2333,6 @@ Nobody has written down yet where these come from.
 ### Helmet of the Vikings
 
 - **About:** Cursed. Gives you a Norwegian accent.
-
-### The Hide of Leo
-
-- **Resists:** edged 28, blunt 28, ice 5, acid 5, electric 5, poison 3
-
-### High-Energy Bow (pulsing)
-
-- **Damage:** blunt 15, energy 28
 
 ### hobbit cake
 
@@ -3680,10 +3664,6 @@ Nobody has written down yet where these come from.
 
 - **Bind:** BOP, binds when you pick it up
 
-### Shield of Libra
-
-- **Resists:** edged 14, blunt 14, fire 9, ice 9, acid 8, electric -1, energy 5
-
 ### The Shield of Lucanus (glowing)
 
 - **Bind:** BOE, binds when you wear or wield it
@@ -4277,10 +4257,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 25, blunt 25, fire -20, acid 25, electric 30
 
-### A Thick Golden Cloak
-
-- **Resists:** edged 5, blunt 5, fire -1, ice 5, electric 5, energy 5
-
 ### A throbbing rod
 
 - **Bind:** BOP, binds when you pick it up
@@ -4411,13 +4387,14 @@ Nobody has written down yet where these come from.
 - **Damage:** edged 45
 - **Note:** lvl 17
 
+### Vidarian FireAura (ensorcelled)
+
+- **Weight:** light
+- **Examine:** The magical mist swirls about in a chaotic and untamed fashion. It glows brightly and you feel it radiate off a certain warm sensation. The Vidarians always had such skill when it came to fire. This small aura proves they might hone a greater skill in magic. The fireaura is in perfect condition. It has a magical glow about it. This armor has the following resistances: 15 fire, -5 ice, 5 energy, 5 poison It looks light.
+
 ### violet parchment
 
 - **Bind:** BOP, binds when you pick it up
-
-### Virgo's Slippers
-
-- **Resists:** edged 5, blunt 5, fire 3, ice 3, poison 3
 
 ### Viridian Marble
 
@@ -4479,10 +4456,6 @@ Nobody has written down yet where these come from.
 ### war hammer \[Socketed\]
 
 - **Damage:** blunt 15
-
-### A Water Urn
-
-- **Resists:** edged 10, blunt 10, fire 5, ice 5, acid 2, electric -1, radiation 5
 
 ### Weapons of Knowledge
 

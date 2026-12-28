@@ -72,6 +72,8 @@
 #NOP -- prys_out is the way out of Prysmyia's room in the Ant Hole. The exits in there keep changing, so prys_exit tries until one lets you out (common/areas/misc_common.tin).;
 #NOP -- nastar_jump is the parachute jump from the NASTAR helicopter to the village. It puts the parachute on first and never jumps without one (modules/map/maphelper.tin).;
 #NOP -- deep_mountain_climb is the hidden way up in Deep Mountain. It searches until the illusionary ceiling shows, then climbs through it.;
+#NOP -- beer_boat is the racing boat in Brewery Swamp. Its button starts a trip of half a minute that throws you back onto the gazebo.;
+#NOP -- The vidaria rides are the stone arch between the Vidarian Wilds and the lava caves. A pebble jams its rod the first time, and from below the grate only slides after a search on the top step.;
 #NOP -- A ride with gone gives up at once when the game sends that line, for a craft that is not there.;
 #NOP -- mine_cart is the runaway cart in the Mine. It crashes at the bottom, and there is no cart until the area resets.;
 #NOP -- mine_chasm is the fall into the pit of the Mine, which takes about 16 seconds.;
@@ -92,6 +94,27 @@
 #NOP -- carnegie2_in is the door into Carnegie Hall 2.0. It buys the ticket first when you have none (common/areas/carnegie.tin).;
 #NOP -- The megatech rides are the D.C. Megatech elevators. A call ride steps into the car, and when its doors are shut the button by the door calls it (modules/map/maphelper.tin). A lift ride is a floor button inside the car.;
 #NOP -- The megatech chutes are the mail chutes on floor 300, a drop of a few seconds into the mailroom on the ground floor.;
+#NOP -- zodiac_arch is the archway out of the inner house of The Zodiac. It leads to any of the six houses around it, and the name of the house tells which.;
+#alias {.zodiac_house} {
+    #if {"$room_short" == "%*First House%*"} {
+        #map goto {29557};
+    };
+    #if {"$room_short" == "%*Third House%*"} {
+        #map goto {29565};
+    };
+    #if {"$room_short" == "%*Fifth House%*"} {
+        #map goto {29571};
+    };
+    #if {"$room_short" == "%*Seventh House%*"} {
+        #map goto {29577};
+    };
+    #if {"$room_short" == "%*Ninth House%*"} {
+        #map goto {29583};
+    };
+    #if {"$room_short" == "%*Eleventh House%*"} {
+        #map goto {29589};
+    };
+};
 #NOP -- roomline is the name of the room a ride ends in. The room reader takes the room line before any action here can see it,;
 #NOP -- so .rideRoomLine (modules/map/maphelper.tin) ends the ride on it. arrive can't, it only sees the lines below that one.;
 #NOP -- The tv rides find the roaming Chaos TV, the fridge rides the HUGE refrigerator, the erratio rides the Erratio Forest, the truck rides the Ice Cream Truck the pgs rides the greasy hamburger to PG's the hat rides the velvet witch hat to the Witch's Hat and the monkey rides the monkey doll to Monkeytown and the spooky rides the eighteenth hole flag to Spooky Pines and the kyoto rides the strange boy to Kyoto and the puddle rides the mud puddle to the Mud Puddle and the shoe rides the big red shoe to the Big Red Shoe and the sincity rides the chocolate cake to Sin City and the pyramid rides the Illuminati pyramid and the glass rides the magnifying glass to The Magic Fungus and the fairy rides the fairy to the Myth Area and the sausage rides the frankfurter to the Sausage Dimensions and the zodiac rides the USA Today to The Zodiac and the bingo, mist and plant rides the bingo ball, the mist and the mutant plants, see common/areas/chaos_tv.tin.;
@@ -344,6 +367,9 @@
     {erah_opening}{{board}{.erah_search}{arrive}{You begin searching the pathway and your magical orb glows}{room}{54471}{wait}{60}}
     {midway}{{board}{board shuttle}{dock}{Shuttlecraft}{docked}{The shuttle drops into the landing area with a loud boom!}{call}{d;u}{arrive}{The captain announces: Welcome to Midway Space Station.}{room}{8052}{wait}{360}}
     {houston}{{board}{board shuttle}{dock}{Shuttlecraft}{docked}{The shuttle drops into the landing area with a loud boom!}{call}{w;e}{arrive}{The captain announces: Welcome to Houston Transport Center.}{room}{14794}{wait}{360}}
+    {beer_boat}{{board}{push button}{arrive}{Looking down at the ground you see the small gazebo below.}{room}{17621}{wait}{60}}
+    {vidaria_down}{{board}{#send {search grate};#send {dislodge pebble};#send {turn rod}}{roomline}{(~) Vidarian Caverns}{room}{46201}{wait}{20}}
+    {vidaria_up}{{board}{#send {climb up};#send {search grate};#send {slide grate}}{arrive}{step up and out into the valley above.}{room}{34592}{wait}{20}}
     {starcraft_pod}{{board}{enter}{arrive}{You feel a slight lurch as the shuttle slows down}{room}{8208}{wait}{60}}
     {calvin_comic}{{board}{read page}{arrive}{Your world is transformed! No more are you simply reading Calvin}{room}{23800}{wait}{60}}
     {phish_hole}{{board}{.phish_board}{arrive}{With the aid of your magic you succeed in climbing into the hole.}{room}{19967}{out}{glance}{wait}{90}}
@@ -476,6 +502,7 @@
     {sausage}{{board}{.sausage_enter}{arrive}{The frankfurter SMACKS you so hard you wake up somewhere else!}{room}{17561}{wait}{600}}
     {sausage_out}{{board}{.tv_out_quiet exit}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {zodiac}{{board}{.zodiac_enter}{arrive}{Um, something just happened.  You're not where you were!}{room}{29557}{wait}{600}}
+    {zodiac_arch}{{board}{archway}{roomline}{A Crystalline Hallway%*House}{room}{29557}{wait}{30}{find}{1}{known}{.zodiac_house}}
     {zodiac_out}{{board}{.tv_out_quiet portal}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {bingo}{{board}{.bingo_enter}{roomline}{An open field (}{room}{22486}{wait}{600}}
     {bingo_out}{{board}{.tv_out_quiet out}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
@@ -1138,6 +1165,12 @@
         #var ride[find_rest] {$ride[rest]};
     };
     #var ride[rest] {};
+    #NOP -- A ride with known has an alias that knows the room by its name, so nothing has to be searched.;
+    #if {"$ride_info[$ride[name]][known]" != ""} {
+        $ride_info[$ride[name]][known];
+        .ride_found;
+        #return;
+    };
     #var ride_find_tries 1;
     #class {map_ride_find} {kill};
     #class {map_ride_find} {open};

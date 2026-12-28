@@ -1,6 +1,6 @@
 # Items
 
-The 5,003 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,016 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -9,13 +9,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 
 ## Realms
 
-- [Chaos](#chaos) (164 areas)
+- [Chaos](#chaos) (165 areas)
 - [Fantasy](#fantasy) (212 areas)
 - [Science](#science) (82 areas)
 - [Pinnacle](#pinnacle) (1 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (282 items)
-- [Area not known](items/noarea.md) (833 items)
+- [Area not known](items/noarea.md) (827 items)
 
 ## Chaos
 
@@ -170,6 +170,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [The Simpsons](items/simpsons.md) | 76 |
 | [The Tabard Inn](items/tabardinn.md) | 5 |
 | [The Ten Commandments](items/tencommandments.md) | 1 |
+| [The Zodiac](items/zodiac.md) | 10 |
 | [Toddler House](items/toddlerhouse.md) | 2 |
 | [Tornado](items/tornado.md) | 1 |
 | [Toy Factory](items/toyfactory.md) | 7 |
@@ -179,7 +180,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Twelve Princesses](items/twelveprincesses.md) | 2 |
 | [Ultimate Tournament](items/ultimatetournament.md) | 4 |
 | [Veggie Garden](items/veggiegarden.md) | 1 |
-| [Vidaria](items/vidaria.md) | 1 |
+| [Vidaria](items/vidaria.md) | 10 |
 | [Walled Lake Central High School](items/walledlakecentralhighschool.md) | 17 |
 | [Winnie the Pooh](items/winniethepooh.md) | 4 |
 | [Witch's Hat](items/witchshat.md) | 3 |

@@ -9,7 +9,7 @@
 - **Rooms:** 22
 - **Getting there:** enter, 2s, w
 - **Getting back:** e, 2n, vortex
-- **Note:** Scientists, specialists, technicians, tour guides and tourists walk the floors, with Cepheus the Stargazer among them. All of them answer to human. The way back out is the vortex.
+- **Note:** Scientists, specialists, technicians, tour guides and tourists walk the floors, with Cepheus the Stargazer among them. All of them answer to human. The way back out is the vortex. 'search rings' in the Saturn Exhibit gives the glass key to Carina's office. 'kick stair' in the stairwell drops you into the Secret Lab, where the pod to Vidaria is.
 - **Bot mobs:** Observatory scientist, Observatory specialist, Observatory technician, Observatory Tour Guide, A belligerent tourist (mean), A wandering tourist, A rude tourist, A tourist who forgot to shower, A tourist that looks confused, Cepheus the Stargazer
 - **Bots:** `observatory`
 - **More:** In southern Chaos. For mid levels, safe to wimpy. Ask Carina about the telescope. Do not attack a tourist with a scientist in the room, the scientists get angry. Difficulty among Chaos areas: fairly hard.
@@ -18,22 +18,23 @@
 
 ## Counted kills
 
-One bot round gave 1,556 coins (with 7/7 fleecing) and 20 items.
+One bot round gave 1,556 coins (with 7/7 fleecing) and 21 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Carina the leading Astronomer | 95,377 | 4 | 4 | 1 | A scrap of paper, Carina's planisphere, Ebony flask (deep purple liquid) |
-| Cepheus the Stargazer | 45,049 to 48,372 | 70 | 115 | 1 | Pyrite ring, Bloodstone ring |
-| Observatory technician | 36,704 to 46,719 | 84 | 172 | 1 |  |
-| Observatory scientist | 40,005 to 44,133 | 97 | 160 | 1 | A notebook, Lab coat |
+| Cepheus the Stargazer | 45,049 to 48,372 | 70 | 115 | 1 | Pyrite ring, Bloodstone ring, Ceramic ring |
+| Observatory technician | 36,704 to 46,804 | 84 | 172 | 2 | key |
+| Observatory scientist | 40,005 to 46,126 | 97 | 160 | 1 | A notebook, Lab coat |
 | A tourist who forgot to shower | 19,782 to 41,173 | 94 | 98 | 1 | A 35mm super camera |
-| A belligerent tourist (mean) | 36,634 to 40,420 | 34 | 40 | 1 | A polaroid camera, A vivitar elite |
+| A belligerent tourist (mean) | 15,969 to 40,420 | 34 | 40 | 1 | A polaroid camera, A 35mm super camera, A vivitar elite |
 | A tourist that looks confused | 38,496 to 40,363 | 40 | 50 | 2 | A camera with someone's initials on it, A vivitar elite |
-| Observatory specialist | 33,293 to 39,392 | 57 | 127 | 2 | A small clipboard |
-| A wandering tourist | 18,432 to 39,139 | 62 | 105 | 1 | A canon super lens, A polaroid camera |
-| A rude tourist | 17,919 to 38,745 | 70 | 108 | 1 | A camera with someone's initials on it, A canon super lens, A 35mm super camera, A vivitar elite |
+| Observatory specialist | 32,149 to 39,392 | 57 | 127 | 2 | A small clipboard |
+| A wandering tourist | 17,509 to 39,139 | 62 | 105 | 1 | A canon super lens, A polaroid camera, A 35mm super camera |
+| A rude tourist | 16,611 to 38,745 | 70 | 108 | 1 | A 35mm super camera, A vivitar elite, A camera with someone's initials on it, A canon super lens |
 | An agitated Tour Guide | 33,321 | 168 | 168 | 0 | A silver whistle, Observatory brochure |
 | A Tour Guide who's way too happy | 15,965 | 230 | 230 | 1 | A silver whistle, Observatory brochure |
+| Observatory Tour Guide | 14,793 | 145 | 145 | 1 | A silver whistle, Observatory brochure |
 
 ## Mob info
 

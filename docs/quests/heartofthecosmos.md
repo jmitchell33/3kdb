@@ -19,6 +19,10 @@ IMPORTANT NOTE: The area is a big circle of astrological houses (going left or r
 
 Consider this quest to be like a puzzle. You need to `search marking` along your journey to find YOUR clue. Clues can be different from one player to the next, so pay close attention to your clue in order to solve the puzzle. You'll also need to search the rainbow before you enter into each archway so that you can find the HUGE shards that are hidden.
 
+The HUGE shards can lie in any of the 24 rooms of the circle, the hallways between the houses too, and in other rooms for each player. `search rainbow` and `search marking` in every room on one round before you fight. One of the markings has your clue.
+
+The Fourth House is under water and you start to drown in it. Kill the crab and get out.
+
 ### Example of the clue given:
 
 `search marking`
@@ -86,6 +90,7 @@ More detail will be given after all shards are collected.
 34. Original qinfo states: the order of the flags gives you a clue on the order to combine the gems in.
     During the time this quest was completed, the flags were listed in order from red, blue, white, and green. Therefore, the syntax typed in was - `push red flag, push blue flag, push white flag, push green flag`
     IMPORTANT: Eternus will apear now. As soon as you kill him, `get hammer, hold hammer`!!! It's very important that you hold it, otherwise it will just fly away from you.
+    You need a free hand for the hammer, so `unhold` what you hold before the fight.
     Additionally, as stated in the questlist information, you do not need to be the one to kill Eternus if you can't tank above class 100k mobs. It's only important that you be the one to get and hold the hammer.
 35. Now, `kill eternus`
     > **132,103 : Eternus, The Smith of the Cosmos**
@@ -153,28 +158,29 @@ More detail will be given after all shards are collected.
         `place huge diamond in groove 3`
         `place huge sapphire in groove 4`
         `forge`
-    - If your clue read, "It is a small diagram showing four dots. The last two are the same color, but the first two are different.", OR "There is a small design next to the marking. It is a small diagram showing four dots. The first two are the same color, but the last two are different." then you need to do the following:
-        syntax will be updated soon (hopefully)
-        `place small ruby in groove 1`
-        `place medium ruby in groove 2`
-        `place small diamond in groove 3`
-        `place medium diamond in groove 4`
-        `forge`
+    - If your clue read, "The last two are the same color, but the first two are different.", put one color in grooves 3 and 4 and two other colors in grooves 1 and 2. This gave four beautiful gems:
         `place small emerald in groove 1`
-        `place medium emerald in groove 2`
+        `place small diamond in groove 2`
+        `place small ruby in groove 3`
+        `place medium ruby in groove 4`
+        `forge`
+        `place medium emerald in groove 1`
+        `place medium diamond in groove 2`
         `place small sapphire in groove 3`
         `place medium sapphire in groove 4`
         `forge`
         `place large sapphire in groove 1`
+        `place huge ruby in groove 2`
+        `place large emerald in groove 3`
+        `place huge emerald in groove 4`
+        `forge`
+        `place large ruby in groove 1`
         `place huge sapphire in groove 2`
-        `place large ruby in groove 3`
-        `place huge ruby in groove 4`
+        `place large diamond in groove 3`
+        `place huge diamond in groove 4`
         `forge`
-        `place large diamond in groove 1`
-        `place huge diamond in groove 2`
-        `place huge emerald in groove 3`
-        `place large emerald in groove 4`
-        `forge`
+    - If your clue read, "The first two are the same color, but the last two are different.", use the same four sets with grooves 3 and 4 swapped for 1 and 2, like small ruby, medium ruby, small emerald, small diamond. Nobody has written down yet whether this one works.
+    - The gem you forge gets the color that is in twice. Look at it after the first `forge`: a beautiful one means you read your clue right, a dull one means you should change the next set.
 37. Once you're done forging each set, you'll have this in your inventory:
     > A Beautiful Sapphire\
     > A Beautiful Emerald\
