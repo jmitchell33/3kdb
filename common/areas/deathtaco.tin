@@ -236,8 +236,28 @@
 #NOP -- Each kill grabs the next one through .dt_hold (the corpse step).;
 #NOP -- A minute after the last grab a fallback grabs again once the fight is over, for a kill that skipped the corpse step.;
 #alias {.dt_send_grab} {
-    #delay {dt_fallback} {.dt_regrab} {60};
+    #var dt_calm 0;
+    #delay {dt_fallback} {.dt_fallback} {60};
     grab $dt_item;
+};
+
+#NOP -- The combat flag can drop for a moment in a long fight. A grab then says the room is out, and the bot would walk on with the mob still alive.;
+#NOP -- So the fallback only grabs after 4 looks in a row, 3 seconds apart, that show no fight.;
+#alias {.dt_fallback} {
+    #if {$dt_away || !&{dt_grabbing}} {
+        #return;
+    };
+    #if {$incombat} {
+        #var dt_calm 0;
+    };
+    #else {
+        #math dt_calm {$dt_calm + 1};
+    };
+    #if {$dt_calm < 4} {
+        #delay {dt_fallback} {.dt_fallback} {3};
+        #return;
+    };
+    .dt_regrab;
 };
 
 #NOP -- A room line while grabbing comes here from the hook in common/room.tin.;

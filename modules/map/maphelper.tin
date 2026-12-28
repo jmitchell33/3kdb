@@ -1517,8 +1517,23 @@
 #action {^You shoot through a graceful arc, and feel weightless for the} {#map goto {roomnote} roaches}
 #NOP -- The Rabid Chihuahua in the kennel keeps you from the door out until it is dead.;
 #action {^The Chihuahua GROWLS and blocks you from leaving!$} {.map_block chihuahua} {2};
-#NOP -- The Assembly Area lets no one out until they have made a taco.;
+#NOP -- The meat keeps you from leaving while it is alive.;
+#action {^The meat gets in your way!$} {.map_block meat} {2};
+#NOP -- The door out of the Assembly Area opens only for someone who has made a taco. It has weight 300 on the map, so walks go back east and drop to the floor.;
 #action {^You feel like it would be wrong to leave without having first made a$} {mapUndo} {2};
+#NOP -- Stepping off the slide drops you through the air to the floor. The way down has weight 50 on the map, so walks stay on the slide when they can.;
+#NOP -- A step walk (common/areas/stepwalk.tin) holds while you fall and goes on from the floor.;
+#action {^You are flying through the air!$} {
+    #if {"$swalk[zone]" == "Death Taco"} {
+        .swalk_hold;
+    };
+} {2};
+#action {^You plummet, and SLAM into the ground!$} {
+    #map goto 6518;
+    #if {"$swalk[zone]" == "Death Taco"} {
+        #delay {taco_landed} {.swalk_unhold} {1.5};
+    };
+} {2};
 
 #NOP Dragon Realms;
 #action {^You have to retreat against the onslaught of fire!} {#map move vortex}

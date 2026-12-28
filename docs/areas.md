@@ -77,7 +77,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Darkmoore](areas/darkmoore.md) | 34 to 188k | Good - 29 (alchemist, arachnomaniac, babette, baphomet, the baptiser, blob of living flesh, burly dockworker, ...) Evil - 11 (beautiful vampiress, cottonmouth snake, devil, evil spirit, evil-looking boggoblin, grave ghoul, ...) Neutral - 3 (barker, spider, wraith-form of cabal) |  | darkmoore, darkmoore-midian |
 | [Dayln's Mind](areas/daylnsmind.md) | 9k to 96k | 1 - Repulsive and loathsome 1 - Honorable 12 - Evil |  | daylnsmind |
 | [Dead or Alive 3](areas/deadoralive3.md) | 6k to 81k | Neutral - 8 (bass, bayman, brad wong, dragon clan ninja, ein, hitomi, ...) |  | deadoralive3 |
-| [Death Taco](areas/deathtaco.md) | 44 to 51M | Evil - 1 (lettuce) | yes | deathtaco |
+| [Death Taco](areas/deathtaco.md) | 44 to 51M | Evil - 1 (lettuce) Neutral - 6 (diced tomatoes, grated cheese, menacing mystery meat, rabid chihuahua, roach, taco shell) | yes | deathtaco |
 | [Dexter's Laboratory - Spacestation](areas/dexterslaboratoryspacestation.md) | 373k to 1.5M |  |  |  |
 | [Dexter's Laboratory](areas/dexterslaboratory.md) | 763 to 177k | Good - 7 (charlie the chupacabra, dee dee, dexter's dad, dexter's dog, rover, dexter's mother, grandpa dexter, ...) Evil - 1 (dex transformer) |  | dexter_lab |
 | [Diablo II](areas/diabloii.md) | 34 to 1.6M | Evil |  |  |

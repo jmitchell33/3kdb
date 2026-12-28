@@ -426,7 +426,14 @@
 #NOP -- This toggle will allow you to log just tells or emotes + tells;
 #NOP -- Flag specifically if it's a tell using action;
 #NOP -- If it matches the MIP sender, we'll log it so mobs/echo's don't get logged;
-#action {^%w tells you: %*} {#var chat[act_tell][from] %1;#delay 10 {#unvar chat[act_tell][from]}} {2};
+#NOP -- The first word of the tell is kept too, so an act that comes right behind it (Green slashes at the hide) is told apart from it.;
+#NOP -- .tell_first {<who>} {<text>}: notes who told you something and the first word of it, empty when it starts with a sign.;
+#alias {.tell_first} {
+	#var tell_first[who] {%1};
+	#var tell_first[word] {};
+	#regex {%2} {{^[A-Za-z0-9]+}} {#var tell_first[word] {&1}};
+};
+#action {^%w tells you: %*} {#var chat[act_tell][from] %1;.tell_first {%1} {%2};#delay 10 {#unvar chat[act_tell][from]}} {2};
 #action {^%w tells you (%*): %*} {#var chat[act_tell][from] %1;#var chat[group] %2;#delay 10 {#unvar chat[act_tell][from];#unvar chat[group]}} {2};
 #action {^You tell %w:} {#var chat[act_tell][from] $userCap};
 
@@ -906,7 +913,12 @@
 								.sound tell;
 							};
 						} {
-							#if {"$chat[act_tell][from]" == "$mip[comm][source]"} {
+							#var tf_same 1;
+							#if {"$tell_first[who]" == "$mip[comm][source]" && "$tell_first[word]" != ""} {
+								#var tf_same 0;
+								#regex {$mip[comm][data]} {{^$tell_first[word]\b}} {#var tf_same 1};
+							};
+							#if {"$chat[act_tell][from]" == "$mip[comm][source]" && $tf_same} {
 								#var mip[comm][twoway] {from};
 								#var discordChannel $webhook[url][tells];
 								#var chatCategory tells;
@@ -1004,6 +1016,12 @@
 		#var tf_group {$chat[tell_wait][$tf_i][group]};
 		#var tf_hit 0;
 		#regex {$chat[tell_text]} {{[|\] ]}$tf_src {tells you|LTs }} {#var tf_hit 1};
+		#NOP -- A mob can talk and act in the same moment. When the message stands right behind the name, it is the act and no tell.;
+		#var tf_first {};
+		#regex {$tf_data} {{^[A-Za-z0-9]+}} {#var tf_first {&1}};
+		#if {$tf_hit && "$tf_first" != ""} {
+			#regex {$chat[tell_text]} {{[|\] ]}$tf_src {$tf_first\b}} {#var tf_hit 0};
+		};
 		#if {$tf_hit} {
 			#NOP -- update_chat posts these to discord, and another message may have changed them since;
 			#var mip[comm][source] {$tf_src};

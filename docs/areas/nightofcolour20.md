@@ -7,6 +7,7 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, n, push brick
 - **Getting back:** d, s, vortex
+- **Note:** The mobs and their pieces have the same names as in the original Night of Colour, but Hunter Green is not here and does not take the pieces from here. His hide armour is made in the original one, go nightofcolour.
 - **Bot mobs:** Furtive, Bulwark, Rapid, Gloom, Swishing movement, circling, Hostile, A dark shape, fading in and out of the shadows, Dismal, Swoop, Paragon, Impediment, Timorous, Radiance, Dusky Glimmer, Darting Glimmer, Russet Glimmer, Yellowish Glimmer, Circling Glimmer, Dancing Glimmer, Smoking Glimmer, Sparkling Glimmer, Bright Glimmer, Peace, Resilient, Snare, Mud
 - **Bots:** `colors`, `colors-all`, `colors-high`, `colors-safe`
 

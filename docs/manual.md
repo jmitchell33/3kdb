@@ -2368,7 +2368,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 ### ROLM
 
 - `rolm`: switch rolm damage by damage type or weapon type. Usage: `rolm <dmgtype/wpntype>`
-- `setport`: sets an anchor to your current room.
+- `setport`: sets an anchor to your current room, the map remembers it for `port`.
 - `port`: teleport to saved anchor point.
 - `dove`: stops all combat in room.
 
