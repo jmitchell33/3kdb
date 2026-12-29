@@ -8,6 +8,8 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 6n, 12w, 2n, nw, n, enter, request lemuria
 - **Getting back:** enter, w, awaken, out, s, se, 2s, 3e, 4n, w, portal
+- **Bot mobs:** Guardsman, Street kid, Sailor, Merchant, Longshoreman, Ruffian
+- **Bots:** `lemuriadream`
 - **Note:** This area can be found inside The Old Hermit area. The people wander, so any of them can be in any room. The tour at the docks is only part of the old man's story, there is no boat to board. The Old Man is the way in, so leave him alive.
 - **More:** The Old Man's story comes as a dream that puts you in the seaside City of Lemuria.
 

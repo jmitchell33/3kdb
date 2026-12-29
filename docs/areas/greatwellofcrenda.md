@@ -4,15 +4,15 @@
 
 - **Creator:** Koronin
 - **Align:** Good - 4 (ghost of abalone, ghost of nasturtium, ghost of quetzal, guard of the gods)
+- **Rewards:** Crimson Shield, colorful sash, Blood red cloak, Crimson Armour
+- **Rooms:** 12
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 11n, 9w, n, climb well
 - **Getting back:** u, s, 9e, 11s, portal
-- **Rewards:** Crimson Shield, colorful sash, Blood red cloak, Crimson Armour
-- **Note:** The Guard of the Gods at the bottom of the well stops you touching anything until he is dead. Then search dirt for a torch and light it, and it carries you through the webs to the caves (crenda_torch ride). The torch vanishes each time. The four gods step aside and let you pass. The greatwellofcrenda bot kills the guard and the gods.
-- **Bot mobs:** Abalone, god of tranquility, Guard of the gods, Hematite, God of rock, Nasturtium, god of plants, Quetzal, God of birds
-- **Bots:** greatwellofcrenda
+- **Bot mobs:** Guard of the gods, Abalone, god of tranquility, Hematite, God of rock, Nasturtium, god of plants, Quetzal, God of birds, The Ghost of Abalone, The Ghost of Hematite, The Ghost of Nasturtium, The Ghost of Quetzal
+- **Bots:** `greatwellofcrenda`
+- **Note:** The Guard of the Gods at the bottom of the well stops you touching anything until he is dead. Then search dirt for a torch and light it, and it carries you through the webs to the caves (crenda_torch ride). The torch vanishes each time. The four gods step aside and let you pass. greatwellofcrenda kills the guard, and the gods or their ghosts, whichever stand in the caves.
 - **More:** Needs a lot of searching. The ghosts or gods hold crimson or blood red armour, unbreakable and of good quality, with a piece for every armour slot. Often already killed by others.
-- **Rooms:** 12
 
 [All areas](../areas.md)
 

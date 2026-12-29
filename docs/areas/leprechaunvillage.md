@@ -10,10 +10,10 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, s, e
 - **Getting back:** w, n, vortex
-- **Note:** The way in is to climb the hill and sleep atop it, which drops you in a faerie circle above the village. Wish out in the circle to get back to the hill. Leprechaun warriors guard the impressive house and block the door until they are killed. Search the rocks at the base of the rocky hill to find the hidden cave.
+- **Bot mobs:** Cormac O'Riodan, Eoin Mac Neilis, A leprechaun warrior, An adult leprechaun, A leprechaun child, The banshee, Shamus O'Flaherty
 - **Bots:** `leprechaunvillage`
+- **Note:** The way in is to climb the hill and sleep atop it, which drops you in a faerie circle above the village. Wish out in the circle to get back to the hill. Leprechaun warriors guard the impressive house and block the door until they are killed. Search the rocks at the base of the rocky hill to find the hidden cave.
 - **More:** Difficulty among Chaos areas: easy. Low to mid level area. Use sleep to enter and wish to leave. Quest from the king to rescue his son from the evil banshee.
-- **Bot mobs:** Cormac O'Riodan, Eoin Mac Neilis, A leprechaun warrior, An adult leprechaun, A leprechaun child
 
 [All areas](../areas.md)
 

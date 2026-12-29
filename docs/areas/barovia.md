@@ -4,11 +4,13 @@
 
 - **Creator:** Tensor
 - **Align:** Good - 7 (barovian man, burgomaster, donavich the priest, dr. rudolph van richten, ireena kolyana, ismark the villager, ...) Evil - 1 (xithe the priest) Neutral - 2 (horse, small boy)
+- **Rewards:** Items - Blade De La Bobbit, Batwing Helmet
+- **Rooms:** 32
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist, in, n, nw, n, ne, n, nw, n, ne, n, 3w
 - **Getting back:** 3e, s, sw, s, se, s, sw, s, se, s, enter mist, e, n, portal
-- **Rewards:** Items - Blade De La Bobbit, Batwing Helmet
-- **Rooms:** 32
+- **Bot mobs:** Giant rat, Mad Mary, Barovian woman, Barovian man, A small boy, Ismark the villager, Stableboy, A horse, Burgomaster, Ireena Kolyana, Donavich the priest, Xithe the priest
+- **Bots:** `barovia`
 - **Note:** Kneel in the church and Donavich gives you a crystal key, a crucifix and a parchment for Castle Ravenloft. Nudge Ismark in the armoury and he makes a batwing helmet (make helmet, needs a block of gold, a block of silver and the wings of a vampire bat) or a shield (make shield, needs gold, mithril and a stone from the river Ivlis). Dr. Van Richten walks the streets and starts his quest, the bot leaves him alive
 - **More:** Central town of Ravenloft, dark and dangerous. For careful mid levels, small players should avoid the whole region. Several interesting items can be found by looking hard.
 

@@ -1,0 +1,95 @@
+#class {newlegoland} {kill};
+#class {newlegoland} {open};
+
+#NOP -- New Legoland (Chaos): the door to the Pirate's Nose Bar only opens for someone who carries a Pirate Eyepatch.;
+#NOP -- The clerk in the toystore sells one for 19 coins, and it does not have to be worn.;
+
+#var ll_kept 0;
+#var ll_nest_dir {};
+
+#NOP -- .ll_patch: bot step in the toystore. It keeps the eyepatch you carry, or buys one and keeps that.;
+#alias {.ll_patch} {
+    .pause;
+    #class {ll_patch} {kill};
+    #class {ll_patch} {open};
+    #action {^You keep {\*?}A Pirate Eye-Patch.$} {
+        #var ll_kept 1;
+    } {3};
+    #class {ll_patch} {close};
+    #var ll_kept 0;
+    #send {keep eye-patch};
+    #delay {ll_patch} {.ll_patch_buy} {1.5};
+};
+
+#alias {.ll_patch_buy} {
+    #if {"$ll_kept" == "1"} {
+        .ll_patch_go;
+        #return;
+    };
+    #NOP -- The shop shuffles its list, so the eyepatch's number is read from the list each time.;
+    #class {ll_patch} {open};
+    #action {^%s%d. Pirate Eyepatch%s%d} {
+        #send {buy %%2};
+        #send {keep eye-patch};
+    } {3};
+    #class {ll_patch} {close};
+    #send {list};
+    #delay {ll_patch} {.ll_patch_go} {2.5};
+};
+
+#alias {.ll_patch_go} {
+    #class {ll_patch} {kill};
+    ..;
+};
+
+#NOP -- .ll_door <steps>: bot step in front of the door. Without an eyepatch the bot leaves out that many steps, the bar, and carries on.;
+#alias {.ll_door} {
+    #if {"$ll_kept" == "1"} {
+        #return;
+    };
+    .pause;
+    #echo {<faa>New Legoland:<088> no Pirate Eyepatch, so the Pirate's Nose Bar is skipped.};
+    #math bot[step] {$bot[step] + %1};
+    ..;
+};
+
+#NOP -- .ll_nest <direction>: the way into a cockroach nest of the old castle, for the lego_nest rides (common/map/rides.tin).;
+#NOP -- There is no hole at first. After about half a minute in the hallway a huge cockroach breaks through the wall by itself.;
+#alias {.ll_nest} {
+    #var ll_nest_dir {%1};
+    #class {ll_nest} {kill};
+    #class {ll_nest} {open};
+    #action {^The wall begins to crumble and a huge black roach} {
+        #delay {ll_nest} {.ll_nest_go} {1};
+    } {3};
+    #class {ll_nest} {close};
+    #send {glance};
+    #delay {ll_nest} {.ll_nest_look} {1.5};
+};
+
+#NOP -- The hole is there already when the room line shows the exit.;
+#alias {.ll_nest_look} {
+    #if {"$room_short" == "%*,$ll_nest_dir)%*" || "$room_short" == "%*($ll_nest_dir,%*" || "$room_short" == "%*,$ll_nest_dir,%*"} {
+        .ll_nest_go;
+        #return;
+    };
+    #echo {<faa>New Legoland:<088> waiting for the hole in the wall, up to a minute.};
+};
+
+#alias {.ll_nest_go} {
+    #undelay {ll_nest};
+    #class {ll_nest} {kill};
+    #send {$ll_nest_dir};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the eyepatch.;
+#alias {.ll_release} {
+    #undelay {ll_patch};
+    #class {ll_patch} {kill};
+    #if {"$ll_kept" == "1"} {
+        unkeep eye-patch;
+    };
+    #var ll_kept 0;
+};
+
+#class {newlegoland} {close};

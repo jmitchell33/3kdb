@@ -3,16 +3,16 @@
 **Chaos**, mob class 19k to 714k
 
 - **Creator:** Rumor
-- **Rewards:** Quest - #1 Marbles (Stone)
 - **Align:** Ranges from Good - unknown
+- **Rewards:** Quest - #1 Marbles (Stone)
 - **Rooms:** 124
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, climb staircase
 - **Getting back:** d, 4w, n, e, n, 2e, 2w, 3e, vortex
+- **Bot mobs:** Archdean of Florin, A local citizen, Florin Citizen, Florin Merchant, Florin Beggar, Florin Hag, Castle Guard, Royal Guard, Yellin, Servant, Page, Chef, King Lotharon, Queen Bella, Archer, Count Rugen (The Six Fingered Man), Prince Humperdinck, A Deadly Cheetah, An Angry Hippo, A Hungry Alligator, Arabian Garstini, Gaboon Viper, Spitting Cobra, King Bat, Blood Eagle, Giant Squid, Albino, Miracle Max, Valerie the Witch, Inigo Montoya, Fezzik, Rodent of Unusual Size, Pirate, Pierre the Pirate, The Dread Pirate Roberts
 - **Bots:** `princessbride`
 - **Note:** No hmflee area. DEATH TRAP: never dive into the lightning sand in the Fire Swamps (23788) without the Platinum Ring of Sand Breathing on your finger, it kills at once. Being in your inventory is not enough. The ring is in the chest of the Dread Pirate Roberts and shows as Platinum ring until it is identified. With it on, dive sand takes you to a pit with the Stone marble (search sand), and u leads back out. Ask the storyteller to start. The castle guards, Yellin, Inigo, Fezzik and Miracle Max block the way until they are dead, and Prince Humperdinck lets nobody out of his room. Yellin's Key opens Humperdinck's bedroom on the balcony. Vizzini can't be fought: have Inigo's iocane powder in hand and mix powder. On the ship Revenge, open hatch goes below. Pierre the Pirate has the Death's Head Key to Roberts' cabin (unlock door, open door, enter), and the Albino's silver skeleton key from the Pit of Despair opens Roberts' chest (unlock chest). Pierre and the Albino drop their keys on the floor. Turn wheel on the fore deck sails back to Florin.
 - **More:** Difficulty among Chaos areas: fairly hard. The Cliffs of Insanity are harder. In western Chaos. Four parts: Florin City, Thieves Forest, Lothlaron Castle, Cliffs of Insanity. Only the city is safe. Warning, thieves steal gear. The Zoo of Death is no teleport, 50k to 200k, hits around, many aggressive, and its exit leads to Humperdinck's room. Cliffs and beyond are mostly no teleport and no followers, many mobs in no leave and no quit rooms including the first, 50k to over 500k. Past the Cliffs are the Fire Swamp and the ship Revenge. Bring a tank. Has secrets and unique, high quality items. The Cliffs of Insanity are the harder part. Also seen there: king, queen.
-- **Bot mobs:** Archdean of Florin, A local citizen, Florin Citizen, Florin Merchant, Florin Beggar, Florin Hag, Castle Guard, Royal Guard, Yellin, Servant, Page, Chef, King Lotharon, Queen Bella, Archer, Count Rugen (The Six Fingered Man), Prince Humperdinck, A Deadly Cheetah, An Angry Hippo, A Hungry Alligator, Arabian Garstini, Gaboon Viper, Spitting Cobra, King Bat, Blood Eagle, Giant Squid, Albino, Miracle Max, Valerie the Witch, Inigo Montoya, Fezzik, Rodent of Unusual Size, Pirate, Pierre the Pirate, The Dread Pirate Roberts, Vizzini, Buttercup
 
 [All areas](../areas.md)
 

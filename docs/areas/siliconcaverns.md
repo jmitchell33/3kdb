@@ -5,9 +5,12 @@
 - **Creator:** Takamori
 - **Align:** Neutral - 5 (enormous silicoid, huge silicoid, large silicoid, small silicoid, tiny silicoid)
 - **Rewards:** Quest - #1 Marbles (Silicone)
+- **Rooms:** 34
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, w, fit inside
 - **Getting back:** climb, vortex
+- **Bot mobs:** An Enormous Silicoid, A Huge Silicoid, A Large Silicoid, A Small Silicoid, A Tiny Silicoid
+- **Bots:** `siliconcaverns`
 - **More:** Difficulty among Chaos areas: very hard, can be deadly to the strongest players. You get in by fitting inside an old bucket. Safe to explore until you start a fight. A defeated silicoid breaks into two of the next smaller size. All silicoids in the room help each other, and others wander in during fights. The new halves only attack if you are still fighting something else when the split happens. A current in the caves stops movement most of the time, so wimpy and normal walking often fail, keep trying. Many of the areas ranked this high are deadly even to the most skilled players. Three of the caverns have a hole in the wall (squeeze through hole): one leads to a cliff over a ruined alien city with no way down, the other two to small caves. The current is normal, not a bug: You fight against the current but are unable to move! can come up many times in a row. go, speedruns and the bot send each move again until it works, so they are slow in here. Just let them run.
 
 [All areas](../areas.md)

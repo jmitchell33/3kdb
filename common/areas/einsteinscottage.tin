@@ -1,0 +1,113 @@
+#class {einsteinscottage} {kill};
+#class {einsteinscottage} {open};
+
+#NOP -- Einstein's Cottage (Chaos): the einstein bot finds both keys on its way.;
+#NOP -- The plastic key from the apple tree opens the paperholder in the outhouse, and the rift behind it gives the large key to the cottage.;
+
+#var ec_kept {};
+
+#NOP -- The keep line proves that a key is yours.;
+#alias {.ec_watch} {
+    #class {ec_watch} {kill};
+    #class {ec_watch} {open};
+    #action {^You keep {\*?}A small plastic key.$} {
+        #var ec_kept[small] 1;
+    } {3};
+    #action {^You keep {\*?}A large plastic key.$} {
+        #var ec_kept[large] 1;
+    } {3};
+    #class {ec_watch} {close};
+    #delay {ec_watch} {#class {ec_watch} {kill}} {5};
+};
+
+#NOP -- .ec_tree: bot step at the apple tree. Kept at once, so a corpse action can't bag the key.;
+#alias {.ec_tree} {
+    .ec_watch;
+    #send {search tree};
+    #send {keep small plastic key};
+    glance;
+};
+
+#NOP -- .ec_rift: bot step in the outhouse. Once the rift is open the next step dives into it, and otherwise it is the door.;
+#alias {.ec_rift} {
+    .pause;
+    #var ec_open 0;
+    #class {ec_rift} {kill};
+    #class {ec_rift} {open};
+    #action {^You turn the paperholder, and a rift opens up in the ceiling!$} {
+        #var ec_open 1;
+    } {3};
+    #NOP -- The rift was open already and the turn closed it, so turn once more.;
+    #action {^You turn the paperholder, and the rift in the ceiling disappears.$} {
+        #send {turn paperholder};
+    } {3};
+    #class {ec_rift} {close};
+    #send {unlock paperholder};
+    #send {turn paperholder};
+    #delay {ec_rift} {.ec_rift_go} {2};
+};
+
+#alias {.ec_rift_go} {
+    #class {ec_rift} {kill};
+    #if {"$ec_open" == "1"} {
+        #send {climb bench};
+        #var bot[steps][$bot[step]] {stagedive rift};
+    };
+    #else {
+        #var bot[steps][$bot[step]] {out};
+    };
+    ..;
+};
+
+#NOP -- .ec_key: bot step outside the outhouse that keeps the large key the rift puts in your hands.;
+#alias {.ec_key} {
+    #if {"$ec_open" == "1"} {
+        .ec_watch;
+        #send {keep large plastic key};
+    };
+    glance;
+};
+
+#NOP -- .ec_door <steps>: bot step in front of the cottage. Once the door is open the bot goes on.;
+#NOP -- If it stays shut the bot leaves out that many steps, the cottage, and carries on.;
+#alias {.ec_door} {
+    .pause;
+    #var ec_open 0;
+    #class {ec_door} {kill};
+    #class {ec_door} {open};
+    #action {^You open the door.$} {
+        #var ec_open 1;
+    } {3};
+    #action {^It is already open.$} {
+        #var ec_open 1;
+    } {3};
+    #class {ec_door} {close};
+    #send {unlock door};
+    #send {open door};
+    #delay {ec_door} {.ec_door_go {%1}} {2};
+};
+
+#alias {.ec_door_go} {
+    #class {ec_door} {kill};
+    #if {"$ec_open" != "1"} {
+        #echo {<faa>Einstein's Cottage:<088> the door stays locked, so Einstein is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    ..;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the keys it kept.;
+#alias {.ec_release} {
+    #undelay {ec_rift};
+    #undelay {ec_door};
+    #class {ec_rift} {kill};
+    #class {ec_door} {kill};
+    #foreach {small;large} {ec_name} {
+        #if {"$ec_kept[$ec_name]" == "1"} {
+            unkeep $ec_name plastic key;
+        };
+    };
+    #var ec_kept {};
+};
+
+#class {einsteinscottage} {close};

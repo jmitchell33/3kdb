@@ -12,6 +12,7 @@ Items from [Einstein's Cottage](../areas/einsteinscottage.md) in Chaos. In the g
 ### Einstein's Brain
 
 - **Stats:** +3 int
+- **Note:** use brain gives +3 int that does not run out, and the brain is gone after it.
 - **Weight:** not too heavy
 - **Examine:** Wow! Einstein's brain is actually even bigger than you imagined. Now if you could only find out how to use this thing, and you might become just as smart as him! It doesn't look too heavy.
 

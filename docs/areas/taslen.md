@@ -3,14 +3,14 @@
 **Fantasy**, mob class 92 to 418k
 
 - **Creator:** Tensor
+- **Rewards:** About 60 coins a desert kill and about 2.6k from the undead scarecrow (with 7/7 fleecing), a sparkling ring from the undead scarecrow, the Ebony marble in the hay storage room
 - **Rooms:** 409
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 17e, 4n, 3e (...wait for ship board ship ...wait gangplank) HM Directions: portal eforest, 7e, s, 2e (...wait for ship board ship ...wait gangplank)
 - **Getting back:** board ship ...wait gangplank, 5w, nw, 3w, portal
-- **Rewards:** About 60 coins a desert kill and about 2.6k from the undead scarecrow (with 7/7 fleecing), a sparkling ring from the undead scarecrow, the Ebony marble in the hay storage room
+- **Bot mobs:** A jackal pack leader, A large worm, A sandman, A sleek fire asp, A vicious seeker, A impossibly huge whirling dust devil, A changeling, A Giant Scorpion
+- **Bots:** `taslen`
 - **Note:** A huge desert across the sea from the forest dock, reached on the old ship (board ship, then gangplank once it docks on the far side). Hot winds push you into a neighbouring room after a move and dust devils can blind you with sand, and the room names change on each visit, so go walks the desert one step at a time and the map follows the exits. On the ship, stairs go down to the hold, where rats live, and open door at the stern drops you into the hay storage room, where the undead scarecrow attacks. search hay there finds the Ebony marble once a reset, and getting out of the hay often takes a few tries. Off the desert are the Desert Psionicist Tents (tent), Dune Cave (cavern), the Tomb of Rutha-Al (dunes), the Desert Keep (stronghold), the Rock Pile (rocks), a sinkway and a giant turtle to ride. The small stone entranceway, half-buried in the sand near the west coast (go taslencorridor, then in), leads to 4 rooms of ancient corridor with no way back out, so have a port or recall ready. North from the corridor with the odd ground the floor drops out and kills you (go deathtrap1 stops outside it). The other end holds a golden statue of a jackal, which does nothing found so far.
-- **Bot mobs:** A jackal pack leader, A large worm, A sandman, A sleek fire asp, A vicious seeker, A impossibly huge whirling dust devil, A changeling, A Giant Scorpion, Rat, An undead scarecrow
-- **Bots:** taslen
 - **More:** Desert island reached only by boat. For high levels only, except a low level area in the far southeast corner. Holds many sub-areas by other wizards.
 
 [All areas](../areas.md)

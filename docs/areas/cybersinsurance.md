@@ -8,8 +8,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 6e, s, e
 - **Getting back:** w, n, 6w, 6n, 12w, 3s, path, w, u, 3w, d, out
-- **Note:** Kill Rich, the Office Manager, for a tiny key, then unlock drawer in his office for a steel key. It opens the steel door on the first walkway (unlock door, open door, w). In the file room, search papers brings out an insurance intern, who attacks. The cybersinsurance bot does all of it.
+- **Bot mobs:** A cute receptionist, A waiting customer, A Customer Service Representative, Rich, the Office Manager, A bleeding intern
 - **Bots:** `cybersinsurance`
+- **Note:** Kill Rich, the Office Manager, for a tiny key, then unlock drawer in his office for a steel key. It opens the steel door on the first walkway (unlock door, open door, w). In the file room, search papers brings out an insurance intern, who attacks. The cybersinsurance bot does all of it.
 - **More:** Cybers Insurance Company: Shabby office with a few weak workers. Easy, good for small characters.
 
 [All areas](../areas.md)

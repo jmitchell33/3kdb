@@ -1,0 +1,78 @@
+#class {mordenheimsmanor} {kill};
+#class {mordenheimsmanor} {open};
+
+#NOP -- Mordenheim's Manor (Fantasy): the doctor's secret laboratory lies behind a pit under the left stairs.;
+#NOP -- You only fall into the pit in the dark, and a red switch in the power room turns the lights off and on.;
+
+#var mm_want {};
+#var mm_kept 0;
+
+#NOP -- .mm_dark and .mm_lights: flip the switch until the lights are the way we want them, then look around for the bot.;
+#alias {.mm_dark} {.mm_switch dark};
+#alias {.mm_lights} {.mm_switch lights};
+
+#alias {.mm_switch} {
+    #var mm_want {%1};
+    #class {mm_switch} {kill};
+    #class {mm_switch} {open};
+    #action {^The room around you suddenly gets dark.$} {.mm_flipped dark} {3};
+    #action {^You flip the red switch. The lights return.$} {.mm_flipped lights} {3};
+    #class {mm_switch} {close};
+    #delay {mm_switch} {#class {mm_switch} {kill}} {20};
+    #send {flip red switch};
+};
+
+#alias {.mm_flipped} {
+    #if {"%1" != "$mm_want"} {
+        #send {flip red switch};
+        #return;
+    };
+    #undelay {mm_switch};
+    #delay {mm_switch} {#class {mm_switch} {kill}} {0};
+    #send {glance};
+};
+
+#NOP -- .mm_pit: up and down the left stairs until you lose your balance, for the manor_pit ride (common/map/rides.tin).;
+#NOP -- It takes a few tries now and then, even in the dark.;
+#alias {.mm_pit} {
+    #if {"$ride[state]" != "wait" || "$ride[name]" != "manor_pit"} {
+        #return;
+    };
+    #if {!$incombat} {
+        #send {d};
+        #send {leftstairs};
+    };
+    #delay {mm_pit} {.mm_pit} {1.5};
+};
+
+#NOP -- The left stairs in the dark drop you into the pit, while the map thinks you are up in the hallway.;
+#NOP -- The game shows no room there, so this looks around too.;
+#action {^and find yourself elsewhere...$} {#delay {mm_fall} {.mm_fall} {0.3}} {5};
+
+#alias {.mm_fall} {
+    #local mm_room {};
+    #map get roomvnum mm_room;
+    #if {"$mm_room" == "4412" || "$mm_room" == "4401"} {
+        #line quiet {#map goto {45160}};
+        #send {glance};
+    };
+};
+
+#NOP -- The doctor's keys from the bedroom drawers. The only word that fits them is keys, which fits other keys too,;
+#NOP -- so they are only kept right after they turn up and only let go of when this bot kept them.;
+#action {^You find a set of keys beneath the papers!$} {
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "morden"} {
+        #var mm_kept 1;
+        #send {keep keys};
+    };
+} {5};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the doctor's keys.;
+#alias {.mm_release} {
+    #if {"$mm_kept" == "1"} {
+        #send {unkeep keys};
+    };
+    #var mm_kept 0;
+};
+
+#class {mordenheimsmanor} {close};

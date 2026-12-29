@@ -3,15 +3,36 @@
 **Science**, mob class 149 to 93k
 
 - **Creator:** Thumpson
+- **Align:** Good - 2 (asteroid, star) Neutral - 6 (black hole, neutron star, pluto \x7bdwarfed\x7d, saturn, solar flare, venus)
 - **Rewards:** Quest - #69 Scavenger Hunt
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 26
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, w, s, enter pod
 - **Getting back:** d, e, n, 2u, 4e, board shuttle ...wait exit, 2d, out
-- **More:** Also called Space Simulator. Fight the planets and stars in their places. The planets suit mid levels and up. The stars may be aggressive to players with low charisma. The density armour is unique.
+- **Bot mobs:** A star, An asteroid, Neutron Star, Black Hole, A solar flare, Sol, Venus, Saturn, Jupiter, Pluto, Mercury, Mars, Uranus, Neptune
+- **Bots:** `spacesim`
+- **Note:** Five solar flares keep you from the Sun and the neutron star keeps you from the black hole until they are dead. sneak out of orbit gets you around the neutron star. The Grav Bar sells drinks.
+- **More:** Fight the planets and stars in their places. The planets suit mid levels and up. The stars may be aggressive to players with low charisma. The density armour is unique.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 7,451 coins (with 6/6 fleecing) and 20 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Sol | 74,892 | 2,105 | 2,105 | 1 | Solar Halberd (enchanted) |
+| Jupiter | 19,747 | 1,174 | 1,174 | 0 | A suit of VERY dense armor |
+| Black Hole | 14,853 | 567 | 567 | 0 |  |
+| Neutron Star | 11,318 | 888 | 888 | 1 |  |
+| Venus | 10,677 | 550 | 550 | 1 | Platinum ring |
+| Saturn | 10,397 | 1,095 | 1,095 | 0 | Gravhammer |
+| Pluto (dwarfed) | 8,296 | 321 | 321 | 0 | Gold ring |
+| A star | 4,944 to 5,806 | 546 | 693 | 0 |  |
+| A solar flare | 393 to 422 | 0 | 0 | 0 |  |
+| An asteroid | 150 to 175 | 0 | 0 | 0 | A chunk of ore |
 
 ## Mob info
 

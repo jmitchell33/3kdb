@@ -3,6 +3,7 @@
 **Science**, mob class 84 to 9k
 
 - **Creator:** Steel
+- **Rooms:** 14
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3n, w, push start
 - **Getting back:** exit, e, 3s, d, out

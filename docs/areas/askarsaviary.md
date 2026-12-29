@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 3n, 2e, enter, s, e, enter
 - **Getting back:** out, w, n, leave, 2w, 3s, 7e, portal
-- **Note:** Located within Askar's Manor, you can explore the beautiful scenery, and smell the flowers decorating the aviary. The cost is 50 coins to enter (optionally, kill the guard and proceed south).
-- **Bot mobs:** A Mintak guard, Gesten the Butler, ruby-hued hummingbird, exotic flamingo, preening firebird, black swan, vorcelhawk, Gesten, the Butler, A ruby-hued hummingbird, An exotic flamingo, A preening firebird, A black swan, A vorcelhawk
+- **Bot mobs:** A Mintak guard, Gesten, the Butler, A ruby-hued hummingbird, An exotic flamingo, A preening firebird, A black swan, A vorcelhawk
 - **Bots:** `aviary`
+- **Note:** Located within Askar's Manor, you can explore the beautiful scenery, and smell the flowers decorating the aviary. Pay the Mintak guard 50 coins (pay guard) or kill him to go south. Climb mountain to the nest on the hill (it slips now and then). Follow path from the waterfall room leads to a hidden bench. The grate (smell rust, guarded by the hummingbird) goes down to the Haywood Annex, speedrun haywood4.
 - **More:** In the city of Wayhaven, entry costs 50 coins. The birds have more hp than usual for their class.
 
 [All areas](../areas.md)

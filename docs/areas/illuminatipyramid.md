@@ -4,16 +4,16 @@
 
 - **Creator:** Jaxom
 - **Align:** Good - 2 (federal agent is ready to pump someone full of lead, forrest gump is lost in nostalgia) Evil - 5 (all-seeing illuminati pyramid is plotting to destroy the world, bill clinton is cheating on his taxes, david koresh (undead) is on fire, hillary clinton is manipulating the voters, public school conspiracy is brainwashing the children) Neutral - 7 (bureau of alcohol, tobacco and firearms (bigoted), federal bureau of investigation, janet reno is dressed up in combat briefs, lee harvey oswald is going to shoot kennedy, liberal newsmedia is reporting the news (selective), network television conspiracy is invading every home, ...)
+- **Rewards:** Heavy Automatic Machine Gun (illuminated), Sniper Rifle (illuminated), Turquoise ring, Illuminati Conspiracy Theory Coins - about 5,240 from 16 kills (5/5 fleecing)
 - **Rooms:** 22
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'An Illuminati Pyramid' - enter pyramid
-- **Way in roams:** `go illuminatipyramid` finds the way in and takes it, `chaosfind illuminatipyramid` only walks you to it (An Illuminati Pyramid).
 - **Getting back:** out - you'll be dropped off somewhere randomly inside Chaos
-- **Rewards:** Heavy Automatic Machine Gun (illuminated), Sniper Rifle (illuminated), Turquoise ring, Illuminati Conspiracy Theory Coins - about 5,240 from 16 kills (5/5 fleecing)
-- **Note:** The way in is a pyramid that roams the Chaos streets. go illuminatipyramid finds it and enters it, out lands wherever it has roamed to. About 17 mobs, some wander (Forrest Gump, Lee Harvey Oswald, Janet Reno). The Inner Sanctum portal in the Pyramid Chamber never opened, not even after killing the All-Seeing Illuminati Pyramid. The golden apple on the table, the emblems and passwords did nothing. Under the compound (d from the north yard) is blocked.
 - **Bot mobs:** The All-Seeing Illuminati Pyramid, The Liberal Newsmedia, Bjorne the Lovable Purple Viking Dinosaur, The Public School Conspiracy, The Network Television Conspiracy, A Federal Agent, The Bureau of Alcohol, Tobacco and Firearms, The Federal Bureau of Investigation, David Koresh, Forrest Gump, Richard Nixon, Bill Clinton, Hillary Clinton, Janet Reno, Lee Harvey Oswald
-- **Bots:** illuminatipyramid
+- **Bots:** `illuminatipyramid`
+- **Note:** The way in is a pyramid that roams the Chaos streets. go illuminatipyramid finds it and enters it, out lands wherever it has roamed to. About 17 mobs, some wander (Forrest Gump, Lee Harvey Oswald, Janet Reno). The Inner Sanctum portal in the Pyramid Chamber never opened, not even after killing the All-Seeing Illuminati Pyramid. The golden apple on the table, the emblems and passwords did nothing. Under the compound (d from the north yard) is blocked.
 - **More:** Difficulty among Chaos areas: hard. Mobs hit very hard but do not hunt. Not large, with a few tricks and traps. For high levels or parties.
+- **Way in roams:** `go illuminatipyramid` finds the way in and takes it, `chaosfind illuminatipyramid` only walks you to it (An Illuminati Pyramid).
 
 [All areas](../areas.md)
 

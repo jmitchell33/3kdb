@@ -5,10 +5,12 @@
 - **Creator:** Mud
 - **Align:** Evil - 1 (small, pointy-nosed troll)
 - **Rewards:** Drops seen: A small, onyx sai from a small, pointy-nosed troll
+- **Rooms:** 35
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 6e, 2s
 - **Getting back:** 2n, 6w, enter, 15w, portal. From Fantasy, Wayhaven Docks: portal, 7w, 8s, e (buy pass if you don't already have one) charter swamp. Return to Fantasy: board ferry, w, 8n, 7e, portal
-- **Rooms:** 35
+- **Bot mobs:** A Goblin Scout, Heron, A small, pointy-nosed troll
+- **Bots:** `greatswamp`
 - **Note:** The ferry from the Wayhaven docks costs 50 coins (charter swamp), and board ferry takes you back. The swamp also joins the troll, goblin and Fachan lands on foot
 
 [All areas](../areas.md)

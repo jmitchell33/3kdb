@@ -4,14 +4,14 @@
 
 - **Creator:** Leto
 - **Align:** Good - 3 (guard of house atreides, prisoner, small boy) Evil - 5 (doctor tlexin, kitchen worker, piter devries, servant, wild zontar) Neutral - 2 (hermit crab, seagull)
-- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** about 17k coins, Opticon P91/Hades 6000/Hellfire 9002, Interphase Blaster, LPO-50 Flamethrower, Fencing Knife, Polymer/Heavy/Huge Polymer Armour, Kevlar Armour, Polymer Plates, Force Shield Module, anti-gravity module, Laser Scalpel, Heavy Black Robe, Mantle, Hard Shell
 - **Rooms:** 131
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, n, enter pod
 - **Getting back:** exit, s, 2u, 4e, board shuttle ...wait exit, 2d, out \*Note: Area rating is inflated to 600k due to shopkeeper's class only.
-- **Note:** The Spacing Guild sends shuttles to four planets: board one (it is not always docked, the dune\_board\_\<planet\> rides wait for it) and sit to fly. Giedi Prime has the Harkonnen keep, grounds and Slorr cave, most of it aggressive. Caladan has the Atreides green and beach. Kaitain and Arrakis let no one off their landing pads. The dune bot kills the servants in the guild, all of Giedi Prime and Caladan, and ends back at the archway.
 - **Bot mobs:** Guard of House Harkonnen, Harkonnen Lieutenant, Ex-Sardaukar Lieutenant, Harkonnen Captain, Feyd Rautha, Rabban, Baron Vladimir Harkonnen, Piter DeVries, The Slorr, Steelbug, A wild Zontar, Head Cook, A kitchen worker, A prisoner, Doctor Tlexin, Guard of House Atreides, Hermit Crab, Seagull, A Small Girl, Small Boy, A Servant
 - **Bots:** `dune`
+- **Note:** The Spacing Guild sends shuttles to four planets: board one (it is not always docked, the dune_board_<planet> rides wait for it) and sit to fly. Giedi Prime has the Harkonnen keep, grounds and Slorr cave, most of it aggressive. Caladan has the Atreides green and beach. Kaitain and Arrakis let no one off their landing pads. The dune bot kills the servants in the guild, all of Giedi Prime and Caladan, and ends back at the archway.
 - **More:** Two finished parts, Caladan and Giedi Prime. Board a shuttle and sit down to travel to either. Caladan: many small mobs from under 1k to 7k, good for low levels to get armour and coins. Giedi Prime: Harkonnen palace, all guards aggressive, be careful going down the stairwell. Both give fair coins and some gear. Has a shop.
 
 [All areas](../areas.md)

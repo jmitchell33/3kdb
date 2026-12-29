@@ -4,14 +4,14 @@
 
 - **Creator:** Lime
 - **Align:** Neutral - 10 (black kitten, charles dodgson, daisy, henry liddell, huge willow tree, rose, ...)
+- **Rewards:** about 3k coins, Willow Armour, flower petals, a pair of whiskers, ball of worsted
 - **Rooms:** 30
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 4s, touch card, nw, w, touch mirror
 - **Getting back:** 2nw, n, ne, e, sit bench, 4n, 3w, vortex
-- **Rewards:** about 3k coins, Willow Armour, flower petals, a pair of whiskers, ball of worsted
-- **Note:** Upstairs in the Liddells' cottage `push chair` moves it to the hearth, then `crawl through glass` takes you into the Looking-Glass House (the map exit does both). The Garden of Live Flowers is full of talking flowers to kill. The lookingglassland bot kills the cats, flowers, the Willow Tree, Henry Liddell at Christ Church and Charles Dodgson in the logic classroom, on both sides of the glass.
-- **Bot mobs:** A black Kitten, A huge Willow Tree, A tabby Cat, A white Kitten, Charles Dodgson, Daisy, Rose, Tiger-lily, Violet
-- **Bots:** lookingglassland
+- **Bot mobs:** A black Kitten, A white Kitten, A tabby Cat, A huge Willow Tree, Charles Dodgson, Henry Liddell, Daisy, Rose, Tiger-lily, Violet
+- **Bots:** `lookingglassland`
+- **Note:** Upstairs in the Liddells' cottage push chair moves it to the hearth, then crawl through glass takes you into the Looking-Glass House (the map exit does both). The Garden of Live Flowers is full of talking flowers to kill. The lookingglassland bot kills the cats, flowers, the Willow Tree, Henry Liddell at Christ Church and Charles Dodgson in the logic classroom, on both sides of the glass.
 
 [All areas](../areas.md)
 

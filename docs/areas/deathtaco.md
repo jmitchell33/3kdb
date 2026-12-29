@@ -4,18 +4,18 @@
 
 - **Creator:** Lime
 - **Align:** Evil - 1 (lettuce) Neutral - 6 (diced tomatoes, grated cheese, menacing mystery meat, rabid chihuahua, roach, taco shell)
-- **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
-- **Hit around:** Yes (Hot Sauce, Works, and DEATH Taco hits around)
 - **Rewards:** taco shells, lettuce, tomatoes, cheese, meat, sour cream, guacamole and hot sauce to assemble tacos. The tacos give stat boosts and items (tacoinfo): Cervesa, Veggie Taco, foil wrapper, sour cream, cup of salsa, wet wipe, spork, codpiece, shot of tequila and more
 - **Timer:** 8 hours
 - **Scaling:** Yes
 - **Rooms:** 13
+- **Reset:** Timed, mobs will not respawn until dungeon has fully reset.
 - **Getting there:** enter, 4w, e, n, w, 2n, taco
 - **Getting back:** out, 2s, e, s, 2w, 3e, vortex. Return to Chaos if you're still in the ingredients area: d, (all) w, break grate, w, door, out. Return to Chaos if you've finished killing the taco(s): push door, out
-- **Note:** Stat Boosts available with combat against assembled tacos. In each ingredient room on the tray slide, grab \<ingredient\> (shell, lettuce, tomatoes, cheese, meat, cream, guacamole, sauce) makes one attack, a few per room until it says they are gone. Melting cheese strips your weapons and guacamole your armour for a while, the hot sauce blinds you, and a knock off the slide drops you to the floor with aggressive roaches (climb up from the east end). Assemble \<type\> taco in the Assembly Area (tacoinfo lists them). The door out of the Assembly Area opens only after you have made a taco. Before that go back east, down to the floor, break grate, w, kill the Rabid Chihuahua and go through the door. go does all of that from any room in there. The deathtaco bot grabs every ingredient, keeps them and stops in the Assembly Area. If the smell of the meat makes you puke, your heart can stop right after it (You have no heart beat): you cannot attack until you type kickstart.
 - **Bot mobs:** Packet of Hot Sauce, Smelly Sour Cream, Gigantic Guacamole, Grated Cheese, Menacing Mystery Meat, Soggy Diced Tomatoes, Crispy Taco Shell, Shredded Lettuce
 - **Bots:** `deathtaco`
+- **Note:** Stat Boosts available with combat against assembled tacos. In each ingredient room on the tray slide, grab <ingredient> (shell, lettuce, tomatoes, cheese, meat, cream, guacamole, sauce) makes one attack, a few per room until it says they are gone. Melting cheese strips your weapons and guacamole your armour for a while, the hot sauce blinds you, and a knock off the slide drops you to the floor with aggressive roaches (climb up from the east end). Assemble <type> taco in the Assembly Area (tacoinfo lists them). The door out of the Assembly Area opens only after you have made a taco. Before that go back east, down to the floor, break grate, w, kill the Rabid Chihuahua and go through the door. go does all of that from any room in there. The deathtaco bot grabs every ingredient, keeps them and stops in the Assembly Area. If the smell of the meat makes you puke, your heart can stop right after it (You have no heart beat): you cannot attack until you type kickstart.
 - **More:** Scaling dungeon, very tough, bring a well-rounded party. Runs along a countertop of taco ingredients. Kill each to earn it, then build a taco in the assembly area. Every ingredient added makes the taco stronger and gives it a special attack. Expect crippling specials. Nice prizes. You can fall off the counter, and it is a long way down. Dungeon, scales with your level. Scaling dungeon, private copy, monsters grow with player level. Ingredient monsters come from the counter, and tacos are assembled from the gathered ingredients. A taco has the traits of the ingredients in it. Ingredients and tacos attack the last person in the room. The chihuahua and the aggressive roaches are much easier. Also seen there: Crispy Shell, Shredded Lettuce, Diced Tomatoes, Grated Cheese, Mystery Meat, Sour Cream, Guacamole, Hot Sauce, Veggie Taco, Cheesy Taco, Meat Taco, Works Taco, Death Taco, chihuahua, roach.
+- **Hit around:** Yes (Hot Sauce, Works, and DEATH Taco hits around)
 
 [All areas](../areas.md)
 

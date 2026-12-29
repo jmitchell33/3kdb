@@ -4,14 +4,14 @@
 
 - **Creator:** Rastafan
 - **Align:** Evil - 21 (aranow, carrion crawler (black), carrion crawler (blue), carrion crawler (green), carrion crawler (red), carrion crawler (white), ...) Neutral - 1 (enormous, vicious purple worm)
-- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Drops seen: A crooked black wand from a titan throw-back, Right side of a talisman and Enormous Worm Tooth (enchanted) from An enormous, vicious purple worm
 - **Rooms:** 51
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, nw, 3w, 10s, 3e, se, ne
 - **Getting back:** e, u, portal, 5n, nw, 3n, 3e, se, 3s, 3u, out, 2e, 9n, 11w, enter, 15w, portal
-- **Note:** The way up to the dragon lair is hidden. In the room with the small dark portal, search with no word after it until you find the illusionary ceiling, then climb wall. Walks there do that by themselves. The tunnel out of the lair is 75 feet up, so you have to fly, and the same goes for stepping out at the far end. The Purple Worm in the tunnel drops the Right side of a talisman, one half of the Talisman of Power. Land before you pick anything up. The first arena (go beloch) is for challenging the names on its list, one at a time with challenge \<name\>. Beloch is far stronger than the others. The second arena (go titans) is east of the dead end alley in the west, an exit the room does not show. Type challenge there and a Titan Throw-back steps out of the portal (class 67M, takes minutes). Once he is dead you can challenge again. 17 came in a row before challenge answered Nothing happens. The titan\_challenge toggle does it for you. The soldiers at the big iron door in the east let you through to the portal but turn you back once now and then.
-- **Bot mobs:** Titan Throw-back, Duergar Citizen, Duergar Soldier, Larwon, Duergar Shop Keeper, Duergar Bar Keeper, An enormous, vicious purple worm, Strong Drow Warrior
+- **Bot mobs:** titan throw-back, Duergar Citizen, Duergar Soldier, Larwon, Duergar Shop Keeper, Duergar Bar Keeper, vicious purple worm, Strong Drow Warrior
 - **Bots:** `deepmountain`
+- **Note:** The way up to the dragon lair is hidden. In the room with the small dark portal, search with no word after it until you find the illusionary ceiling, then climb wall. Walks there do that by themselves. The tunnel out of the lair is 75 feet up, so you have to fly, and the same goes for stepping out at the far end. The Purple Worm in the tunnel drops the Right side of a talisman, one half of the Talisman of Power. Land before you pick anything up. The first arena (go beloch) is for challenging the names on its list, one at a time with challenge <name>. Beloch is far stronger than the others. The second arena (go titans) is east of the dead end alley in the west, an exit the room does not show. Type challenge there and a Titan Throw-back steps out of the portal (class 67M, takes minutes). Once he is dead you can challenge again. 17 came in a row before challenge answered Nothing happens. The titan_challenge toggle does it for you. The soldiers at the big iron door in the east let you through to the portal but turn you back once now and then.
 - **More:** Deep Gnome city that looks safe. Has a couple of secret parts with hard fights: the Challenge Beasts, and the Duergar Arena with many opponents. Most suit mid to high levels, but the top two, Ghoti and Delundar, are for high levels with a very good tank.
 
 [All areas](../areas.md)

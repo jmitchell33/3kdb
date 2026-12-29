@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 2e, grab joystick
 - **Getting back:** out, 2w, n, e, n, 2w, 3e, vortex
+- **Bot mobs:** Fred the lazy gamer, A discarded computer part
+- **Bots:** `gamershouse`
 - **Note:** Kendric's game house. The den has play diablo 2 and play 3kraft, the living room play halo and play dead or alive 3. Fred the lazy gamer lies in the bedroom. The lint marble comes from the laundry (qdata marbles lint, getmarble lint). The vent in the west hallway hides something, close vent shuts its air slits but it still does not come out, not solved yet.
-- **Bot mobs:** Fred the lazy gamer
-- **Bots:** gamershouse
 - **More:** Dirty house of a video gamer. More inhabitants can be found by looking around. Mobs go up to 12k.
 
 [All areas](../areas.md)

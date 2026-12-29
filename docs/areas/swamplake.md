@@ -3,17 +3,17 @@
 **Science**, mob class 11k to 20k
 
 - **Creator:** Mithrandir
+- **Align:** 2 - Evil
+- **Rewards:** No drops seen in 4 counted kills
 - **Rooms:** 5
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 5e, se
 - **Getting back:** nw, 5w, path, w, u, 3w, d, out
-- **Note:** Swim across the lake to the old house on the island. A crocodile swims in the lake and a strange creature (Swamp Thing) waits inside the house.
-- **Rewards:** No drops seen in 4 counted kills
-- **Mobs:** A crocodile, A very strange looking creature
-- **Bots:** swamplake
-- **Align:** 2 - Evil
-- **More:** Small area with few monsters, worth a look for the story of Science. Nothing is aggressive to characters with high charisma.
 - **Bot mobs:** A crocodile, A very strange looking creature
+- **Bots:** `swamplake`
+- **Note:** Swim across the lake to the old house on the island. A crocodile swims in the lake and a strange creature (Swamp Thing) waits inside the house.
+- **More:** Small area with few monsters, worth a look for the story of Science. Nothing is aggressive to characters with high charisma.
+- **Mobs:** A crocodile, A very strange looking creature
 
 [All areas](../areas.md)
 

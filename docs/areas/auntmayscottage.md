@@ -4,14 +4,14 @@
 
 - **Creator:** Casso
 - **Align:** Good - 3 (aunt may, honey dewdrop, petal autumfall) Neutral - 4 (leaf floatingseeds, little floatingseeds, little rosethorn, sparkle summerblossom)
-- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #42 Macabre Collector Coins - none Items - fairy wings, a handful of fairy dust
 - **Rooms:** 28
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 5w, 8n, enter
 - **Getting back:** leave, 3n, 4w, portal
-- **Note:** Six fairies live in the gardens. Cheat in the maze room leads to a hidden spot, maze and crawl lead back. Aunt May in the parlour gives the Macabre Collector quest.
-- **Bot mobs:** Honey Dewdrop, Leaf Floatingseeds, Little Floatingseeds, Little Rosethorn, Petal Autumfall, Sparkle Summerblossom
+- **Bot mobs:** Honey Dewdrop, Leaf Floatingseeds, Little Floatingseeds, Little Rosethorn, Petal Autumfall, Sparkle Summerblossom, Aunt May
 - **Bots:** `auntmay`
+- **Note:** Six fairies live in the gardens. Cheat in the maze room leads to a hidden spot, maze and crawl lead back. Aunt May in the parlour gives the Macabre Collector quest.
 - **More:** Aunt May likes visitors and a chat. See the house and garden, and play a game of Petanque.
 
 [All areas](../areas.md)

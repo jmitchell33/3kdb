@@ -10,8 +10,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2s, e
 - **Getting back:** w, 2n, vortex
+- **Bot mobs:** A Model Tank, Action Man, Black Power Ranger, Yellow Power Ranger, Pink Power Ranger, Nerdy Boy, Walt Disney, Ken, Barbie, An Ugly Sister, Small Boy, Splinter, Winnie The Pooh, Leonardo, Donatello, Raphael, Michaelangelo, An Inflatable Shamu, A Rubber Ducky, The mother, The father, A wimpy kid, A normal kid, A bratty kid
+- **Bots:** `toystore`, `toystore2`
 - **Note:** In the Teddy Bear Room, pull cap on Paddington brings the bears down and uncovers a door north to a storage room and the Manager's office. Open drawer there gives coins (83 seen) and brings the Manager, who attacks. South of the office is Dolly Hell, a one way door. Two Model Tanks keep you out of the Jungle Aisle until both are dead. Splinter and Action Man attack on sight.
-- **Bots:** `toystore`
 - **More:** Difficulty among Chaos areas: easy. Good for newbies, some monsters are below 1k. Also seen there: Ken, Barbie, Shamu, Power Rangers, Walt Disney.
 
 [All areas](../areas.md)
@@ -54,5 +55,5 @@ Not all of this was checked in game yet. In game: `adata mobinfo toystore`
 | Nerdy Boy | 4k |  |  |  |
 | Ninja Turtle | 6k |  |  |  |
 | Action Man | 3k |  |  | Aggressive. |
-| Splinter | 5k |  |  | Aggressive. |
+| Splinter | 5k | neutral |  | Aggressive. |
 | Toy Store Manager | 6k |  | coins | Comes when you open the drawer in his hidden office. |

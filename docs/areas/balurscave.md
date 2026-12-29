@@ -4,16 +4,16 @@
 
 - **Creator:** Askye
 - **Align:** Good - 1 (ghost of balur, master of stone)
+- **Rewards:** Coins - none, the mobs carry no gold Items - Balur's hammer (enchanted) (Balur)
+- **Rooms:** 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 5e, n, push pillar, d
 - **Getting back:** u, 2n, 10w, portal
-- **Lower cave:** search table, move lever, d.
-- **Rewards:** Coins - none, the mobs carry no gold Items - Balur's hammer (enchanted) (Balur)
-- **Rooms:** 2
-- **Note:** The lower cave is under the stone table, a lever opens the way down
-- **Bot mobs:** The ghost of Balur, Master of Stone
+- **Bot mobs:** The ghost of Balur
 - **Bots:** `balur`
+- **Note:** The lower cave is under the stone table, a lever opens the way down
 - **More:** Forgotten cave in the hills, once a hideout and now the tomb of the dwarves of Entithereal.
+- **Lower cave:** search table, move lever, d.
 
 [All areas](../areas.md)
 

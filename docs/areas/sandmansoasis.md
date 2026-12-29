@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, n, 4w, 3s, se
 - **Getting back:** nw, 3n, 4e, s, u, 4s, d, out
-- **Note:** Taighan the Sandman rests at the waterhole in the oasis and drops a small crystal. The lizard south of the oasis can't be caught.
-- **Mobs:** A Sandman riding a Furry Animal
-- **Bots:** sandmansoasis
-- **More:** Oasis where sandmen live.
 - **Bot mobs:** A Sandman riding a Furry Animal
+- **Bots:** `sandmansoasis`
+- **Note:** Taighan the Sandman rests at the waterhole in the oasis and drops a small crystal. The lizard south of the oasis can't be caught.
+- **More:** Oasis where sandmen live.
+- **Mobs:** A Sandman riding a Furry Animal
 
 [All areas](../areas.md)
 

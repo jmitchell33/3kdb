@@ -4,14 +4,14 @@
 
 - **Creator:** Vaix
 - **Align:** Good - 3 (beautiful secretary, microtech employee, microtech janitor) Evil - 4 (bill gates, microtech assembly worker, microtech dock worker, microtech guard)
-- **Rewards:** Quest - #1 Marbles Coins - about 8,500 a clear (7/7 fleecing) Items - Lead glowing ring (Bill Gates), Oct8 Chip (Dock Worker)
+- **Rewards:** Quest - #1 Marbles Coins - about 8,500 a clear (6/6 fleecing) Items - Lead glowing ring (Bill Gates), Oct8 Chip (Dock Worker)
 - **Rooms:** 21
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, 9n, w, 18n, path
 - **Getting back:** path, 6e, 26s, u, 4s, d, out
-- **Note:** The way in is push button at the giant rock at the end of the highway. The Lead Marble is in the stockroom, sweep debris with the broom of the janitor (getmarble lead). The secretary's visitors log need not be signed. Walking through the Reactor Room does no harm.
 - **Bot mobs:** A MicroTech Guard, A Beautiful Secretary, A MicroTech Employee, A MicroTech Assembly Worker, A MicroTech Dock Worker, A MicroTech Janitor, Bill Gates
 - **Bots:** `microtech`
+- **Note:** The way in is push button at the giant rock at the end of the highway. The Lead Marble is in the stockroom, sweep debris with the broom of the janitor (getmarble lead). The secretary's visitors log need not be signed. Walking through the Reactor Room does no harm.
 - **More:** Small area in the Rocky Mountains of the West for levels 30 and up. Be careful around the reactor core and the guards.
 
 [All areas](../areas.md)

@@ -5,11 +5,12 @@
 - **Creator:** Stelari
 - **Align:** Good - 8 (light, paragon, peace, radiance, rapid, resilient, ...) Evil - 8 (bulwark, dismal, furtive, gloom, grey, hostile, ...)
 - **Rewards:** Quest - #61 Silver/Blue
-- **Bots:** `nightofcolour`
 - **Rooms:** 176
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, n, climb tower, board balloon
 - **Getting back:** board balloon, d, s, vortex
+- **Bot mobs:** Bulwark, Dismal, Furtive, Glimmer, Gloom, Hostile, Impediment, Light, Mud, Paragon, Peace, Radiance, Rapid, Resilient, Shadow, Snare, Swoop, Timorous, Swishing movement, circling, A dark shape, fading in and out of the shadows
+- **Bots:** `nightofcolour`
 - **Note:** There are two of these with the same map: this is the original (1.0), the go nightofcolour one. Night of Colour 2.0 has monsters of 32M to 155M, go nightofcolour20 or noc goes there. Type rating to see which one you are in. The balloon on the tower takes about 17 seconds, whistle calls it. Light and dark take turns, so the names and descriptions of the rooms change. Phase stands on the north shore, n, nw, sw, 3nw, n from the balloon: phase there takes you to the light island and back, and Light on it drops a Light Prism. Signal stands on the south shore, n, w, sw, s, 2sw, 2s from the balloon, and does nothing for a player who is good.
 - **More:** Difficulty among Chaos areas: fairly hard. Hunter Green makes the White, Complete Hide Armour here from one piece of every mob, and only takes pieces from this original area, not from 2.0. follow green, say hide, then give him the pieces one at a time. qdata silverblue has the steps and commands, idata white complete the numbers.
 

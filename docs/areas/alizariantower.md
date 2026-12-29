@@ -9,10 +9,10 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 4w, 11n, 5w, nw, sw, se, sw. HM Directions: portal wforest, nw, sw, se, sw
 - **Getting back:** ne, nw, ne, se, portal
-- **Note:** The mobs carry no gold
 - **Bot mobs:** Planar Spirit, Undead Werebeast, Undead Vampire, Undead Reaper, Undead Ghost, Undead Lich, Undead Mummy, Lesser Demon
 - **Bots:** `alizarian`
-- **More:** Old tower in the forests of western Fantasy. Monsters run from 14k to 110k. Many objects can be examined and manipulated, with good results.
+- **Note:** The mobs carry no gold
+- **More:** Old tower in the forests of western Fantasy. Monsters run from 14k to 110k. Many objects can be examined and manipulated, with good results. Wayhaven library: The books place it deep in the valley northwest of Wayhaven, stained red by sumac berries. Necromancers built it and demons walk the halls.
 - **Wayhaven library:** The books place it deep in the valley northwest of Wayhaven, stained red by sumac berries. Necromancers built it and demons walk the halls.
 
 [All areas](../areas.md)

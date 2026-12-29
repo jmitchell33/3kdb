@@ -4,16 +4,16 @@
 
 - **Creator:** Blazen
 - **Align:** Good - 5 (nomadic man, nomadic woman, said (scholarly), shepherd, young girl) Neutral - 1 (goat)
+- **Rewards:** Coins - about 3,254 from 13 kills (5/5 fleecing) Items - Crescent Sword (enchanted) (Man), Mirror of Sending (charged) (Man), Superior Sword (enchanted) (Man), Scroll (Man)
+- **Rooms:** 23
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 17e, 4n, 3e ...wait for ship board ship ...wait gangplank, 23e, se, 2e
 - **Getting back:** 2w, nw, 23w, board ship ...wait gangplank, 5w, nw, 3w, portal
-- **Speedrun:** `go desertnomads` takes the old ship from the forest dock to Taslen and walks to the village.
-- **Rewards:** Coins - about 3,254 from 13 kills (5/5 fleecing) Items - Crescent Sword (enchanted) (Man), Mirror of Sending (charged) (Man), Superior Sword (enchanted) (Man), Scroll (Man)
-- **Rooms:** 23
-- **Note:** You need the ship both ways, wait for it at the dock
-- **Bot mobs:** Nomadic Man, Nomadic Woman, Shepherd, Goat, Artin, Said, Artin (powerful), Said (scholarly)
+- **Bot mobs:** Nomadic Man, Nomadic Woman, Shepherd, Goat, Young girl, Artin (powerful), Said (scholarly)
 - **Bots:** `nomads`
+- **Note:** You need the ship both ways, wait for it at the dock
 - **More:** Nomad camp. One part of a set of items may be found here, useful for new players.
+- **Speedrun:** `go desertnomads` takes the old ship from the forest dock to Taslen and walks to the village.
 
 [All areas](../areas.md)
 

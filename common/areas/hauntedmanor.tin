@@ -24,3 +24,38 @@
     };
     #delay {hm_go} {..} {1};
 };
+
+#NOP -- Bot step: the stuffed owl in the library turns into the Owl Demon 20 to 35 seconds after a search, but only while you stay in the room.;
+#NOP -- The air shimmers about 10 seconds after the search. Without that he was woken already, and the bot goes on.;
+#alias {.hm_owl}
+{
+    #if {"$bot[active]" != "1" || "$bot[paused]" == "1"}
+    {
+        #return;
+    };
+    .pause;
+    #var bot[await] 0;
+    #var bot[move_sent] 0;
+    #echo {<fca>Haunted Manor: waiting for the stuffed owl to wake up.<088>};
+    #class {hm_owl} {open};
+    #action {^The air around you seems to shimmer, as if melting from heat}
+    {
+        #delay {hm_owl} {.hm_owl_go} {25};
+    } {2};
+    #action {^A terrifying demon with the face and head of an owl steps through the$}
+    {
+        #delay {hm_owl} {.hm_owl_go} {1};
+    } {2};
+    #class {hm_owl} {close};
+    #send {search owl};
+    #delay {hm_owl} {.hm_owl_go} {18};
+};
+#alias {.hm_owl_go}
+{
+    #undelay {hm_owl};
+    #class {hm_owl} {kill};
+    #if {"$bot[active]" == "1" && "$bot[paused]" == "1"}
+    {
+        ..;
+    };
+};

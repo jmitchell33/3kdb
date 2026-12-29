@@ -7,6 +7,8 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 9e, 3n, 2e, d
 - **Getting back:** u, 16w, portal
+- **Bot mobs:** A L'il Gruesome Grue, A Medium Gruesome Grue, A Big Gruesome Grue, The Momma Grue
+- **Bots:** `gruecave`
 - **More:** Also called the Grue Lair. Dark, bring a light. Deadly for level 25 and under. Grues do not hunt but can be aggressive. They copy themselves in combat, and the copy may attack another party member even with a tank. Harder the deeper you go.
 
 [All areas](../areas.md)

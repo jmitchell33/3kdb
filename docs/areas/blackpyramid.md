@@ -9,10 +9,10 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 3e, 12n, w, n
 - **Getting back:** s, e, n, portal
+- **Bot mobs:** Isil, an Inyxx Warrior, Xtacth, the Inyxx Warrior, Sharii, an Inyxx Warrior, Talon, the Inyxx Warrior, The Avatar of Rage, The Avatar of Hatred, The Avatar of Fear, The Avatar of Despair
+- **Bots:** `blackpyramid`
 - **Note:** Listed in the game's area list as Inyxx Pyramid. Four Inyxx Warriors guard the altars in the outer halls: Isil at the Altar of Rage, Xtacth at Hatred, Sharii at Despair and Talon at Fear. Just inside the entrance a door of green fire leads to the center: trace symbol melts it, but only once you have touched all four altars (dip hands into liquid, grasp sword, place hands on altar, grip wand). The four Avatars stand before the portals of the center. Inyxx, the Demon of Darkness only comes for touch gem once every altar and pool step of the marble quest is done, and leaves the inyxx marble. Kneel in the center takes you back outside.
-- **Bot mobs:** Isil, an Inyxx Warrior, Sharii, an Inyxx Warrior, Talon, the Inyxx Warrior, The Avatar of Despair, The Avatar of Fear, The Avatar of Hatred, The Avatar of Rage, Xtacth, the Inyxx Warrior
-- **Bots:** blackpyramid
-- **More:** Inyxx Pyramid: Also called the Black Pyramid. Survive the warriors on the outer path and learn the secrets of the four altars to get into the inner sanctum. There learn the secrets of the four portals, then challenge Inyxx. Bring a decent tank.
+- **More:** Inyxx Pyramid: Also called the Black Pyramid. Survive the warriors on the outer path and learn the secrets of the four altars to get into the inner sanctum. There learn the secrets of the four portals, then challenge Inyxx. Bring a decent tank. Wayhaven library: Made of inyxx, which looks like unmelting black ice. It is the center of the cult of Inyxx.
 - **Wayhaven library:** Made of inyxx, which looks like unmelting black ice. It is the center of the cult of Inyxx.
 
 [All areas](../areas.md)

@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 5n, 15w, nw, w, nw, w, look at forest, enter gap, climb up, climb up
 - **Getting back:** climb down, climb down, se, s, se, e, se, e, se, 6e, 5n, w, portal
-- **Note:** The cave is in the forest north of the town of Angelo. The blue field past the Ice Golem opens a second after you say penetrate there, and shuts again after some days. If it stays shut, read the scroll in the inn of Angelo first (search stairs, get scroll, read scroll, the inn is 2s, w, s from go angelo). The bot says the word, and skips the rooms behind the field if it stays shut. Upstairs, the west corridor ends under a windy shaft that can only be flown up (fly up, 5 rooms): Xymethilyor the great white wyrm lies on the peak. The wind throws you back down if you stay in the shaft. The bot flies and lands by itself, and skips the wyrm if your guild has no flying
-- **Mobs:** Xymethilyor, the great white wyrm, Xymethilyor Guard, Xymethilyor fighter, Xymethilyor's head cook, White drake, Ice Golem - Guarding, Jeroen Gutjahr, Captain of the guard, Susan Turvey, apprentice mage, Wilhelm Muller, acolyte of Xaba, Pilar Galan, High Priest of Xaba
-- **Bots:** mountperplexus
-- **More:** Climb the mountain to reach a valley at the top with a huge forest that is easy to get lost in. The forest is dangerous and holds the area's secrets.
 - **Bot mobs:** Xymethilyor, the great white wyrm, Xymethilyor Guard, Xymethilyor fighter, Xymethilyor's head cook, White drake, Ice Golem - Guarding, Jeroen Gutjahr, Captain of the guard, Susan Turvey, apprentice mage, Wilhelm Muller, acolyte of Xaba, Pilar Galan, High Priest of Xaba
+- **Bots:** `mountperplexus`
+- **Note:** The cave is in the forest north of the town of Angelo. The blue field past the Ice Golem opens a second after you say penetrate there, and shuts again after some days. If it stays shut, read the scroll in the inn of Angelo first (search stairs, get scroll, read scroll, the inn is 2s, w, s from go angelo). The bot says the word, and skips the rooms behind the field if it stays shut. Upstairs, the west corridor ends under a windy shaft that can only be flown up (fly up, 5 rooms): Xymethilyor the great white wyrm lies on the peak. The wind throws you back down if you stay in the shaft. The bot flies and lands by itself, and skips the wyrm if your guild has no flying
+- **More:** Climb the mountain to reach a valley at the top with a huge forest that is easy to get lost in. The forest is dangerous and holds the area's secrets.
+- **Mobs:** Xymethilyor, the great white wyrm, Xymethilyor Guard, Xymethilyor fighter, Xymethilyor's head cook, White drake, Ice Golem - Guarding, Jeroen Gutjahr, Captain of the guard, Susan Turvey, apprentice mage, Wilhelm Muller, acolyte of Xaba, Pilar Galan, High Priest of Xaba
 
 [All areas](../areas.md)
 

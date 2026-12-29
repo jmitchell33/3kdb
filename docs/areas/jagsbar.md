@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4e
 - **Getting back:** 4w, vortex
-- **Note:** Dozer the doorman lets only bikers in until he is dead. Bullfrog the bartender drops the steel key to Jag's office at the top of the stairs (unlock door, open door). Michael Tarino runs the tattoo parlor and is left alone. jagsbar keeps the steel key to get into the office.
-- **Mobs:** Dozer the doorman, Snake the badass biker, Bullfrog the bartender, Jag - Owner of the bar and grill, Tony the pot dealer, Tiny, who isn't so tiny, Sharon the stoned Hussie, Judy the ditzy hussie, Clarissa the dancing hussie, Mia the coked-up Hussie, Jimmy the denim clad Biker, Hackney the old Biker, Jason the nappy haired biker, Russel the skinhead biker, Richie the stoned biker, Owen the redneck biker, Larry the drunk biker, John Connor, the delinquent biker, Derec the clean cut Biker
-- **Bots:** jagsbar
-- **More:** Difficulty among Chaos areas: fairly hard.
 - **Bot mobs:** Dozer the doorman, Snake the badass biker, Bullfrog the bartender, Jag - Owner of the bar and grill, Tony the pot dealer, Tiny, who isn't so tiny, Sharon the stoned Hussie, Judy the ditzy hussie, Clarissa the dancing hussie, Mia the coked-up Hussie, Jimmy the denim clad Biker, Hackney the old Biker, Jason the nappy haired biker, Russel the skinhead biker, Richie the stoned biker, Owen the redneck biker, Larry the drunk biker, John Connor, the delinquent biker, Derec the clean cut Biker
+- **Bots:** `jagsbar`
+- **Note:** Dozer the doorman lets only bikers in until he is dead. Bullfrog the bartender drops the steel key to Jag's office at the top of the stairs (unlock door, open door). Michael Tarino runs the tattoo parlor and is left alone. jagsbar keeps the steel key to get into the office.
+- **More:** Difficulty among Chaos areas: fairly hard.
+- **Mobs:** Dozer the doorman, Snake the badass biker, Bullfrog the bartender, Jag - Owner of the bar and grill, Tony the pot dealer, Tiny, who isn't so tiny, Sharon the stoned Hussie, Judy the ditzy hussie, Clarissa the dancing hussie, Mia the coked-up Hussie, Jimmy the denim clad Biker, Hackney the old Biker, Jason the nappy haired biker, Russel the skinhead biker, Richie the stoned biker, Owen the redneck biker, Larry the drunk biker, John Connor, the delinquent biker, Derec the clean cut Biker
 
 [All areas](../areas.md)
 

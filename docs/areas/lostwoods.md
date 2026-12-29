@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, 3e, 3ne, e, grove
 - **Getting back:** leave, 2n, 2w, portal
-- **Note:** The woods are a grid of four by four rooms that all look alike. A few exits work one way only, and four of them on the outer edge lead back into the same room. In Celestian's laboratory, pull book on the shelf takes you straight out to the forest in front of the grove. Look for the 'fallen tree', and 'push log' to reveal a small hole that leads deep into the ground. Here you'll find the Keeper of Souls.
-- **Bot mobs:** A hideous beast, Keeper of Souls, A vile beast, A flesh-devouring beast, Lost Souls, Celestian the Arch-Mage of Death, A bloodthirsty beast
+- **Bot mobs:** A hideous beast, Keeper of Souls, A vile beast, A mindless beast, A bloodthirsty beast, A flesh-devouring beast, Lost Souls, Celestian the Arch-Mage of Death
 - **Bots:** `lost-woods`
+- **Note:** The woods are a grid of four by four rooms that all look alike. A few exits work one way only, and four of them on the outer edge lead back into the same room. In Celestian's laboratory, pull book on the shelf takes you straight out to the forest in front of the grove. Look for the 'fallen tree', and 'push log' to reveal a small hole that leads deep into the ground. Here you'll find the Keeper of Souls.
 - **More:** A grove full of deadly mobs with a locked tower. Kill the Keeper of Souls for the key to the tower. For high levels or parties with a strong tank. The sign outside says it is not advised for parties because of bugs, most reported but maybe not all fixed.
 
 [All areas](../areas.md)

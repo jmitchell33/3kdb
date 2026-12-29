@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, e
 - **Getting back:** w, n, 3w, s, 2w, 2n, 3w, vortex
+- **Bot mobs:** Beautiful Young Woman, Pile of Money, Large Bully, Jealousy, Stress, Angry Baby
+- **Bots:** `cloudcity`
 - **Note:** This area will certainly make you stop, think, and carefully choose your next action in order to move around the area. type shakrali at the computer terminal gasses you into a cloud, then follow instincts. Dr. Frud (east door off the city, knock door) hypnotizes you (n). With a doctor dead there is no dream, so kill each one only after his dream. In his dream: tap bully and kill it, rise, rejoice sibling, kill Jealousy, rejoice sibling again, rise, relax, lie couch, kill Stress, rise, disturb brain and kill the Right Brain. Fall four times to wake. Dr. Fred (west door) does the same into classrooms: say your own name, rise, say 48, rise, say 6:12, rise, open panel, push red button and kill the Left Brain. rock crib brings out the Angry Baby, get money makes the Pile of Money fight. open cage in the Mouse Cage leads back to the terminal. The bot does it all
-- **Mobs:** Beautiful Young Woman, Pile of Money, An Angry Baby, Large Bully, Jealousy, Stress, Right Brain, Left Brain, Problem One to Three, Dr. Frud, Dr. Fred
-- **Bot mobs:** Beautiful Young Woman, Pile of Money, Large Bully, Jealousy, Stress, Angry Baby (the brains through the puzzle steps)
-- **Bots:** cloudcity
 - **More:** Entered from a small office in eastern Chaos with only a computer, a desk and a chair. Cloud City of Shakrali looks empty, but nothing is what it seems. The exit is not obvious, most of the area allows teleport, and it is safe to wimpy. Monsters go from 22k to 302k, some hit hard and often. The two brains are found only with the right mix of intelligence and emotions.
+- **Mobs:** Beautiful Young Woman, Pile of Money, An Angry Baby, Large Bully, Jealousy, Stress, Right Brain, Left Brain, Problem One to Three, Dr. Frud, Dr. Fred
 
 [All areas](../areas.md)
 

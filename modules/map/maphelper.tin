@@ -1124,6 +1124,19 @@
 #NOP -- Nobody opens Brett's door while the apartment is empty (common/areas/pulpfiction.tin).;
 #action {^You knock on the apartment door but no one answers.$} {.pf_no_answer} {2};
 
+#NOP New Legoland;
+#NOP -- The crocodile on the dock keeps you off the pirate ship while it lives.;
+#action {^The crocodile gets between you and the ship.$} {.map_block crocodile} {5};
+#NOP -- Jake stands in front of his space jet while he lives.;
+#action {^Spaceman Jake prevents you from getting near his space jet.$} {.map_block jake} {5};
+#NOP -- The door of the Pirate's Nose Bar only opens for someone who carries a Pirate Eyepatch.;
+#action {^He says:  You ain't no pirate!  Scat Landlubber!$} {
+	#echo {<faa>New Legoland:<088> carry a Pirate Eyepatch to get in, the toystore sells it for 19 coins (type list for its number).};
+	.map_block pirate;
+} {5};
+#NOP -- The hairy pirate in the mess hall keeps you out of the hold while he lives.;
+#action {^The pirate prevents you from going further into the ship.$} {.map_block pirate} {5};
+
 #NOP Lego Monster Lair;
 #NOP -- The Lego Monster keeps you off the ledge, the only way out of its lair, while it lives.;
 #action {^Lego sneers and places himself between you and the ledge.$} {.map_block monster} {2};
@@ -1942,7 +1955,7 @@
 #action {^Cabal pushes you back and says, 'You cannot enter.  You are not Nightbreed.'$} {.map_block cabal} {2};
 
 #NOP Darkmoore Mansion: the butler won't let you in without an invitation (Evil God quest);
-#action {^The butler says:  I'm sorry.  You cannot enter without an invitation.} {mapUndo} {2};
+#action {^The butler says:  I'm sorry.  You cannot enter without an invitation.} {.map_block butler} {2};
 
 #NOP Drow Temple and the Drow Kingdom shed: the temple guards at the junction and the Drider Guard over the shed stairs stop you until they are dead;
 #NOP -- The shed guard's line comes with You cannot go down. behind it. That second line is about the same move, so it doesn't put the map back again;
@@ -2062,6 +2075,85 @@
 		#send {glance};
 	};
 } {2};
+
+#NOP Space Simulator;
+#NOP -- The neutron star keeps you from the end of Neptune's rings until it is dead, unless you sneak out of orbit around it;
+#action {^Neutron star says: Nothing to see here, go back home.$} {.map_block neutron star} {5};
+#NOP -- The solar flares keep you from the Sun until all of them are dead;
+#action {^You can't seem to dodge the flares to get by.$} {.map_block solar flares} {5};
+
+#NOP The Mews;
+#NOP -- The doorway in the sewer to the Head Mugger's office stays shut without its key;
+#action {^Sorry bud.  You don't have the right key in your possession!$} {.map_block locked door} {5};
+
+#NOP Bots 'R' Us;
+#NOP -- A security guard comes to the metal detector when you carry something from the shop, and lets nobody out while alive;
+#action {^The guard steps into your path.$} {.map_block security guard} {5};
+
+#NOP Owlbears;
+#NOP -- The ice gargoyles at the fork in the tunnel let nobody past while they live;
+#action {^The gargoyle blocks your way and sneers at you.$} {.map_block gargoyle} {5};
+
+#NOP Mcdonald's;
+#NOP -- The annoying customers in the long line hold you there until all of them are dead;
+#action {^You can't go anywhere with all these customers around you!$} {.map_block customer} {5};
+#NOP -- Nathan the Cashier keeps you out of the Manager's Office while he lives;
+#action {^Nathan sneers: Hey buddy, you can't go in there!!!$} {.map_block nathan} {5};
+
+#NOP Underwood Disease Testing Center;
+#NOP -- A patient in the hallway pushes you back when you try to walk past while he lives;
+#action {^The patient pushes you out of the way and shouts: Me first!!$} {.map_block patient} {5};
+
+#NOP Barney's Studio;
+#action {^The guard tells you: You have no pass!$} {.map_block guard} {5};
+
+#NOP Midgard and Valhalla;
+#NOP -- The runestone roams the streets of Chaos. The midgard ride catches the way in, this is for reading the runes by hand.;
+#action {^As you read the runes, you being to feel yourself being pulled$} {
+	#map goto 38037;
+} {5};
+#NOP -- The castle guards at the gates of the courtyard keep you out of the halls until they are dead.;
+#action {^The guard prevents you from entering the castle.$} {.map_block guard} {5};
+#NOP -- The climb into the village well fails now and then, so try again.;
+#action {^You lift your leg over the wells edge to begin climbing, but regret it at once.$} {.mapSlip} {5};
+#NOP -- The Guardian Beasts at the end of the secret tunnel do the same.;
+#action {^The beast growls and pushes you back!$} {.map_block beast} {5};
+
+#NOP Desert Mine;
+#NOP -- The way up out of the bottom fails by chance while a slug is there.;
+#action {^You slip on the slug's noxious fluids.$} {.mapSlip} {2};
+
+#NOP Buried Trailer;
+#NOP -- The ground over the trailer has to be searched until it gives way. When the hole is already open, down goes in.;
+#NOP -- Only for the trailer ride, so a search by hand does nothing extra.;
+#action {^While you're digging in the dirt you feel the ground tremble$} {
+	#if {"$ride[state]" == "wait" && "$ride[name]" == "trailer"} {
+		#send {search ground};
+	};
+} {5};
+#action {^Searching around the hole, you notice that it's fairly deep.%*$} {
+	#if {"$ride[state]" == "wait" && "$ride[name]" == "trailer"} {
+		#send {d};
+	};
+} {5};
+
+#NOP Browning Estate;
+#NOP -- The way out leads to the hedge maze in Chaos, or to Newbieland if you came in from there.;
+#alias {.be_out} {
+	#send {out};
+	#delay {be_out} {.be_out_room} {2};
+};
+#alias {.be_out_room} {
+	#if {"$room_short" == "%*Newbie Tower%*"} {
+		#map goto 13721;
+	};
+};
+
+#NOP Stormbringer;
+#NOP -- The game refuses the dive to the wreck without something to breathe through, such as the SCUBA gear from the Aquarium;
+#action {^Diving down sixty feet with no way to breathe might not be the best$} {
+    .map_block the water;
+} {5};
 
 #NOP Aquarium;
 #NOP -- Swimming down without the SCUBA gear from behind the thermometer bounces you back to the top.;
@@ -2272,6 +2364,15 @@
     };
     .swalk_blocked {shark};
 } {2};
+
+#NOP Uslopta's Tower: the keeper of the bell guards the rope up into it.;
+#action {^Tardain will not let you climb the rope.$} {.map_block tardain} {5};
+
+#NOP Petting Zoo: the vendor lets nobody in without a cup of feed, and sells only a few of them per reset.;
+#action {^Vendor says: Before you enter the zoo, please buy a cup of feed.$} {.map_block vendor} {5};
+
+#NOP Snake Pit: the sidewinders at the hole don't let you in while they live.;
+#action {^A snake will not let you pass.$} {.map_block snake} {5};
 
 #NOP -- swim <direction>: the map's own swim exits (Temple of Drackonus) send this too, and the map follows by itself then.;
 #NOP -- Typed by hand the map stood still, so .swim_follow moves it when it is still in the old room a moment later.;
@@ -2556,6 +2657,8 @@
 #NOP Mordenheim's Manor;
 #NOP -- The trap door out of the Power Room is just out of reach now and then. It counts as a slip, so a bot or step walk climbs again.;
 #action {^You try with great effort to climb through the trap door,$} {.mapSlip} {2};
+#NOP -- Getting through it shows no room, so this looks around to let a walk or a bot go on.;
+#action {^You climb through the trapdoor and find yourself elsewhere.$} {#send {glance}} {2};
 #NOP Der'Thalas;
 #NOP -- The dungeon gate and the oak door of the aviary storeroom in the ruined keep stay shut without a key, and rubble seals two doorways of the gatehouse.;
 #action {^You don't have the key to open the {door|gate}.$} {mapUndo} {2};
@@ -4041,8 +4144,19 @@
 #action {^The trees move together and bar your path!} {mapUndo};
 #action {^The monster blocks the entire cave floor.$} {mapUndo} {2};
 #action {^A deathly chill blows from the south, blasting into} {mapUndo};
+#NOP -- Madame Eva sends you into the past only once, for quest 80.;
+#action {^Madame Eva says: You have already solved the quest of the past.$} {mapUndo} {2};
+#NOP -- The wood golem at the end of the trail guards the wagon of Madame Eva until it is dead.;
+#action {^The golem prevents you from entering the wagon.$} {.map_block wood golem} {2};
 #NOP -- Madame Eva sends you from her wagon to the forest road when the Ravenloft quest starts.;
 #action {^see great peril ahead.  Seek westward to find your way.$} {#map goto {4608}} {2};
+#NOP -- Ravenloft Castle: Malfiest keeps you off the trap door in his room until he is killed.;
+#action {^The demon roars and swipes at you!$} {.map_block malfiest} {2};
+#NOP -- The stairs down to the crypt of Strahd send you back up unless you carry the Icon of Ravenloft.;
+#action {^Your faith is not strong enough to face the darkness.  You need$} {
+	#echo {<fca>You need the Icon of Ravenloft to go down these stairs.<088>};
+	.map_block stairs;
+} {2};
 #NOP -- Leaving Ravenloft Castle: the stone dragons of the entryway come alive and block the way out until they are dead.;
 #NOP -- A go to a place outside has set up the coach ride by then, so that ride is stopped and the map goes back to the entryway.;
 #action {^Four dragons swoop down from the rafters and attack, blocking the way west!} {
@@ -4059,7 +4173,21 @@
 };
 
 #NOP Rocky Hill;
-#action {^Waving their rusty scimitars and growling loudly, the jackalmen} {mapUndo};
+#NOP -- The ground on the hilltop gives way into the lamia's lair when you pick a flower, and the hole stays open after that;
+#alias {.lamia_hole} {
+    #if {"~$room[exits]~" == "%*~enter~%*"} {
+        #send {enter};
+    } {
+        #send {pick flower};
+    };
+};
+#action {^The ground collapses underneath you!$} {
+    #map get roomvnum lamia_room;
+    #if {"$lamia_room" == "35399"} {
+        #map goto {35401};
+    };
+} {5};
+#action {^Waving their rusty scimitars and growling loudly, the jackalmen} {.map_block jackalman} {2};
 
 #NOP Section Z;
 #action {^The %1 will not let you pass!} {mapUndo} {2};
@@ -4494,10 +4622,7 @@
 #action {^The tank won't let you.$} {.map_block tank};
 #action {^The Trooper blocks your way %w.} {mapUndo};
 #action {^These animals are so starved for attention, they're not going to} {mapUndo};
-#action {^The patient pushes you out of the way and shouts: Me first!!$} {mapUndo};
 #action {^The Librarian blocks your way! $} {mapUndo};
-#action {^Gordon stands in your way.$} {mapUndo};
-#action {^Grundy grunts as he shoves you out of the way.$} {mapUndo};
 
 #action {^Like a bolt of lighting you shoot to Pinnacle in an instant.} {mapgo cot};
 

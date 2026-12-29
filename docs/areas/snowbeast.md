@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 7e, 11n, 2e, n, 2e, 2s, search snow
 - **Getting back:** u, 2n, 3w, s, 5w, 2n, portal
-- **Note:** One mob, the Snarling snowbeast, in the lair down at the end of the snow cave (it dies as Beast).
-- **Mobs:** Snarling snowbeast
-- **Bots:** snowbeast
-- **More:** Cave of the Snowbeast: East of the large glacier. Two snowbeasts live in similar caves near each other, this is the one with the larger monster and the simpler layout.
 - **Bot mobs:** Snarling snowbeast
+- **Bots:** `snowbeast`
+- **Note:** One mob, the Snarling snowbeast, in the lair down at the end of the snow cave (it dies as Beast).
+- **More:** Cave of the Snowbeast: East of the large glacier. Two snowbeasts live in similar caves near each other, this is the one with the larger monster and the simpler layout.
+- **Mobs:** Snarling snowbeast
 
 [All areas](../areas.md)
 

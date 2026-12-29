@@ -1,0 +1,26 @@
+#NOP -- The turbolift of the USS Enterprise takes you where you say, but now and then it does not hear you.;
+#NOP -- .tng_say <place> says it again every 4 seconds until the lift moves, up to 8 times. The tng rides use it (common/map/rides.tin).;
+#class {ussenterprisetng} {kill}
+#class {ussenterprisetng} {open}
+
+#alias {.tng_say} {
+    #var tng_place {%0};
+    #var tng_tries 0;
+    .tng_again;
+};
+
+#alias {.tng_again} {
+    #if {"$tng_place" == "" || $tng_tries >= 8} {
+        #return;
+    };
+    #math tng_tries {$tng_tries + 1};
+    #send {say $tng_place};
+    #delay {tng_again} {.tng_again} {4};
+};
+
+#action {^{You hear some random computer noises.|The turbolift smoothly begins to move at a rapid pace.}$} {
+    #undelay {tng_again};
+    #var tng_place {};
+} {2};
+
+#class {ussenterprisetng} {close}

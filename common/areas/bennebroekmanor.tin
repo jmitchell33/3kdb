@@ -1,0 +1,84 @@
+#class {bennebroekmanor} {kill};
+#class {bennebroekmanor} {open};
+
+#NOP -- Bennebroek Manor (Chaos): the guest room and the gazebo are locked, and the bennebroek bot gets the keys on its way.;
+#NOP -- Lina the housemaid has the guest key. The brass key for the gazebo is in the drawer in the master bedroom.;
+
+#var bb_kept {};
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the guest key before any corpse action bags it, only while the bennebroek bot runs.;
+#alias {.bb_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "bennebroek"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" == "%*Lina%*"} {
+        .bb_watch;
+        #send {get guest key from corpse};
+        #send {keep guest key};
+    };
+};
+
+#NOP -- The keep line proves that a key is yours.;
+#alias {.bb_watch} {
+    #class {bb_watch} {kill};
+    #class {bb_watch} {open};
+    #action {^You keep {\*?}A guest key.$} {
+        #var bb_kept[guest] 1;
+    } {3};
+    #action {^You keep {\*?}An antique brass key.$} {
+        #var bb_kept[brass] 1;
+    } {3};
+    #class {bb_watch} {close};
+    #delay {bb_watch} {#class {bb_watch} {kill}} {5};
+};
+
+#NOP -- .bb_drawer: bot step in the master bedroom that takes the brass key out of the drawer.;
+#alias {.bb_drawer} {
+    .bb_watch;
+    #send {open drawer};
+    #send {search drawer};
+    #send {keep brass key};
+    glance;
+};
+
+#NOP -- .bb_door <door> <steps>: bot step in front of a locked door. Once the door is open the bot goes on.;
+#NOP -- If it stays shut the bot leaves out that many steps, the room behind the door, and carries on.;
+#alias {.bb_door} {
+    .pause;
+    #var bb_open 0;
+    #class {bb_door} {kill};
+    #class {bb_door} {open};
+    #action {^You open the {gazebo |}door.$} {
+        #var bb_open 1;
+    } {3};
+    #action {^It is already open.$} {
+        #var bb_open 1;
+    } {3};
+    #class {bb_door} {close};
+    #send {unlock %1};
+    #send {open %1};
+    #delay {bb_door} {.bb_door_go {%2}} {2};
+};
+
+#alias {.bb_door_go} {
+    #class {bb_door} {kill};
+    #if {"$bb_open" != "1"} {
+        #echo {<faa>Bennebroek Manor:<088> this door stays locked, the room behind it is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    ..;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the keys it kept.;
+#alias {.bb_release} {
+    #undelay {bb_door};
+    #class {bb_door} {kill};
+    #foreach {guest;brass} {bb_key} {
+        #if {"$bb_kept[$bb_key]" == "1"} {
+            unkeep $bb_key key;
+        };
+    };
+    #var bb_kept {};
+};
+
+#class {bennebroekmanor} {close};

@@ -4,10 +4,12 @@
 
 - **Creator:** Takamori
 - **Align:** Neutral - 22 (alan, a rugged teamster, amanda, a cute secretary, bill, a rugged teamster, catherine, a cute secretary, frantic researcher, gabe, a rugged teamster, ...)
+- **Rewards:** Items - Cybermop 2600
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 13e, break window
 - **Getting back:** leave, 13w, 15s, path, w, u, 3w, d, out
-- **Rewards:** Items - Cybermop 2600
+- **Bot mobs:** , A Cute Secretary, , A Rugged Teamster, A Mutant Android, A Frantic Researcher, A large floating pyramid, A large floating sphere, A large floating cylinder, A Skinny Janitor, A Security Guard, A Stern Security Guard, Rove and Secure MK 3, A Very Large Blue Jay, A Very Large Cardinal, A Striped Snake, A Large Bright Red Frog, A Large Bright Yellow Frog, A Large Bright Blue Frog
+- **Bots:** `kiltonresearch20`
 - **More:** Building that looks fine outside and is wrecked inside, with a garden atrium deeper in. Many mobs can heal themselves a little in combat. Has a few treasures. Break the window to get in, enter is 1.0. Key cards (v2.0) open the labs upstairs, in the same places as in 1.0: magenta in the open crate (search crate), cyan in the crushed box (search box), yellow on the Frantic Researcher. The papers in his office (search papers) hold the access code. The mainframe has no keyboard: search the desk in the office by the magenta door for an old one, then type the code and it plugs itself in. Each machine on the top floor has a dial for the piece it makes (torso or circle, hand or head, foot or disc) and a card reader. The Android upstairs poisons you.
 
 [All areas](../areas.md)

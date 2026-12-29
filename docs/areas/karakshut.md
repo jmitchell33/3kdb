@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 14e, 2n, enter
 - **Getting back:** leave, 3n, 3w, portal
+- **Bot mobs:** An Old Man, A large brown elk
+- **Bots:** `karakshut`
 - **Note:** One room with Karak, an old man (caster, crushing melee). Smell rust here goes down to the Haywood Annex (go haywood3).
-- **Bot mobs:** An Old Man (Karak)
-- **Bots:** karakshut
 - **More:** Kill Karak for the cloak, or help him for the boots and gloves.
 
 [All areas](../areas.md)

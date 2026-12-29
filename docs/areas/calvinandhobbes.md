@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, 2n, read page
 - **Getting back:** read newspaper, 2s, se, 4w, n, e, n, 2w, 3e, vortex
-- **Note:** The school is reached by the bus (ride bus at the east end of the street, rides ch_bus_school and ch_bus_home). Look at the pile in Calvin's room to open the closet to the east, and search the laundry there for Stupendous Man. Hobbes keeps you out of the treehouse and Calvin out of his snow fort while they live.
-- **Bot mobs:** Some Kid, Calvin's dad, Calvin's mom, Stupendous Man, Calvin, Hobbes, Susie Derkins, Rosalyn, Miss Wormwood
+- **Bot mobs:** Some Kid, Stupendous Man, Calvin's dad, Calvin's mom, Calvin, Hobbes, Susie Derkins, Rosalyn, Miss Wormwood, Principal, Moe
 - **Bots:** `calvinandhobbes`
+- **Note:** The school is reached by the bus (ride bus at the east end of the street, rides ch_bus_school and ch_bus_home). Look at the pile in Calvin's room to open the closet to the east, and search the laundry there for Stupendous Man. Hobbes keeps you out of the treehouse and Calvin out of his snow fort while they live.
 - **More:** Look at a comics page in The Book Nook to be taken there. Enemies are mostly 15k to 17k and hit rather hard for their class. Aggressive monsters are rare and none hunt. Little equipment, but a few items that change your appearance. Difficulty among Chaos areas: medium.
 
 [All areas](../areas.md)

@@ -4,15 +4,15 @@
 
 - **Creator:** Samiel
 - **Align:** Good - 9 (dr. alec davison, dr. dean champion, dr. sarah harrison, lt. louise donaldson, prof. scott devlin, pt. tom underwood, ...) Evil - 2 (dr. ian mcmahon, pt. jackson jones)
+- **Rewards:** Items - jaguar skin, marine armour
 - **Rooms:** 48
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, n, 3e, clearing
 - **Getting back:** leave, 3w, s, path, w, u, 3w, d, out
-- **Rewards:** Items - jaguar skin, marine armour
+- **Bot mobs:** A Piranha Monkey, A Vicious Jaguar, An Escaped Anaconda, A Massive Tarantula, Dr. Ian McMahon, Sgt. Raymond Perez, Dr. Sarah Harrison, Pt. Jackson Jones, Sgt. Oliver Sparks, Pt. Tom Underwood, Lt. Louise Donaldson, Dr. Alec Davison, Dr. Dean Champion, Prof. Scott Devlin
+- **Bots:** `amazonresearchcenter`
 - **Note:** The way there and back is a cargo plane, boarded at the small airfield. The keypad door in the main lab opens with enter 393966, always the same code, which is also on a scrap of paper in the rubbish in Devlin's office. The paper isn't needed.
 - **More:** Search the southeastern swamps for a secret airstrip, then search there to get access to the centre. Overrun by piranha monkeys that hunt as a troop, so fleeing can run into more of them. Marines here wear prized armour. Careful looking can find the andean jaguar, whose skin is valuable.
-- **Bot mobs:** Piranha Monkey, A Vicious Jaguar, An Escaped Anaconda, A Massive Tarantula, Dr. Ian McMahon, Sgt. Raymond Perez, Dr. Sarah Harrison, Pt. Jackson Jones, Sgt. Oliver Sparks, Pt. Tom Underwood, Lt. Louise Donaldson, Dr. Alec Davison, Dr. Dean Champion, Prof. Scott Devlin
-- **Bots:** `amazonresearchcenter`
 
 [All areas](../areas.md)
 

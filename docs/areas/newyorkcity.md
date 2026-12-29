@@ -5,10 +5,12 @@
 - **Creator:** Sorva
 - **Align:** Evil - 2 (baglady, truck driver) Neutral - 10 (busy pedestrian, giant mack truck, grubby white guy with big muscles, police officer, skinny white guy in a black trench coat, statue of prometheus, ...)
 - **Rewards:** Quest - #27 NY Mugger
-- **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 52
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e. Return to Pinnacle (Chaos): 3e, enter
-- **Note:** A bullet train comes to the Grand Central Terminal from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so). The subway takes a token (15 coins, `buy token` at the booth in Grand Central or Times Square), and the `go` command buys it for you. The scruffy looking man on the streets is the Ticket Scalper, the only one who sells the ticket for Carnegie Hall 2.0, so leave him alive. Car 2 of the museum train under Grand Central is a bar.
+- **Bot mobs:** A grubby white guy with big muscles, A skinny white guy in a black trench coat, A young punk, A wandering pedestrian, A busy pedestrian, A UN Diplomat, A Statue of Prometheus, Police Officer, Giant Mack Truck, A Yellow City Taxi Cab, A yellow Checker Taxi Cab, A Baglady
+- **Bots:** `newyorkcity`
+- **Note:** A bullet train comes to the Grand Central Terminal from the Houston Transportation Center (board train, exit at the stop, one every 2 minutes or so). The subway takes a token (15 coins, buy token at the booth in Grand Central or Times Square), and the go command buys it for you. The scruffy looking man on the streets is the Ticket Scalper, the only one who sells the ticket for Carnegie Hall 2.0, so leave him alive. Car 2 of the museum train under Grand Central is a bar.
 
 [All areas](../areas.md)
 

@@ -4,6 +4,7 @@
 
 - **Creator:** Takamori
 - **Align:** Good - 13 (beauty, bigmind, death, emptiness, everything, insubstance, ...) Evil - 14 (birth, dark, discord, earth, harmony, heaven, ...)
+- **Rooms:** 81
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 3e, enter, nw, n, read book
 - **Getting back:** return, s, se, 4w, n, e, n, 2e, 2w, 3e, vortex

@@ -11,12 +11,14 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 | a chip of the purest silver |  |  | Skeleton Knight |
 | gold rock |  |  | Golem |
 | A heavy black cloak | Cloak | AC 80 | Wraith |
+| Holy Symbol of Ravenkind |  |  | Sergei |
 | Pledge of Valyn | Misc |  | Myrra |
 | Prince's Field Platemail | Heavy body |  | Death Entity (ghostly) |
 | red amulet |  |  | The Vampire Lord |
 | rotten human skin | Cloak |  | Wight |
 | silk cape | Cloak |  | The Vampire Lord |
 | a spider fang |  |  | Spider |
+| sword hilt |  |  | Doom Guard |
 | Valyn's Maul (enchanted) | Mace |  | Death Entity (ghostly) |
 | velvet gloves | Gloves |  | The Vampire Lord |
 | Whip of Lightning | Exotic |  | Myrra |
@@ -46,6 +48,11 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 - **Level:** 17
 - **Weight:** light
 - **Examine:** The black cloak worn as a sign of inherent evil The cloak is in perfect condition. It looks more durable than other armors of its type. It has a magical glow about it. You must be level 17 to wear this. This armor has the following resistances: 10 edged, 10 blunt, 30 electric, 30 mind It looks light.
+
+### Holy Symbol of Ravenkind
+
+- **Weight:** light
+- **Examine:** An ancient platinum medallion shaped like the sun. A large ruby is embedded in its center. Around the gem are fifteen runes invoking the power and strength of magic. To trace the runes is to release their ancient powers. It looks light.
 
 ### Pledge of Valyn
 

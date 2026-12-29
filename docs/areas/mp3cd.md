@@ -4,11 +4,12 @@
 
 - **Creator:** Stelari
 - **Align:** Evil - 1 (devil) Neutral - 17 (deck of cards, dracula (gettin' on down), dracula jr. (jivin'), ferret, floyd the pict, hare, ...)
-- **Bots:** `mp3cd`
 - **Rooms:** 18
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3w, 2s, listen to cd
 - **Getting back:** out, 2n, 3e, vortex
+- **Bot mobs:** A Lion (sleeping), Floyd the Pict, A hare, A badger, A rat, A ferret, A puppy, A rabbit, Igor (On Chains), Dracula Jr. (Jivin'), Dracula (Gettin' on down), Wolfman (Bopping), Zombie (Partying), Superman (digging), Jeremiah, Horus the Shopkeep, A Deck of Cards
+- **Bots:** `mp3cd`
 - **Note:** Listen to cd takes you into the first song. Every scene is a song, and singing its title takes you to the next one: cdsing does it for you. The songs are shuffled, so the order is not always the same. After the 17th song you are at the end of the music, where out (enter doorway) puts you back on the road. In any other scene out sings we gotta get out of this place. The Metal Golem beside the river only asks riddles and can't be hurt, singing takes you past him. The Devil can't be hurt either: attacked, she throws you out to the center of Chaos and attacks you on sight until the area resets. The button on the machine at the end does nothing useful. Horus sells party things.
 - **More:** A shiny pirated CD just off Eastwick Road, listen to it to enter. Safe to explore as long as you don't attack anything. The Lion is the big one.
 

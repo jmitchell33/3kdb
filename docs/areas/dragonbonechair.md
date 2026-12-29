@@ -5,14 +5,14 @@
 - **Creator:** Slick
 - **Align:** 5 - Good 4 - Neutral 2 - Evil
 - **Rewards:** Quest - #1 Marbles
-- **Rooms:** 98
+- **Rooms:** 97
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter. Locate the roaming 'Erratio Forest.' enter forest, 2sw, climb tree
 - **Getting back:** portal, 2ne, 5s, enter gap (gets you back to where you entered the forest at)
-- **More:** Difficulty among Chaos areas: hard. For level 45 and up. Based on the Tad Williams books. Mobs from 164 to about 65k, mostly 20-45k, with 2-3 attacks a round and hard hits. No special gear known, mostly random swords and pieces. Odd exits make it tricky to map. Everything in the room texts has its own description, so there is a lot to search.
-- **Note:** Hjeldin's tower is locked. Its key lies among the sacks in the middle store room under the castle (search sacks), once for each reset. An angry man in red throws you out of the tower if you go all the way up. The books in Morgenes' chamber hold a map of the tunnels, also once for each reset. Use it at the start of the tunnels to reach the Foundry. The glowing wall to the cells opens with speak open, but it can stay shut after a reset. The dragonbonechair bot does all three and skips whatever stays shut.
 - **Bot mobs:** Inch, A boy, A monk, Barnabas the Sexton, Jeremias, the chandler's assistant, Jakob the chandler, Skali of Kaldskryke, A Rimmersman soldier, A soldier, wearing the grey livery of Josua, Prince Gwythinn, Fluiren of Nabban, Fengbald, the Earl of Falshire, Sangfugol the harper, Rebah, a kitchen maid, A Nabbanai Legionnaire, Benigaris of Nabban, Towser the Jester, Lector Ranessin, Father Dinivan, Father Dreosan, Hepzibah, Judith the cook, Deornoth, one of Josua's Knights, Shem Horsegroom, Caleb the horse boy, Ruben the Bear, A kitten, Josua Lackhand, Doctor Morgenes, A baby bird, Helfcene, the King's Chancellor, Princess Miriamele, Guthwulf of Utanyeat, the King's Hand, King Elias, Duke Isgrimnur, Count Eolair of Nad Mullach, Simon, a scullion, Rachel the dragon, Mistress of Chambermaids, An Erkynguard, A spider
 - **Bots:** `dragonbonechair`
+- **Note:** Hjeldin's tower is locked. Its key lies among the sacks in the middle store room under the castle (search sacks), once for each reset. An angry man in red throws you out of the tower if you go all the way up. The books in Morgenes' chamber hold a map of the tunnels, also once for each reset. Use it at the start of the tunnels to reach the Foundry. The glowing wall to the cells opens with speak open, but it can stay shut after a reset. The dragonbonechair bot does all three and skips whatever stays shut.
+- **More:** Difficulty among Chaos areas: hard. For level 45 and up. Based on the Tad Williams books. Mobs from 164 to about 65k, mostly 20-45k, with 2-3 attacks a round and hard hits. No special gear known, mostly random swords and pieces. Odd exits make it tricky to map. Everything in the room texts has its own description, so there is a lot to search.
 
 [All areas](../areas.md)
 

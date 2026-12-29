@@ -4,15 +4,15 @@
 
 - **Creator:** Skinless
 - **Align:** Evil
-- **Reset:** Natural, 30m-45m
 - **Rewards:** Quest - #1 Marbles. About 3.7k coins for a full clear, Armor and Sword of the Orc Chief (Graktah), spears, spiked clubs, leather armours and boots
 - **Rooms:** 45
+- **Reset:** Natural, 30m-45m
 - **Getting there:** portal, 12n, leave, 10n, 10w, nw, w
 - **Getting back:** e, se, portal
-- **More:** In western Fantasy, at war with the dwarves. Troops train in the northwest. Warning, the Young Orcs steal from your inventory.
-- **Note:** An area full of orcs that hate dwarves, and they suspect the dwarves sent you too. They roam, and some attack on sight. Old notes say the Young Orcs steal from your inventory. In three bot runs and a test with one of them nothing was stolen. If one does rob you, what it took comes back on its corpse. Leave the chest in the Shaman's Hut alone, it is locked and its lid warns that opening it kills you.
-- **Bot mobs:** %*Orc%*
+- **Bot mobs:** Orc
 - **Bots:** `orc-village`
+- **Note:** An area full of orcs that hate dwarves, and they suspect the dwarves sent you too. They roam, and some attack on sight. Old notes say the Young Orcs steal from your inventory. In three bot runs and a test with one of them nothing was stolen. If one does rob you, what it took comes back on its corpse. Leave the chest in the Shaman's Hut alone, it is locked and its lid warns that opening it kills you.
+- **More:** In western Fantasy, at war with the dwarves. Troops train in the northwest. Old notes warn that the Young Orcs steal.
 
 [All areas](../areas.md)
 

@@ -4,14 +4,14 @@
 
 - **Creator:** Slister
 - **Align:** Evil - 1 (bad mr. frosty)
+- **Rewards:** Coins and items - Special earmuffs with the initals B.M.F
 - **Rooms:** 1
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, e
 - **Getting back:** w, s, 3w, s, 2w, 2n, 3w, vortex
-- **Note:** Bad Mr. Frosty is alone in here and shouts for a fight, but he only fights when you attack him. He drops the Special earmuffs with the initals B.M.F, and earmuff &lt;level&gt; with them blocks shouts (earmuff 750 is the highest).
-- **Rewards:** Coins and items - Special earmuffs with the initals B.M.F
 - **Bot mobs:** Bad Mr. Frosty
 - **Bots:** `frostyigloo`
+- **Note:** Bad Mr. Frosty is alone in here and shouts for a fight, but he only fights when you attack him. He drops the Special earmuffs with the initals B.M.F, and earmuff <level> with them blocks shouts (earmuff 750 is the highest).
 - **More:** Difficulty among Chaos areas: hard. Mr. Frosty lives here. Dangerous for its size.
 
 [All areas](../areas.md)

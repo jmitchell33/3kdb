@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, w, s, w
 - **Getting back:** e, n, e, vortex
-- **Note:** A house full of gremlins. Most attack on sight. The attic is up from the upstairs hallway through a trapdoor (pull trapdoor, u), the hallway does not list it. The stairs go both ways with the word stairs.
 - **Bot mobs:** An evil-looking gremlin, An evil looking Gremlin, An intelligent-looking gremlin, A gremlin drinking out of the toilet, A Punk Gremlin
-- **Bots:** gremlins
+- **Bots:** `gremlins`
+- **Note:** A house full of gremlins. Most attack on sight. The attic is up from the upstairs hallway through a trapdoor (pull trapdoor, u), the hallway does not list it. The stairs go both ways with the word stairs.
 - **More:** Difficulty among Chaos areas: fairly easy. Small area with many mobs for low levels. Items include weapons, healing and a stat booster found after reboot.
 
 [All areas](../areas.md)

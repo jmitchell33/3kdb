@@ -9,10 +9,10 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 3n, 12e, road, 5s, 2w, 3s, w, fissure
 - **Getting back:** e, 3n, 2e, 6n, 12w, 3s, path, w, u, 3w, d, out
+- **Bot mobs:** Megatech Security Enforcer, patrol drone, Corporate Enforcer, Elite Enforcer, motorized scout, bored security guard, Barney Kitias
+- **Bots:** `dcmegatech20-50`, `dcmegatech20-100`, `dcmegatech20-150`, `dcmegatech20-200`, `dcmegatech20-250`, `dcmegatech20-300`, `dcmegatech20-all`
 - **Note:** The same building as D.C. Megatech 1.0, reached by the fissure in its first hallway, with the same elevators (each one joins two floors) and the mail chute on floor 300 that drops you back to the ground floor. The mobs look the same but are far stronger, they are aggressive and up to five of them share a room. Most are 1M to 1.5M class, the toughest are the plain enforcers (about 8M) and their sergeant (19M) on floor 250. Each floor has its own bot (dcmegatech20-50 to dcmegatech20-300) and dcmegatech20-all does the ground floor and all six in one go. The floors from 350 up want the passkeys of the Megatech quest. The panel that takes yours is in a different room for each player, megapanel walks the floor and finds it. They are only for someone still on that quest: once it is done Fred's closet stays shut and all five things in Bob's trailer open the death trap. The main elevator (floors 1 to 475) at the end of the other elevator corridor answers that it is shut down until 9AM tomorrow.
 - **Mobs:** Megatech Security Enforcer, Megatech Security Enforcer Sergeant, Megatech Corporate Enforcer Elite, Megatech Elite Corporate Enforcer, motorized scout, patrol drone, A bored security guard, Barney Kitias (postal)
-- **Bots:** dcmegatech20-50, dcmegatech20-100, dcmegatech20-150, dcmegatech20-200, dcmegatech20-250, dcmegatech20-300, dcmegatech20-all
-- **Bot mobs:** Megatech Security Enforcer, Megatech Security Enforcer Sergeant, Megatech Corporate Enforcer Elite, Megatech Elite Corporate Enforcer, motorized scout, patrol drone, A bored security guard, Barney Kitias (postal)
 
 [All areas](../areas.md)
 

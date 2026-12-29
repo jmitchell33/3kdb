@@ -24,5 +24,8 @@ Items from [HTC Northern Expansion Terminal](../areas/htcnorthernexpansiontermin
 ### Mugger's Club
 
 - **Damage:** blunt 15
+- **WC in game:** 15 (blunt)
+- **Weight:** heavy
+- **Examine:** This club is big and solid and will render just about any fool nice and unconscious in a hurry! This weapon is in perfect condition. This weapon's classifications: 15 (blunt) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt damage. It looks heavy.
 
 [All items](../items.md)

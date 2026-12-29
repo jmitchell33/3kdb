@@ -8,6 +8,8 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 13e, enter
 - **Getting back:** leave, 13w, 15s, path, w, u, 3w, d, out
+- **Bot mobs:** , A Cute Secretary, , A Rugged Teamster, A Mutant Android, A Frantic Researcher, A large floating pyramid, A large floating sphere, A large floating cylinder, A Skinny Janitor, A Security Guard, A Stern Security Guard, Rove and Secure MK 3, A Very Large Blue Jay, A Very Large Cardinal, A Striped Snake, A Large Bright Red Frog, A Large Bright Blue Frog
+- **Bots:** `kiltonresearch`
 - **More:** Two ways in: enter is 1.0, break window is 2.0. Key cards open the labs upstairs: the magenta one is in the open crate (search crate), the cyan one in the crushed box (search box), and the Frantic Researcher carries the yellow one. The papers in his office (search papers) hold the access code for the mainframe (type the code). On the top floor each machine has a dial and a card reader. The Elite Cyber Strike armour from there is said to put itself on and never come off, so be careful. The Android upstairs poisons you.
 
 [All areas](../areas.md)

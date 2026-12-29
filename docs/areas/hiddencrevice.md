@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 6w, 7n, enter
 - **Getting back:** leave, 4n, 3w, portal
-- **Note:** Leave from the way in goes back to the forest. Small agile bats fly through the crevice and caverns. Push notch (west) in the far cavern opens Philatarius' dark room, he attacks when your light hits him. Climb gets back up from the caverns to the crevice.
 - **Bot mobs:** A small, agile bat, Philatarius
-- **Bots:** hiddencrevice
+- **Bots:** `hiddencrevice`
+- **Note:** Leave from the way in goes back to the forest. Small agile bats fly through the crevice and caverns. Push notch (west) in the far cavern opens Philatarius' dark room, he attacks when your light hits him. Climb gets back up from the caverns to the crevice.
 - **More:** Small cave behind a cave-in.
 
 [All areas](../areas.md)

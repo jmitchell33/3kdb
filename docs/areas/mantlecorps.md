@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 15n, 19e, 3n, e, bridge, e, 2n, 6e, ne apply for job. Return to Pinnacle (Chaos): exit exit, 2s, 3w, enter
 - **Getting back:** exit
-- **Note:** Welcome to Mantle Corps 003, New York's finest private prison facility. As a new hire you will be expected to patrol the exercise yard containing our minimum security prisoners. There is a serious gang problem, and money is always a little tight. To start: apply for job at the kiosk in the parking lot, then attend new hire briefing in Human Resources (east of the foyer), which opens the Prison Yard. Staff doors north of the yard and the inprocessing pods and wing door need more security clearance (Super Max is behind them).
-- **Mobs:** Aryan Knucklehood gang member, 3-6 Mafia gang member, Los Vatos gang member, Golden Dragons gang member, Prison Guard, Redd, Andy DuFramed, Sgt. Connor
-- **Bot mobs:** gang member (all four gangs). The prison guards, Redd, Andy and Sgt. Connor are left alone
-- **Bots:** mantlecorps (applies for the job and attends the briefing first for a new hire)
+- **Bot mobs:** gang member
+- **Bots:** `mantlecorps`
+- **Note:** Welcome to Mantle Corps 003, New York's finest private prison facility. As a new hire you will be expected to patrol the exercise yard containing our minimum security prisoners. There is a serious gang problem, and money is always a little tight. To start: apply for job at the kiosk in the parking lot, then attend new hire briefing in Human Resources (east of the foyer), which opens the Prison Yard. Four gangs in the yard: Aryan Knucklehood, 3-6 Mafia, Los Vatos, Golden Dragons. Staff doors north of the yard and the inprocessing pods and wing door need more security clearance (Super Max is behind them).
 - **More:** Super Max prison in the north of New York City. The job is to help the prison authorities keep order. The prison yard holds rival gang members. Illicit contraband found here brings some cash.
+- **Mobs:** Aryan Knucklehood gang member, 3-6 Mafia gang member, Los Vatos gang member, Golden Dragons gang member, Prison Guard, Redd, Andy DuFramed, Sgt. Connor
 
 [All areas](../areas.md)
 

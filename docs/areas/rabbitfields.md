@@ -4,14 +4,14 @@
 
 - **Creator:** Rastafan
 - **Align:** Good - 1 (shamus) Evil - 4 (big vicious rabbit, ganderei cae, the evil alchemist, king of all rabbits, sun flower guardian)
-- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #97 Kill Bahamut (Shamus, in the shack: go rabbitfields, then 4w, s, w) Gear - Rabbit's Foot, 5 to every resistance (found lying in the field and the throne room), Long Green Vine (Sun Flower Guardian, at the center of the field) Items - Dark Black Potion with Yellow Floaties, more strength (Ganderei Cae: go cae2), Badger Fur (Vicious Badger)
 - **Rooms:** 101
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 11e, 3s
 - **Getting back:** 3n, 11w, enter, 15w, portal
+- **Bot mobs:** Vicious Rabbit, Vicious Badger, Sun Flower Guardian, King of All Rabbits, Ganderei Cae, the Evil Alchemist
+- **Bots:** `rabbitfields`, `cae`
 - **Note:** An open field with a rabbit hole in it (go cae, then d), with the King (go cae1) and the Alchemist's Lab under his throne (go cae2). Vicious Badgers and Vicious Rabbits roam the field and attack. Shamus in the shack can't be hurt until the Kill Bahamut quest is ready. The bot rabbitfields walks the whole field and the hole, cae only the hole. The deep holes and the Dark Cell under room 10240 open only when you dig with the Maul of the Titans. The far southwest corner leads down to Shansabyk's Castle.
-- **Bot mobs:** Vicious Rabbit, King of All Rabbits, Ganderei Cae, the Evil Alchemist, Vicious Badger, Sun Flower Guardian
-- **Bots:** `cae`, `rabbitfields`
 - **More:** Field full of hunting rabbits and badgers. It gets dangerous fast as the rabbits assist each other.
 
 [All areas](../areas.md)

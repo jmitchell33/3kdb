@@ -4,15 +4,16 @@
 
 - **Creator:** Stelari
 - **Align:** Evil - 8 (envy, gluttony, greed, lust, pride, sloth, ...)
-- **Bots:** `sincity`
+- **Rewards:** Items - Ultimate Sin (enchanted) or Original Sin (enchanted) (worship sins in the church)
 - **Rooms:** 17
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter - Locate the roaming 'A Chocolate Cake' - indulge cake
-- **Way in roams:** `go sincity` finds the way in and takes it, `chaosfind sincity` only walks you to it (A Chocolate Cake).
 - **Getting back:** redeem myself - you'll end up inside Chaos at whatever location 'A Chocolate Cake' was currently in at the time you redeemed yourself.
-- **Rewards:** Items - Ultimate Sin (enchanted) or Original Sin (enchanted) (worship sins in the church)
+- **Bot mobs:** Sloth, Greed, Wrath, Gluttony, Pride, Lust, Envy, A woman, A man
+- **Bots:** `sincity`
 - **Note:** Type a sin's name in its room and its beast appears, evil and easy to kill, with the sin's essence in its corpse: greed in the bank vault (set 666 in the bank opens it), wrath on the battlefield, gluttony in the patisserie, pride at the back of the mirror store, envy inside the house (rattle knocker), lust at the bar of the club, sloth in the kitchen. Carry all 7 essences (corpsetrig puts them in a bag, bagget essence gets them out), then 'worship sins' in the church takes the essences and gives an enchanted weapon: Ultimate Sin (a sword) or Original Sin (a heavy mace) so far. The altar says it punishes anyone who worships without all 7. The way in is a chocolate cake that roams the Chaos streets. go sincity finds it and indulges in it. Redeem myself is the way out and lands wherever the cake is, it fails now and then and the ride tries again.
 - **More:** Difficulty among Chaos areas: fairly easy. An explorer's area with few monsters, sinners that top out at 5k. Look around, listen and speak. Unlocking its mysteries, by giving in to the temptations, may earn a small token.
+- **Way in roams:** `go sincity` finds the way in and takes it, `chaosfind sincity` only walks you to it (A Chocolate Cake).
 
 [All areas](../areas.md)
 

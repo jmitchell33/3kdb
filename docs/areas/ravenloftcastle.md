@@ -3,43 +3,47 @@
 **Fantasy**, mob class 151 to 12.8M
 
 - **Creator:** Tensor
-- **Align:** Evil - 4 (dark wraith, malfiest the shadow demon (celestial), red dragon, skeleton knight) Neutral - 3 (death entity (ghostly), golem, skeleton guard)
+- **Align:** Evil - 31 (cracked skeleton, dark wraith, deadly wraith, doom guard, dusty skeleton, evil skeleton, ...) Neutral - 3 (death entity (ghostly), golem, skeleton guard)
 - **Rewards:** Quest - #1 Marbles, #114 Ravenloft. Items - Pledge of Valyn, Whip of Lightning, Valyn's Maul (rare), Prince's Field Platemail (rare)
 - **Rooms:** 177
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** Step 1 - Travel to Ravenloft - portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist ...wait in. Step 2 - Obtain the lantern from the corpse (doesn't always drop it and you need it) - n, nw, n, ne, n, nw, n, ne, n, 2ne, 2e, s, get all from corpse 163k : Sylth (rotted) Step 3 - n, 2w, 2sw, 10w, s, 4sw, 6w, nw, n, enter carriage, say home ...wait
 - **Getting back:** carriage, say return ...wait s, se, 6e, 4ne, n, 10e, s, sw, s, se, s, sw, s, se, s, enter mist ...wait e, n, portal
-- **Note:** Four red dragons can come alive in the entryway when you walk out and block the way west, kill them all. The floor of the corridor to the crypts gives way, jump over it. The Ornate Room above the crypts locks behind you and its statues attack after about 50 seconds. qdata ravenloft has the whole quest, and idata pledge the way to Myrra's nook
+- **Bot mobs:** Skeleton guard, Skeleton knight, Doom guard, Myrra, A dark wraith, A Deadly Wraith, Malfiest the Shadow Demon (celestial), Undead priest, Strahd Zombie, Zombie, Bastellus, An evil wight, A spectre, Spirit, A nightmare, Giant spider, Giant rat, Red dragon, Shadow demon, Death Entity (ghostly)
+- **Bots:** `rcastle`
+- **Note:** Four red dragons can come alive in the entryway when you walk out and block the way west, kill them all. The floor of the corridor to the crypts gives way, jump over it. The web-filled room north of the spiral stairs is a trap: gates shut, gas knocks you out for 15 seconds and you wake up in Room d'Art. The crypt of Strahd needs the Icon of Ravenloft. Malfiest has to die before you get through his trap door. The Ornate Room above the crypts locks behind you and its statues attack after about 50 seconds. qdata ravenloft has the whole quest, and idata pledge the way to Myrra's nook
 - **More:** Castle in Ravenloft. The rumors about it may or may not be true.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 48,128 coins (with 6/6 fleecing) and 26 items, and 700 bonus eternal gxp was seen.
+One bot round gave 48,128 coins (with 6/6 fleecing) and 27 items, and 1,000 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Malfiest the Shadow Demon (celestial) | 3,189,130 | 2,805 | 2,805 | 108 | Bag |
-| A dark wraith | 818,166 | 2,805 | 2,805 | 106 |  |
-| Death Entity (ghostly) | 811,234 | 0 | 0 | 104 | Bag |
+| Malfiest the Shadow Demon (celestial) | 3,150,037 to 3,189,130 | 3,098 | 3,390 | 108 | Bag, a black cube (pulsing) |
+| A dark wraith | 818,166 to 839,404 | 2,805 | 2,805 | 106 |  |
+| Death Entity (ghostly) | 801,703 to 811,234 | 0 | 0 | 104 | Bag |
 | death spirit | 268,248 | 1,117 | 1,117 | 101 | iron key, a black cube (pulsing) |
-| Myrra | 241,867 to 245,624 | 2,219 | 2,318 | 103 | Whip of Lightning (enchanted), a black cube (pulsing) |
+| Myrra | 193,221 to 245,624 | 1,879 | 2,318 | 103 | Whip of Lightning (enchanted), a black cube (pulsing) |
 | a horrifying bastellus | 193,017 to 221,511 | 455 | 910 | 101 | An ancient bottle of vintage wine, a black cube (pulsing) |
-| Skeleton guard | 87,782 | 0 | 0 | 4 |  |
+| red demon | 144,517 | 0 | 0 | 101 |  |
+| Doom guard | 8,693 to 105,434 | 685 | 1,612 | 103 | A longsword, icon, sword hilt |
+| Skeleton guard | 86,004 to 87,782 | 0 | 0 | 4 | Holy Symbol of Ravenkind, coins (52) |
 | Red dragon | 55,938 to 76,145 | 3,318 | 6,828 | 2 |  |
-| Skeleton knight | 55,443 | 2,507 | 2,507 | 1 | a chip of the purest silver |
-| A Deadly Wraith | 45,224 to 46,636 | 0 | 0 | 1 | A heavy black cloak |
+| Skeleton knight | 55,443 to 56,719 | 2,703 | 2,899 | 1 | a chip of the purest silver, A longsword |
+| A Deadly Wraith | 45,224 to 47,383 | 0 | 0 | 1 | A heavy black cloak, coins (33), coins (73) |
 | Count Strahd Von Zarovich. | 25,292 | 871 | 871 | 1 | velvet gloves, silk cape, red amulet |
-| Zombie | 18,506 to 20,233 | 1,372 | 2,743 | 0 | black warhammer (enchanted) |
-| Doom guard | 18,576 | 0 | 0 | 1 | icon |
+| werewolf | 20,711 | 0 | 0 | 1 |  |
+| Zombie | 52 to 20,233 | 798 | 2,743 | 1 | black warhammer (enchanted) |
 | Undead priest | 8,244 to 8,651 | 1,298 | 1,852 | 0 | black warhammer (enchanted) |
 | iron golem | 8,436 to 8,491 | 0 | 0 | 0 | gold rock |
-| An evil wight | 2,176 | 0 | 0 | 0 | rotten human skin |
-| a spectre | 1,793 | 732 | 732 | 0 |  |
-| a nightmare | 268 | 0 | 0 | 0 | an ancient iron key |
-| giant spider | 220 | 0 | 0 | 0 | a spider fang |
-| giant rat | 152 | 55 | 55 | 0 |  |
+| An evil wight | 1,975 to 2,176 | 0 | 0 | 0 | rotten human skin |
+| a spectre | 1,793 to 1,836 | 706 | 732 | 0 |  |
+| a nightmare | 268 to 533 | 0 | 0 | 0 | an ancient iron key |
+| giant spider | 220 to 228 | 0 | 0 | 0 | a spider fang |
+| giant rat | 151 to 152 | 72 | 107 | 0 |  |
 
 ## Mob info
 

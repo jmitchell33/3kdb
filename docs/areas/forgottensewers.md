@@ -3,17 +3,17 @@
 **Science**, mob class 24k to 2.5M
 
 - **Creator:** Muzicchik
+- **Align:** Evil - radioactive blobs, Neutral - the scared survivors, crazy scientist and crazies
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 87
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 6n, e, 13n, d
 - **Getting back:** climb ladder, w, 19s, path, w, u, 3w, d, out
+- **Bot mobs:** A Giant Radioactive Blob, An Enormous Radioactive Blob, A Mammoth Radioactive Blob, A Radioactive Baby Blob, A Radioactive Blob, Queen of the Blobs, A scared survivor, A crazy scientist, A Crazy, A mad man, A mean punk
+- **Bots:** `forgottensewers`
 - **Note:** The back half, a maze of forgotten sewers, is past debris east of the tunnels: dig debris needs a shovel (an old one lies on the ground in the southwestern corner of the tunnels), then squeeze through, and squeeze through again to come back. In the dead end south of the entrance, search wall opens the hidden room of a survivor. The Queen of the Blobs roams. Enormous blobs in the maze bar the way until they are dead. The forgottensewers bot starts and ends at the entrance and picks that shovel up on its way.
-- **Mobs:** A Giant Radioactive Blob, A Radioactive Blob, Queen of the Blobs, A scared survivor, A crazy scientist, A Crazy, A mad man, A mean punk
-- **Bots:** forgottensewers
-- **Align:** Evil - radioactive blobs, Neutral - the scared survivors, crazy scientist and crazies
 - **More:** Once called Old Sewers. Small area in the Rolling Hills of the North, just outside Detroit proper. War survivors live in the top part. A dug out underground part holds the radioactive blobs, harder the further you get.
-- **Bot mobs:** A Giant Radioactive Blob, A Radioactive Blob, Queen of the Blobs, A scared survivor, A crazy scientist, A Crazy, A mad man, A mean punk
+- **Mobs:** A Giant Radioactive Blob, A Radioactive Blob, Queen of the Blobs, A scared survivor, A crazy scientist, A Crazy, A mad man, A mean punk
 
 [All areas](../areas.md)
 

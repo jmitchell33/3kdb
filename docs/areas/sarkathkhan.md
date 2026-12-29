@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12w, leave, 4w, 11n, path
 - **Getting back:** path, 5w, portal
+- **Bot mobs:** A Filthy Warrior, Ugly Snottling, Hugur Huggtand, A Cute Chipmunk, A Cute Squirrel
+- **Bots:** `sarkathkhan`
 - **Note:** The plains stay closed until you sleep at Egon's Inn: enter, order room, go to that room (room 3 is u, 2e, unlock door, open door, s), close door, sleep. Sleeping needs Zarkof's Map (quest: order beer, sit, give beer to zarkof), without it you stay in the room. The map is lost when you log out, the bot gets a new one by itself. You wake up outside with a horse. Filthy Warriors stand on the bridge, Ugly Snottlings attack in the tunnel and the crypt with Hugur Huggtand. Opening the coffin lets out the Ghost of Sarkath Khan for the quest, the bot leaves him. The shovels and pick on the crypt floor are for the quest dig.
-- **Bot mobs:** A Filthy Warrior, Ugly Snottling, Hugur Huggtand, A Cute Chipmunk, A Cute Squirrel, The Ghost of Sarkath Khan (left alone)
-- **Bots:** sarkathkhan
 - **More:** Starts at Egon's inn northwest of Wayhaven, where travelers tell rumors of the hidden tomb of the ancient King Sarkath Khan. For level 25 and up. Also seen there: travelers.
 
 [All areas](../areas.md)

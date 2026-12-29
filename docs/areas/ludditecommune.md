@@ -4,11 +4,13 @@
 
 - **Creator:** Telcontar
 - **Align:** Neutral - 7 (clean farmer, dirty farmer, grocer, lazy weaver, sturdy blacksmith, trained medic, ...)
+- **Rooms:** 15
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 11n, 12w, path
 - **Getting back:** path, 12e, 11s, u, 4s, d, out
+- **Bot mobs:** A well armed guard, A trained medic, A sturdy blacksmith, A lazy weaver, A grocer, A clean farmer, A dirty farmer
+- **Bots:** `ludditecommune`
 - **Note:** The rake in the cotton fields (grasp rake) takes you to the farm. The big brick building in the south of town only opens from the inside. Searching the blacksmith's forge burns your arm, and the cabinets in the medical center hold medical tape
-- **Rooms:** 15
 - **More:** Talk to the people to learn how the commune really works. Guards assist, and most people run to the doctor for treatment. A few hidden treasures.
 
 [All areas](../areas.md)

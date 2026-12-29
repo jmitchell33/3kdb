@@ -1,6 +1,6 @@
 # Items
 
-The 5,114 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,271 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -9,13 +9,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 
 ## Realms
 
-- [Chaos](#chaos) (165 areas)
-- [Fantasy](#fantasy) (217 areas)
-- [Science](#science) (83 areas)
-- [Pinnacle](#pinnacle) (1 areas)
+- [Chaos](#chaos) (180 areas)
+- [Fantasy](#fantasy) (224 areas)
+- [Science](#science) (88 areas)
+- [Pinnacle](#pinnacle) (2 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (282 items)
-- [Area not known](items/noarea.md) (844 items)
+- [Area not known](items/noarea.md) (852 items)
 
 ## Chaos
 
@@ -31,13 +31,15 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Antietam Battlefield](items/antietambattlefield.md) | 7 |
 | [Aquarium](items/aquarium.md) | 2 |
 | [Archon](items/archon.md) | 7 |
-| [Ashridge Acres](items/ashridgeacres.md) | 1 |
+| [Ashridge Acres](items/ashridgeacres.md) | 4 |
+| [Barney's Studio](items/barneysstudio.md) | 4 |
 | [BBN Planet](items/bbnplanet.md) | 3 |
 | [Beavis and Butthead](items/beavisandbutthead.md) | 4 |
-| [Bennebroek Manor](items/bennebroekmanor.md) | 1 |
+| [Bennebroek Manor](items/bennebroekmanor.md) | 4 |
 | [Billy Bob's Big Top Circus](items/billybobsbigtopcircus.md) | 13 |
 | [Body Mansion](items/bodymansion.md) | 28 |
 | [Bowling City](items/bowlingcity.md) | 6 |
+| [Browning Estate](items/browningestate.md) | 1 |
 | [Burdog Gorge](items/burdoggorge.md) | 4 |
 | [Cafe Leo](items/cafeleo.md) | 4 |
 | [Calvin and Hobbes](items/calvinandhobbes.md) | 5 |
@@ -46,6 +48,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Carina's Observatory](items/carinasobservatory.md) | 16 |
 | [Chaos Candy Store](items/chaoscandystore.md) | 9 |
 | [Chaos Cinemaplex](items/chaoscinemaplex.md) | 43 |
+| [Chaos Laundry](items/chaoslaundry.md) | 1 |
 | [Chaos Mall](items/chaosmall.md) | 27 |
 | [Chaos Museum](items/chaosmuseum.md) | 2 |
 | [Chaotic Sewers](items/chaoticsewers.md) | 215 |
@@ -58,6 +61,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Crydee](items/crydee.md) | 13 |
 | [Da Freezer!](items/dafreezer.md) | 8 |
 | [Darkmoore](items/darkmoore.md) | 52 |
+| [Darkmoore Mansion](items/darkmooremansion.md) | 2 |
 | [Dayln's Mind](items/daylnsmind.md) | 3 |
 | [Dead or Alive 3](items/deadoralive3.md) | 8 |
 | [Death Taco](items/deathtaco.md) | 22 |
@@ -77,13 +81,16 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Forest of Charms](items/forestofcharms.md) | 1 |
 | [Forest of Wolves](items/forestofwolves.md) | 3 |
 | [Fraggle Rock](items/fragglerock.md) | 3 |
+| [Freaky Fruit Orchard](items/freakyfruitorchard.md) | 1 |
 | [Frosty Igloo](items/frostyigloo.md) | 3 |
 | [Funky bathroom](items/funkybathroom.md) | 1 |
 | [Funkytown](items/funkytown.md) | 9 |
 | [Gamer's House](items/gamershouse.md) | 1 |
 | [Good Humor Truck](items/goodhumortruck.md) | 1 |
+| [Greenhouse](items/greenhouse.md) | 1 |
 | [Gremlins](items/gremlins.md) | 4 |
 | [Grocery Store](items/grocerystore.md) | 21 |
+| [Gug City](items/gugcity.md) | 4 |
 | [Halo](items/halo.md) | 6 |
 | [Happy Ed's Chinchilla Farm](items/happyedschinchillafarm.md) | 1 |
 | [Haunted House](items/hauntedhouse.md) | 2 |
@@ -100,6 +107,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Jack's House](items/jackshouse.md) | 3 |
 | [Jag's Bar](items/jagsbar.md) | 14 |
 | [Kandy Mountain](items/kandymountain.md) | 1 |
+| [Kareless Kanga's](items/karelesskangas.md) | 2 |
 | [Kyoto](items/kyoto.md) | 2 |
 | [Ladder](items/ladder.md) | 12 |
 | [Land of the Dinosaurs](items/landofthedinosaurs.md) | 5 |
@@ -110,21 +118,23 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Lostar's Bedroom](items/lostarsbedroom.md) | 6 |
 | [Magic The Gathering](items/magicthegathering.md) | 21 |
 | [Mahjongg](items/mahjongg.md) | 1 |
-| [Mcdonald's](items/mcdonalds.md) | 1 |
+| [Mcdonald's](items/mcdonalds.md) | 7 |
 | [Mentos](items/mentos.md) | 3 |
-| [Midgard and Valhalla](items/midgardandvalhalla.md) | 9 |
+| [Midgard and Valhalla](items/midgardandvalhalla.md) | 20 |
 | [Monkeytown!](items/monkeytown.md) | 2 |
 | [Mortal Kombat](items/mortalkombat.md) | 22 |
 | [Mouse House](items/mousehouse.md) | 5 |
 | [Mouse Trails Cottage](items/mousetrailscottage.md) | 5 |
 | [MP3 CD](items/mp3cd.md) | 8 |
+| [Murky Swamps](items/murkyswamps.md) | 5 |
 | [Mystic Forest](items/mysticforest.md) | 31 |
 | [Myth Area](items/mytharea.md) | 36 |
-| [New Legoland](items/newlegoland.md) | 1 |
+| [New Legoland](items/newlegoland.md) | 15 |
 | [Night of Colour](items/nightofcolour.md) | 18 |
 | [Night of Colour 2.0](items/nightofcolour20.md) | 9 |
 | [Northern CowVille](items/northerncowville.md) | 6 |
 | [Old London](items/oldlondon.md) | 2 |
+| [Old MacDonald's Farm](items/oldmacdonaldsfarm.md) | 1 |
 | [Old Woman in the Shoe](items/oldwomanintheshoe.md) | 6 |
 | [Pandaemonium](items/pandaemonium.md) | 22 |
 | [Pandaemonium 2.0](items/pandaemonium20.md) | 13 |
@@ -133,12 +143,14 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Pg's](items/pgs.md) | 1 |
 | [Phantom of the Opera](items/phantomoftheopera.md) | 6 |
 | [Physics Lab](items/physicslab.md) | 1 |
+| [Prehistoric Earth](items/prehistoricearth.md) | 2 |
 | [Pulp Fiction](items/pulpfiction.md) | 46 |
 | [Puppy Mill](items/puppymill.md) | 12 |
 | [Queen of Hearts' Garden](items/queenofheartsgarden.md) | 1 |
 | [Queen of Hearts' Garden 2.0](items/queenofheartsgarden20.md) | 2 |
 | [R'lyeh](items/rlyeh.md) | 13 |
 | [Radioactive Sewer](items/radioactivesewer.md) | 7 |
+| [Rampage of the Piggies](items/rampageofthepiggies.md) | 3 |
 | [Red Barchetta](items/redbarchetta.md) | 5 |
 | [ROTC](items/rotc.md) | 1 |
 | [Seinfeld Studio Set](items/seinfeldstudioset.md) | 15 |
@@ -179,10 +191,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Tree of Life 2.0](items/treeoflife20.md) | 10 |
 | [Twelve Princesses](items/twelveprincesses.md) | 2 |
 | [Ultimate Tournament](items/ultimatetournament.md) | 4 |
-| [Veggie Garden](items/veggiegarden.md) | 1 |
+| [Unknown](items/unknown.md) | 6 |
+| [Veggie Garden](items/veggiegarden.md) | 5 |
 | [Vidaria](items/vidaria.md) | 10 |
 | [Walled Lake Central High School](items/walledlakecentralhighschool.md) | 17 |
-| [Winnie the Pooh](items/winniethepooh.md) | 4 |
+| [Wandering Refrigerator](items/wanderingrefrigerator.md) | 5 |
+| [Warner Bros Inuit Village](items/warnerbrosinuitvillage.md) | 6 |
+| [Winnie the Pooh](items/winniethepooh.md) | 7 |
 | [Witch's Hat](items/witchshat.md) | 3 |
 | [WWF Ring](items/wwfring.md) | 2 |
 | [Xanth Swamp](items/xanthswamp.md) | 3 |
@@ -234,6 +249,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Cove of the Three](items/coveofthethree.md) | 7 |
 | [Crevice in the Hills](items/creviceinthehills.md) | 1 |
 | [Crystal Tunnel](items/crystaltunnel.md) | 5 |
+| [Dark Cavern](items/darkcavern.md) | 1 |
 | [Darklynd Park](items/darklyndpark.md) | 3 |
 | [Deep Mountain](items/deepmountain.md) | 34 |
 | [Demon Summoners](items/demonsummoners.md) | 1 |
@@ -261,7 +277,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Ethereal Tower](items/etherealtower.md) | 4 |
 | [Everlynd Park Maze](items/everlyndparkmaze.md) | 10 |
 | [Excavation Site](items/excavationsite.md) | 7 |
-| [Fachan Village](items/fachanvillage.md) | 1 |
+| [Fachan Village](items/fachanvillage.md) | 2 |
 | [Faerie Glade](items/faerieglade.md) | 1 |
 | [Fire Giant Lair](items/firegiantlair.md) | 7 |
 | [Forest of Types](items/forestoftypes.md) | 8 |
@@ -300,8 +316,8 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Jaffa's Lair](items/jaffaslair.md) | 4 |
 | [Javelin's Tower](items/javelinstower.md) | 4 |
 | [Karak's Hut](items/karakshut.md) | 4 |
-| [Katin](items/katin.md) | 1 |
-| [Kazhir's Hut](items/kazhirshut.md) | 1 |
+| [Katin](items/katin.md) | 8 |
+| [Kazhir's Hut](items/kazhirshut.md) | 2 |
 | [Kellen Mausoleum](items/kellenmausoleum.md) | 7 |
 | [Kelon](items/kelon.md) | 2 |
 | [Kingdom of Zanros](items/kingdomofzanros.md) | 2 |
@@ -321,7 +337,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Mine](items/mine.md) | 3 |
 | [Momentory Keep](items/momentorykeep.md) | 6 |
 | [Monte's Well](items/monteswell.md) | 1 |
-| [Mordenheim's Manor](items/mordenheimsmanor.md) | 1 |
+| [Mordenheim's Manor](items/mordenheimsmanor.md) | 10 |
 | [Mount Knivur](items/mountknivur.md) | 17 |
 | [Mount Knivur Expansion](items/mountknivurexpansion.md) | 5 |
 | [Mount Perplexus](items/mountperplexus.md) | 15 |
@@ -338,18 +354,19 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Orc Tunnel](items/orctunnel.md) | 2 |
 | [Orc Village](items/orcvillage.md) | 12 |
 | [Order of the Lost Knights](items/orderofthelostknights.md) | 1 |
-| [Owlbears](items/owlbears.md) | 4 |
+| [Owlbears](items/owlbears.md) | 6 |
 | [Pirate Ship](items/pirateship.md) | 16 |
 | [Portal of Life](items/portaloflife.md) | 12 |
 | [Portal of Life v2.0](items/portaloflifev20.md) | 21 |
 | [Portal of Life v3.0](items/portaloflifev30.md) | 10 |
 | [Rabbit Fields](items/rabbitfields.md) | 4 |
 | [Ravenloft](items/ravenloft.md) | 25 |
-| [Ravenloft Castle](items/ravenloftcastle.md) | 18 |
+| [Ravenloft Castle](items/ravenloftcastle.md) | 20 |
 | [Realm of the Verbeeg](items/realmoftheverbeeg.md) | 4 |
 | [Rich Mansion](items/richmansion.md) | 2 |
 | [Rilian's Alchemy Academy](items/riliansalchemyacademy.md) | 10 |
 | [Roc Nest](items/rocnest.md) | 1 |
+| [Rocky Hill](items/rockyhill.md) | 2 |
 | [Ruined Dovaron School of Dark Magic](items/ruineddovaronschoolofdarkmagic.md) | 1 |
 | [Ruins of an Old City](items/ruinsofanoldcity.md) | 11 |
 | [Sand Pit](items/sandpit.md) | 1 |
@@ -364,10 +381,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Shadow Tree](items/shadowtree.md) | 3 |
 | [Shansabyk's Castle](items/shansabykscastle.md) | 4 |
 | [Sin'Jun's Cave](items/sinjunscave.md) | 6 |
+| [Snake Pit](items/snakepit.md) | 1 |
 | [Snowbeast](items/snowbeast.md) | 5 |
 | [Snowbeast Lair](items/snowbeastlair.md) | 3 |
-| [Stormrock Castle: Dark Forest](items/stormrockcastledarkforest.md) | 1 |
+| [Stormrock Castle: Dark Forest](items/stormrockcastledarkforest.md) | 3 |
 | [Symbearn Crypt](items/symbearncrypt.md) | 11 |
+| [Talbo's Forest Home](items/talbosforesthome.md) | 2 |
 | [Taslen](items/taslen.md) | 2 |
 | [Teek's Island](items/teeksisland.md) | 1 |
 | [Temple of Alythra](items/templeofalythra.md) | 4 |
@@ -384,7 +403,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [The Graveyard](items/graveyard.md) | 2 |
 | [The Great Swamp](items/greatswamp.md) | 1 |
 | [The Lost Village of Willothorn](items/lostvillageofwillothorn.md) | 5 |
-| [The Mews](items/mews.md) | 1 |
+| [The Mews](items/mews.md) | 3 |
 | [The Overlands](items/overlands.md) | 4 |
 | [The Plane of Fire](items/planeoffire.md) | 7 |
 | [The Village of Erah](items/villageoferah.md) | 3 |
@@ -398,10 +417,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Tower of Pak-Tor](items/towerofpaktor.md) | 1 |
 | [Tower of the Moon](items/towerofthemoon.md) | 5 |
 | [Tower of Vindaes](items/towerofvindaes.md) | 5 |
+| [Treant Forest](items/treantforest.md) | 3 |
 | [Troll Alliance](items/trollalliance.md) | 1 |
-| [Troll Bridge](items/trollbridge.md) | 1 |
-| [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](items/unknownicecavelonelykeepobsidiantower.md) | 5 |
-| [Vago's Stronghold](items/vagosstronghold.md) | 2 |
+| [Troll Bridge](items/trollbridge.md) | 5 |
+| [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](items/unknownicecavelonelykeepobsidiantower.md) | 6 |
+| [Uslopta's Tower](items/usloptastower.md) | 2 |
+| [Vago's Stronghold](items/vagosstronghold.md) | 5 |
+| [Valley of Forests and Glaciers](items/valleyofforestsandglaciers.md) | 4 |
 | [Wayhaven](items/wayhaven.md) | 16 |
 | [Witch Coven](items/witchcoven.md) | 3 |
 | [Woodsman's Hut](items/woodsmanshut.md) | 6 |
@@ -427,6 +449,8 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Bomb Shelter](items/bombshelter.md) | 1 |
 | [Bombfreaks' Abbey](items/bombfreaksabbey.md) | 4 |
 | [Borg Cube](items/borgcube.md) | 1 |
+| [Bots 'R' Us](items/botsrus.md) | 1 |
+| [Buried Trailer](items/buriedtrailer.md) | 2 |
 | [Camazots](items/camazots.md) | 7 |
 | [Carnegie Hall](items/carnegiehall.md) | 2 |
 | [Carnegie Hall 2.0](items/carnegiehall20.md) | 16 |
@@ -451,9 +475,11 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [GenCorps](items/gencorps.md) | 12 |
 | [Genlab](items/genlab.md) | 4 |
 | [Global Merc, Detroit](items/globalmercdetroit.md) | 4 |
-| [Hamilton Plant](items/hamiltonplant.md) | 2 |
+| [Hamilton Plant](items/hamiltonplant.md) | 5 |
 | [HTC Northern Expansion Terminal](items/htcnorthernexpansionterminal.md) | 4 |
 | [ICARE](items/icare.md) | 1 |
+| [Incinerator](items/incinerator.md) | 4 |
+| [Jeremy's Swamp](items/jeremysswamp.md) | 2 |
 | [Kilton Research Inc.](items/kiltonreserachinc.md) | 3 |
 | [Kilton Research Inc. 2.0](items/kiltonresearchinc20.md) | 4 |
 | [Last Chance Truck Stop](items/lastchancetruckstop.md) | 7 |
@@ -482,7 +508,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Section Z](items/sectionz.md) | 22 |
 | [Silicon Wraiths HQ](items/siliconwraithshq.md) | 14 |
 | [SolChem](items/solchem.md) | 5 |
-| [Space Simulator](items/spacesimulator.md) | 8 |
+| [Space Simulator](items/spacesimulator.md) | 10 |
 | [Starcraft:Broodwar](items/starcraftbroodwar.md) | 8 |
 | [Swede Research Center](items/swederesearchcenter.md) | 7 |
 | [Temple of Syrinx](items/templeofsyrinx.md) | 1 |
@@ -490,6 +516,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [The Lost Submarine](items/lostsubmarine.md) | 1 |
 | [Toxic Waste Dump](items/toxicwastedump.md) | 1 |
 | [UED Installation](items/uedinstallation.md) | 6 |
+| [USS Enterprise (TNG)](items/ussenterprisetng.md) | 10 |
 | [Valley of the Tribes](items/valleyofthetribes.md) | 7 |
 | [Voodoo Scavengers](items/voodooscavengers.md) | 13 |
 | [Warhammer 40,000](items/warhammer40000.md) | 31 |
@@ -502,6 +529,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | Area | Items |
 |---|---|
 | [Pinnacle Casino](items/pinnaclecasino.md) | 1 |
+| [Pinnacle Sewers](items/pinnaclesewers.md) | 4 |
 
 ## Newbieland
 

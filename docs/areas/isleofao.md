@@ -4,15 +4,15 @@
 
 - **Creator:** Rumor
 - **Align:** Evil - 11 (aasgeier, faelst, gesundheit, krug, mollig, phester, ...)
-- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #103 Crystals of Ao Medal - Champion of Ao
 - **Rooms:** 30
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay ao
 - **Getting back:** board ferry, w, 8n, 7e, portal
-- **Note:** THIEF: Sqeek, in the hut in the jungle south of the path (a room in from the docks), strips your keeps and steals from your inventory about a second after you walk in. A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence. Stay out of his room, the bot and the speedruns do. He respawns in about 10 seconds and his corpse gives most of it back. Ubel, Zaubernuss and Widerlich each bar a way until they are dead. A hidden pit (search grass) holds Luerk, and the rock ledge with Aasgeier needs flying.
 - **Bot mobs:** Mollig, Faelst, Zaubernuss, Spuue, Maelicious, Gibbergeist, Phester, Luerk, Aasgeier, Widerlich, Ubel, Gesundheit, Krug
 - **Bots:** `isleofao`
-- **More:** Jungle island for mid to high levels with a storyline. Mobs carry various gear.
+- **Note:** THIEF: Sqeek, in the hut in the jungle south of the path (a room in from the docks), strips your keeps and steals from your inventory about a second after you walk in. A library entry can be found about this area. The Mage Wars left a great many changes in their wake. Cities fell, leaders died, armies were slaughtered or simply drifted apart in the midst of the confusion and massive upheaval the magical forces unleashed in the battles' violence. Stay out of his room, the bot and the speedruns do. He respawns in about 10 seconds and his corpse gives most of it back. Ubel, Zaubernuss and Widerlich each bar a way until they are dead. A hidden pit (search grass) holds Luerk, and the rock ledge with Aasgeier needs flying.
+- **More:** Jungle island for mid to high levels with a storyline. Mobs carry various gear. Wayhaven library: Goblins who fled the Mage Wars settled here. The ferry service sails to it.
 - **Wayhaven library:** Goblins who fled the Mage Wars settled here. The ferry service sails to it.
 
 [All areas](../areas.md)

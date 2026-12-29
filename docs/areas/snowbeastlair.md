@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 7e, 12n, enter
 - **Getting back:** leave, 4w, n, portal
-- **Note:** This is a very small area, being only 3 rooms, but it has a really neat weapon that can deal out 4 different damage types. With the blade in hand, 'push ruby' for fire damage. 'push sapphire' for electricity damage. 'push diamond' for ice damage. 'push emerald' for poison damage. enter the cave in the ice wall (Icelands), leave to get out. The pit is enter pit, then up. The blade was not found on one visit.
-- **Mobs:** Snowbeast
-- **Bots:** snowbeastlair
-- **More:** Not the same as the other snowbeast lair nearby, made by Shadowlotus. This one is easier to find but has more tricks. When you try to flee you can slip back down into the lair. The loot is hidden.
 - **Bot mobs:** Snowbeast
+- **Bots:** `snowbeastlair`
+- **Note:** This is a very small area, being only 3 rooms, but it has a really neat weapon that can deal out 4 different damage types. With the blade in hand, 'push ruby' for fire damage. 'push sapphire' for electricity damage. 'push diamond' for ice damage. 'push emerald' for poison damage. enter the cave in the ice wall (Icelands), leave to get out. The pit is enter pit, then up. The blade was not found on one visit.
+- **More:** Not the same as the other snowbeast lair nearby, made by Shadowlotus. This one is easier to find but has more tricks. When you try to flee you can slip back down into the lair. The loot is hidden.
+- **Mobs:** Snowbeast
 
 [All areas](../areas.md)
 

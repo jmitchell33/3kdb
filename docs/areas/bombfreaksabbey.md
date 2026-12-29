@@ -5,16 +5,16 @@
 - **Creator:** Syd
 - **Align:** Neutral - 7 (anti-technologist child, anti-technologist elite guard, anti-technologist father, anti-technologist guard, anti-technologist mother, police chief bailey, ...)
 - **Rewards:** Quest - #1 Marbles Quest - #69 Scavenger Hunt Coins - 15,568
-- **Rooms:** 35
 - **Reputation:** Neutral - 1 (god)
 - **Timer:** 2 hours
 - **Scaling:** No
+- **Rooms:** 35
+- **Reset:** 2 hours
 - **Getting there:** enter, u, 4n, d, 8n, 2e, path
 - **Getting back:** path, 2w, 8s, u, 4s, d, out
-- **Note:** This is a non scaling dungeon with a relatively small number of mobs. The button behind the shrine in Robert's room opens the stairs to the cavern of the Radiation God. It gives you a dose of radiation, about 200 damage.
-- **Bot mobs:** A worshipper, An Anti-Technologist Guard, An Anti-Technologist Mother, An Anti-Technologist Child, An Anti-Technologist Father, Anti-Technologist Elite Guard, Police Chief Bailey, Robert, High Priest of the Bomb Worshippers
+- **Bot mobs:** A worshipper, An Anti-Technologist Guard, An Anti-Technologist Mother, An Anti-Technologist Child, An Anti-Technologist Father, Anti-Technologist Elite Guard, Police Chief Bailey, Robert, High Priest of the Bomb Worshippers, The Radiation God, Keith, the Altar Keeper
 - **Bots:** `bombfreaks`
-- **Reset:** 2 hours
+- **Note:** This is a non scaling dungeon with a relatively small number of mobs. The button behind the shrine in Robert's room opens the stairs to the cavern of the Radiation God. It gives you a dose of radiation, about 200 damage.
 - **More:** Dungeon in the Badlands of the South. Under a small abbey are the living quarters of Anti-Tech people. Two or three Anti-Tech Guards hold the entrance, safe to wimpy from. Below, every two rooms going south have east and west exits to rooms with families. About ten rooms in are one or two Elite Guards. Poking around can bring much more than expected. For mid level parties. Dungeon, does not scale.
 
 [All areas](../areas.md)
@@ -49,5 +49,5 @@ Not all of this was checked in game yet. In game: `adata mobinfo bombfreaksabbey
 | Child | 6k |  |  |  |
 | Anti-Tech Elite Guard | 23k |  |  | aggressive, hunts, hits like 60k or more |
 | Police Chief Bailey | 33,835 to 35,374 |  |  | aggressive, hunts, drains your sp |
-| Radiation God |  |  |  | `examine barrels` in the cavern under Robert's room wakes him, and he attacks about 20 seconds later |
+| Radiation God |  |  |  | examine barrels in the cavern under Robert's room wakes him, and he attacks about 20 seconds later |
 | Keith, the Altar Keeper |  |  |  | on the dais at the altar, attacks on sight and can push you out of the room |

@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** From Chaos: enter, 4w, e, s, w, s, 2e, grab joystick, w, s, play dead or alive 3
 - **Getting back:** gameover, n, e, out, 2w, n, e, n, 2w, 3e, vortex
+- **Bot mobs:** Ein, Jan Lee, Dragon clan ninja, Leifang, Brad Wong, Bayman, Leon, Bass, Tina, Hitomi, Omega
+- **Bots:** `deadoralive3`
 - **Note:** A fighting game: pick a stage at character selection, beat its fighters, then each stage has its own way back. Snow: e, s, kill Ein, search snow, open trapdoor. Building: w, jump through window, Jan Lee then Leifang, open grate. Cliff: kill Brad Wong, jump three times. Cage: Bayman then Leon, open door from the southwest corner. Aquarium: Bass then Tina, climb ladder, swim out. Forest: e, Hitomi, cave, search leaves. Final: Omega attacks, end game. The map has a secret area from jump over cave in the forest, but the game says it probably wouldn't work, not solved yet.
-- **Bot mobs:** Ein, Jan Lee, Leifang, Brad Wong, Bayman, Leon, Bass, Tina, Hitomi, Omega
-- **Bots:** deadoralive3
 - **More:** Video game area at the gamers' place. Fight opponents one at a time to reach the last one and the prize. Most are 40k-50k, some near 20k but those attack in groups. Many are not aggressive, but none lets you leave its area until beaten.
 
 [All areas](../areas.md)

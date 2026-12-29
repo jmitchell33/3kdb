@@ -4,14 +4,14 @@
 
 - **Creator:** Tensor
 - **Align:** Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 3 (loderia, primal centipede of density, mistral, primal centipede of steam, salinaal, primal centipede of salt)
-- **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Quest - #69 Scavenger Hunt
 - **Rooms:** 2893
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 9e, 7n, 5e, 2n, e, d
 - **Getting back:** u, w, 2s, 16w, 4s, 3w, portal
-- **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675. The Crystal Gateway (speedrun crystal_gateway) leads to Prysmyia, and prys_exit or go gets you out again.
-- **Bot mobs:** Garnet, Quartz, Sapphire, Jade, Ruby, Spinel, Aquamarine, Amber, Emerald, Amethyst, Kyanite, Diamond, Spider beast, Arachnid soldier, Arachnid warrior, Arachnid beast, Spider creature, Mandible brute, Man-spider, Guardian ant, Warrior ant, Ant guard, Ant warrior, Man-ant, Primal Centipede of, Centipede, Mantid, Spawn of Scythius, Scorpanite, Scythius, Primordial Scorpion, Toxylia, Hellswarm, Hellwasp, Swarm
+- **Bot mobs:** Garnet, Quartz, Sapphire, Jade, Ruby, Spinel, Aquamarine, Amber, Emerald, Amethyst, Kyanite, Diamond, Spider beast, Arachnid soldier, Arachnid warrior, Arachnid beast, Spider creature, Mandible brute, Man-spider, Guardian ant, Warrior ant, Ant guard, Ant warrior, Man-ant, , Primal Centipede of, Centipede, Mantid, Spawn of Scythius, Scorpanite, Scythius, Primordial Scorpion, Toxylia, Hellswarm, Hellwasp, Swarm
 - **Bots:** `crystals1`, `crystals4`, `crystals-all`, `ants`, `pedes`, `big_pedes`, `swarms`
+- **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675. The Crystal Gateway (speedrun crystal_gateway) leads to Prysmyia, and prys_exit or go gets you out again.
 - **More:** Ant Caves: A cave in the northeastern part of Fantasy, do not mistake Tiamat's cave for it. Huge area, no teleport anywhere, many twists, so map it. If you start to fall down a hole, climb quickly to get out. Plenty of decent equipment to use or sell. The first 3 levels suit prepared mid to high levels, bigger monsters live deep down. Also seen there: ants.
 
 [All areas](../areas.md)
@@ -38,7 +38,7 @@ Not all of this was checked in game yet. In game: `adata mobinfo anthole`
 
 | Mob | Class | Align | Carries | Notes |
 |---|---|---|---|---|
-| Ant Creature | 11k - 18k |  | ant splint mail armour, ant scale mail armour, weapon, alchemy reagents | Main inhabitants of the Ant Caves. Types: Man\_ant, Guardian ant, Ant guard, Warrior ant. Several hits a round. They carry some ant splint or scale mail and often a weapon and some reagents for alchemy. |
+| Ant Creature | 11k - 18k |  | ant splint mail armour, ant scale mail armour, weapon, alchemy reagents | Main inhabitants of the Ant Caves. Types: Man_ant, Guardian ant, Ant guard, Warrior ant. Several hits a round. They carry some ant splint or scale mail and often a weapon and some reagents for alchemy. |
 | Arachnus the Arch Daemon | 4 million |  | Mandibles of Arachnus, Valor of Arachnus | Lair is hidden on the 5th level of the Ant Caves and hard to find. Aggressive. Hits everybody in a group hard. Can sometimes heal itself to full during combat. Does not hunt and you can wimpy. |
 | Azuria, Primal Centipede of Ice | 987k - 1.1M |  | one piece of the centipede armour set | All centipedes: aggressive, hunt, cannot be peaced when enraged. Resist corrode, rabies and psibleed, each has its own immunities. Sometimes summon pedelings (8k, no corpse) that heal them, kill those fast. If not killed within a number of rounds the centipede leaves with its loot. Enraged ones reflect damage, so very big attacks can kill the tank. The set has 11 pieces, excellent protection. |
 | Vestral, Primal Centipede of Lightning | 2.2M |  | one piece of the centipede armour set | The biggest centipede, twice the size of the others. Aggressive, hunts, cannot be peaced when enraged. Pedelings (8k) heal it. Leaves combat if not killed in time. Reflects damage when enraged. |

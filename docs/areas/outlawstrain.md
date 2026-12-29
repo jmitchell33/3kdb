@@ -4,10 +4,12 @@
 
 - **Creator:** Talismon and Outlaw
 - **Align:** Neutral - 4 (captain zook, hobo, old train engineer, quip captain of the guard)
-- **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 7
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, n, 5e, d
 - **Getting back:** u, 5w, s, path, w, u, 3w, d, out
+- **Bot mobs:** Hobo the Ape Guard, Hobe the Ape Guard, Quip Captain of the Guard, An Old Train Engineer, Homeless Lisa, Pvt. Misty, Sgt. Brett, Captain Zook
+- **Bots:** `outlawstrain`
 - **Note:** Search in Silo 5 opens the way to the missile room. Its lock breaks with break lock with <weapon>, wielded, but a miss destroys the weapon for good, even a Rod of Lordly Might, so use a cheap one. The missile behind it answers Disabled, so there is nothing to win.
 - **More:** Under the Southeastern Swamps, search the swamp for a down exit. A few mobs of 6k to 61k with platemail and other items. Every room has an ascii drawing. The train only roars by, it did no harm on the way over the tracks.
 

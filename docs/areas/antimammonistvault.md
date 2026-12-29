@@ -9,10 +9,10 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 6n, path
 - **Getting back:** path, 6s, u, 4s, d, out
-- **Note:** The blast doors take a code that changes, and the door warden carries a datapad with the new one (`exa datapad`, then enter the code). They close behind you after a while, and `push button` on the inside opens them. The way on from the assembly hall is behind the curtains (ne). The Inner Sanctum is behind the vault door, whose keypad code is not known. In the surgery, kill the cybersurgeon and `click install` for a single dose of nanosurgeons, which are said to improve your regeneration
-- **Bots:** `antimammonist`
-- **More:** Cult stronghold in the central badlands. No teleport, except in one room where the shielding is broken. Guard stations in each hall, a surgeon near the center and the vault at the center. Monsters help each other, tend to be aggressive and hunt. The cultists carry no gold or belongings.
 - **Bot mobs:** A cybernetically enhanced door warden, A cybernetically enhanced guard, A tough looking cybernetically enhanced guard, Osaka Security Systems Vault Security Droid, A cybersurgeon
+- **Bots:** `antimammonist`
+- **Note:** The blast doors take a code that changes, and the door warden carries a datapad with the new one (exa datapad, then enter the code). They close behind you after a while, and push button on the inside opens them. The way on from the assembly hall is behind the curtains (ne). The Inner Sanctum is behind the vault door, whose keypad code is not known. In the surgery, kill the cybersurgeon and click install for a single dose of nanosurgeons, which are said to improve your regeneration
+- **More:** Cult stronghold in the central badlands. No teleport, except in one room where the shielding is broken. Guard stations in each hall, a surgeon near the center and the vault at the center. Monsters help each other, tend to be aggressive and hunt. The cultists carry no gold or belongings.
 
 [All areas](../areas.md)
 

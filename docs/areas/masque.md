@@ -7,6 +7,8 @@
 - **Rooms:** 27
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** Step 1 - portal, 15e, leave, 4e, 2ne, n, 2ne, 3e, 2s, sw, w, nw, enter mist. Step 2 - n, nw, n, ne, n, nw, n, ne, n, 11w, n, s, e, s, 4sw, nw, 2ne, n, nw, w, sw, s, w
+- **Bot mobs:** Spirit of the Damned, Shade of the Damned, Phantom of the Damned, Ghoul of the Damned, A lost and bewildered knight, Crysania, Mistress of the Dark Waters
+- **Bots:** `masque`
 - **Note:** The iron gate needs a small figurine placed on its shadow. A boy hides at the river bank: 'search willows', attack him once, and he runs off and drops it. 'go' and the bot place it by themselves, and the gate stays open. The dead in the graveyard are aggressive and leave a Spiritual Essence that burns your hands for as long as you carry it, so drop it. Crysania in the mausoleum wants a gift as a sign of trust before she talks. Nothing found in the area was the right one.
 - **More:** Deadly area inside Ravenloft, only for the biggest players. Very tough aggressive mobs hunt through the whole area and often come in clusters. No teleport, normal tanking rules do not apply, and the maze keeps shifting so the way out is hard to find.
 

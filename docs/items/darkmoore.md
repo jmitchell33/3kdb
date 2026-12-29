@@ -130,9 +130,8 @@ Items from [Darkmoore](../areas/darkmoore.md) in Chaos. In the game: `idata dark
 
 ### Longcoat
 
-- **Resists in game:** 2 edged
 - **Weight:** not too heavy
-- **Examine:** A dirty longcoat. The cloak is in perfect condition. This armor has the following resistances: 2 edged It doesn't look too heavy.
+- **Examine:** A well-tailored longcoat. The cloak is in pristine condition. This armor has the following resistances: 2 edged, 1 blunt, -1 fire, 1 ice It doesn't look too heavy.
 
 ### A multicolored robe
 

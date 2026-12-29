@@ -4,14 +4,14 @@
 
 - **Creator:** Rastafan
 - **Align:** Neutral : 3 Good : 15 Honorable : 7
-- **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Gear - Silver earring with golden bands (regens 2 sp/rd) and a blue and yellow pointy hat (The Grand High Colonic Mage: go mage\_tower, u, n), a shard of glass, 62 edged, dagger skill (Transparent Glass Golem: go mage\_tower, u, s, touch lamp) Items - an ancient tome, Potion of Regeneration, The High Colonic Mages Diary (The Grand High Colonic Mage)
+- **Rewards:** Gear - Silver earring with golden bands (regens 2 sp/rd) and a blue and yellow pointy hat (The Grand High Colonic Mage: go mage_tower, u, n), a shard of glass, 62 edged, dagger skill (Transparent Glass Golem: go mage_tower, u, s, touch lamp) Items - an ancient tome, Potion of Regeneration, The High Colonic Mages Diary (The Grand High Colonic Mage)
 - **Rooms:** 33
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 4n, 3ne
 - **Getting back:** leave, 12w, s, portal
-- **Note:** The Mage Tower is visited quite frequently with mudders seeking out the High Colonic Mage for his highly sought after silver earring with golden bands. Be warned, he may also drop a lesser version which also may drain your hit points. He'll also have an 'unknown' item, a blue and yellow pointy hat. Two guardians at the top of the stairs keep you out of his laboratory until they are dead. Search the shelves in the library for the way down to the mages school, the closet in the bedroom leads up to the study rooms, and touch lamp in the bedroom opens the Hall of Glass, where glass golems stand in the way to the Dragon Realms. A portal in the dark study leads to Heaven.
-- **Bot mobs:** A studying mage, A wandering mage, A professor of the red school, A professor of the black school, A mage of the red school, A mage of the white school, Guardian to the Arch Mage, The Grand High Colonic Mage of the Tower, Transparent Glass Golem
+- **Bot mobs:** A studying mage, A wandering mage, A professor of the school, A mage of the school, Guardian to the Arch Mage, The Grand High Colonic Mage of the Tower, Transparent Glass Golem, A professor of the red school, A professor of the black school, A mage of the red school, A mage of the white school
 - **Bots:** `magetower`
+- **Note:** The Mage Tower is visited quite frequently with mudders seeking out the High Colonic Mage for his highly sought after silver earring with golden bands. Be warned, he may also drop a lesser version which also may drain your hit points. He'll also have an 'unknown' item, a blue and yellow pointy hat. Two guardians at the top of the stairs keep you out of his laboratory until they are dead. Search the shelves in the library for the way down to the mages school, the closet in the bedroom leads up to the study rooms, and touch lamp in the bedroom opens the Hall of Glass, where glass golems stand in the way to the Dragon Realms. A portal in the dark study leads to Heaven.
 - **More:** The mages help each other and guard the portals in the tower. Beat the Guardians to enter the laboratory of the Grand High Colonic Mage. A portal to the Elemental Planes is on the second floor.
 
 [All areas](../areas.md)

@@ -9,8 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3w, 2n, visit flat
 - **Getting back:** leave, 2s, 3e, vortex
-- **Note:** Flush toilet in the new bog brings the dreaded Turd-Grinder. He carries the Chaotic Sinew, a piece of the Durskaen quest. The doorbells and the wardrobe do nothing.
+- **Bot mobs:** The lovely Andrea is doing her stretches, Richard is wandering about, brushing his teeth, Richard concentrates intently on the screen, Doug watches while he waits for his turn, Nick is convinced it is all a lie, Andrew is locked in Micro Machines combat, James is here doing Doug's homework, Cat is watching telly and drinking wine, Jennie is sitting watching tv, Ian is demonstrating a magic trick, The dreaded Turd-Grinder
 - **Bots:** `melvilleterrace`
+- **Note:** Flush toilet in the new bog brings the dreaded Turd-Grinder. He carries the Chaotic Sinew, a piece of the Durskaen quest. The doorbells and the wardrobe do nothing.
 - **More:** Difficulty among Chaos areas: fairly easy. Student flat for low levels. Residents barely notice you, 337 to 2.6k, plus one hidden enemy of up to 5k. Looking closely at things pays off.
 
 [All areas](../areas.md)

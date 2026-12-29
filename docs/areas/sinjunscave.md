@@ -8,11 +8,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, s, 2sw, 2w, nw, 2w, cave
 - **Getting back:** leave, 2e, se, 2e, 2ne, n, 2nw, w, n, ne, nw, portal, 3s, portal
-- **Note:** Deep within the Overlands is a cave. Venturing within this cave you can board a raft and travel to the evil hag, Sin'Jun.
-- **More:** You fight your way in to the sea hag. Past the barbarians the rooms hold two monsters at a time. Leave pets and followers outside, they are attacked once combat begins and can die.
-- **Casaria library:** Sin'Jun kept the mage Diodotus in a cell above her island and served Pytheria.
 - **Bot mobs:** A raging SAVAGE, An Immense Barbarian, A Hatchet Man, The Two of Spades, Sin'jun Songsinger (sea hag)
 - **Bots:** `sinjunscave`
+- **Note:** Deep within the Overlands is a cave. Venturing within this cave you can board a raft and travel to the evil hag, Sin'Jun.
+- **More:** You fight your way in to the sea hag. Past the barbarians the rooms hold two monsters at a time. Leave pets and followers outside, they are attacked once combat begins and can die. Casaria library: Sin'Jun kept the mage Diodotus in a cell above her island and served Pytheria.
+- **Casaria library:** Sin'Jun kept the mage Diodotus in a cell above her island and served Pytheria.
 
 [All areas](../areas.md)
 

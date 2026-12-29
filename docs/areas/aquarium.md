@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, 2w, 3n, e
 - **Getting back:** out, 3s, 2e, s, 3w, s, 2w, 2n, 3w
-- **Note:** you can't breathe below the top level without the SCUBA gear stuck behind the thermometer in the first room (`get scuba`, then `breathe through scuba`). There is one per reset. The hole on the bottom level leads into the filtration pump, which knocks the gear off and spits you out on the top level barely alive (`go with the flow`).
-- **Bot mobs:** French Angelfish, Queen Triggerfish, Green Moray Eel, Bottlenose Dolphin, Sea Snake, Bull Shark, Tiger Shark, Great white shark, A Green Moray Eel, A Bottlenose Dolphin, A Sea Snake, A Bull Shark, Manta Ray, A Great white shark
+- **Bot mobs:** French Angelfish, Queen Triggerfish, A Green Moray Eel, A Bottlenose Dolphin, A Sea Snake, A Bull Shark, Tiger Shark, Manta Ray, A Great white shark
 - **Bots:** `aquarium`
+- **Note:** SCUBA gear is stuck behind the thermometer in the top corner, one per reset. Put it on to swim down to the two lower levels, without it you bounce back up. The filtration pump knocks it off
 - **More:** Three levels of sea life. Diving to the lower levels may need special equipment that is found in the area. Most monsters are not aggressive. Surface fish are 6-7k, the middle level goes up to 7k, the bottom level is about 9k. Difficulty among Chaos areas: fairly easy.
 
 [All areas](../areas.md)

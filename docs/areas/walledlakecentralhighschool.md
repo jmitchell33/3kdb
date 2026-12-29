@@ -8,6 +8,8 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2n, e, enter mist, onward
 - **Getting back:** mist, retreat, w, 2s, vortex
+- **Bot mobs:** A Very Pretty Girl, A Disgusting Couple, The Crowd, One of the Lost Boys, A Moron, A Dumb Jock, A Young Stud, A gangmember, Conan, leader of Da Latin Counts, Ted, Walkie-Talkie Tuff-Guy, Ethel, Duke of Hall Monitors, Doc, the Uberjanitor, Dave the Freak, Matt the Freak, Jamie the Freak, Brian the Freak, Christen, Punk-Rock Queen, Heather the Elitist, Bill, Sarah, Nat, The Glob, A Psycho-Actor, A Pissant Secretary, An Inept Counselor, The Amazonian Librarian, Dr. Cox, Mr. Ervin, Mr. Walsh, Mr. Darnton, Mr. Kochenderfer, Mr. Ruggles, Mrs. Ervin, Mrs. Walters, Mrs. Kirk, Mrs. Rexroat, Miss Perfetti, Miss Haagen, Miss Davies, Miss Burt
+- **Bots:** `walledlake`
 - **Note:** Additional information is not available. If you'd like to add more, complete the area feedback form to add data.
 - **More:** Difficulty among Chaos areas: fairly easy. High school parody. The easier monsters run from 400 to 15k. The whole area is no teleport, so a fight with Ethel is to the death unless you run very fast. Also seen there: large crowd, moron, stud, pretty Irish girl.
 

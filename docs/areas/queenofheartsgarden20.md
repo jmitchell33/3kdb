@@ -8,8 +8,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 4s, tear card
 - **Getting back:** nw, ne, n, nw, sit bench, 4n, 3w, vortex
-- **Note:** The Queen of Hearts and the cards wander around the garden, so several can be in one room.
+- **Bot mobs:** The Queen of Hearts, A Gardener, The Ace of Hearts, The 2 of Hearts, The 3 of Hearts, The 4 of Hearts, The 5 of Hearts, The 6 of Hearts, The 7 of Hearts, The 8 of Hearts, The 9 of Hearts, The 10 of Hearts, The Jack of Hearts, The King of Hearts
 - **Bots:** `queenofheartsgarden20`
+- **Note:** The Queen of Hearts and the cards wander around the garden, so several can be in one room.
 
 [All areas](../areas.md)
 

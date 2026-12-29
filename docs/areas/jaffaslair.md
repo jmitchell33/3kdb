@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 5n, 7e, 16n, enter
 - **Getting back:** leave, 4w, 3n, portal
-- **Note:** Evil Minions attack on sight. Arch mage Jaffa is in the east dead end, the Devolgue demon in the secret room north of the west dead end.
 - **Bot mobs:** An Evil Minion, Arch mage Jaffa, Devolgue Demon
 - **Bots:** `jaffa`
+- **Note:** Arch mage Jaffa is in the east dead end and the Devolgue demon in a secret room north of the west one
 
 [All areas](../areas.md)
 

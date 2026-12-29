@@ -9,8 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2u, board shuttle ...wait exit, then 4w, gangway
 - **Getting back:** bay, 4e, then the way back from Midways
-- **Note:** A freighter docked at the Midways shuttle bay in the west, forty years late. It has the ship in four times: now, long after, just after and 2350. The exits earlier and later lead between them. The way south from the airlock is rusted shut in the present until the hinges get grease in 2350. Only the ghosts, the echoes and the lost minutes can be attacked. The living crew can't.
+- **Bot mobs:** The late Oda Finch, The late Captain Pell, The late young Harlan, The late Doctor Quill, The late Merle, The late Tibbs, An echo, A lost minute
 - **Bots:** `betterlate`
+- **Note:** A freighter docked at the Midways shuttle bay in the west, forty years late. It has the ship in four times: now, long after, just after and 2350. The exits earlier and later lead between them. The way south from the airlock is rusted shut in the present until the hinges get grease in 2350. Only the ghosts, the echoes and the lost minutes can be attacked. The living crew can't.
 
 [All areas](../areas.md)
 

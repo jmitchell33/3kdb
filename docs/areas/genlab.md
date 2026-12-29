@@ -9,6 +9,8 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, w, 2s, enter mist, s, climb, leave, nw, n, w, n, 4w, n, 4w, 14n, se
 - **Getting back:** nw, 13e, 15s, u, 4s, d, out
+- **Bot mobs:** The Construction Foreman, Burly Construction Worker, A Large Metal Backhoe, A Large Metal Bulldozer, Large Glowing Rat, Huge Mutated Rat, Large Glowing Mouse, Huge Mutated Mouse, Large Glowing Spider, Large Glowing Bat, A Humanoid Robot, A Genetically Superior Human, Professor Bramatin
+- **Bots:** `genlab`
 - **Note:** While relatively small in size, this area does have aggressive enemies. The steel door opens with enter 112524 (the letters A.L.E.X. by their place in the alphabet), and walking there with the map sends it by itself. Search the webs for spiders, and the shelves in both cryo rooms to wake the mutated humans. Computer disks and tapes come from searching the generator, computers, equipment, gauge and table in the room north of the main lab. Ask Professor Bramatin in the hut about it first (say lab). He pays 1000 coins when you come back from the lab, but not again on the next lap.
 - **More:** Good for parties of low levels. Bring bags and light sources. The teeth left by mice and rats can be sold or donated. The lab door has to be opened with some puzzle solving, and behind it are drones and mutated humans.
 

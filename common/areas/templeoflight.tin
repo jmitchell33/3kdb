@@ -6,11 +6,13 @@
 #NOP -- At a reset the crystals are dealt out anew, but always so that the bridges make one ring through all six platforms.;
 #NOP -- So it first follows the ring from red and reads each crystal. The moves to solve it are then the same for every ring.;
 #NOP -- tl_steps has them. m is a move, g gets a crystal, i inserts one. The number is the place in the ring, 1 is red and 7 is white.;
-#var tl_steps {g2;m6;m5;m4;m3;m2;g3;i2;m7;g7;i3;m3;m4;m5;g6;i7;m7;g3;m5;m4;m3;g4;i3;m7;m5;m4;g5;i4;m7;m5;g7;i5;m7;i6;m6;m1;i7;m7;g6;m1;m6;g1;i6;m7;m1;g7;i1;m7;i7};
+#list tl_steps create {g2;m6;m5;m4;m3;m2;g3;i2;m7;g7;i3;m3;m4;m5;g6;i7;m7;g3;m5;m4;m3;g4;i3;m7;m5;m4;g5;i4;m7;m5;g7;i5;m7;i6;m6;m1;i7;m7;g6;m1;m6;g1;i6;m7;m1;g7;i1;m7;i7};
 #var tl_on 0;
 #var tl_ring {};
 #var tl_step 0;
 #var tl_tries 0;
+#var tl_bot 0;
+#var tl_here red;
 
 #alias {.tl_echo} {
     #echo {<ffa>Temple of Light:<088> %1};
@@ -27,6 +29,7 @@
     };
     #var tl_on 1;
     #list tl_ring create {red};
+    #var tl_here red;
     #var tl_step 0;
     #var tl_tries 0;
     .tl_echo {reading the crystals around the ring first. A ghost guards each one, so there are seven to kill.};
@@ -39,6 +42,7 @@
     #undelay {tl_late};
     #var tl_on 0;
     .tl_echo {%1};
+    .tl_bot_done;
 };
 
 #NOP -- .tl_read: what crystal is in this platform, and on over its bridge until the ring is back at red.;
@@ -83,6 +87,7 @@
     #class {tl_wait} {kill};
     #class {tl_wait} {open};
     #action {^You cross the light bridge to the top of the %1 column.$} {
+        #var tl_here {%1};
         #class {tl_wait} {kill};
         #undelay {tl_late};
         #list tl_ring size tl_size;
@@ -117,7 +122,7 @@
         #return;
     };
     #var tl_now {$tl_steps[$tl_step]};
-    #replace tl_now {[a-z]} {};
+    #replace tl_now {{[a-z]}} {};
     #var tl_colour {$tl_ring[$tl_now]};
     #class {tl_wait} {kill};
     #class {tl_wait} {open};
@@ -130,13 +135,23 @@
     #action {^{You remove the $tl_colour crystal from the hole|You insert the $tl_colour crystal into the hole|You cross the light bridge to the top of the $tl_colour column}%*$} {
         #class {tl_wait} {kill};
         #undelay {tl_late};
+        #NOP -- A crystal in hand is kept at once, so nothing that tidies up after a ghost fight bags or donates it.;
+        #if {"$tl_steps[$tl_step]" == "g%*"} {
+            #send {keep $tl_colour crystal};
+        };
+        #if {"$tl_steps[$tl_step]" == "m%*"} {
+            #var tl_here {$tl_colour};
+        };
         #delay {tl_go} {.tl_next} {0.4};
     } {1};
     #class {tl_wait} {close};
     #delay {tl_late} {.tl_again} {6};
     #switch {"$tl_steps[$tl_step]"} {
         #case {"g%*"} {#send {get $tl_colour crystal}};
-        #case {"i%*"} {#send {insert $tl_colour crystal}};
+        #case {"i%*"} {
+            #send {unkeep $tl_colour crystal};
+            #send {insert $tl_colour crystal};
+        };
         #default {#send {$tl_colour}};
     };
 };
@@ -161,13 +176,65 @@
         #undelay {tl_late};
         #var tl_on 0;
         #send {get rainbow globe};
-        #send {keep rainbow globe};
         #send {get rainbow amulet};
-        #send {keep rainbow amulet};
+        #NOP -- The bot takes them along like any other loot, so they don't pile up as kept things lap after lap.;
+        #if {"$tl_bot" != "1"} {
+            #send {keep rainbow globe};
+            #send {keep rainbow amulet};
+        };
         .tl_echo {the rainbow globe is the marble. The Rainbow Amulet is yours to keep.};
+        .tl_bot_done;
     } {1};
     #class {tl_wait} {close};
     #delay {tl_late} {.tl_stop {no gifts came.}} {120};
+};
+
+#NOP -- The lighttemple bot. It is pitch dark below the platforms, so no room comes that could move the bot on.;
+#NOP -- The dark line counts as the room instead. Nobody lives down there, the only monsters guard the crystals.;
+#action {^It is too dark to see anything in here!$} {
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "lighttemple" && "$bot[paused]" != "1"} {
+        #delay {tl_dark} {.tl_dark_room} {0.6};
+    };
+} {5};
+
+#alias {.tl_dark_room} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "lighttemple" || "$bot[paused]" == "1"} {
+        #return;
+    };
+    #if {$incombat} {
+        #delay {tl_dark} {.tl_dark_room} {1.5};
+        #return;
+    };
+    #var bot[foundmob] 0;
+    .determineBotAction;
+};
+
+#NOP -- .tl_bot: the bot's step on the red platform. It waits while the crystals are solved, then goes on from there.;
+#alias {.tl_bot} {
+    .pause;
+    #var tl_bot 1;
+    templecrystals;
+};
+
+#alias {.tl_bot_done} {
+    #if {"$tl_bot" != "1"} {
+        #return;
+    };
+    #var tl_bot 0;
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "lighttemple"} {
+        #return;
+    };
+    #if {"$tl_here" == "white"} {
+        #send {red};
+        #var tl_here red;
+    };
+    #if {"$tl_here" != "red"} {
+        .tl_echo {the bot cannot walk on from the $tl_here platform, so it stops here.};
+        .stop;
+        #return;
+    };
+    #map goto {45604};
+    #delay {tl_go} {..} {2};
 };
 
 #class {area_templeoflight} {close};

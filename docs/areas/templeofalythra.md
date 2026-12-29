@@ -5,14 +5,14 @@
 - **Creator:** Riekl
 - **Align:** Evil - 2 (apprentice cultist, junior cultist)
 - **Rewards:** Drops seen: apprentice dagger from An apprentice cultist
-- **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 30
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 6e, path
 - **Getting back:** path, 6w, enter, 15w, portal
-- **Note:** Note titled 'Temple of Alythra (Riekl, Thu Nov 09 10:58:38 2006): An ancient temple has been re-discovered after a forest fire lead explorers to the entrance. The temple appears to be dedicated to a goddess long forgotten. You will find the entrance in a path in the realm of fantasy.
 - **Bot mobs:** Cultist
 - **Bots:** `templeofalythra`
-- **More:** Medium temple, no aggressive mobs. The cultists are trying to raise the god Alythra. The top floor has a pentagram said to summon Alythra.
+- **Note:** Note titled 'Temple of Alythra (Riekl, Thu Nov 09 10:58:38 2006): An ancient temple has been re-discovered after a forest fire lead explorers to the entrance. The temple appears to be dedicated to a goddess long forgotten. You will find the entrance in a path in the realm of fantasy.
+- **More:** Medium temple, no aggressive mobs. The cultists are trying to raise the god Alythra. The top floor has a pentagram said to summon Alythra. Wayhaven library: Found after a fire in the eastern forest. Cultists there look for the scrolls to summon the goddess Alythra.
 - **Wayhaven library:** Found after a fire in the eastern forest. Cultists there look for the scrolls to summon the goddess Alythra.
 
 [All areas](../areas.md)

@@ -3,17 +3,17 @@
 **Chaos**, mob class 446 to 57k
 
 - **Creator:** Olfin
+- **Align:** Evil
 - **Rewards:** Drops seen: Tofu Armour from The Tofurky of Death, A little cube of tofu from Tofu Storm Trooper
 - **Rooms:** 25
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3n, w, s, 5w, n, enter tofu
 - **Getting back:** enter, s, 5e, n, e, 3s, vortex
+- **Bot mobs:** Miso Elemental, Tofudebeest, Tofu Storm Trooper, The Tofurky of Death
+- **Bots:** `soyplane`
 - **Note:** Most mobs answer to tofu. The tofu hills lead south to the Fortress of Soy, where three barricades of tofu blocks (clear barricade) close the way. The Tofurky of Death behind the last one, n of the east hall, drops the Tofu Armour. The bot clears the barricades, walks every room and kills the Miso Elementals, Tofudebeests, Tofu Storm Troopers and the Tofurky
-- **Mobs:** Miso Elemental, The Tofurky of Death, Tofu Storm Trooper, Tofudebeest
-- **Bots:** soyplane
-- **Align:** Evil
 - **More:** Difficulty among Chaos areas: fairly hard. Look for a place in Chaos where tofu is likely to be found. Tofu hills, soy milk rivers and tofu forts. Nothing is aggressive.
-- **Bot mobs:** Miso Elemental, The Tofurky of Death, Tofu Storm Trooper, Tofudebeest
+- **Mobs:** Miso Elemental, The Tofurky of Death, Tofu Storm Trooper, Tofudebeest
 
 [All areas](../areas.md)
 

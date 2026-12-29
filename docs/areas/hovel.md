@@ -4,14 +4,14 @@
 
 - **Creator:** Skinless
 - **Align:** Evil - 1 (karticos, arch-mage of the pearl trident)
+- **Rewards:** Items - two random items
 - **Rooms:** 1
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 4e, 7n, enter
 - **Getting back:** leave, 4s, 9w, portal
-- **Rewards:** Items - two random items
-- **More:** Kartico's Hovel: Home of Karticos, who wants to join Celestian and go back in time to change the end of the mage wars.
 - **Bot mobs:** Karticos, Arch-Mage of the Pearl Trident
 - **Bots:** `hovel`
+- **More:** Kartico's Hovel: Home of Karticos, who wants to join Celestian and go back in time to change the end of the mage wars. Wayhaven library: Karticos was the apprentice of Kazur of the Pearl Trident. The rumours say he escaped into the tundra north of Wayhaven.
 
 [All areas](../areas.md)
 

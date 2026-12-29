@@ -7,9 +7,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, s, 15e, ruins
 - **Getting back:** leave, 15w, n, path, w, u, 3w, d, out
-- **More:** In the Southeastern Swamps on the southeastern edge of Science just north of Atlanta. Only several mobs, mid level, good xp for the time. Little gold and no equipment.
-- **Bot mobs:** Mutant reactor worker, Energy Monster
+- **Bot mobs:** Mutant reactor worker, Energy monster
 - **Bots:** `ruinedreactor`
+- **More:** In the Southeastern Swamps on the southeastern edge of Science just north of Atlanta. Only several mobs, mid level, good xp for the time. Little gold and no equipment.
 
 [All areas](../areas.md)
 

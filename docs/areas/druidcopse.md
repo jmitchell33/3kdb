@@ -4,11 +4,13 @@
 
 - **Creator:** Syd
 - **Align:** Good
-- **Reset:** Natural
 - **Rewards:** Quests - #1 Marbles
 - **Rooms:** 10
+- **Reset:** Natural
 - **Getting there:** portal, 15e, leave, 5e, trail
 - **Getting back:** trail, 5w, enter, 15w, portal
+- **Bot mobs:** Hen Dallpen, a Celtic Druid, Baach, A Celtic Druid, Maelwys, A Celtic Druid, Twrch, A Celtic Druid, Gorswyn, A Celtic Druid, Megellau, A Celtic Druid, Brgwin, A Celtic Druid, Torach, A Celtic Druid, Taliesin, Phantarch of the Realm
+- **Bots:** `druidcopse`
 - **Note:** Welcome children of The Swift Sure Hand. We are the Learned Brotherhood. If it is knowledge you seek, come forth in peace and learn the mysteries of the world that lives around you. If it is the Sacred Nine you seek, prepare yourself for the oblivion that awaits you. Taliesin shall not be awakened.
 - **More:** Good from level 20. Collect the staves of the eight druids, trace pattern at the burial cairn to wake Taliesin, kill him for the ninth, then meld staffs there to make the Nawglan.
 
@@ -37,4 +39,4 @@ Not all of this was checked in game yet. In game: `adata mobinfo druidcopse`
 | Mob | Class | Align | Carries | Notes |
 |---|---|---|---|---|
 | Druid | 3k |  | druid staff | each of the eight carries a different staff |
-| Taliesin, Phantarch of the Realm | 12k |  | rowan staff, oak sapling | `trace pattern` at the burial cairn wakes him |
+| Taliesin, Phantarch of the Realm | 12k |  | rowan staff, oak sapling | trace pattern at the burial cairn wakes him. With all nine staves, meld staffs there makes the Nawglan |

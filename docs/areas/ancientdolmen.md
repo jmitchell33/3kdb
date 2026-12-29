@@ -9,8 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 3e, 2s
 - **Getting back:** 2n, 3w, enter, 15w, portal
-- **Note:** A concealed trapdoor under the dolmen leads down to the hideout of three bandits (examine patch, then d). Two children are tied up in the storage room behind them. Set them free with untie rope. They give the viridian marble if you haven't found it yet.
+- **Bot mobs:** Crushah, a small time bandit, Stompah, small time bandit, Grippah, small time bandit leader, Bob, a wandering half-elf adventurer
 - **Bots:** `ancientdolmen`
+- **Note:** A concealed trapdoor under the dolmen leads down to the hideout of three bandits (examine patch, then d). Two children are tied up in the storage room behind them. Set them free with untie rope. They give the viridian marble if you haven't found it yet.
 - **More:** Search for a trail in the forests east of Wayhaven. Small area with a large stone dolmen that hides a secret. Exploring leads to a choice of freeing or killing two victims of the bandit.
 
 [All areas](../areas.md)

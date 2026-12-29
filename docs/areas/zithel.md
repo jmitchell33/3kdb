@@ -3,16 +3,17 @@
 **Fantasy**, mob class 5k to 63k
 
 - **Creator:** Mosiah
+- **Align:** Evil - 4 (the elven guards, Rahshaiya, Koh, the succubus in Cell 2), neutral - 2 (ghost-like servant hovers here, huge white canvas sheet)
 - **Rewards:** Quest - #1 Marbles (Ectoplasm) Drops seen: Silvery dagger from Rahshaiya, Elvish chainmail and Elvish shortsword and Elvish shield from Zith-el elvish guard, Mace of Disruption from Kalandra
 - **Rooms:** 49
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** go zithel or +zithel does all of it from anywhere. By hand: say scroll to the old guy who wanders the Wayhaven Bazaar (portal, e, 2s) and keep his scroll. Get the skull from the top of the Dryad Tree (kill the dryad, climb tree, 3u, get skull). Go to the forest north of the tree, focus on skull, then incant Carash-melanasta!, incant Harkhonistrasmylikikumahli-olratohin kailistahk!, incant Ahlahspereojihezrahilkma beriosparath-mistokiai!, incant Sa-doora-na!  Open portal! (two spaces), enter portal
 - **Getting back:** trace rune, forest, 6n, 5w, portal
+- **Bot mobs:** Zith-el elvish guard, Rahshaiya, An elf practicing martial arts, A woman chained to the wall, A ghost-like servant hovers here, A huge white canvas sheet, Kumahl the Nethermancer, Kalandra
+- **Bots:** `zithel`
 - **Note:** The skull comes from the top of the Dryad Tree and you keep it after the ritual. The old guy wanders the Wayhaven Bazaar. The ritual fails in the Fantasy entrance room, do it in an open Fantasy room such as the forest north of the Dryad Tree. The last incant has two spaces: incant Sa-doora-na!  Open portal! You land in the Circular chamber, trace rune leads back out to the bottom of the Dryad Tree. The cell doors are open, only Cell 2 needs open door. The woman chained in Cell 2 is a succubus who attacks when you leave. One of the five ghost servants, who start in the Servant quarters and wander, carries a dark blue key: unlock door in the Anteroom leads up to Kumahl. He drops a strangely glowing key for the office south of the hallway by the Library. In his bedroom enter south mirror leads to a hidden Seeing room, enter glass leads back. Touch the dark sphere on the desk of the office and Kalandra attacks. She leaves the Mace of Disruption and a drop of ectoplasm, the Ectoplasm marble. The zithel bot starts and ends in the Circular chamber.
+- **More:** Wayhaven library: The hidden stronghold of Kumahl, a nethermancer who led armies of undead in the Mage Wars.
 - **Mobs:** Zith-el elvish guard, Rahshaiya, An elf practicing martial arts, A woman chained to the wall
-- **Bots:** zithel
-- **Align:** Evil - 4 (the elven guards, Rahshaiya, Koh, the succubus in Cell 2), neutral - 2 (ghost-like servant hovers here, huge white canvas sheet)
-- **Bot mobs:** Zith-el elvish guard, Rahshaiya, An elf practicing martial arts, A woman chained to the wall
 - **Wayhaven library:** The hidden stronghold of Kumahl, a nethermancer who led armies of undead in the Mage Wars.
 
 [All areas](../areas.md)

@@ -4,14 +4,14 @@
 
 - **Creator:** Green
 - **Align:** Evil - 1 (spectator (drunk)) Neutral - 4 (deuces wild captain, deuces wild player, skittlebrau captain, skittlebrau player)
+- **Rewards:** Items - Tobergo(TM) On-the-Go Cleats (Team Deuces Wild Player, Team Skittlebrau Player, Team Deuces Wild Captain), Tobergo(TM) "No Sweat" Jersey (Team Deuces Wild Player, Team Skittlebrau Player, Team Deuces Wild Captain), Bottle of Tobergo(TM) Pale Lager (Ultimate Tournament Spectator)
+- **Rooms:** 59
 - **Reset:** Natural
 - **Getting there:** enter, 3e, 4s, w, catch disc
 - **Getting back:** exit, e, 4n, 3w, vortex
-- **Rewards:** Items - Tobergo(TM) On-the-Go Cleats (Team Deuces Wild Player, Team Skittlebrau Player, Team Deuces Wild Captain), Tobergo(TM) "No Sweat" Jersey (Team Deuces Wild Player, Team Skittlebrau Player, Team Deuces Wild Captain), Bottle of Tobergo(TM) Pale Lager (Ultimate Tournament Spectator)
-- **Rooms:** 59
-- **Note:** Note titled 'Ultimate Tournament (Green, Fri Jul 13 15:41:36 2007): Tobergo Industries, Circular Competition Committee, is proud to announce the annual Ultimate Hat Tournament, to be held at Tobergo Park, southeast Chaos. Will you get point blocked by your mark or layout for a Callahan? The tournament judge can't be hurt (every hit does no damage), so the bot leaves him out.
-- **Bot mobs:** the Skittlebrau and Deuces Wild players and captains, spectators, Captain, Skittlebrau Player, Deuces Wild Player, A spectator
+- **Bot mobs:** Captain, Skittlebrau Player, Deuces Wild Player, A spectator
 - **Bots:** `ultimatetournament`
+- **Note:** Note titled 'Ultimate Tournament (Green, Fri Jul 13 15:41:36 2007): Tobergo Industries, Circular Competition Committee, is proud to announce the annual Ultimate Hat Tournament, to be held at Tobergo Park, southeast Chaos. Will you get point blocked by your mark or layout for a Callahan? The tournament judge can't be hurt (every hit does no damage), so the bot leaves him out.
 - **More:** Ultimate disc tournament with the teams Skittlebrau and Deuces Wild. Pick a team, grab the disc, scan the field and make your play. Suits mid levels. At least one room allows teleport, most of the area does not.
 
 [All areas](../areas.md)

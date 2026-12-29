@@ -4,6 +4,7 @@ Items from [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](../areas/unknownice
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| chicken platemail | Shield | AC 104 | Undead Chicken |
 | cow platemail | Heavy body | AC 180 | Undead Cow |
 | Shortsword of quickness (ensharpened) | Sword | WC 48 | A knight |
 | sturdy platemail | Heavy body | AC 55 | A knight |
@@ -11,6 +12,12 @@ Items from [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](../areas/unknownice
 | Talisman of Honor | Amulet | AC 30 | A knight |
 
 ## Details
+
+### chicken platemail
+
+- **Resists:** edged 26, blunt 26, energy 26, poison 26
+- **Mob:** Undead Chicken
+- **Mob class:** 225k
 
 ### cow platemail
 
@@ -57,5 +64,8 @@ Items from [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](../areas/unknownice
 - **Mob class:** 400k+
 - **Spawns:** random
 - **About:** Worn in combat it shifts your alignment deep into good. While worn, hold talisman gives several nice heals, which reset every time the talisman grows warm. Protects only vs mind, energy and ice. Very tough owner.
+- **Resists in game:** 10 ice, 10 mind, 10 energy
+- **Weight:** light
+- **Examine:** You hold a small, sparkling charm made of the purest platinum. It is formed as a small sword, with twisting ivy leaves of metal embracing the twinkling blade gently. Shining in the morning sun like a beacon of all that is good and pure, this artifact of honor fills you with goodness and warmth. The amulet is in pristine condition. It looks more durable than other armors of its type. It has a magical glow about it. This armor has the following resistances: 10 ice, 10 mind, 10 energy It looks light.
 
 [All items](../items.md)

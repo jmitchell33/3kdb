@@ -1,6 +1,6 @@
 # Laboratory Maze
 
-**Chaos**, mob class ? to 66k
+**Chaos**, mob class 66k
 
 - **Creator:** Igor
 - **Rooms:** 3
