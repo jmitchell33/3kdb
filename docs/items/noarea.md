@@ -125,7 +125,6 @@ Nobody has written down yet where these come from.
 | Charm bracelet | Other | AC 50 |  |
 | A Chemistry Book |  |  |  |
 | Chief Wiggum's Cap | Helmet |  |  |
-| a chocolate chip cookie |  |  |  |
 | A chunk of blackened meat |  |  |  |
 | A chunk of bubble gum |  |  |  |
 | Cigar trimmer |  |  |  |
@@ -153,6 +152,7 @@ Nobody has written down yet where these come from.
 | Computer Disk |  |  |  |
 | Copper Ring of Adornment |  |  |  |
 | Coral chainmail boots | Boots | AC 58 |  |
+| Coral Ring of Evisserger |  |  |  |
 | The core of a platinum wraith |  |  |  |
 | Crelbane | Sword | WC 20 |  |
 | Crimson Cloak of the Dark Mystic | Skin |  |  |
@@ -160,6 +160,7 @@ Nobody has written down yet where these come from.
 | Crystal casing (pinkish) | Breastplate | AC 75 |  |
 | Crystal casing (violet) | Breastplate | AC 77 |  |
 | Crystal casing (whitish) | Breastplate | AC 75 |  |
+| Crystalline Cloak of Amethyst | Cloak |  |  |
 | Crystalline Cloak of Topaz | Cloak |  |  |
 | Cube of Abilities | Misc |  |  |
 | A Curious Diving Helmet | Helmet |  |  |
@@ -183,6 +184,7 @@ Nobody has written down yet where these come from.
 | A designer business suit | Armour |  |  |
 | Diamond Anklet |  |  |  |
 | Diamond Earrings |  |  |  |
+| Diamond Ring of Adornment |  |  |  |
 | Diamond Ring of Levitation |  |  |  |
 | Diamond Ring of Poison Resistance | Ring |  |  |
 | A Digital Computer Tape |  |  |  |
@@ -218,6 +220,7 @@ Nobody has written down yet where these come from.
 | Explorer's Pith Helmet (2.0) | Helmet | AC 115 |  |
 | An extremely sharp blade of love and war | Sword | WC 17 |  |
 | An extremely sharp, jade sai +2 (enchanted) | Dagger | WC 14 |  |
+| Falchion of Cold (enchanted) | Sword | WC 10 |  |
 | Fang Sword (enchanted) | Sword | WC 40 |  |
 | A finely folded pamphlet |  |  |  |
 | Fire boots | Boots | AC 50 |  |
@@ -259,6 +262,7 @@ Nobody has written down yet where these come from.
 | Gloves of Ogre Strength | Gloves |  |  |
 | A glow stick |  |  |  |
 | A glowing amulet |  |  |  |
+| A glowing, steel no-dachi +1 (enchanted) | Two-handed sword | WC 13 |  |
 | Glowstone | Light |  |  |
 | Gnomish Bone Shield | Shield | AC 51 |  |
 | Goblin Bone Armour | Armour |  |  |
@@ -517,6 +521,7 @@ Nobody has written down yet where these come from.
 | Plate gauntlets +1 | Gauntlets |  |  |
 | Platemail of Nullification | Heavy body |  |  |
 | Platinum flask (empty) |  |  |  |
+| Platinum Ring of Adornment |  |  |  |
 | Platinum Ring of Beauty |  |  |  |
 | Platinum Ring of Sand Breathing | Ring |  |  |
 | Polished mithril amulet | Amulet | AC 30 | Gareth |
@@ -712,7 +717,6 @@ Nobody has written down yet where these come from.
 | Steel sword (faintly glowing) (enchanted) | Sword | WC 10 |  |
 | Stellar Marble |  |  |  |
 | Sting's Guitar | Misc | WC 65 |  |
-| Stone Cloak | Cloak | AC 70 |  |
 | Stone Dagger (enchanted) | Dagger | WC 34 |  |
 | Stone Marble |  |  |  |
 | Stone of Grafting | Misc |  |  |
@@ -1438,11 +1442,6 @@ Nobody has written down yet where these come from.
 
 - **Stats:** +1 cha
 
-### a chocolate chip cookie
-
-- **Weight:** light
-- **Examine:** This is a soft, chewy looking chocolate chip cookie. It's as big as your hand. It looks light.
-
 ### A chunk of blackened meat
 
 - **Weight:** light
@@ -1564,6 +1563,12 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 6, blunt 6, fire 5, ice 5, acid 5, electric 11, mind 5, energy 5, poison 5, radiation 5
 
+### Coral Ring of Evisserger
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** A self-proclaimed great wizard one day discovered that it is often much easier to complete a maze starting from the end and proceeding towards the beginning. Being a modest philosopher, she reasoned that this logic could undoubtedly be applied to other facets of life. As a result she took it upon herself to 'simplify' the process of communication. This annoying little trinket is the fruit of her labors. Good luck with your new-found articulation. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
 ### The core of a platinum wraith
 
 - **Examine:** All that remains of this once beautiful and shy creature is a tiny ball. It appears to be made from platinum and is probably worth a lot of money.
@@ -1596,6 +1601,12 @@ Nobody has written down yet where these come from.
 ### Crystal casing (whitish)
 
 - **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 8, electric 8, mind 8, energy 17, poison 8, radiation 8
+
+### Crystalline Cloak of Amethyst
+
+- **Before identify:** cloak
+- **Weight:** light
+- **Examine:** The fabric of this cloak is deeply embedded with overlapping, purple-hued crystals. Altering your point of view creates a radiant dazzle of light. The crystals ornamenting this cloak are amethysts. These enchanted stones provide additional protection from the ravages of poisoning. In addition, the cloak's inseption is rumored to be the work of the God of Wine. The cloak is in perfect condition. This armor has the following resistances: 5 edged, 6 blunt, 5 fire, 5 ice, 7 mind, -6 energy, 9 poison, -5 radiation It looks light.
 
 ### Crystalline Cloak of Topaz
 
@@ -1709,6 +1720,12 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** These diamond earrings are quite exquisite. The diamonds are quite large, possibly full carat, and sit in gold crowns. The backings have safety clasps to help the wearer keep from losing them. The earrings would probably fare well in any market sale, but appear to be ornamental only. It looks light.
+
+### Diamond Ring of Adornment
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Diamond Ring of Levitation
 
@@ -1884,6 +1901,13 @@ Nobody has written down yet where these come from.
 - **WC in game:** 14 (edged)
 - **Weight:** not too heavy
 - **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 14 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+
+### Falchion of Cold (enchanted)
+
+- **Before identify:** sword
+- **WC in game:** 10 (edged) 4 (ice)
+- **Weight:** not too heavy
+- **Examine:** These swords have been forged deep within the nether regions of the Elemental Plane of Ice by demonic minions of the Ice Queen. It is believed that a portion of the magical Lake of Crystal Ice has been meshed within the composition of the blade. For the more powerful weapons, it is thought that a larger portion of water from the lake is contained within the blade. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 4 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged and ice damage. It doesn't look too heavy.
 
 ### Fang Sword (enchanted)
 
@@ -2080,6 +2104,13 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** This amulet is quite large and bulky. In the center there is a green crystal, with what appears to be some liquid flowing in it. It looks light.
+
+### A glowing, steel no-dachi +1 (enchanted)
+
+- **Before identify:** sword
+- **WC in game:** 13 (edged)
+- **Weight:** not too heavy
+- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### Glowstone
 
@@ -3289,6 +3320,12 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** An empty flask made of platinum. Completely worthless other than the material value of the platinum. It looks light.
 
+### Platinum Ring of Adornment
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
 ### Platinum Ring of Beauty
 
 - **Before identify:** ring
@@ -4167,10 +4204,6 @@ Nobody has written down yet where these come from.
 ### Sting's Guitar
 
 - **Damage:** edged 10, blunt 35, fire 20
-
-### Stone Cloak
-
-- **Resists:** edged 10, blunt 10, fire 15, ice 10, energy 10, radiation 15
 
 ### Stone Dagger (enchanted)
 

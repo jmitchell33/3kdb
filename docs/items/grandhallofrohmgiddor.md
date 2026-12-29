@@ -4,9 +4,17 @@ Items from [Grand Hall of Rohm Giddor](../areas/grandhallofrohmgiddor.md) in Fan
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| Lifeless fire vine | Misc |  | Fire vine |
+| A lifeless fire vine |  |  | Fire Vine |
+| A massive but lifeless fire vine |  |  | Fire Vine |
 | A small pouch | Bag |  |  |
 
 ## Details
+
+### Lifeless fire vine
+
+- **Mob:** Fire vine
+- **About:** Pluck massive vine in the Flames, kill the vines and give them to Balaban at the forge. The massive one gives 80 Rohm Giddor reputation and opens the way to the tempering pool, the smaller ones give 20 each.
 
 ### A small pouch
 

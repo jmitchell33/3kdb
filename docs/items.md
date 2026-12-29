@@ -1,6 +1,6 @@
 # Items
 
-The 5,271 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,315 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -9,13 +9,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 
 ## Realms
 
-- [Chaos](#chaos) (180 areas)
-- [Fantasy](#fantasy) (224 areas)
-- [Science](#science) (88 areas)
+- [Chaos](#chaos) (182 areas)
+- [Fantasy](#fantasy) (228 areas)
+- [Science](#science) (89 areas)
 - [Pinnacle](#pinnacle) (2 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (282 items)
-- [Area not known](items/noarea.md) (852 items)
+- [Area not known](items/noarea.md) (856 items)
 
 ## Chaos
 
@@ -32,6 +32,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Aquarium](items/aquarium.md) | 2 |
 | [Archon](items/archon.md) | 7 |
 | [Ashridge Acres](items/ashridgeacres.md) | 4 |
+| [Atlantis](items/atlantis.md) | 3 |
 | [Barney's Studio](items/barneysstudio.md) | 4 |
 | [BBN Planet](items/bbnplanet.md) | 3 |
 | [Beavis and Butthead](items/beavisandbutthead.md) | 4 |
@@ -104,7 +105,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Ice Fishing](items/icefishing.md) | 2 |
 | [Illuminati Pyramid](items/illuminatipyramid.md) | 8 |
 | [Innerspace](items/innerspace.md) | 3 |
-| [Jack's House](items/jackshouse.md) | 3 |
+| [Jack's House](items/jackshouse.md) | 4 |
 | [Jag's Bar](items/jagsbar.md) | 14 |
 | [Kandy Mountain](items/kandymountain.md) | 1 |
 | [Kareless Kanga's](items/karelesskangas.md) | 2 |
@@ -154,7 +155,8 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Red Barchetta](items/redbarchetta.md) | 5 |
 | [ROTC](items/rotc.md) | 1 |
 | [Seinfeld Studio Set](items/seinfeldstudioset.md) | 15 |
-| [Sesame Street](items/sesamestreet.md) | 1 |
+| [Sesame Street](items/sesamestreet.md) | 9 |
+| [Shady Oaks Asylum](items/shadyoaksasylum.md) | 4 |
 | [Silicon Caverns](items/siliconcaverns.md) | 2 |
 | [Simpsons 2.0](items/simpsons20.md) | 64 |
 | [Sin City](items/sincity.md) | 7 |
@@ -184,7 +186,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [The Ten Commandments](items/tencommandments.md) | 1 |
 | [The Zodiac](items/zodiac.md) | 10 |
 | [Toddler House](items/toddlerhouse.md) | 2 |
-| [Tornado](items/tornado.md) | 1 |
+| [Tornado](items/tornado.md) | 2 |
 | [Toy Factory](items/toyfactory.md) | 7 |
 | [Toy Store](items/toystore.md) | 13 |
 | [Tree of Life](items/treeoflife.md) | 3 |
@@ -229,6 +231,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Balur's Cave](items/balurscave.md) | 1 |
 | [Bandit Hut](items/bandithut.md) | 12 |
 | [Banshee's Lair](items/bansheeslair.md) | 69 |
+| [Banyan Tree](items/banyantree.md) | 1 |
 | [Barovia](items/barovia.md) | 7 |
 | [Beach](items/beach.md) | 1 |
 | [Black Pyramid](items/blackpyramid.md) | 17 |
@@ -247,7 +250,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Colosseum](items/colosseum.md) | 3 |
 | [Cottage](items/cottage.md) | 1 |
 | [Cove of the Three](items/coveofthethree.md) | 7 |
-| [Crevice in the Hills](items/creviceinthehills.md) | 1 |
+| [Crevice in the Hills](items/creviceinthehills.md) | 2 |
 | [Crystal Tunnel](items/crystaltunnel.md) | 5 |
 | [Dark Cavern](items/darkcavern.md) | 1 |
 | [Darklynd Park](items/darklyndpark.md) | 3 |
@@ -291,7 +294,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Geloe's Cottage](items/geloescottage.md) | 2 |
 | [Gnoll Outpost](items/gnolloutpost.md) | 8 |
 | [Gnome House](items/gnomehouse.md) | 1 |
-| [Grand Hall of Rohm Giddor](items/grandhallofrohmgiddor.md) | 1 |
+| [Grand Hall of Rohm Giddor](items/grandhallofrohmgiddor.md) | 4 |
 | [Great Lighthouse](items/greatlighthouse.md) | 5 |
 | [Great Well of Crenda](items/greatwellofcrenda.md) | 9 |
 | [Grindur](items/grindur.md) | 4 |
@@ -372,7 +375,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Sand Pit](items/sandpit.md) | 1 |
 | [Sarkath Khan](items/sarkathkhan.md) | 8 |
 | [Scorpion Caves](items/scorpioncaves.md) | 3 |
-| [Sea of Suffering](items/seaofsuffering.md) | 3 |
+| [Sea of Suffering](items/seaofsuffering.md) | 10 |
 | [Seacave](items/seacave.md) | 1 |
 | [Seal](items/seal.md) | 72 |
 | [Serinth](items/serinth.md) | 65 |
@@ -380,6 +383,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Shadow Dragon Lair](items/shadowdragonlair.md) | 1 |
 | [Shadow Tree](items/shadowtree.md) | 3 |
 | [Shansabyk's Castle](items/shansabykscastle.md) | 4 |
+| [Shaolin Temple](items/shaolintemple.md) | 1 |
 | [Sin'Jun's Cave](items/sinjunscave.md) | 6 |
 | [Snake Pit](items/snakepit.md) | 1 |
 | [Snowbeast](items/snowbeast.md) | 5 |
@@ -420,6 +424,8 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Treant Forest](items/treantforest.md) | 3 |
 | [Troll Alliance](items/trollalliance.md) | 1 |
 | [Troll Bridge](items/trollbridge.md) | 5 |
+| [Troll Forest](items/trollforest.md) | 2 |
+| [Tunnels of Rohm Giddor](items/tunnelsofrohmgiddor.md) | 4 |
 | [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](items/unknownicecavelonelykeepobsidiantower.md) | 6 |
 | [Uslopta's Tower](items/usloptastower.md) | 2 |
 | [Vago's Stronghold](items/vagosstronghold.md) | 5 |
@@ -520,6 +526,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Valley of the Tribes](items/valleyofthetribes.md) | 7 |
 | [Voodoo Scavengers](items/voodooscavengers.md) | 13 |
 | [Warhammer 40,000](items/warhammer40000.md) | 31 |
+| [Water Tower](items/watertower.md) | 6 |
 | [Wax Museum](items/waxmuseum.md) | 7 |
 | [Weather Station](items/weatherstation.md) | 13 |
 | [Whorehouse](items/whorehouse.md) | 14 |

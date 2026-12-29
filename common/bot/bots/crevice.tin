@@ -1,0 +1,38 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Crevice in the Hills};
+#var check_room 0;
+
+#var bot_message_1 '----  CREVICE IN THE HILLS STEPPER  ----';
+#var bot_message_2 '----  ALONG CAME A SPIDER  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Jiggling the web lets the Atterkopp pull you into its lair, and touching the circle brings out a shade.;
+#NOP -- The lair is dark until the spider dies, so the room is looked at again after that.;
+#NOP -- With the spider already dead the web does nothing, and the step out of the lair is skipped.;
+#NOP -- The Dark Magus behind the door shrugs off every hit, so his chamber is left out.;
+#action {^As it fades, so does the shroud of darkness.$}
+{
+    glance;
+} {1};
+#action {^You jiggle the web.  Nothing happens.$}
+{
+    #map undo;
+    #var bot[await] 0;
+    #var bot[move_sent] 0;
+    #math bot[step] {$bot[step] + 1};
+    #var bot[walk] 0;
+    .bot;
+} {1};
+
+#var {bot[path]} {se;jiggle web;open door;nw;w;{touch circle;glance};w;sw;w;e;ne;e;e};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Atterkopp} {target} {atterkopp}}};
+#list botmobs add {{{long} {Shade} {target} {shade}}};
+#list botmobs add {{{long} {A snapdragon} {target} {snapdragon}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

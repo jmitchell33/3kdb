@@ -15,3 +15,27 @@
 - **Way in roams:** `go sausagedimensions` finds the way in and takes it, `chaosfind sausagedimensions` only walks you to it (A wibbly-wobbly frankfurter).
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 2,694 coins (with 6/6 fleecing) and 6 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| )-(  )-(  )-(  )-( | 4,051 to 6,546 | 0 | 0 | 0 |  |
+| Meat Man | 5,569 to 6,017 | 440 | 880 | 0 |  |
+| )-(  )-(  )-( | 2,452 to 5,894 | 0 | 0 | 0 |  |
+| P.J. Kludgenstone, the frankfurter tycoon | 5,712 to 5,849 | 0 | 0 | 0 | The biggest frankfurter in the world(!) |
+| Sergeant Sausage | 5,628 | 880 | 880 | 0 |  |
+| )-(  )-(  )-(  )-(  )-(  )-( | 3,216 | 0 | 0 | 0 |  |
+| )-(  )-(  )-(  )-(  )-(  )-(  )-(  )-( | 3,014 | 220 | 220 | 0 |  |
+| )-(  )-( | 2,148 to 2,986 | 0 | 0 | 0 |  |
+| A Carcass (huge) (frozen) | 2,534 to 2,881 | 0 | 0 | 0 | A wiggly piece of meat, A sachet of powdered garlic, A sachet of powdered olive |
+| )-( | 1,136 to 1,409 | 98 | 195 | 0 | A sachet of powdered peanut |
+| )-(  )-(  )-(  )-(  )-(  )-(  )-( | 1,400 | 0 | 0 | 0 |  |
+| )-(  )-(  )-(  )-(  )-( | 1,178 | 0 | 0 | 0 |  |
+|  | 370 to 781 | 34 | 195 | 0 |  |
+| Huge Lump of Sausage Meat | 374 to 760 | 567 | 1,100 | 0 |  |
+| Lump of Sausage Meat | 327 to 339 | 0 | 0 | 0 | coins (494), coins (270), sausage |
+| Small Lump of Sausage Meat | 183 | 0 | 0 | 0 | sachet |
+| Tiny Lump of Sausage Meat | 149 to 163 | 0 | 0 | 0 |  |

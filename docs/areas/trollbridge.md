@@ -32,6 +32,6 @@ Not all of this was checked in game yet. In game: `adata mobinfo trollbridge`
 
 | Mob | Class | Align | Carries | Notes |
 |---|---|---|---|---|
-| Gwillim | 54k |  |  | River Troll hidden under the bridge in Fantasy, together with Merrem. Aggressive, regenerates, does not hunt. The two together are a tough fight, peace helps. |
-| Merrem | 55k |  |  | Female River Troll hidden under the bridge in Fantasy, together with Gwillim. Aggressive, regenerates, does not hunt. Weak to mind and energy. The two together are a tough fight, peace helps. |
+| Gwillim | 54k |  |  | River Troll hidden under the bridge in Fantasy, together with Merrem. Aggressive, regenerates, and can turn up later in other areas to attack you again. The two together are a tough fight, peace helps. |
+| Merrem | 55k |  |  | Female River Troll hidden under the bridge in Fantasy, together with Gwillim. Aggressive, regenerates, and can turn up later in other areas to attack you again. Weak to mind and energy. The two together are a tough fight, peace helps. |
 | River Troll |  |  |  | Two live beneath the bridge. Be careful. |

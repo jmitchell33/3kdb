@@ -9,6 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4s, 2ne, 4e
 - **Getting back:** 4w, 2sw, 4n, vortex
+- **Bot mobs:** Jack, The Giant
+- **Bots:** `jackshouse`
+- **Note:** Kill Jack for the magic beans, then open window and toss beans out window. A beanstalk grows in the garden (s, ne), and climb beanstalk takes about 15 seconds. The Giant is at the top.
 - **More:** Difficulty among Chaos areas: fairly hard.
 
 [All areas](../areas.md)
@@ -19,8 +22,8 @@ One bot round gave 0 coins (with 6/6 fleecing) and 6 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| The Giant | 49,853 | 0 | 0 | 1 | Gold Cloth cloak, Fur Boots, Titanium Armour, Zirconian ring, A shiny flute |
-| Jack | 24,178 | 0 | 0 | 1 | Some magic beans |
+| The Giant | 49,853 to 53,693 | 0 | 0 | 1 | Fur Boots, A shiny flute, Gold Cloth cloak, Titanium Armour, Zirconian ring, Crystalline Cloak, A suit of armor, Bronze ring |
+| Jack | 24,178 to 25,959 | 0 | 0 | 1 | Some magic beans |
 
 ## Mob info
 

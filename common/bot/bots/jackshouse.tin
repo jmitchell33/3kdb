@@ -1,0 +1,54 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Jack's House};
+#var check_room 0;
+
+#var bot_message_1 '----  JACK'S HOUSE STEPPER  ----';
+#var bot_message_2 '----  FEE FI FO FUM  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Jack drops magic beans. Thrown out of his window they grow a beanstalk in the garden, and the Giant is at its top.;
+#var {bot[path]} {n;{.jh_beans};s;ne;{.jh_look};climb beanstalk;d;sw};
+
+#var jh_stalk 0;
+
+#NOP -- The beans are kept as they drop, so no bag action takes them before they are thrown.;
+#action {^Some magic beans: Ok.$} {
+    #send {keep beans};
+} {1};
+
+#action {%*A giant beanstalk.%*} {
+    #var jh_stalk 1;
+} {1};
+
+#NOP -- .jh_beans: bot step in Jack's house, throw the beans out of the window.;
+#alias {.jh_beans} {
+    .pause;
+    #send {unkeep beans};
+    #send {open window};
+    #send {toss beans out window};
+    #delay {jh_beans} {..} {1.5};
+};
+
+#NOP -- .jh_look: bot step in the garden. Without a beanstalk the climb and the way back down are skipped.;
+#alias {.jh_look} {
+    .pause;
+    #var jh_stalk 0;
+    #send {look};
+    #delay {jh_look} {
+        #if {$jh_stalk == 0} {
+            #echo {<ffa>No beanstalk in the garden, so the Giant is left out this lap.<088>};
+            #math bot[step] {$bot[step] + 2};
+        };
+        ..;
+    } {1.5};
+};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Jack} {target} {jack}}};
+#list botmobs add {{{long} {The Giant} {target} {giant}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

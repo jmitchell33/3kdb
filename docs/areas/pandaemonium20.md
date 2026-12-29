@@ -3,7 +3,7 @@
 **Chaos**, mob class 2.3M to 216M
 
 - **Creator:** Revelation
-- **Align:** Evil - 15 (baal, black guard \x7bhellfire\x7d, daemon guard \x7bempowered\x7d, daemon guard empowered, dagon, huge demon \x7bblood-soaked\x7d, ...)
+- **Align:** Evil - 15 (baal, black guard (hellfire), daemon guard (empowered), daemon guard empowered, dagon, huge demon (blood-soaked), ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 500 a clear Items - Mulcifer's Hammer, Mask of Isis, Fire Ring, Black Chain, Black Gauntlets, Blood Plate, Daemon plate, Beating heart, Hellhound Claws
 - **Rooms:** 28

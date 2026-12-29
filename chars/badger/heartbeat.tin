@@ -896,6 +896,10 @@
 #NOP -- most get all and put all in box passes, and most loads out of the bags;
 #var bbox[max_passes] 100;
 #var bbox[max_loads] 100;
+#NOP -- refilled is 1 when loot went back into the pocket or a bag at the box, redo counts the extra rounds for it.;
+#NOP -- The You put action in gypsyid.tin sets refilled.;
+#var bbox[refilled] 0;
+#var bbox[redo] 0;
 #NOP -- the trip running: box for the mage box, bank for a banknow trip (aliases.tin);
 #var bbox[kind] box;
 #NOP -- A bank trip deposits everything above keep (100 more stays for the deposit fee), or withdraws up to keep;
@@ -946,6 +950,8 @@
 #NOP -- stop the trip. A bot trip leaves the bot paused where you are;
 #alias {.bbox_abort}
 {
+    #undelay {bbox_redo};
+    #var bbox[redo] 0;
     #var bbox[state] idle;
     #NOP -- On a ride the rest of the walk is dropped too, so you stay where it lands;
     #if {&{ride} && "$ride[state]" == "wait"}
@@ -1682,6 +1688,7 @@
         #return;
     };
     #var bbox[state] box;
+    #var bbox[refilled] 0;
     #var bbox[passes] 0;
     #var bbox[single] 0;
     #var bbox[left] -1;
@@ -1876,6 +1883,20 @@
 #NOP -- ident.tin), but never what you carried when you got here (bbox_own). %1 is a warning to show, if any;
 #alias {.bbox_tidy}
 {
+    #NOP -- A mob that followed you here gets looted when it dies, and that puts the whole pile back in the pocket.;
+    #NOP -- So the box starts over once the fight is done. Nothing is disposed of before that, it could be loot.;
+    #if {"$incombat" == "1"}
+    {
+        #delay {bbox_redo} {#if {"$bbox[state]" == "box"} {.bbox_tidy {%1}}} {3};
+        #return;
+    };
+    #if {$bbox[refilled] && $bbox[redo] < 3}
+    {
+        #math bbox[redo] {$bbox[redo] + 1};
+        .bbox_echo {loot went back into your bags during a fight here, emptying them again.};
+        .bbox_at_box;
+        #return;
+    };
     #var bbox[msg] {%1};
     #var bid_own {$bbox_own};
     .bid_trash {.bbox_tidied};
@@ -1938,6 +1959,7 @@
 #NOP -- Bags are empty now. %1 is a warning to show, if any. A bot trip goes back, magebox stays here;
 #alias {.bbox_done}
 {
+    #var bbox[redo] 0;
     #var gid[state] idle;
     #var gid[bags_full] 0;
     #if {"%1" != ""}

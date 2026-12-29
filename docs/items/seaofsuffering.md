@@ -4,9 +4,16 @@ Items from [Sea of Suffering](../areas/seaofsuffering.md) in Fantasy. In the gam
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
-| blood sword (enchanted) | Sword | WC 40 | Jueyuan, Monk Captain |
-| Book of Dexterity | Book |  | Jueyuan, Monk Captain |
+| blood sword (enchanted) | Sword | WC 40 | Jueyuan |
+| Book of Dexterity | Book |  | Jueyuan |
 | Book of Wisdom | Book |  | Jueben, the Old Monk |
+| A dull, sardonyx blade |  |  | Skinny Monk |
+| A glowing, steel no-dachi (enchanted) |  |  | Monk Guard |
+| A heavy, steel blade |  |  | Monk Guard |
+| A jagged, mithril falchion (enchanted) |  |  | Monk Guard |
+| a rolled up vellum scroll |  |  | Jueyuan |
+| A runed, steel no-dachi | Two-handed sword | WC 9 | Monk Guard |
+| A spiked, granite claymore | Two-handed sword | WC 8 | Monk Guard |
 
 ## Details
 
@@ -25,7 +32,7 @@ Items from [Sea of Suffering](../areas/seaofsuffering.md) in Fantasy. In the gam
 - **Mob class:** 130k
 - **Spawns:** every reset
 - **Stats:** +2 dex
-- **About:** Read it for +2 dexterity until you log out. Jueyuan is a fairly hard fight in a dangerous area. Wimpy from the fight is possible but risky.
+- **About:** Read it for +2 dexterity for about 5 and a half hours. Jueyuan is a fairly hard fight in a dangerous area. Wimpy from the fight is possible but risky.
 
 ### Book of Wisdom
 
@@ -38,5 +45,24 @@ Items from [Sea of Suffering](../areas/seaofsuffering.md) in Fantasy. In the gam
 - **Before identify:** misc
 - **Weight:** light
 - **Examine:** Take your chances. This manual may teach you how to be more wise. It looks light.
+
+### a rolled up vellum scroll
+
+- **Weight:** light
+- **Examine:** This rolled up vellum manuscript carefully describes the intricate moves involved in the execution of a Mawashi-Geri strike. This devastating martial arts move is also known as the 'Roundhouse Kick' and can deliver a deadly and sometimes debilitating blow against a well trained monk's opponent. Only a wise and agile individual would have the chance of understanding and LEARNing the intricacies of this fantastic attack. It looks light.
+
+### A runed, steel no-dachi
+
+- **Before identify:** sword
+- **WC in game:** 9 (edged)
+- **Weight:** light
+- **Examine:** There is not anything special about this no-dachi. This weapon is in perfect condition. This weapon's classifications: 9 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It looks light.
+
+### A spiked, granite claymore
+
+- **Before identify:** sword
+- **WC in game:** 8 (edged)
+- **Weight:** not too heavy
+- **Examine:** There is not anything special about this claymore. This weapon is in perfect condition. This weapon's classifications: 8 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 [All items](../items.md)

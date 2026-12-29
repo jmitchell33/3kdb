@@ -466,10 +466,9 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Boots of the Hare
 
 - **About:** Cursed. Makes the wearer flee the room at random times.
-- **Before identify:** boots
 - **Resists in game:** 5 edged, 5 blunt, 9 ice, 2 acid, 2 electric
 - **Weight:** light
-- **Examine:** Lined with the brown fur of a mountain hare, these soft leather shoes were made to be comfortable for traveling. Not only will these rabbit fur boots help to keep your feet nice and warm, but they should also offer a little defense from attacks. The boots are in perfect condition. This armor has the following resistances: 5 edged, 5 blunt, 9 ice, 2 acid, 2 electric It looks light.
+- **Examine:** Lined with the brown fur of a mountain hare, these soft leather shoes were made to be comfortable for traveling. Not only will these rabbit fur boots help to keep your feet nice and warm, but they should also offer a little defense from attacks. The boots are in perfect condition. This armor has the following resistances: 5 edged, 5 blunt, 9 ice, 2 acid, 2 electric It looks light. Miritar peers out through your eyes ..
 
 ### Bracers of Skill
 

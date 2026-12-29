@@ -3,7 +3,7 @@
 **Science**, mob class 149 to 93k
 
 - **Creator:** Thumpson
-- **Align:** Good - 2 (asteroid, star) Neutral - 6 (black hole, neutron star, pluto \x7bdwarfed\x7d, saturn, solar flare, venus)
+- **Align:** Good - 2 (asteroid, star) Neutral - 6 (black hole, neutron star, pluto (dwarfed), saturn, solar flare, venus)
 - **Rewards:** Quest - #69 Scavenger Hunt
 - **Reputation:** Pinnacle Tower
 - **Rooms:** 26

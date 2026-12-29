@@ -1000,6 +1000,17 @@
 #NOP -- Winning Jeopardy sends you back out to the End of the Alley.;
 #action {^need to try a different game. Sorry.$} {#map goto 16702} {2};
 
+#NOP Atlantis;
+#NOP -- The palace turns you back at the gates once you have done the Atlantis quest.;
+#action {^You fondly remember your adventures in Atlantis, and decide to leave$} {mapUndo} {2};
+#NOP -- The guard at the pool only lets you dive with a magic bracelet from the cyclops treasure room.;
+#action {^The guard steps in front of you and says, 'You do not have the symbol$} {
+    mapUndo;
+    #echo {<ffa>You need a magic bracelet to dive in. Search the cave in the generator room, go n and take bracelet.<088>};
+} {2};
+#NOP -- The iron gate north of the town stays shut without the mayor's key.;
+#action {^The gate is closed!$} {.mapStayed} {2};
+
 #NOP Billy Bob's Big Top Circus;
 #NOP -- The albino tiger keeps you in the Tiger Cage until it is dead.;
 #action {^The tiger grabs you with a mighty claw and you fall backwards.$} {.map_block albino tiger} {2};
@@ -2544,6 +2555,130 @@
 
 #NOP Phantom Ship;
 #action {^The ship finally reaches a small cove where it gradually} {#map goto 25844}
+#NOP -- Once you have done the Hidden Treasure quest the sea throws you back on the rocks, and the ship can't be reached again.;
+#action {^You awake in a familiar place...$}
+{
+    #if {"$ride[name]" == "phantom_ship" && "$ride[state]" != ""}
+    {
+        ridestop;
+    };
+    #map goto 25845;
+    #echo {<ffa>The Phantom Ship is closed to you, since you have done its quest.<088>};
+} {2};
+
+#NOP Shady Oaks Asylum;
+#NOP -- Opening the medicine cabinet behind the desk sends you back over it to the main hall.;
+#action {^You quickly jump back over the desk to avoid being noticed.$} {#map goto 22048} {2};
+
+#NOP Shaolin Temple;
+#NOP -- The guardian monk only lets the very wise into the library, everyone else has to get past him first.;
+#action {^Jueben steps in front of you.$} {.map_block jueben} {5};
+#NOP -- The monks only let you stay in the hidden library for about a minute, then you land at the library entrance.;
+#action {^Suddenly monks appear from the darkness and throw you out on your$} {#map goto 25563} {2};
+
+#NOP Sea of Suffering;
+#NOP -- Three monks on the last beach keep you in the painting until all of them are dead.;
+#action {^The monk blocks you with his staff.$} {.map_block monk} {5};
+#NOP -- The painting pulls you in without showing the room, so a glance shows it to bots and speedruns.;
+#action {^struggle to stay afloat. Amazingly, you notice that none of %*$} {#send {glance}} {2};
+
+#NOP Banyan Tree;
+#NOP -- The dazed man at the edge of the tree lets nobody in while he lives.;
+#action {^The man blocks your path!$} {.map_block man} {5};
+#NOP -- The first climb wakes the tree. You fall back to the trunk and a tree spirit and four branches attack.;
+#action {^Suddenly the tree comes to life and knocks you down!$} {.map_block spirit} {5};
+#NOP -- The rotting beast in the cage lets nobody climb out while it lives.;
+#action {^The beast blocks your path!$} {.map_block beast} {5};
+#NOP -- The branches show no exits, and a way that isn't there answers with this.;
+#action {^The branches become too thick %w.$} {mapUndo} {2};
+
+#NOP Crevice in the Hills;
+#NOP -- With the spider dead the web does nothing and you stay where you are.;
+#action {^You jiggle the web.  Nothing happens.$} {.mapStayed} {2};
+
+#NOP Tunnels of the Rohm Giddor;
+#NOP -- The dwarven statue on the stairs keeps you out.;
+#action {^The dwarven statue blocks your path!$} {.map_block statue} {5};
+#NOP -- A mosasaur under the water attacks and holds you in the pool until it is dead. The craft goes around it.;
+#action {^Your path is blocked by something under the water!$} {.map_block mosasaur} {5};
+#NOP -- The royal guard keeps you out of the post north of the dwellings.;
+#action {^A guard blocks your path!$} {.map_block guard} {5};
+#NOP -- The King whispers the watchword for the stairs down to Mirrindar. The map says it to Orran on the way down.;
+#action {^Leufarr whispers: The watchword is: %w$} {
+	#var rohm_watchword {%1};
+	.mirror_lap;
+} {5};
+#NOP -- Orran only lets you down after he hears the watchword.;
+#action {^Orran says: I'm sorry, I can't let you go down there.$} {
+	.map_block orran;
+	#showme {<138>Rohm Giddor:<088> Orran wants the watchword. Say <178>watchword<088> to the King in his chamber, then try again.<099>};
+} {5};
+#NOP -- The mirror walls of Mirrindar shift while you walk, and a shut one stops the move.;
+#action {^You crash into a mirror-like wall!$} {.mirror_wall} {5};
+#NOP -- .mirror_wall: a bot takes the way around to the room it was going to, through exits that are open here.;
+#NOP -- The way around takes the place of the step in bot[steps], and .mirror_lap puts the path back at the start of a lap.;
+#alias {.mirror_wall} {
+	#if {"$bot[active]" != "1" || "$bot[paused]" == "1"} {
+		mapUndo;
+		.swalk_slipped;
+		#return;
+	};
+	#map undo;
+	#var bot[await] 0;
+	#var bot[move_sent] 0;
+	#math bot[step] {$bot[step] - 1};
+	#map get roomexits mirror_exits;
+	#var mirror_to {$mirror_exits[$bot[steps][$bot[step]]]};
+	#var mirror_way {};
+	#NOP -- The rooms seen on the way around count while it keeps running into walls, and are forgotten after 5 seconds without one.;
+	#delay {mirror_seen} {#unvar swalk_seen} {5};
+	#if {"$mirror_to" != ""} {
+		.swalk_shut;
+		#line quiet {#map find {$mirror_to}};
+		#path get length mirror_len;
+		.swalk_shut_back;
+		#if {$mirror_len == 0} {
+			#unvar swalk_seen;
+			.swalk_shut_exits;
+			#line quiet {#map find {$mirror_to}};
+			#path get length mirror_len;
+			.swalk_shut_back;
+		};
+		#if {$mirror_len > 0} {
+			#path save forward mirror_way;
+		};
+	};
+	#if {"$mirror_way" == ""} {
+		#echo {<faa>BOT BLOCKED AT STEP $bot[step], no way around the mirrors - PAUSED<088>};
+		.pause;
+		#return;
+	};
+	#list bot[steps] delete {$bot[step]};
+	#var mirror_pos {$bot[step]};
+	#foreach {$mirror_way} {mirror_dir} {
+		#list bot[steps] insert {$mirror_pos} {$mirror_dir};
+		#math mirror_pos {$mirror_pos + 1};
+	};
+	#var bot[detours] 1;
+	#var bot[walk] 0;
+	.bot;
+};
+#alias {.mirror_lap} {
+	#if {"$bot[active]" == "1" && "$bot[detours]" == "1"} {
+		#list bot[steps] create {$bot[path]};
+		#var bot[detours] 0;
+	};
+};
+#alias {.rohm_down} {
+	#if {&{rohm_watchword}} {
+		say $rohm_watchword;
+	};
+	#send {d};
+};
+
+#NOP Water Tower;
+#NOP -- The tower guard keeps you off the ladder to the platform until he is dead.;
+#action {^The guard won't let you.$} {.map_block guard} {5};
 
 #NOP Puddle;
 #NOP -- The mud puddle roams the streets of Chaos. The puddle ride catches the way in (priority 3), this is for sinking in by hand.;
@@ -4366,7 +4501,15 @@
 
 #NOP Tornado;
 #NOP -- The d from the apex of the tornado only works when you are light enough, otherwise you are shot back up and the map stays put.;
-#action {^thrown out of the tornado's grasp!!!$} {mapUndo} {2};
+#action {^thrown out of the tornado's grasp!!!$}
+{
+    mapUndo;
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1"}
+    {
+        .pause;
+    };
+    #echo {<ffa>You carry too much to leave the tornado. Put some things down and go d again, or teleport out.<088>};
+} {2};
 #NOP Red Barchetta;
 #NOP -- Sitting in the chair by the fireside ends the song and puts you back in the CD shop of the Book Nook.;
 #NOP -- A walk through the chair has moved the map on already, so the map is only moved when it is still at the fireside.;

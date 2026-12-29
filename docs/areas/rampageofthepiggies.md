@@ -18,12 +18,10 @@
 
 ## Counted kills
 
-One bot round gave 226 coins (with 6/6 fleecing) and 2 items.
+One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Gwillim the River-Troll | 67,512 | 211 | 211 | 1 | Troll Hide |
-| Merrem the River-Troll | 63,942 | 15 | 15 | 2 | Troll Hide |
 | Grundy | 32,354 to 32,777 | 0 | 0 | 1 |  |
 | Gordon the guard | 27,577 to 30,062 | 0 | 0 | 1 |  |
 | Candie the sow | 22,823 | 0 | 0 | 1 |  |

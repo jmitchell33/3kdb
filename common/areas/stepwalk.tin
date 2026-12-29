@@ -80,6 +80,7 @@
 #NOP --   With another player already in there the walk climbs back up and stops. The queen keeps you in, and she is left for you to kill.;
 #NOP --   NASTAR: guards on the second, fourth and fifth floors hold you in the room until they are dead.;
 #NOP --   Death Taco: the way out drops to the floor under the slide, and roaches and the Rabid Chihuahua there keep you in until they are dead.;
+#NOP --   Mirrindar under the Grand Hall of Rohm Giddor: the mirror walls shift as you walk, so each step takes a way that is open now.;
 #NOP -- A bot start (+bot, a bot cycle) whose start room is in a zone walks there the same way, see .swalk_hold_bot.;
 #NOP -- go (maphelper.tin) uses it too.;
 #NOP -- A go out of a zone with out 1 steps until it has left the zone, then speedwalks the rest.;
@@ -114,6 +115,8 @@
 #NOP -- settle <ticks> in a zone waits that many ticks (0.2 seconds each) in each room before the next step.;
 #NOP -- It is for a push that comes right after the room line, like the Taslen wind, so the map follows it before the walk goes on.;
 #NOP -- sometimes <words> in a zone (a regex) are exits a room only shows once they are opened, so they are left out when the exits are compared.;
+#NOP -- listed <names> in a zone (a regex) are rooms where only the exits in the room line are open right now.;
+#NOP -- The walk leaves the others out when it picks the next step.;
 #NOP -- compass 1 in a zone compares only compass exits, for rooms with an exit the room line leaves out.;
 #NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted.;
 #var swalk_zone {
@@ -181,6 +184,7 @@
     {Taslen Desert}{{area}{Taslen|Dune Cave|Tomb of Rutha-Al}{start}{26740}{names}{Desert|Wastelands|A hot, hot desert|Odd Stone in the Desert}{all}{Dune Cave|Tomb of Rutha-Al}{out}{1}{settle}{3}{compass}{1}}
     {Mount Silvermoon}{{area}{Mountain|Mount Silvermoon}{start}{25642}{names}{Blood Stained Trail|Narrow Mountain Pass \((?!e,d,mine|nest)|Pile of Bones|Crimson Mountainside|Forbidden Slopes|Holy Ground|Before a Ledge|A Reed-Thin Ledge|Dragon's Nest|Gates of Silvermoon}{all}{Mount Silvermoon}{out}{1}{wait}{1}{nokill}{1}{bot_kill}{1}}
     {Magic The Gathering}{{area}{Magic The Gathering}{start}{21394}{names}{}{out}{1}}
+    {Mirrindar}{{area}{Grand Hall of the Rohm Giddor}{start}{7903}{names}{Mirrindar|Shaft|Flames|Forge|Pits|Concavity|Passage \((se,n|nw,s,w)\)}{out}{1}{listed}{Mirrindar}}
     {Alien Ship 1.0}{{area}{Alien/Alpha}{start}{34699}{names}{Near the reactor|Reactor Control Console|An air chamber|A small room|Inside the reactor}{out}{1}{sometimes}{core|crack}{kill}{alien}{kill_rooms}{Near the reactor}{player_back}{climb up}{stop_for}{queen}}
     {Alien Ship 2.0}{{area}{Alpha Team and Alien Ship 2.0}{start}{7825}{names}{Near the reactor|Reactor Control Console|An air chamber|A small room|Inside the reactor}{out}{1}{sometimes}{core|crack}{kill}{alien}{kill_rooms}{Near the reactor}{player_back}{climb up}{stop_for}{queen}}
 };
@@ -390,6 +394,21 @@
             #var swo_ok 1;
         };
     };
+    #NOP -- In a listed room some exits are shut, so every exit in the room line only has to be on the map.;
+    #elseif {$swo_in == 1 && @swalk_listed{}} {
+        #if {"@swalk_title{$swo_name}" == "@swalk_title{$room_short}"} {
+            #var swo_ok 1;
+            #map get roomexits swo_map;
+            #var swo_open {@swalk_exits{$room_short}};
+            #replace swo_open {^,} {};
+            #replace swo_open {,} {;};
+            #foreach {$swo_open} {swo_dir} {
+                #if {!&{swo_map[$swo_dir]}} {
+                    #var swo_ok 0;
+                };
+            };
+        };
+    };
     #elseif {$swo_in == 1} {
         #if {"@swalk_exits{$swo_name}" != ""} {
             #if {"@swalk_exits{$swo_name}" == "@swalk_exits{$room_short}"} {
@@ -414,6 +433,58 @@
         };
     };
     #var result $swo_ok;
+};
+
+#NOP -- @swalk_listed{}: 1 when only the exits in the room line are open in this room (listed in the zone).;
+#function {swalk_listed} {
+    #var result 0;
+    #if {"$swalk_zone[$swalk[zone]][listed]" != ""} {
+        #map get roomname swl_name;
+        #regex {$swl_name} {^{$swalk_zone[$swalk[zone]][listed]}} {
+            #var result 1;
+        };
+    };
+};
+
+#NOP -- .swalk_shut and .swalk_shut_back: keep the exits that are not in the room line out of the path while it is worked out,;
+#NOP -- and open them again straight after.;
+#NOP -- swalk_seen counts how often this walk stood in each room. A room it has been in twice is left out too,;
+#NOP -- or two rooms that each point to the other one would send you back and forth.;
+#alias {.swalk_shut} {
+    #var swalk_shut_list {};
+    #map get roomvnum sws_here;
+    #if {!&{swalk_seen[$sws_here]}} {
+        #var swalk_seen[$sws_here] 0;
+    };
+    #math swalk_seen[$sws_here] {$swalk_seen[$sws_here] + 1};
+    .swalk_shut_exits;
+};
+
+#alias {.swalk_shut_exits} {
+    #map get roomexits sws_map;
+    #var sws_open {@swalk_exits{$room_short},};
+    #foreach {*sws_map[]} {sws_dir} {
+        #var sws_shut 1;
+        #regex {$sws_open} {,$sws_dir,} {
+            #var sws_shut 0;
+            #if {&{swalk_seen[$sws_map[$sws_dir]]}} {
+                #if {$swalk_seen[$sws_map[$sws_dir]] >= 2} {
+                    #var sws_shut 1;
+                };
+            };
+        };
+        #if {$sws_shut} {
+            #line quiet {#map exit {$sws_dir} {flags} {2}};
+            #list swalk_shut_list add {$sws_dir};
+        };
+    };
+};
+
+#alias {.swalk_shut_back} {
+    #foreach {$swalk_shut_list[%*]} {sws_dir} {
+        #line quiet {#map exit {$sws_dir} {flags} {0}};
+    };
+    #var swalk_shut_list {};
 };
 
 #NOP -- @swalk_through{<vnum>}: the gate room to walk to first when the route from here to that room crosses a zone that;
@@ -669,6 +740,7 @@
     #if {"$swalk_zone[$swalk[zone]][wait]" == "1"} {
         #var swalk[wait] 1;
     };
+    #unvar swalk_seen;
     .swalk_mark_round;
     #NOP -- a bot that is started, resumed or stopped on the way ends the walk;
     #var swalk[bot] {@swalk_bot{}};
@@ -856,6 +928,10 @@
 #NOP -- .swalk_find: finds the path for the next step and leaves its length in swalk_len.;
 #alias {.swalk_find} {
     .swalk_udark_open {$swalk[target]};
+    #var swf_listed {@swalk_listed{}};
+    #if {$swf_listed} {
+        .swalk_shut;
+    };
     #NOP -- Quiet, since a target past a ride has no plain path and the fallback below handles it.;
     #line quiet {#map find {$swalk[target]}};
     #path get length swalk_len;
@@ -864,6 +940,17 @@
     #if {"$swalk_len" == "0" && "$swalk[mode]" == "out" && "$swalk_zone[$swalk[zone]][start]" != ""} {
         #line quiet {#map find {$swalk_zone[$swalk[zone]][start]}};
         #path get length swalk_len;
+    };
+    #if {$swf_listed} {
+        .swalk_shut_back;
+        #NOP -- Every open way leads to a room it has seen enough, so it forgets those and only leaves out the shut exits.;
+        #if {"$swalk_len" == "0"} {
+            #unvar swalk_seen;
+            .swalk_shut_exits;
+            #line quiet {#map find {$swalk[target]}};
+            #path get length swalk_len;
+            .swalk_shut_back;
+        };
     };
     .swalk_udark_close;
 };

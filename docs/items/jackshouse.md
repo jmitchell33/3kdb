@@ -5,6 +5,7 @@ Items from [Jack's House](../areas/jackshouse.md) in Chaos. In the game: `idata 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
 | Boots of Speed | Boots |  | The Giant |
+| Bronze ring |  |  | Giant |
 | A shiny flute |  |  | Giant |
 | Some magic beans |  |  | Jack |
 
