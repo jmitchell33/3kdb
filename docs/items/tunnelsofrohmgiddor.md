@@ -29,5 +29,8 @@ Items from [Tunnels of Rohm Giddor](../areas/tunnelsofrohmgiddor.md) in Fantasy.
 ### Stone Cloak
 
 - **Resists:** edged 10, blunt 10, fire 15, ice 10, energy 10, radiation 15
+- **Resists in game:** 10 edged, 10 blunt, 15 fire, 10 ice, 10 energy, 15 radiation
+- **Weight:** very heavy
+- **Examine:** Carved from stone and extremely heavy, this cloak certainly wouldn't be the best attire if mobility is a concern. It appears to be made of a hard igneous stone, perhaps granite. A slight shimmer runs through the stone, which may be a hint of magic or perhaps just an unusual but inane property. If you can manage to don this bulky garment it could protect you from some heavy blows, though it looks as likely to break upon impact. The cloak is in perfect condition. This armor has the following resistances: 10 edged, 10 blunt, 15 fire, 10 ice, 10 energy, 15 radiation It looks very heavy.
 
 [All items](../items.md)

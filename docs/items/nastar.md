@@ -12,6 +12,7 @@ Items from [NASTAR](../areas/nastar.md) in Science. In the game: `idata nastar`
 | Silicon armour | Armour |  | Guard, 5-armed Guard |
 | A small brown tab |  |  | Predator |
 | Super Conducting Dog Collar | Other |  | Dog |
+| Tin Potion of Vitality (golden liquid) |  |  | Scum |
 
 ## Details
 
@@ -62,5 +63,11 @@ Items from [NASTAR](../areas/nastar.md) in Science. In the game: `idata nastar`
 
 - **Weight:** very heavy
 - **Examine:** Inlaid with circuits and wires so tiny that even the most powerful microscope could not decipher the code of its functionality, this incredibly complex-looking dog collar is the choice accessory for a distinguished pup. It is large enough to be worn by a human, although the consequences of such action would be unknown. The other is in perfect condition. This armor has the following resistances: -10 edged, -10 blunt, -10 fire, -10 ice, -10 acid, -10 electric, -10 mind, -10 energy, -10 poison, -10 radiation It looks very heavy.
+
+### Tin Potion of Vitality (golden liquid)
+
+- **Before identify:** potion
+- **Weight:** light
+- **Examine:** This small vial contains a shimmering liquid that glows with a soft, golden light. The potion looks incredibly pure and magical, with the faint scent of herbs and honey rising from it. It is said that drinking this elixir can restore vitality and heal wounds. It looks light.
 
 [All items](../items.md)

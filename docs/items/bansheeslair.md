@@ -49,6 +49,7 @@ Items from [Banshee's Lair](../areas/bansheeslair.md) in Fantasy. In the game: `
 | Lead flask (yellow liquid) |  |  | Skeleton |
 | A long thin trident |  |  | Skeleton |
 | A long trident |  |  | Skeleton |
+| A long, bronze sai | Dagger | WC 8 | Skeleton |
 | Mithril flask (empty) |  |  | Skeleton |
 | Mithril flask (yellow liquid) |  |  | Skeleton |
 | Nickel flask (blue liquid) |  |  | Skeleton |
@@ -104,5 +105,12 @@ Items from [Banshee's Lair](../areas/bansheeslair.md) in Fantasy. In the game: `
 - **Weight:** not too heavy
 - **Special:** melee attacks
 - **Examine:** Once owned by Guyahi, the Banshee Queen, this is a finely crafted piece of true Elven craftsmanship. It appears to be crafted from fine metals with small ornate runes decorating the outer portion of the circular shaped amulet. It appears to have an opening in the middle, but you cannot physically get it opened. There is a strong magical force surrounding this piece. This item is bound to you. This item is legendary and you cannot possess more than one. The amulet is in pristine condition. It has a magical glow about it. This armor provides special defense against melee attacks. This armor has the following resistances: 5 edged, 5 blunt, 5 fire, 5 ice, 5 acid, 5 electric, 5 mind, 5 energy, 5 poison, 5 radiation It doesn't look too heavy.
+
+### A long, bronze sai
+
+- **Before identify:** dagger
+- **WC in game:** 8 (edged)
+- **Weight:** light
+- **Examine:** This is a long sai made of bronze. This weapon is in perfect condition. This weapon's classifications: 8 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
 
 [All items](../items.md)

@@ -20,6 +20,7 @@ Items from [Colosseum](../areas/colosseum.md) in Fantasy. In the game: `idata co
 ### Platemail +2
 
 - **Resists:** edged 18, blunt 18, fire 6, ice 6, acid 6, electric 2, mind 3, energy 5, poison 5, radiation 4
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** armour
 - **Resists in game:** 18 edged, 18 blunt, 6 fire, 6 ice, 6 acid, 2 electric, 3 mind, 5 energy, 5 poison, 4 radiation
 - **Level:** 10

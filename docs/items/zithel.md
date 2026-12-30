@@ -13,6 +13,7 @@ Items from [Zith-el](../areas/zithel.md) in Fantasy. In the game: `idata zith-el
 | Mace of Disruption | Mace |  | Kalandra |
 | Nether Robe | Heavy body |  | Kumahl |
 | Silvery dagger | Dagger | WC 14 | Rahshaiya |
+| A strangely glowing key |  |  | Kumahl |
 | Supple Leather Gloves | Gloves | AC 14 | Koh |
 
 ## Details
@@ -59,6 +60,7 @@ Items from [Zith-el](../areas/zithel.md) in Fantasy. In the game: `idata zith-el
 - **Mob class:** 52k
 - **Spawns:** unique
 - **About:** Light and unbreakable. Sufficient vs edged and blunt, fair vs mind, good vs energy, negative vs radiation, poor vs all else. Identifies as a robe but is worn as main armour, not as a cloak or light body.
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** armour
 - **Level:** 17
 - **Weight:** not too heavy
@@ -69,6 +71,10 @@ Items from [Zith-el](../areas/zithel.md) in Fantasy. In the game: `idata zith-el
 - **WC in game:** 14 (edged)
 - **Weight:** light
 - **Examine:** A dagger with a silver sheen upon its hilt and blade. Jewels are encrusted on the hilt and a large ruby sits at the pommel. Obviously ceremonial and most likely valuable. This weapon is in perfect condition. This weapon's classifications: 14 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
+
+### A strangely glowing key
+
+- **Examine:** A long and slender key with a faintly glowing aura.
 
 ### Supple Leather Gloves
 

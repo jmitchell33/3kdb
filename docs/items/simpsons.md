@@ -7,6 +7,7 @@ Items from [The Simpsons](../areas/simpsons.md) in Chaos. In the game: `idata si
 | Alpine Lederhosen | Armour |  | Uter |
 | Amethyst ring |  |  | Smithers |
 | Aura of Heavenly Protection | Other | AC 40 | Ned Flanders |
+| Aura of Heavenly Protection (shimmering) | Other | AC 120 | Ned Flanders |
 | An authentic Simpsons animation cel |  |  | Matt Groening |
 | Bart's Shorts |  |  | Bart |
 | Bart's Slingshot | Misc | WC 44 | Bart |
@@ -95,6 +96,17 @@ Items from [The Simpsons](../areas/simpsons.md) in Chaos. In the game: `idata si
 - **Resists in game:** 10 edged, 10 blunt, 10 energy, 10 radiation
 - **Weight:** light
 - **Examine:** This is a translucent copper film which feels like delicate Saran Wrap...it shimmers endlessly as the slightest breeze sends ripples and waves coursing across its surface. This is a heavenly item. The aura is in perfect condition. This armor has the following resistances: 10 edged, 10 blunt, 10 energy, 10 radiation It looks light.
+
+### Aura of Heavenly Protection (shimmering)
+
+- **Resists:** edged 30, blunt 30, energy 30, radiation 30
+- **Note:** SMD, lvl 17, legendary, 10 wis, 5 con, 5 cha
+- **Resists in game:** 30 edged, 30 blunt, 30 energy, 30 radiation
+- **Level:** 17
+- **Legendary:** yes
+- **Weight:** light
+- **Special:** melee attacks
+- **Examine:** This is a translucent copper film which feels like delicate Saran Wrap...it shimmers endlessly as the slightest breeze sends ripples and waves coursing across its surface. This is a heavenly item. This item is legendary and you cannot possess more than one. The aura is in perfect condition. You must be level 17 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 30 edged, 30 blunt, 30 energy, 30 radiation This looks the same as when you put it on. It looks light.
 
 ### An authentic Simpsons animation cel
 

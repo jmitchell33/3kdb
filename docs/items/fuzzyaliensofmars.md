@@ -6,6 +6,7 @@ Items from [Fuzzy Aliens of Mars](../areas/fuzzyaliensofmars.md) in Science. In 
 |---|---|---|---|
 | A bottle made of a strange material |  |  | Alien |
 | Fuzzy alien potion | Potion |  | fuzzy alien |
+| a round stone |  |  | Geneticist |
 
 ## Details
 
@@ -19,5 +20,10 @@ Items from [Fuzzy Aliens of Mars](../areas/fuzzyaliensofmars.md) in Science. In 
 - **Mob:** fuzzy alien
 - **Spawns:** every alien has one
 - **About:** Effect depends on the color of the potion. Cannot be identified.
+
+### a round stone
+
+- **Weight:** light
+- **Examine:** A round stone with some metallic patterns on it. It looks like it was meant to be put into something. It looks light.
 
 [All items](../items.md)

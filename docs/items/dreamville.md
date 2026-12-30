@@ -8,6 +8,7 @@ Items from [Dreamville](../areas/dreamville.md) in Fantasy. In the game: `idata 
 | Coral ring |  |  | The Dream Demon |
 | A curved gray wand |  |  | The Dream Demon |
 | Gold Amulet |  |  | The Dream Demon |
+| A large gold coin |  |  | Swamp Fiend |
 | A sparkling emerald |  |  | A Swamp Fiend |
 | Swamp Amulet |  |  | A Swamp Fiend |
 | Swamp Armour | Heavy body | AC 45 | A Swamp Scum |
@@ -30,6 +31,11 @@ Items from [Dreamville](../areas/dreamville.md) in Fantasy. In the game: `idata 
 - **Legendary:** yes
 - **Weight:** not too heavy
 - **Examine:** A long elegantly-honed blade fashioned from some pale gold-coloured metal. The hilt is black, and inlaid with bands of ivory. This item is legendary and you cannot possess more than one. This weapon is in perfect condition. This weapon's classifications: 18 (poison) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals poison damage. It doesn't look too heavy.
+
+### A large gold coin
+
+- **Weight:** light
+- **Examine:** A large gold coin A huge gold coin, bearing upon the obverse an image of an imposing man seated upon an ornate throne, and on the reverse a depiction of the emblem of the Dreamville mint - a crow in flight. Imprinted around the edge of the coin is the motto: Hope springs eternal. It looks light.
 
 ### A sparkling emerald
 

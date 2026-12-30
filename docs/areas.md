@@ -368,7 +368,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Garou Cave](areas/garoucave.md) | 360 to 4k | Good - 2 (shirokane, the guardian, silver wolf) |  | garoucave |
 | [Garrison](areas/garrison.md) | 73 to 9k | Good - 1 (soldier) |  |  |
 | [Geloe's Cottage](areas/geloescottage.md) | 73 to 9k |  |  |  |
-| [Giant Camp](areas/giantcamp.md) | 3k to 47k |  |  |  |
+| [Giant Camp](areas/giantcamp.md) | 3k to 47k | Evil - 1 (stone giant) Good - 1 (cave giant) Neutral - 1 (stone fish) |  | giantcamp |
 | [Gnoll Outpost](areas/gnolloutpost.md) | 374 to 46k | Evil - 3 (enslaved hobgoblin, gnoll acolyte, scrawny gnoll commander) |  | gnolloutpost |
 | [Gnome House](areas/gnomehouse.md) | 11k to 26k | Neutral - 6 (bill the master gnome, first half the teenage gnome, mendy the baby gnome, peg a teenage gnome, skinny the gnome cook, stanly the gnome butler) |  | gnomehouse |
 | [Grand Hall of Rohm Giddor](areas/grandhallofrohmgiddor.md) |  | Evil - 1 (mirror demon) Neutral - 3 (fire vine, large mirror beast, small mirror beast) |  | mirrindar |
@@ -572,7 +572,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Valley of Forests and Glaciers](areas/valleyofforestsandglaciers.md) | 3k to 3k | Good - 1 (lumberjack) |  | glaciers |
 | [Valley](areas/valley.md) | 3k to 228k |  |  |  |
 | [Van Richten](areas/vanrichten.md) | 3k to 228k |  |  |  |
-| [Wayhaven Arena](areas/wayhavenarena.md) | 373 to 54k |  |  |  |
+| [Wayhaven Arena](areas/wayhavenarena.md) | 373 to 54k | Good - 2 (large guard, small guard) Evil - 3 (gargoyle, ninja, ogre guard) Neutral - 7 (baby dragon, goblin, grizzly bear, orc, stone golem, tiger, ...) |  | wayhavenarena |
 | [Wayhaven Docks](areas/wayhavendocks.md) | 8k to 45k |  |  |  |
 | [Wayhaven Theatre](areas/wayhaventheatre.md) |  |  |  |  |
 | [Wayhaven](areas/wayhaven.md) | 300 to 219k | Mixed (guards and sergeants good, citizens evil), neutral - 8 (beggar, gambler, rube, sailor, servant, taxpayer, ...) |  | wayhaven |

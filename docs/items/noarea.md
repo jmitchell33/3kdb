@@ -34,7 +34,6 @@ Nobody has written down yet where these come from.
 | Armour of Kourlyn | Heavy body |  |  |
 | Armour of the Spirit | Heavy body | AC 91 |  |
 | Aura of Confidence | Other | AC 150 |  |
-| Aura of Heavenly Protection (shimmering) | Other | AC 120 |  |
 | Autographed Wounded Sole drum sticks (enchanted) | Polearm | WC 7 |  |
 | Average adamantium helmet | Helmet | AC 85 |  |
 | Average ebon boots | Boots | AC 74 |  |
@@ -51,31 +50,22 @@ Nobody has written down yet where these come from.
 | Bastardsword of Fury | Sword |  |  |
 | a battered old fishing rod |  |  |  |
 | A battered suitcase |  |  |  |
-| battle helmet | Helmet | AC 22 |  |
 | Battlesuit of the Warchief | Heavy body | AC 260 |  |
 | A beanbag bean |  |  |  |
-| a beautiful golden necklace |  |  |  |
 | Belt of Insects | Other | AC 108 |  |
 | Beret of Poodle | Helmet | AC 150 |  |
 | A Beretta Pistol | Gun | WC 14 |  |
 | A black briefcase |  |  |  |
-| Black Creature Fur Cloak | Armour |  |  |
 | Black Dragon Ring | Ring | AC 8 |  |
-| Black Hessonite Garnet |  |  |  |
 | A black licorice rope |  |  |  |
-| Black Mattock | Mace | WC 16 |  |
 | Black Pick | Mace | WC 16 |  |
 | A Blackjack | Gloves | AC 12 |  |
-| Blade of Knowledge | Sword | WC 13 |  |
 | Blood Red Amulet | Amulet |  |  |
 | Blood Red Armour | Heavy body | AC 150 | Crimson Gods |
 | Blood red boots | Boots | AC 42 |  |
 | Blood red bracers | Other | AC 30 |  |
 | Blood Red Helmet | Helmet |  |  |
-| Bloodstone Ring of Adornment |  |  |  |
 | bloodwort |  |  |  |
-| A bloody, platinum main gauche +5 (enchanted) | Dagger | WC 16 |  |
-| A bloody, silver claymore +1 (enchanted) | Two-handed sword | WC 12 |  |
 | Blue and Yellow Ring of Sweding | Ring |  |  |
 | Blue Dragon Boots | Boots |  |  |
 | Blue Dragon Ring | Ring | AC 8 |  |
@@ -87,6 +77,7 @@ Nobody has written down yet where these come from.
 | Boots of Dancing | Boots |  |  |
 | Boots of Elvenkind | Boots | AC 23 |  |
 | Boots of Levitation | Boots |  |  |
+| Boots of the Hare | Boots |  |  |
 | Boots of the Spirit | Boots | AC 32 |  |
 | The boots of wandering | Boots | AC 10 |  |
 | A Bottle of Acid |  |  |  |
@@ -94,7 +85,6 @@ Nobody has written down yet where these come from.
 | The Bracelet of Lucanus (glowing) | Bracelet |  |  |
 | Bracers of Arm Speed | Other |  |  |
 | A bronze ceremonial dagger | Dagger | WC 20 |  |
-| Bronze Ring of Adornment |  |  |  |
 | Brute Squad Boots | Boots | AC 36 |  |
 | Brute Squad Bracers | Gloves | AC 36 |  |
 | Buckler of Eternia | Shield | AC 200 |  |
@@ -104,7 +94,6 @@ Nobody has written down yet where these come from.
 | A burnt-out cigar |  |  |  |
 | Butane lighter |  |  |  |
 | A candy corn |  |  |  |
-| A card key |  |  |  |
 | Carmine Amulet | Amulet | AC 100 |  |
 | Carmine Bracers | Other | AC 120 |  |
 | Carmine Cloak | Cloak | AC 186 |  |
@@ -118,19 +107,16 @@ Nobody has written down yet where these come from.
 | Celestial Shield | Shield | AC 49 |  |
 | Centipedal bracers of density | Other | AC 100 |  |
 | Centipedal ring of smoke | Ring | AC 55 |  |
-| Ceramic Ring of Adornment |  |  |  |
 | Ceremonial Crab Shell |  |  |  |
 | Chainmail +3 | Heavy body | AC 58 |  |
 | a chalky white shield (glowing) | Shield | AC 120 |  |
 | Charm bracelet | Other | AC 50 |  |
-| A Chemistry Book |  |  |  |
 | Chief Wiggum's Cap | Helmet |  |  |
 | A chunk of blackened meat |  |  |  |
 | A chunk of bubble gum |  |  |  |
 | Cigar trimmer |  |  |  |
 | The circlet of the Coronal | Helmet | AC 26 |  |
 | Clay flask (black liquid) |  |  |  |
-| Clay Potion of Flying (topaz liquid) |  |  |  |
 | A claymore | Sword | WC 25 |  |
 | A climbing rope |  |  |  |
 | Cloak of Cowardice | Cloak |  |  |
@@ -148,11 +134,8 @@ Nobody has written down yet where these come from.
 | Cloth Intellect Hat | Helmet |  |  |
 | Club of Brain Bashing | Mace | WC 25 |  |
 | Colonial Pistol (enhanced) | Gun | WC 25 |  |
-| Color-changing spoon (blue) | Other |  |  |
 | Computer Disk |  |  |  |
-| Copper Ring of Adornment |  |  |  |
 | Coral chainmail boots | Boots | AC 58 |  |
-| Coral Ring of Evisserger |  |  |  |
 | The core of a platinum wraith |  |  |  |
 | Crelbane | Sword | WC 20 |  |
 | Crimson Cloak of the Dark Mystic | Skin |  |  |
@@ -160,9 +143,7 @@ Nobody has written down yet where these come from.
 | Crystal casing (pinkish) | Breastplate | AC 75 |  |
 | Crystal casing (violet) | Breastplate | AC 77 |  |
 | Crystal casing (whitish) | Breastplate | AC 75 |  |
-| Crystalline Cloak of Amethyst | Cloak |  |  |
 | Crystalline Cloak of Topaz | Cloak |  |  |
-| Cube of Abilities | Misc |  |  |
 | A Curious Diving Helmet | Helmet |  |  |
 | Cutlass of Power (enchanted) | Sword | WC 5 |  |
 | A cutthroat sash | Other | AC 4 |  |
@@ -184,14 +165,10 @@ Nobody has written down yet where these come from.
 | A designer business suit | Armour |  |  |
 | Diamond Anklet |  |  |  |
 | Diamond Earrings |  |  |  |
-| Diamond Ring of Adornment |  |  |  |
-| Diamond Ring of Levitation |  |  |  |
-| Diamond Ring of Poison Resistance | Ring |  |  |
 | A Digital Computer Tape |  |  |  |
 | A Dilithium Crystal |  |  |  |
 | A dirty red amulet | Amulet |  |  |
 | Doggie Biscuit | Misc |  | Petunia |
-| Double-Shadow Kynac | Dagger | WC 16 |  |
 | The Dragon Shell Armor | Magical | AC 616 |  |
 | dragonet boots | Boots | AC 39 |  |
 | dragontooth pipe |  |  |  |
@@ -201,10 +178,8 @@ Nobody has written down yet where these come from.
 | Durskaen | Polearm | WC 90 |  |
 | A dusty tan cloak | Cloak | AC 8 |  |
 | A Dwarf Crown | Helmet | AC 27 |  |
-| A Dwarf Mask | Other |  |  |
+| Dwarven Axe (enchanted) | Weapon | WC 10 |  |
 | Ebonite Marble |  |  |  |
-| Ebony Ring of Swimming |  |  |  |
-| Electrum Chalice of Iron Skin (magenta liquid) |  |  |  |
 | An elven guardian sword | Sword | WC 48 |  |
 | Elven Star | Amulet | AC 92 |  |
 | Elven War Shield | Shield | AC 24 |  |
@@ -218,17 +193,11 @@ Nobody has written down yet where these come from.
 | An expensive wool pashmina | Cloak | AC 72 |  |
 | An expensive wool skirt | Greaves | AC 48 |  |
 | Explorer's Pith Helmet (2.0) | Helmet | AC 115 |  |
-| An extremely sharp blade of love and war | Sword | WC 17 |  |
-| An extremely sharp, jade sai +2 (enchanted) | Dagger | WC 14 |  |
-| Falchion of Cold (enchanted) | Sword | WC 10 |  |
 | Fang Sword (enchanted) | Sword | WC 40 |  |
 | A finely folded pamphlet |  |  |  |
 | Fire boots | Boots | AC 50 |  |
 | A firedrake egg |  |  |  |
-| Flail of Fire (enchanted) | Mace | WC 18 |  |
 | Fluctuating Field of the Elements | Magical | AC 200 |  |
-| Foil of Cold (enchanted) | Sword | WC 10 |  |
-| Foil of Knowledge | Sword | WC 13 |  |
 | Forcefield Gloves | Gloves | AC 7 |  |
 | The forgotten lance of Sir Reginald (enchanted) | Lance | WC 100 |  |
 | Frankincense |  |  |  |
@@ -241,7 +210,6 @@ Nobody has written down yet where these come from.
 | A funky looking scroll |  |  |  |
 | The Furore Cloak | Cloak | AC 200 |  |
 | G.D.S. Shirt | Heavy body | AC 150 |  |
-| Garnet Ring of Adornment |  |  |  |
 | Gauntlets of Fumbling | Gloves |  |  |
 | General's helmet | Helmet | AC 25 |  |
 | Genom security helmet | Helmet | AC 22 |  |
@@ -257,19 +225,17 @@ Nobody has written down yet where these come from.
 | Glimmering studded leather boots | Boots | AC 42 |  |
 | Global Merc Pamphlet |  |  |  |
 | Glock 9MM | Gun | WC 5 |  |
-| The Gloves of Lucanus (glowing) | Gloves |  |  |
 | Gloves of Nobility | Gloves |  |  |
 | Gloves of Ogre Strength | Gloves |  |  |
 | A glow stick |  |  |  |
 | A glowing amulet |  |  |  |
-| A glowing, steel no-dachi +1 (enchanted) | Two-handed sword | WC 13 |  |
 | Glowstone | Light |  |  |
 | Gnomish Bone Shield | Shield | AC 51 |  |
+| Goblin blade (enchanted) | Sword | WC 9 |  |
 | Goblin Bone Armour | Armour |  |  |
 | Gold |  |  |  |
 | A Gold Cord Belt | Other | AC 4 |  |
 | Gold flask (empty) |  |  |  |
-| Gold Ring of Unburden |  |  |  |
 | Golden crown of Synaptic Static | Helmet | AC 10 |  |
 | Golden Engagement Ring | Ring |  |  |
 | a golden potion of vitality |  |  |  |
@@ -292,7 +258,6 @@ Nobody has written down yet where these come from.
 | Green Dragon Ring | Ring | AC 8 |  |
 | Green Dragonscale Armour | Heavy body | AC 68 |  |
 | A grey jumpsuit | Armour |  |  |
-| Gryphon Bone Shield | Shield |  |  |
 | Guild Lights: Angels | Light |  |  |
 | Guild Lights: Bards | Light |  |  |
 | Guild Lights: Bladesingers | Light |  |  |
@@ -325,19 +290,16 @@ Nobody has written down yet where these come from.
 | Heavy Grey Cloak | Cloak |  |  |
 | Heavy work gloves | Gloves |  |  |
 | A heavy, platinum cudgel (enchanted) | Mace | WC 16 |  |
-| A heavy, steel cutlass +2 (enchanted) | Sword | WC 13 |  |
 | The Helmet of Lucanus (glowing) | Helmet |  |  |
 | Helmet of the Vikings | Helmet |  |  |
 | hobbit cake |  |  |  |
 | Hobbit Pipe | Misc |  | A Smallish Hobbit |
-| Holy Avenger | Sword | WC 15 |  |
 | The Holy Lance of St. Elmo | Lance |  |  |
 | holy torch |  |  |  |
 | A honeywood staff | Polearm | WC 14 |  |
 | Horned Archdemon Skull | Helmet | AC 88 |  |
 | Hotspot Magazine |  |  |  |
 | A hover board |  |  |  |
-| Hover Pack | Armour |  |  |
 | an ice cold can of coca-cola |  |  |  |
 | Ice Marble |  |  |  |
 | Icebrand (Crystalizer) (enchanted) | Sword | WC 50 |  |
@@ -347,7 +309,6 @@ Nobody has written down yet where these come from.
 | An iridescent piece of bark |  |  |  |
 | An Irish Setter Sweater (itchy) | Heavy body | AC 350 |  |
 | Iron Marble |  |  |  |
-| Ivory Ring of Light |  |  |  |
 | A jacket made of hemp | Armour |  |  |
 | A jar of eyes |  |  |  |
 | Javelin of Lightning (enchanted) | Polearm | WC 14 |  |
@@ -362,7 +323,6 @@ Nobody has written down yet where these come from.
 | K4544 Overclocked Cyber Strike Armour | Heavy body | AC 306 |  |
 | A key |  |  |  |
 | Khan's Bone Armour |  |  |  |
-| Knife | Dagger | WC 8 |  |
 | Kobold Bone Armour | Armour |  |  |
 | Kord VII Electric Whip | Exotic | WC 26 |  |
 | Kord XIV Stun Baton | Mace | WC 23 |  |
@@ -375,13 +335,11 @@ Nobody has written down yet where these come from.
 | A large amethyst |  |  |  |
 | A large badger fur | Cloak | AC 39 |  |
 | A large bar of ivory |  |  |  |
-| A large gold coin |  |  |  |
 | A large model rocket |  |  |  |
 | A large plastic key |  |  |  |
 | A large red fireaxe (shimmering) | Axe | WC 90 |  |
 | A laser sword (energy blade extended) | Sword | WC 15 |  |
 | Laser Sword (pulsing) | Sword | WC 61 |  |
-| Lead Ring of Speed |  |  |  |
 | Leather Armour +2 | Armour |  |  |
 | Leather Druidic Ceremonial-Armour (Glowing) | Heavy body | AC 280 |  |
 | A leather pouch |  |  |  |
@@ -401,19 +359,12 @@ Nobody has written down yet where these come from.
 | A Letter Opener | Dagger | WC 5 |  |
 | Lierbeast Jaws | Exotic | WC 16 |  |
 | A light dispenser |  |  |  |
-| A light, jade cudgel +1 (enchanted) | Mace | WC 16 |  |
-| A light, onyx double-edged axe +2 (enchanted) | Two-handed axe | WC 16 |  |
-| A light, silver jo +4 (enchanted) | Mace | WC 16 |  |
 | Lime Marble |  |  |  |
 | Liquid soap |  |  |  |
-| A little bear named Freeway (excited) |  |  |  |
 | A little red rubber ball |  |  |  |
 | A little, yellow rock |  |  |  |
 | A lollipop |  |  |  |
 | Long Sword of Love and War | Sword |  |  |
-| A long thin, onyx nunchaku +5 (enchanted) | Mace | WC 16 |  |
-| A long, bronze quarterstaff +1 (enchanted) | Mace | WC 15 |  |
-| A long, ebony bastardsword of Greed | Sword | WC 15 |  |
 | A long, titanium pick (enchanted) | Mace | WC 6 |  |
 | A long-bladed dagger | Dagger | WC 16 |  |
 | A lovely amorblossom |  |  |  |
@@ -429,10 +380,8 @@ Nobody has written down yet where these come from.
 | magic shovel |  |  |  |
 | A Magical Aura (shining brightly) | Other | AC 100 |  |
 | Magnum Flashlight (illuminated) | Misc | WC 12 |  |
-| Malachite Ring of Adornment |  |  |  |
 | Mantis Wings | Cloak | AC 92 |  |
 | Mantis Wings (irradiated) | Cloak | AC 192 |  |
-| Manual of Vindaes |  |  |  |
 | A map of the tunnels |  |  |  |
 | Marble Scale | Armour |  |  |
 | A marshmallow |  |  |  |
@@ -449,10 +398,7 @@ Nobody has written down yet where these come from.
 | A Mil-Tech FJB-81000 conventional hand-gun | Gun | WC 10 |  |
 | A military style duffle |  |  |  |
 | MindBender (enchanted) | Dagger | WC 50 |  |
-| Missile Storage Case |  |  |  |
-| The mites continue to bite you! |  |  |  |
 | Module |  |  |  |
-| Moon Blade (enchanted) | Sword | WC 26 |  |
 | MUAHAHAHAHAH!!!! |  |  |  |
 | Multi Component Armour | Other |  |  |
 | A multi-purpose wrench |  |  |  |
@@ -461,22 +407,14 @@ Nobody has written down yet where these come from.
 | Myrrh |  |  |  |
 | Mythic Knight's Shield | Shield | AC 155 |  |
 | A nasty blade (enchanted) | Sword | WC 10 |  |
-| A nasty, iron club +3 (enchanted) | Mace | WC 16 |  |
 | Neuronal Whip | Exotic | WC 40 |  |
-| Nickel Flask of Urine (yellow liquid) |  |  |  |
-| ninja boots | Boots | AC 17 |  |
-| ninja gloves | Gloves | AC 17 |  |
-| No-dachi of Cold (enchanted) | Two-handed sword | WC 10 |  |
 | No-dachi of Power (enchanted) | 2h Sword | WC 5 |  |
 | Obsidian Ring of Pickling |  |  |  |
 | Ocher heater | Shield | AC 54 |  |
 | An Ogre Crown | Helmet | AC 27 |  |
-| An Ogre Mask | Other |  |  |
 | Oil of Armour Dissolving | Misc |  |  |
-| an old broom |  |  |  |
 | An Old-Fashioned Oak Paddle 2.0 | Misc | WC 46 |  |
 | A Olotech 4000 Napalm Hucker (9) |  |  |  |
-| Orange Almondine Garnet |  |  |  |
 | Orbital Mallet Putter (17) |  |  |  |
 | Orc Captain's Shield | Shield | AC 130 |  |
 | Orc Patrol Helmet | Helmet | AC 30 |  |
@@ -490,19 +428,15 @@ Nobody has written down yet where these come from.
 | A pair of VR goggles |  |  |  |
 | A pair of workboots |  |  |  |
 | Palladium Wand of Death (2) |  |  |  |
-| Palladium Wand of Wishes (2) |  |  |  |
 | A parachute |  |  |  |
 | parchment |  |  |  |
 | parchment journal |  |  |  |
 | A peace pipe | Weapon | WC 11 |  |
 | Pearl Marble |  |  |  |
-| Pearl Ring of Focus |  |  |  |
 | Peasant's Ragged Hat | Helmet | AC 2 |  |
 | Peasant's Rags (Cloak) | Cloak | AC 1 |  |
 | A PeerCorp HWT-300 freeze cannon | Gun | WC 5 |  |
 | A PEZ |  |  |  |
-| A Phish head |  |  |  |
-| A Physics Book |  |  |  |
 | A piece of bloodmoss |  |  |  |
 | A piece of cotton candy |  |  |  |
 | A piece of crystalrock |  |  |  |
@@ -513,7 +447,6 @@ Nobody has written down yet where these come from.
 | A piece of taffy |  |  |  |
 | A piece of toffee |  |  |  |
 | Pimp Gun (enhanced) | Gun | WC 50 |  |
-| Pink heart charm |  |  |  |
 | Pink Marble |  |  |  |
 | A Pirate Eye-Patch | Other |  |  |
 | a plain white scroll |  |  |  |
@@ -521,8 +454,6 @@ Nobody has written down yet where these come from.
 | Plate gauntlets +1 | Gauntlets |  |  |
 | Platemail of Nullification | Heavy body |  |  |
 | Platinum flask (empty) |  |  |  |
-| Platinum Ring of Adornment |  |  |  |
-| Platinum Ring of Beauty |  |  |  |
 | Platinum Ring of Sand Breathing | Ring |  |  |
 | Polished mithril amulet | Amulet | AC 30 | Gareth |
 | Polished mithril cloak | Cloak | AC 56 |  |
@@ -530,7 +461,6 @@ Nobody has written down yet where these come from.
 | Polished mithril greaves | Greaves | AC 32 |  |
 | Polished mithril helmet | Helmet | AC 34 |  |
 | Polished mithril shield | Shield | AC 84 |  |
-| A polished, steel khopesh of Greed | Sword | WC 15 |  |
 | Poop Marble |  |  |  |
 | Poor bronze breastplate | Breastplate | AC 22 |  |
 | Poor bronze greaves | Greaves | AC 16 |  |
@@ -552,7 +482,6 @@ Nobody has written down yet where these come from.
 | A Psi Blade | Exotic | WC 7 |  |
 | PsiMace | Mace | WC 100 |  |
 | Puce Marble |  |  |  |
-| Quartz Ring of Unusual Protection (pin-striped) | Ring |  |  |
 | Rabbit Sword | Sword | WC 34 |  |
 | Rabbit's Foot | Other | AC 40 |  |
 | Radioactive Armour (glowing) |  |  |  |
@@ -611,9 +540,7 @@ Nobody has written down yet where these come from.
 | Rope | Weapon | WC 10 |  |
 | Rose Marble |  |  |  |
 | a round kidney stone |  |  |  |
-| a round stone |  |  |  |
 | A round, magical bean |  |  |  |
-| A Row of Sausage-Skin Medals | Other |  |  |
 | Royal Jamaica cigar |  |  |  |
 | Rubik's Cube(tm) | Misc |  |  |
 | Ruby gem |  |  |  |
@@ -623,7 +550,6 @@ Nobody has written down yet where these come from.
 | Saffron Marble |  |  |  |
 | Scalemail +1 | Armour |  |  |
 | Scholars Glasses | Other |  |  |
-| Scimitar +2, Dragon Slayer | Sword | WC 10 |  |
 | Scimitar of Power (enchanted) | Sword | WC 5 |  |
 | Scimitar of Wounding | Sword | WC 30 |  |
 | Scissors | Misc |  |  |
@@ -634,10 +560,8 @@ Nobody has written down yet where these come from.
 | A sea urchin |  |  |  |
 | Sepia Marble |  |  |  |
 | A set of chainmail armour | Heavy body | AC 40 |  |
-| Sharp Dirk | Dagger | WC 5 |  |
 | Sharp Pollaxe | Axe | WC 50 |  |
 | A sheathed sword in an ancient scabbard |  |  |  |
-| The Shield of Lucanus (glowing) | Shield |  |  |
 | Shield of the Spirit | Shield | AC 41 |  |
 | Shield of the Spirit (radiant) | Shield | AC 110 |  |
 | The shield of twilight \[celestial\] | Shield | AC 193 |  |
@@ -648,15 +572,11 @@ Nobody has written down yet where these come from.
 | The shield of twilight \[spectral\] | Shield | AC 143 |  |
 | Shimmering cloak of Aylin | Cloak | AC 147 |  |
 | Shining Amulet | Amulet |  |  |
-| Shining Jewel |  |  |  |
 | A shining sword (ancient) | Sword | WC 8 |  |
-| A shining, gold scimitar +2 (enchanted) | Sword | WC 13 |  |
 | A shiny belt of testing |  |  |  |
 | a shiny blue stone |  |  |  |
 | A shiny titanium roboglove | Gloves | AC 40 |  |
 | Shivering great axe (enchanted) | 2h Axe | WC 24 |  |
-| A short, ebony longsword +1 (enchanted) | Sword | WC 11 |  |
-| A short, steel blackjack +4 (enchanted) | Mace | WC 16 |  |
 | Shortsword of Power (enchanted) | Sword | WC 5 |  |
 | Sickle | Exotic | WC 6 |  |
 | Sickle of Death (enchanted) | Polearm | WC 48 |  |
@@ -664,7 +584,6 @@ Nobody has written down yet where these come from.
 | Silicon Marble |  |  |  |
 | Silk Gloves of Nobility | Gloves | AC 12 |  |
 | A silver dime |  |  |  |
-| Silver Dragon Scale (magical) | Heavy body | AC 92 |  |
 | Silver Flute | Misc |  |  |
 | A silver jacket |  |  |  |
 | Silver Slayer (Bejeweled) | Sword | WC 37 |  |
@@ -679,7 +598,6 @@ Nobody has written down yet where these come from.
 | A small card |  |  |  |
 | A Small Crucifix | Amulet |  |  |
 | A small feather |  |  |  |
-| A small figurine |  |  |  |
 | A small glass sphere with a hamster in it |  |  |  |
 | A small glowing key |  |  |  |
 | A small gold key |  |  |  |
@@ -697,19 +615,16 @@ Nobody has written down yet where these come from.
 | A small, jiggly blob |  |  |  |
 | A small, silver stiletto | Dagger | WC 4 |  |
 | A smooth rubber ball |  |  |  |
-| Sodalite Ring of the Fifteen |  |  |  |
 | Soldering iron |  |  |  |
 | The Soul Drinker Blade | Sword | WC 55 |  |
 | The Soul Drinker Blade (enchanted) |  |  |  |
 | Sphere of Annihilation (pulsing) | Misc | WC 71 | Ganderi Cae |
-| Spiked Shield | Shield |  |  |
 | Spiky mace | Mace | WC 45 |  |
 | A spinel gem |  |  |  |
 | A Springer Chair |  |  |  |
 | A square of brownie |  |  |  |
 | A stack of magic cards |  |  |  |
 | The staff of despair (enchanted) | Polearm | WC 5 |  |
-| A staff of energy (7) |  |  |  |
 | The Staff of Nawglan | Polearm | WC 15 |  |
 | Staff of Prudence | Staff | WC 5 |  |
 | A staff of slinging (14) |  |  |  |
@@ -725,11 +640,9 @@ Nobody has written down yet where these come from.
 | Storm Cloak | Cloak |  |  |
 | Storm Gloves | Gloves |  |  |
 | storm inc. tu-580 laser rifle | Gun | WC 11 |  |
-| A strangely glowing key |  |  |  |
 | stranger ring (dark) | Ring | AC 40 |  |
 | studded leather armour \[Socketed\] | Heavy body | AC 67 |  |
 | A sugar ball |  |  |  |
-| A suit of ringmail armor (+2) |  |  |  |
 | A Sunlamp | Misc | WC 10 |  |
 | Sunsword (enchanted) | Sword | WC 18 |  |
 | Superior 2-handed phasemetal axe | 2h Axe | WC 55 |  |
@@ -754,7 +667,6 @@ Nobody has written down yet where these come from.
 | Supple Leather Breastplate | Breastplate | AC 34 |  |
 | Supple Leather Greaves | Greaves | AC 18 |  |
 | Supple Leather Helmet | Helmet | AC 16 |  |
-| The Swamp Wand (19) |  |  |  |
 | SWAT Armour | Heavy body | AC 75 |  |
 | a swirling and humming barrier shield | Forcefield |  |  |
 | Swisher Sweet cigar |  |  |  |
@@ -773,22 +685,17 @@ Nobody has written down yet where these come from.
 | Tears of Blood |  |  |  |
 | Tektite Marble |  |  |  |
 | Tensor Marble |  |  |  |
-| Theldon's wand of Acid Arrows (7) |  |  |  |
 | thick black rubber chest shield | Heavy body | AC 85 |  |
 | A thick, dusty tome |  |  |  |
 | A throbbing rod |  |  |  |
 | A Tin Can |  |  |  |
-| Tin Potion of Vitality (golden liquid) |  |  |  |
-| Tin Ring of Regeneration |  |  |  |
 | a tiny crystal key |  |  |  |
 | A tiny metal key | Key |  |  |
 | a tiny vial of red powder |  |  |  |
-| Titanium Potion of Healing (blue liquid) |  |  |  |
 | Tobergo™ "No Sweat" Jersey | Heavy body | AC 12 |  |
 | A tool belt | Unknown | AC 0 |  |
 | A Topaz |  |  |  |
 | A Torch | Light |  |  |
-| Torn Piece of Paper |  |  |  |
 | torn scroll |  |  |  |
 | Tower shield | Shield | AC 39 |  |
 | The tower shield of the Akh'Velahr | Shield | AC 44 |  |
@@ -798,13 +705,10 @@ Nobody has written down yet where these come from.
 | Turquoise Marble |  |  |  |
 | Ultimate Disc of Doom | Exotic | WC 40 |  |
 | Ultimate Sin (enchanted) | Sword | WC 12 |  |
-| Unholy Avenger | Sword | WC 15 |  |
 | An unremarkable band of beads | Other | AC 148 |  |
 | Vampire bat evening wear | Cloak | AC 200 |  |
 | Vermillion Marble |  |  |  |
-| A very sharp, ebony woodsman's axe +2 (enchanted) | Axe | WC 16 |  |
 | A vest made from a gorilla chest | Other | AC 150 |  |
-| A vial of mutagen |  |  |  |
 | Vibro-Ax | Axe | WC 45 |  |
 | Vidarian FireAura (ensorcelled) | Fireaura |  |  |
 | violet parchment |  |  |  |
@@ -812,13 +716,9 @@ Nobody has written down yet where these come from.
 | Vortex Mail (Prismal) | Heavy body | AC 285 |  |
 | A VR helmet | Helmet |  |  |
 | A wallchart of Constellations |  |  |  |
-| The wand of backfire (25) |  |  |  |
+| A wand of frost (3) |  |  |  |
 | Wand of Illumination | Light |  | Arundin |
 | A wand of illumination (29) |  |  |  |
-| Wand of Libra (18) |  |  |  |
-| wand of lightning. |  |  |  |
-| A wand of witchfire (13) |  |  |  |
-| A wand of witchfire (17) |  |  |  |
 | war hammer \[Socketed\] | Mace | WC 15 |  |
 | Weapons of Knowledge | Misc |  |  |
 | Westersea guard gauntlets | Gloves | AC 55 |  |
@@ -849,15 +749,10 @@ Nobody has written down yet where these come from.
 | XL75-A Transponder |  |  |  |
 | A yellow crystal |  |  |  |
 | Yellow Marble |  |  |  |
-| Yellow star charm |  |  |  |
 | Young Chinchilla Fur | Cloak | AC 76 |  |
 | Zarkof's Map |  |  |  |
 | Zelligar's Headband -=\|\[.oOo.\]\|=- |  |  |  |
-| Zinc Potion of Heroism (beige liquid) |  |  |  |
 | Zino cigar |  |  |  |
-| Zirconian Ring of Adornment |  |  |  |
-| Zirconian Ring of Regeneration |  |  |  |
-| Zirconian Ring of Slow Digestion |  |  |  |
 | A Zydecon JWK-12 flame pistol | Gun | WC 6 |  |
 | A Zydecon N-6500 flame pistol | Gun | WC 6 |  |
 
@@ -1004,17 +899,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 15, blunt 15, fire 15, ice 15, acid 15, electric 15, mind 15, energy 15, poison 15, radiation 15
 
-### Aura of Heavenly Protection (shimmering)
-
-- **Resists:** edged 30, blunt 30, energy 30, radiation 30
-- **Note:** SMD, lvl 17, legendary, 10 wis, 5 con, 5 cha
-- **Resists in game:** 30 edged, 30 blunt, 30 energy, 30 radiation
-- **Level:** 17
-- **Legendary:** yes
-- **Weight:** light
-- **Special:** melee attacks
-- **Examine:** This is a translucent copper film which feels like delicate Saran Wrap...it shimmers endlessly as the slightest breeze sends ripples and waves coursing across its surface. This is a heavenly item. This item is legendary and you cannot possess more than one. The aura is in perfect condition. You must be level 17 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 30 edged, 30 blunt, 30 energy, 30 radiation This looks the same as when you put it on. It looks light.
-
 ### Autographed Wounded Sole drum sticks (enchanted)
 
 - **Damage:** blunt 7
@@ -1082,10 +966,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This ancient plasti formed suitcase has seen many a trip in its time. The dents and scrapes from careless baggage handlers seem to stand out as a badge of honor for the case's longevity. It looks light.
 
-### battle helmet
-
-- **Resists:** edged 10, blunt 8, fire 4
-
 ### Battlesuit of the Warchief
 
 - **Resists:** edged 60, blunt 60, fire 30, ice 30, acid 20, electric 20, energy 20, poison 20
@@ -1093,11 +973,6 @@ Nobody has written down yet where these come from.
 ### A beanbag bean
 
 - **Examine:** One of those annoying polystyrene beads that leak out of beanbags. It clings to you despite your best efforts to shake it off.
-
-### a beautiful golden necklace
-
-- **Weight:** light
-- **Examine:** This is a beautiful golden necklace. It was once worn by one of the most beautiful women to ever have lived. It shines brightly. It looks light.
 
 ### Belt of Insects
 
@@ -1116,30 +991,9 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** An aging briefcase of synthetic leather. The clasps are beginning to lose their gold paint, and the handle looks like it's beginning to tear a bit. It looks light.
 
-### Black Creature Fur Cloak
-
-- **Before identify:** cloak
-- **Resists in game:** 1 edged, 1 blunt, 1 fire, 3 ice, 1 acid, 1 energy
-- **Weight:** light
-- **Examine:** This is the fur from a Black Cave Creature. This fur is blacker than any fur you have seen before. It is matted with blood and various animal dung so it gives off a bad odor. You can drape it over your shoulders in the fashion of a cloak. It looks like it would keep you partially warm. The fur cloak is in pristine condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 3 ice, 1 acid, 1 energy It looks light.
-
 ### Black Dragon Ring
 
 - **Resists:** acid 6, mind 2
-
-### Black Hessonite Garnet
-
-- **Before identify:** misc
-- **Weight:** light
-- **Examine:** A gorgeous black garnet with an octagonal step-cut. This particular gemstone is of the hessonite variety. Garnets are believed to possess minor magical vestments for both protection and curing. Unfortunately, the untapped powers of a gemstone are random and nigh impossible to predict. Those in possession of these prized gemstones should be aware of their whimsical nature. It looks light.
-
-### Black Mattock
-
-- **Before identify:** mace
-- **WC in game:** 16 (blunt)
-- **Level:** 10
-- **Weight:** light
-- **Examine:** A dark mattock made of pure mithril. You feel tremendous power as you hold it. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It looks light.
 
 ### Black Pick
 
@@ -1148,13 +1002,6 @@ Nobody has written down yet where these come from.
 ### A Blackjack
 
 - **Resists:** edged 4, blunt 4, ice 4
-
-### Blade of Knowledge
-
-- **Before identify:** sword
-- **WC in game:** 13 (edged)
-- **Weight:** not too heavy
-- **Examine:** The Blade of Knowledge will inform you of the condition of your opponent. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### Blood Red Amulet
 
@@ -1185,31 +1032,10 @@ Nobody has written down yet where these come from.
 - **Stats:** +2 wis
 - **About:** Part of the Blood Red set.
 
-### Bloodstone Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
 ### bloodwort
 
 - **Weight:** light
 - **Examine:** A sprig of the bloodwort plant. It has an angular looking stem and tiny, daisy-like flowers that cluster into a flat bunch. It looks light.
-
-### A bloody, platinum main gauche +5 (enchanted)
-
-- **Before identify:** dagger
-- **WC in game:** 16 (edged)
-- **Level:** 10
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 16 (edged) This weapon gains benefits from your dagger weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
-
-### A bloody, silver claymore +1 (enchanted)
-
-- **Before identify:** sword
-- **WC in game:** 12 (edged)
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 12 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### Blue and Yellow Ring of Sweding
 
@@ -1265,6 +1091,13 @@ Nobody has written down yet where these come from.
 
 - **About:** Cursed. You float and cannot pick up items from the ground.
 
+### Boots of the Hare
+
+- **About:** Cursed. Makes the wearer flee the room at random times.
+- **Resists in game:** 5 edged, 5 blunt, 9 ice, 2 acid, 2 electric
+- **Weight:** light
+- **Examine:** Lined with the brown fur of a mountain hare, these soft leather shoes were made to be comfortable for traveling. Not only will these rabbit fur boots help to keep your feet nice and warm, but they should also offer a little defense from attacks. The boots are in perfect condition. This armor has the following resistances: 5 edged, 5 blunt, 9 ice, 2 acid, 2 electric It looks light. Miritar peers out through your eyes ..
+
 ### Boots of the Spirit
 
 - **Resists:** edged 10, blunt 10, mind 12
@@ -1306,12 +1139,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This is an ancient bronze ceremonial dagger. As to its full role in elven religious ceremonies you can only guess, but you are pretty sure that the dark stain over part of the blade is blood. Best be careful or you might cut your hand with it. This weapon is in perfect condition. This weapon's classifications: 20 (edged) This weapon gains benefits from your dagger weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks light.
 
-### Bronze Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
 ### Brute Squad Boots
 
 - **Resists:** edged 8, blunt 8, fire 10, ice 10
@@ -1343,11 +1170,6 @@ Nobody has written down yet where these come from.
 ### Butane lighter
 
 - **Examine:** The body of the lighter is a clear tank filled with butane. On top of the tank an ignition switch and the electronic lighting element sit ready to bring to life the soft blue stream of flame. Your lighter is not ignited. You must "ignite lighter" to use it.
-
-### A card key
-
-- **Weight:** light
-- **Examine:** This card looks similar to the keys featured in luxury hotels of the 20th century, but it is covered in complex microcircuitry, which you presume to be some form of key encryption. It looks light.
 
 ### Carmine Amulet
 
@@ -1409,12 +1231,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 10, blunt 10, fire 20, energy 15
 
-### Ceramic Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
 ### Ceremonial Crab Shell
 
 - **Bind:** BOP, binds when you pick it up
@@ -1432,11 +1248,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 5, blunt 5, fire 5, ice 5, acid 5, electric 5, mind 5, energy 5, poison 5, radiation 5
 - **Note:** can rotate the charms to turn it into something else. Balloon makes it 10 fire ac and can fly (ascend/descend) on command
-
-### A Chemistry Book
-
-- **Weight:** light
-- **Examine:** Hmm, some good bathroom reading. This is a chemistry book used by Mr. Ervin's students in class. The pages are wrinkled from tears. The book is closed. Use "help book" to see usage. It looks light.
 
 ### Chief Wiggum's Cap
 
@@ -1459,12 +1270,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** This clay flask contains a strange black liquid. An identification spell or experimentation are probably your only means of uncovering its true nature. It looks light.
-
-### Clay Potion of Flying (topaz liquid)
-
-- **Before identify:** potion
-- **Weight:** light
-- **Examine:** This potion may allow a bold adventurer to soar amongst the clouds. There's no telling what may happen once it wears off, however. It looks light.
 
 ### A claymore
 
@@ -1542,32 +1347,14 @@ Nobody has written down yet where these come from.
 
 - **Damage:** edged 25
 
-### Color-changing spoon (blue)
-
-- **Resists in game:** 5 ice
-- **Weight:** very light
-- **Examine:** This looks like your ordinary blue plastic spoon. Perfect for eating cereal with. At the end of the handle is a hole with a ridiculously long lanyard looped through it, looks like you could wear it and carry it around with you forever. The other is in perfect condition. It has a magical glow about it. This armor has the following resistances: 5 ice It looks very light.
-
 ### Computer Disk
 
 - **Weight:** light
 - **Examine:** This disk holds important data for the base. The disk can only be read by a special drive that will supply the user with a lot of information. It looks light.
 
-### Copper Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
 ### Coral chainmail boots
 
 - **Resists:** edged 6, blunt 6, fire 5, ice 5, acid 5, electric 11, mind 5, energy 5, poison 5, radiation 5
-
-### Coral Ring of Evisserger
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** A self-proclaimed great wizard one day discovered that it is often much easier to complete a maze starting from the end and proceeding towards the beginning. Being a modest philosopher, she reasoned that this logic could undoubtedly be applied to other facets of life. As a result she took it upon herself to 'simplify' the process of communication. This annoying little trinket is the fruit of her labors. Good luck with your new-found articulation. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### The core of a platinum wraith
 
@@ -1602,25 +1389,10 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 8, electric 8, mind 8, energy 17, poison 8, radiation 8
 
-### Crystalline Cloak of Amethyst
-
-- **Before identify:** cloak
-- **Weight:** light
-- **Examine:** The fabric of this cloak is deeply embedded with overlapping, purple-hued crystals. Altering your point of view creates a radiant dazzle of light. The crystals ornamenting this cloak are amethysts. These enchanted stones provide additional protection from the ravages of poisoning. In addition, the cloak's inseption is rumored to be the work of the God of Wine. The cloak is in perfect condition. This armor has the following resistances: 5 edged, 6 blunt, 5 fire, 5 ice, 7 mind, -6 energy, 9 poison, -5 radiation It looks light.
-
 ### Crystalline Cloak of Topaz
 
 - **Weight:** light
 - **Examine:** The fabric of this cloak is deeply embedded with overlapping, sherry-hued crystals. Altering your point of view creates a radiant dazzle of light. The crystals ornamenting this cloak are topazes. These enchanted stones derive from the chrysolite family. A term which literally translates to 'sun stone'. True to its designation, the Topaz Cloak will provide the wearer with significant illumination. Additionally, Topaz crystals are rumored to enhance a person's wisdom. The cloak is in perfect condition. This armor has the following resistances: 2 edged, 3 blunt, 4 fire, -2 electric, 5 mind, 5 energy, 6 radiation It looks light.
-
-### Cube of Abilities
-
-- **Spawns:** random, various areas
-- **Stats:** raises or lowers a stat of your choice
-- **About:** Changes one stat of your choice by up to 3 points. Luck decides if it goes up or down. Lasts until you log out.
-- **Before identify:** misc
-- **Weight:** light
-- **Examine:** A small set of dice, carved from ivory. Each of their six sides features a number of small black pips, between one and six. There is a quiet rattle from inside each of the dice, as if they were hollow. The dice are quite a powerful magical artifact, you can learn more about they by typing "dhelp". It looks light.
 
 ### A Curious Diving Helmet
 
@@ -1721,26 +1493,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** These diamond earrings are quite exquisite. The diamonds are quite large, possibly full carat, and sit in gold crowns. The backings have safety clasps to help the wearer keep from losing them. The earrings would probably fare well in any market sale, but appear to be ornamental only. It looks light.
 
-### Diamond Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
-### Diamond Ring of Levitation
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This ring will allow you to float above the ground, protecting from the dangers of pit traps and perhaps even drowning. Be forewarned though as the ring will not allow you to pick up items while you're floating. You'll also find that you'll have a more difficult reacting quickly to circumstances which involve speed such as combat. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
-### Diamond Ring of Poison Resistance
-
-- **Before identify:** ring
-- **Resists in game:** 20 poison
-- **Level:** 10
-- **Weight:** light
-- **Examine:** This ring will protect you from the harmful effects of poison. The ring is in perfect condition. It has a magical glow about it. You must be level 10 to wear this. This armor has the following resistances: 20 poison It looks light.
-
 ### A Digital Computer Tape
 
 - **Weight:** light
@@ -1762,14 +1514,6 @@ Nobody has written down yet where these come from.
 - **Mob:** Petunia
 - **Spawns:** common, sold in a shop
 - **About:** Bought at the Pinnacle Dog Pound from Petunia. Feed enough of them to a puppy and it grows into a dog you can keep.
-
-### Double-Shadow Kynac
-
-- **Before identify:** dagger
-- **WC in game:** 16 (edged)
-- **Level:** 10
-- **Weight:** light
-- **Examine:** This is a wicked-looking kynac made of shining stainless steel. It was designed by Master Knifesmith Gil Hibben. It has a wire-wrapped hilt and the wide blade has a slot running from the tip to the center and another slot right after it. This weapon is in perfect condition. This weapon's classifications: 16 (edged) This weapon gains benefits from your dagger weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks light.
 
 ### The Dragon Shell Armor
 
@@ -1809,27 +1553,16 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 10, blunt 7, mind 10
 
-### A Dwarf Mask
+### Dwarven Axe (enchanted)
 
-- **Resists in game:** 5 edged, 7 blunt, 1 energy, 1 poison
-- **Weight:** heavy
-- **Examine:** A richly decorated mask, it would surely fool any incredibly stupid and nearsighted person into thinking that you are a Dwarf. Which might give you an extra moment in battle. Heh! The other is in perfect condition. This armor has the following resistances: 5 edged, 7 blunt, 1 energy, 1 poison It looks heavy.
+- **Before identify:** crafted axe
+- **WC in game:** 10 (edged)
+- **Weight:** not too heavy
+- **Examine:** A finely crafted axe forged in the deep depths of the mountains by the dwarves. It is a splendid weapon to admire. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon deals edged damage. It doesn't look too heavy.
 
 ### Ebonite Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little ebonite bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
-
-### Ebony Ring of Swimming
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This wonderous ring will allow you to swim as an adept. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
-### Electrum Chalice of Iron Skin (magenta liquid)
-
-- **Before identify:** potion
-- **Weight:** light
-- **Examine:** You hold in your hands a mysterious looking chalice. Sculpted on the side of the chalice is the face of a savage tribal warrior. A look of bloodlust runs deep in the face's finely painted eyes. Within the chalice bubbles an uncanny green liquid. As the liquid's fumes waft into your nose, you are overwhelmed by its abhorrent stench. Floating in the strange liquid is a small eyeball and a rat's tooth. You sense that this potion possesses extremely magical powers. It looks light.
 
 ### An elven guardian sword
 
@@ -1887,28 +1620,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 15, blunt 15, fire 13, ice 10, acid 10, electric 10, mind 10, energy 12, poison 10, radiation 10
 
-### An extremely sharp blade of love and war
-
-- **Before identify:** sword
-- **WC in game:** 17 (edged)
-- **Level:** 10
-- **Weight:** heavy
-- **Examine:** This is an extremely sharp blade of love and war. Two beings' souls are trapped within this weapon, one of pure good and another of pure evil. Their constant conflict creates utter mayhem for the wielder of this weapon. This weapon is in perfect condition. This weapon's classifications: 17 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks heavy.
-
-### An extremely sharp, jade sai +2 (enchanted)
-
-- **Before identify:** dagger
-- **WC in game:** 14 (edged)
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 14 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It doesn't look too heavy.
-
-### Falchion of Cold (enchanted)
-
-- **Before identify:** sword
-- **WC in game:** 10 (edged) 4 (ice)
-- **Weight:** not too heavy
-- **Examine:** These swords have been forged deep within the nether regions of the Elemental Plane of Ice by demonic minions of the Ice Queen. It is believed that a portion of the magical Lake of Crystal Ice has been meshed within the composition of the blade. For the more powerful weapons, it is thought that a larger portion of water from the lake is contained within the blade. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 4 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged and ice damage. It doesn't look too heavy.
-
 ### Fang Sword (enchanted)
 
 - **Damage:** edged 40
@@ -1928,31 +1639,9 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This egg is black and red, with a rough outer surface. It feels like there is something inside it, so maybe you should not shake it around too much. There are some faint cracks visible. It looks light.
 
-### Flail of Fire (enchanted)
-
-- **Damage:** blunt 10, fire 8
-- **Before identify:** mace
-- **WC in game:** 10 (blunt) 8 (fire)
-- **Weight:** light
-- **Examine:** These maces are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the mace is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 8 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
-
 ### Fluctuating Field of the Elements
 
 - **Resists:** edged 20, blunt 20, fire 20, ice 20, acid 20, electric 20, mind 20, energy 20, poison 20, radiation 20
-
-### Foil of Cold (enchanted)
-
-- **Before identify:** sword
-- **WC in game:** 10 (edged) 4 (ice)
-- **Weight:** not too heavy
-- **Examine:** These swords have been forged deep within the nether regions of the Elemental Plane of Ice by demonic minions of the Ice Queen. It is believed that a portion of the magical Lake of Crystal Ice has been meshed within the composition of the blade. For the more powerful weapons, it is thought that a larger portion of water from the lake is contained within the blade. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 4 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged and ice damage. It doesn't look too heavy.
-
-### Foil of Knowledge
-
-- **Before identify:** sword
-- **WC in game:** 13 (edged)
-- **Weight:** not too heavy
-- **Examine:** The Foil of Knowledge will inform you of the condition of your opponent. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### Forcefield Gloves
 
@@ -2003,12 +1692,6 @@ Nobody has written down yet where these come from.
 ### G.D.S. Shirt
 
 - **Resists:** edged 23, blunt 28, fire 20, ice 20, acid 18, electric 10, energy 21, radiation 10
-
-### Garnet Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Gauntlets of Fumbling
 
@@ -2076,17 +1759,6 @@ Nobody has written down yet where these come from.
 
 - **Damage:** blunt 5
 
-### The Gloves of Lucanus (glowing)
-
-- **Bind:** BOE, binds when you wear or wield it
-- **Resists in game:** 30 edged, 30 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 15 energy, 10 poison, 15 radiation
-- **Level:** 100
-- **Legendary:** yes
-- **Weight:** light
-- **Set:** The Lucanus Set \[Max: 11\]
-- **Special:** melee attacks
-- **Examine:** You are gazing upon a piece of armour that was thought to be nothing more than folk lore of a set of armour crafted by the gods themselves. These gloves are crafted from a combination of beautiful cloth and perfectly forged metals. They glow with the powers of the gods. This item will bind to you when equipped. This item is legendary and you cannot possess more than one. The gloves are in heightened condition. You must be level 100 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 30 edged, 30 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 15 energy, 10 poison, 15 radiation Equip Sets: The Lucanus Set \[Max: 11\] It looks light.
-
 ### Gloves of Nobility
 
 - **Stats:** +2 cha
@@ -2105,13 +1777,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This amulet is quite large and bulky. In the center there is a green crystal, with what appears to be some liquid flowing in it. It looks light.
 
-### A glowing, steel no-dachi +1 (enchanted)
-
-- **Before identify:** sword
-- **WC in game:** 13 (edged)
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
-
 ### Glowstone
 
 - **Area:** Fantasy
@@ -2122,6 +1787,14 @@ Nobody has written down yet where these come from.
 ### Gnomish Bone Shield
 
 - **Resists:** edged 16, blunt 16, fire 6, ice 5, electric 3, radiation 5
+
+### Goblin blade (enchanted)
+
+- **Damage:** edged 9
+- **Before identify:** blade
+- **WC in game:** 9 (edged)
+- **Weight:** light
+- **Examine:** This is a popular sword among those in the goblin kingdoms. It radiates a strong sense of evil. This weapon is in perfect condition. This weapon's classifications: 9 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
 
 ### Goblin Bone Armour
 
@@ -2141,11 +1814,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** An empty flask made of gold. Completely worthless other than the material value of the gold. It looks light.
-
-### Gold Ring of Unburden
-
-- **Before identify:** ring
-- **Examine:** This is a tiny golden ring. It seems to weigh nothing at all. In fact, it's trying to float away! The ring is in perfect condition. It has a magical glow about it.
 
 ### Golden crown of Synaptic Static
 
@@ -2240,13 +1908,6 @@ Nobody has written down yet where these come from.
 - **Resists in game:** 4 edged, 2 fire, 3 ice, 1 acid, 1 electric, 1 energy, 1 radiation
 - **Weight:** not too heavy
 - **Examine:** A grey jumpsuit of very thick material. A patch with the Midways logo is sewn just above the breast pocked and another across the back of the suit. The material seems very resistant to tear and is probably very useful when working in tight places to keep from getting scrapes and cuts. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 4 edged, 2 fire, 3 ice, 1 acid, 1 electric, 1 energy, 1 radiation It doesn't look too heavy.
-
-### Gryphon Bone Shield
-
-- **Before identify:** shield
-- **Resists in game:** 8 edged, 7 blunt, 5 fire, 8 ice, 8 acid, 8 electric, 5 poison, 5 radiation
-- **Weight:** not too heavy
-- **Examine:** Finely moldly, whitened slivers are jointed together to form this shield. It is quite durable\\; but leaves a cool, ethereal tingle in your arm. A merging of the bones of a gryphon, this variation of the Bone Shield provides a high level of protection. The shield is in perfect condition. This armor has the following resistances: 8 edged, 7 blunt, 5 fire, 8 ice, 8 acid, 8 electric, 5 poison, 5 radiation It doesn't look too heavy.
 
 ### Guild Lights: Angels
 
@@ -2401,13 +2062,6 @@ Nobody has written down yet where these come from.
 - **Weight:** not too heavy
 - **Examine:** This cudgel is made of platinum and it looks heavy. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It doesn't look too heavy.
 
-### A heavy, steel cutlass +2 (enchanted)
-
-- **Before identify:** sword
-- **WC in game:** 13 (edged)
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
-
 ### The Helmet of Lucanus (glowing)
 
 - **Bind:** BOE, binds when you wear or wield it
@@ -2434,13 +2088,6 @@ Nobody has written down yet where these come from.
 - **Mob:** A Smallish Hobbit
 - **Spawns:** every reset
 - **About:** Weapon for newbies. Heals them in combat and can give them multiple attacks. Good to donate to the Newbie Bin.
-
-### Holy Avenger
-
-- **Before identify:** sword
-- **WC in game:** 15 (edged)
-- **Weight:** not too heavy
-- **Examine:** A beautiful sword of good. Only the pure and good may wield it. It seems to pulsate in your hands. This is a sword of power indeed. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### The Holy Lance of St. Elmo
 
@@ -2470,13 +2117,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** This is a small, two foot long hover board. It looks hand-made. There are no decorations and the parts look like the were thrown together rather quickly. The button on the side can be used to activate and deactivate the board. It looks light.
-
-### Hover Pack
-
-- **Before identify:** armour
-- **Resists in game:** 1 edged, 1 blunt, 4 acid, 4 electric
-- **Weight:** not too heavy
-- **Examine:** This is a set of two plastic plates that strap to the front and back of your torso. Attached to each plate is a strange device. You will have to have this contraption identified to understand fully what is does. This device consists of plastic plates that strap to the front and back of your torso. Attached to each plate is an ion-pulse hover module. These modules will allow the wearer to effortlessly float above the ground. To activate the modules, put the pack on then "activate". To deactivate them, just "deactivate". The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 1 edged, 1 blunt, 4 acid, 4 electric It doesn't look too heavy.
 
 ### an ice cold can of coca-cola
 
@@ -2516,12 +2156,6 @@ Nobody has written down yet where these come from.
 ### Iron Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little iron bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
-
-### Ivory Ring of Light
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This ring will light your way through darkened corridors. Of course, you will have to wear it to benefit from its powers. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### A jacket made of hemp
 
@@ -2598,12 +2232,6 @@ Nobody has written down yet where these come from.
 - **Weight:** heavy
 - **Examine:** Constructed from what would seem to be the bones of some extra-dimensional monster, this armour radiates power in almost tangible pulses. Carefully carved into a series of sliding plates, the armour is extremely flexible, although it's a little on the heavy side. On the central chestplate is the dragon-headed symbol of the Mortal Kombat, which seems to have been inlaid there using some kind of obsidian or jet black metal. It is unusually warm to the touch, and you can almost hear the voices of the fallen whispering to you as you look at it. This item is legendary and you cannot possess more than one. The armour is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. It looks heavy.
 
-### Knife
-
-- **WC in game:** 8 (edged)
-- **Weight:** light
-- **Examine:** A very sharp hunting knife. Its blade is quite sharp, and the handle appears to be made of fine ivory. The blade appears to have been recently oiled as if someone used it, and cleaned it right away. This weapon is in perfect condition. This weapon's classifications: 8 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
-
 ### Kobold Bone Armour
 
 - **Weight:** not too heavy
@@ -2655,11 +2283,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This large bar of ancient ivory is near priceless in value and should be in a museum of some sort. Once used as a universal form of money in ancient times, this single bar of ivory could pay for enough grain to feed an army. It looks light.
 
-### A large gold coin
-
-- **Weight:** light
-- **Examine:** A large gold coin A huge gold coin, bearing upon the obverse an image of an imposing man seated upon an ornate throne, and on the reverse a depiction of the emblem of the Dreamville mint - a crow in flight. Imprinted around the edge of the coin is the motto: Hope springs eternal. It looks light.
-
 ### A large model rocket
 
 - **Weight:** light
@@ -2681,12 +2304,6 @@ Nobody has written down yet where these come from.
 ### Laser Sword (pulsing)
 
 - **Damage:** energy 61
-
-### Lead Ring of Speed
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** A beautifully crafted ring with the power to enhance your reflexes. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Leather Armour +2
 
@@ -2770,30 +2387,6 @@ Nobody has written down yet where these come from.
 
 - **Examine:** This device is made of colored glass and is used to create and detect light balls that give off a certain frequency. The device can then scan the area, and determine if any balls are in the surrounding area, and what frequency they're using. The instructions read: Use 'dispense \#' to dispense a ball with a frequency in the range of 0-1000. Use 'scan area' to check the surrounding area for balls. Use 'checkballs' to check how many balls remain.
 
-### A light, jade cudgel +1 (enchanted)
-
-- **Before identify:** club
-- **WC in game:** 16 (blunt)
-- **Level:** 10
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its head. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It doesn't look too heavy.
-
-### A light, onyx double-edged axe +2 (enchanted)
-
-- **Before identify:** axe
-- **WC in game:** 16 (edged)
-- **Level:** 10
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its head. This weapon is in perfect condition. This weapon's classifications: 16 (edged) This weapon gains benefits from your two-handed axe weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
-
-### A light, silver jo +4 (enchanted)
-
-- **Before identify:** club
-- **WC in game:** 16 (blunt)
-- **Level:** 10
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its head. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It doesn't look too heavy.
-
 ### Lime Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little lime bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
@@ -2801,12 +2394,6 @@ Nobody has written down yet where these come from.
 ### Liquid soap
 
 - **Examine:** Pink liquid soap all over your hands, giving them a nice slippery feeling.
-
-### A little bear named Freeway (excited)
-
-- **Legendary:** yes
-- **Weight:** light
-- **Examine:** A cute cuddly teddybear named: Freeway. She is so adorable no wonder the little girl had kept her for so long. As you examine the bear further you notice that it is mint condition. You wonder how this could this be after all the damage you have seen the aliens have caused. Maybe... well anyway just like any bear she will enjoy any amounts of \*hugs, cuddles, and love\*, you will show her! This item is bound to you. This item is legendary and you cannot possess more than one. The teddybear is in perfect condition. This looks the same as when you put it on. It looks light.
 
 ### A little red rubber ball
 
@@ -2820,28 +2407,6 @@ Nobody has written down yet where these come from.
 ### Long Sword of Love and War
 
 - **About:** Cursed. While wielded, all monsters and NPCs are aggressive to you.
-
-### A long thin, onyx nunchaku +5 (enchanted)
-
-- **Before identify:** club
-- **WC in game:** 16 (blunt)
-- **Level:** 10
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its head. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It doesn't look too heavy.
-
-### A long, bronze quarterstaff +1 (enchanted)
-
-- **Before identify:** club
-- **WC in game:** 15 (blunt)
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its head. This weapon is in perfect condition. This weapon's classifications: 15 (blunt) This weapon gains benefits from your mace weapon skill. This weapon deals blunt damage. It doesn't look too heavy.
-
-### A long, ebony bastardsword of Greed
-
-- **Before identify:** sword
-- **WC in game:** 15 (edged)
-- **Weight:** light
-- **Examine:** This is a very powerful bastardsword, however, it gets its power by consuming your money! This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
 
 ### A long, titanium pick (enchanted)
 
@@ -2914,12 +2479,6 @@ Nobody has written down yet where these come from.
 
 - **Damage:** blunt 12
 
-### Malachite Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
 ### Mantis Wings
 
 - **Resists:** edged 17, blunt 16, fire 16, ice 10, energy 16, radiation 17
@@ -2927,11 +2486,6 @@ Nobody has written down yet where these come from.
 ### Mantis Wings (irradiated)
 
 - **Resists:** edged 36, blunt 30, fire 30, ice 30, energy 30, radiation 36
-
-### Manual of Vindaes
-
-- **Weight:** not too heavy
-- **Examine:** This book is bound in a cracked brown leather\\; etched in gold on the cover is the title, 'Manual of Vindaes'. The pages inside are yellowed and cracked from many years of use, and contain the occasional splatter of blood. The book is closed. Use "help tome" to see usage. It doesn't look too heavy.
 
 ### A map of the tunnels
 
@@ -3002,30 +2556,10 @@ Nobody has written down yet where these come from.
 - **Damage:** edged 50
 - **Bind:** BOP, binds when you pick it up
 
-### Missile Storage Case
-
-- **Weight:** not too heavy
-- **Examine:** This case stores ten missiles to be use with the missile launcher. In order to carry missiles you need to have this case made out of solid steel. The case is held together with metal strips riveted together. It has 30 remaining. It doesn't look too heavy.
-
-### The mites continue to bite you!
-
-- **Before identify:** wand
-- **Weight:** light
-- **Examine:** Wand of fear (3) A single branch of hickory, its handle wrapped in thick brown leather. The body of this wand is warped and crooked, almost bending back on itself in several places. There are a set of small scratches on the wand that spell out the word "kyhereca". To use this wand you must hold it. It looks light.
-
 ### Module
 
 - **Weight:** light
 - **Examine:** This is the control module for the missle launcher. It has a few chipsets on it so that it can be attached to the onboard computer. There are a few little lights on it. It looks light.
-
-### Moon Blade (enchanted)
-
-- **Damage:** edged 18, energy 8
-- **Before identify:** sword
-- **WC in game:** 18 (edged) 8 (energy)
-- **Level:** 10
-- **Weight:** light
-- **Examine:** This is the exotic Moon Blade. One of the most beautiful weapons ever created. Its blade is made of some glowing white material that is inlaid with bright blue celtic patterning that seems to float either above or below the surface of the blade. The hilt is of two crescent moons, one beneath the other. As you grasp the hilt you can see sparks and flares of white fire and light arcing from the blade. You can tell this is a finely crafted weapon. This weapon is in perfect condition. This weapon's classifications: 18 (edged) 8 (energy) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged and magic damage. It looks light.
 
 ### MUAHAHAHAHAH!!!!
 
@@ -3065,38 +2599,9 @@ Nobody has written down yet where these come from.
 - **Weight:** not too heavy
 - **Examine:** This blade looks nasty. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
-### A nasty, iron club +3 (enchanted)
-
-- **Before identify:** club
-- **WC in game:** 16 (blunt)
-- **Level:** 10
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its head. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It doesn't look too heavy.
-
 ### Neuronal Whip
 
 - **Damage:** mind 40
-
-### Nickel Flask of Urine (yellow liquid)
-
-- **Before identify:** potion
-- **Weight:** light
-- **Examine:** It's a flask, and it contains urine. Strange people are sometimes prone to carrying around their urine in a flask. No, I don't know why. It looks light.
-
-### ninja boots
-
-- **Resists:** edged 5, blunt 4, fire 2, ice 6
-
-### ninja gloves
-
-- **Resists:** edged 5, blunt 2, fire 4, ice 6
-
-### No-dachi of Cold (enchanted)
-
-- **Before identify:** sword
-- **WC in game:** 10 (edged) 4 (ice)
-- **Weight:** not too heavy
-- **Examine:** These swords have been forged deep within the nether regions of the Elemental Plane of Ice by demonic minions of the Ice Queen. It is believed that a portion of the magical Lake of Crystal Ice has been meshed within the composition of the blade. For the more powerful weapons, it is thought that a larger portion of water from the lake is contained within the blade. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 4 (ice) This weapon has extended capabilities. This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged and ice damage. It doesn't look too heavy.
 
 ### No-dachi of Power (enchanted)
 
@@ -3114,20 +2619,9 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 10, blunt 7, mind 10
 
-### An Ogre Mask
-
-- **Resists in game:** 5 edged, 7 blunt, 1 energy, 1 poison
-- **Weight:** heavy
-- **Examine:** A richly decorated mask, it would surely fool any incredibly stupid and nearsighted person into thinking that you are an ogre. Which might give you an extra moment in battle. Heh! The other is in perfect condition. This armor has the following resistances: 5 edged, 7 blunt, 1 energy, 1 poison It looks heavy.
-
 ### Oil of Armour Dissolving
 
 - **About:** Destroys equipment.
-
-### an old broom
-
-- **Weight:** light
-- **Examine:** This poor old broom has seen better days. It looks so old it could have come from the 20th century! Its wooden handle is splintered a bit and its straw bristles are ragged and dusty. It looks light.
 
 ### An Old-Fashioned Oak Paddle 2.0
 
@@ -3138,12 +2632,6 @@ Nobody has written down yet where these come from.
 - **Before identify:** cannon
 - **Weight:** light
 - **Examine:** This Olotech 4000 Napalm Hucker is composed of two pieces, the barrel and the tank. The barrel is a two-foot long metal tube with a four-inch diameter. Extending from the side of the barrel, is a handle with a push-button trigger device. There is also a small LCD screen on the side of the barrel indicating the number of napalm charges that remain. The tank section of the hucker is a eight-inch diameter tank that contains the napalm. On top of the tank is a small, one-way valve that sucks air into the tank to compress the napalm so that it can be hucked. To use the hucker just "huck \<target\>." To use this cannon you must hold it. It looks light.
-
-### Orange Almondine Garnet
-
-- **Before identify:** misc
-- **Weight:** light
-- **Examine:** A gorgeous orange garnet with an octagonal step-cut. This particular gemstone is of the almondine variety. Garnets are believed to possess minor magical vestments for both protection and curing. Unfortunately the untapped powers of the gemstone are random and nigh impossible to predict. Those in possession of these prized baubles should be aware of their whimsical natures. It looks light.
 
 ### Orbital Mallet Putter (17)
 
@@ -3193,12 +2681,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** A small wand, its wooden core covered in overlapping bands of fine gold wire. A small inscription on the base of the wand identifies its command word as "wish". To use this wand you must hold it. It looks light.
 
-### Palladium Wand of Wishes (2)
-
-- **Before identify:** wand
-- **Weight:** light
-- **Examine:** A small wand, its wooden core covered in overlapping bands of fine gold wire. A small inscription on the base of the wand identifies its command word as "wish". To use this wand you must hold it. It looks light.
-
 ### A parachute
 
 - **Weight:** light
@@ -3223,12 +2705,6 @@ Nobody has written down yet where these come from.
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little pearl bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
 
-### Pearl Ring of Focus
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This nearly perfect circle is smooth and cool to the touch. It is without markings and is made of a dark gray steel. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
 ### Peasant's Ragged Hat
 
 - **Resists:** edged 1, blunt 1
@@ -3245,15 +2721,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** It is a small pink PEZ mostly made out of sugar. It looks light.
-
-### A Phish head
-
-- **Examine:** A scrumptious looking Phish head. Maybe you should eat it.
-
-### A Physics Book
-
-- **Weight:** light
-- **Examine:** A beat-up high school physics textbook. The problems contained herein have made more than one student pull his or her hair out. You might be able to read some of it. The book is closed. Use "help book" to see usage. It looks light.
 
 ### A piece of bloodmoss
 
@@ -3280,11 +2747,6 @@ Nobody has written down yet where these come from.
 
 - **Damage:** edged 10, blunt 40
 - **Note:** lvl 17
-
-### Pink heart charm
-
-- **Weight:** very light
-- **Examine:** The charm is delicately shaped like a perfect, rosy-pink heart. Its surface exudes an ethereal glow, radiating a soothing warmth and an inviting charm. Though made of smooth metal and dichroic glass, the heart is crafted so that it feels as soft and gentle as a loved one's touch. It looks very light.
 
 ### Pink Marble
 
@@ -3320,18 +2782,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** An empty flask made of platinum. Completely worthless other than the material value of the platinum. It looks light.
 
-### Platinum Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
-### Platinum Ring of Beauty
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** The band is made of a magically enhanced plantinum alloy, with a large, perfectly cut emerald setting. The emerald sparkles with an unnatural radiance. This beautifully crafted ring would probably enhance the appearance of all who wore it. The ring is in pristine condition. It looks technologically superior... It looks light.
-
 ### Platinum Ring of Sand Breathing
 
 - **Resists in game:** 1 edged, 1 blunt
@@ -3362,13 +2812,6 @@ Nobody has written down yet where these come from.
 ### Polished mithril shield
 
 - **Resists:** edged 16, blunt 16, ice 13, acid 13, poison 13, radiation 13
-
-### A polished, steel khopesh of Greed
-
-- **Before identify:** sword
-- **WC in game:** 15 (edged)
-- **Weight:** light
-- **Examine:** This is a very powerful khopesh, however, it gets its power by consuming your money! This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
 
 ### Poop Marble
 
@@ -3456,13 +2899,6 @@ Nobody has written down yet where these come from.
 ### Puce Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little puce bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
-
-### Quartz Ring of Unusual Protection (pin-striped)
-
-- **Before identify:** ring
-- **Resists in game:** 8 edged, 7 blunt, 6 fire, 5 ice, 4 acid, 3 electric, 12 mind, 11 energy, 10 poison, 9 radiation
-- **Weight:** light
-- **Examine:** This ring will increase your defensive protection. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 8 edged, 7 blunt, 6 fire, 5 ice, 4 acid, 3 electric, 12 mind, 11 energy, 10 poison, 9 radiation It looks light.
 
 ### Rabbit Sword
 
@@ -3729,20 +3165,9 @@ Nobody has written down yet where these come from.
 
 - **Examine:** This giant mineral is rather round and smooth--you just can't believe this kind of thing passed through your urethra! It must have magical properties, or something.
 
-### a round stone
-
-- **Weight:** light
-- **Examine:** A round stone with some metallic patterns on it. It looks like it was meant to be put into something. It looks light.
-
 ### A round, magical bean
 
 - **Examine:** A green bean from a magic beanstalk. Perhaps that's why it's so oddly shaped. You wonder what use it is, now.
-
-### A Row of Sausage-Skin Medals
-
-- **Resists in game:** 3 edged, 3 ice, 1 acid, 1 electric, 1 energy, 1 poison
-- **Weight:** light
-- **Examine:** What a nice row of medals, just right to pin upon your chest and feel like a big wartime hero, pity that they are made from dried sausage-skin. Even if you killed the rightful owner to get them, that's what war is all about, right? The other is in pristine condition. This armor has the following resistances: 3 edged, 3 ice, 1 acid, 1 electric, 1 energy, 1 poison It looks light.
 
 ### Royal Jamaica cigar
 
@@ -3782,13 +3207,6 @@ Nobody has written down yet where these come from.
 ### Scholars Glasses
 
 - **Stats:** +3 int
-
-### Scimitar +2, Dragon Slayer
-
-- **Before identify:** sword
-- **WC in game:** 10 (edged)
-- **Weight:** heavy
-- **Examine:** A triple-edged, onyx scimitar of Dragon Slaying. It is very good against dragons. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks heavy.
 
 ### Scimitar of Power (enchanted)
 
@@ -3830,13 +3248,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 20, blunt 20
 
-### Sharp Dirk
-
-- **Before identify:** dagger
-- **WC in game:** 5 (edged)
-- **Weight:** light
-- **Examine:** A small dirk that looks quite sharp. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
-
 ### Sharp Pollaxe
 
 - **Damage:** edged 50
@@ -3844,17 +3255,6 @@ Nobody has written down yet where these come from.
 ### A sheathed sword in an ancient scabbard
 
 - **Bind:** BOP, binds when you pick it up
-
-### The Shield of Lucanus (glowing)
-
-- **Bind:** BOE, binds when you wear or wield it
-- **Resists in game:** 40 edged, 40 blunt, 15 fire, 15 ice, 15 acid, 15 electric, 15 mind, 15 energy, 15 poison, 15 radiation
-- **Level:** 100
-- **Legendary:** yes
-- **Weight:** light
-- **Set:** The Lucanus Set \[Max: 11\]
-- **Special:** melee attacks
-- **Examine:** You are gazing upon a piece of armour that was thought to be nothing more than folk lore of a set of armour crafted by the gods themselves. This shield is crafted from a metal that you have never seen before. It glows with the powers of the gods. This item will bind to you when equipped. This item is legendary and you cannot possess more than one. The shield is in heightened condition. You must be level 100 to wear this. Block chance : \~10% This armor provides special defense against melee attacks. This armor has the following resistances: 40 edged, 40 blunt, 15 fire, 15 ice, 15 acid, 15 electric, 15 mind, 15 energy, 15 poison, 15 radiation Equip Sets: The Lucanus Set \[Max: 11\] It looks light.
 
 ### Shield of the Spirit
 
@@ -3897,22 +3297,11 @@ Nobody has written down yet where these come from.
 
 - **Stats:** +3 to +5 cha
 
-### Shining Jewel
-
-- **Examine:** This is a very precious stone indeed. The Gnomes have had it stored in their safe over many years. The elder gnome in the but we cannot be sure. There are a few dull spots on it that you could maybe polish up.
-
 ### A shining sword (ancient)
 
 - **WC in game:** 8 (edged)
 - **Weight:** light
 - **Examine:** This ornamental sword is quite beautiful to look at but is a bit brittle with age. Once belonging to an ancient pharaoh, it was likely to be a first or sentimental weapon in some fashion. In its current condition, it's more valuable as a relic than a modern weapon. This weapon is in perfect condition. This weapon's classifications: 8 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
-
-### A shining, gold scimitar +2 (enchanted)
-
-- **Before identify:** sword
-- **WC in game:** 13 (edged)
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### A shiny belt of testing
 
@@ -3929,21 +3318,6 @@ Nobody has written down yet where these come from.
 ### Shivering great axe (enchanted)
 
 - **Damage:** edged 20, ice 4
-
-### A short, ebony longsword +1 (enchanted)
-
-- **Before identify:** sword
-- **WC in game:** 11 (edged)
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 11 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
-
-### A short, steel blackjack +4 (enchanted)
-
-- **Before identify:** club
-- **WC in game:** 16 (blunt)
-- **Level:** 10
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its head. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It doesn't look too heavy.
 
 ### Shortsword of Power (enchanted)
 
@@ -3973,10 +3347,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** A silver dime. Its edges are worn, and a small bit of rust is on the front surface of the coin. Other than the surface rust, the rest of the coin is quite clean and shiny. It looks light.
-
-### Silver Dragon Scale (magical)
-
-- **Resists:** edged 24, blunt 24, fire 24, acid 20
 
 ### Silver Flute
 
@@ -4034,11 +3404,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** This is your reward for trying to fly. Looking back on it, you can't quite recapture the thrill you experienced, but this feather is a nice reminder. It is about three inches long, and looks like it may have come from a jay. If you want to practice your flying skills, you could probably try to 'flap using feather', as Hacketoff said it would help. It looks light.
-
-### A small figurine
-
-- **Weight:** light
-- **Examine:** A small figurine of an ancient gargoyle. The painted visage of statue sends shivers running through your body. The talons of gargoyle are made from ivory and the wings from metal. This is a supreme piece of artwork and you wonder if there is any other use for it rather than just to look at. It looks light.
 
 ### A small glass sphere with a hamster in it
 
@@ -4114,12 +3479,6 @@ Nobody has written down yet where these come from.
 
 - **Examine:** You can feel the potential energy stored within this little ball, rippling shockwaves through your arm as it wiggles and jiggles just by the directed force of your breath, ready to bounce off without warning. Once a favorite toy of a little pixie boy, this wobbly ball may be of some use to you, you hope, for all the trouble it's worth. Engraved with gold leaf lettering on the side of the ball is an ornate letter 'P', probably standing for 'Pixie'. You feel there's something much, much more to this little ball than what you can see with your eyes, if only you could convince someone to tell you a little more about it you might be able to discern a use or an outlet for all that potential power...
 
-### Sodalite Ring of the Fifteen
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** Fifteen what? It sounds cool, but what's this 'fifteen' stuff? The ring is in perfect condition. It has a magical glow about it. It looks light.
-
 ### Soldering iron
 
 - **Weight:** light
@@ -4141,12 +3500,6 @@ Nobody has written down yet where these come from.
 - **Spawns:** random, binding, but the first one is not binding
 - **About:** Powerful weapon. With 50 intelligence or less you may take damage just for trying to wield it. Ganderei Cae throws acid that keeps hurting you even after he is dead, until it is dispelled.
 
-### Spiked Shield
-
-- **Before identify:** shield
-- **Weight:** not too heavy
-- **Examine:** A fine crafted shield made of treated wood, with steel bands. The steel bands have several spikes protruding out from them, and it looks as if you could 'bash' your opponent with them. The shield is in pristine condition. This armor has the following resistances: 7 edged, 7 blunt, -1 fire, 4 ice, 2 electric, 3 energy, 3 poison It doesn't look too heavy.
-
 ### Spiky mace
 
 - **Damage:** edged 30, blunt 15
@@ -4167,12 +3520,6 @@ Nobody has written down yet where these come from.
 ### The staff of despair (enchanted)
 
 - **Damage:** edged 5
-
-### A staff of energy (7)
-
-- **Before identify:** staff
-- **Weight:** light
-- **Examine:** This tall oak staff almost shines in the light, its surface polished till it gleams. Thin platinum wire has been wound around the base of the staff, and the rest of its surface has been carved with intricate runes. Most of the runes are unintelligable, but there is one that is readable that says "energize". To use this staff you must hold it. It looks light.
 
 ### The Staff of Nawglan
 
@@ -4250,10 +3597,6 @@ Nobody has written down yet where these come from.
 - **Weight:** not too heavy
 - **Examine:** A Storm Inc. TU-580 laser rifle The TU-580 laser rifle, manufactured by Storm Inc., has a long, metal barrel attached to a carbon-fiber butt and grip. Extending from the grip, is a short trigger. This weapon creates a highly focused beam of light that can burn a hole through some of the strongest materials. This weapon is in perfect condition. This weapon's classifications: 11 (radiation) This weapon has extended capabilities. This weapon gains benefits from your gun weapon skill. This weapon deals radiation damage. The rifle is currently not loaded. It doesn't look too heavy.
 
-### A strangely glowing key
-
-- **Examine:** A long and slender key with a faintly glowing aura.
-
 ### stranger ring (dark)
 
 - **Resists:** edged 10, blunt 10, fire 20
@@ -4265,12 +3608,6 @@ Nobody has written down yet where these come from.
 ### A sugar ball
 
 - **Examine:** This mutant sugar cube is actually a sugar sphere. How amazing. You wonder if it tastes like a normal sugar cube.
-
-### A suit of ringmail armor (+2)
-
-- **Before identify:** armour
-- **Weight:** not too heavy
-- **Examine:** This suit of armor is made up of large metal rings that have been sewn into leather armor providing good protection from slashing and bashing attacks at the expense of weight and bulk. This particular suit of ringmail armor glows as if it has little extra added to it. The suit of ringmail is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 11 edged, 13 blunt, 5 fire, 6 ice, -2 electric, 4 energy It doesn't look too heavy.
 
 ### A Sunlamp
 
@@ -4372,12 +3709,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 6, blunt 6, fire 2, ice 2
 
-### The Swamp Wand (19)
-
-- **Before identify:** wand
-- **Weight:** light
-- **Examine:** This is the wand that Aselena gave to you as a reward for helping her. You can use it by typing: 'swamp \<target\>' To use this wand you must hold it. It looks light.
-
 ### SWAT Armour
 
 - **Resists:** edged 15, blunt 20, fire 10, ice 10, acid 10, radiation 10
@@ -4464,12 +3795,6 @@ Nobody has written down yet where these come from.
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little tensor bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations. It glows hotly with dark blue light.
 
-### Theldon's wand of Acid Arrows (7)
-
-- **Before identify:** wand
-- **Weight:** light
-- **Examine:** A green length of wood, twisted and bent with age. Most of its surface has been polished, with the exception of the thin end of the wand, which is blackened and scorched. These wands are capable of creating viscous streams of acid, which continue to burn their victims for some time after the initial invocation. The command word, "lupezy" has been burnt into the wand's body. To use this wand you must hold it. It looks light.
-
 ### thick black rubber chest shield
 
 - **Resists:** edged 25, blunt 25, fire -20, acid 25, electric 30
@@ -4488,18 +3813,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** A small tin can with a magical length of string attached. This device links you to all other can holders, and allows you to talk to them and hear them by holding the can up to your mouth or ear. Type \`canlink' for details. It looks light.
 
-### Tin Potion of Vitality (golden liquid)
-
-- **Before identify:** potion
-- **Weight:** light
-- **Examine:** This small vial contains a shimmering liquid that glows with a soft, golden light. The potion looks incredibly pure and magical, with the faint scent of herbs and honey rising from it. It is said that drinking this elixir can restore vitality and heal wounds. It looks light.
-
-### Tin Ring of Regeneration
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in perfect condition. It has a magical glow about it. It looks light.
-
 ### a tiny crystal key
 
 - **Examine:** A small, twinkling crystal key.
@@ -4513,12 +3826,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** This vial is made of delicate glass, topped with a small brown cork. Etched into the glass in gold script is the letter 'S'. Inside the vial is a measure of bright red powder. It looks light.
-
-### Titanium Potion of Healing (blue liquid)
-
-- **Before identify:** potion
-- **Weight:** light
-- **Examine:** Created for purely beneficial purposes, these potions are offtimeslife-savers in the heat of battle. Imbibing it will result incurative powers. It looks light.
 
 ### Tobergo™ "No Sweat" Jersey
 
@@ -4537,11 +3844,6 @@ Nobody has written down yet where these come from.
 
 - **Area:** Various
 - **Note:** Light source. From Chaos: \<enter, 3e, 2s, ride cow, 8n, ne, 2n, open east door, e\> Return to Chaos: \<w, 2s, sw, 8s, path, 2n, 3w, vortex\> Location: Chaos, Crydee Cost: 60 coins From Chaos: \<enter, 4w, e, s, w, s, 2e, u, 2n, 2d, enter, s, 3e, n\> Return to Chaos: \<s, 3w, n, portal, 2u, 2s, u, 2w, n, e, n, 2w, 3e, vortex\> Location: Chaos, Epcot Cost: 60 coins From Chaos: \<enter, 3e, 5s, sideways, u, board\> ...wait until the second stop (at Epcot) \<exit, d, deposit 100 coins in slot, 8n, w\> Return to Chaos: \<e, 8s, board\> ...wait \<exit, 2d, out2, e, vortex\> Location: Chaos, NetHack Cost: 60 coins From Chaos: \<enter, 3e, n, climb staircase, d, 3e, n, 5e, s, 5e, 2s\> Return to Chaos: \<2n, 5w, n, 5w, s, 3w, 2u, s, 3w, vortex\> Location: Chaos, Simpsons Cost: 60 coins From Chaos: \<enter\> - Locate the roaming 'A Small ChaosBrand(tm) Television Set' - \<turn knob\> until you get to channel 2 \<enter screen, 7e, se\> Return to Chaos: \<nw, 7w, n, enter, stairs, w, enter screen\> and you'll be dropped off somewhere random inside Chaos Location: Fantasy, Casaria Cost: 50 coins From Fantasy: \<portal, 15e, leave, 12e, 7n, w, n, portal, se, sw, s, e, 2ne, nw\> Return to Fantasy: \<se, 2sw, w, n, ne, nw, portal, 3s, portal\> Location: Fantasy, Katin Cost: 60 coins From Fantasy: \<portal, 15e, leave, 14e, 10n, ne, 2e, s\> Return to Fantasy: \<n, 2w, sw, 5s, 3w, portal\> Location: Fantasy, Ryogi-Pei Docks Cost: 60 coins From Fantasy: Head to Wayhaven docks to take a ride to Ryogi-Pei \<portal, 7w, 8s, e, (buy pass), charter ryogi\> ...wait \<3e\> Return to Fantasy: \<3w, board ferry, w, 8n, 7e, portal\> Location: Fantasy, Troll Alliance Cost: 60 coins From Fantasy: \<portal, 15e, leave, 6e, 2s, 3w, in, 2e, n\> Return to Fantasy: \<s, 2w, out, 3e, 2n, 6w, enter, 15w, portal\> Location: Fantasy, Wayhaven Cost: 200 coins From Fantasy: Go to the Wayhaven Candle Shop \<portal, 12e, 2n, 4w, 4n, w, 2n, 2e, ne\> Return to Fantasy: \<out, 2w, 2s, e, 4s, 4e, 2s, 12w, portal\> Location: Chaos, CowVille Cost: 60 coins
-
-### Torn Piece of Paper
-
-- **Weight:** light
-- **Examine:** ------------------------ \| \\\\ \| // \| 50A69 \\\\ \| // \| \\\\ ------------------------ It looks light.
 
 ### torn scroll
 
@@ -4585,13 +3887,6 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This is Ultimate Sin. It is a rather impressive looking sword, with an end that is sufficiently pointy to do some nice damage to your foes. It is constructed out of the solidification of the essences of all seven deadly sins, and glows red with the power contained within. As you hold it in your hands, you sense a slight vibration, as if it were impatiently awaiting some action. This weapon is in perfect condition. This weapon's classifications: 12 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
 
-### Unholy Avenger
-
-- **Before identify:** sword
-- **WC in game:** 15 (edged)
-- **Weight:** not too heavy
-- **Examine:** A twisted longsword of evil. Only the malevolent and corrupt may wield it. It seems to pulsate in your hands. This is a longsword of power indeed. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
-
 ### An unremarkable band of beads
 
 - **Resists:** edged 30, blunt 30, acid 30, poison 30, radiation 28
@@ -4604,22 +3899,9 @@ Nobody has written down yet where these come from.
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little vermillion bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations. The vermillion marble seems to glint back a vivid deep red color that is truly quite eye-catching. You see tiny glints in the red finish that look almost like bits of glitter.
 
-### A very sharp, ebony woodsman's axe +2 (enchanted)
-
-- **Before identify:** axe
-- **WC in game:** 16 (edged)
-- **Level:** 10
-- **Weight:** not too heavy
-- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its head. This weapon is in perfect condition. This weapon's classifications: 16 (edged) This weapon gains benefits from your axe weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
-
 ### A vest made from a gorilla chest
 
 - **Resists:** edged 25, blunt 25, fire 25, ice 5, acid 5, electric 5, mind 25, energy 25, poison 5, radiation 5
-
-### A vial of mutagen
-
-- **Weight:** light
-- **Examine:** Be careful with this small vial of fluorescent green mutagen. If it ever spilled on you or any other life form, you have NO idea what could happen. It looks light.
 
 ### Vibro-Ax
 
@@ -4655,11 +3937,10 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** The wall chart lists the many constellations of the stars in the sky. You look at how certain stars map out various pictures of either Roman gods or warriors, zodiac signs, and general animal shapes. One of the most interesting is Orion's belt. You are intrigued at how the design of the belt was formed. It is utterly amazing at all the wonders of the stars above. \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* \* It looks light.
 
-### The wand of backfire (25)
+### A wand of frost (3)
 
-- **Before identify:** wand
 - **Weight:** light
-- **Examine:** This small wand is made from branches for a weeping willow, twined together in an intricate pattern. The thicker end of the wand is wrapped in copper wire, whose surface is slightly corroded. The wands command word appears to have been written into the wire. You can make out the word "fire". To use this wand you must hold it. It looks light.
+- **Examine:** This wand is a thick oak rod wrapped in pale blue cloth which has been tied in a intricate knot at one end. The cloth has frozen solid, and small particles of ice hang from the narrow end. The word "freeze" has been written on the blue cloth in a bright cyan ink. To use this wand you must hold it. It looks light.
 
 ### Wand of Illumination
 
@@ -4673,30 +3954,6 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** The core of this wand is a small rod made from blue-tinted glass. The glass has been wrapped in a white fabric, the ends of which have been dyed in vibrant blue. One end of the cloth remains untied, and has the word "lumen" scribed onto it in red ink. To use this wand you must hold it. It looks light.
-
-### Wand of Libra (18)
-
-- **Before identify:** wand
-- **Weight:** light
-- **Examine:** These are the scales of justice, held by Themis, to punish those who do not honor the law. It is made of pure gold. To punish your foe, you must \<flog\> them! To use this wand you must hold it. It looks light.
-
-### wand of lightning.
-
-- **Before identify:** wand
-- **Weight:** light
-- **Examine:** A wand of lightning. (10) A slender onyx wand. There is a word engraved into it: FRY. To use this wand you must hold it. It looks light.
-
-### A wand of witchfire (13)
-
-- **Before identify:** wand
-- **Weight:** light
-- **Examine:** A brilliant magenta wand of witchfire. Type 'blast \<target\>' to use. To use this wand you must hold it. It looks light.
-
-### A wand of witchfire (17)
-
-- **Before identify:** wand
-- **Weight:** light
-- **Examine:** A brilliant magenta wand of witchfire. Type 'blast \<target\>' to use. To use this wand you must hold it. It looks light.
 
 ### war hammer \[Socketed\]
 
@@ -4846,11 +4103,6 @@ Nobody has written down yet where these come from.
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little yellow bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
 
-### Yellow star charm
-
-- **Weight:** very light
-- **Examine:** The charm is elegantly fashioned in the shape of a brilliant, shining yellow star. Its surface glows with a celestial radiance, casting a warm, comforting light and an ethereal sense of wonder. Though made of smooth metal and dichroic glass, the star feels as if it holds the very light of the cosmos. It looks very light.
-
 ### Young Chinchilla Fur
 
 - **Resists:** edged 11, blunt 11, fire 10, ice 8, acid 10, electric 16, mind 10
@@ -4866,33 +4118,9 @@ Nobody has written down yet where these come from.
 - **Weight:** not too heavy
 - **Examine:** Deceptively light and not at all cumbersome, this headband is unlike any standard headband one may come across. It is vaguely elliptical, and its combat face is covered with a deep, swirling, sparkly luminescence that seems like viscous silver liquid. It seems to be an illusion of magical origin, although there are no other indications that this headband possesses magical properties. This item is bound to you. The headband is in heightened condition. This looks the same as when you put it on. It doesn't look too heavy.
 
-### Zinc Potion of Heroism (beige liquid)
-
-- **Before identify:** potion
-- **Weight:** light
-- **Examine:** This potion will increase your prowess in battle. Its effects are temporary, yet potent. Timing is of the essense for an item of this nature. It looks light.
-
 ### Zino cigar
 
 - **Examine:** This cigar came sealed in a sleek, silver foil wrapper. A small, approximately 40, ring size tends to make this a more casual cigar. It is neatly trimmed. It is unlit. It is about 0% used.
-
-### Zirconian Ring of Adornment
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
-
-### Zirconian Ring of Regeneration
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in perfect condition. It has a magical glow about it. It looks light.
-
-### Zirconian Ring of Slow Digestion
-
-- **Before identify:** ring
-- **Weight:** light
-- **Examine:** This cursed item will double your digestion time after eating foods. This effect makes your heals from food less frequent. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### A Zydecon JWK-12 flame pistol
 

@@ -38,6 +38,11 @@
 #NOP -- The word after the name is the scaler level, the list has the item without one.;
 .id_same {String of Love and Happiness (beaming)} {stringofloveandhappiness};
 
+#NOP -- A honed blade has no row of its own, its name opens the card of the original.;
+.id_same {The Vampiric Blade (encharpened) (sinister)} {thevampiricbladeenchanted};
+.id_same {The Daemon Blade (burning extremely) (ensharpened)} {thedaemonbladeenchanted};
+.id_same {Shortsword of quickness (ensharpened)} {shortswordofquicknessenchanted};
+
 #NOP -- .id_lower <text>: leaves the text in lower case in idLow.;
 #alias {.id_lower} {
     #format {idLow} {%l} {%1};
@@ -268,6 +273,31 @@
     };
     .ad_get {$idSrcKey};
     #var idSrcArea {$adCur[name]};
+} {2};
+
+#NOP -- .id_list_area <key>: fills an empty area in idCur for a list row. It tries the learned loot, then the known sources.;
+#NOP -- An item that only drops at random has no area of its own, so its row says random drop.;
+#alias {.id_list_area} {
+    #if {"$idCur[area]" != ""} {
+        #return;
+    };
+    .ix_key {$idCur[name]};
+    #foreach {%1;$ixKey} {idLK} {
+        #if {"$idLK" == "" || "$idCur[area]" != ""} {
+            #continue;
+        };
+        .id_source {$idLK};
+        #var idCur[area] {$idSrcArea};
+        #if {"$idCur[area]" == "" && &{idSeen_$idLK}} {
+            #var idLSeen ${idSeen_$idLK};
+            #regex {$idLSeen[from][1]} {{^(.+?) in (.+?)(?: \(room.*|, bot.*)?$}} {
+                #var idCur[area] {&3};
+            };
+        };
+        #if {"$idCur[area]" == "" && &{idRandomKind_$idLK}} {
+            #var idCur[area] {random drop};
+        };
+    };
 } {2};
 
 #NOP -- .id_source_rows <key>: the area and mob rows of a card, for an item whose list row has none.;
@@ -1118,10 +1148,7 @@
         #if {"$idKind" != ""} {
             #format {idCur[slot]} {%n} {$idKind};
         };
-        #if {"$idCur[area]" == ""} {
-            .id_source {$idK};
-            #var idCur[area] {$idSrcArea};
-        };
+        .id_list_area {$idK};
         #NOP -- With unknown the last column says what is missing instead of the area.;
         #if {"$idF[unknown]" != ""} {
             .id_source {$idK};
@@ -1160,6 +1187,7 @@
             };
             .ad_fit {$idCur[name]} {40};
             #var idNameFit {$adFit};
+            .id_list_area {$idK};
             .ad_fit {$idCur[area]} {22};
             #format {idOut} {  <fff>%-4s <ffa>%s<cff>%-40s <ccc>%-7.7s <eaf>%-11.11s <fff>%+7s  <ccc>%s<088>} {$idShown} {$idMark} {$idNameFit} {$idCur[type]} {$idCur[slot]} {$idPower} {$adFit};
             #echo {%s} {$idOut};

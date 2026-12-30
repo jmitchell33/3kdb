@@ -13,7 +13,6 @@ Items from [Pandaemonium](../areas/pandaemonium.md) in Chaos. In the game: `idat
 | Black Plate (empowered) | Armour |  | Peor |
 | Blood Plate | Heavy body | AC 118 | Lucifer |
 | Bone Ring | Ring |  | Baal |
-| The Daemon Blade (burning extremely) (ensharpened) | Sword | WC 90 |  |
 | The Daemon Blade (enchanted) | 2h Sword | WC 30 | Lucifer |
 | Daemon helm | Helmet | AC 48 | Daemon Guard |
 | Daemon helm (empowered) | Helmet | AC 69 | Daemon Guard |
@@ -105,11 +104,6 @@ Items from [Pandaemonium](../areas/pandaemonium.md) in Chaos. In the game: `idat
 - **Legendary:** yes
 - **Weight:** light
 - **Examine:** This is a small ring of bone. It feels unnaturally heavy in your hand. Something appears special about this ring, yet you are not quite sure what it is. This item is legendary and you cannot possess more than one. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 edged, 1 blunt It looks light.
-
-### The Daemon Blade (burning extremely) (ensharpened)
-
-- **Damage:** fire 90
-- **About:** Look at the blade to see how to use it. Lucifer is aggressive, has a lot of hp and hits for 150 to over 200 hp a round. Once the fight begins you cannot wimpy or quit, so bring extra firepower.
 
 ### The Daemon Blade (enchanted)
 

@@ -7,6 +7,7 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 | An ancient bottle of vintage wine |  |  | Bastellus |
 | an ancient iron key |  |  | Nightmare |
 | a black cube (pulsing) |  |  | Bastellus, Spirit, Myrra |
+| Black Warhammer | Mace | WC 16 | Strahd Zombie or Undead Priest |
 | black warhammer (enchanted) |  |  | Strahd Zombie, Undead Priest |
 | a chip of the purest silver |  |  | Skeleton Knight |
 | gold rock |  |  | Golem |
@@ -35,6 +36,14 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 ### a black cube (pulsing)
 
 - **Examine:** A very dark cube about one inch in size. There is a word etched into the side 'engulf'
+
+### Black Warhammer
+
+- **Before identify:** mace
+- **WC in game:** 16 (blunt)
+- **Level:** 10
+- **Weight:** light
+- **Examine:** A dark warhammer made of pure mithril. You feel tremendous power as you hold it. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It looks light.
 
 ### gold rock
 

@@ -109,6 +109,7 @@ Items from [Necromancer's Lair](../areas/necromancerslair.md) in Fantasy. In the
 
 ### A razor-sharp, ebony two-handed sword
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** sword
 - **WC in game:** 10 (edged)
 - **Weight:** light

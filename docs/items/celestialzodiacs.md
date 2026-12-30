@@ -9,7 +9,7 @@ Items from [Celestial Zodiacs](../areas/celestialzodiacs.md) in Fantasy. In the 
 | Celestial Tome of Aeonos (transcendent) |  |  | Mimic |
 | Ring of Spite, empty (malevolent) |  |  | Desecrator of Ptah |
 | Rose Quartz Stone (transcendent) |  |  | Warlord of the Monkey |
-| Zephyrak's Sword of Wrath (malevolent) | Sword | WC 100 | Zephyrak, the Void Sunderer |
+| Zephyrak's Sword of Wrath (malevolent) | Sword | WC 100 | Lost Soul |
 
 ## Details
 

@@ -15,6 +15,7 @@ Items from [Frost Giant Lair](../areas/frostgiantlair.md) in Fantasy. In the gam
 
 ### A bloody blackjack
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
 - **WC in game:** 3 (blunt)
 - **Weight:** light
@@ -28,6 +29,7 @@ Items from [Frost Giant Lair](../areas/frostgiantlair.md) in Fantasy. In the gam
 
 ### A long club
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
 - **WC in game:** 3 (blunt)
 - **Weight:** light

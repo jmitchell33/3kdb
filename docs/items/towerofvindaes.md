@@ -4,13 +4,19 @@ Items from [Tower of Vindaes](../areas/towerofvindaes.md) in Fantasy. In the gam
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| Manual of Vindaes |  |  | Torture Adept |
 | Manual of Vindaes (closed) |  |  | Torture Adept |
 | Torture Dagger | Dagger | WC 10 | Torture Adept |
 | Torture Master's Hood | Helmet | AC 3 | Torture Master |
-| Vindaes' Hood | Helmet |  | Spirit of Vindaes |
+| Vindaes' Hood | Helmet |  | Vindaes' Spirit |
 | Vindaes' Key |  |  | Torture Master |
 
 ## Details
+
+### Manual of Vindaes
+
+- **Weight:** not too heavy
+- **Examine:** This book is bound in a cracked brown leather\\; etched in gold on the cover is the title, 'Manual of Vindaes'. The pages inside are yellowed and cracked from many years of use, and contain the occasional splatter of blood. The book is closed. Use "help tome" to see usage. It doesn't look too heavy.
 
 ### Torture Dagger
 

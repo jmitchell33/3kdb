@@ -26,6 +26,7 @@ Items from [Teenage Mutant Turtles](../areas/teenagemutantturtles.md) in Chaos. 
 | Shredder's Silver Mask | Helmet | AC 20 | Shredder |
 | A small brass key | Key |  | Splinter |
 | A thick slice of pizza |  |  | Michaelangelo |
+| A vial of mutagen |  |  | Splinter |
 
 ## Details
 
@@ -165,5 +166,10 @@ Items from [Teenage Mutant Turtles](../areas/teenagemutantturtles.md) in Chaos. 
 
 - **Weight:** light
 - **Examine:** A slice of anchovy marshmallow pizza, Michaeangelo's favorite. It looks light.
+
+### A vial of mutagen
+
+- **Weight:** light
+- **Examine:** Be careful with this small vial of fluorescent green mutagen. If it ever spilled on you or any other life form, you have NO idea what could happen. It looks light.
 
 [All items](../items.md)

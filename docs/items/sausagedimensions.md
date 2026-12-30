@@ -5,6 +5,7 @@ Items from [The Sausage Dimensions](../areas/sausagedimensions.md) in Chaos. In 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
 | The biggest frankfurter in the world(!) | Mace | WC 30 | P.j. Kludgenstone |
+| A Row of Sausage-Skin Medals | Other |  | Sergeant Sausage |
 | A sachet of powdered garlic |  |  | A Carcass |
 | A sachet of powdered olive |  |  | A Carcass |
 | A sachet of powdered peanut |  |  | String of Sausages |
@@ -18,6 +19,12 @@ Items from [The Sausage Dimensions](../areas/sausagedimensions.md) in Chaos. In 
 - **Level:** 17
 - **Weight:** very heavy
 - **Examine:** This gigantic frankfurter must hold the world record for being the biggest damn sausage ever created. It weighs a TON! Theoretically, you could give somebody a good smacking with it, if you could only pick it up. This weapon is in perfect condition. This weapon's classifications: 30 (blunt) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. You must be level 17 to wield this weapon. This weapon deals blunt damage. It looks very heavy.
+
+### A Row of Sausage-Skin Medals
+
+- **Resists in game:** 3 edged, 3 ice, 1 acid, 1 electric, 1 energy, 1 poison
+- **Weight:** light
+- **Examine:** What a nice row of medals, just right to pin upon your chest and feel like a big wartime hero, pity that they are made from dried sausage-skin. Even if you killed the rightful owner to get them, that's what war is all about, right? The other is in pristine condition. This armor has the following resistances: 3 edged, 3 ice, 1 acid, 1 electric, 1 energy, 1 poison It looks light.
 
 ### A sachet of powdered garlic
 

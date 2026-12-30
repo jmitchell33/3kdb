@@ -32,33 +32,59 @@
 };
 
 #NOP -- Vizzini can't be fought, he only loses to the powder, and he lets nobody past.;
-#NOP -- When he isn't there the way is free. There is no way back down the Cliffs, so without the powder the bot ends there.;
-#NOP -- His room line, or his name in the list of mobs in the room, sets pb_vizzini_here.;
-#var pb_vizzini_here 0;
-#action {^{-\w-|}Vizzini.$} {#var pb_vizzini_here 1} {3};
-
+#NOP -- .pb_vizzini mixes the powder and the game's answer decides, so the bot never has to spot him in the room.;
+#NOP -- He drops dead, or the game finds nothing to mix because he isn't there. Either way the bot walks on.;
+#NOP -- Without the powder the bot just tries to walk past.;
+#var pb_mixing 0;
+#var pb_mixed 0;
 #alias {.pb_vizzini} {
-    #foreach {$room[mobs][%*]} {pb_mob} {
-        #if {"$pb_mob[name]" == "Vizzini%*"} {
-            #var pb_vizzini_here 1;
-        };
-    };
-    #if {"$pb_vizzini_here" != "1"} {
+    #if {"$pb_kept[powder]" != "1"} {
         glance;
         #return;
     };
-    #var pb_vizzini_here 0;
-    #if {"$pb_kept[powder]" != "1"} {
-        #echo {<faa>The Princess Bride: Vizzini is here and there is no iocane powder. Inigo Montoya at the top of the Cliffs has it.<088>};
-        .stop;
+    .pb_mix;
+};
+
+#alias {.pb_mix} {
+    .pause;
+    #var pb_mixing 1;
+    #var pb_mixed 1;
+    #send {mix powder};
+    #delay {pb_mix} {.pb_mix_done} {8};
+};
+
+#NOP -- The answer is in, or none came for 8 seconds: go on with the next step.;
+#alias {.pb_mix_done} {
+    #undelay {pb_mix};
+    #if {"$pb_mixing" != "1"} {
         #return;
     };
-    .pause;
-    #var pb_kept[powder] 0;
-    #send {unkeep iocane powder};
-    mix powder;
-    #delay {pb_vizzini} {..} {4};
+    #var pb_mixing 0;
+    ..;
 };
+#action {^So much for his brains.%*} {
+    #var pb_kept[powder] 0;
+    .pb_mix_done;
+} {3};
+#action {^{What did you want to mix|Mix what into what}?$} {.pb_mix_done} {3};
+
+#NOP -- He turned the bot back. The first line of his answer has put the map and the step back (modules/map/maphelper.tin).;
+#NOP -- With the powder in hand he gets it now. There is no way back down the Cliffs, so without it the bot ends here.;
+#action {^brains if you wish to pass.$} {
+    #if {"$bot[active]" != "1" || "$pb_mixing" == "1"} {
+        #return;
+    };
+    #if {"$pb_kept[powder]" == "1" && "$pb_mixed" != "1"} {
+        .pb_mix;
+        #return;
+    };
+    #if {"$pb_kept[powder]" == "1"} {
+        #echo {<faa>The Princess Bride: Vizzini is still here after mix powder, the bot ends here.<088>};
+    } {
+        #echo {<faa>The Princess Bride: Vizzini is here and there is no iocane powder. Inigo Montoya at the top of the Cliffs has it.<088>};
+    };
+    .stop;
+} {3};
 
 #NOP -- The silver key is lost in the floor when the chest opens, so there is nothing left to let go of.;
 #alias {.pb_chest} {

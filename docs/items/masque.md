@@ -12,6 +12,7 @@ Items from [Masque](../areas/masque.md) in Fantasy. In the game: `idata masque`
 | A locket (glowing) | Amulet |  | Ghoul |
 | An old flute |  |  | Shade, Mistress Crysania |
 | Ruinic Cloak of the Triad (ensorcelled) | Cloak | AC 21 | Mistress Crysania |
+| A small figurine |  |  | Raymond |
 | A spiritual chain |  |  | Spirit |
 | Spiritual Essence |  |  | Spirit, Shade |
 
@@ -62,6 +63,11 @@ Items from [Masque](../areas/masque.md) in Fantasy. In the game: `idata masque`
 - **Resists:** edged 1, blunt 1, fire 3, ice 3, acid -3, electric 9, mind -2, energy 9
 - **Weight:** light
 - **Examine:** The ruinic cloak is adorned with blood colored runes that have been embedded within the fabric. The material is coarse and not entirely light weight, however, it will still provide rather decent protection against the elements of nature. The symbols upon the apparel vary in design and you surmize that their presence marks this piece of clothing as one with magical properties. The cloak is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 edged, 1 blunt, 3 fire, 3 ice, -3 acid, 9 electric, -2 mind, 9 energy It looks light.
+
+### A small figurine
+
+- **Weight:** light
+- **Examine:** A small figurine of an ancient gargoyle. The painted visage of statue sends shivers running through your body. The talons of gargoyle are made from ivory and the wings from metal. This is a supreme piece of artwork and you wonder if there is any other use for it rather than just to look at. It looks light.
 
 ### A spiritual chain
 

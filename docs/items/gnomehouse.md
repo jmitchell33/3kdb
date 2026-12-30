@@ -4,9 +4,14 @@ Items from [Gnome House](../areas/gnomehouse.md) in Fantasy. In the game: `idata
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| Shining Jewel |  |  | Guard |
 | A twisted green wand |  |  | Bill |
 
 ## Details
+
+### Shining Jewel
+
+- **Examine:** This is a very precious stone indeed. The Gnomes have had it stored in their safe over many years. The elder gnome in the but we cannot be sure. There are a few dull spots on it that you could maybe polish up.
 
 ### A twisted green wand
 

@@ -22,6 +22,10 @@ Items from [Unknown](../areas/unknown.md) in Chaos. In the game: `idata unknown`
 
 ### Shortsword of quickness (enchanted)
 
+- **Damage:** edged 40
+- **Spawns:** this or the Sword of Light. every reset
+- **Stats:** 1 extra attack every round
+- **About:** One of the finest weapons. Also called ssq. Good weapon class. The knight is very tough and sometimes loads with a Sword of Light instead. Other monsters may hold one too.
 - **WC in game:** 40 (edged)
 - **Level:** 17
 - **Weight:** not too heavy

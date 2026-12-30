@@ -22,6 +22,7 @@ Items from [Dryad Tree](../areas/dryadtree.md) in Fantasy. In the game: `idata d
 - **Spawns:** every reset
 - **Note:** random hp/sp heals
 - **About:** Adequate vs mind and fire, poor vs all other types. No level limit any more. Very easy to get, good for low levels.
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** amulet
 - **Resists in game:** 15 edged, 14 blunt, 20 fire, 5 acid, 13 mind, 15 poison, 10 radiation
 - **Level:** 10

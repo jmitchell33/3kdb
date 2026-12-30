@@ -53,6 +53,7 @@ Items from [Sea of Suffering](../areas/seaofsuffering.md) in Fantasy. In the gam
 
 ### A runed, steel no-dachi
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** sword
 - **WC in game:** 9 (edged)
 - **Weight:** light
@@ -60,6 +61,7 @@ Items from [Sea of Suffering](../areas/seaofsuffering.md) in Fantasy. In the gam
 
 ### A spiked, granite claymore
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** sword
 - **WC in game:** 8 (edged)
 - **Weight:** not too heavy

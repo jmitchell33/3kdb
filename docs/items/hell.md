@@ -80,7 +80,6 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 | Tin flask (indigo liquid) |  |  | Reeilz |
 | A triple-edged, titanium scimitar (enchanted) |  |  | Greater Devil |
 | The Vampiric Blade (enchanted) | Sword | WC 95 | Barrakith |
-| The Vampiric Blade (encharpened) (sinister) | 2h Sword | WC 100 | Barrakith |
 | A very sharp blade (enchanted) |  |  | Briexeq |
 | A very sharp, bronze katana |  |  | Devil Guard |
 | A very sharp, water longsword (enchanted) |  |  | Taramin |
@@ -114,7 +113,6 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 
 ### Bloodstone
 
-- **Mob:** Blood Beast
 - **Mob class:** 300k+
 - **Spawns:** unique
 - **About:** Works from the inventory. Every few rounds, in or out of combat, it heals a random amount of hp, sp or both. Rarely heals above max. Very hard to get.
@@ -243,11 +241,6 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 ### The Vampiric Blade (enchanted)
 
 - **Damage:** edged 95
-- **About:** Very high damage, and often absorbs a lot of the damage done to its wielder. Eats corpses. Put in a bag it eats corpses from your inventory, put in a box it eats corpses from the floor of the room.
-
-### The Vampiric Blade (encharpened) (sinister)
-
-- **Damage:** edged 100
 - **About:** Very high damage, and often absorbs a lot of the damage done to its wielder. Eats corpses. Put in a bag it eats corpses from your inventory, put in a box it eats corpses from the floor of the room.
 
 ### Vorpal Blade (enchanted)

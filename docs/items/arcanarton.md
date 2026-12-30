@@ -47,6 +47,7 @@ Items from [Arcanarton](../areas/arcanarton.md) in Fantasy. In the game: `idata 
 
 ### A bloody cudgel
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
 - **WC in game:** 3 (blunt)
 - **Weight:** light
@@ -77,6 +78,7 @@ Items from [Arcanarton](../areas/arcanarton.md) in Fantasy. In the game: `idata 
 
 ### A long thin nunchaku
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
 - **WC in game:** 3 (blunt)
 - **Weight:** light
@@ -100,6 +102,7 @@ Items from [Arcanarton](../areas/arcanarton.md) in Fantasy. In the game: `idata 
 
 ### A shining blackjack
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
 - **WC in game:** 3 (blunt)
 - **Weight:** light
@@ -115,6 +118,7 @@ Items from [Arcanarton](../areas/arcanarton.md) in Fantasy. In the game: `idata 
 
 ### A short cudgel
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
 - **WC in game:** 3 (blunt)
 - **Weight:** light
@@ -122,6 +126,7 @@ Items from [Arcanarton](../areas/arcanarton.md) in Fantasy. In the game: `idata 
 
 ### A short jo
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
 - **WC in game:** 3 (blunt)
 - **Weight:** light
@@ -129,6 +134,7 @@ Items from [Arcanarton](../areas/arcanarton.md) in Fantasy. In the game: `idata 
 
 ### A short quarterstaff
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
 - **WC in game:** 3 (blunt)
 - **Weight:** light

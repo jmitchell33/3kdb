@@ -181,6 +181,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 
 ### An Obsidian body shield +1
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** shield
 - **Level:** 10
 - **Weight:** heavy

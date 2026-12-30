@@ -6,7 +6,7 @@ Items from [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](../areas/unknownice
 |---|---|---|---|
 | chicken platemail | Shield | AC 104 | Undead Chicken |
 | cow platemail | Heavy body | AC 180 | Undead Cow |
-| Shortsword of quickness (ensharpened) | Sword | WC 48 | A knight |
+| Shortsword of quickness (enchanted) | Sword | WC 40 | A knight |
 | sturdy platemail | Heavy body | AC 55 | A knight |
 | Sword of Light (enchanted) | Sword | WC 50 | A Knight |
 | Talisman of Honor | Amulet | AC 30 | A knight |
@@ -27,14 +27,18 @@ Items from [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](../areas/unknownice
 - **Spawns:** two resets
 - **About:** Very good physical protection. Can break. Changes how you look. The owner is hard.
 
-### Shortsword of quickness (ensharpened)
+### Shortsword of quickness (enchanted)
 
-- **Damage:** edged 48
+- **Damage:** edged 40
 - **Mob:** A knight
 - **Mob class:** 400k+
 - **Spawns:** this or the Sword of Light. every reset
 - **Stats:** 1 extra attack every round
 - **About:** One of the finest weapons. Also called ssq. Good weapon class. The knight is very tough and sometimes loads with a Sword of Light instead. Other monsters may hold one too.
+- **WC in game:** 40 (edged)
+- **Level:** 17
+- **Weight:** not too heavy
+- **Examine:** A razor-sharp blade about three feet long. Great magic radiates from this item and it feels extremely powerful in your grasp. This weapon is in heightened condition. This weapon's classifications: 40 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon is exceptionally balanced. You must be level 17 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
 
 ### sturdy platemail
 

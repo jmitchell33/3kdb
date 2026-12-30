@@ -8,13 +8,14 @@ Items from [Serinth: The 2nd Dimension](../areas/serinththe2nddimension.md) in F
 | The Armour of Lucanus | Heavy body | AC 320 |  |
 | black Breastplate |  |  | Castle Guard |
 | A bloody, silver claymore (enchanted) |  |  | Brytex |
-| The Breastplate of Lucanus (glowing) | Breastplate | AC 225 |  |
+| The Breastplate of Lucanus (glowing) | Breastplate | AC 225 | Skeletal Warrior Lord |
 | The Cloak of Lucanus (dull) | Cloak | AC 148 | Durantalist |
 | The Cloak of Lucanus (glowing) | Cloak | AC 200 | Durantalist |
 | Elven dagger | Dagger | WC 55 |  |
 | An extremely sharp blade |  |  | Castle Guard |
 | A glimmering blue potion |  |  | Brytex |
-| The Gloves of Lucanus | Gloves | AC 150 |  |
+| The Gloves of Lucanus | Gloves | AC 150 | Salinsha |
+| The Gloves of Lucanus (glowing) | Gloves |  | Salinsha |
 | A glowing, jade longsword |  |  | Castle Guard |
 | Good essence of ascension |  |  | Elite Hill Giant Guard |
 | The Greaves of Lucanus (glowing) | Greaves | AC 125 |  |
@@ -27,6 +28,7 @@ Items from [Serinth: The 2nd Dimension](../areas/serinththe2nddimension.md) in F
 | The Ring of Lucanus (glowing) | Ring | AC 100 | Satarus |
 | A ring of protection +2 | Ring | AC 26 |  |
 | The Sash of Lucanus (glowing) | Other | AC 150 | Syrena |
+| The Shield of Lucanus (glowing) | Shield |  | Poritha Zican |
 | A short, ebony longsword (enchanted) |  |  | Brytex |
 | Silver key | Key |  |  |
 | Sword of Slaying (ensharpened) |  |  | Salinsha |
@@ -112,6 +114,17 @@ Items from [Serinth: The 2nd Dimension](../areas/serinththe2nddimension.md) in F
 - **Note:** nobreak, legendary, SMD, stat boost available by wearing 2 items = +10 stat bonus, 4 items = +20 stat bonus
 - **About:** Exceptional protection against a number of spell schools. Hard to get.
 
+### The Gloves of Lucanus (glowing)
+
+- **Bind:** BOE, binds when you wear or wield it
+- **Resists in game:** 30 edged, 30 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 15 energy, 10 poison, 15 radiation
+- **Level:** 100
+- **Legendary:** yes
+- **Weight:** light
+- **Set:** The Lucanus Set \[Max: 11\]
+- **Special:** melee attacks
+- **Examine:** You are gazing upon a piece of armour that was thought to be nothing more than folk lore of a set of armour crafted by the gods themselves. These gloves are crafted from a combination of beautiful cloth and perfectly forged metals. They glow with the powers of the gods. This item will bind to you when equipped. This item is legendary and you cannot possess more than one. The gloves are in heightened condition. You must be level 100 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 30 edged, 30 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 15 energy, 10 poison, 15 radiation Equip Sets: The Lucanus Set \[Max: 11\] It looks light.
+
 ### The Greaves of Lucanus (glowing)
 
 - **Resists:** edged 25, blunt 25, fire 10, ice 10, acid 10, electric 10, mind 5, energy 10, poison 10, radiation 10
@@ -137,7 +150,6 @@ Items from [Serinth: The 2nd Dimension](../areas/serinththe2nddimension.md) in F
 
 - **Resists:** edged 20, blunt 20, fire 5, ice 5, acid 5, electric 5, mind 10, energy 10, poison 10, radiation 10
 - **Bind:** BOE, binds when you wear or wield it
-- **Mob:** Satarus
 - **Mob class:** 444m
 - **Note:** nobreak, legendary, SMD, push diamond to boost party damage? Stat boost available by wearing 2 items = +10 stat bonus, 4 items = +20 stat bonus
 - **Resists in game:** 20 edged, 20 blunt, 5 fire, 5 ice, 5 acid, 5 electric, 10 mind, 10 energy, 10 poison, 10 radiation
@@ -170,6 +182,17 @@ Items from [Serinth: The 2nd Dimension](../areas/serinththe2nddimension.md) in F
 - **Set:** The Lucanus Set \[Max: 11\]
 - **Special:** melee attacks
 - **Examine:** You are gazing upon a piece of armour that was thought to be nothing more than folk lore of a set of armour crafted by the gods themselves. This sash is made of fabric and yet it glows from the powers of the gods. It exudes a warming aura. This item is bound to you. This item is legendary and you cannot possess more than one. The other is in heightened condition. You must be level 100 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 30 edged, 30 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 15 energy, 10 poison, 15 radiation This looks the same as when you put it on. Equip Sets: The Lucanus Set \[Max: 11\] It looks light.
+
+### The Shield of Lucanus (glowing)
+
+- **Bind:** BOE, binds when you wear or wield it
+- **Resists in game:** 40 edged, 40 blunt, 15 fire, 15 ice, 15 acid, 15 electric, 15 mind, 15 energy, 15 poison, 15 radiation
+- **Level:** 100
+- **Legendary:** yes
+- **Weight:** light
+- **Set:** The Lucanus Set \[Max: 11\]
+- **Special:** melee attacks
+- **Examine:** You are gazing upon a piece of armour that was thought to be nothing more than folk lore of a set of armour crafted by the gods themselves. This shield is crafted from a metal that you have never seen before. It glows with the powers of the gods. This item will bind to you when equipped. This item is legendary and you cannot possess more than one. The shield is in heightened condition. You must be level 100 to wear this. Block chance : \~10% This armor provides special defense against melee attacks. This armor has the following resistances: 40 edged, 40 blunt, 15 fire, 15 ice, 15 acid, 15 electric, 15 mind, 15 energy, 15 poison, 15 radiation Equip Sets: The Lucanus Set \[Max: 11\] It looks light.
 
 ### Silver key
 

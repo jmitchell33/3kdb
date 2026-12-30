@@ -4,11 +4,17 @@ Items from [Gas Station](../areas/gasstation.md) in Science. In the game: `idata
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| A card key |  |  | Mechanic |
 | A Mechanic's Toolbox | Bag |  |  |
 | A mechanic's toolbox (closed) |  |  | Mechanic |
 | A pair of pliers | Weapon | WC 6 | Mechanic |
 
 ## Details
+
+### A card key
+
+- **Weight:** light
+- **Examine:** This card looks similar to the keys featured in luxury hotels of the 20th century, but it is covered in complex microcircuitry, which you presume to be some form of key encryption. It looks light.
 
 ### A Mechanic's Toolbox
 

@@ -4,6 +4,7 @@ Items from [Walled Lake Central High School](../areas/walledlakecentralhighschoo
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| A Chemistry Book |  |  | Mr. Ervin |
 | A Chemistry Book (closed) |  |  | Mr. Ervin |
 | Doc's Bowie Knife | Dagger | WC 13 | Doc |
 | dr. cox's thinking cap | Helmet |  | Dr. Cox |
@@ -16,6 +17,7 @@ Items from [Walled Lake Central High School](../areas/walledlakecentralhighschoo
 | Molybdenum-Fibered Overcoat | Overcoat |  | Mr. Ervin |
 | ms. burt's ruler | Weapon | WC 6 | Mrs. Burt |
 | A Pair of Granny Boots | Boots |  | Mrs. Kirk |
+| A Physics Book |  |  | Mrs. Ervin |
 | A Physics Book (closed) |  |  | Mrs. Ervin |
 | A Potato Cannon (20 potatoes) | Gun |  | Jamie |
 | A Rubber Chicken Necklace | Armour |  | Nat |
@@ -23,6 +25,11 @@ Items from [Walled Lake Central High School](../areas/walledlakecentralhighschoo
 | Zero Impact Body Suit | Heavy body |  | Isaac, the V.F.C. Prophet |
 
 ## Details
+
+### A Chemistry Book
+
+- **Weight:** light
+- **Examine:** Hmm, some good bathroom reading. This is a chemistry book used by Mr. Ervin's students in class. The pages are wrinkled from tears. The book is closed. Use "help book" to see usage. It looks light.
 
 ### Doc's Bowie Knife
 
@@ -91,6 +98,11 @@ Items from [Walled Lake Central High School](../areas/walledlakecentralhighschoo
 - **Resists in game:** 1 edged, 1 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 energy, 1 poison, 1 radiation
 - **Weight:** light
 - **Examine:** Woo Woo! Mrs. Kirk's granny boots! Slide your wrinkled old toes into these knee-high laced-up boots and feel the power of the Senior Citizens!! The boots are in perfect condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 energy, 1 poison, 1 radiation It looks light.
+
+### A Physics Book
+
+- **Weight:** light
+- **Examine:** A beat-up high school physics textbook. The problems contained herein have made more than one student pull his or her hair out. You might be able to read some of it. The book is closed. Use "help book" to see usage. It looks light.
 
 ### A Potato Cannon (20 potatoes)
 

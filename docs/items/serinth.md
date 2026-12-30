@@ -52,7 +52,7 @@ Items from [Serinth](../areas/serinth.md) in Fantasy. In the game: `idata serint
 | Pitch Black Gloves | Gloves | AC 125 | Skeletal Warrior Lord |
 | Pitch Black Helmet | Helmet | AC 125 | Skeletal Warrior Lord |
 | Ring of spell storing | Ring |  | Hurinteon |
-| Rune sword (enchanted) | Sword | WC 50 | Sholitia Nothorin, Poritha Zican, Tanary Treeheart |
+| Rune sword (enchanted) | Sword | WC 50 | Sholitia, Poritha Zican or Tanary Treeheart |
 | Silver key | Key |  |  |
 | A silver longsword | Sword | WC 20 | Merchant |
 | Small shield | Shield |  | Gate Guard, Castle Guard |

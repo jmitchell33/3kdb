@@ -29,6 +29,7 @@ Items from [Warhammer 40,000](../areas/warhammer40000.md) in Science. In the gam
 | Powered Armour | Armour |  | Mechanicus |
 | Runtherd Banner |  |  | Ork |
 | A security card | Key |  | Commissar Hevok |
+| Security Card | Key |  | Commissar Hevok |
 | Shard of Crystal | Misc |  | Exarch |
 | Shuriken Catapult | Exotic | WC 11 | Dire Avenger |
 | Squig Attack Arm | Weapon | WC 13 | Painboy |
@@ -173,6 +174,11 @@ Items from [Warhammer 40,000](../areas/warhammer40000.md) in Science. In the gam
 - **Comes from:** Commissar Hevok
 - **Weight:** light
 - **Examine:** The card is used to gain entrance to sensitive areas. It looks light.
+
+### Security Card
+
+- **Weight:** light
+- **Examine:** This card is used to enter Aurora Sector. The only people who are issued these cards are authorized personel. The card is hard plastic and has a black barcode on the back. It looks light.
 
 ### Shard of Crystal
 

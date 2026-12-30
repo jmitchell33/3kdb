@@ -6,7 +6,6 @@ Items from [Balooga Falls](../areas/baloogafalls.md) in Fantasy. In the game: `i
 |---|---|---|---|
 | Acidmail | Heavy body | AC 108 |  |
 | Amulet of Rage | Amulet | AC 0 | Furious |
-| Amulet of Rage | Amulet | AC 0 | Furious |
 | Boots of Lightning Speed | Boots | AC 18 | Greyfox |
 | Bracers of Magical Resistance | Other | AC 25 | Billirubin |
 | Bracers of Protection +2 | Other | AC 30 |  |
@@ -39,14 +38,6 @@ Items from [Balooga Falls](../areas/baloogafalls.md) in Fantasy. In the game: `i
 - **Resists:** ice 3, mind -3
 - **Mob:** Furious
 - **Mob class:** 61k
-- **Spawns:** unique
-- **Stats:** +5 str, +5 wis, -7 dex. +5 str, -2 int
-- **About:** Decent armour class. Furious is an angeldemon, aggressive, and hunts slowly but finds you in the end. He hits very hard and has many hit points.
-
-### Amulet of Rage
-
-- **Resists:** ice 3, mind -3
-- **Mob:** Furious
 - **Spawns:** unique
 - **Stats:** +5 str, +5 wis, -7 dex. +5 str, -2 int
 - **Note:** legendary

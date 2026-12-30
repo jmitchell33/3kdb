@@ -37,7 +37,6 @@ Items from [Catacombs](../areas/catacombs.md) in Fantasy. In the game: `idata ca
 | Staff of Goblins (glowing) (enchanted) | Polearm | WC 42 |  |
 | a strangely shimmering suit of chainmail |  |  | A Ghoul Battle Master |
 | A suit of battered chainmail | Heavy body | AC 15 | A Vampire |
-| A suit of battered chainmail | Heavy body | AC 15 | A Vampire |
 | A suit of battered chainmail (glowing) | Heavy body | AC 115 | A Vampire |
 | A suit of crimson enameled armour |  |  | Duke of Vampires |
 | A suit of crimson enameled armour (glowing) |  |  | Duke of Vampires |
@@ -192,12 +191,6 @@ Items from [Catacombs](../areas/catacombs.md) in Fantasy. In the game: `idata ca
 - **Damage:** blunt 42
 - **Note:** lvl 17
 - **About:** Found on level 1.
-
-### A suit of battered chainmail
-
-- **Resists:** edged 4, blunt 4, fire 2, ice 2, acid 2, electric -1, poison 2
-- **Weight:** light
-- **Examine:** A suit of chainmail that's seen better days. Tarnished and battered, links missing or bent in places, this armour certainly has seen battle, and survived many. It's fairly light, and if you took care of it, it might last you a few more fights. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 4 edged, 4 blunt, 2 fire, 2 ice, 2 acid, -1 electric, 2 poison It looks light.
 
 ### A suit of battered chainmail
 

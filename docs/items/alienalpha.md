@@ -9,6 +9,7 @@ Items from [Alien/Alpha](../areas/alienalpha.md) in Science. In the game: `idata
 | Alien talon |  |  | Alien |
 | An Alpha Blaster |  |  | Nacho, Sucka, Billy |
 | A flame thrower | Gun | WC 2 | Travez |
+| A little bear named Freeway (excited) |  |  | Amy |
 | A little bear named, Freeway |  |  | Amy |
 | A porno magazine |  |  | Travez |
 | A small walkie-talkie |  |  | Nacho, Sucka, Travez and 1 more |
@@ -45,6 +46,12 @@ Items from [Alien/Alpha](../areas/alienalpha.md) in Science. In the game: `idata
 - **Legendary:** yes
 - **Weight:** not too heavy
 - **Examine:** A black 24 PRG twin barrel, balls to the wall flame thrower. This bad boy will smoke most anything that stands in way. All it needs to be is lit and you will be on your way! This item is legendary and you cannot possess more than one. This weapon is in perfect condition. This weapon's classifications: 2 (blunt) This weapon has extended capabilities. This weapon gains benefits from your gun weapon skill. This weapon deals blunt damage. It doesn't look too heavy.
+
+### A little bear named Freeway (excited)
+
+- **Legendary:** yes
+- **Weight:** light
+- **Examine:** A cute cuddly teddybear named: Freeway. She is so adorable no wonder the little girl had kept her for so long. As you examine the bear further you notice that it is mint condition. You wonder how this could this be after all the damage you have seen the aliens have caused. Maybe... well anyway just like any bear she will enjoy any amounts of \*hugs, cuddles, and love\*, you will show her! This item is bound to you. This item is legendary and you cannot possess more than one. The teddybear is in perfect condition. This looks the same as when you put it on. It looks light.
 
 ### A little bear named, Freeway
 

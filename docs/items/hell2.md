@@ -4,10 +4,16 @@ Items from [Hell](../areas/hell2.md) in Fantasy. In the game: `idata hell`
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| a beautiful golden necklace |  |  | Frail Woman |
 | Rod of Dispater (enchanted) | Mace | WC 70 | Dispater |
 | Wings of Mammon | Cloak | AC 200 | Mammon |
 
 ## Details
+
+### a beautiful golden necklace
+
+- **Weight:** light
+- **Examine:** This is a beautiful golden necklace. It was once worn by one of the most beautiful women to ever have lived. It shines brightly. It looks light.
 
 ### Rod of Dispater (enchanted)
 

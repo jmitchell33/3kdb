@@ -1,0 +1,56 @@
+#class {wayhavenarena} {kill};
+#class {wayhavenarena} {open};
+
+#NOP -- Wayhaven Arena: the small guard in the arena hall drops the small arena key.;
+#NOP -- It opens the door behind the empty easy cages and every cell in the catacombs.;
+#NOP -- The wayhavenarena bot keeps the key at once, so no corpse action bags it, and lets go of it when the bot ends.;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take the key off the small guard's corpse, only while the wayhavenarena bot runs.;
+#NOP -- One key is enough, and it counts as held only once the game says it is kept.;
+#alias {.wa_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "wayhavenarena" || "$wa_kept" == "1"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*{S|s}mall {G|g}uard%*"} {
+        #return;
+    };
+    #class {wa_hold} {kill};
+    #class {wa_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the item in between. The keep line proves it is yours.;
+    #action {^You keep %*{S|s}mall arena key.$} {
+        #class {wa_hold} {kill};
+        #undelay {wa_hold};
+        #var wa_kept 1;
+    } {3};
+    #class {wa_hold} {close};
+    #delay {wa_hold} {#class {wa_hold} {kill}} {5};
+    get small arena key from corpse;
+    keep small arena key;
+};
+
+#NOP -- Bot step in the easy arena. Without the key the bot leaves out the catacombs and goes on after .wa_cells_end.;
+#alias {.wa_cells} {
+    #if {"$wa_kept" != "1"} {
+        #echo {<fca>Wayhaven Arena: no small arena key, the bot leaves out the catacombs.<088>};
+        #list bot[steps] find {.wa_cells_end} wa_i;
+        #if {$wa_i > 0} {
+            #var bot[step] $wa_i;
+        };
+    };
+    glance;
+};
+
+#NOP -- Bot step that marks where the catacombs part of the path ends.;
+#alias {.wa_cells_end} {
+    glance;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key it kept.;
+#alias {.wa_release} {
+    #if {"$wa_kept" == "1"} {
+        unkeep small arena key;
+    };
+    #var wa_kept 0;
+};
+
+#class {wayhavenarena} {close};

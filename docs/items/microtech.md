@@ -6,12 +6,14 @@ Items from [MicroTech](../areas/microtech.md) in Science. In the game: `idata mi
 |---|---|---|---|
 | Lead glowing ring | Ring |  | Bill Gates |
 | Oct8 Chip |  |  | Dock Worker |
+| an old broom |  |  | Janitor |
 | Pentium Chip | Misc |  | Bill Gates |
 
 ## Details
 
 ### Lead glowing ring
 
+- **Random drop:** yes, it can drop in other places too
 - **Before identify:** ring
 - **Resists in game:** 10 radiation
 - **Weight:** light
@@ -21,6 +23,11 @@ Items from [MicroTech](../areas/microtech.md) in Science. In the game: `idata mi
 
 - **Weight:** light
 - **Examine:** You see the markings -Octagon 888- on the top of the chip. This looks like one of the new Intel(tm) Octagon microprocessors. Sweet! Word is that this chip is the best processor around. It looks light.
+
+### an old broom
+
+- **Weight:** light
+- **Examine:** This poor old broom has seen better days. It looks so old it could have come from the 20th century! Its wooden handle is splintered a bit and its straw bristles are ragged and dusty. It looks light.
 
 ### Pentium Chip
 

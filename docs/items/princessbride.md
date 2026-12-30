@@ -7,7 +7,7 @@ Items from [The Princess Bride](../areas/princessbride.md) in Chaos. In the game
 | alligator skin | Cloak | AC 60 | A Hungry Alligator |
 | An ancient rice paper scroll |  |  | Miracle Max |
 | Archdean Hat | Helmet |  | Archdean of Florin |
-| Average fragment of water |  |  | The Dread Pirate Roberts |
+| Average fragment of water |  |  | The Dread Pirate Roberts, An Angry Hippo |
 | bat guano |  |  | King Bat |
 | Castle Guard's Helm | Helmet | AC 34 | Castle Guard, Royal Guard |
 | Death's Head Key | Key |  | Pierre the Pirate |

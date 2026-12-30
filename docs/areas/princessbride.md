@@ -18,44 +18,44 @@
 
 ## Counted kills
 
-One bot round gave 25,494 coins (with 6/6 fleecing) and 36 items, and 1,500 bonus eternal gxp was seen.
+One bot round gave 25,556 coins (with 6/6 fleecing) and 37 items, and 1,500 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| The Dread Pirate Roberts | 637,998 to 674,924 | 1,152 | 1,152 | 103 | Dread Pirate Mask, Dread Pirate Armour, Average fragment of water |
-| Inigo Montoya | 395,430 to 416,547 | 1,124 | 1,124 | 102 | Six-Fingered Sword (enchanted), iocane powder |
-| Fezzik | 234,921 to 243,641 | 963 | 963 | 101 | Holocaust Cloak |
+| The Dread Pirate Roberts | 637,998 to 674,924 | 1,164 | 1,177 | 103 | Dread Pirate Mask, Dread Pirate Armour, Average fragment of water |
+| Inigo Montoya | 395,430 to 416,547 | 1,140 | 1,155 | 102 | Six-Fingered Sword (enchanted), iocane powder |
+| Fezzik | 234,921 to 245,284 | 1,020 | 1,078 | 101 | Holocaust Cloak |
 | A hungry alligator | 219,863 to 232,239 | 0 | 0 | 101 | alligator skin |
-| Prince Humperdinck | 178,144 to 180,283 | 1,190 | 1,190 | 101 | Eelskin Boots |
-| an angry hippo | 167,790 to 172,949 | 0 | 0 | 101 |  |
-| Count Rugen (The Six Fingered Man) | 167,277 to 170,529 | 946 | 946 | 101 | Rugen's Dagger |
-| Giant Squid | 160,581 to 164,120 | 0 | 0 | 101 |  |
-| Miracle Max | 149,874 to 157,642 | 917 | 917 | 102 | An ancient rice paper scroll |
-| deadly cheetah | 128,839 to 135,940 | 0 | 0 | 101 |  |
+| an angry hippo | 167,790 to 187,547 | 0 | 0 | 101 | Average fragment of water |
+| Prince Humperdinck | 178,144 to 183,144 | 1,181 | 1,190 | 101 | Eelskin Boots |
+| Count Rugen (The Six Fingered Man) | 160,752 to 170,529 | 948 | 950 | 101 | Rugen's Dagger |
+| Giant Squid | 156,496 to 164,120 | 0 | 0 | 101 |  |
+| Miracle Max | 149,874 to 157,642 | 904 | 917 | 102 | An ancient rice paper scroll |
+| deadly cheetah | 128,839 to 146,190 | 0 | 0 | 101 |  |
 | rodent of unusual size | 112,293 to 122,174 | 0 | 0 | 101 |  |
-| Archdean of Florin | 90,993 to 91,820 | 1,412 | 1,412 | 2 | Robes of the Archdean, Archdean Hat |
-| Spitting Cobra | 86,425 to 87,977 | 0 | 0 | 1 |  |
-| Yellin | 83,834 to 87,679 | 1,102 | 1,102 | 1 | Yellin's Key |
-| Royal Guard | 79,836 to 82,166 | 818 | 833 | 2 | Castle Guard's Helm, Florin Longsword |
-| Blood Eagle | 76,639 to 78,741 | 0 | 0 | 1 |  |
-| Gaboon Viper | 71,469 to 74,882 | 0 | 0 | 1 |  |
-| King Lotharon | 67,119 to 69,820 | 745 | 745 | 2 | Lotharon's Scepter, Lotharon's Crown |
-| Pierre the Pirate | 67,064 to 69,180 | 943 | 943 | 2 | pirate sword, Death's Head Key |
-| Pirate | 65,757 to 68,134 | 930 | 946 | 1 | pirate sword |
-| Archer | 54,152 to 62,624 | 727 | 759 | 2 |  |
-| Castle Guard | 47,013 to 62,309 | 728 | 759 | 1 | Castle Guard's Helm, Florin Longsword |
-| Arabian Garstini | 60,120 to 61,833 | 0 | 0 | 2 |  |
-| Valerie the Witch | 58,765 to 61,649 | 712 | 712 | 1 | A Witchfire wand |
-| Queen Bella | 45,170 to 47,699 | 717 | 717 | 1 | gaudy ring |
-| Chef | 32,664 to 32,863 | 308 | 308 | 1 |  |
-| Florin Hag | 31,721 to 32,659 | 248 | 248 | 1 |  |
-| Albino | 30,853 to 32,179 | 442 | 442 | 1 | silver skeleton key |
-| Servant | 30,080 to 31,068 | 457 | 457 | 0 |  |
-| Florin Beggar | 26,300 to 28,693 | 147 | 160 | 1 |  |
-| Florin Citizen | 24,533 to 26,835 | 498 | 543 | 1 |  |
-| Florin Merchant | 25,430 to 26,735 | 482 | 525 | 1 | A rutabaga |
-| Page | 25,796 to 26,067 | 275 | 275 | 0 | coins (756) |
-| King Bat | 19,472 to 20,899 | 0 | 0 | 1 | bat guano |
+| Archdean of Florin | 90,993 to 97,440 | 1,396 | 1,412 | 2 | Robes of the Archdean, Archdean Hat |
+| Spitting Cobra | 86,425 to 92,552 | 0 | 0 | 1 |  |
+| Yellin | 82,855 to 87,679 | 1,108 | 1,113 | 1 | Yellin's Key |
+| Royal Guard | 74,348 to 82,311 | 832 | 849 | 2 | Castle Guard's Helm, Florin Longsword |
+| Blood Eagle | 76,639 to 81,595 | 0 | 0 | 1 |  |
+| Gaboon Viper | 71,469 to 75,225 | 0 | 0 | 1 |  |
+| Pierre the Pirate | 67,064 to 71,009 | 964 | 985 | 2 | pirate sword, Death's Head Key |
+| King Lotharon | 67,119 to 69,820 | 719 | 745 | 2 | Lotharon's Scepter, Lotharon's Crown |
+| Pirate | 65,757 to 68,134 | 929 | 961 | 1 | pirate sword |
+| Archer | 50,652 to 62,624 | 697 | 759 | 2 |  |
+| Castle Guard | 47,013 to 62,309 | 720 | 1,456 | 2 | Castle Guard's Helm, Florin Longsword |
+| Valerie the Witch | 58,765 to 62,282 | 686 | 712 | 1 | A Witchfire wand |
+| Arabian Garstini | 59,062 to 61,833 | 0 | 0 | 2 |  |
+| Queen Bella | 45,170 to 47,699 | 724 | 732 | 1 | gaudy ring |
+| King Bat | 19,472 to 36,601 | 0 | 0 | 2 | bat guano |
+| Chef | 32,664 to 35,581 | 309 | 310 | 1 |  |
+| Servant | 30,080 to 34,021 | 489 | 521 | 1 |  |
+| Florin Hag | 30,426 to 32,659 | 256 | 264 | 1 |  |
+| Albino | 30,853 to 32,179 | 488 | 534 | 1 | silver skeleton key |
+| Florin Beggar | 25,082 to 28,693 | 143 | 160 | 1 |  |
+| Florin Citizen | 24,533 to 27,249 | 497 | 543 | 2 |  |
+| Florin Merchant | 25,430 to 26,935 | 472 | 525 | 1 | A rutabaga |
+| Page | 25,710 to 26,067 | 294 | 314 | 1 | coins (756) |
 
 ## Mob info
 
