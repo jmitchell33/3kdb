@@ -17,12 +17,12 @@
     #format {ixKey} {%l} {$ixKey};
     #replace ixKey {{[^a-z0-9]}} {};
     #format {ixKey} {%.40s} {$ixKey};
-} {2};
+} {1};
 
 #NOP -- .id_get <key>: copies that item into idCur.;
 #alias {.id_get} {
     #var idCur {${idInfo_%1}};
-} {2};
+} {1};
 
 #NOP -- .id_same <game name> <list key>: an item the game names differently from the list. Its card is the list's,;
 #NOP -- and what was learned in game under the game's name shows on that card too.;
@@ -131,7 +131,7 @@
             #var idPower {20-30};
         };
     };
-} {2};
+} {1};
 
 #NOP -- Where the game's eq list shows an item, by the list's slot name.;
 #var idEqSlot {
@@ -238,7 +238,7 @@
     #replace {idGWord} {2h s} {2h S};
     #replace {idGWord} {2h a} {2h A};
     #var idCur[slot] {$idGWord};
-} {2};
+} {1};
 
 #NOP -- The Rod of Lordly Might changes its name with its damage type. Each of these is the same weapon, not one of its own.;
 #var idRodForm {
@@ -289,7 +289,7 @@
     };
     .id_area {$idSrcKey};
     #var idSrcArea {$idArea[name]};
-} {2};
+} {1};
 
 #NOP -- .id_area <area key>: the name and realm (small letters) of an area, in idArea.;
 #NOP -- A search asks for the same areas over and over, so each one is only looked up once and kept in idAreaOf_<key>.;
@@ -329,7 +329,7 @@
             #var idCur[area] {random drop};
         };
     };
-} {2};
+} {1};
 
 #NOP -- .id_source_rows <key>: the area and mob rows of a card, for an item whose list row has none.;
 #alias {.id_source_rows} {
@@ -861,7 +861,7 @@
         #var idG ${idBind_%1};
         #var idCur[name] {$idG[name]};
     };
-} {2};
+} {1};
 
 #NOP -- .id_bind <key>: idBindNow gets bop or boe for the item in idCur, or nothing, and idLegend 1 when it is legendary.;
 #NOP -- The list says it for some, the game for others (common/eq/item_binds.tin and what examine said).;
@@ -988,7 +988,7 @@
     #if {"$idCur[type]" == ""} {
         #var idCur[type] {$idTypeWas};
     };
-} {2};
+} {1};
 
 #NOP -- .id_words <text>: idOk is 1 when the text has every word that was asked for in it.;
 #alias {.id_words} {
@@ -1355,7 +1355,7 @@
     .id_foot;
 } {2};
 
-#NOP -- .id_all: the items on the list in a table, slot by slot. No list of all the keys is ever made, so no big variable.;
+#NOP -- .id_all: every item in a table, slot by slot, then the ones only known from examining them. No list of all the keys is ever made, so no big variable.;
 #var idAllMode 0;
 #alias {.id_all} {
     #var idAllMode 1;
@@ -1364,12 +1364,11 @@
         #list idWords create {${idKeys_$idS}};
         #math idTotal {$idTotal + &idWords[]};
     };
-    #NOP -- The items that are only known from their card, counted for the line at the bottom.;
-    #var idExtra 0;
+    #NOP -- The items without a slot list, only known from examining them in game, come after the others.;
     #foreach {$idCardLetters} {idS} {
         #foreach {${idCards_$idS}} {idK} {
             #if {!&{idInfo_$idK} && !&{idSame_$idK}} {
-                #math idExtra {$idExtra + 1};
+                #math idTotal {$idTotal + 1};
             };
         };
     };
@@ -1402,12 +1401,31 @@
             #echo {%s} {$idOut};
         };
     };
+    #foreach {$idCardLetters} {idS} {
+        #if {$idShown >= $listShow} {
+            #break;
+        };
+        #foreach {${idCards_$idS}} {idK} {
+            #if {$idShown >= $listShow} {
+                #break;
+            };
+            #if {&{idInfo_$idK} || &{idSame_$idK}} {
+                #continue;
+            };
+            #math idShown {$idShown + 1};
+            .id_get_any {$idK};
+            .id_power {$idK};
+            .id_list_slot {$idK};
+            .ad_fit {$idCur[name]} {40};
+            #var idNameFit {$adFit};
+            .id_list_area {$idK};
+            .ad_fit {$idCur[area]} {22};
+            #format {idOut} {  <fff>%-4s <ffa>*<cff>%-40s <ccc>%-7.7s <eaf>%-11.11s <fff>%+7s  <ccc>%s<088>} {$idShown} {$idNameFit} {$idCur[type]} {$idCur[slot]} {$idPower} {$adFit};
+            #echo {%s} {$idOut};
+        };
+    };
     .id_rule_wide;
-    .list_foot {$idTotal} {items on the main list} {idata};
-    #math idTotal {$idTotal + $idExtra};
-    #format {idTotal} {%g} {$idTotal};
-    #format {idExtra} {%g} {$idExtra};
-    #echo {%s} {  <ccf>idata knows <fff>$idTotal<ccf> items. The other $idExtra were only seen in game, and show up when you search<088>};
+    .list_foot {$idTotal} {items} {idata};
     #echo {  <ccf>WC is for weapons and AC for armour, all types added up. <ffa>*<ccf> means it was examined or looted in game<088>};
     .id_foot;
 } {2};
@@ -1428,13 +1446,31 @@
             #break;
         };
     };
+    #NOP -- Past the slot lists come the items only known from examining them, in the same order as in the table.;
+    #if {"$idPick" == ""} {
+        #foreach {$idCardLetters} {idS} {
+            #foreach {${idCards_$idS}} {idK} {
+                #if {&{idInfo_$idK} || &{idSame_$idK}} {
+                    #continue;
+                };
+                #math idN {$idN + 1};
+                #if {$idN == %1} {
+                    #var idPick {$idK};
+                    #break;
+                };
+            };
+            #if {"$idPick" != ""} {
+                #break;
+            };
+        };
+    };
     #if {"$idPick" == ""} {
         .none_top;
         #echo {%s} {<faa>  idata: no row %1 in the whole list.<088>};
         .none_end;
         #return;
     };
-    .id_show {$idPick};
+    .id_card {$idPick} {};
 } {2};
 
 #NOP -- .id_random <kind or words>: the identified items that are random drops. Nothing after it lists them all.;
