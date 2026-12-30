@@ -217,4 +217,201 @@
     #delay {seal_step} {..} {2};
 };
 
+#NOP -- The Shadow Prison ports you to another part of it now and then, on any step, and its room names are different on every visit.;
+#NOP -- So the map finds you again by the exits. Every prison room with the exits you see could be the one, and each room you walk on to;
+#NOP -- leaves only the ones that have a neighbor like it, until a single room is left.;
+#action {^The shadowy realm shifts drastically and you fall to your feet.$} {.shadow_port} {3};
+#alias {.shadow_look} {
+    #var shadow_lost 1;
+    #var shadow_dir {};
+    #var shadow_title {};
+    #var shadow_sure 0;
+    #map list {roomarea} {Mystic Seal - Shadow Prison} {variable} {shadow_rooms};
+    #var shadow_rooms {*shadow_rooms[]};
+    #list shadow_rooms create {$shadow_rooms};
+};
+
+#alias {.shadow_port} {
+    #NOP -- A step walk (go, go_back or a bot on its way) stops here and goes on once the map knows the room, see .shadow_tick.;
+    #if {"$swalk[state]" != "idle" && "$swalk[target]" != ""} {
+        .shadow_keep_walk;
+        #echo {<138>Shadow Prison: the walk goes on once the map has found you. To stop it, type <cfc>walkstop<088>};
+    };
+    #if {"$shadow_walk" != ""} {
+        #delay {shadow_tick} {.shadow_tick} {2};
+    };
+    .shadow_look;
+    #echo {<138>Shadow Prison: the realm shifted and dropped you in another part of the prison. Keep walking, the map finds you again by the exits.<088>};
+    #NOP -- The port itself shows no room.;
+    #send {glance};
+};
+
+#NOP -- Runs from common/room.tin on every room line while the map is looking for you.;
+#alias {.shadow_room} {
+    #if {"$shadow_lost" != "1"} {
+        #return;
+    };
+    #var shadow_exits @swalk_exits{$room_short};
+    #var shadow_near {};
+    #NOP -- The same line again is a look around or a neighbor with the same name, so the rooms so far stay in too.;
+    #if {"$shadow_title" == "" || "$shadow_title" == "$room_short"} {
+        #var shadow_near {$shadow_rooms};
+    };
+    #NOP -- The shadowprison bot says which way it went (shadow_dir), so only the room behind that exit can be the one.;
+    #if {"$shadow_dir" != ""} {
+        #var shadow_near {};
+        #foreach {$shadow_rooms[%*]} {shadow_one} {
+            #map get roomexits shadow_links $shadow_one;
+            #if {"$shadow_links[$shadow_dir]" != ""} {
+                #list shadow_near add {$shadow_links[$shadow_dir]};
+            };
+        };
+        #var shadow_dir {};
+    };
+    #elseif {"$shadow_title" != ""} {
+        #foreach {$shadow_rooms[%*]} {shadow_one} {
+            #map get roomexits shadow_links $shadow_one;
+            #foreach {*shadow_links[]} {shadow_exit} {
+                #list shadow_near add {$shadow_links[$shadow_exit]};
+            };
+            #map get roomname shadow_name $shadow_one;
+            #if {"$shadow_name" == ""} {
+                #list shadow_near add {$shadow_one};
+            };
+        };
+    };
+    #NOP -- A blank room isn't mapped yet and could be any room, so it stays in.;
+    #NOP -- With blank ones left, a named room has to be the only one that fits for two moves before it counts as found.;
+    #if {"$shadow_title" != "$room_short"} {
+        #math shadow_sure {$shadow_sure + 1};
+    };
+    #var shadow_title {$room_short};
+    #var shadow_rooms {};
+    #var shadow_named {};
+    #foreach {$shadow_near[%*]} {shadow_one} {
+        #list shadow_rooms find {$shadow_one} shadow_have;
+        #if {$shadow_have == 0} {
+            #map get roomname shadow_name $shadow_one;
+            #if {"$shadow_name" == "" || "@swalk_exits{$shadow_name}" == "$shadow_exits"} {
+                #list shadow_rooms add {$shadow_one};
+                #if {"$shadow_name" != ""} {
+                    #list shadow_named add {$shadow_one};
+                };
+            };
+        };
+    };
+    #if {&shadow_named[] != 1} {
+        #var shadow_sure 0;
+    };
+    #if {&shadow_named[] == 1 && (&shadow_rooms[] == 1 || $shadow_sure >= 2)} {
+        #var shadow_lost 0;
+        #map goto $shadow_named[1];
+        #echo {<138>Shadow Prison: found you, the map is right again.<088>};
+        #unvar shadow_lost;
+    };
+    #elseif {&shadow_rooms[] == 0} {
+        #NOP -- No room fits, so one on the way isn't on the map. It starts over from this room.;
+        #map list {roomarea} {Mystic Seal - Shadow Prison} {variable} {shadow_near};
+        #foreach {*shadow_near[]} {shadow_one} {
+            #map get roomname shadow_name $shadow_one;
+            #if {"$shadow_name" == "" || "@swalk_exits{$shadow_name}" == "$shadow_exits"} {
+                #list shadow_rooms add {$shadow_one};
+            };
+        };
+    };
+};
+
+#NOP -- shadow_walk is the room a walk was on its way to when the shadows threw you, or empty.;
+#var shadow_walk {};
+#var shadow_ticks 0;
+#var shadow_rev {{n}{s}{s}{n}{e}{w}{w}{e}{ne}{sw}{sw}{ne}{nw}{se}{se}{nw}{u}{d}{d}{u}{despair}{out}{out}{despair}{blackness}{flee}{flee}{blackness}};
+
+#NOP -- .shadow_keep_walk: stops the step walk and remembers where it was going.;
+#alias {.shadow_keep_walk} {
+    #var shadow_go {$swalk[target]};
+    #var shadow_go_bot {$swalk[botstart]};
+    .swalk_stop;
+    #var shadow_walk {$shadow_go};
+    #var shadow_ticks 0;
+};
+
+#NOP -- .shadow_off_map: a step walk came to a room the map doesn't have there. The rooms that fit are narrowed down the same way.;
+#alias {.shadow_off_map} {
+    .shadow_keep_walk;
+    #echo {<138>Shadow Prison: the map is not in this room, so the walk goes on once it has found you. To stop it, type <cfc>walkstop<088>};
+    .shadow_look;
+    #send {glance};
+    #delay {shadow_tick} {.shadow_tick} {2};
+};
+
+#NOP -- .shadow_no_way: a step walk found no path, since some parts of the prison have no way out but the next throw.;
+#alias {.shadow_no_way} {
+    .shadow_keep_walk;
+    #echo {<138>Shadow Prison: no way out from this part, so the walk roams until the shadows throw you to another one. To stop it, type <cfc>walkstop<088>};
+    .shadow_tick;
+};
+
+#NOP -- .shadow_tick: roams until the map knows the room, then the walk goes on. With no way out of this part of the prison it roams on;
+#NOP -- until the next throw. It stands still in a fight and gives up after 600 steps.;
+#alias {.shadow_tick} {
+    #if {"$shadow_walk" == ""} {
+        #return;
+    };
+    #if {"$incombat" == "1"} {
+        #delay {shadow_tick} {.shadow_tick} {2};
+        #return;
+    };
+    #math shadow_ticks {$shadow_ticks + 1};
+    #if {$shadow_ticks > 600} {
+        #var shadow_walk {};
+        #echo {<faa>Shadow Prison: no way out found, the walk has stopped.<088>};
+        #return;
+    };
+    #if {!&{shadow_lost}} {
+        #line quiet {#map find {$shadow_walk}};
+        #path get length shadow_len;
+        #if {"$shadow_len" == "0"} {
+            #NOP -- A room past a ride has no plain path, so the way back to the dead end in the seal counts too.;
+            #line quiet {#map find {31897}};
+            #path get length shadow_len;
+        };
+        #if {"$shadow_len" != "0"} {
+            #var shadow_go {$shadow_walk};
+            #var shadow_walk {};
+            #var swalk[botstart] {$shadow_go_bot};
+            .swalk_back {$shadow_go};
+            #return;
+        };
+    };
+    .shadow_wander;
+    #delay {shadow_tick} {.shadow_tick} {2};
+};
+
+#NOP -- .shadow_wander: one step any way that is open. It doesn't turn back unless it has to. The shadowprison bot uses it too.;
+#alias {.shadow_wander} {
+    #var shadow_open {$room_short};
+    #replace shadow_open {-R-_} {};
+    #format shadow_open {%p} {$shadow_open};
+    #var shadow_open {@findhere_exits{$shadow_open}};
+    #replace shadow_open {,} {;};
+    #var shadow_pick {};
+    #foreach {$shadow_open} {shadow_ex} {
+        #if {"$shadow_ex" != "" && "$shadow_ex" != "nexus" && "$shadow_ex" != "$shadow_back"} {
+            #list shadow_pick add {$shadow_ex};
+        };
+    };
+    #if {&shadow_pick[] == 0} {
+        #list shadow_pick add {$shadow_back};
+    };
+    #math shadow_n {1 d &shadow_pick[]};
+    #var shadow_way {$shadow_pick[$shadow_n]};
+    #var shadow_back $shadow_rev[$shadow_way];
+    #if {&{shadow_lost}} {
+        #var shadow_dir {$shadow_way};
+        #send {$shadow_way};
+    } {
+        $shadow_way;
+    };
+};
+
 #class {area_seal} {close};

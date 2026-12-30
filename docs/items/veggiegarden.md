@@ -32,6 +32,7 @@ Items from [Veggie Garden](../areas/veggiegarden.md) in Chaos. In the game: `ida
 
 ### Demented Farmer Pipe
 
+- **Bind:** BOE, binds when you wear or wield it
 - **WC in game:** 5 (poison)
 - **Weight:** light
 - **Examine:** Demented Farmer Pipe A solidly made corn cob pipe. The farmer prizes this item even above his once beloved vegetables. Inside the pipe is the strange fertilizer that he created and then began to smoke. It can only be imagined, what it does. This item will bind to you when equipped. This weapon is in perfect condition. This weapon's classifications: 5 (poison) This weapon has extended capabilities. This weapon gains benefits from your exotic weapon skill. This weapon deals poison damage. It looks light.

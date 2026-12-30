@@ -38,6 +38,7 @@ Items from [Bandit Hut](../areas/bandithut.md) in Fantasy. In the game: `idata b
 ### Falchion of the Dragon Guards (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A finely cut, adamantium falchion (enchanted) (other items can share this look)
 - **WC in game:** 16 (edged)
 - **Level:** 10
 - **Weight:** light

@@ -28,6 +28,7 @@ Nobody has written down yet where these come from.
 | An ancient paper scroll (unrolled) |  |  |  |
 | An ancient vellum scroll (unrolled) |  |  |  |
 | An antique brass key |  |  |  |
+| Aquamarine Ring of Electric Shielding | Ring |  |  |
 | Arc Welder (enchanted) | Exotic | WC 70 |  |
 | Archdemon Skull | Helmet | AC 60 |  |
 | Armadillo Skin | Heavy body | AC 24 |  |
@@ -69,7 +70,6 @@ Nobody has written down yet where these come from.
 | Blue Dragon Ring | Ring | AC 8 |  |
 | Blue Dragon Shield | Shield |  |  |
 | Blue moon charm |  |  |  |
-| Bonds |  |  |  |
 | Bone Ring of Lightning Protection | Ring |  |  |
 | A book entitled 'The Art of Hope' |  |  |  |
 | Book of Good Looks | Book |  |  |
@@ -134,6 +134,8 @@ Nobody has written down yet where these come from.
 | Cloak of Ultimate Protection | Cloak | AC 75 |  |
 | Cloth Intellect Hat | Helmet |  |  |
 | Club of Brain Bashing | Mace | WC 25 |  |
+| CMC-660 Heavy Combat Suit -(Advanced - Day 2)- | Suit |  |  |
+| CMC-660 Heavy Combat Suit -(Specialized - Day 3)- | Suit |  |  |
 | Colonial Pistol (enhanced) | Gun | WC 25 |  |
 | Computer Disk |  |  |  |
 | Coral chainmail boots | Boots | AC 58 |  |
@@ -179,6 +181,7 @@ Nobody has written down yet where these come from.
 | A Dwarf Crown | Helmet | AC 27 |  |
 | Dwarven Axe (enchanted) | Weapon | WC 10 |  |
 | Ebonite Marble |  |  |  |
+| Electrum Ring of the Seven Seas |  |  |  |
 | An elven guardian sword | Sword | WC 48 |  |
 | Elven Star | Amulet | AC 92 |  |
 | Elven War Shield | Shield | AC 24 |  |
@@ -220,13 +223,15 @@ Nobody has written down yet where these come from.
 | Glass Armour Set | Other |  |  |
 | A glass key |  |  |  |
 | Glass Marble |  |  |  |
+| a glass vial filled with a crimson liquid |  |  |  |
+| a glass vial filled with a fiery liquid |  |  |  |
+| a glass vial filled with a pearly liquid |  |  |  |
 | A gleaming longsword (tempered) (serrated) (sharpened) | Sword | WC 42 |  |
 | Glimmering studded leather boots | Boots | AC 42 |  |
 | Global Merc Pamphlet |  |  |  |
 | Glock 9MM | Gun | WC 5 |  |
 | Gloves of Nobility | Gloves |  |  |
 | Gloves of Ogre Strength | Gloves |  |  |
-| A glow stick |  |  |  |
 | A glowing amulet |  |  |  |
 | Glowstone | Light |  |  |
 | Gnomish Bone Shield | Shield | AC 51 |  |
@@ -251,6 +256,7 @@ Nobody has written down yet where these come from.
 | Good titanium breastplate | Breastplate | AC 169 |  |
 | Good titanium gloves | Gloves | AC 78 |  |
 | Gopher Loafers | Boots | AC 150 |  |
+| Granite Ring of the Seven Seas |  |  |  |
 | Graphite Marble |  |  |  |
 | A gravedigger's shovel |  |  |  |
 | Grease ball |  |  |  |
@@ -310,6 +316,7 @@ Nobody has written down yet where these come from.
 | An Irish Setter Sweater (itchy) | Heavy body | AC 350 |  |
 | Iron Marble |  |  |  |
 | A jacket made of hemp | Armour |  |  |
+| Jade Ring of Adornment |  |  |  |
 | A jar of eyes |  |  |  |
 | Javelin of Lightning (enchanted) | Polearm | WC 14 |  |
 | Jenner's Sword | Sword | WC 40 |  |
@@ -358,10 +365,10 @@ Nobody has written down yet where these come from.
 | lego wyvern eye |  |  |  |
 | A Letter Opener | Dagger | WC 5 |  |
 | Lierbeast Jaws | Exotic | WC 16 |  |
+| A light blue dress |  |  |  |
 | A light dispenser |  |  |  |
 | Lime Marble |  |  |  |
 | Liquid soap |  |  |  |
-| A little red rubber ball |  |  |  |
 | A little, yellow rock |  |  |  |
 | A lollipop |  |  |  |
 | Long Sword of Love and War | Sword |  |  |
@@ -380,9 +387,11 @@ Nobody has written down yet where these come from.
 | magic shovel |  |  |  |
 | A Magical Aura (shining brightly) | Other | AC 100 |  |
 | Magnum Flashlight (illuminated) | Misc | WC 12 |  |
+| Malachite Ring of Electric Shielding | Ring |  |  |
 | Mantis Wings | Cloak | AC 92 |  |
 | Mantis Wings (irradiated) | Cloak | AC 192 |  |
 | A map of the tunnels |  |  |  |
+| Maple Ring of Hunger |  |  |  |
 | Marble Scale | Armour |  |  |
 | A marshmallow |  |  |  |
 | Master ninja katana (enchanted) | Sword | WC 50 |  |
@@ -410,6 +419,7 @@ Nobody has written down yet where these come from.
 | A nasty blade (enchanted) | Sword | WC 10 |  |
 | Neuronal Whip | Exotic | WC 40 |  |
 | No-dachi of Power (enchanted) | 2h Sword | WC 5 |  |
+| Oak White Dragon Ring | Ring |  |  |
 | Obsidian Ring of Pickling |  |  |  |
 | Ocher heater | Shield | AC 54 |  |
 | An offering plate |  |  |  |
@@ -434,6 +444,7 @@ Nobody has written down yet where these come from.
 | parchment |  |  |  |
 | parchment journal |  |  |  |
 | A peace pipe | Weapon | WC 11 |  |
+| A pearl |  |  |  |
 | Pearl Marble |  |  |  |
 | Peasant's Ragged Hat | Helmet | AC 2 |  |
 | Peasant's Rags (Cloak) | Cloak | AC 1 |  |
@@ -450,7 +461,6 @@ Nobody has written down yet where these come from.
 | A piece of toffee |  |  |  |
 | Pimp Gun (enhanced) | Gun | WC 50 |  |
 | Pink Marble |  |  |  |
-| A Pirate Eye-Patch | Other |  |  |
 | a plain white scroll |  |  |  |
 | Plastic Marble |  |  |  |
 | Plate gauntlets +1 | Gauntlets |  |  |
@@ -484,6 +494,7 @@ Nobody has written down yet where these come from.
 | A Psi Blade | Exotic | WC 7 |  |
 | PsiMace | Mace | WC 100 |  |
 | Puce Marble |  |  |  |
+| Pyrite Ring of Warmth | Ring |  |  |
 | Rabbit Sword | Sword | WC 34 |  |
 | Rabbit's Foot | Other | AC 40 |  |
 | Radioactive Armour (glowing) |  |  |  |
@@ -547,10 +558,14 @@ Nobody has written down yet where these come from.
 | A Rube Goldberg Contraption | Weapon | WC 13 |  |
 | Rubik's Cube(tm) | Misc |  |  |
 | Ruby gem |  |  |  |
+| Ruby necklace (dark) |  |  |  |
+| Ruby Ring of Aggravate Monster |  |  |  |
 | Ruby tinted cloak | Cloak | AC 106 |  |
 | A ruined steel helmet |  |  |  |
 | A sachet of powdered egg |  |  |  |
 | Saffron Marble |  |  |  |
+| Sapphire Ring of Lightning Protection | Ring |  |  |
+| Sardonyx Ring of Water Breathing |  |  |  |
 | Scalemail +1 | Armour |  |  |
 | Scholars Glasses | Other |  |  |
 | Scimitar of Power (enchanted) | Sword | WC 5 |  |
@@ -564,7 +579,6 @@ Nobody has written down yet where these come from.
 | Sepia Marble |  |  |  |
 | A set of chainmail armour | Heavy body | AC 40 |  |
 | The Shadow Sword (restored) (enchanted) | Two-handed sword | WC 35 |  |
-| A shard of kyanite crystal | Sword | WC 30 |  |
 | Sharp Pollaxe | Axe | WC 50 |  |
 | A sheathed sword in an ancient scabbard |  |  |  |
 | Shield of the Spirit | Shield | AC 41 |  |
@@ -592,6 +606,7 @@ Nobody has written down yet where these come from.
 | A silver dime |  |  |  |
 | Silver Flute | Misc |  |  |
 | A silver jacket |  |  |  |
+| Silver Ring of Adornment |  |  |  |
 | Silver Slayer (Bejeweled) | Sword | WC 37 |  |
 | A single magic card |  |  |  |
 | The skin of Beloch | Heavy body | AC 328 |  |
@@ -621,7 +636,7 @@ Nobody has written down yet where these come from.
 | A small, jiggly blob |  |  |  |
 | A small, silver stiletto | Dagger | WC 4 |  |
 | A smooth rubber ball |  |  |  |
-| Soldering iron |  |  |  |
+| A Snow Shovel |  |  |  |
 | The Soul Drinker Blade | Sword | WC 55 |  |
 | The Soul Drinker Blade (enchanted) |  |  |  |
 | Sphere of Annihilation (pulsing) | Misc | WC 71 | Ganderi Cae |
@@ -634,6 +649,7 @@ Nobody has written down yet where these come from.
 | The Staff of Nawglan | Polearm | WC 15 |  |
 | Staff of Prudence | Staff | WC 5 |  |
 | A staff of slinging (14) |  |  |  |
+| A staff of slinging (9) |  |  |  |
 | Steel Lance | Lance | WC 45 |  |
 | Steel sword (faintly glowing) (enchanted) | Sword | WC 10 |  |
 | Stellar Marble |  |  |  |
@@ -695,6 +711,7 @@ Nobody has written down yet where these come from.
 | This wooden torch is covered in black pitch on one end and |  |  |  |
 | A throbbing rod |  |  |  |
 | A Tin Can |  |  |  |
+| Tin Ring of Adornment |  |  |  |
 | a tiny crystal key |  |  |  |
 | A tiny metal key | Key |  |  |
 | a tiny vial of red powder |  |  |  |
@@ -726,6 +743,7 @@ Nobody has written down yet where these come from.
 | Wand of Illumination | Light |  | Arundin |
 | A wand of illumination (26) |  |  |  |
 | A wand of illumination (29) |  |  |  |
+| The Wand of Wonder (153) |  |  |  |
 | war hammer \[Socketed\] | Mace | WC 15 |  |
 | Weapons of Knowledge | Misc |  |  |
 | Westersea guard gauntlets | Gloves | AC 55 |  |
@@ -746,6 +764,7 @@ Nobody has written down yet where these come from.
 | Wide shield of the tempest | Shield | AC 100 |  |
 | Will o' wisp (hovering) |  |  |  |
 | A wooden chair | Weapon | WC 6 |  |
+| A wooden stirring spoon |  |  |  |
 | A worn and tattered scroll |  |  |  |
 | Worn breeches | Greaves | AC 2 |  |
 | Woven Chinchilla Cloak | Cloak | AC 124 |  |
@@ -879,6 +898,14 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** A shiny brass turnkey with one of those antique handles. It fits easily in the palm of your hand. It looks light.
+
+### Aquamarine Ring of Electric Shielding
+
+- **Before identify:** ring
+- **Drops as:** Aquamarine ring (other items can share this look)
+- **Resists in game:** 10 electric
+- **Weight:** light
+- **Examine:** This ring is engraved with intricate swirls and lightning bolt patterns over its outside surface. It's cold to the touch, and gives you a little shock when you touch it. It will shield you from electric attacks. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 10 electric It looks light.
 
 ### Arc Welder (enchanted)
 
@@ -1061,14 +1088,10 @@ Nobody has written down yet where these come from.
 - **Weight:** very light
 - **Examine:** The charm takes on the form of a serene, glowing blue moon. Its surface exudes an otherworldly luminescence, casting a shadowy, captivating light reminiscent of a moonlit night. Though made of smooth metal and dichroic glass, the charm is fashioned from a material that feels as cool and comforting as a gentle breeze under the night sky. It looks very light.
 
-### Bonds
-
-- **Weight:** light
-- **Examine:** A sheaf of bonds. These things might just be worth something! It looks light.
-
 ### Bone Ring of Lightning Protection
 
 - **Before identify:** ring
+- **Drops as:** Bone ring (other items can share this look)
 - **Resists in game:** 6 electric
 - **Weight:** light
 - **Examine:** This ring lessens the traumic damage taken from lightning bolts. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 6 electric It looks light.
@@ -1363,6 +1386,20 @@ Nobody has written down yet where these come from.
 
 - **Damage:** blunt 25
 
+### CMC-660 Heavy Combat Suit -(Advanced - Day 2)-
+
+- **Level:** 61
+- **Weight:** light
+- **Special:** melee attacks
+- **Examine:** The CMC-660 Heavy Combat Suit, is the primary armor of all Firebats. This suit is composed of various polymers and kevlar, like the standard Marine armor, but it also has a synthetic-asbestos to provide additional protection from heat and flame. As you can imagine, the Firebat combat suits are significantly heavier than standard Marine armor. It reminds you of the suits that the astronauts used to wear. A glowing ensignia emits orange light from above the Firebat emblem: O \| \_\_\|\_\_ \| \| O----\| O \|----O /\_\_\_/ / \| / / \| / O \| O O The suit is in perfect condition. It looks more durable than other armors of its type. It appears to be heavy armour for a player of your level. You must be level 61 to wear this. This armor provides special defense against melee attacks. This armor has a non-standard resistance range. It looks light.
+
+### CMC-660 Heavy Combat Suit -(Specialized - Day 3)-
+
+- **Level:** 65
+- **Weight:** light
+- **Special:** melee attacks
+- **Examine:** The CMC-660 Heavy Combat Suit, is the primary armor of all Firebats. This suit is composed of various polymers and kevlar, like the standard Marine armor, but it also has a synthetic-asbestos to provide additional protection from heat and flame. As you can imagine, the Firebat combat suits are significantly heavier than standard Marine armor. It reminds you of the suits that the astronauts used to wear. A glowing ensignia emits orange light from above the Firebat emblem: O \| \_\_\|\_\_ \| \| O----\| O \|----O /\_\_\_/ / \| / / \| / O \| O O The suit is in heightened condition. It appears to be light armour for a player of your level. You must be level 65 to wear this. This armor provides special defense against melee attacks. This armor has a non-standard resistance range. It looks light.
+
 ### Colonial Pistol (enhanced)
 
 - **Damage:** edged 25
@@ -1578,6 +1615,12 @@ Nobody has written down yet where these come from.
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little ebonite bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
 
+### Electrum Ring of the Seven Seas
+
+- **Drops as:** Electrum ring (other items can share this look)
+- **Weight:** very light
+- **Examine:** This ring swirls in blue and green colors. A deep blue wave crashing with white foam makes up the adornment of the ring. It is cold to the touch and quite mesmerizing. The ring is in perfect condition. It has a magical glow about it. It looks very light.
+
 ### An elven guardian sword
 
 - **Damage:** edged 48
@@ -1757,6 +1800,18 @@ Nobody has written down yet where these come from.
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little glass bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
 
+### a glass vial filled with a crimson liquid
+
+- **Examine:** A tiny vial filled with some blood-red fluid.
+
+### a glass vial filled with a fiery liquid
+
+- **Examine:** A tiny vial filled with some bright yellow fluid.
+
+### a glass vial filled with a pearly liquid
+
+- **Examine:** A tiny vial filled with some white pearly fluid.
+
 ### A gleaming longsword (tempered) (serrated) (sharpened)
 
 - **Damage:** edged 42
@@ -1781,11 +1836,6 @@ Nobody has written down yet where these come from.
 
 - **Stats:** +2 to +18 str
 
-### A glow stick
-
-- **Weight:** light
-- **Examine:** This is a magically enhanced glow stick used for spelunking. You've heard tales of such sticks being sold by wizards to adventurers for exploring dark places where air was in short supply. When bent and shaken, the stick comes to life and emanates a soft blue glow that provides just enough illumination to explore even the darkest of caves. The light the stick provides is only useful in limestone caves since its glow radiates off the limestone rocks. It is not active. It looks light.
-
 ### A glowing amulet
 
 - **Weight:** light
@@ -1806,6 +1856,7 @@ Nobody has written down yet where these come from.
 
 - **Damage:** edged 9
 - **Before identify:** blade
+- **Drops as:** A heavy, silver blade (enchanted), A wicked, steel blade (enchanted), A light, steel blade (enchanted), A hooked, onyx blade (enchanted) (other items can share this look)
 - **WC in game:** 9 (edged)
 - **Weight:** light
 - **Examine:** This is a popular sword among those in the goblin kingdoms. It radiates a strong sense of evil. This weapon is in perfect condition. This weapon's classifications: 9 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
@@ -1895,6 +1946,13 @@ Nobody has written down yet where these come from.
 ### Gopher Loafers
 
 - **Resists:** edged 25, blunt 25, fire 25, ice 5, acid 5, electric 5, mind 25, energy 25, poison 5, radiation 5
+
+### Granite Ring of the Seven Seas
+
+- **Before identify:** ring
+- **Drops as:** Granite ring (other items can share this look)
+- **Weight:** very light
+- **Examine:** This ring swirls in blue and green colors. A deep blue wave crashing with white foam makes up the adornment of the ring. It is cold to the touch and quite mesmerizing. The ring is in perfect condition. It has a magical glow about it. It looks very light.
 
 ### Graphite Marble
 
@@ -2182,6 +2240,13 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** A jacket made from hemp. The rastafarian's probably cold now. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 1 edged, 2 blunt, 2 ice, 4 mind It looks light.
 
+### Jade Ring of Adornment
+
+- **Before identify:** ring
+- **Drops as:** Jade ring (other items can share this look)
+- **Weight:** light
+- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
 ### A jar of eyes
 
 - **Weight:** light
@@ -2191,6 +2256,7 @@ Nobody has written down yet where these come from.
 
 - **Damage:** edged 7, electric 7
 - **Before identify:** spear
+- **Drops as:** A spear (enchanted) (other items can share this look)
 - **WC in game:** 7 (edged) 7 (electric)
 - **Weight:** not too heavy
 - **Examine:** This javelin is a weapon imbued with magical powers allowing ranged attacks. When thrown from at least three rooms away, it will streak through the sky much akin to a bolt of lightning and inflict horrible electrical damage upon its target. To operate this wondrous item, just type: 'throw javelin \<direction\>'. Note: You must type the full direction name to use. This weapon is in perfect condition. This weapon's classifications: 7 (edged) 7 (electric) This weapon gains benefits from your polearm weapon skill. This weapon deals edged and electric damage. It doesn't look too heavy.
@@ -2402,6 +2468,11 @@ Nobody has written down yet where these come from.
 
 - **Damage:** edged 16
 
+### A light blue dress
+
+- **Weight:** light
+- **Examine:** The dress is made from the finest materials and craftsmanship and is flawless in every aspect. The material is light blue in colour, and very soft, the seams so perfect they are almost invisible. It is designed to be a tight fit over the wearer's body, hugging their curves and shape. It looks light.
+
 ### A light dispenser
 
 - **Examine:** This device is made of colored glass and is used to create and detect light balls that give off a certain frequency. The device can then scan the area, and determine if any balls are in the surrounding area, and what frequency they're using. The instructions read: Use 'dispense \#' to dispense a ball with a frequency in the range of 0-1000. Use 'scan area' to check the surrounding area for balls. Use 'checkballs' to check how many balls remain.
@@ -2413,11 +2484,6 @@ Nobody has written down yet where these come from.
 ### Liquid soap
 
 - **Examine:** Pink liquid soap all over your hands, giving them a nice slippery feeling.
-
-### A little red rubber ball
-
-- **Weight:** light
-- **Examine:** This is a little red rubber ball. It looks like you could bounce it to someone, as in 'bounce player'. It looks light.
 
 ### A little, yellow rock
 
@@ -2498,6 +2564,14 @@ Nobody has written down yet where these come from.
 
 - **Damage:** blunt 12
 
+### Malachite Ring of Electric Shielding
+
+- **Before identify:** ring
+- **Drops as:** Malachite ring (other items can share this look)
+- **Resists in game:** 10 electric
+- **Weight:** light
+- **Examine:** This ring is engraved with intricate swirls and lightning bolt patterns over its outside surface. It's cold to the touch, and gives you a little shock when you touch it. It will shield you from electric attacks. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 10 electric It looks light.
+
 ### Mantis Wings
 
 - **Resists:** edged 17, blunt 16, fire 16, ice 10, energy 16, radiation 17
@@ -2510,6 +2584,13 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** A partial map of the tunnels beneath the Hayholt. To use simply type 'go' followed by your destination. Of course, it can only be used in the tunnels. Valid destinations are: Keep, and Foundry. It looks light.
+
+### Maple Ring of Hunger
+
+- **Before identify:** ring
+- **Drops as:** Maple ring (other items can share this look)
+- **Weight:** light
+- **Examine:** This cursed item will cause you to go hungry no matter how much food you eat. Fortunately, the effects of the ring do not cause starvation, but you lose all benefits from the ingestion of food. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Marble Scale
 
@@ -2631,6 +2712,14 @@ Nobody has written down yet where these come from.
 
 - **Damage:** edged 5
 
+### Oak White Dragon Ring
+
+- **Before identify:** ring
+- **Drops as:** Oak ring (other items can share this look)
+- **Resists in game:** 6 ice, 2 mind
+- **Weight:** light
+- **Examine:** This magnificent ring is inlaid with a radiant white stone. It will guard and protect you while battling dragons of the white persuasion. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 6 ice, 2 mind It looks light.
+
 ### Obsidian Ring of Pickling
 
 - **Examine:** This ring is somehow too large to be considered acceptably decorative, its garish and haphazard designs notwithstanding. It feels vaguely damp, as if some condensation has coalesced upon its surface. The ring is in perfect condition. It has a magical glow about it.
@@ -2659,12 +2748,14 @@ Nobody has written down yet where these come from.
 ### A Olotech 4000 Napalm Hucker (9)
 
 - **Before identify:** cannon
+- **Drops as:** A cannister-topped cannon (other items can share this look)
 - **Weight:** light
 - **Examine:** This Olotech 4000 Napalm Hucker is composed of two pieces, the barrel and the tank. The barrel is a two-foot long metal tube with a four-inch diameter. Extending from the side of the barrel, is a handle with a push-button trigger device. There is also a small LCD screen on the side of the barrel indicating the number of napalm charges that remain. The tank section of the hucker is a eight-inch diameter tank that contains the napalm. On top of the tank is a small, one-way valve that sucks air into the tank to compress the napalm so that it can be hucked. To use the hucker just "huck \<target\>." To use this cannon you must hold it. It looks light.
 
 ### Orbital Mallet Putter (17)
 
 - **Before identify:** putter
+- **Drops as:** A Orbital steel putter (other items can share this look)
 - **Weight:** light
 - **Examine:** Highest moment of inertia putter available on the market today for precision accuracy. Backweighted with two-thirds of weight in rear stainless steel ring promotes the ball rolling forward more quickly and truer toward the target. Face balanced design and dual alignment lines promote a consistent straight back, straight through stroke. Soft aluminum face provides superior feel with today's softer covered balls. The grip alludes to the fact that it can be used to heal in times of poor play. To use this putter you must hold it. It looks light.
 
@@ -2730,6 +2821,11 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** This wooden pipe is beautiful. It has ivory inlays, and hits so smooth. No wonder the rastafarian loved it so much! This weapon is in perfect condition. This weapon's classifications: 11 (blunt) 4 (fire) This weapon has extended capabilities. This weapon deals blunt and fire damage. It looks light.
 
+### A pearl
+
+- **Weight:** light
+- **Examine:** A milky pearl from under the sea. It looks valuable. It looks light.
+
 ### Pearl Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little pearl bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
@@ -2780,12 +2876,6 @@ Nobody has written down yet where these come from.
 ### Pink Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little pink bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
-
-### A Pirate Eye-Patch
-
-- **Resists in game:** 1 edged, 1 blunt
-- **Weight:** light
-- **Examine:** A funky looking pirate eye-patch made out of black plastic has a neat little strap so you can stick it on. You are not terribly impressed by its appearance. The other is in perfect condition. This armor has the following resistances: 1 edged, 1 blunt It looks light.
 
 ### a plain white scroll
 
@@ -2928,6 +3018,14 @@ Nobody has written down yet where these come from.
 ### Puce Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little puce bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
+
+### Pyrite Ring of Warmth
+
+- **Drops as:** Pyrite ring (other items can share this look)
+- **Resists in game:** 20 ice
+- **Level:** 10
+- **Weight:** light
+- **Examine:** This ring warms the wearer when the sharp bite of cold sets in. The ring is in perfect condition. It has a magical glow about it. You must be level 10 to wear this. This armor has the following resistances: 20 ice It looks light.
 
 ### Rabbit Sword
 
@@ -3217,6 +3315,17 @@ Nobody has written down yet where these come from.
 
 - **Examine:** A beautiful ruby gem. It sparkles with a magnificent inner light -- betraying an innate magical characteristic. It is about one inch in diameter.
 
+### Ruby necklace (dark)
+
+- **Examine:** A beautiful red stone hangs from the end of a golden chain. Power seems to emanate from it. The stone is extremely dark. The amulet is in perfect condition. It has a magical glow about it.
+
+### Ruby Ring of Aggravate Monster
+
+- **Before identify:** ring
+- **Drops as:** Ruby ring (other items can share this look)
+- **Weight:** light
+- **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
 ### Ruby tinted cloak
 
 - **Resists:** edged 18, blunt 23, fire 10, ice 10, electric 10, mind 20, energy 15
@@ -3233,6 +3342,20 @@ Nobody has written down yet where these come from.
 ### Saffron Marble
 
 - **Examine:** Exquisitely crafted/magicked, this pristine little saffron bauble is the whimsical, residual aftermath of peeronic thought. Sadly, the entropic tendencies of such mental energies are difficult to grasp or maintain. A marble will inevitably evanesce and reform in an infinite number of cryptic locations.
+
+### Sapphire Ring of Lightning Protection
+
+- **Drops as:** Sapphire ring (other items can share this look)
+- **Resists in game:** 6 electric
+- **Weight:** light
+- **Examine:** This ring lessens the traumic damage taken from lightning bolts. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 6 electric It looks light.
+
+### Sardonyx Ring of Water Breathing
+
+- **Before identify:** ring
+- **Drops as:** Sardonyx ring (other items can share this look)
+- **Weight:** light
+- **Examine:** This ring allows its wearer to breathe underwater. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Scalemail +1
 
@@ -3290,13 +3413,6 @@ Nobody has written down yet where these come from.
 - **Legendary:** yes
 - **Weight:** very heavy
 - **Examine:** This is the legendary Shadow Sword. Forged from the ether centuries ago, the sword draws its power from a rippling black shadow which surrounds the crimson metal of the blade. From the enormous size of the sword, it look as if it was designed for a very large being. The shadow which encompasses the steel is dense and powerful. It holds as much power as it did when it was first forged. This item is legendary and you cannot possess more than one. This weapon is in perfect condition. This weapon's classifications: 35 (edged) This weapon has extended capabilities. This weapon gains benefits from your two-handed sword weapon skill. You must be level 17 to wield this weapon. This weapon deals edged damage. It looks very heavy.
-
-### A shard of kyanite crystal
-
-- **WC in game:** 30 (ice)
-- **Level:** 17
-- **Weight:** not too heavy
-- **Examine:** You see a shard made of pure kyanite. The weapon has a very powerful edge and is razor sharp. It gleams in the light, flickering beams of blue all around the room in a myriad of colors. This weapon is in perfect condition. This weapon's classifications: 30 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 17 to wield this weapon. This weapon deals ice damage. It doesn't look too heavy.
 
 ### Sharp Pollaxe
 
@@ -3407,6 +3523,13 @@ Nobody has written down yet where these come from.
 ### Silver Flute
 
 - **Stats:** +1 to +3 cha
+
+### Silver Ring of Adornment
+
+- **Before identify:** ring
+- **Drops as:** Silver ring (other items can share this look)
+- **Weight:** light
+- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Silver Slayer (Bejeweled)
 
@@ -3535,10 +3658,10 @@ Nobody has written down yet where these come from.
 
 - **Examine:** You can feel the potential energy stored within this little ball, rippling shockwaves through your arm as it wiggles and jiggles just by the directed force of your breath, ready to bounce off without warning. Once a favorite toy of a little pixie boy, this wobbly ball may be of some use to you, you hope, for all the trouble it's worth. Engraved with gold leaf lettering on the side of the ball is an ornate letter 'P', probably standing for 'Pixie'. You feel there's something much, much more to this little ball than what you can see with your eyes, if only you could convince someone to tell you a little more about it you might be able to discern a use or an outlet for all that potential power...
 
-### Soldering iron
+### A Snow Shovel
 
-- **Weight:** light
-- **Examine:** This is a small soldering iron with a red plastic handle. You could use it to 'solder' things together if you found some solder and a good place to use it. It looks light.
+- **Weight:** not too heavy
+- **Examine:** A large and unwieldy snow shovel which has obviously had plenty of use. It is beaten and worn, but looks like it could still perform its job adequately. It doesn't look too heavy.
 
 ### The Soul Drinker Blade
 
@@ -3589,6 +3712,13 @@ Nobody has written down yet where these come from.
 
 ### A staff of slinging (14)
 
+- **Weight:** light
+- **Examine:** A thick wooden staff, its surface polished to an almost mirror-like quality. Each end of the staff is capped with steel bands, wrapped around the wood to provide extra strength. The holy symbol of the Goddess Celeni has been stamped into the metal rings, while the word "sling" has been traced into the wooden shaft. To use this staff you must hold it. It looks light.
+
+### A staff of slinging (9)
+
+- **Before identify:** staff
+- **Drops as:** A strong wooden staff (other items can share this look)
 - **Weight:** light
 - **Examine:** A thick wooden staff, its surface polished to an almost mirror-like quality. Each end of the staff is capped with steel bands, wrapped around the wood to provide extra strength. The holy symbol of the Goddess Celeni has been stamped into the metal rings, while the word "sling" has been traced into the wooden shaft. To use this staff you must hold it. It looks light.
 
@@ -3872,6 +4002,13 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** A small tin can with a magical length of string attached. This device links you to all other can holders, and allows you to talk to them and hear them by holding the can up to your mouth or ear. Type \`canlink' for details. It looks light.
 
+### Tin Ring of Adornment
+
+- **Before identify:** ring
+- **Drops as:** Tin ring (other items can share this look)
+- **Weight:** light
+- **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
 ### a tiny crystal key
 
 - **Examine:** A small, twinkling crystal key.
@@ -4012,6 +4149,7 @@ Nobody has written down yet where these come from.
 ### A wand of illumination (26)
 
 - **Before identify:** wand
+- **Drops as:** A glowing white wand (other items can share this look)
 - **Weight:** light
 - **Examine:** The core of this wand is a small rod made from blue-tinted glass. The glass has been wrapped in a white fabric, the ends of which have been dyed in vibrant blue. One end of the cloth remains untied, and has the word "lumen" scribed onto it in red ink. To use this wand you must hold it. It looks light.
 
@@ -4019,6 +4157,11 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** The core of this wand is a small rod made from blue-tinted glass. The glass has been wrapped in a white fabric, the ends of which have been dyed in vibrant blue. One end of the cloth remains untied, and has the word "lumen" scribed onto it in red ink. To use this wand you must hold it. It looks light.
+
+### The Wand of Wonder (153)
+
+- **Weight:** very heavy
+- **Examine:** This is the wand of wonder, a truly insane device that can perform the most incredible miracles and the most ultimate catastrophes. In the hands of the in-experienced, it can be a terrible device. There's a small, almost washer-like fitting on one end. Weird... There is a small word engraved on the side of the wand, 'ghoel'. It looks very heavy. Your major globe has ended.
 
 ### war hammer \[Socketed\]
 
@@ -4115,6 +4258,11 @@ Nobody has written down yet where these come from.
 - **WC in game:** 6 (blunt)
 - **Weight:** not too heavy
 - **Examine:** A solid oak chair, covered with a simple red leather cushion. The cushion is tacked into place with brass tacks. Remembering an old circus performance, you suppose that you could use it as a weapon, if you were desperate and attacked by lions. Otherwise it has little more than shop value. This weapon is in perfect condition. This weapon's classifications: 6 (blunt) This weapon deals blunt damage. It doesn't look too heavy.
+
+### A wooden stirring spoon
+
+- **Weight:** light
+- **Examine:** A wooden stirring spoon, commonly used for stirring. It looks light.
 
 ### A worn and tattered scroll
 

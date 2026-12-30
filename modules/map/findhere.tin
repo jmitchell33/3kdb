@@ -7,6 +7,11 @@
 #NOP -- wildcards at both ends because many map descriptions have extra leading/trailing spaces. Each step;
 #NOP -- only runs when the previous, stricter one finds nothing;
 #alias {findhere} {
+	#NOP -- The rooms of the Rejected Game maze all look alike and turn, so it has its own search (common/map/rej_rotate.tin).;
+	#if {&{rej_area_name} && @rej_inside{}} {
+		.rej_find;
+		#return;
+	};
 	#unvar findroom;
 	#NOP -- Save the player's own brief setting so it can be put back when the search ends. A findhere run;
 	#NOP -- while a search is already going keeps the first one, since brief is already off by then;
@@ -82,6 +87,9 @@
 	} {
 		#var brief_user {$brief_seen};
 	};
+	#if {&{rej_brief[ask]} && "$rej_brief[ask]" == "1"} {
+		.rej_brief_got {$brief_seen};
+	};
 	#if {$brief_asked} {
 		#var brief_asked 0;
 		#var brief_gag 2;
@@ -124,7 +132,22 @@
 #NOP -- Room names end in their exits, e.g. "North of Center (e,w,s,n)", but the map may list them in;
 #NOP -- another order ("(n,s,w,e)"), so names are compared without that part and exits are matched separately;
 #function {findhere_base} {#var result {%0};#regex {%0} {{^(.*?) *\(([^()]*)\)$}} {#var result {&2}}};
-#function {findhere_exits} {#var result {};#regex {%0} {{^(.*?) *\(([^()]*)\)$}} {#var result {&3}}};
+#NOP -- Some areas write their exits out (north,southwest), so those are turned into n,sw like everywhere else.;
+#var findhere_short {{north}{n}{south}{s}{east}{e}{west}{w}{northeast}{ne}{northwest}{nw}{southeast}{se}{southwest}{sw}{up}{u}{down}{d}};
+#function {findhere_exits} {
+	#local fe {};
+	#local fs {};
+	#var findex_raw {};
+	#regex {%0} {{^(.*?) *\(([^()]*)\)$}} {#var findex_raw {&3}};
+	#replace findex_raw {,} {;};
+	#var findex_out {};
+	#foreach {$findex_raw} fe {
+		#var fs {$fe};
+		#if {&findhere_short[$fe]} {#var fs {$findhere_short[$fe]}};
+		#if {"$findex_out" == ""} {#var findex_out {$fs}} {#var findex_out {$findex_out,$fs}};
+	};
+	#var result {$findex_out};
+};
 
 #alias {.findhere_name} {
 	#var findname {$room[name]};
@@ -242,7 +265,7 @@
 
 #NOP -- Keep the candidates in findroom[$find_count] whose standard exits match this room's;
 #alias {.findhere_exitfilter} {
-	#if {"$findsig" == ""} {#return};
+	#if {"$findsig" == "" && !$findshuffle} {#return};
 	#local fv {};
 	#var findkeep {};
 	#var findfit_std 0;
@@ -304,6 +327,22 @@
 	#unvar findland_rooms;
 };
 
+#NOP -- Areas that hand out their room names again while you walk, so only the exits say which room it is.;
+#var findhere_name_random {Mystic Seal - Shadow Prison};
+#var findshuffle 0;
+
+#NOP -- In those areas every room of the area with the same exits is possible, whatever its name says.;
+#alias {.findhere_shuffle_search} {
+	#local fa {};
+	#var findshuffle 0;
+	#map get roomarea fa;
+	#if {"$fa" == "" || ";$findhere_name_random;" != "%*;$fa;%*"} {#return};
+	#var findshuffle 1;
+	#var findroom[$find_count] {};
+	#map list {roomarea} {$fa} {variable} {findroom[$find_count]};
+	.findhere_exitfilter;
+};
+
 #NOP -- Search strictest first: area, name and description, then drop the area, then the description alone,;
 #NOP -- then the name without the description.;
 #NOP -- If no room's exits match (e.g. a hidden exit), fall back to the first rooms the name search found;
@@ -323,6 +362,11 @@
 	.findhere_exitsig;
 	#var finddone 0;
 	#var findfirst {};
+	.findhere_shuffle_search;
+	#if {$findshuffle} {
+		.findhere_result;
+		#return;
+	};
 	#NOP -- An area that makes up its descriptions again is searched by name and exits only, see findhere_desc_random;
 	#var finddesc {@findhere_safe{$room[long]}};
 	#NOP -- With no description from this look, the old one would find the room you came from, so only the name and exits are searched.;
@@ -509,7 +553,7 @@
 	};
 	#foreach $tempVnums[%*] fv {
 		#map at $fv #map get roomname fname;
-		#if {"@findhere_base{$fname}" === "$findbase"} {#var findroom[$find_count][$fv] {}};
+		#if {$findshuffle || "@findhere_base{$fname}" === "$findbase"} {#var findroom[$find_count][$fv] {}};
 	};
 	#NOP -- If no name matched (e.g. the map has an older name), fall back to where the exits lead;
 	#if {&findroom[$find_count][] == 0} {
@@ -520,7 +564,7 @@
 	#var findnamed {};
 	#foreach *findroom[$find_count][] fv {#var findnamed[$fv] {}};
 	.findhere_exitfilter;
-	#if {&findroom[$find_count][] == 0} {
+	#if {!$findshuffle && &findroom[$find_count][] == 0} {
 		#foreach *findnamed[] fv {#var findroom[$find_count][$fv] {}};
 	};
 	.findhere_result;
@@ -541,6 +585,12 @@
 #alias {findhere-auto} {
 	#if {"%1" == "stop"} {
 		.findhere_auto_stop {stopped};
+		#return;
+	};
+	#NOP -- In the Rejected Game maze mobs block the halls, so nothing walks there by itself.;
+	#if {&{rej_area_name} && @rej_inside{}} {
+		#echo {<eaa>findhere-auto does not walk by itself in the Rejected Game maze, since mobs block the halls.<088>};
+		.rej_find;
 		#return;
 	};
 	#var findauto_left {%1};

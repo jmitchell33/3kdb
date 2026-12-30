@@ -25,6 +25,10 @@ Items from [Sea of Suffering](../areas/seaofsuffering.md) in Fantasy. In the gam
 - **Spawns:** random
 - **Note:** lvl 17
 - **About:** For a small cost in hp you can go into a safe room inside the sword, rest there and come back to the fight when ready. Jueyuan is a fairly hard fight in a hard area. Wimpy from him is possible but difficult.
+- **WC in game:** 40 (edged)
+- **Level:** 17
+- **Weight:** heavy
+- **Examine:** This is a sharp long sword. It has long narrow blade. The blade is in deep red color as if it has drunk a lot of blood in its life time to give it a sense of evil magic presence. Type 'blood' to check it out. This weapon is in perfect condition. This weapon's classifications: 40 (edged) This weapon gains benefits from your sword weapon skill. You must be level 17 to wield this weapon. This weapon deals edged damage. It looks heavy.
 
 ### Book of Dexterity
 

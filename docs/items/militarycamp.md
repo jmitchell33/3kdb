@@ -8,7 +8,7 @@ Items from [Military Camp](../areas/militarycamp.md) in Science. In the game: `i
 | a bullet proof vest | Armour |  | Officer |
 | an M16 assault rifle |  |  | Soldier, Sergeant Rogers |
 | An MP Passcard |  |  | Soldier, Officer, Sergeant Rogers |
-| a sturdy looking riot-baton |  |  | Policeman |
+| a sturdy looking riot-baton | Mace | WC 10 | Policeman |
 
 ## Details
 
@@ -28,5 +28,11 @@ Items from [Military Camp](../areas/militarycamp.md) in Science. In the game: `i
 
 - **Weight:** very light
 - **Examine:** This is a military police passcard. This proves that you are a member. It looks very light.
+
+### a sturdy looking riot-baton
+
+- **WC in game:** 10 (blunt)
+- **Weight:** light
+- **Examine:** A riot-baton that the MP use to keep intruders at bay. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) This weapon gains benefits from your mace weapon skill. This weapon deals blunt damage. It looks light.
 
 [All items](../items.md)

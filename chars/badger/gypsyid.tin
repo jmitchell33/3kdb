@@ -160,10 +160,22 @@
         };
     };
     #NOP -- a step walk (common/areas/stepwalk.tin) or a ride (common/map/rides.tin) can take long, fights included, and both give up by themselves;
-    #if {(&{swalk} && "$swalk[state]" != "idle") || "$ride[state]" != ""} {
+    #NOP -- A fight on the way is waited out too;
+    #if {@trip_busy{} || "$incombat" == "1"} {
         #var gid[ticks] 0;
     };
     #math gid[ticks] {$gid[ticks] + 1};
+    #NOP -- 20 seconds with nothing moving you means something blocked the walk, so it starts again from here;
+    #if {$gid[ticks] % 40 == 0 && "$gid[vnum]" != "$gid[target]"} {
+        #if {@trip_map_ok{}} {
+            .gid_echo {the walk stopped on the way, starting it again from here.};
+            .gid_go_now;
+        } {
+            .gid_echo {the walk went wrong, finding where we are.};
+            #var gid[refind] 1;
+            findhere;
+        };
+    };
     #if {$gid[ticks] > 240} {
         .gid_abort {never reached room $gid[target]};
     } {

@@ -11,6 +11,11 @@ Items from [Maze](../areas/maze.md) in Fantasy. In the game: `idata maze`
 
 ## Details
 
+### The Amulet of Fire Resistance
+
+- **Weight:** light
+- **Examine:** A small amulet formed like a demonskull. The silver amulet looks like it is well worn as if the wearer had been rubbing it continually. The skull is in perfect condition. It has a magical glow about it. It looks light.
+
 ### Mind Helmet
 
 - **Resists in game:** 4 mind

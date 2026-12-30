@@ -8,6 +8,7 @@ Items from [Realm of the Verbeeg](../areas/realmoftheverbeeg.md) in Fantasy. In 
 | A chunk of ice |  |  | Ice Demon |
 | Dagger of gold (enchanted) | Dagger | WC 29 | Azalin |
 | Frozen Staff of the Summoner | Staff |  | Colossal Pudding |
+| A glow stick |  |  | a body in the ice cavern (search body) |
 | Ice Armor | Armour |  | Biggrin |
 | Ice Boots | Boots |  | Biggrin |
 | Ice club | Mace | WC 8 | Biggrin |
@@ -46,6 +47,11 @@ Items from [Realm of the Verbeeg](../areas/realmoftheverbeeg.md) in Fantasy. In 
 - **Mob class:** 160k
 - **Spawns:** unique
 - **About:** Once empowered it summons an ice creature that helps you fight. The creature does cold damage and goes away at the end of each battle. The gem that empowers it is found by searching the Yeti's room. One gem has 50 charges, and a new gem can be put in each time that room resets.
+
+### A glow stick
+
+- **Weight:** light
+- **Examine:** This is a magically enhanced glow stick used for spelunking. You've heard tales of such sticks being sold by wizards to adventurers for exploring dark places where air was in short supply. When bent and shaken, the stick comes to life and emanates a soft blue glow that provides just enough illumination to explore even the darkest of caves. The light the stick provides is only useful in limestone caves since its glow radiates off the limestone rocks. It is not active. It looks light.
 
 ### Ice Armor
 

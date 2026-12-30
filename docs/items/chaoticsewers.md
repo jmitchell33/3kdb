@@ -305,6 +305,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 
 - **Seen on:** Venomous Sludge, Thorn Beast, Mudman, Grimy Beast
 
+### Electrum ring
+
+- **Weight:** very light
+- **Examine:** A small, decorated, electrum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
+
 ### A finely crafted double-edged axe (enchanted)
 
 - **Seen on:** Mudman, Muck Monster, Thorn Beast, Grimy Beast
@@ -324,6 +329,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### A finely crafted woodsman's axe (enchanted)
 
 - **Seen on:** Thorn Beast, Muck Monster, Mudman, Venomous Sludge
+
+### Garnet ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, garnet ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Glass ring
 
@@ -420,6 +430,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **Weight:** light
 - **Examine:** A small, decorated, platinum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
+### Pyrite ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, pyrite ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### A razor-sharp, sardonyx no-dachi
 
 - **Random drop:** yes, it can drop in other places too
@@ -427,6 +442,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **WC in game:** 10 (edged)
 - **Weight:** light
 - **Examine:** There is not anything special about this no-dachi. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It looks light.
+
+### Sapphire ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, sapphire ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### A sharp trident
 

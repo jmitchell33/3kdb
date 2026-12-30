@@ -1,6 +1,6 @@
 # Items
 
-The 5,436 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,475 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -10,12 +10,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 ## Realms
 
 - [Chaos](#chaos) (184 areas)
-- [Fantasy](#fantasy) (232 areas)
-- [Science](#science) (89 areas)
+- [Fantasy](#fantasy) (234 areas)
+- [Science](#science) (90 areas)
 - [Pinnacle](#pinnacle) (2 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (371 items)
-- [Area not known](items/noarea.md) (758 items)
+- [Area not known](items/noarea.md) (777 items)
 
 ## Chaos
 
@@ -131,7 +131,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Murky Swamps](items/murkyswamps.md) | 5 |
 | [Mystic Forest](items/mysticforest.md) | 31 |
 | [Myth Area](items/mytharea.md) | 36 |
-| [New Legoland](items/newlegoland.md) | 15 |
+| [New Legoland](items/newlegoland.md) | 17 |
 | [Night of Colour](items/nightofcolour.md) | 18 |
 | [Night of Colour 2.0](items/nightofcolour20.md) | 9 |
 | [Northern CowVille](items/northerncowville.md) | 6 |
@@ -173,7 +173,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Tao Te Cheng](items/taotecheng.md) | 5 |
 | [Teenage Mutant Turtles](items/teenagemutantturtles.md) | 23 |
 | [Terra's Terrific Treehouse](items/terrasterrifictreehouse.md) | 2 |
-| [The Chronicles of Thomas Covenant](items/chroniclesofthomascovenant.md) | 24 |
+| [The Chronicles of Thomas Covenant](items/chroniclesofthomascovenant.md) | 26 |
 | [The Dragonbone Chair](items/dragonbonechair.md) | 18 |
 | [The Land](items/land.md) | 67 |
 | [The Land v2.0](items/landv20.md) | 77 |
@@ -222,7 +222,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Alizarian Tower](items/alizariantower.md) | 1 |
 | [Alley](items/alley.md) | 1 |
 | [Ancient Dolmen](items/ancientdolmen.md) | 1 |
-| [Ant Hole](items/anthole.md) | 64 |
+| [Ant Hole](items/anthole.md) | 69 |
 | [Arcanarton](items/arcanarton.md) | 38 |
 | [Around the Town of Angelo](items/aroundthetownofangelo.md) | 112 |
 | [Askar's Aviary](items/askarsaviary.md) | 1 |
@@ -328,6 +328,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Kelon](items/kelon.md) | 2 |
 | [Kingdom of Zanros](items/kingdomofzanros.md) | 2 |
 | [Kourlyn Temple](items/kourlyntemple.md) | 10 |
+| [Lair of the Kraken](items/krakenlair.md) | 2 |
 | [Land of the Ice People](items/landoftheicepeople.md) | 20 |
 | [Larem Cemetery](items/laremcemetery.md) | 4 |
 | [Lleera's Tree](items/lleerastree.md) | 1 |
@@ -369,7 +370,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Rabbit Fields](items/rabbitfields.md) | 4 |
 | [Ravenloft](items/ravenloft.md) | 25 |
 | [Ravenloft Castle](items/ravenloftcastle.md) | 21 |
-| [Realm of the Verbeeg](items/realmoftheverbeeg.md) | 16 |
+| [Realm of the Verbeeg](items/realmoftheverbeeg.md) | 17 |
 | [Rich Mansion](items/richmansion.md) | 2 |
 | [Rilian's Alchemy Academy](items/riliansalchemyacademy.md) | 10 |
 | [Roc Nest](items/rocnest.md) | 1 |
@@ -381,11 +382,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Sarkath Khan](items/sarkathkhan.md) | 8 |
 | [Scorpion Caves](items/scorpioncaves.md) | 3 |
 | [Sea of Suffering](items/seaofsuffering.md) | 10 |
-| [Seacave](items/seacave.md) | 1 |
+| [Seacave](items/seacave.md) | 2 |
 | [Seal](items/seal.md) | 72 |
 | [Serinth](items/serinth.md) | 65 |
 | [Serinth: The 2nd Dimension](items/serinththe2nddimension.md) | 32 |
 | [Shadow Dragon Lair](items/shadowdragonlair.md) | 1 |
+| [Shadow Prison](items/shadowprison.md) | 10 |
 | [Shadow Tree](items/shadowtree.md) | 3 |
 | [Shansabyk's Castle](items/shansabykscastle.md) | 4 |
 | [Shaolin Temple](items/shaolintemple.md) | 1 |
@@ -488,6 +490,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Genlab](items/genlab.md) | 4 |
 | [Global Merc, Detroit](items/globalmercdetroit.md) | 4 |
 | [Hamilton Plant](items/hamiltonplant.md) | 5 |
+| [Hidden Bunkers](items/hiddenbunkers.md) | 1 |
 | [HTC Northern Expansion Terminal](items/htcnorthernexpansionterminal.md) | 4 |
 | [ICARE](items/icare.md) | 1 |
 | [Incinerator](items/incinerator.md) | 4 |

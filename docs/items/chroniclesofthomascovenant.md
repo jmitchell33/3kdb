@@ -10,6 +10,7 @@ Items from [The Chronicles of Thomas Covenant](../areas/chroniclesofthomascovena
 | A Beretta Pistol | Gun | WC 14 | Sheriff Lytton, A Deputy, A Bodyguard |
 | A Blackjack | Gloves | AC 12 | Sheriff Lytton, A Deputy, A Bodyguard |
 | a blood-splattered torch |  |  | The Jehovah's Witness |
+| Bonds |  |  | the floor of the Vault behind the County Bank |
 | Fangsword | Sword | WC 14 | Mutant Rattler |
 | A Guitar |  |  | Susie Thurston (a Singer) |
 | The Holy Bible |  |  | A Handwaver |
@@ -21,6 +22,7 @@ Items from [The Chronicles of Thomas Covenant](../areas/chroniclesofthomascovena
 | A Nut |  |  | Rabid Killer Rabbit, Mother Killer Squirrel, A Mutant Rattler |
 | An offering plate (empty) |  |  | An Usher |
 | A Rattler Coil |  |  | The Rattler King |
+| The remains of a small cow (cowhide) | Cloak |  | Witness Preacher |
 | A Robe | Cloak |  | Witness Deacon, Witness Priest, The Mayor |
 | A Sign |  |  | Doomsday Beggar |
 | Snake King Scale | Heavy body | AC 233 | The Rattler King |
@@ -61,6 +63,16 @@ Items from [The Chronicles of Thomas Covenant](../areas/chroniclesofthomascovena
 - **Resists in game:** 4 edged, 4 blunt, 4 ice
 - **Weight:** light
 - **Examine:** A glove designed to do extra damage when it hits. You know that this thing will come in handy! The gloves are in pristine condition. This armor has the following resistances: 4 edged, 4 blunt, 4 ice It looks light.
+
+### a blood-splattered torch
+
+- **Weight:** light
+- **Examine:** This wooden torch is covered in black pitch on one end and splattered in dried blood on the other. It's rather crude, but it serves its purpose. It looks light.
+
+### Bonds
+
+- **Weight:** light
+- **Examine:** A sheaf of bonds. These things might just be worth something! It looks light.
 
 ### Fangsword
 
@@ -116,6 +128,12 @@ Items from [The Chronicles of Thomas Covenant](../areas/chroniclesofthomascovena
 
 - **Weight:** light
 - **Examine:** This is the coil of a timber rattlesnake. A very big and very old one at that. It looks light.
+
+### The remains of a small cow (cowhide)
+
+- **Resists in game:** 4 blunt, 7 ice, 11 electric
+- **Weight:** light
+- **Examine:** This is the remains of a cow which has only been partially gutted. The cloak is in pristine condition. This armor has the following resistances: 4 blunt, 7 ice, 11 electric It looks light.
 
 ### A Robe
 

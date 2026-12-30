@@ -12,7 +12,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 | Amulet of Invisibility |  |  |  |
 | Amulet of the Circle of Mages |  |  |  |
 | Amulet of Water Breathing | Amulet |  |  |
-| Ancient Trident | Polearm | WC 15 |  |
+| Ancient Trident | Weapon | WC 15 |  |
 | An ankh necklace |  |  |  |
 | Aquamarine Ring of Adornment |  |  |  |
 | Bag of Holding | Bag |  |  |
@@ -381,6 +381,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Adamant Shield
 
 - **Before identify:** shield
+- **Drops as:** Shield (other items can share this look)
 - **Weight:** not too heavy
 - **Examine:** A very strong shield made with adamant. Adamant is one of the strongest metals known to civilization. This shield will provide excellent protection in combat. The shield is in pristine condition. This armor has the following resistances: 13 edged, 15 blunt, -5 fire, 5 acid, 5 mind, 5 radiation It doesn't look too heavy.
 
@@ -393,18 +394,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Aluminum Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Aluminum ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Amber Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Amber ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Amethyst Ring of Regeneration
 
 - **Before identify:** ring
+- **Drops as:** Amethyst ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in pristine condition. It has a magical glow about it. It looks light.
 
@@ -423,26 +427,29 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Amulet of Water Breathing
 
 - **Before identify:** amulet
+- **Drops as:** Sapphire Amulet (other items can share this look)
 - **Resists in game:** 7 ice
 - **Weight:** light
 - **Examine:** An amulet with a large blue stone as a centerpiece. The stone appears to be hollow inside with some kind of liquid inside. The liquid swirls within the stone. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 7 ice It looks light.
 
 ### Ancient Trident
 
-- **Before identify:** polearm
+- **Drops as:** A light trident, A glowing trident, A heavy trident, A dark trident (other items can share this look)
 - **WC in game:** 15 (edged)
-- **Weight:** not too heavy
-- **Examine:** This is an huge ancient trident. It looks as though it was made for underwater usage. The grip is well-worn with time. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+- **Weight:** light
+- **Examine:** This is a huge ancient trident. It looks as though it was made for underwater usage. The grip is well-worn with time. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon deals edged damage. It looks light.
 
 ### An ankh necklace
 
 - **Before identify:** amulet
+- **Drops as:** A blue stone necklace (other items can share this look)
 - **Weight:** light
 - **Examine:** A gold link chain supporting a small blue stone carving. The ankh is the ancient and hallowed symbol of Life and Virtue. The necklace itself is made out of gold links, and the ankh itself is made from lapis luzi. The ankh can best be described as looking like a cross with an oval upon the top instead of a straight line. The amulet is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Aquamarine Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Aquamarine ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -453,6 +460,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Note:** Careful: some bags shown as Bag of Holding are really a Bag of Devouring, which destroys what you put in it. Examine it first. Holds 20 - 30 daggers. From Chaos: \<enter, 4w, e, s, w, s, 2e, u, 2n, 2d, enter, s, 2e, s, kill merchant\> 500 : A tall merchant Return to Chaos: \<n, 2w, n, portal, 2u, 2s, u, 2w, n, e, n, 2w, 3e, vortex\> The bags seem to have some variation in capacity and have been seen to either hold 20 or 30 daggers. Kill the merchants to obtain the bag. Whether you have it identified or not, the bag will hold the same regardless. Bag of Holding - (identified) This is a wondrous Bag of Holding. It can miraculously carry vast amounts of weight with negligible encumbrance. Because of its practicality, most adventurers complement this bag with their standard equipment whenever possible. There is something in it. It looks light. Bag - (unidentified) A bag. It is currently unidentified. You can put things in it. It looks light.
 - **About:** Magic bag for loot. Capacity differs from bag to bag, from tiny to huge, and the only way to learn it is to fill it, so test each one found. Seems to turn up in the Chaos Sewers, after quite a few mobs.
 - **Before identify:** misc
+- **Drops as:** Bag (other items can share this look)
 - **Weight:** light
 - **Examine:** This is an infamous Bag of Devouring. Placing objects within it will result in their destruction. Many scholars believe that, in actuality, the devoured objects are transported to another dimension. Regardless, it can be either a curse or a blessing to have in one's possession. Owners should take heed. You can put things in it. It looks light.
 
@@ -474,6 +482,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Black Creature Fur Cloak
 
 - **Before identify:** cloak
+- **Drops as:** Fur cloak (other items can share this look)
 - **Resists in game:** 1 edged, 1 blunt, 1 fire, 3 ice, 1 acid, 1 energy
 - **Weight:** light
 - **Examine:** This is the fur from a Black Cave Creature. This fur is blacker than any fur you have seen before. It is matted with blood and various animal dung so it gives off a bad odor. You can drape it over your shoulders in the fashion of a cloak. It looks like it would keep you partially warm. The fur cloak is in pristine condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 3 ice, 1 acid, 1 energy It looks light.
@@ -481,6 +490,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Black Dragon Shield
 
 - **Before identify:** shield
+- **Drops as:** Dragonscale Shield (other items can share this look)
 - **Resists in game:** 5 edged, 5 blunt, 3 fire, 3 ice, 14 acid, 5 poison, 5 radiation
 - **Weight:** not too heavy
 - **Examine:** Composed primarily of large scales, the shield glimmers malevolently in the light. There almost appears to be an inhuman energy in it. Crafted from the scales of a black dragon, this shield provides greater protection against attacks native to the parent beast. The shield is in perfect condition. This armor has the following resistances: 5 edged, 5 blunt, 3 fire, 3 ice, 14 acid, 5 poison, 5 radiation It doesn't look too heavy.
@@ -488,6 +498,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Black Hessonite Garnet
 
 - **Before identify:** misc
+- **Drops as:** Black gemstone (other items can share this look)
 - **Weight:** light
 - **Examine:** A gorgeous black garnet with an octagonal step-cut. This particular gemstone is of the hessonite variety. Garnets are believed to possess minor magical vestments for both protection and curing. Unfortunately, the untapped powers of a gemstone are random and nigh impossible to predict. Those in possession of these prized gemstones should be aware of their whimsical nature. It looks light.
 
@@ -502,6 +513,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Blade of Knowledge
 
 - **Before identify:** sword
+- **Drops as:** A spiked, silver blade, A dull, sardonyx blade (other items can share this look)
 - **WC in game:** 13 (edged)
 - **Weight:** not too heavy
 - **Examine:** The Blade of Knowledge will inform you of the condition of your opponent. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -511,6 +523,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Damage:** edged 36
 - **Note:** lvl 17
 - **Before identify:** sword
+- **Drops as:** A long, diamond blade (enchanted) (other items can share this look)
 - **WC in game:** 36 (edged)
 - **Level:** 17
 - **Legendary:** yes
@@ -520,12 +533,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Bloodstone Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Bloodstone ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Bloodstone Ring of Peace
 
 - **Before identify:** ring
+- **Drops as:** Bloodstone ring (other items can share this look)
 - **Resists in game:** 6 mind
 - **Weight:** light
 - **Examine:** This ring will calm your mind and allow you to control your thoughts better. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 6 mind It looks light.
@@ -575,6 +590,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A bloody, platinum main gauche +5 (enchanted)
 
 - **Before identify:** dagger
+- **Drops as:** A bloody, platinum main gauche (enchanted) (other items can share this look)
 - **WC in game:** 16 (edged)
 - **Level:** 10
 - **Weight:** not too heavy
@@ -592,6 +608,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Resists:** edged 14, blunt 11, fire 5, ice 5, energy 5
 - **Note:** ac varies
 - **Before identify:** ring
+- **Drops as:** Bone ring (other items can share this look)
 - **Resists in game:** 10 edged, 13 blunt, 5 fire, 5 ice, 5 energy
 - **Weight:** light
 - **Examine:** This ring of bone bears the mark of the Dragons of Ao. Created centuries ago by craftsmen enchanted by the Dragons' spells, these rings were meant to protect the servants of the Dragons in battle. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: 10 edged, 13 blunt, 5 fire, 5 ice, 5 energy It looks light.
@@ -616,6 +633,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Brass Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Brass ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -649,36 +667,42 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Bronze Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Bronze ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Bronze Ring of Gender-change
 
 - **Before identify:** ring
+- **Drops as:** Bronze ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 fire, -1 mind It looks light.
 
 ### Candle of Fireballs
 
 - **Before identify:** misc
+- **Drops as:** Candle (other items can share this look)
 - **Weight:** light
 - **Examine:** An enchanted candle popular amongst pyromancers. The soul of a fire wight resides within the enchanted wax\\; and when lit, the burning of the candle's substance culminates in a fiery explosion. The blast effect can be quite devastating to nearby monsters. Be wary though, the candle does not discern between friend and foe. You'd best 'douse' it if you do not wish its power to be unleashed. It looks light.
 
 ### Ceramic Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Ceramic ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Ceramic Ring of Gender-change
 
 - **Before identify:** ring
+- **Drops as:** Ceramic ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 fire, -1 mind It looks light.
 
 ### Chainmail +1
 
 - **Before identify:** armour
+- **Drops as:** Iron Chainmail (other items can share this look)
 - **Resists in game:** 11 edged, 11 blunt, 4 fire, 4 ice, 4 poison, 4 radiation
 - **Weight:** light
 - **Examine:** Thousands upon thousand of tiny, thin, iron chains form this piece of lightweight armour. Offering at best only very mild protection, this suit of chainmail is something that only low rank soldiers and officers would be found wearing. However low-grade this mesh may appear to be, it could still turn out to be a life-saver. The chainmail is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 11 edged, 11 blunt, 4 fire, 4 ice, 4 poison, 4 radiation It looks light.
@@ -686,6 +710,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Chainmail +2
 
 - **Before identify:** armour
+- **Drops as:** Steel Chainmail (other items can share this look)
 - **Resists in game:** 12 edged, 12 blunt, 6 fire, 6 ice, 6 poison, 6 radiation
 - **Weight:** light
 - **Examine:** Thousands upon thousand of tiny thin steel chains form this piece of lightweight armour. Offering average protection, this suit of chainmail is something that most soldiers and officers of common rank would be found wearing. Flexible and durable, and made to last this chain-mesh should deflect most pierces, jabs, bashes and stabs. The chainmail is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 12 edged, 12 blunt, 6 fire, 6 ice, 6 poison, 6 radiation It looks light.
@@ -706,6 +731,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Clay Potion of Flying (topaz liquid)
 
 - **Before identify:** potion
+- **Drops as:** Clay flask (topaz liquid) (other items can share this look)
 - **Weight:** light
 - **Examine:** This potion may allow a bold adventurer to soar amongst the clouds. There's no telling what may happen once it wears off, however. It looks light.
 
@@ -747,30 +773,35 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Copper Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Copper ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Copper Ring of Aggravate Monster
 
 - **Before identify:** ring
+- **Drops as:** Copper ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Coral Ring of Evisserger
 
 - **Before identify:** ring
+- **Drops as:** Coral ring (other items can share this look)
 - **Weight:** light
 - **Examine:** A self-proclaimed great wizard one day discovered that it is often much easier to complete a maze starting from the end and proceeding towards the beginning. Being a modest philosopher, she reasoned that this logic could undoubtedly be applied to other facets of life. As a result she took it upon herself to 'simplify' the process of communication. This annoying little trinket is the fruit of her labors. Good luck with your new-found articulation. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Coral Ring of Whirling Blades (6)
 
 - **Before identify:** ring
+- **Drops as:** Coral ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This ring will allow you to summon up to two magical swords to assist you in combat. To summon up a blade, type \<rsummon blade\>, this will consume one charge. The ring contains 6 charge(s) and can only be recharged by time. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, -1 mind, -1 energy, -1 poison, -1 radiation It looks light.
 
 ### Cross Blade (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A sharp blade (enchanted), A lightly glowing blade (enchanted) (other items can share this look)
 - **WC in game:** 18 (edged)
 - **Level:** 10
 - **Weight:** not too heavy
@@ -784,6 +815,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Crystalline Cloak of Amethyst
 
 - **Before identify:** cloak
+- **Drops as:** Crystalline Cloak (other items can share this look)
 - **Weight:** light
 - **Examine:** The fabric of this cloak is deeply embedded with overlapping, purple-hued crystals. Altering your point of view creates a radiant dazzle of light. The crystals ornamenting this cloak are amethysts. These enchanted stones provide additional protection from the ravages of poisoning. In addition, the cloak's inseption is rumored to be the work of the God of Wine. The cloak is in perfect condition. This armor has the following resistances: 5 edged, 6 blunt, 5 fire, 5 ice, 7 mind, -6 energy, 9 poison, -5 radiation It looks light.
 
@@ -791,6 +823,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Resists:** edged -2, ice 2, electric -3, energy -4, radiation -4
 - **Before identify:** cloak
+- **Drops as:** Crystalline Cloak (other items can share this look)
 - **Weight:** light
 - **Examine:** Occasionally, when a crystal cloak is created, inherent flaws in the crystals cause the beneficial enchantments to go awry. Unfortunately without careful investigation, it is difficult to determine if particular crystals possess malignant fractures. The results are cloaks that are anathema to survival. May the Gods have mercy on your soul if you don an item such as this. The cloak is in perfect condition. It has a magical glow about it. This armor has the following resistances: -2 edged, 2 ice, -3 electric, -4 energy, -4 radiation It looks light.
 
@@ -800,6 +833,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Stats:** raises or lowers a stat of your choice
 - **About:** Changes one stat of your choice by up to 3 points. Luck decides if it goes up or down. Lasts until you log out.
 - **Before identify:** misc
+- **Drops as:** Set of dice (other items can share this look)
 - **Weight:** light
 - **Examine:** A small set of dice, carved from ivory. Each of their six sides features a number of small black pips, between one and six. There is a quiet rattle from inside each of the dice, as if they were hollow. The dice are quite a powerful magical artifact, you can learn more about they by typing "dhelp". It looks light.
 
@@ -821,18 +855,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Diamond Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Diamond ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Diamond Ring of Levitation
 
 - **Before identify:** ring
+- **Drops as:** Diamond ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This ring will allow you to float above the ground, protecting from the dangers of pit traps and perhaps even drowning. Be forewarned though as the ring will not allow you to pick up items while you're floating. You'll also find that you'll have a more difficult reacting quickly to circumstances which involve speed such as combat. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Diamond Ring of Poison Resistance
 
 - **Before identify:** ring
+- **Drops as:** Diamond ring (other items can share this look)
 - **Resists in game:** 20 poison
 - **Level:** 10
 - **Weight:** light
@@ -847,6 +884,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Dirk of Fire (enchanted)
 
 - **Before identify:** dagger
+- **Drops as:** A hooked, platinum dirk (enchanted) (other items can share this look)
 - **WC in game:** 5 (edged) 15 (fire)
 - **Weight:** light
 - **Examine:** These blades are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the blade is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 5 (edged) 15 (fire) This weapon has extended capabilities. This weapon gains benefits from your dagger weapon skill. This weapon deals edged and fire damage. It looks light.
@@ -854,6 +892,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Doodle Wand (25)
 
 - **Before identify:** wand
+- **Drops as:** A dull white wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This small, white wand appears at first glance to be nothing more than a birch twig dipped in whitewash. Along the length of the twig someone has whittled the word "doodle" in unsteady lettering. To use this wand you must hold it. It looks light.
 
@@ -876,6 +915,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Double-Shadow Blade
 
 - **Before identify:** sword
+- **Drops as:** A short, steel blade, A wicked, steel blade, A nasty, steel blade, A nicked, steel blade (other items can share this look)
 - **WC in game:** 20 (edged)
 - **Level:** 10
 - **Weight:** light
@@ -884,6 +924,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Double-Shadow Dagger
 
 - **Before identify:** dagger
+- **Drops as:** A wicked, steel dagger (other items can share this look)
 - **WC in game:** 16 (edged)
 - **Level:** 10
 - **Weight:** light
@@ -916,6 +957,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Double-Shadow Stiletto
 
 - **Before identify:** dagger
+- **Drops as:** A wicked, steel stiletto (other items can share this look)
 - **WC in game:** 16 (edged)
 - **Level:** 10
 - **Weight:** light
@@ -925,6 +967,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Resists:** edged 12, blunt 12, fire 15, energy 5, radiation 15
 - **Before identify:** helmet
+- **Drops as:** Helmet (other items can share this look)
 - **Resists in game:** 2 edged, 2 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 energy
 - **Weight:** light
 - **Examine:** This is a full-face helm made from a skull of an ancient Red Dragon. It is very frightening to look at. The helmet is in perfect condition. This armor has the following resistances: 2 edged, 2 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 energy It looks light.
@@ -933,6 +976,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Resists:** edged 2, blunt 2, fire 1, ice 1, acid 1, electric 1, energy 1
 - **Before identify:** helmet
+- **Drops as:** Helmet (other items can share this look)
 - **Resists in game:** 2 edged, 2 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 energy
 - **Weight:** light
 - **Examine:** This is a full-face helm made from a skull of an ancient Red Dragon. It is very frightening to look at. The helmet is in perfect condition. This armor has the following resistances: 2 edged, 2 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 energy It looks light.
@@ -960,6 +1004,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A dwarven pickaxe (enchanted)
 
 - **Before identify:** axe
+- **Drops as:** A finely crafted pickaxe (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged)
 - **Weight:** light
 - **Examine:** A finely crafted pickaxe forged in the deep depths of the mountains by the dwarves. It is a splendid weapon to admire. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It looks light.
@@ -974,24 +1019,28 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Ebony Potion of Corruption (black liquid)
 
 - **Before identify:** potion
+- **Drops as:** Ebony flask (black liquid) (other items can share this look)
 - **Weight:** light
 - **Examine:** This is a black magical potion of maliciousness. Originally created by an evil cleric to corrupt the heroes of light, it holds an extensive history of infamous fables. The pure at heart are strongly advised to rid themselves of this potion as soon as its nefarious nature is revealed. It looks light.
 
 ### Ebony Ring of Swimming
 
 - **Before identify:** ring
+- **Drops as:** Ebony ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This wonderous ring will allow you to swim as an adept. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Ebony Ring of the Seven Seas
 
 - **Before identify:** ring
+- **Drops as:** Ebony ring (other items can share this look)
 - **Weight:** very light
 - **Examine:** This ring swirls in blue and green colors. A deep blue wave crashing with white foam makes up the adornment of the ring. It is cold to the touch and quite mesmerizing. The ring is in perfect condition. It has a magical glow about it. It looks very light.
 
 ### Electrum Chalice of Iron Skin (magenta liquid)
 
 - **Before identify:** potion
+- **Drops as:** Electrum flask (magenta liquid) (other items can share this look)
 - **Weight:** light
 - **Examine:** You hold in your hands a mysterious looking chalice. Sculpted on the side of the chalice is the face of a savage tribal warrior. A look of bloodlust runs deep in the face's finely painted eyes. Within the chalice bubbles an uncanny green liquid. As the liquid's fumes waft into your nose, you are overwhelmed by its abhorrent stench. Floating in the strange liquid is a small eyeball and a rat's tooth. You sense that this potion possesses extremely magical powers. It looks light.
 
@@ -1032,12 +1081,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Emerald Ring of Quick Digestion
 
 - **Before identify:** ring
+- **Drops as:** Emerald ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This wonderous ring will allow its user to digest food more quickly. This will permit a player to ingest more foods and thus faster healing. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### An engraved, bronze longsword +2 (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** An engraved, bronze longsword (enchanted) (other items can share this look)
 - **WC in game:** 11 (edged)
 - **Weight:** not too heavy
 - **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 11 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -1061,6 +1112,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### An extremely sharp, jade sai +2 (enchanted)
 
 - **Before identify:** dagger
+- **Drops as:** An extremely sharp, jade sai (enchanted) (other items can share this look)
 - **WC in game:** 14 (edged)
 - **Weight:** not too heavy
 - **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 14 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -1075,6 +1127,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Falchion of Cold (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A jagged, mithril falchion (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged) 4 (ice)
 - **Weight:** not too heavy
 - **Examine:** These swords have been forged deep within the nether regions of the Elemental Plane of Ice by demonic minions of the Ice Queen. It is believed that a portion of the magical Lake of Crystal Ice has been meshed within the composition of the blade. For the more powerful weapons, it is thought that a larger portion of water from the lake is contained within the blade. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 4 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged and ice damage. It doesn't look too heavy.
@@ -1082,6 +1135,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Fish Scale Armour
 
 - **Before identify:** armour
+- **Drops as:** Scaley Armour (other items can share this look)
 - **Resists in game:** 14 edged, 14 blunt, 6 fire, 14 ice, 6 acid, 6 poison, 5 radiation
 - **Weight:** not too heavy
 - **Examine:** A collection of tiny blue, grey, brown, and black fish scales are melded together over a leather husk. Not only water-tight but also very tough\\; these scales should offer above average protection from a variety of different attacks. A distasteful scent does linger about this armour, but considering both the defense it offers and the fact the smell isn't very potent... it's not that bad. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 14 edged, 14 blunt, 6 fire, 14 ice, 6 acid, 6 poison, 5 radiation It doesn't look too heavy.
@@ -1090,6 +1144,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Damage:** blunt 10, fire 8
 - **Before identify:** mace
+- **Drops as:** A small, granite flail (enchanted) (other items can share this look)
 - **WC in game:** 10 (blunt) 8 (fire)
 - **Weight:** light
 - **Examine:** These maces are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the mace is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 8 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
@@ -1097,6 +1152,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Flail of Heat (enchanted)
 
 - **Before identify:** mace
+- **Drops as:** A long, gold flail (enchanted) (other items can share this look)
 - **WC in game:** 10 (blunt) 4 (fire)
 - **Weight:** light
 - **Examine:** These maces are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the mace is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 4 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
@@ -1125,6 +1181,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Foil of the Dragon Guards (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A finely cut, adamantium foil (enchanted) (other items can share this look)
 - **WC in game:** 16 (edged)
 - **Level:** 10
 - **Weight:** light
@@ -1139,7 +1196,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 ### Garnet Ring of Adornment
 
-- **Before identify:** ring
+- **Drops as:** Garnet ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -1148,6 +1205,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Resists:** edged 4, blunt 4, fire -25, ice 4, acid 4, electric 4, mind 4, energy 4, poison 4, radiation 4
 - **About:** Cursed and deadly. Any fire attack on you sets your head on fire and kills you quickly.
 - **Before identify:** helmet
+- **Drops as:** Leather Helmet (other items can share this look)
 - **Weight:** light
 - **Examine:** A sturdy looking helmet which appears to be continually bleeding a peculiar clear liquid. A well fitting leather helmet soaked in gasoline. How strange. The helmet is in perfect condition. This armor has the following resistances: 4 edged, 4 blunt, -25 fire, 4 ice, 4 acid, 4 electric, 4 mind, 4 energy, 4 poison, 4 radiation It looks light.
 
@@ -1169,6 +1227,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Girdle of Gender Change
 
 - **Before identify:** other
+- **Drops as:** Leather Girdle (other items can share this look)
 - **Weight:** light
 - **Examine:** This item is fairly mundane. The only signficant feature is a peculiar symbol adorning the inner portion of the girdle. It appears to be a mix between a circle, plus sign, and an arrow. Boiled and baked admist the intestines of a cat in heat, this item makes use of the hormonal extremes in mammalians. Wearing it will result in a complete reversal of gender. Beware, for the effects are not easily remedied. The girdle is in perfect condition. It looks light.
 
@@ -1181,6 +1240,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Glass Ring of Acid Protection
 
 - **Before identify:** ring
+- **Drops as:** Glass ring (other items can share this look)
 - **Resists in game:** 20 acid
 - **Level:** 10
 - **Weight:** light
@@ -1233,18 +1293,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Spawns:** every reset
 - **About:** Breakable. Good protection vs all physical damage and a little vs most other types.
 - **Before identify:** boots
+- **Drops as:** Hide boots, Boots (other items can share this look)
 - **Weight:** light
 - **Examine:** These ragged little boots seem to be made out of some type of animal hide. They are dull orange in color and have a texture that is a cross between rough leather and burlap. They smell pretty rank. The boots are in perfect condition. This armor has the following resistances: 4 edged, 4 blunt, 1 ice, 1 acid, 1 electric, 1 energy, -1 poison, 1 radiation It looks light.
 
 ### Goblin Gloves
 
 - **Before identify:** gloves
+- **Drops as:** Bronze Gloves, Brass Gloves, Obsidian Gloves, Ruby Gloves (other items can share this look)
 - **Weight:** light
 - **Examine:** Ugly to look at and uncomfortable to wear. They serve their purpose through...protection. The gloves are in perfect condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 1 acid, 1 electric, 1 energy, -1 poison It looks light.
 
 ### Goblin Helmet
 
 - **Before identify:** helmet
+- **Drops as:** Bronze Helmet, Brass Helmet, Iron Helmet, Steel Helmet (other items can share this look)
 - **Weight:** light
 - **Examine:** A sturdy little helmet depicting the Goblin god, Maglubiyet on the front. It is a very ugly helmet. The helmet is in perfect condition. This armor has the following resistances: 1 edged, 1 blunt, -1 radiation It looks light.
 
@@ -1252,6 +1315,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Damage:** edged 10
 - **Before identify:** sword
+- **Drops as:** A shining blade (enchanted), A nasty blade (enchanted), A long blade (enchanted), A lightly glowing blade (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged)
 - **Weight:** not too heavy
 - **Examine:** This is an expertly crafted blade with a hilt made of the purest white. It radiates a faint glow, betraying its magical nature. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -1259,24 +1323,28 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Gold Amulet of the Frog
 
 - **Before identify:** amulet
+- **Drops as:** Gold Amulet (other items can share this look)
 - **Weight:** light
 - **Examine:** Surprisingly lightweight, the metal this amulet consists of is a bright yellow color. A spherical plate with the image of a frog's head is etched into it and hangs from the thick gold-linked chain. The amulet is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Gold Merchant's Cloak
 
 - **Before identify:** cloak
+- **Drops as:** Gold Cloth cloak (other items can share this look)
 - **Weight:** very heavy
 - **Examine:** This cloak is extremely cumbersome. Even the slightest movement results in an impressive clinking sound -- as if it were filled entirely with coinage. Not too surprisingly, this cloak is indeed packed with gold. Unfortunately, you've no clue how to procure the elusive metal hidden within the folds. The cloak appears to resist any self- inflicted damage as well. This is obviously a cruel joke of some sort. The cloak is in perfect condition. This armor has the following resistances: 1 edged, 3 blunt, 1 fire, 2 ice, -1 electric, -2 mind It looks very heavy.
 
 ### Gold Ring of Regeneration
 
 - **Before identify:** ring
+- **Drops as:** Gold ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Gold Ring of Unburden
 
 - **Before identify:** ring
+- **Drops as:** Gold ring (other items can share this look)
 - **Examine:** This is a tiny golden ring. It seems to weigh nothing at all. In fact, it's trying to float away! The ring is in perfect condition. It has a magical glow about it.
 
 ### Golden Mace
@@ -1297,6 +1365,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Granite mace
 
 - **Before identify:** mace
+- **Drops as:** A long thin, stone mace, A short, stone mace, A jagged, stone mace (other items can share this look)
 - **WC in game:** 12 (blunt)
 - **Weight:** heavy
 - **Examine:** This mace is cut from solid granite stone. You can see lines of quartz running through the handle, which almost seem to form some sort of pattern. The mace is about half the length of your arm. This weapon is in perfect condition. This weapon's classifications: 12 (blunt) This weapon gains benefits from your mace weapon skill. This weapon deals blunt damage. It looks heavy.
@@ -1304,12 +1373,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Granite Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Granite ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Green Dragon Helmet
 
 - **Before identify:** helmet
+- **Drops as:** Scaley Helmet (other items can share this look)
 - **Resists in game:** 1 edged, 1 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 energy, 6 poison, 2 radiation
 - **Weight:** light
 - **Examine:** This green scaley helmet will provide greater protection from the green dragon's devasting breath weapon, and other forms of attacks which are similarly related. The helmet is in perfect condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 energy, 6 poison, 2 radiation It looks light.
@@ -1338,12 +1409,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Gunpowder Potion of Darkness (dark liquid)
 
 - **Before identify:** potion
+- **Drops as:** Gunpowder flask (dark liquid) (other items can share this look)
 - **Weight:** light
 - **Examine:** A glass, yet sturdy vial. Corked at one end and sealed with wax. Looking at the vial you see a dark smoky substance through the clear tube. To release the smoky substance into the air you would probably have to 'break' the vial. It looks light.
 
 ### Handaxe of Fire (enchanted)
 
 - **Before identify:** axe
+- **Drops as:** A heavy, titanium handaxe (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged) 25 (fire)
 - **Level:** 10
 - **Weight:** light
@@ -1352,6 +1425,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Handaxe of Heat (enchanted)
 
 - **Before identify:** axe
+- **Drops as:** An engraved, platinum handaxe (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged) 15 (fire)
 - **Weight:** light
 - **Examine:** These axes are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the axe is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 15 (fire) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged and fire damage. It looks light.
@@ -1367,6 +1441,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Damage:** edged 9
 - **Before identify:** sword
+- **Drops as:** A heavy, stone sword (enchanted) (other items can share this look)
 - **WC in game:** 9 (edged)
 - **Weight:** heavy
 - **Examine:** A giant sword made from hard stone. It is usually carried by the magically animated Stone Golems. The sword is said to be as magical as their intended users. This weapon is in perfect condition. This weapon's classifications: 9 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks heavy.
@@ -1405,6 +1480,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A heavy, steel cutlass +2 (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A heavy, steel cutlass (enchanted) (other items can share this look)
 - **WC in game:** 13 (edged)
 - **Weight:** not too heavy
 - **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -1412,6 +1488,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Helmet +1
 
 - **Before identify:** helmet
+- **Drops as:** Brass Helmet, Iron Helmet, Bronze Helmet (other items can share this look)
 - **Resists in game:** 2 edged, 2 blunt, 1 fire, 1 acid, 2 energy, 1 poison, 1 radiation
 - **Weight:** light
 - **Examine:** A very well crafted and sturdy helmet. It feels light and strong. The helmet is in perfect condition. This armor has the following resistances: 2 edged, 2 blunt, 1 fire, 1 acid, 2 energy, 1 poison, 1 radiation It looks light.
@@ -1419,6 +1496,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Holy Avenger
 
 - **Before identify:** sword
+- **Drops as:** A polished, sardonyx longsword (other items can share this look)
 - **WC in game:** 15 (edged)
 - **Weight:** not too heavy
 - **Examine:** A beautiful sword of good. Only the pure and good may wield it. It seems to pulsate in your hands. This is a sword of power indeed. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -1449,6 +1527,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Hover Pack
 
 - **Before identify:** armour
+- **Drops as:** Plastic torso-plates (other items can share this look)
 - **Resists in game:** 1 edged, 1 blunt, 4 acid, 4 electric
 - **Weight:** not too heavy
 - **Examine:** This is a set of two plastic plates that strap to the front and back of your torso. Attached to each plate is a strange device. You will have to have this contraption identified to understand fully what is does. This device consists of plastic plates that strap to the front and back of your torso. Attached to each plate is an ion-pulse hover module. These modules will allow the wearer to effortlessly float above the ground. To activate the modules, put the pack on then "activate". To deactivate them, just "deactivate". The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 1 edged, 1 blunt, 4 acid, 4 electric It doesn't look too heavy.
@@ -1471,42 +1550,49 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Iron Ring of Gender-change
 
 - **Before identify:** ring
+- **Drops as:** Iron ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 fire, -1 mind It looks light.
 
 ### Ivory Potion of Righteousness (blue liquid)
 
 - **Before identify:** potion
+- **Drops as:** Ivory flask (blue liquid) (other items can share this look)
 - **Weight:** light
 - **Examine:** This is a blue magical potion of purity. Rumors hold that this potion was originally conceived by a powerful cleric of good who strove to cure a friend afflicted with madness. Unfortunately, the cleric's creation did not have the desired effect. However, the madness of his companion was altered into a more benevolent form of lunacy. It looks light.
 
 ### Ivory Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Ivory ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Ivory Ring of Light
 
 - **Before identify:** ring
+- **Drops as:** Ivory ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This ring will light your way through darkened corridors. Of course, you will have to wear it to benefit from its powers. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Jacinth Ring of Darkness
 
 - **Before identify:** ring
+- **Drops as:** Jacinth ring (other items can share this look)
 - **Weight:** light
 - **Examine:** A ring designed as a boon to those of the underworld, it will obliterate all but the most penetrating of lights. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Jade Ring of Corpse Reanimation
 
 - **Before identify:** ring
+- **Drops as:** Jade ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This cursed ring will cause all corpses within sight of you to rise from the dead and set out to kill the one who has called them back to the world of the living. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Jasper Cursed Ring of Flying
 
 - **Before identify:** ring
+- **Drops as:** Jasper ring (other items can share this look)
 - **Resists in game:** 2 edged, 1 blunt
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 2 edged, 1 blunt It looks light.
@@ -1528,6 +1614,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Kindjal
 
 - **Before identify:** sword
+- **Drops as:** A double-bladed, platinum shortsword, A double-bladed, iron shortsword, A double-bladed, silver shortsword (other items can share this look)
 - **WC in game:** 5 (edged)
 - **Weight:** light
 - **Examine:** This is a double-bladed shortsword with a slightly curved blade designed for use in shield-fighting. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
@@ -1549,6 +1636,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Large club
 
 - **Before identify:** club
+- **Drops as:** A light, ash club, A long thin, balsam club, A wicked, balsam club, A small, mahogany club (other items can share this look)
 - **WC in game:** 10 (blunt)
 - **Weight:** not too heavy
 - **Examine:** This a large wooden club. Not very impressive, but you don't doubt that it could be very potent when used in battle. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) This weapon deals blunt damage. It doesn't look too heavy.
@@ -1569,12 +1657,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Lead Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Lead ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Lead Ring of Speed
 
 - **Before identify:** ring
+- **Drops as:** Lead ring (other items can share this look)
 - **Weight:** light
 - **Examine:** A beautifully crafted ring with the power to enhance your reflexes. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -1611,6 +1701,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A light, onyx double-edged axe +2 (enchanted)
 
 - **Before identify:** axe
+- **Drops as:** A light, onyx double-edged axe (enchanted) (other items can share this look)
 - **WC in game:** 16 (edged)
 - **Level:** 10
 - **Weight:** not too heavy
@@ -1686,6 +1777,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A long, ebony bastardsword of Greed
 
 - **Before identify:** sword
+- **Drops as:** A long, ebony bastardsword (other items can share this look)
 - **WC in game:** 15 (edged)
 - **Weight:** light
 - **Examine:** This is a very powerful bastardsword, however, it gets its power by consuming your money! This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
@@ -1707,6 +1799,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A longsword
 
 - **Before identify:** sword
+- **Drops as:** A steel longsword (other items can share this look)
 - **WC in game:** 6 (edged)
 - **Weight:** light
 - **Examine:** A long and slender blade made from steel. Well balanced and well crafted. This weapon is in perfect condition. This weapon's classifications: 6 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
@@ -1721,6 +1814,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Longsword of Cold (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A singled edged, silver longsword (enchanted), A double-edged, granite longsword (enchanted), A nicked, sardonyx longsword (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged) 4 (ice)
 - **Weight:** not too heavy
 - **Examine:** These swords have been forged deep within the nether regions of the Elemental Plane of Ice by demonic minions of the Ice Queen. It is believed that a portion of the magical Lake of Crystal Ice has been meshed within the composition of the blade. For the more powerful weapons, it is thought that a larger portion of water from the lake is contained within the blade. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 4 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged and ice damage. It doesn't look too heavy.
@@ -1743,6 +1837,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Mace of Heat (enchanted)
 
 - **Before identify:** mace
+- **Drops as:** A nicked, ebony mace (enchanted) (other items can share this look)
 - **WC in game:** 10 (blunt) 4 (fire)
 - **Weight:** light
 - **Examine:** These maces are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the mace is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 4 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
@@ -1750,6 +1845,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Machete of Heat (enchanted)
 
 - **Before identify:** dagger
+- **Drops as:** A very sharp, steel machete (enchanted), A light, silver machete (enchanted) (other items can share this look)
 - **WC in game:** 5 (edged) 5 (fire)
 - **Weight:** light
 - **Examine:** These blades are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the blade is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 5 (edged) 5 (fire) This weapon has extended capabilities. This weapon gains benefits from your dagger weapon skill. This weapon deals edged and fire damage. It looks light.
@@ -1757,12 +1853,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Mahogany Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Mahogany ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Main gauche of Heat (enchanted)
 
 - **Before identify:** dagger
+- **Drops as:** A nasty, mithril main gauche (enchanted) (other items can share this look)
 - **WC in game:** 5 (edged) 5 (fire)
 - **Weight:** light
 - **Examine:** These blades are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the blade is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 5 (edged) 5 (fire) This weapon has extended capabilities. This weapon gains benefits from your dagger weapon skill. This weapon deals edged and fire damage. It looks light.
@@ -1770,24 +1868,28 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Malachite Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Malachite ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Malachite Ring of Evisserger
 
 - **Before identify:** ring
+- **Drops as:** Malachite ring (other items can share this look)
 - **Weight:** light
 - **Examine:** A self-proclaimed great wizard one day discovered that it is often much easier to complete a maze starting from the end and proceeding towards the beginning. Being a modest philosopher, she reasoned that this logic could undoubtedly be applied to other facets of life. As a result she took it upon herself to 'simplify' the process of communication. This annoying little trinket is the fruit of her labors. Good luck with your new-found articulation. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Maple Lucky Ring of the Irish
 
 - **Before identify:** ring
+- **Drops as:** Maple ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Marble Ring of Spell Turning
 
 - **Before identify:** ring
+- **Drops as:** Marble ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This ring will deflect offensive spells cast by your enemies. To activate the ring, type 'turn' at the beginning of your battles. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -1820,6 +1922,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Damage:** edged 18, energy 8
 - **Before identify:** sword
+- **Drops as:** A white, silver blade (enchanted) (other items can share this look)
 - **WC in game:** 18 (edged) 8 (energy)
 - **Level:** 10
 - **Weight:** light
@@ -1828,12 +1931,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Moonstone Ring of Swimming
 
 - **Before identify:** ring
+- **Drops as:** Moonstone ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This wonderous ring will allow you to swim as an adept. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Morningstar of Heat (enchanted)
 
 - **Before identify:** mace
+- **Drops as:** A heavy, sardonyx morningstar (enchanted) (other items can share this look)
 - **WC in game:** 10 (blunt) 4 (fire)
 - **Weight:** light
 - **Examine:** These maces are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the mace is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 4 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
@@ -1879,6 +1984,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Necklace of Missiles
 
 - **Before identify:** amulet
+- **Drops as:** Metallic Amulet, A ruby necklace (other items can share this look)
 - **Weight:** light
 - **Examine:** This amulet looks very curious. This is an ornate golden necklace with a single ruby encrusted in its center. Around the necklace are inscribed whirling patterns. The back of the necklace reads "hernatz". The necklace is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -1919,12 +2025,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Nickel Chalice of Diamond Skin (vanilla liquid)
 
 - **Before identify:** potion
+- **Drops as:** Nickel flask (vanilla liquid) (other items can share this look)
 - **Weight:** light
 - **Examine:** You hold in your hands a mysterious looking chalice. Sculpted on the side of the chalice is the face of a savage tribal warrior. A look of bloodlust runs deep in the face's finely painted eyes. Within the chalice bubbles an uncanny green liquid. As the liquid's fumes waft into your nose, you are overwhelmed by its abhorrent stench. Floating in the strange liquid is a small eyeball and a rat's tooth. You sense that this potion possesses extremely magical powers. It looks light.
 
 ### Nickel Flask of Urine (yellow liquid)
 
 - **Before identify:** potion
+- **Drops as:** Nickel flask (yellow liquid) (other items can share this look)
 - **Weight:** light
 - **Examine:** It's a flask, and it contains urine. Strange people are sometimes prone to carrying around their urine in a flask. No, I don't know why. It looks light.
 
@@ -1938,12 +2046,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Oak Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Oak ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### An Obsidian body shield +1
 
 - **Before identify:** shield
+- **Drops as:** Obsidian Body shield (other items can share this look)
 - **Level:** 10
 - **Weight:** heavy
 - **Examine:** This is a massive shield, designed to cover the wearer's entire body from an attack. In addition, in can be strapped to the back of the person for transporting or protecting oneself from rear attack. The shield is made from obsidian, a semi-precious and durable stone. The shield has been magically enchanted to provide better protection. In addition, the shield is able to absorb and deflect a significant amount of heat energy. However, the material is quite brittle to cold energy. The body shield is in pristine condition. You must be level 10 to wear this. This armor has the following resistances: 9 edged, 9 blunt, 16 fire, -5 ice, 6 acid, 6 electric, 5 radiation It looks heavy.
@@ -1951,12 +2061,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Obsidian Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Obsidian ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Ogre club
 
 - **Before identify:** club
+- **Drops as:** A spiked club (other items can share this look)
 - **WC in game:** 21 (blunt)
 - **Level:** 10
 - **Weight:** not too heavy
@@ -1965,18 +2077,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Onyx Ring of Levitation
 
 - **Before identify:** ring
+- **Drops as:** Onyx ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This ring will allow you to float above the ground, protecting from the dangers of pit traps and perhaps even drowning. Be forewarned though as the ring will not allow you to pick up items while you're floating. You'll also find that you'll have a more difficult reacting quickly to circumstances which involve speed such as combat. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Opal Ring of Light
 
 - **Before identify:** ring
+- **Drops as:** Opal ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This ring will light your way through darkened corridors. Of course, you will have to wear it to benefit from its powers. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Orange Almondine Garnet
 
 - **Before identify:** misc
+- **Drops as:** Orange gemstone (other items can share this look)
 - **Weight:** light
 - **Examine:** A gorgeous orange garnet with an octagonal step-cut. This particular gemstone is of the almondine variety. Garnets are believed to possess minor magical vestments for both protection and curing. Unfortunately the untapped powers of the gemstone are random and nigh impossible to predict. Those in possession of these prized baubles should be aware of their whimsical natures. It looks light.
 
@@ -1996,18 +2111,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Palladium Wand of Wishes (2)
 
 - **Before identify:** wand
+- **Drops as:** A slender white gold wand (other items can share this look)
 - **Weight:** light
 - **Examine:** A small wand, its wooden core covered in overlapping bands of fine gold wire. A small inscription on the base of the wand identifies its command word as "wish". To use this wand you must hold it. It looks light.
 
 ### Pearl Ring of Evisserger
 
 - **Before identify:** ring
+- **Drops as:** Pearl ring (other items can share this look)
 - **Weight:** light
 - **Examine:** A self-proclaimed great wizard one day discovered that it is often much easier to complete a maze starting from the end and proceeding towards the beginning. Being a modest philosopher, she reasoned that this logic could undoubtedly be applied to other facets of life. As a result she took it upon herself to 'simplify' the process of communication. This annoying little trinket is the fruit of her labors. Good luck with your new-found articulation. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Pearl Ring of Focus
 
 - **Before identify:** ring
+- **Drops as:** Pearl ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This nearly perfect circle is smooth and cool to the touch. It is without markings and is made of a dark gray steel. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2027,6 +2145,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A piece of cloth
 
 - **Before identify:** armour
+- **Drops as:** Cloth Armour (other items can share this look)
 - **Resists in game:** 2 edged, 2 blunt, 4 ice
 - **Weight:** light
 - **Examine:** Cut and sewn into the shape of a suit of armour, this thick piece of white cloth is a generic and weak sort of armour. In fact, the only real benefit from wearing this is that it's very lightweight. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 2 edged, 2 blunt, 4 ice It looks light.
@@ -2035,6 +2154,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Resists:** edged 11, blunt 11
 - **Before identify:** other
+- **Drops as:** Steel bracers (other items can share this look)
 - **Resists in game:** 11 edged, 11 blunt
 - **Weight:** not too heavy
 - **Examine:** A pair of plate bracers. This pair of fine bracers was crafted from plates of cold hard steel. They have been magically enchanted to provide optimum performance in battle and look very strong. The other is in perfect condition. It has a magical glow about it. This armor has the following resistances: 11 edged, 11 blunt It doesn't look too heavy.
@@ -2043,6 +2163,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Resists:** edged 18, blunt 18, fire 6, ice 6, acid 6, electric 2, mind 3, energy 5, poison 5, radiation 4
 - **Before identify:** armour
+- **Drops as:** Emerald Armour (other items can share this look)
 - **Resists in game:** 18 edged, 18 blunt, 6 fire, 6 ice, 6 acid, 2 electric, 3 mind, 5 energy, 5 poison, 4 radiation
 - **Level:** 10
 - **Weight:** heavy
@@ -2051,18 +2172,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Platinum Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Platinum ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Platinum Ring of Beauty
 
 - **Before identify:** ring
+- **Drops as:** Platinum ring (other items can share this look)
 - **Weight:** light
 - **Examine:** The band is made of a magically enhanced plantinum alloy, with a large, perfectly cut emerald setting. The emerald sparkles with an unnatural radiance. This beautifully crafted ring would probably enhance the appearance of all who wore it. The ring is in pristine condition. It looks technologically superior... It looks light.
 
 ### Platinum Ring of Speed
 
 - **Before identify:** ring
+- **Drops as:** Platinum ring (other items can share this look)
 - **Weight:** light
 - **Examine:** A beautifully crafted ring with the power to enhance your reflexes. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2076,18 +2200,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Pyrite Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Pyrite ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Quartz Ring of Feather Falling
 
 - **Before identify:** ring
+- **Drops as:** Quartz ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This wonderous ring will allow you to survive plunges from great heights. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Quartz Ring of Unusual Protection (pin-striped)
 
 - **Before identify:** ring
+- **Drops as:** Quartz ring (other items can share this look)
 - **Resists in game:** 8 edged, 7 blunt, 6 fire, 5 ice, 4 acid, 3 electric, 12 mind, 11 energy, 10 poison, 9 radiation
 - **Weight:** light
 - **Examine:** This ring will increase your defensive protection. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 8 edged, 7 blunt, 6 fire, 5 ice, 4 acid, 3 electric, 12 mind, 11 energy, 10 poison, 9 radiation It looks light.
@@ -2109,6 +2236,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A razor-sharp no-dachi of wounding
 
 - **Before identify:** sword
+- **Drops as:** A razor-sharp no-dachi (other items can share this look)
 - **WC in game:** 17 (edged)
 - **Level:** 10
 - **Weight:** heavy
@@ -2131,12 +2259,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Red Uvarovite Garnet
 
 - **Before identify:** misc
+- **Drops as:** Red gemstone (other items can share this look)
 - **Weight:** light
 - **Examine:** A gorgeous red garnet with an octagonal step-cut. This particular gemstone is of the uvarovite variety. Garnets are believed to possess minor magical vestments for both protection and curing. Unfortunately the untapped powers of the gemstone are random and nigh impossible to predict. Those in possession of these prized baubles should be aware of their whimsical natures. It looks light.
 
 ### The rod of flailing (2)
 
 - **Before identify:** rod
+- **Drops as:** A metal rod (other items can share this look)
 - **Weight:** light
 - **Examine:** A long metal rod, its handle bound in leather that has been dyed bone-white. On the end furthest from the handle are traces of dried blood. The symbol of Kyron, God of War, has been carved into the handle, alongside the word "wowe". To use this rod you must hold it. It looks light.
 
@@ -2149,6 +2279,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Ruby Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Ruby ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2176,12 +2307,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sapphire Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Sapphire ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Sardonyx Ring of Regeneration
 
 - **Before identify:** ring
+- **Drops as:** Sardonyx ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2202,6 +2335,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sharp Dirk
 
 - **Before identify:** dagger
+- **Drops as:** A small, bronze dirk (other items can share this look)
 - **WC in game:** 5 (edged)
 - **Weight:** light
 - **Examine:** A small dirk that looks quite sharp. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
@@ -2216,6 +2350,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sharp Machete
 
 - **Before identify:** dagger
+- **Drops as:** A small, gold machete (other items can share this look)
 - **WC in game:** 3 (edged)
 - **Weight:** light
 - **Examine:** A small machete that looks quite sharp. This weapon is in perfect condition. This weapon's classifications: 3 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
@@ -2230,6 +2365,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sharp Sai
 
 - **Before identify:** dagger
+- **Drops as:** A small, onyx sai, A small, steel sai (other items can share this look)
 - **WC in game:** 5 (edged)
 - **Weight:** light
 - **Examine:** A small sai that looks quite sharp. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
@@ -2238,6 +2374,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Resists:** edged 7, blunt 7, fire 7, ice 7, acid 7, electric 7, mind 7, energy 7, poison 7, radiation 7
 - **Before identify:** shield
+- **Drops as:** Metal Shield (other items can share this look)
 - **Resists in game:** 7 edged, 7 blunt, 7 fire, 7 ice, 7 acid, 7 electric, 7 mind, 7 energy, 7 poison, 7 radiation
 - **Weight:** light
 - **Examine:** Incredibly lightweight, this shield is made out of a mysterious red metal. Occasional sparks of golden energy jump outward from its dull, unreflective-surface. Possessing and exhibiting some unnatural qualities, this strong shield carries an unknown type of enchantment. Just touching it causes a tingling sensation to flow through your fingers and up your arm. The shield is in perfect condition. This armor has the following resistances: 7 edged, 7 blunt, 7 fire, 7 ice, 7 acid, 7 electric, 7 mind, 7 energy, 7 poison, 7 radiation It looks light.
@@ -2267,6 +2404,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A shining two-handed sword of wounding
 
 - **Before identify:** sword
+- **Drops as:** A shining two-handed sword (other items can share this look)
 - **WC in game:** 17 (edged)
 - **Level:** 10
 - **Weight:** heavy
@@ -2275,6 +2413,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A shining, gold scimitar +2 (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A shining, gold scimitar (enchanted) (other items can share this look)
 - **WC in game:** 13 (edged)
 - **Weight:** not too heavy
 - **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -2282,6 +2421,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A shining, jade katana +2 (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A shining, jade katana (enchanted) (other items can share this look)
 - **WC in game:** 13 (edged)
 - **Weight:** not too heavy
 - **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 13 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -2347,6 +2487,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Shortsword of Frost (enchanted)
 
 - **Before identify:** sword
+- **Drops as:** A jagged, mithril shortsword (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged) 6 (ice)
 - **Weight:** not too heavy
 - **Examine:** These swords have been forged deep within the nether regions of the Elemental Plane of Ice by demonic minions of the Ice Queen. It is believed that a portion of the magical Lake of Crystal Ice has been meshed within the composition of the blade. For the more powerful weapons, it is thought that a larger portion of water from the lake is contained within the blade. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 6 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged and ice damage. It doesn't look too heavy.
@@ -2374,12 +2515,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Silver Ring of Evisserger
 
 - **Before identify:** ring
+- **Drops as:** Silver ring (other items can share this look)
 - **Weight:** light
 - **Examine:** A self-proclaimed great wizard one day discovered that it is often much easier to complete a maze starting from the end and proceeding towards the beginning. Being a modest philosopher, she reasoned that this logic could undoubtedly be applied to other facets of life. As a result she took it upon herself to 'simplify' the process of communication. This annoying little trinket is the fruit of her labors. Good luck with your new-found articulation. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Sledgehammer of Heat (enchanted)
 
 - **Before identify:** mace
+- **Drops as:** A shining, ebony sledgehammer (enchanted) (other items can share this look)
 - **WC in game:** 10 (blunt) 4 (fire)
 - **Weight:** light
 - **Examine:** These maces are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the mace is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 4 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
@@ -2394,6 +2537,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A small dirk
 
 - **Before identify:** dagger
+- **Drops as:** An old, silver dirk, An old, ebony dirk, An old, obsidian dirk (other items can share this look)
 - **WC in game:** 3 (edged)
 - **Weight:** light
 - **Examine:** A rusty old dirk. This weapon is in perfect condition. This weapon's classifications: 3 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
@@ -2416,6 +2560,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Resists:** edged 8, blunt 8, fire 3, ice 5, electric 2, poison 2, radiation 2
 - **Before identify:** shield
+- **Drops as:** Steel Shield (other items can share this look)
 - **Resists in game:** 8 edged, 8 blunt, 3 fire, 5 ice, 2 electric, 2 poison, 2 radiation
 - **Weight:** light
 - **Examine:** Made out of a lightweight steel, this small round shield is commonly used by many warriors and soldiers. Thin, yet still durable, this shield should be useful for both swift parrying and deflecting many forms of attacks. The shield is in perfect condition. This armor has the following resistances: 8 edged, 8 blunt, 3 fire, 5 ice, 2 electric, 2 poison, 2 radiation It looks light.
@@ -2431,6 +2576,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sodalite Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Sodalite ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2444,6 +2590,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Resists:** edged 2, fire 1, ice 5, electric 1, energy 1, poison 1
 - **Before identify:** gloves
+- **Drops as:** Leather Gloves (other items can share this look)
 - **Resists in game:** 2 edged, 1 fire, 5 ice, 1 electric, 1 energy, 1 poison
 - **Weight:** light
 - **Examine:** A pair of soft leather gloves. Hand crafted leather gloves made for warmth and protection. The stitching is exquisitely intricate and the leather soft and supple. These gloves are especially well-suited for cold environments. The gloves are in perfect condition. This armor has the following resistances: 2 edged, 1 fire, 5 ice, 1 electric, 1 energy, 1 poison It looks light.
@@ -2493,6 +2640,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Staff of Elves (enchanted)
 
 - **Before identify:** polearm
+- **Drops as:** A nicked, elm staff (enchanted), A lightly glowing, pine staff (enchanted), A long thin, oak staff (enchanted) (other items can share this look)
 - **WC in game:** 12 (blunt)
 - **Weight:** not too heavy
 - **Examine:** This staff is magical in nature, and when wielded in battle is said to call upon the forces of the forest to aid its wielder. It is beautifully carved and ornamented. This weapon is in perfect condition. This weapon's classifications: 12 (blunt) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. This weapon deals blunt damage. It doesn't look too heavy.
@@ -2500,12 +2648,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A staff of energy (7)
 
 - **Before identify:** staff
+- **Drops as:** A thin shiny staff (other items can share this look)
 - **Weight:** light
 - **Examine:** This tall oak staff almost shines in the light, its surface polished till it gleams. Thin platinum wire has been wound around the base of the staff, and the rest of its surface has been carved with intricate runes. Most of the runes are unintelligable, but there is one that is readable that says "energize". To use this staff you must hold it. It looks light.
 
 ### Staff of Goblins (enchanted)
 
 - **Before identify:** polearm
+- **Drops as:** An extremely sharp, maple staff (enchanted), A nasty, ash staff (enchanted), A long, birch staff (enchanted), A long, mahogany staff (enchanted) (other items can share this look)
 - **WC in game:** 9 (blunt)
 - **Weight:** light
 - **Examine:** This is the weapon of the Goblin Lord. It is a roughly made staff with some traces of enchantment. This weapon is in perfect condition. This weapon's classifications: 9 (blunt) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. This weapon deals blunt damage. It looks light.
@@ -2513,6 +2663,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A staff of healing (3)
 
 - **Before identify:** staff
+- **Drops as:** A sturdy wooden staff (other items can share this look)
 - **Weight:** light
 - **Examine:** This large walking staff is topped with feathers attached to its body with twinned leather cords. The body of the staff is carved with symbols of the God Jordan, Master of Healing. The runes allude to the fact that it can be used to "heal" friends of the God in times of need. To use this staff you must hold it. It looks light.
 
@@ -2531,6 +2682,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Steel Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Steel ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2545,12 +2697,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Stone Ring of Slow Digestion
 
 - **Before identify:** ring
+- **Drops as:** Stone ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This cursed item will double your digestion time after eating foods. This effect makes your heals from food less frequent. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Stone Stone boots of Levitation
 
 - **Before identify:** boots
+- **Drops as:** Stone Boots (other items can share this look)
 - **Resists in game:** 9 edged, 9 blunt, 2 fire, 2 ice
 - **Weight:** heavy
 - **Examine:** Someone with a sick sense of humour must have created this footwear. Walking in these is no easy chore. However, they crush small plants and animals underfoot with ease. These boots have the power of levitation bestowed magically upon them. The boots are in perfect condition. This armor has the following resistances: 9 edged, 9 blunt, 2 fire, 2 ice It looks heavy.
@@ -2558,6 +2712,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Storm Sword
 
 - **Before identify:** sword
+- **Drops as:** A massive sword (other items can share this look)
 - **WC in game:** 18 (electric)
 - **Level:** 10
 - **Examine:** A massive sword. You've never seen a sword so large. Its blade glows with the power of the storm, and when you look close you can see little wisps of clouds surrounding it. This weapon is in perfect condition. This weapon's classifications: 18 (electric) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals electric damage. You'll most likely herniate a disc lifting this.
@@ -2565,6 +2720,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A suit of ringmail armor (+2)
 
 - **Before identify:** armour
+- **Drops as:** A suit of armor (other items can share this look)
 - **Weight:** not too heavy
 - **Examine:** This suit of armor is made up of large metal rings that have been sewn into leather armor providing good protection from slashing and bashing attacks at the expense of weight and bulk. This particular suit of ringmail armor glows as if it has little extra added to it. The suit of ringmail is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 11 edged, 13 blunt, 5 fire, 6 ice, -2 electric, 4 energy It doesn't look too heavy.
 
@@ -2590,6 +2746,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Damage:** edged 12
 - **Before identify:** sword
+- **Drops as:** A short sword, A shining sword, A nicked sword, A long sword (other items can share this look)
 - **WC in game:** 12 (edged)
 - **Weight:** not too heavy
 - **Examine:** This is the fabled sword of insults. And like the Singing Sword, this one talks on its own, but it also says some pretty rude stuff. It seems to be a well crafted weapon. This weapon is in perfect condition. This weapon's classifications: 12 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
@@ -2597,18 +2754,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Theldon's wand of Acid Arrows (7)
 
 - **Before identify:** wand
+- **Drops as:** A twisted green wand (other items can share this look)
 - **Weight:** light
 - **Examine:** A green length of wood, twisted and bent with age. Most of its surface has been polished, with the exception of the thin end of the wand, which is blackened and scorched. These wands are capable of creating viscous streams of acid, which continue to burn their victims for some time after the initial invocation. The command word, "lupezy" has been burnt into the wand's body. To use this wand you must hold it. It looks light.
 
 ### Thieves' Lockpicks
 
 - **Before identify:** misc
+- **Drops as:** Miniature tools (other items can share this look)
 - **Weight:** light
 - **Examine:** These little tools representing the calling card of any self- respecting thief. With a little skill and quite a bit of luck, it's possible that you may be able to utilize them for surmounting the inevitable lock preventing your continued enjoyment as an adventurer. Be wary, however, as these trinkets are not indestructible. Forceful mishandling will result in their destruction. To use the picks just type 'pick \<object\>' It looks light.
 
 ### Tiger Skin Boots
 
 - **Before identify:** boots
+- **Drops as:** Boots (other items can share this look)
 - **Resists in game:** 1 edged, 1 blunt, 2 fire, 2 ice, 2 acid, 2 electric, 1 energy, 1 poison, 1 radiation
 - **Weight:** light
 - **Special:** melee attacks
@@ -2630,6 +2790,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Tin Ring of Regeneration
 
 - **Before identify:** ring
+- **Drops as:** Tin ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2649,18 +2810,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Titanium Potion of Healing (blue liquid)
 
 - **Before identify:** potion
+- **Drops as:** Titanium flask (blue liquid) (other items can share this look)
 - **Weight:** light
 - **Examine:** Created for purely beneficial purposes, these potions are offtimeslife-savers in the heat of battle. Imbibing it will result incurative powers. It looks light.
 
 ### Titanium Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Titanium ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Titanium Trident
 
 - **Before identify:** polearm
+- **Drops as:** A spiked, titanium trident, A shining, titanium trident, A lightly glowing, titanium trident, A polished, titanium trident (other items can share this look)
 - **WC in game:** 22 (edged)
 - **Level:** 10
 - **Weight:** heavy
@@ -2669,6 +2833,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Topaz Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Topaz ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2682,6 +2847,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Turquoise Ring of the Seven Seas
 
 - **Before identify:** ring
+- **Drops as:** Turquoise ring (other items can share this look)
 - **Weight:** very light
 - **Examine:** This ring swirls in blue and green colors. A deep blue wave crashing with white foam makes up the adornment of the ring. It is cold to the touch and quite mesmerizing. The ring is in perfect condition. It has a magical glow about it. It looks very light.
 
@@ -2731,12 +2897,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### The wand of backfire (25)
 
 - **Before identify:** wand
+- **Drops as:** A short green wand, A slender crystal wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This small wand is made from branches for a weeping willow, twined together in an intricate pattern. The thicker end of the wand is wrapped in copper wire, whose surface is slightly corroded. The wands command word appears to have been written into the wire. You can make out the word "fire". To use this wand you must hold it. It looks light.
 
 ### Wand of fear (5)
 
 - **Before identify:** wand
+- **Drops as:** A crooked black wand (other items can share this look)
 - **Weight:** light
 - **Examine:** A single branch of hickory, its handle wrapped in thick brown leather. The body of this wand is warped and crooked, almost bending back on itself in several places. There are a set of small scratches on the wand that spell out the word "deke". To use this wand you must hold it. It looks light.
 
@@ -2749,6 +2917,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A wand of frost (10)
 
 - **Before identify:** wand
+- **Drops as:** A light blue wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This wand is a thick oak rod wrapped in pale blue cloth which has been tied in a intricate knot at one end. The cloth has frozen solid, and small particles of ice hang from the narrow end. The word "freeze" has been written on the blue cloth in a bright cyan ink. To use this wand you must hold it. It looks light.
 
@@ -2761,12 +2930,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Wand of Libra (18)
 
 - **Before identify:** wand
+- **Drops as:** A beautiful golden wand (other items can share this look)
 - **Weight:** light
 - **Examine:** These are the scales of justice, held by Themis, to punish those who do not honor the law. It is made of pure gold. To punish your foe, you must \<flog\> them! To use this wand you must hold it. It looks light.
 
 ### A wand of lightning (11)
 
 - **Before identify:** wand
+- **Drops as:** A shiny silver wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This wand is little more than a jagged piece of silver, carved with a smooth round handle at one end. The silver on the wand is highly polished, catching the light and reflecting it around you in a series of rainbow patterns. Etched into the handle is the command word "bolt". To use this wand you must hold it. It looks light.
 
@@ -2779,18 +2950,21 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A wand of magic missiles (9)
 
 - **Before identify:** wand
+- **Drops as:** A short green wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This small wand appears to have been made from a single piece of wood, still green and full of life. A strip of leather has been wrapped around one end of the wand, creating a crude handle. There is a single word, "fire", burnt into the otherwise green wood. To use this wand you must hold it. It looks light.
 
 ### A wand of paralyzation (7)
 
 - **Before identify:** wand
+- **Drops as:** A glowing white wand (other items can share this look)
 - **Weight:** light
 - **Examine:** The wood of this wand has been soaked in black ink, the dark black wood seeming to absorb all light around it. Bone-white string has been coiled around the thicker end of the wand, providing a stable grip for its wielder. Midnight-blue lettering has been carved into the length of the wand, making it difficult, but not impossible to make out the word "pojiho". To use this wand you must hold it. It looks light.
 
 ### A wand of pebbling (7)
 
 - **Before identify:** wand
+- **Drops as:** A curved gray wand, A short green wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This wand is little more than a thin twig, curved around so much that it is bent almost to right angles. A single leaf is still attached to the wand, hanging limply from the thin twig. Someone has taken the time to write "muwi" on the leaf in an unsteady hand. To use this wand you must hold it. It looks light.
 
@@ -2803,6 +2977,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### wand of secret door location (13)
 
 - **Before identify:** wand
+- **Drops as:** A slender crystal wand, A short green wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This wand is a length of smooth, round crystal that tapers to a point at one end. The crystal is pale blue, like the spring skies over Fantasy. A single strip of cloth, about a centimeter wide has been wrapped around the thicker end of the crystal. The word "secret" has been written onto the cloth in a smooth, flowing script. To use this wand you must hold it. It looks light.
 
@@ -2813,12 +2988,14 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Spawns:** random
 - **About:** Hold it and type haven to be teleported to a safe place.
 - **Before identify:** wand
+- **Drops as:** A bone wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This bone appears to have once been the thighbone of a large humanoid creature. Feathers have been attached to one end, kept in place by strips of dyed leather. Carvings cover the length of the bone, many of which seem to spell out the phrase "josenide". To use this wand you must hold it. It looks light.
 
 ### A wand of stoning (10)
 
 - **Before identify:** wand
+- **Drops as:** A bright red wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This small wand is made from a length of wood taken from an ironbark tree, and wrapped in bronze wire. Several copies of the holy symbol of Celeni are carved into its hard surface. There is also a smaller carving of the word "stone" near the middle of the wand. To use this wand you must hold it. It looks light.
 
@@ -2857,6 +3034,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Warhammer of Heat (enchanted)
 
 - **Before identify:** mace
+- **Drops as:** A shining, sardonyx warhammer (enchanted), A wicked, ebony warhammer (enchanted) (other items can share this look)
 - **WC in game:** 10 (blunt) 4 (fire)
 - **Weight:** light
 - **Examine:** These maces are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the mace is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 4 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
@@ -2865,6 +3043,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Damage:** edged 4, energy 16
 - **Before identify:** sword
+- **Drops as:** A very sharp, water longsword (enchanted) (other items can share this look)
 - **WC in game:** 4 (edged) 16 (energy)
 - **Level:** 10
 - **Weight:** not too heavy
@@ -2873,6 +3052,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### White Dragon Boots
 
 - **Before identify:** boots
+- **Drops as:** Scaley Boots (other items can share this look)
 - **Resists in game:** 3 edged, 3 blunt, 1 fire, 10 ice, 1 acid, 1 poison, 3 radiation
 - **Weight:** light
 - **Examine:** These white scaley boots will provide greater protection from the white dragon's devastating breath weapon, and other forms of attacks which are similarly related. The boots are in perfect condition. This armor has the following resistances: 3 edged, 3 blunt, 1 fire, 10 ice, 1 acid, 1 poison, 3 radiation It looks light.
@@ -2894,6 +3074,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Woodsman's axe of Fire (enchanted)
 
 - **Before identify:** axe
+- **Drops as:** An engraved, gold woodsman's axe (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged) 25 (fire)
 - **Level:** 10
 - **Weight:** light
@@ -2902,6 +3083,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Yellow Hessonite Garnet
 
 - **Before identify:** misc
+- **Drops as:** Yellow gemstone (other items can share this look)
 - **Weight:** light
 - **Examine:** A gorgeous yellow garnet with an octagonal step-cut. This particular gemstone is of the hessonite variety. Garnets are believed to possess minor magical vestments for both protection and curing. Unfortunately the untapped powers of the gemstone are random and nigh impossible to predict. Those in possession of these prized baubles should be aware of their whimsical natures. It looks light.
 
@@ -2920,30 +3102,35 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Zinc Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Zinc ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Zirconian Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Zirconian ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Zirconian Ring of Feather Falling
 
 - **Before identify:** ring
+- **Drops as:** Zirconian ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This wonderous ring will allow you to survive plunges from great heights. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Zirconian Ring of Regeneration
 
 - **Before identify:** ring
+- **Drops as:** Zirconian ring (other items can share this look)
 - **Weight:** light
 - **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. \|----------\| The ring is in perfect condition. It has a magical glow about it. It looks light.
 
 ### Zirconian Ring of Slow Digestion
 
 - **Before identify:** ring
+- **Drops as:** Zirconian ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This cursed item will double your digestion time after eating foods. This effect makes your heals from food less frequent. The ring is in perfect condition. It has a magical glow about it. It looks light.
 

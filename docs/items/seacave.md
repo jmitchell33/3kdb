@@ -4,6 +4,7 @@ Items from [Seacave](../areas/seacave.md) in Fantasy. In the game: `idata seacav
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| Crab Meat |  |  | Crab |
 | swimming trunks | Unknown | AC 0 |  |
 
 ## Details

@@ -78,6 +78,7 @@ Items from [Isle of Kimlark](../areas/isleofkimlark.md) in Fantasy. In the game:
 ### Glittering Full Platemail
 
 - **Resists:** edged 35, blunt 30, fire 40, ice 35, acid 40, poison 30
+- **Bind:** BOE, binds when you wear or wield it
 - **Mob:** Gnome Warlord
 - **Mob class:** 500k+
 - **Spawns:** random reset
@@ -109,6 +110,7 @@ Items from [Isle of Kimlark](../areas/isleofkimlark.md) in Fantasy. In the game:
 
 ### The Gnomistic Sword
 
+- **Bind:** BOE, binds when you wear or wield it
 - **WC in game:** 35 (edged)
 - **Level:** 17
 - **Weight:** heavy

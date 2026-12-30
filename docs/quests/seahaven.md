@@ -93,8 +93,8 @@ It is now only legends that remember ancient times, when the northern regions we
 48. `push west boulder` ...wait for fall
 49. `w` ...wait for fall
 50. `push east boulder` ...wait for fall
-51. Repeat the previous step 7 more times, ensuring you wait for the fall each time. \*WMT had problems finding the room to dig down in on this move...help me fix this if it's wrong, please.
-52. `dig down, d, push east boulder, 2u, 8w`
+51. Repeat the previous step 7 more times, ensuring you wait for the fall each time. The last boulder drops into the pit on the far right.
+52. `e, dig down, d, push east boulder, 2u, 8w`. The snow to dig down in is one room east of where the pushing ends.
 53. `push west boulder`
 54. `push west boulder` again ...wait for fall
 55. `push east boulder` ...wait for fall
@@ -191,9 +191,9 @@ It is now only legends that remember ancient times, when the northern regions we
     > You hear a tremendous crash, like the boom of thunder, and then a metallic clatter as something falls onto the marble outside. The crystal returns to its original position.
 134. `n` - you're teleported away
 135. `get diary, n, climb down, turn wheel`
-136. Continue to `turn wheel` A LOT. ...wait, and a ship will take off eventually
+136. Continue to `turn wheel` A LOT. ...wait, and a ship will take off eventually. It took about 75 turns, and the deck shifts and shakes on the way.
     NOTE: This will feel like a very long time as the ship sequence is quite lengthy.
-137. `s, 2se, 2sw, 2nw, swim, give diary to mermaid`
+137. `s, 2se, 2sw, 2nw, wear trunks, swim`. The swim takes a few seconds. In the cave `give diary to mermaid` (`unkeep diary` first if you kept it), then wait about two minutes while the mermaid talks.
 
 Quest complete!
 

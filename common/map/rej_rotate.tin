@@ -1,3 +1,43 @@
+#NOP -- The maze bots play with the minimap off, since its dots look like the spin. Your own brief setting is kept here;
+#NOP -- and goes back on as soon as a room outside the maze shows, however you got out.;
+#NOP -- This class is never killed, since this file is read again on the way in and by the bots.;
+#class {rej_brief} {open};
+#if {!&{rej_brief[on]}} {
+	#var rej_brief {{on}{0}{ask}{0}{old}{}{who}{}};
+};
+
+#alias {.rej_brief_off} {
+	#if {"$rej_brief[on]" == "1"} {
+		#return;
+	};
+	#var rej_brief {{on}{1}{ask}{1}{old}{}{who}{$user}};
+	#NOP -- findhere.tin reads the answer and hands it to .rej_brief_got. brief_asked hides it.;
+	#var brief_asked 1;
+	#send !brief;
+};
+
+#alias {.rej_brief_got} {
+	#var rej_brief[ask] 0;
+	#var rej_brief[old] {%1};
+	#if {"%1" != "on no"} {
+		#math brief_quiet {$brief_quiet + 1};
+		#send !brief on no;
+	};
+};
+
+#alias {.rej_brief_back} {
+	#if {"$rej_brief[on]" != "1"} {
+		#return;
+	};
+	#var rej_brief[on] 0;
+	#var rej_brief[ask] 0;
+	#if {"$rej_brief[old]" != "" && "$rej_brief[old]" != "on no" && "$rej_brief[who]" == "$user"} {
+		#math brief_quiet {$brief_quiet + 1};
+		#send !brief $rej_brief[old];
+	};
+};
+#class {rej_brief} {close};
+
 #class {rej_rotate} {kill};
 #class {rej_rotate} {open};
 
@@ -18,8 +58,9 @@
 #NOP --     nothing.  When the map isn't one of them and they agree, the map is moved and turned to;
 #NOP --     match.  A straight room (n,s) fits two ways, a corner room settles it.  While the map is;
 #NOP --     ahead of the game from typing ahead (mapper.tin counts its moves), only the facing is fixed.;
-#NOP -- The old colour triggers are gone: they matched any red/magenta etc. text, e.g. a necromancer's;
-#NOP -- famansi familiar, and each one turned the map another quarter on top of the spin.;
+#NOP --;
+#NOP -- In the maze go only runs for maze_exit, the step walk to the way out (Rejected Game in common/areas/stepwalk.tin).;
+#NOP -- There is no way back out through the entrance. findhere looks through the whole maze here, see .rej_find.;
 
 #var rej_area_name {The Rejected Game};
 #var rej_dirs {n;ne;e;se;s;sw;w;nw};
@@ -42,6 +83,15 @@
 #var rej_ahead 0;
 #var rej_going 0;
 #var rej_moved 0;
+#NOP -- rej_lost is 1 from a search of the whole maze (.rej_find) until only one room is left.;
+#var rej_lost 0;
+#var rej_hn 0;
+#NOP -- rej_only: the one room that can show the exits you see (exit and doorway are in one room each), or empty;
+#var rej_only {};
+#var rej_exit_room 30174;
+#NOP -- rej_off_tries: how often this walk had to turn the map after a missed spin;
+#var rej_off_tries 0;
+#var rej_exit_walk 0;
 
 #alias {.rej_load_rooms} {
 	#if {&rej_rooms[] == 0} {#map list {roomarea} {$rej_area_name} {variable} {rej_rooms}};
@@ -81,6 +131,7 @@
 	#local rfo_k {};
 	#if {&rej_fitdone[%1]} {#return};
 	#var rej_fitdone[%1] 1;
+	#if {"$rej_only" != "" && "%1" != "$rej_only"} {#return};
 	.rej_fit %1;
 	#foreach {*rej_fit[]} {rfo_k} {
 		#math rej_fo_abs {($rej_orient + $rfo_k) % 4};
@@ -163,6 +214,9 @@
 	#var rej_live {%1};
 	#replace rej_live {,} {;};
 	#replace rej_live {~} {;};
+	#var rej_only {};
+	#if {";$rej_live;" == "%*;exit;%*"} {#var rej_only $rej_exit_room};
+	#if {";$rej_live;" == "%*;doorway;%*"} {#var rej_only 30143};
 	.rej_sig 0 {$rej_live};
 	#var rej_livesig {$rej_sig};
 	#NOP -- The cell (u) and the doorway room give nothing to turn by;
@@ -170,7 +224,7 @@
 	.rej_load_rooms;
 	.rej_orient;
 	#map get roomvnum rej_here;
-	#if {&rej_hyp[] == 0} {#var rej_hyp[$rej_here][$rej_orient] 0};
+	#if {&rej_hyp[] == 0 && "%2" != "all"} {#var rej_hyp[$rej_here][$rej_orient] 0};
 	#var rej_fitdone {};
 	#var rej_fits {};
 	#var rej_next {};
@@ -215,6 +269,11 @@
 		};
 	};
 	#if {$rej_hn == 0} {#return};
+	#NOP -- Lost and more than one room left: the room the map happens to be in proves nothing, so walk on;
+	#if {$rej_lost && $rej_hn > 1} {
+		#var rej_unsure 1;
+		#return;
+	};
 	#NOP -- The map has already gone on ahead, so its room can't be checked yet, only the facing;
 	#if {$rej_ahead > 0} {
 		#var rej_facings {};
@@ -225,12 +284,16 @@
 		#return;
 	};
 	#NOP -- The map followed you there, facing the right way;
-	#if {&rej_hyp[$rej_here][$rej_orient]} {
+	#if {!$rej_lost && &rej_hyp[$rej_here][$rej_orient]} {
 		#var rej_unsure 0;
 		#return;
 	};
 	#if {$rej_hn == 1} {
 		#var rej_unsure 0;
+		#if {$rej_lost} {
+			#var rej_lost 0;
+			#showme <dfa>Rejected Game: found you, the map is right again.<088>;
+		};
 		#if {"$rej_pick" != "$rej_here"} {
 			#var rej_going 1;
 			#map goto $rej_pick;
@@ -256,6 +319,17 @@
 #NOP -- action fires per line.  Room shorts end in the live exits, e.g. "a maze of circuits (n,s)".;
 #NOP -- This runs before the prompt, where the bot takes its next step;
 #alias {.rej_room_short} {
+	#if {!@rej_inside{}} {
+		.rej_brief_back;
+		#var rej_lost 0;
+		#var rej_exit_walk 0;
+	};
+	#if {"$rej_exit_walk" == "1"} {
+		#regex {$room_short} {{\([^()]*exit[^()]*\)}} {
+			#var rej_exit_walk 0;
+			#echo {<dfa>Rejected Game:<088> this is the way out. Type <cfc>exit<088> to step out to the arcade, or <cfc>go <place><088> as always.};
+		};
+	};
 	#var rej_moved 0;
 	#if {$rej_ahead > 0} {
 		#var rej_moved 1;
@@ -283,6 +357,12 @@
 	#delay {rej_ahead} {#var rej_ahead 0} {3};
 };
 
+#NOP -- .rej_map_undone: mapUndo took a refused move back, so neither that move nor the way back counts as a room still to come.;
+#alias {.rej_map_undone} {
+	#math rej_ahead {$rej_ahead - 2};
+	#if {$rej_ahead < 0} {#var rej_ahead 0};
+};
+
 #NOP -- The spin: a block of dots and o's.  Turn on the first line, ignore the rest of the block.;
 #NOP -- At least 10 dots or o's, as the cartography map's rows are 70 spaces then a room (O or ?);
 #action {{^(?=[\s\.oO]{70})(?:\s*[\.oO]){10}}} {
@@ -305,6 +385,135 @@
 	#var rej_hyp {$rej_next};
 };
 
+#NOP -- @rej_inside{}: 1 when the game's last room line is a room of the maze, wherever the map is;
+#function {rej_inside} {
+	#var result 0;
+	#regex {$room_short} {{a maze of circuits|a small underground cell}} {#var result 1};
+};
+
+#NOP -- .rej_live_exits: the exits of the last room line, into rej_line_exits;
+#alias {.rej_live_exits} {
+	#var rej_line_exits {};
+	#regex {$room_short} {{\(([^()]*)\)}} {#var rej_line_exits {&2}};
+};
+
+#NOP -- @rej_sure{}: 1 when the map is in the maze and its room has the exits the game shows, turned the right way;
+#function {rej_sure} {
+	#var rej_ok 0;
+	#map get roomarea rej_area;
+	#if {"$rej_area" == "$rej_area_name" && !$rej_lost && !$rej_unsure} {
+		#map get roomvnum rej_here;
+		.rej_live_exits;
+		#replace rej_line_exits {,} {;};
+		.rej_sig 0 {$rej_line_exits};
+		#var rej_livesig {$rej_sig};
+		.rej_fit $rej_here;
+		#if {&rej_fit[0]} {#var rej_ok 1};
+		#NOP -- The exit and the doorway are in one room each, so seeing one of them settles it;
+		#if {";$rej_line_exits;" == "%*;exit;%*" && "$rej_here" != "$rej_exit_room"} {#var rej_ok 0};
+		#if {";$rej_line_exits;" == "%*;doorway;%*" && "$rej_here" != "30143"} {#var rej_ok 0};
+	};
+	#var result $rej_ok;
+};
+
+#NOP -- .rej_find: findhere for the maze. All rooms look alike, so every room with these exits is possible at first, in all;
+#NOP -- four facings. Each room you walk to leaves fewer of them, until one is left and the map goes there by itself.;
+#alias {.rej_find} {
+	#map get roomarea rej_area;
+	#if {"$rej_area" != "$rej_area_name"} {
+		#var rej_going 1;
+		#map goto 27662;
+		#var rej_going 0;
+	};
+	#var rej_ahead 0;
+	#var rej_moved 0;
+	#var rej_unsure 0;
+	#var rej_hyp {};
+	#var rej_lost 1;
+	.rej_live_exits;
+	#var rej_hn 0;
+	.rej_check {$rej_line_exits} {all};
+	#if {$rej_lost} {
+		#echo {<dfa>Rejected Game:<088> $rej_hn spots in the maze look like this one, so the map can't tell yet.};
+		#echo {  Walk on by hand, one room at a time. The map finds you by itself, corners and dead ends tell the most.};
+	};
+};
+
+#NOP -- .rej_go <speedrun> <anyway>: go inside the maze. rej_go_stop is 1 when go has nothing more to do.;
+#alias {.rej_go} {
+	#var rej_go_stop 1;
+	#var rej_go_ok {@rej_sure{}};
+	#map get roomvnum rej_here;
+	#if {"%2" == "anyway"} {
+		#var rej_go_stop 0;
+		#return;
+	};
+	#if {$rej_go_ok && "$rej_here" == "$rej_exit_room"} {
+		#if {"%1" == "maze_exit"} {
+			#echo {<dfa>Rejected Game:<088> you are at the way out already. Type <cfc>exit<088>.};
+			#return;
+		};
+		#var rej_go_stop 0;
+		#return;
+	};
+	#if {"%1" == "maze_exit" && $rej_go_ok} {
+		.map_path_len {$rej_exit_room};
+		#echo {<dfa>Rejected Game:<088> the way out is $map_path_len rooms from here. Walking there one room at a time and fighting what blocks the way.};
+		#echo {  Type <cfc>walkstop<088> to stop.};
+		#var rej_exit_walk 1;
+		#var rej_off_tries 0;
+		#var rej_go_stop 0;
+		#return;
+	};
+	#if {"%1" == "maze_exit"} {
+		#echo {<faa>go maze_exit did not start: the map is not in the room you are in.<088>};
+	} {
+		#echo {<faa>go %1 does not work inside the Rejected Game maze.<088>};
+		#echo {  Mobs block the halls and you can't run past them, and there is no way back out through the entrance.};
+	};
+	.rej_help $rej_go_ok;
+};
+
+#NOP -- .rej_help <1 when the map is right>: how to fix the map, then how to get out;
+#alias {.rej_help} {
+	#if {"%1" == "1"} {
+		#echo {  <ccc>Map:<088> it looks right. If it ever is not, type <cfc>rotate<088>, or <cfc>findhere<088> to search the whole maze.};
+	} {
+		#echo {  <ccc>Map:<088> it is <faa>not right<088>. Type <cfc>rotate<088> to turn it to match your room. If that is not enough, type <cfc>findhere<088> and walk a few rooms.};
+	};
+	#echo {  <ccc>Way out:<088> <cfc>go maze_exit<088> walks you there one room at a time and fights whatever blocks the way. The mobs are big, so be ready.};
+	#echo {  <ccc>Other ways out:<088> anything that ports you out, or dying to a mob.};
+};
+
+#NOP -- .rej_off_map: a step walk in the maze came to a room with other exits than the map. It looks once, then stops.;
+#alias {.rej_off_map} {
+	#if {!@rej_inside{}} {
+		.swalk_abort {you are not in the Rejected Game maze any more};
+		#return;
+	};
+	#NOP -- A spin that was missed is the likely reason, so the map is turned clockwise until this room fits;
+	#math rej_off_tries {$rej_off_tries + 1};
+	#map get roomarea rej_area;
+	#if {"$rej_area" == "$rej_area_name" && $rej_off_tries <= 5} {
+		#map get roomvnum rej_here;
+		.rej_live_exits;
+		#replace rej_line_exits {,} {;};
+		.rej_sig 0 {$rej_line_exits};
+		#var rej_livesig {$rej_sig};
+		.rej_fit $rej_here;
+		#if {&rej_fit[] > 0} {
+			.rej_turn *rej_fit[+1];
+			#var rej_hyp {};
+			#var rej_hyp[$rej_here][$rej_orient] 0;
+			#return;
+		};
+	};
+	.rej_find;
+	#if {$rej_lost} {
+		.swalk_abort {the map lost track of the room. Walk a few rooms by hand until it says it found you, then type go maze_exit again};
+	};
+};
+
 #NOP -- rrotate: turn the map one quarter by hand.  rotate: check it against the room you're in.;
 #NOP -- rotate with anything after it, or outside the maze, goes to the game as typed;
 #alias {rrotate} {.rej_turn 1};
@@ -315,7 +524,17 @@
 	};
 	#map get roomarea rej_area;
 	#if {"$rej_area" != "$rej_area_name"} {
+		#NOP -- You are in the maze but the map is somewhere else, so look for the room;
+		#if {@rej_inside{}} {
+			.rej_find;
+			#return;
+		};
 		#send {rotate};
+		#return;
+	};
+	#NOP -- A search that is still narrowing the rooms down goes on, it knows more than this one room;
+	#if {$rej_lost && @rej_inside{}} {
+		#echo {<dfa>Rejected Game:<088> still looking for your room, $rej_hn spots fit. Walk on by hand a few rooms.};
 		#return;
 	};
 	.rej_orient;

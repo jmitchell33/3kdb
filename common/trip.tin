@@ -1,0 +1,707 @@
+#class {trip} {kill};
+#class {trip} {open};
+
+#NOP -- WHAT IS A TRIP?;
+#NOP --   A trip goes somewhere, does something there and comes back, like dcoffin and scoffin going to the morgue.;
+#NOP --   With a bot running it pauses the bot, waits out the fight, goes, comes back to the same room and starts the bot again.;
+#NOP --   It works from anywhere, because it never sends the next thing before you are really there.;
+#NOP --   Rides and step walks on the way are waited for, however many there are.;
+#NOP --   It pauses the Section Z game first and unpauses it at the end, and goes back into the Chaos Sewers through the bowl.;
+#NOP --   Players type tripstop to call one off.;
+#NOP --;
+#NOP -- .trip <words> <speedrun> <commands> <wait> <then>;
+#NOP --   words is the name used in the messages, like the morgue. speedrun is a name from common/map/speedruns.tin, or a room number.;
+#NOP --   commands are sent once you stand there.;
+#NOP --   wait is how many seconds to stay after them, 3 when left out. Two words can be there instead.;
+#NOP --     hold means the commands need answers first. Whatever reads those runs .trip_back when it is time to go.;
+#NOP --     stay means it was only one way, so the trip is over once the commands are sent. A bot stays paused.;
+#NOP --   then runs back in the first room, in place of starting the bot again. It is left out most of the time.;
+#NOP -- For example .trip {the morgue} {morgue} {donate coffin};
+#NOP -- Only one trip runs at a time. trip[state] is idle when none does.;
+#if {!&{trip[state]}} {
+    #var trip {{state}{idle}};
+};
+#var trip_arcade 24785;
+#var trip_title 24786;
+#NOP -- trip_nopath: the area a trip could not walk out of. The strategies wait there without asking again after every kill.;
+#if {!&{trip_nopath}} {
+    #var trip_nopath {};
+};
+
+#alias {.trip_echo} {
+    #echo {<ceb>Trip:<088> %1};
+};
+
+#alias {.trip} {
+    #if {"$trip[state]" != "idle"} {
+        .trip_echo {already on a trip to $trip[words]. Type tripstop to call it off.};
+        #return;
+    };
+    #var trip {{state}{idle}{words}{%1}{dest}{%2}{work}{%3}{wait}{%4}{then}{%5}{bot}{0}{told}{}{calm}{0}{finds}{0}{ticks}{0}};
+    #if {"$trip[wait]" == ""} {
+        #var trip[wait] 3;
+    };
+    #var trip[there] {};
+    #loop 1 &speedruns_name[] trip_i {
+        #if {"$speedruns_name[$trip_i]" == "$trip[dest]"} {
+            #var trip[there] {$speedruns_vnum[$trip_i]};
+        };
+    };
+    #NOP -- A room number works in place of a speedrun name.;
+    #if {"$trip[dest]" == "{[0-9]+}"} {
+        #var trip[there] {$trip[dest]};
+    };
+    #if {"$trip[there]" == ""} {
+        .trip_echo {<faa>there is no speedrun called $trip[dest].<088>};
+        #return;
+    };
+    #NOP -- Out of the Rejected Game maze there is no quick way, and none back to where you were.;
+    #if {&{rej_area_name} && @rej_inside{}} {
+        #if {"$trip_nopath" != "$rej_area_name"} {
+            .trip_echo {<faa>no trips out of the Rejected Game maze, so it stays here. go maze_exit is the way out.<088>};
+        };
+        #var trip_nopath {$rej_area_name};
+        #return;
+    };
+    #if {"$bot[active]" == "1"} {
+        #var trip[bot] 1;
+    };
+    #var trip[state] start;
+    .trip_tick;
+};
+
+#NOP -- .trip_hold_check: puts in trip[hold] why a trip can't start in this room yet, or nothing when it can.;
+#alias {.trip_hold_check} {
+    #var trip[hold] {};
+    #if {"$incombat" == "1"} {
+        #var trip[hold] {the fight is over};
+    };
+    #elseif {@trip_busy{}} {
+        #var trip[hold] {the walk or ride you are on is over};
+    };
+    #elseif {"$bot[active]" == "1" && &{bot_notrip_rooms} && "$bot_notrip_rooms" == "all"} {
+        #var trip[hold] {the bot is done, it can't be left halfway};
+    };
+    #elseif {@trip_bot_starting{}} {
+        #var trip[hold] {the bot has started};
+    };
+    #elseif {&{szin[state]} && "$szin[state]" != "idle"} {
+        #var trip[hold] {the way into Section Z is done};
+    };
+    #elseif {@bot_notrip{}} {
+        #var trip[hold] {you are out of this room, there is no way to walk out of it};
+    };
+    #elseif {("$bot[alias]" == "serinth" || "$bot[alias]" == "serinth2") && "$s2_notrip" == "1"} {
+        #var trip[hold] {you are out of this part of Serinth, there is no way to walk out of it};
+    };
+};
+
+#NOP -- @trip_bot_starting{}: 1 while a bot start is only waiting for its delay. A ride taken then would hold that start and run it in the wrong place.;
+#function {trip_bot_starting} {
+    #var trip_starting 0;
+    #line quiet {#info tickers save};
+    #foreach {*info[TICKERS][]} {trip_i} {
+        #if {"$info[TICKERS][$trip_i][arg1]" == "bot_start"} {
+            #var trip_starting 1;
+        };
+    };
+    #var result $trip_starting;
+};
+
+#NOP -- @trip_busy{}: 1 while something else is moving you along, like a step walk, a ride, findhere or the walk into the sewers.;
+#function {trip_busy} {
+    #var result 0;
+    #if {&{swalk[state]} && "$swalk[state]" != "idle"} {
+        #var result 1;
+    };
+    #if {&{ride[state]} && "$ride[state]" != ""} {
+        #var result 1;
+    };
+    #if {"$finding_here" == "on" || "$findauto" == "on"} {
+        #var result 1;
+    };
+    #if {&{movie_door[state]} && "$movie_door[state]" == "buying"} {
+        #var result 1;
+    };
+    #if {&{sewin[state]} && "$sewin[state]" != "idle"} {
+        #var result 1;
+    };
+    #if {&{szin[state]} && "$szin[state]" != "idle"} {
+        #NOP -- The walk to the title screen asks this too, to know if something carries it, so that one doesn't count.;
+        #if {"$szin[state]" != "to_title"} {
+            #var result 1;
+        };
+    };
+};
+
+#NOP -- @trip_map_ok{}: 1 when the map is in the room the game shows. .go_place_check (modules/map/maphelper.tin) does the comparing.;
+#NOP -- It skips the check for some seconds after a walk was sent, so that time is put aside here.;
+#function {trip_map_ok} {
+    #var trip_run_time 0;
+    #if {&{map_run_time}} {
+        #var trip_run_time {$map_run_time};
+    };
+    #var map_run_time 0;
+    .go_place_check;
+    #var map_run_time {$trip_run_time};
+    #if {$go_lost} {
+        #var result 0;
+    } {
+        #var result 1;
+    };
+};
+
+#NOP -- .trip_path <from> <to>: the steps of the map path between two rooms in trip[len], 0 for none.;
+#NOP -- A walk may end in an avoid room (.run_to lets it), so that flag is off while it looks.;
+#alias {.trip_path} {
+    #var trip[len] 0;
+    #if {"%1" == "%2"} {
+        #var trip[len] 1;
+        #return;
+    };
+    #var trip_avoid 0;
+    #map at {%2} {#map roomflag avoid get trip_avoid};
+    #if {"$trip_avoid" == "1"} {
+        #map at {%2} {#map roomflag avoid off};
+    };
+    #map at {%1} {.map_path_len {%2}};
+    #var trip[len] {$map_path_len};
+    #if {"$trip_avoid" == "1"} {
+        #map at {%2} {#map roomflag avoid on};
+    };
+};
+
+#NOP -- .trip_next <seconds>: look again after that time.;
+#alias {.trip_next} {
+    #delay {trip_tick} {.trip_tick} {%1};
+};
+
+#NOP -- .trip_to <state>: go on to the next part of the trip with its counters at 0.;
+#alias {.trip_to} {
+    #var trip[state] {%1};
+    #var trip[ticks] 0;
+    #var trip[tries] 0;
+    #var trip[sync] 0;
+    #var trip[stepping] 0;
+};
+
+#alias {.trip_tick} {
+    #if {"$trip[state]" == "idle"} {
+        #return;
+    };
+    #NOP -- A corpse action or a rest can start the bot again while the trip is on, so it is paused again.;
+    #if {$trip[bot] && "$trip[state]" != "start"} {
+        #if {"$bot[active]" != "1"} {
+            .trip_echo {the bot was stopped, the trip goes on without it.};
+            #var trip[bot] 0;
+        };
+        #elseif {"$bot[paused]" != "1"} {
+            .pause;
+        };
+    };
+    #switch {"$trip[state]"} {
+        #case {"start"} {
+            .trip_start;
+        };
+        #case {"calm"} {
+            .trip_calm;
+        };
+        #case {"find"} {
+            .trip_find;
+        };
+        #case {"sz_out"} {
+            .trip_sz_out;
+        };
+        #case {"walk"} {
+            .trip_walk;
+        };
+        #case {"sz_title"} {
+            .trip_walk;
+        };
+        #case {"back"} {
+            .trip_walk;
+        };
+        #case {"sz_in"} {
+            .trip_sz_in;
+        };
+        #case {"sewers"} {
+            #if {"$sewin[state]" == "idle"} {
+                .trip_abort {could not get back into the sewers};
+            } {
+                .trip_next 1;
+            };
+        };
+        #case {"work"} {
+            #math trip[ticks] {$trip[ticks] + 1};
+            #if {$trip[ticks] > 600} {
+                .trip_echo {<faa>nothing came of it in 10 minutes, going back.<088>};
+                .trip_back;
+            } {
+                .trip_next 1;
+            };
+        };
+    };
+};
+
+#NOP -- Waiting for a moment to leave. A running bot goes on until then, unless it is only a fight.;
+#alias {.trip_start} {
+    #NOP -- The bot ended while the trip waited. The next full coffin or the next bot asks again.;
+    #if {$trip[bot] && "$bot[active]" != "1"} {
+        .trip_echo {the bot ended first, so no trip to $trip[words] now.};
+        #var trip[state] idle;
+        #return;
+    };
+    #NOP -- A bot that came on while the trip waited is paused for it like any other.;
+    #if {"$bot[active]" == "1"} {
+        #var trip[bot] 1;
+    };
+    .trip_hold_check;
+    #if {"$trip[hold]" == "%*halfway"} {
+        .trip_echo {<faa>no trip to $trip[words] during this bot, it can't be left halfway.<088>};
+        #var trip[state] idle;
+        #return;
+    };
+    #if {"$trip[hold]" != "" && "$trip[hold]" != "the fight is over"} {
+        #if {"$trip[told]" != "$trip[hold]"} {
+            #var trip[told] {$trip[hold]};
+            .trip_echo {going to $trip[words] once $trip[hold].};
+        };
+        .trip_next 1;
+        #return;
+    };
+    #if {$trip[bot]} {
+        #if {"$bot[paused]" != "1"} {
+            .pause;
+        };
+        #var trip[bot_step] {$bot[step]};
+    };
+    #if {"$trip[hold]" != ""} {
+        .trip_echo {going to $trip[words] once $trip[hold].};
+    };
+    .trip_to calm;
+    .trip_next 0.5;
+};
+
+#NOP -- Two quiet seconds in a row, so the corpse actions after the kill can finish. Then a look at the room and the map.;
+#alias {.trip_calm} {
+    .trip_hold_check;
+    #if {"$trip[hold]" == ""} {
+        #math trip[calm] {$trip[calm] + 1};
+    } {
+        #var trip[calm] 0;
+    };
+    #if {$trip[calm] < 4} {
+        .trip_next 0.5;
+        #return;
+    };
+    .trip_look;
+    #if {$trip[sync] < 2} {
+        .trip_next 0.3;
+        #return;
+    };
+    #if {!@trip_map_ok{}} {
+        .trip_to find;
+        #math trip[finds] {$trip[finds] + 1};
+        #if {$trip[finds] > 2} {
+            .trip_abort {the map is not in the room you are in. Type findhere, then try again};
+            #return;
+        };
+        .trip_echo {the map is not in this room, looking for it with findhere.};
+        #var trip[after_find] {calm};
+        findhere;
+        .trip_next 1;
+        #return;
+    };
+    #if {$trip[bot]} {
+        #var trip[bot_step] {$bot[step]};
+    };
+    .trip_leave;
+};
+
+#NOP -- .trip_look: asks the game for the room and waits for it. Everything sent before it is done by the time the answer is here.;
+#NOP -- trip[sync] is 1 while it waits and 2 once the room is in.;
+#alias {.trip_look} {
+    #if {$trip[sync] == 0} {
+        #var trip[sync] 1;
+        #var trip[look_ticks] 0;
+        #var room[updated] 0;
+        glance;
+        #return;
+    };
+    #if {$trip[sync] == 1} {
+        #if {"$room[updated]" == "1"} {
+            #var trip[sync] 2;
+            #return;
+        };
+        #math trip[look_ticks] {$trip[look_ticks] + 1};
+        #if {$trip[look_ticks] > 40} {
+            #var trip[sync] 0;
+        };
+    };
+};
+
+#NOP -- Waiting for findhere. One that ended with more than one room stays on until somebody narrows it down, so it is ended here.;
+#alias {.trip_find} {
+    #if {"$finding_here" == "on"} {
+        #math trip[ticks] {$trip[ticks] + 1};
+        #if {$trip[ticks] < 30} {
+            .trip_next 1;
+            #return;
+        };
+        #undelay {findhere_auto};
+        #var findauto off;
+        #var finding_here off;
+        .findhere_brief_restore;
+    };
+    #if {"$trip[after_find]" == "calm"} {
+        #var trip[calm] 0;
+        .trip_to calm;
+        .trip_next 0.5;
+        #return;
+    };
+    #var trip[tries_kept] {$trip[tries]};
+    .trip_send;
+    #var trip[tries] {$trip[tries_kept]};
+    .trip_next 1;
+};
+
+#NOP -- The room and the map are fine, so this is the room to come back to. Without a map path there and back nothing starts.;
+#alias {.trip_leave} {
+    #map get roomvnum trip[back];
+    #map get roomarea trip[area];
+    #var trip[kind] walk;
+    #if {@sz_in_game{}} {
+        #var trip[kind] sz;
+    };
+    #elseif {"$trip[area]" == "Chaotic Sewers"} {
+        #var trip[kind] sewers;
+    };
+    #NOP -- From inside the Section Z game the walk starts at the title screen. Back into the sewers it ends at the bowl.;
+    #var trip_from {$trip[back]};
+    #var trip_to_room {$trip[back]};
+    #if {"$trip[kind]" == "sz"} {
+        #var trip_from {$szin[title]};
+        #var trip_to_room {$szin[title]};
+    };
+    #elseif {"$trip[kind]" == "sewers"} {
+        #var trip_to_room 18193;
+    };
+    .trip_path {$trip_from} {$trip[there]};
+    #if {$trip[len] > 0 && "$trip[wait]" != "stay"} {
+        .trip_path {$trip[there]} {$trip_to_room};
+    };
+    #if {$trip[len] == 0} {
+        #if {"$trip_nopath" != "$trip[area]"} {
+            .trip_echo {<faa>the map has no way from $trip[area] to $trip[words] and back, so it stays here.<088>};
+        };
+        #var trip_nopath {$trip[area]};
+        #var trip[then] {};
+        .trip_home;
+        #return;
+    };
+    #var trip_nopath {};
+    .trip_portals;
+    .trip_echo {going to $trip[words].};
+    #if {"$trip[kind]" == "sz"} {
+        .trip_to sz_out;
+        .trip_tick;
+        #return;
+    };
+    #var trip[target] {$trip[there]};
+    .trip_to walk;
+    .trip_send;
+    .trip_next 1;
+};
+
+#NOP -- pause game doesn't work in a fight, so it is sent again every 2 seconds until the arcade shows.;
+#alias {.trip_sz_out} {
+    #regex {$room_short} {The Arcade} {
+        #map goto {$trip_arcade};
+        #var trip[target] {$trip[there]};
+        .trip_to walk;
+        .trip_send;
+        .trip_next 1;
+        #return;
+    };
+    #if {"$trip[state]" != "sz_out"} {
+        #return;
+    };
+    #if {"$incombat" != "1"} {
+        #math trip[ticks] {$trip[ticks] + 1};
+        #if {$trip[ticks] > 10} {
+            .trip_abort {the Section Z game would not pause};
+            #return;
+        };
+        #line quiet {#map at {$trip_title} {#map link {unpause game} {$trip[back]}}};
+        pause game;
+    };
+    .trip_next 2;
+};
+
+#NOP -- .trip_send: starts the walk to trip[target]. go keeps the room it leaves in go_back, so what was there is put back.;
+#alias {.trip_send} {
+    #var trip[ticks] 0;
+    #var trip[sync] 0;
+    #var trip[keep_back] {$go_back};
+    #if {"$trip[state]" == "find"} {
+        #var trip[state] {$trip[after_find]};
+    };
+    #switch {"$trip[state]"} {
+        #case {"walk"} {
+            #if {"$trip[dest]" == "$trip[there]"} {
+                #var go_back {$trip[there]};
+                go_back;
+            } {
+                go $trip[dest] anyway;
+            };
+        };
+        #case {"sz_title"} {
+            go sz anyway;
+        };
+        #case {"back"} {
+            #var go_back {$trip[target]};
+            go_back;
+        };
+    };
+    #var go_back {$trip[keep_back]};
+};
+
+#NOP -- On the way. The map is at the end as soon as a walk is sent, so being there also takes a fresh look at the room.;
+#NOP -- A walk that stands still for 20 seconds with nothing moving it was blocked, so it is started again from here.;
+#alias {.trip_walk} {
+    #if {@trip_busy{} || "$incombat" == "1"} {
+        #var trip[ticks] 0;
+        #var trip[sync] 0;
+        .trip_next 0.5;
+        #return;
+    };
+    #map get roomvnum trip[vnum];
+    #math trip[ticks] {$trip[ticks] + 1};
+    #if {"$trip[vnum]" != "$trip[target]" && $trip[ticks] < 40} {
+        .trip_next 0.5;
+        #return;
+    };
+    .trip_look;
+    #if {$trip[sync] < 2} {
+        .trip_next 0.3;
+        #return;
+    };
+    #var trip[sync] 0;
+    #var trip[ok] {@trip_map_ok{}};
+    #map get roomvnum trip[vnum];
+    #if {$trip[ok] && "$trip[vnum]" == "$trip[target]"} {
+        .trip_there;
+        #return;
+    };
+    #NOP -- The room can come in a moment late, so the first miss only looks once more.;
+    #if {$trip[ticks] < 6} {
+        .trip_next 1;
+        #return;
+    };
+    #math trip[tries] {$trip[tries] + 1};
+    #if {$trip[tries] > 6} {
+        .trip_abort {something keeps the walk from getting there};
+        #return;
+    };
+    #if {$trip[ok]} {
+        .trip_echo {the walk stopped on the way, starting it again from here.};
+        .trip_send;
+        .trip_next 1;
+        #return;
+    };
+    .trip_echo {the walk went wrong, looking for the room with findhere.};
+    #var trip[after_find] {$trip[state]};
+    #var trip[state] find;
+    #var trip[ticks] 0;
+    findhere;
+    .trip_next 1;
+};
+
+#NOP -- The walk got there. What comes next depends on which walk it was.;
+#alias {.trip_there} {
+    #switch {"$trip[state]"} {
+        #case {"walk"} {
+            .trip_to work;
+            #if {"$trip[wait]" == "stay"} {
+                #var trip[state] idle;
+                .trip_portals_back;
+                $trip[work];
+                #return;
+            };
+            #if {"$trip[wait]" == "hold"} {
+                $trip[work];
+                .trip_next 1;
+                #return;
+            };
+            $trip[work];
+            #delay {trip_tick} {.trip_back} {$trip[wait]};
+        };
+        #case {"sz_title"} {
+            .trip_to sz_in;
+            #var room[updated] 0;
+            unpause game;
+            .trip_next 1;
+        };
+        #case {"back"} {
+            .trip_home;
+        };
+    };
+};
+
+#NOP -- .trip_back: done at the place, so go back to the room the trip started in.;
+#alias {.trip_back} {
+    #if {"$trip[state]" != "work"} {
+        #return;
+    };
+    #undelay {trip_tick};
+    #NOP -- A fight at the place, or a walk somebody started, is let finish first.;
+    #if {"$incombat" == "1" || @trip_busy{}} {
+        #delay {trip_tick} {.trip_back} {1};
+        #return;
+    };
+    .trip_echo {done at $trip[words], going back.};
+    #if {"$trip[kind]" == "sewers"} {
+        .trip_to sewers;
+        .sewers_in {$trip[back]} {.trip_home};
+        .trip_next 1;
+        #return;
+    };
+    #if {"$trip[kind]" == "sz"} {
+        #var trip[target] {$trip_title};
+        .trip_to sz_title;
+    } {
+        #var trip[target] {$trip[back]};
+        .trip_to back;
+    };
+    .trip_send;
+    .trip_next 1;
+};
+
+#NOP -- unpause game puts you back in the room you paused in. The map does not follow, so the room is checked before the map goes there.;
+#alias {.trip_sz_in} {
+    #math trip[ticks] {$trip[ticks] + 1};
+    #if {"$room[updated]" == "1" && @sz_in_game{}} {
+        #if {"@bot_room_key{$room_short}" == "@bot_room_key{@bot_vnum_name{$trip[back]}}"} {
+            #map goto {$trip[back]};
+            .trip_home;
+        } {
+            .trip_abort {the game was unpaused in another room than the one you left};
+        };
+        #return;
+    };
+    #if {$trip[ticks] > 15} {
+        .trip_abort {unpause game did not take you back into the Section Z game};
+        #return;
+    };
+    .trip_next 1;
+};
+
+#NOP -- Back where it started, so the bot goes on. A trip with its own ending runs that in place of it.;
+#alias {.trip_home} {
+    #undelay {trip_tick};
+    #var trip[state] idle;
+    .trip_portals_back;
+    #if {$trip[bot] && "$bot[active]" == "1"} {
+        #NOP -- A step that failed on the way took one off the bot's step, so it goes back to what it was.;
+        #if {&{trip[bot_step]} && "$trip[bot_step]" != ""} {
+            #var bot[step] {$trip[bot_step]};
+        };
+        #if {"$trip[then]" == ""} {
+            .trip_echo {back where the bot paused, it goes on.};
+            ..;
+        };
+    };
+    #if {"$trip[then]" != ""} {
+        $trip[then];
+    };
+};
+
+#NOP -- .trip_abort <reason>: ends the trip where you are. A bot stays paused, since it is not in its room.;
+#alias {.trip_abort} {
+    #undelay {trip_tick};
+    #var trip[state] idle;
+    .trip_portals_back;
+    #if {$trip[bot] && "$bot[active]" == "1"} {
+        #if {&{trip[back]} && "$trip[back]" != ""} {
+            #var go_back {$trip[back]};
+            .trip_echo {<faa>%1. The trip stops here and the bot stays paused. Type go_back to walk back, then .. to go on.<088>};
+        } {
+            .trip_echo {<faa>%1. The trip stops here and the bot stays paused. Type .. to go on.<088>};
+        };
+    } {
+        .trip_echo {<faa>%1. The trip stops here.<088>};
+    };
+};
+
+#NOP -- .trip_cancel <reason>: ends a trip that is under way, for a death or a winch, and does nothing when there is none.;
+#alias {.trip_cancel} {
+    #if {"$trip[state]" != "idle"} {
+        .trip_abort {%1};
+    };
+};
+
+#NOP -- tripstop: call off the trip you are on. A step walk or ride on the way is stopped too.;
+#alias {tripstop} {
+    #if {"$trip[state]" == "idle"} {
+        .trip_echo {you are not on a trip.};
+        #return;
+    };
+    #var trip[was] {$trip[state]};
+    .trip_abort {called off};
+    #if {"$trip[was]" == "sewers"} {
+        sewers-in stop;
+    };
+    #if {&{swalk[state]} && "$swalk[state]" != "idle"} {
+        walkstop;
+    };
+    #if {@ride_waiting{}} {
+        ridestop;
+    };
+};
+
+#NOP -- The zodiac bots act on a portal or rift opening (common/areas/celestial_zodiacs.tin). Away from the bot that would send;
+#NOP -- its commands in the wrong place, so both are put aside for the trip and come back at the end of it.;
+#alias {.trip_portals} {
+    #if {&{bot[zodiac_portal]}} {
+        #var trip[z_portal] {$bot[zodiac_portal]};
+        #unvar bot[zodiac_portal];
+    };
+    #if {&{bot[zodiac_rift]}} {
+        #var trip[z_rift] {$bot[zodiac_rift]};
+        #unvar bot[zodiac_rift];
+    };
+};
+
+#alias {.trip_portals_back} {
+    #if {&{trip[z_portal]}} {
+        #if {"$bot[active]" == "1"} {
+            #var bot[zodiac_portal] {$trip[z_portal]};
+        };
+        #unvar trip[z_portal];
+    };
+    #if {&{trip[z_rift]}} {
+        #if {"$bot[active]" == "1"} {
+            #var bot[zodiac_rift] {$trip[z_rift]};
+        };
+        #unvar trip[z_rift];
+    };
+};
+
+#NOP -- .trip_full <command>: the strategies for a full coffin run this. The trip waits out the fight by itself.;
+#NOP -- Nothing happens while one is on, or in an area it already found no way out of.;
+#alias {.trip_full} {
+    #if {"$trip[state]" != "idle"} {
+        #return;
+    };
+    #var trip_here {};
+    #map get roomarea trip_here;
+    #if {"$trip_nopath" != "" && "$trip_here" == "$trip_nopath"} {
+        #return;
+    };
+    #if {"$bot[active]" == "1" && &{bot_notrip_rooms} && "$bot_notrip_rooms" == "all"} {
+        #return;
+    };
+    %1;
+};
+
+#class {trip} {close};

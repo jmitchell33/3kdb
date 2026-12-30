@@ -84,6 +84,7 @@ Items from [Askar's Manor](../areas/askarsmanor.md) in Fantasy. In the game: `id
 
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** sword
+- **Drops as:** A steel longsword (other items can share this look)
 - **WC in game:** 6 (edged)
 - **Weight:** light
 - **Examine:** A long and slender blade made from steel. Well balanced and well crafted. This weapon is in perfect condition. This weapon's classifications: 6 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.

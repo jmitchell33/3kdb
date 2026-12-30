@@ -16,12 +16,14 @@ Items from [Unknown (Ice Cave, Lonely Keep, Obsidian Tower)](../areas/unknownice
 ### chicken platemail
 
 - **Resists:** edged 26, blunt 26, energy 26, poison 26
+- **Bind:** BOP, binds when you pick it up
 - **Mob:** Undead Chicken
 - **Mob class:** 225k
 
 ### cow platemail
 
 - **Resists:** edged 45, blunt 45, fire 45, acid 45
+- **Bind:** BOP, binds when you pick it up
 - **Mob:** Undead Cow
 - **Mob class:** 380k
 - **Spawns:** two resets

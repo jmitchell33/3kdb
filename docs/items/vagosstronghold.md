@@ -32,6 +32,11 @@ Items from [Vago's Stronghold](../areas/vagosstronghold.md) in Fantasy. In the g
 - **Weight:** very light
 - **Examine:** This is a small scrap of very old, discolored paper, perhaps pulled from a book. Unfolding it carefully you can read the following: This old fool wished to be immortal. Wish Granted. -The Dragoness Caligo It looks very light.
 
+### A tattered journal (open)
+
+- **Weight:** light
+- **Examine:** A tattered journal This old and tattered book appears to be the journal of one 'Kyle Lushan'. It is almost ready to fall apart, most of the pages are faded or smeared with ink. There are a few entries you can still make out. The book has 5 page(s) (1, 2, 3, 4, 5). The current page is 5. Use "help book" to see usage. It looks light.
+
 ### Yearning Star (dusty)
 
 - **Damage:** radiation 40

@@ -16,6 +16,7 @@ Items from [Winnie the Pooh](../areas/winniethepooh.md) in Chaos. In the game: `
 
 ### Eeyore's Tail
 
+- **Bind:** BOE, binds when you wear or wield it
 - **Mob class:** 65k
 - **Spawns:** unique
 - **About:** Heals the wearer 5 to 25 spell points per hit, shown by an emote of it hitting you in the bottom. Highly sought regen item. Eeyore is a very tough fight for his size.
@@ -30,6 +31,7 @@ Items from [Winnie the Pooh](../areas/winniethepooh.md) in Chaos. In the game: `
 
 ### Pooh's Red Shirt
 
+- **Bind:** BOE, binds when you wear or wield it
 - **Weight:** not too heavy
 - **Examine:** Pooh's Red Shirt Winnie the Pooh's red shirt. You could probably squeeze yourself into it. Sometimes, when Pooh wore this shirt, he'd get a rumblin' in his tummy for some honey. This item will bind to you when equipped. The shirt is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: -2 edged, -2 blunt, -2 fire, -2 ice, -2 acid, -2 electric, -3 mind, -2 energy, -2 poison, -2 radiation It doesn't look too heavy.
 
@@ -43,6 +45,7 @@ Items from [Winnie the Pooh](../areas/winniethepooh.md) in Chaos. In the game: `
 
 ### Rabbit's Hoe
 
+- **Bind:** BOE, binds when you wear or wield it
 - **WC in game:** 16 (blunt)
 - **Level:** 10
 - **Weight:** light

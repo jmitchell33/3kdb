@@ -24,6 +24,16 @@ Items from [Desert Nomad Village](../areas/desertnomadvillage.md) in Fantasy. In
 - **Weight:** not too heavy
 - **Examine:** This crescent shaped sword is superbly balanced and extremely sharp. This weapon is in perfect condition. This weapon's classifications: 24 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
 
+### Electrum ring
+
+- **Weight:** very light
+- **Examine:** A small, decorated, electrum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
+
+### Garnet ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, garnet ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Mirror of Sending (charged)
 
 - **Mob:** Artin

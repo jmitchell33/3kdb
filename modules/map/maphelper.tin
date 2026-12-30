@@ -121,6 +121,10 @@
     #if {";$go_names_change;" == "%*;$go_map_area;%*"} {
         #return;
     };
+    #NOP -- The Rejected Game maze turns, so its room names never match. .rej_go has checked the room already.;
+    #if {&{rej_area_name} && "$go_map_area" == "$rej_area_name" && @rej_inside{}} {
+        #return;
+    };
     #var go_name_game {@findhere_base{$go_game_room}};
     #var go_name_map {@findhere_base{$go_map_room}};
     #NOP -- A long exit list comes cut off with no closing bracket.;
@@ -129,6 +133,15 @@
     };
     #replace go_name_game {{[^A-Za-z0-9]+}} {};
     #replace go_name_map {{[^A-Za-z0-9]+}} {};
+    #NOP -- In an area that deals out new names all the time (findhere_name_random, modules/map/findhere.tin) only the exits count.;
+    #if {";$findhere_name_random;" == "%*;$go_map_area;%*"} {
+        #var go_name_map {$go_name_game};
+        #NOP -- The map is still looking for you after the shadows threw you (common/areas/seal.tin).;
+        #if {&{shadow_lost}} {
+            #var go_lost 1;
+            #return;
+        };
+    };
     #if {"$go_name_game" == "" || "$go_name_map" == ""} {
         #return;
     };
@@ -167,7 +180,8 @@
     #echo {<faa>go %s did not start: the map is not in the room you are in.<088>} {%1};
     #echo {  <ccc>You are in:<088>  %s} {$go_game_room};
     #echo {  <ccc>The map has:<088> %s} {$go_map_room};
-    #echo {  <ccc>Type <cfc>findhere<ccc> to put the map right, or <cfc>findhere-auto<ccc> if more than one room fits. Then <cfc>go %s<ccc> again.<088>} {%1};
+    #echo {  <ccc>Type <cfc>findhere<ccc> to put the map right, or <cfc>findhere-auto<ccc> if more than one room fits.<088>};
+    #echo {  <ccc>If you are at a speedrun's spot, <cfc>mapgo <name><ccc> puts the map there. Then <cfc>go %s<ccc> again.<088>} {%1};
     #echo {  <ccc>If the map is right after all, <cfc>go %s anyway<ccc> skips this check.<088>} {%1};
 } {2};
 
@@ -185,6 +199,19 @@
         #echo {<cfb>   BLOODARC IS ACTIVE!    <088>};
         #var bloodarc_active 0;
     } {
+        #NOP -- Inside the Rejected Game maze only go maze_exit walks, and that one works nowhere else (common/map/rej_rotate.tin).;
+        #if {&{rej_area_name}} {
+            #if {@rej_inside{}} {
+                .rej_go {%1} {%2};
+                #if {$rej_go_stop} {
+                    #return;
+                };
+            };
+            #elseif {"%1" == "maze_exit"} {
+                #echo {go maze_exit only works inside the Rejected Game maze. It is the way out of there.};
+                #return;
+            };
+        };
         #if {$bot[active] && !$bot[paused]} {#echo {Bot Paused!};.pause};
         #NOP -- a heartbeat resting the bot mustn't start it again while you're off somewhere;
         #if {"$bot[active]" == "1"} {#var bot[autopause] 0};
@@ -353,9 +380,31 @@
     #list map_pass_lifted clear;
 };
 
+#NOP -- The way from Pinnacle (44) into the Jedi Guild has an avoid exit, so no walk or bot takes the guild's shuttle as a shortcut.;
+#NOP -- .jedi_open <vnum> opens it while a walk to a room of the guild is worked out, like go jedi_shop. .jedi_close shuts it again.;
+#NOP -- The way out has no block, so a Jedi in the guild can still take the shuttle to anywhere.;
+#var jedi_way 0;
+#alias {.jedi_open} {
+    #var jedi_way 0;
+    #var jedi_area {};
+    #map get roomarea jedi_area {%1};
+    #if {"$jedi_area" == "Jedi"} {
+        #var jedi_way 1;
+        #line quiet {#map at {44} {#map exit {n} {flags} {0}}};
+    };
+};
+
+#alias {.jedi_close} {
+    #if {$jedi_way} {
+        #line quiet {#map at {44} {#map exit {n} {flags} {2}}};
+        #var jedi_way 0;
+    };
+};
+
 #NOP -- .map_path_len <vnum>: sets map_path_len to the steps of the map path there, 0 for none. Like .map_run it;
 #NOP -- tries once more with the map_pass_avoid rooms let through. The bot start uses it to check for a way;
 #alias {.map_path_len} {
+    .jedi_open {%1};
     #line quiet {#path destroy};
     #line quiet {#map find {%1}};
     #path get length map_path_len;
@@ -367,6 +416,7 @@
         #line quiet {#path destroy};
         .map_pass_back;
     };
+    .jedi_close;
 };
 
 #NOP -- .map_run <vnum>: a map run, and when the map finds no path, one more try with the map_pass_avoid rooms;
@@ -382,6 +432,9 @@
         #return;
     };
     #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        #return;
+    };
+    #if {&{swalk[state]} && ("$swalk[state]" == "walk" || "$swalk[state]" == "fight")} {
         #return;
     };
     #format walk_now {%T};
@@ -439,6 +492,7 @@
     #var map_run_dest {%1};
     #format map_run_time {%T};
     #var map_run_lift 0;
+    .jedi_open {%1};
     .map_run_path {%1};
     #map get roomvnum map_run_here;
     #if {$map_run_len == 0 && "$map_run_here" != "%1"} {
@@ -452,6 +506,7 @@
     #if {$map_run_lift} {
         .map_pass_back;
     };
+    .jedi_close;
 };
 
 #NOP -- .map_run_path <vnum>: the length of the walk there in map_run_len.;
@@ -1456,6 +1511,25 @@
 #NOP Seahaven;
 #NOP -- Digging out of the crevice under the glacier needs the shovel gathered on the Seacave rocks.;
 #action {^You begin to dig a tunnel into the mound, but lacking any kind of useful} {.mapStayed} {2};
+#NOP -- The magic ship sinks at the end of its trip and leaves you on the Cape beach, so the map moves there too.;
+#action {^the ship has sunk and is gone forever. Your wonderful journey is over.$} {#map goto {14039}} {2};
+
+#NOP Mystic Seal;
+#NOP -- The kraken in the trench keeps you from swimming down past it until it is dead.;
+#action {^You can't get past the giant kraken to swim %w.$} {.map_block kraken} {2};
+#NOP -- The water elementals guard the way into the conch until they are dead.;
+#action {^A water elemental moves to block you from entering the conch.$} {.map_block water elemental} {2};
+#NOP -- The whirlpool drags you down a room every two seconds until you are at its bottom, and the map moves along.;
+#NOP -- The tunnel up to the plane of water has the same kind of current, so all the moves up have to go out at once.;
+#action {^The current forces you downward.$} {
+    #map get roomvnum maelstrom_room;
+    #switch {"$maelstrom_room"} {
+        #case {"37567"} {#map goto {37568}};
+        #case {"37568"} {#map goto {37570}};
+        #case {"51954"} {#map goto {51945}};
+        #case {"51945"} {#map goto {51885}};
+    };
+} {2};
 
 #NOP Seacave;
 #NOP -- Swimming to the small cave needs the swimming trunks gathered on the rocks.;
@@ -1547,6 +1621,8 @@
 	};
 	#NOP -- a Section Z bot still getting in stops there (common/areas/sectionz.tin);
 	.sz_cancel {you died};
+	#NOP -- a trip ends there too (common/trip.tin);
+	.trip_cancel {you died};
 	#map goto 6247;
 } {2};
 
@@ -1683,7 +1759,10 @@
 };
 #NOP -- The centipede hub's ways up and down are barred by threads (or filaments), one for each primal centipede;
 #NOP -- still in its room. A move gets no room back while any is left, so the map steps back;
-#action {^The %* {is|are} blocking your path {up|down}.$} {mapUndo} {2};
+#action {^The %* {is|are} blocking your path {up|down}.$} {.map_block %1} {2};
+#NOP -- Four drops around that hub lead to the mantidal beacons. Each is lit by the spark of one primal centipede,;
+#NOP -- and once that one is dead the drop is too dark to go down, so the map stays put.;
+#action {^There seems to be no way you could find your way through.$} {mapUndo} {2};
 #NOP -- Carnegie Hall: both staircases to the second floor are shut while it is renovated, so the map stays put;
 #action {^It looks as if the second floor is being renovated.$} {mapUndo} {2};
 #NOP Pandaemonium;
@@ -1738,6 +1817,10 @@
 #action {^You lose your footing and quickly slide back down the mountainside.$} {.mapStayed} {2};
 
 #NOP Mega-Tokyo;
+#NOP -- The security field keeps you out of the Genom tower without the ID of a Genom ninja thug (Boomer Crisis quest).;
+#action {^The blue security field repels your attempts to enter the hall.$} {
+    mapUndo;
+} {5};
 #NOP -- Ninjas can jump out in the dark alley off Samurai Road as you try to move on, and that move does not happen.;
 #action {^As you continue down the alley, two Ninjas jump out of the shadows!$} {
     mapUndo;
@@ -3041,6 +3124,9 @@
 
 #alias mapUndo {
 	#map undo;
+	#if {&{rej_area_name}} {
+		.rej_map_undone;
+	};
 	.walk_blocked;
 	#var map_block_name {$map_block_by};
 	#var map_block_by {};
@@ -4527,9 +4613,9 @@
 #action {^You go to leave the structure, and a couple of demon guards grab you and$} {.map_block icodileies};
 
 #NOP The Rejected Game;
-#action {^You can't get past the Yoked Resistor!} {mapUndo};
-#action {^You can't get past the Jacked Transistor!} {mapUndo};
-#action {^You can't get past the Swole Capacitor!} {mapUndo};
+#action {^You can't get past the Yoked Resistor!} {.map_block resistor};
+#action {^You can't get past the Jacked Transistor!} {.map_block transistor};
+#action {^You can't get past the Swole Capacitor!} {.map_block capacitor};
 
 #NOP Wayhaven;
 #NOP -- An electric barrier at both ends of the closed part of Seaside Promenade throws you back.;

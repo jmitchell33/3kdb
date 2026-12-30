@@ -35,6 +35,7 @@ Items from [Land of the Ice People](../areas/landoftheicepeople.md) in Fantasy. 
 ### Peridot Ring of Adornment
 
 - **Before identify:** ring
+- **Drops as:** Peridot ring (other items can share this look)
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -42,5 +43,10 @@ Items from [Land of the Ice People](../areas/landoftheicepeople.md) in Fantasy. 
 
 - **Weight:** light
 - **Examine:** A small, decorated, platinum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Sapphire ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, sapphire ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 [All items](../items.md)

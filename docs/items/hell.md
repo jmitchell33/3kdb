@@ -150,6 +150,11 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 - **Weight:** light
 - **Examine:** There is not anything special about this two-handed sword. This weapon is in perfect condition. This weapon's classifications: 7 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It looks light.
 
+### Garnet ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, garnet ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Glass ring
 
 - **Spawns:** unique

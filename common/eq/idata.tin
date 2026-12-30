@@ -94,16 +94,32 @@
     #echo {<ccf>  ----------------------------------------------------------------------------------------------------<088>};
 } {2};
 
-#NOP -- .id_power: leaves what the item in idCur has in idPower for the lists, WC 40 for a weapon and AC 46 for the rest.;
+#NOP -- .id_power <key>: leaves what the item in idCur has in idPower for the lists, WC 40 for a weapon and AC 46 for the rest.;
+#NOP -- idPowN is the number and idPowKind wc or ac. An item without a number on the list gets it from its card, all damage types added up.;
 #NOP -- Bags and lights have neither, so theirs stays empty.;
 #alias {.id_power} {
     #var idPower {};
-    #if {"$idCur[total]" != ""} {
-        #if {"$idCur[type]" == "weapon"} {
-            #var idPower {WC $idCur[total]};
+    #var idPowN {$idCur[total]};
+    #var idPowKind {ac};
+    #if {"$idCur[type]" == "weapon"} {
+        #var idPowKind {wc};
+    };
+    #if {"$idPowN" == "" && "$idCur[type]" == "{weapon|armour|}" && &{idGame_%1}} {
+        #var idG ${idGame_%1};
+        #var idPowText {$idG[wc]};
+        #if {"$idPowText" != ""} {
+            #var idPowKind {wc};
         } {
-            #var idPower {AC $idCur[total]};
+            #var idPowText {$idG[res]};
         };
+        #if {"$idPowText" != ""} {
+            #replace {idPowText} {{[^0-9-]+}} {+};
+            #replace {idPowText} {{\++$}} {};
+            #math {idPowN} {$idPowText};
+        };
+    };
+    #if {"$idPowN" != ""} {
+        #format {idPower} {%u %s} {$idPowKind} {$idPowN};
     };
     #NOP -- A bag's number is how many daggers fit, a question mark when nobody has counted.;
     #elseif {"$idCur[type]" == "bag"} {
@@ -218,7 +234,7 @@
     #if {"$idGWord" == "armour"} {
         #var idGWord {heavy body};
     };
-    #format {idGWord} {%p} {$idGWord};
+    #format {idGWord} {%n} {$idGWord};
     #replace {idGWord} {2h s} {2h S};
     #replace {idGWord} {2h a} {2h A};
     #var idCur[slot] {$idGWord};
@@ -271,8 +287,23 @@
         #var idSrcMob {&2};
         #var idSrcGo {&3};
     };
-    .ad_get {$idSrcKey};
-    #var idSrcArea {$adCur[name]};
+    .id_area {$idSrcKey};
+    #var idSrcArea {$idArea[name]};
+} {2};
+
+#NOP -- .id_area <area key>: the name and realm (small letters) of an area, in idArea.;
+#NOP -- A search asks for the same areas over and over, so each one is only looked up once and kept in idAreaOf_<key>.;
+#alias {.id_area} {
+    #if {!&{idAreaOf_%1}} {
+        #var idArea {{name}{}{realm}{}};
+        #if {&{adInfo_%1}} {
+            .ad_get {%1};
+            #var idArea[name] {$adCur[name]};
+            #format {idArea[realm]} {%l} {$adCur[realm]};
+        };
+        #var {idAreaOf_%1} {$idArea};
+    };
+    #var idArea ${idAreaOf_%1};
 } {2};
 
 #NOP -- .id_list_area <key>: fills an empty area in idCur for a list row. It tries the learned loot, then the known sources.;
@@ -351,6 +382,23 @@
             };
         };
         .id_row {examine} {$idG[text]};
+    };
+    #NOP -- An identified item drops under another name, and its mobs are kept under that one.;
+    #if {&{idDrop_%1}} {
+        #var idD ${idDrop_%1};
+        #var idDKey {$ixKey};
+        #foreach {*idD[as][]} {idF} {
+            .id_row {drops as} {$idD[as][$idF]};
+            .ix_key {$idD[as][$idF]};
+            #if {&{idSeen_$ixKey}} {
+                #var idS ${idSeen_$ixKey};
+                #foreach {*idS[from][]} {idF2} {
+                    .id_row {seen on} {$idS[from][$idF2]};
+                };
+            };
+        };
+        .id_row {} {(other items can share this look until they are identified)};
+        #var ixKey {$idDKey};
     };
     #if {&{idSeen_%1}} {
         #var idS ${idSeen_%1};
@@ -673,6 +721,7 @@
     .id_foot_row {idata 12} {item 12 in this list: its stats, where it drops and how to get there};
     .id_foot_row {idata balooga} {items from one area. Any word in the item, area or mob name works};
     .id_foot_row {idata boots} {one slot, like ring, cloak, shield, sword or katana};
+    .id_foot_row {idata wc 100} {weapons with WC 100 and up. ac 50 for armour, and idata sword wc 50-100 works too};
     .id_foot_row {idata bags} {one kind: weapons, armour, bags or lights};
     .id_foot_row {idata kills 100k} {what drops from mobs of 100k class and up, biggest first};
     .id_foot_row {idata kills halo} {what drops in one area, or from one mob};
@@ -743,7 +792,10 @@
     #echo {%s} {$idOut};
     .id_rule_wide;
     #var idShown 0;
-    #loop {&idKRows[]} {1} {idI} {
+    .list_cap {&idKRows[]};
+    #NOP -- The rows are sorted from low to high, so they are gone through from the end.;
+    #loop {1} {&idKRows[]} {idKNo} {
+        #math idI {&idKRows[] + 1 - $idKNo};
         #regex {$idKRows[$idI]} {^1{[0-9]+}~{[^~]*}~{[^~]*}~{.*}$} {
             #var idKClass {&1};
             #var idKMob {&2};
@@ -753,6 +805,9 @@
         #math idShown {$idShown + 1};
         .ix_key {$idKItem};
         #list idHits add {$ixKey};
+        #if {$idKNo > $listShow} {
+            #continue;
+        };
         #math idKClass {$idKClass + 0};
         #format {idKClass} {%g} {$idKClass};
         .ad_fit {$idKItem} {36};
@@ -764,7 +819,9 @@
         #echo {%s} {$idOut};
     };
     .id_rule_wide;
-    #echo {%s} {<ccf>  &idKRows[] drops.<088>};
+    #var idKAsk {idata kills %1};
+    #replace {idKAsk} {{ +$}} {};
+    .list_foot {&idKRows[]} {drops} {$idKAsk};
     #var idKRows {};
     .id_foot;
 } {2};
@@ -843,10 +900,12 @@
 #NOP -- card 1 with a card, 0 without one, unknown what has to be missing, thief 1, realm, bind bop or boe and legendary 1.;
 #NOP -- idMiss lists what is missing.;
 #alias {.id_filter} {
-    #var idHasCard 0;
-    .ix_key {$idCur[name]};
-    #if {&{idGame_%1} || &{idGame_$ixKey}} {
-        #var idHasCard 1;
+    #if {"$idF[card]$idF[unknown]" != ""} {
+        #var idHasCard 0;
+        .ix_key {$idCur[name]};
+        #if {&{idGame_%1} || &{idGame_$ixKey}} {
+            #var idHasCard 1;
+        };
     };
     #if {"$idF[card]" != "" && "$idF[card]" != "$idHasCard"} {
         #var idOk 0;
@@ -899,18 +958,75 @@
         #var idOk 0;
         #return;
     };
-    .ad_thief {$idAreaKey};
-    #if {"$idF[thief]" == "1" && "$adThief" == ""} {
-        #var idOk 0;
-        #return;
-    };
     #if {"$idF[realm]" != ""} {
-        .ad_get {$idAreaKey};
-        .id_lower {$adCur[realm]};
-        #if {"$idLow" != "%*$idF[realm]%*"} {
+        .id_area {$idAreaKey};
+        #if {"$idArea[realm]" != "%*$idF[realm]%*"} {
+            #var idOk 0;
+            #return;
+        };
+    };
+    #if {"$idF[thief]" == "1"} {
+        .ad_thief {$idAreaKey};
+        #if {"$adThief" == ""} {
             #var idOk 0;
         };
     };
+} {2};
+
+#NOP -- .id_list_slot <key>: the slot of an item that is only known from its card, from what examine said.;
+#alias {.id_list_slot} {
+    #if {"$idCur[slot]" != "" || !&{idGame_%1}} {
+        #return;
+    };
+    #var idG ${idGame_%1};
+    #var idTypeWas {$idCur[type]};
+    .id_game_slot {$idG[text]};
+    #if {"$idCur[type]" == ""} {
+        #var idCur[type] {$idTypeWas};
+    };
+} {2};
+
+#NOP -- .id_words <text>: idOk is 1 when the text has every word that was asked for in it.;
+#alias {.id_words} {
+    #var idOk 1;
+    #if {"$idWant" == ""} {
+        #return;
+    };
+    .id_lower {%1};
+    #foreach {$idWantList[%*]} {idW} {
+        #if {"$idW" != ""} {
+            #regex {$idLow} {$idW} {#nop} {#var idOk 0};
+        };
+    };
+} {2};
+
+#NOP -- .id_pow_fits <key>: idOk is 1 when the WC or AC of the item in idCur is in the range that was asked for.;
+#alias {.id_pow_fits} {
+    #var idOk 0;
+    .id_power {%1};
+    #if {"$idPowN" == "" || "$idPowKind" != "$idF[pow]"} {
+        #return;
+    };
+    #if {$idPowN >= $idF[lo] && $idPowN <= $idF[hi]} {
+        #var idOk 1;
+    };
+} {2};
+
+#NOP -- .id_take <key>: the last tests for the item in idCur, and adds its key to idHits when it passes. idOk says if the words fit.;
+#NOP -- With wc or ac the keys go in idPowRows, the number first, so they can be sorted.;
+#alias {.id_take} {
+    #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]$idF[bind]$idF[legendary]" != ""} {
+        .id_filter {%1};
+    };
+    #if {!$idOk} {
+        #return;
+    };
+    #if {"$idF[pow]" == ""} {
+        #list idHits add {%1};
+        #return;
+    };
+    #math {idPowSort} {1000000 + $idPowN};
+    #list idPowRows add {{$idPowSort~%1}};
 } {2};
 
 #NOP -- .id_search <words>: fills idHits with the keys that fit and shows them.;
@@ -924,11 +1040,38 @@
     #NOP -- The game calls heavy body armour just armour, and main is an older name for it.;
     #replace {idAsk} {{\b(heavy body|main)\b}} {heavybody};
     #replace {idAsk} {{\b2h (sword|axe)}} {2h&2};
+    #NOP -- wc 100 and ac 50 mean that much and up, wc 50-100 is a range, and wc on its own every weapon with a number.;
+    #var idPowRows {};
+    #list idPowRows clear;
+    #var idPowAsk {};
+    #var idPowLo {};
+    #var idPowHi {};
+    #regex {$idAsk} {{(?:^|\s)(wc|ac)(?:\s*(\d+))?(?:\s*(?:-|\s|to)\s*(\d+))?\+?(?=\s|$)}} {
+        #var idPowAsk {&2};
+        #var idPowLo {&3};
+        #var idPowHi {&4};
+    };
+    #replace {idAsk} {{(?:^|\s)(?:wc|ac)(?:\s*\d+)?(?:\s*(?:-|\s|to)\s*\d+)?\+?(?=\s|$)}} { };
     #replace {idAsk} { } {;};
     #list idAskList create {$idAsk};
     #var idTypePick {};
-    #var idF {{card}{}{unknown}{}{thief}{}{realm}{}{bind}{}{legendary}{}};
+    #var idF {{card}{}{unknown}{}{thief}{}{realm}{}{bind}{}{legendary}{}{pow}{}{lo}{0}{hi}{999999}};
     #var idKind {};
+    #if {"$idPowAsk" != ""} {
+        #var idF[pow] {$idPowAsk};
+        #if {"$idPowLo" != ""} {
+            #var idF[lo] {$idPowLo};
+        } {
+            #var idF[lo] {-999999};
+        };
+        #if {"$idPowHi" != ""} {
+            #var idF[hi] {$idPowHi};
+        };
+        #if {$idF[lo] > $idF[hi]} {
+            #var idF[lo] {$idPowHi};
+            #var idF[hi] {$idPowLo};
+        };
+    };
     #foreach {$idAskList[%*]} {idW} {
         #NOP -- The filter words, the rest are kinds, slots and words to look for.;
         #var idIsFilter 1;
@@ -1002,20 +1145,15 @@
             #if {"$idTypePick" != "" && "$idCur[type]" != "$idTypePick"} {
                 #continue;
             };
-            .id_source {$idK};
-            .id_lower {$idCur[name] $idCur[area] $idCur[mob] $idCur[note] $idCur[stats] $idCur[about] $idSrcArea $idSrcMob};
-            #var idOk 1;
-            #foreach {$idWantList[%*]} {idW} {
-                #if {"$idW" != ""} {
-                    #regex {$idLow} {$idW} {#nop} {#var idOk 0};
+            #if {"$idF[pow]" != ""} {
+                .id_pow_fits {$idK};
+                #if {!$idOk} {
+                    #continue;
                 };
             };
-            #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]$idF[bind]$idF[legendary]" != ""} {
-                .id_filter {$idK};
-            };
-            #if {$idOk} {
-                #list idHits add {$idK};
-            };
+            .id_source {$idK};
+            .id_words {$idCur[name] $idCur[area] $idCur[mob] $idCur[note] $idCur[stats] $idCur[about] $idSrcArea $idSrcMob};
+            .id_take {$idK};
         };
     };
     #NOP -- Items with a card that aren't on the list are looked through too (idCards_<first letter> in common/eq/item_data_game.tin),;
@@ -1033,20 +1171,15 @@
                 #if {"$idTypePick" != "" && "$idCur[type]" != "$idTypePick"} {
                     #continue;
                 };
-                .id_source {$idK};
-                .id_lower {$idCur[name] $idCur[area] $idCur[mob] $idSrcArea $idSrcMob};
-                #var idOk 1;
-                #foreach {$idWantList[%*]} {idW} {
-                    #if {"$idW" != ""} {
-                        #regex {$idLow} {$idW} {#nop} {#var idOk 0};
+                #if {"$idF[pow]" != ""} {
+                    .id_pow_fits {$idK};
+                    #if {!$idOk} {
+                        #continue;
                     };
                 };
-                #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]$idF[bind]$idF[legendary]" != ""} {
-                    .id_filter {$idK};
-                };
-                #if {$idOk} {
-                    #list idHits add {$idK};
-                };
+                .id_source {$idK};
+                .id_words {$idCur[name] $idCur[area] $idCur[mob] $idSrcArea $idSrcMob};
+                .id_take {$idK};
             };
         };
     };
@@ -1059,23 +1192,46 @@
             };
             .id_get_any {$idK};
             .id_source {$idK};
-            .id_lower {$idCur[name] $idCur[area] $idCur[mob] $idSrcArea $idSrcMob};
-            #var idOk 1;
-            #foreach {$idWantList[%*]} {idW} {
-                #if {"$idW" != ""} {
-                    #regex {$idLow} {$idW} {#nop} {#var idOk 0};
+            .id_words {$idCur[name] $idCur[area] $idCur[mob] $idSrcArea $idSrcMob};
+            .id_take {$idK};
+        };
+    };
+    #NOP -- The cards that aren't on the list name their slot in what examine said, so a slot search goes through those as well.;
+    #if {"$idKind" == "" && "$idSlotPick" != "" && "$idF[card]" != "0"} {
+        #var idSlotLook {$idSlotPick};
+        #replace {idSlotLook} {{^2h}} {two-handed };
+        #replace {idSlotLook} {{^heavybody$}} {armour};
+        #foreach {$idCardLetters} {idS} {
+            #foreach {${idCards_$idS}} {idK} {
+                #if {&{idInfo_$idK} || &{idSame_$idK}} {
+                    #continue;
                 };
-            };
-            #if {$idOk} {
-                .id_filter {$idK};
-            };
-            #if {$idOk} {
-                #list idHits add {$idK};
+                #var idG ${idGame_$idK};
+                #var idOk 0;
+                #regex {$idG[text]} {{from\s+your\s+(two-handed\s+)?$idSlotLook\s+weapon\s+skill|The\s+$idSlotLook\s+(is|are)\s+in\s+[a-z ]+\s+condition}} {
+                    #var idOk 1;
+                };
+                #if {!$idOk} {
+                    #continue;
+                };
+                .id_get_any {$idK};
+                #if {"$idTypePick" != "" && "$idCur[type]" != "$idTypePick"} {
+                    #continue;
+                };
+                #if {"$idF[pow]" != ""} {
+                    .id_pow_fits {$idK};
+                    #if {!$idOk} {
+                        #continue;
+                    };
+                };
+                .id_source {$idK};
+                .id_words {$idCur[name] $idCur[area] $idCur[mob] $idSrcArea $idSrcMob};
+                .id_take {$idK};
             };
         };
     };
     #NOP -- Nothing in that slot has the other words (barrier shield), so the names of the items with a card are gone through as well.;
-    #if {&idHits[] == 0 && "$idSlotPick" != "" && "$idWant" != "" && "$idF[card]" != "0"} {
+    #if {&idHits[] == 0 && "$idSlotPick" != "" && "$idWant" != "" && "$idF[card]" != "0" && "$idF[pow]" == ""} {
         #foreach {$idCardLetters} {idS} {
             #foreach {${idCards_$idS}} {idK} {
                 .id_get_any {$idK};
@@ -1086,17 +1242,31 @@
                         #regex {$idLow} {$idW} {#nop} {#var idOk 0};
                     };
                 };
-                #if {$idOk && "$idF[card]$idF[unknown]$idF[thief]$idF[realm]$idF[bind]$idF[legendary]" != ""} {
-                    .id_source {$idK};
-                    .id_filter {$idK};
-                };
-                #if {$idOk} {
-                    #list idHits add {$idK};
-                };
+                .id_source {$idK};
+                .id_take {$idK};
             };
         };
     };
-    #NOP -- The list itself never holds more than the keys, and a long list is cut off to keep the screen readable.;
+    #NOP -- With a number the lowest comes first, so the row that was asked for is on top. wc or ac on its own starts with the highest.;
+    #if {"$idF[pow]" != ""} {
+        #list idPowRows sort;
+        #loop {1} {&idPowRows[]} {idI} {
+            #var idN {$idI};
+            #if {"$idPowLo" == ""} {
+                #math {idN} {&idPowRows[] + 1 - $idI};
+            };
+            #regex {$idPowRows[$idN]} {{~(.+)$}} {
+                #list idHits add {&2};
+            };
+        };
+        #list idPowRows clear;
+        #if {&idHits[] == 0} {
+            #echo {%s} {<faa>  idata: nothing fits %1. Try a lower number, or a range like $idF[pow] 20-50.<088>};
+            #echo {<faa>  wc is for weapons, ac for armour, and the number is the one in the WC/AC column.<088>};
+            #return;
+        };
+    };
+    #NOP -- idHits holds every key that fits, so a row past the ones on the screen can still be opened by its number.;
     #if {&idHits[] == 1} {
         #if {&{idInfo_$idHits[1]}} {
             .id_show {$idHits[1]};
@@ -1139,12 +1309,14 @@
     #echo {%s} {$idOut};
     .id_rule_wide;
     #var idShown 0;
+    .list_cap {&idHits[]};
     #NOP -- One at a time by number, the whole list at once could be too big to copy.;
-    #loop {1} {&idHits[]} {idI} {
+    #loop {1} {$listShow} {idI} {
         #math idShown {$idShown + 1};
         #var idK {$idHits[$idI]};
         .id_get_any {$idK};
-        .id_power;
+        .id_power {$idK};
+        .id_list_slot {$idK};
         #if {"$idKind" != ""} {
             #format {idCur[slot]} {%n} {$idKind};
         };
@@ -1163,24 +1335,53 @@
         #echo {%s} {$idOut};
     };
     .id_rule_wide;
-    #echo {%s} {<ccf>  &idHits[] items.<088>};
+    .list_foot {&idHits[]} {items} {idata %1};
+    #if {"$idF[pow]" != ""} {
+        #format {idOut} {%u} {$idF[pow]};
+        #if {"$idPowLo" == ""} {
+            #echo {%s} {  <ccf>Highest $idOut first. idata $idF[pow] 50 shows 50 and up, idata $idF[pow] 50-100 a range<088>};
+        } {
+            #echo {%s} {  <ccf>Lowest $idOut first. The number is every damage or resist type added up<088>};
+        };
+    };
     .id_foot;
 } {2};
 
-#NOP -- .id_all: every item in a table, slot by slot. No list of all the keys is ever made, so no big variable.;
+#NOP -- .id_all: the items on the list in a table, slot by slot. No list of all the keys is ever made, so no big variable.;
 #var idAllMode 0;
 #alias {.id_all} {
     #var idAllMode 1;
+    #var idTotal 0;
+    #foreach {$idSlots} {idS} {
+        #list idWords create {${idKeys_$idS}};
+        #math idTotal {$idTotal + &idWords[]};
+    };
+    #NOP -- The items that are only known from their card, counted for the line at the bottom.;
+    #var idExtra 0;
+    #foreach {$idCardLetters} {idS} {
+        #foreach {${idCards_$idS}} {idK} {
+            #if {!&{idInfo_$idK} && !&{idSame_$idK}} {
+                #math idExtra {$idExtra + 1};
+            };
+        };
+    };
+    .list_cap {$idTotal};
     .id_rule_wide;
     #format {idOut} {  <ccf>%-5s %-40s %-7s %-11s %+7s  %s<088>} {No.} {Item} {Kind} {Slot} {WC/AC} {Area};
     #echo {%s} {$idOut};
     .id_rule_wide;
     #var idShown 0;
     #foreach {$idSlots} {idS} {
+        #if {$idShown >= $listShow} {
+            #break;
+        };
         #foreach {${idKeys_$idS}} {idK} {
+            #if {$idShown >= $listShow} {
+                #break;
+            };
             #math idShown {$idShown + 1};
             .id_get {$idK};
-            .id_power;
+            .id_power {$idK};
             #var idMark { };
             #if {&{idGame_$idK} || &{idSeen_$idK}} {
                 #var idMark {*};
@@ -1194,8 +1395,12 @@
         };
     };
     .id_rule_wide;
-    #echo {%s} {<ccf>  $idShown items. WC is for weapons and AC for armour, all types added up.<088>};
-    #echo {<ccf>  <ffa>*<ccf> means it was examined or looted in game too.<088>};
+    .list_foot {$idTotal} {items on the main list} {idata};
+    #math idTotal {$idTotal + $idExtra};
+    #format {idTotal} {%g} {$idTotal};
+    #format {idExtra} {%g} {$idExtra};
+    #echo {%s} {  <ccf>idata knows <fff>$idTotal<ccf> items. The other $idExtra were only seen in game, and show up when you search<088>};
+    #echo {  <ccf>WC is for weapons and AC for armour, all types added up. <ffa>*<ccf> means it was examined or looted in game<088>};
     .id_foot;
 } {2};
 
@@ -1274,6 +1479,10 @@
                 #echo {%s} {$idOut};
                 .id_rule_wide;
             };
+            #NOP -- The total isn't known until the end, so rows past the limit wait in idHits.;
+            #if {!$listAll && &idHits[] > $listMax} {
+                #continue;
+            };
             .ad_fit {$idG[name]} {50};
             #format {idOut} {  <fff>%-4s <cff>%-50s <eaf>%-9s <fff>%+5s  <ccc>%s<088>} {&idHits[]} {$adFit} {$idS} {$idG[level]} {$idG[wc]};
             #echo {%s} {$idOut};
@@ -1287,7 +1496,14 @@
         #return;
     };
     .id_rule_wide;
-    #echo {%s} {<ccf>  &idHits[] random drops. Each showed as a plain sword, ring or other kind until it was identified.<088>};
+    #var listShow {&idHits[]};
+    #if {!$listAll && &idHits[] > $listMax} {
+        #var listShow {$listMax};
+    };
+    #var idKAsk {idata random %1};
+    #replace {idKAsk} {{ +$}} {};
+    .list_foot {&idHits[]} {random drops} {$idKAsk};
+    #echo {%s} {<ccf>  Each showed as a plain sword, ring or other kind until it was identified.<088>};
     #foreach {$idRandomAreas} {idW} {
         #regex {$idW} {^{[a-z0-9]+}~{[0-9]+}$} {
             .ad_get {&1};
@@ -1318,6 +1534,8 @@
     .id_help_row {idata random <kind>} {one kind, and words work too (idata random swords, idata random ring +2)};
     .id_help_row {idata keys} {every key and passcard, what it opens and where it comes from};
     .id_help_row {idata keys <words>} {the keys of one area or mob (idata keys serinth, idata keys steel)};
+    .id_help_row {idata wc 100} {weapons with WC 100 and up. Slots, words and ranges work too (sword wc 50-100)};
+    .id_help_row {idata ac 50} {the same for armour (idata ring ac 10). wc or ac alone starts with the highest};
     .id_help_row {idata cards} {items with a card, what examine said in game. Slots and words work too};
     .id_help_row {idata nocards} {items nobody has examined yet (idata nocards swords)};
     .id_help_row {idata unknown} {items with no area, mob or stats yet, or one of them (idata unknown area)};
@@ -1326,6 +1544,7 @@
     .id_help_row {idata bop} {what binds to you when you pick it up. idata boe for what binds when you wear or wield it};
     .id_help_row {idata legendary} {legendary items, you can own only one of each (idata legendary rings)};
     .id_help_row {idata thief} {items from areas with a mob that steals};
+    .id_help_row {idata ... all} {long lists stop after $listMax rows, all at the end shows every row (idata sword all)};
     .id_help_row {short words} {three letters of a kind, slot or filter are enough (idata foo, idata hel, idata fan swo)};
     .id_help_row {idata <number>} {the card for that row of the last list};
     .id_rule_wide;
@@ -1339,11 +1558,12 @@
 
 #alias {idata} {
     #NOP -- Three letters of a keyword are enough. Stat words stay as they are, since idata ring cha looks for charisma.;
-    #if {"%0" == "" || " %0 " == "%i%* cha %*"} {
-        .idata_run %0;
+    .list_ask {%0};
+    #if {"$listRest" == "" || " $listRest " == "%i%* cha %*"} {
+        .idata_run $listRest;
         #return;
     };
-    .kw_line {food;drink;alcohol;random;cards;nocards;unknown;thief;bop;boe;legendary;chaos;fantasy;science;pinnacle;newbieland;weapon;armour;armor;bag;light;$idSlots} {keys;kills} {%0};
+    .kw_line {food;drink;alcohol;random;cards;nocards;unknown;thief;bop;boe;legendary;chaos;fantasy;science;pinnacle;newbieland;weapon;armour;armor;bag;light;$idSlots} {keys;kills} {$listRest};
     .idata_run $kwOut;
 };
 

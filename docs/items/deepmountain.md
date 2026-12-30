@@ -58,6 +58,11 @@ Items from [Deep Mountain](../areas/deepmountain.md) in Fantasy. In the game: `i
 - **Stats:** +5 con, +5 int
 - **About:** Worn, but takes no equipment slot. Breaks fast in any combat, whether you are being hit or not.
 
+### Electrum ring
+
+- **Weight:** very light
+- **Examine:** A small, decorated, electrum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
+
 ### An ENORMOUS club
 
 - **Damage:** blunt 18

@@ -18,3 +18,12 @@
 - **Bots:** `sectionz`, `sectionz-arcade`, `sectionz-fast`, `sectionz-20`, `sectionz-40`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 517 coins (with 6/6 fleecing) and 0 items, and 15,500 bonus eternal gxp was seen (every scaler added up, `ddata bonus` shows what each one paid).
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| a Leago | 108,791,378 to 115,399,822 | 178 | 180 | 147 |  |
+| a Spiral Gun | 109,021,982 | 517 | 517 | 149 |  |

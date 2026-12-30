@@ -1035,6 +1035,11 @@
     {
         #var bbox[hold] {gypsyid is running};
     };
+    #NOP -- A trip of the shared kind is on, like dcoffin (common/trip.tin);
+    #elseif {"$trip[state]" != "idle"}
+    {
+        #var bbox[hold] {on a trip to $trip[words]};
+    };
     #NOP -- A trip that found no map path out of this area (an island reached by boat) waits until the bot leaves it;
     #elseif {"$bbox[nopath_area]" != "" && "@bbox_area{}" == "$bbox[nopath_area]"}
     {
@@ -1926,6 +1931,7 @@
     {
         #return;
     };
+    .ix_trip_clear;
     #var gid[state] idle;
     #var gid[bags_full] 0;
     #var bagsFull 0;
@@ -1961,8 +1967,10 @@
 };
 
 #NOP -- Bags are empty now. %1 is a warning to show, if any. A bot trip goes back, magebox stays here;
+#NOP -- Either way it looks at the room last, so you can see for yourself that the floor is clear;
 #alias {.bbox_done}
 {
+    .ix_trip_clear;
     #var bbox[redo] 0;
     #var gid[state] idle;
     #var gid[bags_full] 0;
@@ -1974,11 +1982,19 @@
     {
         #var bbox[state] idle;
         #var bbox[manual] 0;
-        .bbox_echo {done, bags donated.};
+        .bbox_echo {done, bags donated. This is the room now:};
+        #send {look};
         #return;
     };
-    .bbox_echo {bags donated, going back.};
-    .bbox_go_back;
+    .bbox_echo {bags donated. This is the room now, then going back:};
+    #send {look};
+    #NOP -- The look gets a moment to arrive, so its room line isn't taken for a step of the walk back.;
+    #delay {bbox_leave} {
+        #if {"$bbox[state]" == "box"}
+        {
+            .bbox_go_back;
+        };
+    } {2};
 };
 
 #NOP -- Head back to the room where the bot paused. The Chaos Sewers can't be walked into, so that goes in;
@@ -2364,6 +2380,11 @@
             #else
             {
                 #math bbox[timer] {$bbox[timer] + 1};
+                #NOP -- A ride, a step walk or a fight on the way can take minutes, so that time does not count.;
+                #if {@trip_busy{} || "$incombat" == "1"}
+                {
+                    #var bbox[timer] 0;
+                };
                 #if {$bbox[timer] > $bbox[timeout]}
                 {
                     .bbox_abort {never reached the Section Z title screen};
@@ -2409,7 +2430,7 @@
                 #var go_back $bbox[back];
                 go_back;
             };
-            #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""}
+            #elseif {@trip_busy{} || "$incombat" == "1"}
             {
                 #var bbox[timer] 0;
             };
@@ -2435,7 +2456,7 @@
             {
                 .bbox_back_done;
             };
-            #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""}
+            #elseif {@trip_busy{} || "$incombat" == "1"}
             {
                 #NOP -- still stepping, fighting a blocker on the way (common/areas/stepwalk.tin) or on a ride;
                 #var bbox[timer] 0;
@@ -2446,6 +2467,22 @@
                 #if {$bbox[timer] > $bbox[timeout]}
                 {
                     .bbox_abort {never got back to room $bbox[back]};
+                    #return;
+                };
+                #NOP -- Standing still with nothing moving you, so something blocked the walk. It starts again from here, twice at most.;
+                #if {$bbox[timer] % 15 == 0}
+                {
+                    #if {!@trip_map_ok{}}
+                    {
+                        .bbox_echo {the walk back went wrong, looking for the room with findhere.};
+                        findhere;
+                    };
+                    #elseif {"$bbox[vnum]" != "$bbox[back]"}
+                    {
+                        .bbox_echo {the walk back stopped on the way, starting it again from here.};
+                        #var go_back $bbox[back];
+                        go_back;
+                    };
                 };
             };
         };

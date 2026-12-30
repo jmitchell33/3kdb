@@ -3,6 +3,7 @@
 **Fantasy**, mob class 9k to 104k
 
 - **Creator:** Cirrus
+- **Align:** Neutral - 1 (ice dragon)
 - **Rewards:** Quest - #96 Seahaven
 - **Rooms:** 410
 - **Reset:** Natural, usually 30-50 minutes

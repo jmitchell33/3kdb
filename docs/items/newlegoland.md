@@ -16,8 +16,10 @@ Items from [New Legoland](../areas/newlegoland.md) in Chaos. In the game: `idata
 | A Lego Rapier | Dagger | WC 5 | Lego Pirate |
 | A Lego Serving Tray |  |  | Lego Hostess, Lego Babe |
 | Lego vest | Heavy body |  |  |
+| A little red rubber ball |  |  | Ted sells it in the Toystore |
 | A mediocre pile of lego blocks |  |  | Lego Cockroach |
 | A piece of Lego Gold |  |  | Hairy Lego Pirate |
+| A Pirate Eye-Patch | Other |  | Ted sells it in the Toystore |
 | A small pile of lego blocks |  |  | A Small Lego Cockroach |
 
 ## Details
@@ -34,6 +36,11 @@ Items from [New Legoland](../areas/newlegoland.md) in Chaos. In the game: `idata
 - **Resists in game:** 1 edged, 1 blunt
 - **Weight:** light
 - **Examine:** This slender collar once graced the neck of a Lego dog. You probably haven't seen anything quite like it since your brief trip to Duploland. Immediately, you realize that this plastic strap could never fit around your neck. It will form a rather strange hat around the top of your head though. The helmet is in perfect condition. This armor has the following resistances: 1 edged, 1 blunt It looks light.
+
+### A HUGE pile of lego blocks
+
+- **Weight:** not too heavy
+- **Examine:** A gigantic, diverse pile of lego blocks is scattered all over. You are certain that if they were combined with more pieces, you could make some truly amazing constructions. It doesn't look too heavy.
 
 ### A Lego Cocktail Glass
 
@@ -84,6 +91,11 @@ Items from [New Legoland](../areas/newlegoland.md) in Chaos. In the game: `idata
 - **Spawns:** every reset
 - **About:** One of the secrets of the area, has to be found. Breakable, AC not very good, but it can be improved by adding legos, which add no weight. No mob holds it, it must be found by searching the area carefully.
 
+### A little red rubber ball
+
+- **Weight:** light
+- **Examine:** This is a little red rubber ball. It looks like you could bounce it to someone, as in 'bounce player'. It looks light.
+
 ### A mediocre pile of lego blocks
 
 - **Weight:** light
@@ -93,6 +105,12 @@ Items from [New Legoland](../areas/newlegoland.md) in Chaos. In the game: `idata
 
 - **Weight:** light
 - **Examine:** Unlike regular gold, lego gold is plastic with a shiny metallic gold coating. Each piece is as big as your fist! It looks light.
+
+### A Pirate Eye-Patch
+
+- **Resists in game:** 1 edged, 1 blunt
+- **Weight:** light
+- **Examine:** A funky looking pirate eye-patch made out of black plastic has a neat little strap so you can stick it on. You are not terribly impressed by its appearance. The other is in perfect condition. This armor has the following resistances: 1 edged, 1 blunt It looks light.
 
 ### A small pile of lego blocks
 

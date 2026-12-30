@@ -272,7 +272,12 @@
     };
     #else {
         #var szin[state] to_title;
-        #map run {$szin[title]};
+        #NOP -- Rides and step walks on the way work too, so it goes there like go sz does.;
+        #if {@swalk_go_needed{$szin[title]}} {
+            .swalk_back $szin[title];
+        } {
+            .map_run $szin[title];
+        };
     };
     #delay {szin} {.szin_tick} {0.5};
 };
@@ -288,6 +293,10 @@
         #return;
     };
     #math szin[ticks] {$szin[ticks] + 1};
+    #NOP -- A ride or a step walk on the way to the title screen can take minutes, so that time does not count.;
+    #if {"$szin[state]" == "to_title" && @trip_busy{}} {
+        #var szin[ticks] 0;
+    };
     #switch {"$szin[state]"} {
         #case {"pause"} {
             #NOP -- pause game doesn't work in a fight, it is sent again every 2 seconds until the arcade shows;

@@ -1128,6 +1128,14 @@
 	};
 };
 
+#NOP -- .notify_log <text>: writes a NOTE to the chat log only, not to the chat window;
+#ALIAS {.notify_log} {
+	#format {timestamp_save} {%t} {[%H:%M] };
+	#format {datestamp} {%t} {%Y-%m-%d.log};
+	#line log {$chatlogDir/$datestamp} {$timestamp_save\};
+	#line log {$chatlogDir/$datestamp} {<edc>NOTE ($user_cap): <ddd>%1<088>};
+};
+
 #NOP -- For notifications we'll put these into the general chat log but won't post to discord;
 #ALIAS {.notify} {
 	#format {timestamp} {%t} {<108>[<268>%H<108>:<268>%M<108>]<088> };
@@ -1137,10 +1145,7 @@
 	#NOP -- Called as .notify {text}, %0 would show the braces too;
 	#if {"%2" == ""} {#var notifyLine {%1}} {#var notifyLine {%0}};
 	#var chat[text]  <edc>NOTE: <ddd>$notifyLine<088>;
-	#format {timestamp_save} {%t} {[%H:%M] };
-	#format {datestamp} {%t} {%Y-%m-%d.log};
-	#line log {$chatlogDir/$datestamp} {$timestamp_save\};
-	#line log {$chatlogDir/$datestamp} {<edc>NOTE ($user_cap): <ddd>$notifyLine<088>};
+	.notify_log {$notifyLine};
 
 	#var chat[entry] ${timestamp}${chat[text]};
 	#list chat[general] ins -1 $chat[entry];

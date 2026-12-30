@@ -46,6 +46,11 @@ Items from [D.C. Megatech](../areas/dcmegatech.md) in Science. In the game: `ida
 - **Weight:** heavy
 - **Examine:** Tough reinforced plastic security armor. The armour is in pristine condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 20 edged, 20 blunt, 10 fire, 10 ice, 5 acid, 3 electric, 5 poison It looks heavy.
 
+### A Tome of 'A Farmer's Journey', Volume II
+
+- **Weight:** light
+- **Examine:** This simple leather bound book is the second volume in the series 'A Farmer's Journey', penned by none other than Paul the Farmer. It looks well worn and the fiddlehead sketched out on the front cover is quite faded. Perhaps you can read it? Tradeskill : Farmer Minimum Skill: 33 Trivial Skill: 66 It looks light.
+
 ### A Tome of 'Deep Delving', Volume II
 
 - **Weight:** light

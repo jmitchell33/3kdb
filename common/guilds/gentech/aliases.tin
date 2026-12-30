@@ -58,11 +58,21 @@
 };
 
 #NOP ---  Alias to run to CPC and transfer a desired amount.  Useful for tiny gentech before gaining the conduit experiment.
-#alias {fill_cpc %1} {#map get roomvnum go_back;#delay 1 {go cpc;transfer %1;go $go_back;#unvar go_back}};
+#alias {fill_cpc %1} {
+    .trip {the CPC room} {cpc} {transfer %1};
+};
 
 #NOP --- Alias to run to infirmary and then go back to the previous room after being healed.  Useful for tiny gentech.
-#alias {heal_up} {#var heal_up 1;#map get roomvnum go_back;go gentech_infirmary;admit myself};
-#action {^You feel completely healed and repaired.} {#if $heal_up {go $go_back;#var heal_up 0;}};
+#alias {heal_up} {
+    #var heal_up 1;
+    .trip {the infirmary} {gentech_infirmary} {admit myself} {hold};
+};
+#action {^You feel completely healed and repaired.} {
+    #if {"$heal_up" == "1"} {
+        #var heal_up 0;
+        .trip_back;
+    };
+};
 
 #NOP --- GENTECH DEFENSE SHIELDS.  This alias checks if all shields are enabled before beginning combat.
 #alias {shields} {

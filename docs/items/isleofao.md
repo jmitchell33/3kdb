@@ -52,6 +52,7 @@ Items from [Isle of Ao](../areas/isleofao.md) in Fantasy. In the game: `idata is
 - **About:** Breakable. Good protection vs all physical damage and a little vs most other types.
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** boots
+- **Drops as:** Hide boots, Boots (other items can share this look)
 - **Weight:** light
 - **Examine:** These ragged little boots seem to be made out of some type of animal hide. They are dull orange in color and have a texture that is a cross between rough leather and burlap. They smell pretty rank. The boots are in perfect condition. This armor has the following resistances: 4 edged, 4 blunt, 1 ice, 1 acid, 1 electric, 1 energy, -1 poison, 1 radiation It looks light.
 

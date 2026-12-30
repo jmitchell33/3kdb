@@ -59,6 +59,7 @@ Items from [Everlynd Park Maze](../areas/everlyndparkmaze.md) in Fantasy. In the
 - **About:** Hold it and type haven to be teleported to a safe place.
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** wand
+- **Drops as:** A bone wand (other items can share this look)
 - **Weight:** light
 - **Examine:** This bone appears to have once been the thighbone of a large humanoid creature. Feathers have been attached to one end, kept in place by strips of dyed leather. Carvings cover the length of the bone, many of which seem to spell out the phrase "josenide". To use this wand you must hold it. It looks light.
 

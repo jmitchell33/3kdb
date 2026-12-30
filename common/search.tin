@@ -190,6 +190,8 @@
 #NOP -- At the end it lists every hit and the lines that hint at something to do (pull, push, enter, ...).;
 #NOP -- A big room goes in batches of sra[max] words (80) with a short pause between them, up to sra[maxall] words (400) in all.;
 #NOP --;
+#NOP -- A fight that starts during the search stops it until the fight is over. The words it cut into are searched again.;
+#NOP --;
 #NOP --   sra              search the room you are in;
 #NOP --   sra <words>      search only those words (and what they turn up);
 #NOP --   sra items        search only the room's own items (MIP), no description words;
@@ -230,6 +232,11 @@
 #if {!&{sra[batchwait]}}
 {
     #var sra[batchwait] 3;
+};
+#NOP -- sra[calm] is how many seconds without a new combat round count as the end of a fight.;
+#if {!&{sra[calm]}}
+{
+    #var sra[calm] 6;
 };
 #var sra[state] idle;
 
@@ -293,7 +300,12 @@
     {
         #var result 1;
     };
-    #regex {$sraN} {^search }
+    #regex {$sraN} {^{e|}search }
+    {
+        #var result 1;
+    };
+    #NOP -- The extra line of esearch in every room where mobs load.;
+    #regex {$sraN} {^Creatures have been known to spawn from this location}
     {
         #var result 1;
     };
@@ -382,6 +394,11 @@
         #var result 1;
     };
     #NOP -- Summon and status lines from other scripts;
+    #NOP -- being deep under water, and what armour does about the damage from it;
+    #regex {$sraN} {{^Your lungs burn|^The icy water rushes into your lungs|burning sensation of drowning|^The crushing pressure of the deep|mashes your body|squeezes you like a|writhes in agony as|begins to drown|warms you with a radiant glow|^The sticky cocoon absorbs|:~?mf\d+%|^radiant glow\.}}
+    {
+        #var result 1;
+    };
     #regex {$sraN} {^-->}
     {
         #var result 1;
@@ -455,6 +472,8 @@
     #var sra[count] 0;
     #var sra[bstart] 0;
     #var sra[capped] 0;
+    #var sra[tries] {};
+    #var sra[cut] {};
     #var sra[mode] all;
     #map get roomvnum sra[vnum];
 };
@@ -560,6 +579,11 @@
 
 #NOP -- A word's marker came back: its answer is complete. Then the next word of the batch, or the next batch;
 #alias .sraMarker {
+    .sraFightCheck;
+    #if {$sra[fight]} {
+        .sraFightStart;
+        #return;
+    };
     .sraWordDone;
     #if {"$sra[state]" != "run"} {
         #return;
@@ -586,7 +610,78 @@
     #if {"$sra[state]" != "run"} {
         #return;
     };
+    .sraFightCheck;
+    #if {$sra[fight]} {
+        .sraFightStart;
+        #return;
+    };
     .sraWordDone;
+    .sraNext;
+};
+
+#NOP -- Sets sra[fight] to 1 when a new combat round came in since the last word. MIP sends it right after the hits of the round.;
+#alias .sraFightCheck {
+    #var sra[fight] 0;
+    #local sraR 0;
+    #if {&mip[round]} {
+        #local sraR {$mip[round]};
+    };
+    #if {$sraR != 0 && "$sraR" != "$sra[round]"} {
+        #var sra[fight] 1;
+    };
+    #var sra[round] {$sraR};
+};
+
+#NOP -- A fight cut into this word, so its answer is thrown away. It and the rest of the batch go back to the front of the queue.;
+#NOP -- A word that was cut into three times is left out, and the report names it.;
+#alias .sraFightStart {
+    #undelay {sraWord};
+    #local sraI 0;
+    #loop {&sra[batch][]} {$sra[bi]} {sraI} {
+        #local sraW {$sra[batch][$sraI]};
+        #math sra[count] {$sra[count] - 1};
+        #if {$sraI == $sra[bi]} {
+            #if {!&{sra[tries][$sraW]}} {
+                #var sra[tries][$sraW] 0;
+            };
+            #math sra[tries][$sraW] {$sra[tries][$sraW] + 1};
+            #if {$sra[tries][$sraW] >= 3} {
+                #list sra[cut] add {$sraW};
+                #continue;
+            };
+        };
+        #list sra[queue] insert {1} {$sraW};
+    };
+    #NOP -- The answers still on their way are not kept, only the markers and misses among them stay hidden.;
+    #class {sraCapture} {kill};
+    #class {sraCapture} {open};
+    #gag {^That is not here or it is uninteresting};
+    #gag {^You find nothing of interest.$};
+    #gag {^Can't find room.$};
+    #gag {^There is no reason to 'zqsra};
+    #class {sraCapture} {close};
+    .sraEcho {<ffa>A fight started, the search goes on when it is over.<088> (sra stop to stop)};
+    #var sra[quiet] 0;
+    #delay {sraFight} {.sraFightWait} {1};
+};
+
+#NOP -- Looks once a second whether the fight is still going. After sra[calm] seconds without a new round the search goes on.;
+#alias .sraFightWait {
+    #if {"$sra[state]" != "run"} {
+        #return;
+    };
+    .sraFightCheck;
+    #if {$sra[fight]} {
+        #var sra[quiet] 0;
+    } {
+        #math sra[quiet] {$sra[quiet] + 1};
+    };
+    #if {$sra[quiet] < $sra[calm]} {
+        #delay {sraFight} {.sraFightWait} {1};
+        #return;
+    };
+    #class {sraCapture} {kill};
+    .sraEcho {<088>The fight is over, &sra[queue][] words to go.};
     .sraNext;
 };
 
@@ -627,19 +722,21 @@
     #var sra[word] {$sra[batch][1]};
     #var sra[answer] {};
     #var sra[hit] 0;
+    .sraFightCheck;
     .sraListen;
     #foreach {$sra[batch][%*]} {sraBW} {
         #math sra[count] {$sra[count] + 1};
+        #NOP -- esearch is a normal search that tells the top explorers and questers more.;
         #if {"$sraBW" == "plain search"} {
             #loop {1} {$sra[plain]} {sraP} {
-                #send {search};
+                #send {esearch};
             };
         } {
             #send {examine $sraBW in room};
             #if {"$sra[floor][$sraBW]" == "1"} {
                 #send {examine $sraBW};
             };
-            #send {search $sraBW};
+            #send {esearch $sraBW};
         };
         #send {zqsra$sra[count]};
     };
@@ -831,6 +928,7 @@
 #alias .sraDone {
     #class {sraCapture} {kill};
     #var sra[state] idle;
+    #undelay {sraFight};
     .sraReport;
 };
 
@@ -904,6 +1002,14 @@
         #unvar sraPad;
     };
     #echo {<fff>Room:<088> $sra[room]   <fff>Searched:<088> $sra[count] words   <fff>Hits:<088> &sra[hits][]};
+    #if {&sra[cut][] > 0} {
+        #var sraText {};
+        #foreach {$sra[cut][%*]} {sraW} {
+            #cat sraText { $sraW};
+        };
+        #echo {<faa>Not searched, a fight got in the way every time:<088>};
+        .sraWrap;
+    };
     #if {$sra[capped]} {
         #echo {<faa>Stopped adding words at $sra[maxall] (sra[maxall]), so some were left out.<088>};
     };
@@ -973,6 +1079,7 @@
         #undelay {sraWord};
         #undelay {sraLookWait};
         #undelay {sraBatch};
+        #undelay {sraFight};
         #class {sraCapture} {kill};
         #var sra[state] idle;
         .sraEcho {<faa>Stopped.<088>};

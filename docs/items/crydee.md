@@ -32,6 +32,7 @@ Items from [Crydee](../areas/crydee.md) in Chaos. In the game: `idata crydee`
 - **About:** Magic bag for loot. Capacity differs from bag to bag, from tiny to huge, and the only way to learn it is to fill it, so test each one found. Seems to turn up in the Chaos Sewers, after quite a few mobs.
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** misc
+- **Drops as:** Bag (other items can share this look)
 - **Weight:** light
 - **Examine:** This is an infamous Bag of Devouring. Placing objects within it will result in their destruction. Many scholars believe that, in actuality, the devoured objects are transported to another dimension. Regardless, it can be either a curse or a blessing to have in one's possession. Owners should take heed. You can put things in it. It looks light.
 

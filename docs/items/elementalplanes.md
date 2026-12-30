@@ -59,4 +59,9 @@ Items from [Elemental Planes](../areas/elementalplanes.md) in Fantasy. In the ga
 
 - **Note:** Light source. From Fantasy: \<portal, 12n, leave, 11n, 7e, 4n, enter\> Return to Fantasy: \<leave, 12w, s, portal\> Once you've entered the Mage Tower, travel \<u, kill guardian\> 40k : Guardian of the Arch Mage 39k : Guardian of the Arch Mage Aggressive enemy on this step. Travel \<portal, 2nw, kill elemental\> 104k : A Fire Elemental \<get jar\> A small jar of fire This jar contains the remains of what use to be a fire elemental. Atop the jar is a silver lid which prevents the contents from escaping. Inside the jar is a small ball of fire which is about a thousand shades of orange, all at once. It looks light. NOTE: This jar will count as 2 light sources as long as you keep it in your inventory. Return to Fantasy from Elemental Planes: \<2se, portal, d, leave, s, 12w, portal\>
 
+### A Tome of 'A Farmer's Journey', Volume II
+
+- **Weight:** light
+- **Examine:** This simple leather bound book is the second volume in the series 'A Farmer's Journey', penned by none other than Paul the Farmer. It looks well worn and the fiddlehead sketched out on the front cover is quite faded. Perhaps you can read it? Tradeskill : Farmer Minimum Skill: 33 Trivial Skill: 66 It looks light.
+
 [All items](../items.md)

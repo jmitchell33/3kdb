@@ -44,6 +44,7 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 ### Black Warhammer
 
 - **Before identify:** mace
+- **Drops as:** A shining, mithril warhammer, A long, mithril warhammer (other items can share this look)
 - **WC in game:** 16 (blunt)
 - **Level:** 10
 - **Weight:** light
@@ -121,6 +122,7 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 
 ### Whip of Lightning (enchanted)
 
+- **Bind:** BOP, binds when you pick it up
 - **WC in game:** 50 (electric)
 - **Level:** 25
 - **Legendary:** yes

@@ -17,7 +17,7 @@
 
 ## Counted kills
 
-One bot round gave 49,321 coins (with 7/7 fleecing) and 69 items, and 3,400 bonus eternal gxp was seen.
+One bot round gave 49,321 coins (with 7/7 fleecing) and 69 items, and 3,500 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|

@@ -33,7 +33,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Anchorman](areas/anchorman.md) | 1.2M to 3.5M | Good |  | anchorman |
 | [Android Showroom](areas/androidshowroom.md) | 34 to 62.8M | Neutral, good - 1 (apple fanboy) | yes | android |
 | [Antietam Battlefield](areas/antietambattlefield.md) | 8k to 30k | Neutral - 6 (confederate cavalry, confederate infantry, confederate light artillery, general george b. mcclellan, general robert e. lee, union infantry) |  | antietam |
-| [Aquarium](areas/aquarium.md) | 7k to 20k | Good - 1 (bottlenose dolphin) Evil - 1 (sea snake) |  | aquarium |
+| [Aquarium](areas/aquarium.md) | 7k to 20k | Good - 2 (bottlenose dolphin, french angelfish) Evil - 1 (sea snake) |  | aquarium |
 | [Archon](areas/archon.md) | 209 to 4k | Good - 7 (archer, benevolent wizard, knight, phoenix, stone golem, unicorn, ...) Evil - 7 (banshee, basilisk, dragon, evil looking mage, evil sorceress, goblin, ...) |  | archon |
 | [Ashridge Acres](areas/ashridgeacres.md) | 8k to 61k | Neutral - 6 (construction foreman, estate manager, guardian monchie, king monchie, queen monchie, small monchie) |  | ashridge |
 | [Atlantis](areas/atlantis.md) | 80 to 55k | Good - 1 (briareus the guard), neutral - 2 (cro-magnon man, neptunus the forger) |  | atlantis |
@@ -275,7 +275,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Altar of the Elements](areas/altaroftheelements.md) |  |  |  |  |
 | [An Amethyst Tower](areas/anamethysttower.md) |  |  |  |  |
 | [Ancient Dolmen](areas/ancientdolmen.md) | 156 to 6k | Evil - 3 (bandits) Good - 2 (children) |  | ancientdolmen |
-| [Ant Hole](areas/anthole.md) | 20k to 1.3M | Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 12 (arachnid beast, arachnid soldier, arachnid warrior, arachnus the arachdaemon (deity), corrinsyl the mosquito daemoness (horrid), hive queen, ...) Neutral - 67 (adamant of amber, adamant of amethyst, adamant of aquamarine, adamant of emerald, adamant of garnet, adamant of jade, ...) |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
+| [Ant Hole](areas/anthole.md) | 20k to 1.3M | Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 15 (arachnid beast, arachnid soldier, arachnid warrior, arachnus the arachdaemon (deity), azuria, primal centipede of ice, corrinsyl the mosquito daemoness (horrid), ...) Neutral - 72 (adamant of amber, adamant of amethyst, adamant of aquamarine, adamant of emerald, adamant of garnet, adamant of jade, ...) |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
 | [Arcanarton](areas/arcanarton.md) | 204 to 49k | Evil - 2 (dark bishop of arcanarton, follower of arcanarton) |  | arcanarton |
 | [Around the Town of Angelo](areas/aroundthetownofangelo.md) | 74 to 153k | Good - 3 (off-duty guard, town guard of angelo, town peasant) Evil - 7 (goliath, kargile, off duty tower guard, tower guard of the bronze order, tower guard of the golden order, tower guard of the silver order, ...) Neutral - 1 (castle servant) |  | angelo, angelo-elves, angelo-caves, angelo-forest, monteswell |
 | [Aruwin's Windmill](areas/aruwinswindmill.md) | 81 to 389 | Good - 1 (apprentice miller) Neutral - 1 (journeyman apprentice miller) |  | windmill |
@@ -413,6 +413,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Kelon](areas/kelon.md) | 326 to 909 | Neutral - 5 (bear cub, chittering squirrel, large tomcat, shipwrecked sailor, spiny starfish) |  | kelon |
 | [Kingdom of Zanros](areas/kingdomofzanros.md) | 15k to 42k | Good - 2 (deer, elven scout) Evil - 1 (dingy goblin) |  | kingdomofzanros |
 | [Kourlyn Temple](areas/kourlyntemple.md) | 8k to 27k | Evil - 11 (aviarol, cohesard, devourer, gargoyle, imp, mistwraith, ...) Neutral - 2 (djinn, effriit) |  | kourlyntemple |
+| [Lair of the Kraken](areas/krakenlair.md) | 42k to 726k | Evil - 2 (kraken, water elemental prince) Neutral - 2 (minotaur fish, water elemental) |  | krakenlair |
 | [Lair of the Matriarch](areas/lairofthematriarch.md) | 53 to 951k | Repulsive and Loathsome - 1, evil - 1 (acerba, matriarch of the swamp (dragon)) |  | lairofthematriarch |
 | [Lair of the Ogre](areas/lairoftheogre.md) |  |  |  |  |
 | [Land of the Ice People](areas/landoftheicepeople.md) | 71 to 110k | Neutral - 5 (crystal elder, ice child, ice man, ice woman, ice youth) |  | icyblue |
@@ -487,12 +488,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Sarkath Khan](areas/sarkathkhan.md) | 34 to 10k | Good - 2 (cute chipmunk, cute squirrel) Evil - 3 (filthy warrior, hugur huggtand, ugly snottling) |  | sarkathkhan |
 | [Scorpion Caves](areas/scorpioncaves.md) | 2k to 3k | Good - 2 (scorpion guard, scorpion queen) |  | scorpioncaves |
 | [Sea of Suffering](areas/seaofsuffering.md) | 16k to 144k | Good |  | seaofsuff |
-| [Seacave](areas/seacave.md) | 8.6k to 102k | Evil - 2 (head of bartek, tentacle of bartek) Neutral - 3 (fur seal, sea lion, sea snake) |  | seacave |
-| [Seahaven](areas/seahaven.md) | 9k to 104k |  |  |  |
-| [Seal](areas/seal.md) | 14k to 27M | Good - 17 (abrevis the white, guardian of the order, aris the luminant, guardian of the order, calian, apprentice conjurer, catlen the morose, guardian of the order, destaul the venerable, guardian of the order, dostavel the wolf, guardian of the order, ...) Evil - 47 (adamantine hulk (bloody), anaxcleos the mad, fallen titan lord of ambragon, angelia, the water nymph, canacryla, the water nymph, craxolmx, field marshal of the infernal armies, disgusting jumbler, ...) Neutral - 7 (air elemental, arlane, supreme sorceress of the shining star, fire elemental, giant slug, giant stone warrior, water elemental, ...) |  | seal |
+| [Seacave](areas/seacave.md) | 8.6k to 102k | Evil - 2 (head of bartek, tentacle of bartek) Neutral - 4 (crab, fur seal, sea lion, sea snake) |  | seacave |
+| [Seahaven](areas/seahaven.md) | 9k to 104k | Neutral - 1 (ice dragon) |  |  |
+| [Seal](areas/seal.md) | 14k to 27M | Good - 17 (abrevis the white, guardian of the order, aris the luminant, guardian of the order, calian, apprentice conjurer, catlen the morose, guardian of the order, destaul the venerable, guardian of the order, dostavel the wolf, guardian of the order, ...) Evil - 48 (adamantine hulk (bloody), anaxcleos the mad, fallen titan lord of ambragon, angelia, the water nymph, canacryla, the water nymph, craxolmx, field marshal of the infernal armies, disgusting jumbler, ...) Neutral - 7 (air elemental, arlane, supreme sorceress of the shining star, fire elemental, giant slug, giant stone warrior, water elemental, ...) |  | seal |
 | [Serinth: The 2nd Dimension](areas/serinththe2nddimension.md) | 2k to 568M | Good - 5 (castle guard, durantalist, poritha zican, salinsha, tanary treeheart) Evil - 3 (dorthinick autuick, satarus the lizardmen king (royal), skeletal warrior lord (extremely deadly)) |  | serinth-castle, serinth-castle-easy, serinth-wex, serinth2, lucanus |
 | [Serinth](areas/serinth.md) | 71 to 6.6M | Evil - 1 (skeletal warrior), good - 1 (sholitia nothorin the unseen thief/mage) |  | serinth |
 | [Shadow Dragon Lair](areas/shadowdragonlair.md) | 311k to 327k | Evil - 1 (ancient shadow dragon) |  | shadowdragonlair |
+| [Shadow Prison](areas/shadowprison.md) | 140k to 2.3M | Evil - 6 (detherus, mist demon, nosfentor, shadow demon, shadow serpent, shapeshifter) |  | shadowprison |
 | [Shadow Tree](areas/shadowtree.md) | 28k to 35k | Evil - 1 (black mass, ripping at the fabric of reality) |  | shadowtree |
 | [Shadowborn Manor](areas/shadowbornmanor.md) |  |  |  |  |
 | [Shansabyk's Castle](areas/shansabykscastle.md) | 43k to 1.4M |  |  |  |

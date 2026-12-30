@@ -2792,12 +2792,8 @@
     #if {$craft_farming[data][travel_toggle] == 1} {
         #if {$craft_farming[data][go_toggle] == 0} {
             #var craft_farming[data][go_toggle] 1;
-            go farm_store;
-            #delay {farm_d_store_go} {
-                #var craft_farming[data][go_toggle] 0;
-                #echo {<ffa>┌── STEP 2: PURCHASING SUPPLIES ───┐<088>};
-                auto_buy_supplies
-            } {10}
+            #NOP -- The trip waits until you are really in the store, so rides on the way work (common/trip.tin);
+            .trip {the farm store} {farm_store} {.farm_store_there} {stay}
         }
     };
     #else {
@@ -2806,6 +2802,14 @@
             #echo {<ffa>┌── STEP 2: PURCHASING SUPPLIES ───┐<088>};
             auto_buy_supplies
         } {5}
+    }
+};
+
+#alias {.farm_store_there} {
+    #var craft_farming[data][go_toggle] 0;
+    #if {$craft_farming[data][auto_active] == 1} {
+        #echo {<ffa>┌── STEP 2: PURCHASING SUPPLIES ───┐<088>};
+        auto_buy_supplies
     }
 };
 

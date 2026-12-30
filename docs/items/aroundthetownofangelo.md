@@ -115,7 +115,7 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 | A very sharp, oak staff (enchanted) |  |  | Elven Royal Guard |
 | Wooden club | Mace | WC 28 | Large Ogre, Large Orc |
 | Wooden practice sword | Sword | WC 8 | Town Guard |
-| A wooden spear |  |  | Kobold |
+| A wooden spear | Polearm | WC 12 | Kobold |
 
 ## Details
 
@@ -310,6 +310,11 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 - **Weight:** light
 - **Examine:** This long straight stick made of wood is used to shoot the game of pool. The cue is stained a rich brown color and the shaft is worn from use. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) This weapon gains benefits from your polearm weapon skill. This weapon deals blunt damage. It looks light.
 
+### Pyrite ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, pyrite ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Sceptre of Maleena
 
 - **Weight:** light
@@ -379,5 +384,11 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 - **WC in game:** 8 (blunt)
 - **Weight:** light
 - **Examine:** This long wooden sword isn't very sharp and appears to be used for practice purposes. Although primarily made of wood, it does have lead lining to give it proper weight allowing one to practice sword skills without causing fatal injury. This weapon is in perfect condition. This weapon's classifications: 8 (blunt) This weapon gains benefits from your sword weapon skill. This weapon deals blunt damage. It looks light.
+
+### A wooden spear
+
+- **WC in game:** 12 (edged)
+- **Weight:** light
+- **Examine:** A standard wooden spear, used by the Maze's Kobold inhabitants. This weapon is in perfect condition. This weapon's classifications: 12 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It looks light.
 
 [All items](../items.md)

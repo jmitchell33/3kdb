@@ -22,7 +22,7 @@ One bot round gave 18,843 coins (with 6/6 fleecing) and 22 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A Mugger | 6,910 to 13,772 | 345 | 770 | 26 | Mugger's Club, Poor fragment of blasting, An Ogre Mask, A Dwarf Mask |
+| A Mugger | 6,910 to 13,772 | 344 | 770 | 26 | Mugger's Club, Poor fragment of blasting, An Ogre Mask, A Dwarf Mask |
 | A Big Ogre | 9,096 to 10,271 | 329 | 734 | 1 | Big Club |
 | A Huge Rat | 9,797 to 10,244 | 0 | 0 | 0 |  |
 | A Mean Dwarf | 9,168 to 9,601 | 642 | 1,154 | 1 | Big Knife |

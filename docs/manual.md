@@ -482,6 +482,8 @@ If a bot is running, `go` pauses it first. With a bot loaded, `go_back` goes to 
 
 `go` checks first that the map is in the room you are in, by the room name and exits the game sends. When they don't match it stays put and shows both rooms, because a walk from the wrong room ends up anywhere. Type `findhere` to put the map right (`findhere-auto` when more than one room fits), then `go` again. If the map is right after all, `go <speedrun> anyway` skips the check. The warning also shows with the `go_echo` toggle off.
 
+The maze west of the Section Z arcade (The Rejected Game) spins while you are in it, so `go` to anywhere else is blocked in there and tells you how to get out. `go maze_exit` works: it walks to the way out one room at a time and fights each mob that blocks, because you can't walk past them. The map turns along with the maze by itself. If it is wrong anyway, `rotate`, `findhere` and `findhere-auto` all find your room again. Then `exit` steps out to the arcade, and your own `brief` setting comes back as soon as you are out. The other ways out are a port, or dying to a mob.
+
 Inside the Section Z game, `go` leaves by pausing the game, which doesn't work in a fight, so in a fight it waits until the fight is over. `go_back` takes you back in through the title screen with `unpause game`.
 
 In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.
@@ -497,8 +499,12 @@ A bot whose start room is in one of these step walk areas (`+bot` or a bot cycle
 **How `go` and `+bot` find their way.** Both are meant to work from anywhere on the mud. The map finds the shortest way from the room you're in to the room you asked for, and three things make up that way:
 
 - **Exits** are the plain moves and words between two rooms (`n`, `enter`, `climb wall`). They are sent all at once, so this part is instant.
-- **Rides** are for connections that take time or have to be waited for, like a shuttle, a boat, an elevator or a long fall. The walk gets on, waits until you're let out, then goes on by itself. They are in `common/map/rides.tin`.
-- **Step zones** are for places where something can stop a move, like a guard, a slippery floor or wind. The walk goes one room at a time there, kills what is in the way and goes on. They are in `common/areas/stepwalk.tin`.
+- **Rides** are for anything that carries you and takes a while, like a shuttle, a boat, an elevator or a long fall. `go` normally sends all its moves at once, so the ones after boarding would fail while you're still on the boat. At a ride the walk stops, gets on, waits until you arrive, then walks the rest by itself. They are in `common/map/rides.tin`.
+- **Step walks** (called `swalk` in the files) are for places where something can stop you on the way, like a guard, a slippery floor or wind. If one move is blocked, the rest would still go out and you'd end up lost. So the walk takes one step, looks at the room, kills what is in the way, and only then takes the next step. An area that works like this is called a step zone. They are in `common/areas/stepwalk.tin`.
+
+In short: if something carries you, it's a ride. If you walk yourself but something can stop you, it's a step walk. You don't have to do anything for either. `ridestop` calls off a ride, and `walkstop` stops a step walk.
+
+A **trip** goes somewhere, does something there and comes back, like `dcoffin` and `scoffin` or the `coffinDonate` and `coffinSell` strategies. It works from anywhere, with a bot running or not: the bot is paused, the fight is finished first, and every ride and step walk on the way there and back is waited for. The Section Z game is paused and unpaused for you, and it goes back into the Chaos Sewers through the bowl. Back in the same room the bot goes on by itself. Where the map has no way out and back, it says so and the bot just carries on. `tripstop` calls a trip off.
 
 If something still blocks a plain walk halfway, like a locked door, a message says so two seconds later. It names the room you are in and the room the map has when those differ, and tells you to use `findhere`. Commands that were waiting for the walk to arrive, like the ones `getmarble` sends, are dropped then.
 
@@ -547,6 +553,8 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 - `mapsearch <text>` searches room names and notes.
 - `mappath <text>` finds a path to a matching room and shows it.
 - `ridestop` stops a ride (truck, shuttle, boat, or the search for the Chaos TV and the like) and drops the rest of the walk.
+- `walkstop` stops a step walk (the careful walk that goes one room at a time) where you are. Type your `go` again to go on.
+- `tripstop` calls off a trip that goes somewhere and comes back by itself, like `dcoffin`, `scoffin` or `curenow`.
 
 ### Look up an area
 
@@ -569,6 +577,7 @@ Log out and back in, then `go mytarget`. A name that's already in the list is re
 - `adata nobot` lists the areas that have no 3kdb bot.
 - `adata unknown` lists the areas where 3kdb is missing something, and what. `adata unknown class` (or `directions`, `align`, `creator`, `mobs`) lists just those, and `adata unknown parts` the areas with a spot nobody has solved yet.
 - A realm typed in full goes with any of these, like `adata fantasy 100k` or `adata chaos nobot`.
+- `adata all` lists every area.
 - `adata realms` shows the realms and how many areas each has, plus the bots that search a whole realm (like `findtv` in Chaos and `findevent` in Fantasy). `adata realm <realm>` lists those bots under its areas too.
 
 Areas and mobs whose bot round was counted also have what they gave. Coins depend on your fleecing mskill, so each area says what level it was counted with (the Flc column in the lists). Less fleecing gives fewer.
@@ -625,9 +634,13 @@ Every quest is also in [quests.md](quests.md), to read or search outside the gam
 
 `artdata` lists every guild artifact, grouped by guild, with what it does and any notes. `wddata` does the same for world drops. A word after either one keeps only the rows that have it somewhere, so `artdata necro` shows the necromancer ones and `wddata regen` the drops that give regen. `artdata help` and `wddata help` explain them. The details come from [wemudtogether.com](https://wemudtogether.com/artifacts-and-world-drops/), plus the items 3kdb watches for that the site doesn't list, marked with a note.
 
-`idata` looks up gear in 3kdb's own item data: 1668 weapons, armour, bags, light sources and other items (potions, wands, scrolls, books, food) built into 3kdb, plus what has been learned in game. `idata` on its own lists every item in a table (number, name, kind, slot, WC for weapons or AC for armour, area, and a * for items examined in game), with the commands at the bottom. `idata <words>` lists the items whose name, area, mob or note has all the words, and shows the full card when only one fits. A slot word lists that slot (`idata boots`, and `sword` or `axe` takes the two handed ones too) and can go with other words (`idata ring cha`). `idata kills 100k` lists what drops from mobs of 100k class and up, biggest first (a range like `idata kills 50k-120k` works too), and `idata kills halo` what drops in one area or from one mob. `idata random` lists the identified items that are random drops, the ones that only show as a plain sword or ring until they are identified, and which area drops the most of those. Add a kind or words, like `idata random swords` or `idata random sword +2`. `idata <number>` shows that row of the last list. The card shows which slot the item takes (Light body for a cloak, Wielded for a weapon), an `equip` row that says to wear or wield it and which weapon skill it uses, resists spelled out (or damage for weapons) by type, the WC (weapons) or AC (armour), binding, the mob class, the area and mob, and how to get there: the area's `go` speedrun and the walk from the portal and back when 3kdb has data for that area. Items examined in game also show the wc and resists from the game, level, legendary, bound, condition, weight, set, special, the whole examine text, how often each was looted and the mob, area and room it came from. Items that had to be identified also show the name they had before identify. A word in braces in the game's name, like `{unyielding}`, is the same as the list's `(unyielding)`. A few items the game names differently from the list (Balangool gear with a Bright Orange Aura is the list's scaler 150 set) show the list's card. A card with a `checked` row is an item nobody has held yet since it was added, so its details can be out of date. `idata items` lists the potions, wands, scrolls and other things you don't wear, and `idata potions`, `idata scrolls`, `idata wands`, `idata books` and `idata food` list one kind. `idata heavy body` lists the armour that goes on the heavy body. Unknown is a real slot in the game's eq list, while Misc holds everything that fits no other kind. `idata help` explains it.
+`idata` looks up gear in 3kdb's own item data: 1668 weapons, armour, bags, light sources and other items (potions, wands, scrolls, books, food) built into 3kdb, plus what has been learned in game. `idata` on its own lists the first items in a table and `idata all` every one (number, name, kind, slot, WC for weapons or AC for armour, area, and a * for items examined in game), with the commands at the bottom. `idata <words>` lists the items whose name, area, mob or note has all the words, and shows the full card when only one fits. A slot word lists that slot (`idata boots`, and `sword` or `axe` takes the two handed ones too) and can go with other words (`idata ring cha`). `idata kills 100k` lists what drops from mobs of 100k class and up, biggest first (a range like `idata kills 50k-120k` works too), and `idata kills halo` what drops in one area or from one mob. `idata random` lists the identified items that are random drops, the ones that only show as a plain sword or ring until they are identified, and which area drops the most of those. Add a kind or words, like `idata random swords` or `idata random sword +2`. `idata <number>` shows that row of the last list. The card shows which slot the item takes (Light body for a cloak, Wielded for a weapon), an `equip` row that says to wear or wield it and which weapon skill it uses, resists spelled out (or damage for weapons) by type, the WC (weapons) or AC (armour), binding, the mob class, the area and mob, and how to get there: the area's `go` speedrun and the walk from the portal and back when 3kdb has data for that area. Items examined in game also show the wc and resists from the game, level, legendary, bound, condition, weight, set, special, the whole examine text, how often each was looted and the mob, area and room it came from. Items that had to be identified also show the name they had before identify. A word in braces in the game's name, like `{unyielding}`, is the same as the list's `(unyielding)`. A few items the game names differently from the list (Balangool gear with a Bright Orange Aura is the list's scaler 150 set) show the list's card. A card with a `checked` row is an item nobody has held yet since it was added, so its details can be out of date. `idata items` lists the potions, wands, scrolls and other things you don't wear, and `idata potions`, `idata scrolls`, `idata wands`, `idata books` and `idata food` list one kind. `idata heavy body` lists the armour that goes on the heavy body. Unknown is a real slot in the game's eq list, while Misc holds everything that fits no other kind. `idata help` explains it.
 
 Every item is also in [items.md](items.md), to read or search outside the game. Each area has its own page in `docs/items/`, with random drops and items whose area isn't known on two pages of their own.
+
+`idata wc 100` lists the weapons with WC 100 and up, and `idata ac 50` the armour with AC 50 and up, lowest first. A range works too (`idata wc 50-100`), and so do slots, words and realms with them: `idata sword wc 100`, `idata fantasy ring ac 10`. `idata wc` or `idata ac` with no number starts with the highest. The number is the one in the WC/AC column, all damage or resist types added up.
+
+Long lists in `idata` and `adata` stop after 100 rows, so they come up fast. The line at the bottom says how many there are in all, and `all` at the end of the same search shows every row: `idata all`, `idata sword all`, `idata fantasy all`, `adata bonus all`, `adata mob coins all`. The number of a row that wasn't shown still opens its card.
 
 `idata cards` lists the items somebody has examined in game and `idata nocards` the ones nobody has. `idata unknown` lists the items with no area, mob or stats, and `idata unknown area` (or `mob`, `stats`) just one of those. A realm name keeps the items from that realm and `thief` the ones from areas with a mob that steals. All of them mix with a kind, a slot or words, like `idata fantasy nocards swords`.
 
@@ -988,7 +1001,7 @@ Your strategies, mob kill actions and corpse actions are saved for each guild, s
 
 Mages don't need to set their familiar's or golem's name in their character file. 3kdb learns the familiar's full name from its `<famlink>` lines (the familiar check's hidden `fcome` gets one about 20 seconds after login) and the golem's from `<name> (<type> Golem) assists <you> in the fight!`, and saves both with your other settings. The names mark your familiar with `[familiar]` in room lists and keep your golem and familiar out of the room's mob list. A name still set in a character file does no harm, the one the game shows replaces it. `toggle familiar_check` (on by default) also brings back a familiar a teleport or linkdeath left behind, see the toggle table.
 
-With a familiar, the gem and golem materials come from `ffetch`. A failed fetch (the familiar is away) holds the next one until the familiar is back, or 10 minutes, and casts find familiar to bring it back. When the familiar says it doesn't have enough coins (a thief took them), no gem or materials fetch is tried again until a kill shows you have coins. With no familiar at all, `toggle shop_fetch` buys them at the guild shop during a bot instead, see the toggle table.
+With a familiar, the gem and golem materials come from `ffetch`. A failed fetch (the familiar is away) holds the next one until the familiar is back, or 10 minutes, and casts find familiar to bring it back. When it was a golem materials fetch, it goes out again as soon as the familiar is back. When the familiar says it doesn't have enough coins (a thief took them), no gem or materials fetch is tried again until a kill shows you have coins. With no familiar at all, `toggle shop_fetch` buys them at the guild shop during a bot instead, see the toggle table.
 
 **Monk:**
 
@@ -1181,11 +1194,11 @@ Tells, party, clan, guild and high mortal chat all show in the chat window. They
 To hide someone from the chat window:
 
 - `blacklist` shows your list.
-- `blacklist+ <name>` adds someone.
-- `blacklist- <name>` removes someone.
+- `blacklist+ <name>` adds someone. For example, `blacklist+ bink` hides what Bink says, and the NOTE when Bink dies, from your chat window.
+- `blacklist- <name>` removes someone, like `blacklist- bink` to see Bink's chat again.
 - `blacklist-clear` empties the list.
 
-Blacklisted messages are still logged, and still go to Discord if you've set that up.
+Blacklisted messages and deaths are still logged, and still go to Discord if you've set that up.
 
 `th` shows your tell history.
 
@@ -1314,7 +1327,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `circle_tracker` | off | Necros: sends gs (hidden) each combat round and adds a Next Circle % line to the hpbar. Details with circle_tracker. Turns itself off at tier I and up (chalice or score) |
 | `corpse_echo` | off | Tells you when a corpse comes out of your bag, coffin or freezer |
 | `cult` | off | Jumps into the next cult game by itself |
-| `death_notify` | on | A NOTE in your chat window (and Discord general) when any player dies: who died, to what and where, from the death channel, the guild channels, the Grim Reaper or buzzards taking the corpse, a necromancer dying again, or divine judgment (a burst of them is one NOTE) |
+| `death_notify` | on | A NOTE in your chat window (and Discord general) when any player dies: who died, to what and where, from the death channel, the guild channels, the Grim Reaper or buzzards taking the corpse, a necromancer dying again, or divine judgment (a burst of them is one NOTE). Players on your `blacklist` are left out |
 | `delivery_echo` | on | Shows SPECIAL DELIVERY!!!! with the item when a psicorps delivery lands on the ground in front of you |
 | `delivery_get` | off | Sends get all when a psicorps delivery lands in front of you, so it grabs everything else on the floor too |
 | `discord_post` | off | Sends your chat over to Discord |
@@ -2131,7 +2144,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `qdata`: short form of 3kdb_quest_data. Usage: `qdata help`
 - `artdata`: lists every guild artifact with its guild, what it does and notes. A word after it keeps only the rows that have it. Usage: `artdata [word]` or `artdata help`
 - `wddata`: lists every world drop with what it does and notes. A word after it keeps only the rows that have it. Usage: `wddata [word]` or `wddata help`
-- `idata`: looks up gear in 3kdb's own item data plus what was learned in game, with resists or damage, eq slot, binding, area, mob, room, how to get there and the full examine. On its own it lists every item. Usage: `idata`, `idata <words>`, `idata <slot>`, `idata kills <class, area or mob>`, `idata random <kind or words>`, `idata keys <words>`, `idata <number>` or `idata help`
+- `idata`: looks up gear in 3kdb's own item data plus what was learned in game, with resists or damage, eq slot, binding, area, mob, room, how to get there and the full examine. On its own it lists the first items, all at the end of a search shows every row, and wc 100 or ac 50 finds weapons and armour by their number. Usage: `idata`, `idata <search> all`, `idata wc|ac <number or range>`, `idata <words>`, `idata <slot>`, `idata kills <class, area or mob>`, `idata random <kind or words>`, `idata keys <words>`, `idata <number>` or `idata help`
 - `skillscan`: lists the mudwide skills (mskills) you have points in, with how far each can go. Usage: `skillscan`, `skillscan all` or `skillscan <word>`
 - `rohscan`: what each Ring of Hearts you carry gives your mudwide skills, with the +1 or +2, and which is the best for you. Usage: `rohscan`, `rohscan box`, `rohscan look`, `rohscan last`, `rohscan skills`, `rohscan stop` or `rohscan help`
 - `rohwant`, `rohavoid`: the mudwide skills you want, and never want, on a Ring of Hearts. Usage: `rohwant <skill, skill>`, `rohwant add <skill>`, `rohwant remove <skill>` or `rohwant clear`
@@ -2150,7 +2163,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `findhere-auto`: findhere, then walk the exits that narrow it down until the room is found. Usage: `findhere-auto [steps] / findhere-auto stop`
 - `mapexplore`: walk and map every unvisited room of an area, then save. Usage: `mapexplore [area] / mapexplore stop`
 - `loadmap`: load mapper and maphelper then goto cursor vnum.
-- `rotate`: Rejected Game: line the map and inductor/crack path up with the room you are in.
+- `rotate`: Rejected Game: line the map and the inductor or crack path up with the room you are in. `go maze_exit` then walks you out.
 - `hidemap`: hide the map and give its space to the side panel, go and bots still work, saved per character.
 - `showmap`: show the map again after hidemap.
 - `mapgo`: move the map cursor to a speedrun without moving you. Usage: `mapgo <speedrun>`
@@ -2248,8 +2261,9 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 - `corpsetrig++`: raise an action priority in queue. Usage: `corpsetrig++ action name`
 - `corpsetrig--`: lower an action priority in queue. Usage: `corpsetrig-- action name`
 - `corpsetrig-kb`: toggle killing-blow only versus all blows.
-- `dcoffin`: auto run to morgue and donate coffin.
-- `dcoffin1`: donate coffin variant one.
+- `dcoffin`: goes to the morgue from anywhere, donates the coffin and comes back. A running bot goes on by itself.
+- `scoffin`: the same, but sells the coffin.
+- `dcoffin1`: like `dcoffin`, and also donates what is in the freezer and the cooler.
 - `dcoffin2`: donate coffin variant two.
 - `check_corpses`: refresh corpse inventory state.
 - `corpse_select`: unwrap deslab or uncooler next corpse by priority.
@@ -2340,7 +2354,7 @@ These are the commands listed in `dblib`, as of when this manual was written. Ru
 
 ### Chat (MIP)
 
-- `blacklist`: block names from MIP chat window (still logged and Discord). Usage: `blacklist / blacklist+ name / blacklist- name / blacklist-clear`
+- `blacklist`: block names from MIP chat window, their chat and their deaths (still logged and Discord). Usage: `blacklist / blacklist+ name / blacklist- name / blacklist-clear`, like `blacklist+ bink`
 - `sayhist`: check your say history.
 - `chatlog emotes`: turn logging emotes to the chat log on or off.
 - `mipon`: enable MIP capture class.
@@ -2544,8 +2558,8 @@ A `ROLM rune:` line says what it did: which rune it touched and for which bot or
 
 **Gentech**
 
-- `fill_cpc`: transfer item to CPC and return. Usage: `fill_cpc <item name>`
-- `heal_up`: run to gentech infirmary admit flow.
+- `fill_cpc`: goes to the Central Power Core, transfers that much power and comes back. Usage: `fill_cpc <amount>`
+- `heal_up`: goes to the Gentech infirmary, admits you and comes back once you are healed.
 - `shields`: gentech shields routine.
 - `gt-repair`: repair twice stabilize tactical on self or named target. Usage: `gt-repair optional target name`
 - `timescan`: timescan clear set query then estimate minutes to reset from flux.

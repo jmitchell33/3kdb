@@ -123,6 +123,7 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** club
+- **Drops as:** A light, ash club, A long thin, balsam club, A wicked, balsam club, A small, mahogany club (other items can share this look)
 - **WC in game:** 10 (blunt)
 - **Weight:** not too heavy
 - **Examine:** This a large wooden club. Not very impressive, but you don't doubt that it could be very potent when used in battle. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) This weapon deals blunt damage. It doesn't look too heavy.

@@ -22,4 +22,9 @@ Items from [Snowbeast](../areas/snowbeast.md) in Fantasy. In the game: `idata sn
 - **Weight:** light
 - **Examine:** This is a small ring of bone. It feels unnaturally heavy in your hand. Something appears special about this ring, yet you are not quite sure what it is. This item is legendary and you cannot possess more than one. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 edged, 1 blunt It looks light.
 
+### Electrum ring
+
+- **Weight:** very light
+- **Examine:** A small, decorated, electrum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
+
 [All items](../items.md)

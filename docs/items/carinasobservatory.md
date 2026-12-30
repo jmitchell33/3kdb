@@ -63,6 +63,11 @@ Items from [Carina's Observatory](../areas/carinasobservatory.md) in Chaos. In t
 - **Weight:** light
 - **Examine:** A small camera with dual flash bulbs, and an extra long lens for those distant shots. The silver dial on the face of the camera glistens under the light. Looking down at the film counter, you see the number 87. You wonder what film the owner of this camera was using to have so many shots available. It looks light.
 
+### Pyrite ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, pyrite ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### A silver whistle
 
 - **Weight:** light

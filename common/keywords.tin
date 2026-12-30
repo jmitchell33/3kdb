@@ -93,4 +93,44 @@
     #replace {kwOut} {{ +$}} {};
 } {2};
 
+#NOP ---------------------------------------------------------------------------;
+#NOP -- Long lists (idata, adata) stop after listMax rows, and the word all at the end of a search shows every row.;
+#NOP -- .list_ask <words>: takes that word off. listAll is 1 when it was there, listRest is what is left and listTail puts it back on.;
+#NOP -- .list_cap <rows>: puts how many of them to show in listShow. A list that is only a little longer than listMax is shown whole.;
+#NOP -- .list_foot <rows> <what they are> <command>: the line under a list, with the command that shows the rest when some were left out.;
+#NOP ---------------------------------------------------------------------------;
+#var listMax 100;
+#var listAll 0;
+#var listRest {};
+#var listTail {};
+#var listShow 0;
+#alias {.list_ask} {
+    #var listAll 0;
+    #var listTail {};
+    #var listRest {%1};
+    #regex { %1} {{^(.*?)\s+[Aa][Ll][Ll]\s*$}} {
+        #var listAll 1;
+        #var listTail { all};
+        #var listRest {&2};
+    };
+    #replace {listRest} {{^\s+}} {};
+} {2};
+
+#alias {.list_cap} {
+    #var listShow {%1};
+    #math {listEdge} {$listMax + $listMax / 5};
+    #if {!$listAll && %1 > $listEdge} {
+        #var listShow {$listMax};
+    };
+} {2};
+
+#alias {.list_foot} {
+    #format {listTotal} {%g} {%1};
+    #if {$listShow < %1} {
+        #echo {%s} {  <fff>Showing the first $listShow of $listTotal %2.<cfc> To see them all, type <ffa>%3 all<088>};
+    } {
+        #echo {%s} {  <cfc>$listTotal %2 in all<088>};
+    };
+} {2};
+
 #class {keywords} {close};

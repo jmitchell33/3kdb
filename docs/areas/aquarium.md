@@ -3,7 +3,7 @@
 **Chaos**, mob class 7k to 20k
 
 - **Creator:** Blizzard
-- **Align:** Good - 1 (bottlenose dolphin) Evil - 1 (sea snake)
+- **Align:** Good - 2 (bottlenose dolphin, french angelfish) Evil - 1 (sea snake)
 - **Rewards:** Drops seen: Glass ring from A Bull Shark, scuba from French Angelfish
 - **Rooms:** 19
 - **Reset:** Natural, usually 30-50 minutes
@@ -25,10 +25,10 @@ One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 | A Great White Shark | 19,325 | 0 | 0 | 0 |  |
 | Queen Triggerfish | 9,336 to 10,920 | 0 | 0 | 0 |  |
 | A Green Moray Eel | 9,007 | 0 | 0 | 0 |  |
+| French Angelfish | 7,828 to 8,495 | 0 | 0 | 0 | scuba |
 | A Sea Snake | 8,159 to 8,448 | 0 | 0 | 0 |  |
 | A Bull Shark | 8,432 | 0 | 0 | 0 | Glass ring |
 | A Bottlenose Dolphin | 7,729 to 8,347 | 0 | 0 | 0 |  |
-| French Angelfish | 7,828 to 8,199 | 0 | 0 | 0 | scuba |
 
 ## Mob info
 

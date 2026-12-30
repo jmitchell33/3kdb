@@ -1,0 +1,34 @@
+# Shadow Prison
+
+**Fantasy**, mob class 140k to 2.3M
+
+- **Creator:** Kendric
+- **Align:** Evil - 6 (detherus, mist demon, nosfentor, shadow demon, shadow serpent, shapeshifter)
+- **Rewards:** Nosfentor lord of the shadow: The horn of Nosfentor, Shadow Axe (enchanted). Detherus, shadow lord of the fifth circle: The horn of Detherus, Shadow Sword (enchanted). Shadow demons and Shadow lords of the first circle: Shadowmail armour. Most mobs: gem dust, sometimes a gem
+- **Rooms:** 345
+- **Reset:** Natural, usually 30-50 minutes
+- **Getting there:** go shadowprison, touch matrix
+- **Getting back:** nexus, from any room that has that exit
+- **Note:** Inside the Mystic Seal, through the crystal matrix at the shadowy dead end. The layout never changes, but every room gets a new name each time and all the exits are spelled out. After about 12 to 30 moves the shadows throw you to another part of it. The map marks you as lost, then finds you again by the exits after a few rooms. To leave, find a room with a nexus exit, which takes you back to the dead end. A blackness exit leads to Nosfentor lord of the shadow, and flee takes you back out. A despair exit leads to the lair of the beast, where Detherus, shadow lord of the fifth circle, waits, and out takes you back. The Shadow gear (axe, sword and Shadowmail) seems to vanish once you leave the prison, bags or not. Nothing in here steals.
+- **Bot mobs:** Nosfentor lord of the shadow; Detherus, shadow lord of the fifth circle; A shadow serpent; A mist demon; Shadow lord of the fourth circle; A shadow shapeshifter; A shadow demon-ape; Shadow lord of the third circle; A shadow demon; Shadow lord of the second circle; Shadow lord of the first circle
+- **Bots:** `shadowprison`
+
+[All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 6/6 fleecing) and 115 items, and 1,100 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Nosfentor lord of the shadow | 2,307,192 | 0 | 0 | 111 | An emerald gem, topaz dust, The horn of Nosfentor, Shadow Axe (enchanted) |
+| Detherus, shadow lord of the fifth circle | 1,591,299 | 0 | 0 | 111 | A diamond gem, ruby dust, The horn of Detherus, Shadow Sword (enchanted) |
+| A shadow serpent | 792,961 to 858,694 | 0 | 0 | 106 | ruby dust, A diamond gem, sapphire dust, emerald dust, diamond dust, topaz dust, A topaz gem |
+| Shadow lord of the fourth circle | 691,438 to 803,474 | 0 | 0 | 108 | diamond dust, sapphire dust, topaz dust, An emerald gem, ruby dust, A topaz gem, emerald dust, A sapphire gem, A diamond gem, Shadowmail gloves, A ruby gem |
+| A mist demon | 746,982 to 795,429 | 0 | 0 | 105 | ruby dust, emerald dust, A sapphire gem, sapphire dust, diamond dust, A diamond gem, topaz dust |
+| A shadow shapeshifter | 601,757 to 657,970 | 0 | 0 | 102 | ruby dust, emerald dust, sapphire dust, topaz dust, An emerald gem, A sapphire gem |
+| A shadow demon-ape | 575,617 to 635,125 | 0 | 0 | 108 | emerald dust, sapphire dust, A ruby gem, topaz dust, diamond dust, ruby dust, Shadowmail gloves, A topaz gem, A sapphire gem |
+| Shadow lord of the third circle | 447,953 to 513,129 | 0 | 0 | 108 | ruby dust, emerald dust, A sapphire gem, topaz dust, diamond dust, A diamond gem, sapphire dust |
+| A shadow demon | 391,901 to 417,588 | 0 | 0 | 104 | ruby dust, emerald dust, diamond dust, An emerald gem, A sapphire gem, topaz dust, Shadowmail armour, Shadowmail boots |
+| Shadow lord of the second circle | 208,822 to 244,546 | 0 | 0 | 107 | topaz dust, diamond dust, A topaz gem, emerald dust, A ruby gem, ruby dust |
+| Shadow lord of the first circle | 140,557 to 152,016 | 0 | 0 | 104 | sapphire dust, emerald dust, A diamond gem, diamond dust, A topaz gem, Shadowmail armour |

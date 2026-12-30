@@ -374,6 +374,11 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 - **Weight:** not too heavy
 - **Examine:** These are the long, needle-like teeth of a healthy and powerful creature of The Land. This weapon is in perfect condition. This weapon's classifications: 20 (edged) 12 (poison) You must be level 10 to wield this weapon. This weapon deals edged and poison damage. It doesn't look too heavy.
 
+### A Tome of 'A Farmer's Journey', Volume II
+
+- **Weight:** light
+- **Examine:** This simple leather bound book is the second volume in the series 'A Farmer's Journey', penned by none other than Paul the Farmer. It looks well worn and the fiddlehead sketched out on the front cover is quite faded. Perhaps you can read it? Tradeskill : Farmer Minimum Skill: 33 Trivial Skill: 66 It looks light.
+
 ### A Tome of 'Enhancing Enchanting', Volume I
 
 - **Weight:** light

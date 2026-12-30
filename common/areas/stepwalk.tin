@@ -1,6 +1,18 @@
 #class {stepwalk} {kill};
 #class {stepwalk} {open};
 
+#NOP -- WHAT IS A STEP WALK (SWALK)?;
+#NOP --   swalk is short for step walk. It is a walk that takes one step, looks at the room, and only then takes the next step.;
+#NOP --   The problem: go sends all its moves at once. If a guard stops one of them, the rest still go out and you end up lost.;
+#NOP --   The fix: in the areas listed in this file, go takes one step at a time. It kills what blocks the way and then walks on.;
+#NOP --   Example: in the Catacombs a statue can block the way down. The walk stops there, kills the statue and goes on down.;
+#NOP --   An area that works like this is called a step zone. Everywhere else go is still the normal fast walk.;
+#NOP --   Players don't have to do anything for it. Lines that start with Walk back: say what it is doing, and walkstop stops it.;
+#NOP --;
+#NOP -- STEP WALK OR RIDE?;
+#NOP --   Use a step walk when you walk yourself, but something can stop you on the way.;
+#NOP --   Use a ride (common/map/rides.tin) when something carries you and you have to wait, like a boat or an elevator.;
+#NOP --;
 #NOP -- STEP ZONES IN SHORT;
 #NOP --   Use one when a mob or the room itself can stop a move on the way somewhere. Something that only carries you is a ride.;
 #NOP --   Rides are in common/map/rides.tin, which also explains how rides, step zones and the map work together.;
@@ -22,6 +34,7 @@
 #NOP --   A mob that attacks is fought until the room is quiet again before the next step, never walked past.;
 #NOP --   Mystic Seal: earth elementals step in the way of some moves until they are killed.;
 #NOP --   Mystic Seal Titan ruins: a titan bars the way up the path until it is killed.;
+#NOP --   Shadow Prison in the Mystic Seal: the shadows throw you into another part of it now and then, so the exits are compared.;
 #NOP --   Fallout Shelter: Core Guards block the core passages. The walk stops at each one, going in and coming out, for you to kill.;
 #NOP --   The ladders in its elevator shafts drop you to the bottom now and then, and the walk climbs on from there.;
 #NOP --   Temple of Drackonus blood pool: sharks swim into your path until they are killed.;
@@ -45,6 +58,7 @@
 #NOP --   Dragonball Z Korin's Tower: Piccolo stands in the way in until he is killed.;
 #NOP --   Drow Maze: the Drider Guards in the shed and the drow on the landing under it, then the drow, troll, hell hound and guards above the four stairs down die before each step down.;
 #NOP --   Going down past them lands you in Hell.;
+#NOP --   Ant Hole centipede hub: threads bar the way down and filaments the way up, one for each primal centipede that is alive.;
 #NOP --   Askar's Aviary: the Mintak guard in the Reception Room steps in the way south until he is paid or killed.;
 #NOP --   Pandaemonium 1.0 and 2.0: the huge demon, Orus and the daemon guards block moves until killed.;
 #NOP --   Hellpit lies past the same huge demon, so it is in the Pandaemonium 1.0 zone.;
@@ -64,6 +78,7 @@
 #NOP --   Dragonball Z Snake Way: a street sweeper pushes you off if you walk on past it, so it is killed first.;
 #NOP --   If you fall anyway, into the fountain in HFIL, the walk holds until you land, then goes on from there.;
 #NOP --   Bukken Tunnels river: the climb back up the hole fails now and then, so it is tried again.;
+#NOP --   Seacave: the boulder only drops you into the fissure when your feet slip, so it is pushed until they do.;
 #NOP --   Portal of Life: Illithids keep you from going on until they are dead, and most of the cave animals attack.;
 #NOP --   Catapult: about ten Stirges attack in the Dark Cave and keep you there until they are dead.;
 #NOP --   Mordenheim's Manor: the climb out of the Power Room under the manor fails now and then, so it is tried again.;
@@ -81,6 +96,7 @@
 #NOP --   NASTAR: guards on the second, fourth and fifth floors hold you in the room until they are dead.;
 #NOP --   Death Taco: the way out drops to the floor under the slide, and roaches and the Rabid Chihuahua there keep you in until they are dead.;
 #NOP --   Mirrindar under the Grand Hall of Rohm Giddor: the mirror walls shift as you walk, so each step takes a way that is open now.;
+#NOP --   Rejected Game: resistors, transistors and capacitors block the halls until they are dead. The maze turns now and then, and the next step is picked from the turned map.;
 #NOP -- A bot start (+bot, a bot cycle) whose start room is in a zone walks there the same way, see .swalk_hold_bot.;
 #NOP -- go (maphelper.tin) uses it too.;
 #NOP -- A go out of a zone with out 1 steps until it has left the zone, then speedwalks the rest.;
@@ -88,7 +104,7 @@
 #NOP -- So players can rush through it (Aegis speedruns like aegis7 and aegis_passcard).;
 #NOP -- go_back and a go from inside it to somewhere else still step.;
 #NOP --;
-#NOP -- .swalk_back <vnum>: walk to that room. .swalk_stop: stop where you are.;
+#NOP -- .swalk_back <vnum>: walk to that room. walkstop: the player's command to stop it.;
 #NOP -- The Pulp Fiction zone is the pawn shop maze, where some of the people hold you until they are killed.;
 #NOP -- swalk_zone: the settings of each zone.;
 #NOP -- They are the map area, the start room (empty when it can't be walked into) and the room names (a regex, empty for every room).;
@@ -107,6 +123,9 @@
 #NOP -- player_back <command> next to kill_rooms goes back out with that command and stops when another player was in the room first.;
 #NOP -- Players on your whitelist (your party is on it) don't count.;
 #NOP -- stop_for <words> in a zone (a regex) stops at a blocker with that name, for one a go should never attack. A bot start still kills it.;
+#NOP -- stop_say <text> in a zone replaces the words Kill it and go again, for a blocker that isn't a mob in the room.;
+#NOP -- no_path <command> in a zone runs instead of stopping when there is no path on from a room.;
+#NOP -- off_map <command> in a zone runs instead of findhere-auto when the exits don't match the map.;
 #NOP -- gates <vnums> in a zone are the rooms at its ends, for a zone that is also the way to somewhere else.;
 #NOP -- When the route from here to the target crosses two of them, the walk goes to the nearer one, steps through the zone;
 #NOP -- and speedwalks on from its far side. Every gate has to be a room of the zone itself.;
@@ -117,9 +136,11 @@
 #NOP -- sometimes <words> in a zone (a regex) are exits a room only shows once they are opened, so they are left out when the exits are compared.;
 #NOP -- listed <names> in a zone (a regex) are rooms where only the exits in the room line are open right now.;
 #NOP -- The walk leaves the others out when it picks the next step.;
+#NOP -- turns 1 in a zone is for a place that turns with its map (the Rejected Game). The names on the map keep the old exits, so only the real exits are compared.;
 #NOP -- compass 1 in a zone compares only compass exits, for rooms with an exit the room line leaves out.;
 #NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted.;
 #var swalk_zone {
+    {Rejected Game}{{area}{The Rejected Game}{start}{27662}{names}{}{out}{1}{wait}{1}{turns}{1}{off_map}{.rej_off_map}}
     {Isle of Ao}{{area}{Isle of Ao|Dragon Labyrinth}{start}{15463}{names}{}{out}{1}{wait}{1}{nokill}{1}{bot_kill}{1}}
     {Catacombs}{{area}{Catacombs}{start}{7996}{names}{}{out}{0}}
     {Catacombs 2}{{area}{Catacombs 2}{start}{20967}{names}{}{out}{0}}
@@ -130,6 +151,7 @@
     {Carnegie Hall}{{area}{Carnegie Hall}{start}{2160}{names}{}{out}{0}}
     {Aegis}{{area}{Aegis Global}{start}{2476}{names}{}{out}{1}{wait}{1}{fast_go}{1}}
     {Mystic Seal}{{area}{Mystic Seal|Mystic Seal - Ruins of the Mad Titan Lord}{start}{31754}{names}{}{out}{1}}
+    {Shadow Prison}{{area}{Mystic Seal - Shadow Prison}{start}{}{names}{}{out}{1}{wait}{1}{no_path}{.shadow_no_way}{off_map}{.shadow_off_map}}
     {Fallout Shelter}{{area}{Fallout Shelter}{start}{3021}{names}{}{out}{1}{nokill}{1}}
     {Drackonus Pool}{{area}{Temple of Drackonus}{start}{1753}{names}{(?!A desolate area)}{out}{1}}
     {Underwood}{{area}{Underwood Disease Testing Center}{start}{712}{names}{}{out}{1}}
@@ -153,6 +175,7 @@
     {Sopem 1.0}{{area}{Serinth}{start}{26527}{names}{Foul smelling room|Dark corridor|A throne room|Dark room \(n\)|Crystal room|Pool room|Dungeon|Corridor \((n,s,w|n,s|n,w,e)\)|A strange room \(s\)}{out}{1}}
     {Drow Maze}{{area}{The Drow Kingdom of fe dar Shad|fe dar Shad}{start}{4852}{names}{Fields \(|Stone Shed|Dark Stairs|Darker Stairs|Dark Landing|Underdark}{all}{fe dar Shad}{out}{0}{kill}{{[Dd]row|[Tt]roll|[Hh]ound|[Gg]uard}}{kill_rooms}{Stone Shed|Underdark \(sw,d,e\)|Maze - Level [12] \(d,[nw]\)|Drow Palace - Guard Room}{stop_at}{4853;4856;4866;4953;5017;5072;5135}{gates}{4852;4864;4953;4991;5159;37473}{beyond}{Neutral Dragon Realms|The Dragon Realms|The Abyss|The Drow Kingdom of fe dar Shad / Temple Junction}}
     {Drow Temple}{{area}{The Drow Kingdom of fe dar Shad|Deep Mountain}{start}{4864}{names}{Temple|Side Passage|Small Passageway|Evil Passageway|Portal of Evil|Altar Room}{all}{Deep Mountain}{out}{1}{stop_at}{4853;4856;4866}{gates}{4865;10377}{beyond}{Hell /|A Rastafan Area|Portal of Life /|The Drow Kingdom of fe dar Shad / Stairway}}
+    {Centipede Hub}{{area}{Ant Hole}{start}{13208}{names}{(?:dark cave|damp cavern) \(e,w,d,u,n,s\)}{out}{1}{nokill}{1}{gates}{13205;13208}{beyond}{Ant Hole /}{stop_say}{The primal centipedes with those names bar the way until they are dead. Bot pedes kills all twelve}}
     {Askar's Aviary}{{area}{Askar's Aviary}{start}{24467}{names}{}{out}{0}}
     {Hamilton Plant}{{area}{Hamilton Plant}{start}{3009}{names}{}{out}{1}}
     {Veggie Garden}{{area}{Veggie Garden|Freaky Fruit Orchard}{start}{17594}{names}{}{out}{1}{gates}{17594;19448;19470}{beyond}{Bennebroek Manor|Pinnacle / A (sunny farm|small shed)}}
@@ -168,6 +191,7 @@
     {Pandaemonium 2.0}{{area}{Pandaemonium 2.0}{start}{49569}{names}{}{out}{1}{kill}{orus}}
     {D.C. Megatech}{{area}{D.C. Megatech}{start}{1485}{names}{}{out}{1}{wait}{1}{noline}{An elevator}}
     {D.C. Megatech 2.0}{{area}{D.C. Megatech 2.0}{start}{16212}{names}{}{out}{1}{wait}{1}{noline}{An elevator}}
+    {Seacave Boulder}{{area}{Seacave}{start}{15829}{names}{In the Fissure|In the Sea Cave|Bartek's Lair}{out}{0}}
     {Bukken River}{{area}{Bukken Tunnels}{start}{25717}{names}{An underground river}{out}{1}}
     {Portal of Life}{{area}{Portal of Life}{start}{6969}{names}{Underdark|Large Cavern|Dark Passage|Tower Entrance Hall|Passage Intersection|Smooth Circular Chamber|Illithid Slave Arena}{out}{1}{wait}{1}{gates}{6947;6969}}
     {Military Bunker}{{area}{Military Bunker}{start}{20076}{names}{}{out}{1}{wait}{1}{sometimes}{d}}
@@ -229,9 +253,42 @@
     #undelay {swalk};
     #undelay {swalk_refind};
     #undelay {swalk_died};
+    #undelay {shadow_tick};
+    #var shadow_walk {};
     #var swalk[state] idle;
     #var swalk[hold] 0;
     #var swalk[botstart] {};
+};
+
+#NOP -- .swalk_hint: tells the player how to stop a walk that is held up, once a minute at most.;
+#var swalk_hinted 0;
+#alias {.swalk_hint} {
+    #if {"$swalk_hinted" == "1"} {
+        #return;
+    };
+    #var swalk_hinted 1;
+    #delay {swalk_hinted} {
+        #var swalk_hinted 0;
+    } {60};
+    .swalk_echo {type <cfc>walkstop<088> to stop the walk.};
+};
+
+#NOP -- walkstop: stops a step walk where you are, like ridestop does for a ride. A bot waiting on the walk is dropped, and a bot cycle goes on to the next one.;
+#alias {walkstop} {
+    #if {"$swalk[state]" == "idle" && "$shadow_walk" == ""} {
+        #echo {<ceb>Walk back:<088> no step walk is running. For a ride, type <cfc>ridestop<088>.};
+        #return;
+    };
+    #var wst_bot {$swalk[botstart]};
+    #if {"$shadow_walk" != ""} {
+        #var wst_bot {$shadow_go_bot};
+    };
+    .swalk_stop;
+    #echo {<ceb>Walk back:<088> <faa>you stopped the walk.<088> To go on, type your <cfc>go<088> command again.};
+    #if {"$wst_bot" != ""} {
+        #var swalk[botstart] {$wst_bot};
+        .swalk_release_bot drop;
+    };
 };
 
 #NOP -- A bot whose start room is in a zone walks there with .swalk_back too (.bot_run_start in;
@@ -250,6 +307,7 @@
     #if {"$swalk[botstart]" != ""} {
         #undelay {bot_start};
         .swalk_echo {the bot starts once the walk gets there.};
+        .swalk_hint;
     };
 };
 
@@ -285,12 +343,18 @@
 #NOP -- .swalk_refind: the walk lost track, so findhere-auto works out the room and the walk goes on from there.;
 #NOP -- It is tried once a minute at most, and a walk that loses track again before that stops.;
 #alias {.swalk_refind} {
+    #NOP -- A zone with its own way to find the room uses that.;
+    #if {"$swalk_zone[$swalk[zone]][off_map]" != ""} {
+        $swalk_zone[$swalk[zone]][off_map];
+        #return;
+    };
     #var swrf_bot {$swalk[botstart]};
     #var swrf_target {$swalk[target]};
     .swalk_stop;
     #var swalk_refound 1;
     #delay {swalk_refound} {#var swalk_refound 0} {60};
     .swalk_echo {the exits here don't match the map, finding the right room.};
+    .swalk_hint;
     #NOP -- A findhere that never finished would be carried on with its old rooms, so they go first.;
     #unvar findroom;
     findhere-auto;
@@ -407,6 +471,12 @@
                     #var swo_ok 0;
                 };
             };
+        };
+    };
+    #elseif {$swo_in == 1 && "$swalk_zone[$swalk[zone]][turns]" == "1"} {
+        #map get roomvnum swo_vnum;
+        #if {"@compassExits{@mapExitList{$swo_vnum}}" == "@compassExits{@swalk_exits{$room_short}}"} {
+            #var swo_ok 1;
         };
     };
     #elseif {$swo_in == 1} {
@@ -816,7 +886,11 @@
     };
     #if {$swalk[blocked]} {
         #if {@swalk_stops{}} {
-            .swalk_abort {$swalk[blocker] blocks the way. Kill it and go again};
+            #if {"$swalk_zone[$swalk[zone]][stop_say]" != ""} {
+                .swalk_abort {blocked by the $swalk[blocker]. $swalk_zone[$swalk[zone]][stop_say]};
+            } {
+                .swalk_abort {$swalk[blocker] blocks the way. Kill it and go again};
+            };
             #return;
         };
         .swalk_kill_blocker;
@@ -860,6 +934,7 @@
     #if {$swalk[wait]} {
         #if {"$incombat" == "1" || @swalk_new_round{}} {
             .swalk_echo {attacked, waiting out the fight before the next step.};
+            .swalk_hint;
             #var swalk[state] fight;
             #var swalk[calm] 0;
             .swalk_mark_round;
@@ -899,6 +974,9 @@
     };
     #if {"$swalk[vnum]" == "$swalk[target]"} {
         #var swalk[state] idle;
+        #NOP -- The walk got there, so a check left over from a step that failed on the way has nothing to say.;
+        #undelay {walk_check};
+        #var walk_check_on 0;
         .swalk_release_bot start;
         #return;
     };
@@ -918,6 +996,10 @@
         .map_pass_back;
     };
     #NOP -- no path from here (an avoid flag or a missing exit) would try again every tick, so stop instead;
+    #if {"$swalk_len" == "0" && "$swalk_zone[$swalk[zone]][no_path]" != ""} {
+        $swalk_zone[$swalk[zone]][no_path];
+        #return;
+    };
     #if {"$swalk_len" == "0"} {
         .swalk_abort {no path from here to room $swalk[target]};
         #return;
@@ -928,6 +1010,7 @@
 #NOP -- .swalk_find: finds the path for the next step and leaves its length in swalk_len.;
 #alias {.swalk_find} {
     .swalk_udark_open {$swalk[target]};
+    .jedi_open {$swalk[target]};
     #var swf_listed {@swalk_listed{}};
     #if {$swf_listed} {
         .swalk_shut;
@@ -953,6 +1036,7 @@
         };
     };
     .swalk_udark_close;
+    .jedi_close;
 };
 
 #NOP -- .swalk_blocked <mob>: runs from the block lines in modules/map/maphelper.tin, after mapUndo has put the;
@@ -1038,6 +1122,7 @@
     };
     #var swalk[claimed] {$swalk[vnum]};
     .swalk_echo {$swalk[blocker] blocks the way, killing it first.};
+    .swalk_hint;
     #var swalk[state] fight;
     #var swalk[calm] 0;
     #if {"$mob_kill_action" == "1"} {

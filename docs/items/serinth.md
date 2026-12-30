@@ -224,6 +224,9 @@ Items from [Serinth](../areas/serinth.md) in Fantasy. In the game: `idata serint
 ### metal shield
 
 - **Resists:** edged 10, blunt 8, fire 6
+- **Resists in game:** 10 edged, 8 blunt, 6 fire
+- **Weight:** not too heavy
+- **Examine:** A medium sized, metal shield. The shield is in perfect condition. This armor has the following resistances: 10 edged, 8 blunt, 6 fire It doesn't look too heavy.
 
 ### Minotaur axe
 

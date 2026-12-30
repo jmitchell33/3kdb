@@ -18,15 +18,15 @@
 
 ## Counted kills
 
-One bot round gave 4 coins (with 7/7 fleecing) and 6 items.
+One bot round gave 6 coins (with 6/6 fleecing) and 6 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Ganderei Cae, the Evil Alchemist | 75,137 | 0 | 0 | 6 | Dark Black Potion with Yellow Floaties |
-| Big Vicious Rabbit | 29,980 to 32,192 | 2 | 4 | 1 |  |
+| Big Vicious Rabbit | 29,980 to 32,192 | 2 | 6 | 2 |  |
 | Sun Flower Guardian | 25,293 | 0 | 0 | 1 | Long Green Vine |
-| Vicious Badger | 18,905 to 24,284 | 0 | 0 | 0 | Badger Fur |
-| Vicious Rabbit | 15,423 to 17,761 | 0 | 0 | 0 |  |
+| Vicious Badger | 18,905 to 24,284 | 0 | 0 | 1 | Badger Fur |
+| Vicious Rabbit | 15,423 to 17,761 | 0 | 0 | 1 |  |
 
 ## Mob info
 

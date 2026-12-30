@@ -73,6 +73,7 @@ Items from [Dragon Labyrinth](../areas/dragonlabyrinth.md) in Fantasy. In the ga
 - **Note:** ac varies
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** ring
+- **Drops as:** Bone ring (other items can share this look)
 - **Resists in game:** 10 edged, 13 blunt, 5 fire, 5 ice, 5 energy
 - **Weight:** light
 - **Examine:** This ring of bone bears the mark of the Dragons of Ao. Created centuries ago by craftsmen enchanted by the Dragons' spells, these rings were meant to protect the servants of the Dragons in battle. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: 10 edged, 13 blunt, 5 fire, 5 ice, 5 energy It looks light.

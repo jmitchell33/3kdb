@@ -10,7 +10,7 @@ Items from [The Plane of Fire](../areas/planeoffire.md) in Fantasy. In the game:
 | Ruby Bracers | Other |  | Fire Dragon |
 | Ruby Cloak | Cloak |  | Fire Dragon |
 | Snake Platemail | Armour |  | Salamander Guard, Salamander Leader |
-| Spear |  |  | Salamander Guard, Salamander |
+| Spear | Polearm | WC 7 | Salamander Guard, Salamander |
 
 ## Details
 
@@ -53,5 +53,11 @@ Items from [The Plane of Fire](../areas/planeoffire.md) in Fantasy. In the game:
 - **Resists in game:** 4 edged
 - **Weight:** not too heavy
 - **Examine:** This armour is a combination of chain mail and large, fire-blackened metal plates which cover the chest, abdomen and groin areas. A blazing symbol of brilliant flames adorns the larger chest piece. The overall craftsmanship of this armour is extraordinary and it should offer you excellent protection against almost any attack. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 4 edged It doesn't look too heavy.
+
+### Spear
+
+- **WC in game:** 7 (edged)
+- **Weight:** light
+- **Examine:** This a crude but effective spear, a strong wooden shaft with a sharp metal point fit to one end. This weapon is in perfect condition. This weapon's classifications: 7 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It looks light.
 
 [All items](../items.md)

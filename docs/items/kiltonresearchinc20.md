@@ -13,6 +13,7 @@ Items from [Kilton Research Inc. 2.0](../areas/kiltonresearchinc20.md) in Scienc
 
 ### The Cyber Mop 2600 (Overclocked)
 
+- **Bind:** BOE, binds when you wear or wield it
 - **WC in game:** 6 (blunt)
 - **Legendary:** yes
 - **Weight:** not too heavy

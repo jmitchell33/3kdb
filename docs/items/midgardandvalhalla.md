@@ -64,6 +64,11 @@ Items from [Midgard and Valhalla](../areas/midgardandvalhalla.md) in Chaos. In t
 - **Weight:** not too heavy
 - **Examine:** This is Heimdall's Sword. It is rumored to be the sharpest sword, and the most feared one, in Valhall. This weapon is in perfect condition. This weapon's classifications: 7 (edged) 17 (fire) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged and fire damage. It doesn't look too heavy.
 
+### Huge iron key
+
+- **Weight:** light
+- **Examine:** A huge iron key. Maybe it leads to something valuable according to its size. It looks light.
+
 ### Huge steel-axe
 
 - **WC in game:** 16 (edged)

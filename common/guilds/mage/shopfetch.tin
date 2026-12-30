@@ -13,10 +13,8 @@
 #var mshop[room] 53389;
 #var mshop[gem_cost] 1400;
 #var mshop[mat_cost] 1000;
-#NOP -- seconds between two trips, and the most seconds a walk there or back may take;
+#NOP -- seconds between two trips;
 #var mshop[wait] 600;
-#var mshop[walk_max] 180;
-#var mshop[state] idle;
 #var mshop[last] 0;
 #var mshop[noted] 0;
 #var mshop[gem_off] 0;
@@ -101,94 +99,44 @@
     };
 };
 
-#alias {_mage_shop_abort} {
-    #var mshop[state] idle;
-    #format mshop[last] {%T};
-    _mage_shop_echo {<faa>%1 - stopped, the bot is still paused.<088>};
-};
-
-#NOP -- Called from the mage heartbeat. It walks only for a bot, and never inside the Chaos Sewers or the;
-#NOP -- Section Z game, where go_back can't find its way back in;
+#NOP -- Called from the mage heartbeat. It walks only for a bot. The trip itself is in common/trip.tin, so it works from anywhere;
 #alias {_mage_shop_tick} {
     #if {"$toggles[shop_fetch]" != "1" || "$mshop_own" == "1"} {
         #return;
     };
-    #format mshop[now] {%T};
-    #map get roomvnum mshop[vnum];
-    #if {"$mshop[state]" != "idle" && "$bot[active]" != "1"} {
-        #var mshop[state] idle;
-        _mage_shop_echo {the bot was stopped, trip over.};
+    #if {"$trip[state]" != "idle"} {
         #return;
     };
-    #switch {"$mshop[state]"} {
-        #case {"idle"} {
-            _mage_shop_want;
-            #if {"$mshop[why]" == ""} {
-                #return;
-            };
-            #if {"$bot[active]" != "1"} {
-                #if {!$mshop[noted]} {
-                    #var mshop[noted] 1;
-                    _mage_shop_echo {$mshop[why]. go mage_shop to buy it, or start a bot and it goes by itself.};
-                };
-                #return;
-            };
-            #if {"$bot[paused]" == "1"} {
-                #return;
-            };
-            #map get roomarea mshop[area];
-            #if {"$mshop[area]" == "Chaotic Sewers" || "$mshop[area]" == "Section Z"} {
-                #return;
-            };
-            #var mshop[noted] 0;
-            #format mshop[last] {%T};
-            #var mshop[state] wait_fight;
-            #var mshop[calm] 0;
-            .pause;
-            _mage_shop_echo {$mshop[why]. Bot paused, going to the mage shop once the fight is over.};
+    _mage_shop_want;
+    #if {"$mshop[why]" == ""} {
+        #return;
+    };
+    #if {"$bot[active]" != "1"} {
+        #if {!$mshop[noted]} {
+            #var mshop[noted] 1;
+            _mage_shop_echo {$mshop[why]. go mage_shop to buy it, or start a bot and it goes by itself.};
         };
-        #case {"wait_fight"} {
-            #NOP -- two quiet heartbeats in a row, so the corpse handling after the kill can finish;
-            #if {"$incombat" == "1"} {
-                #var mshop[calm] 0;
-                #return;
-            };
-            #math mshop[calm] {$mshop[calm] + 1};
-            #if {$mshop[calm] < 2} {
-                #return;
-            };
-            #var mshop[state] to_shop;
-            #var mshop[since] $mshop[now];
-            go mage_shop;
-            #NOP -- go keeps the room the bot paused in as go_back;
-            #var mshop[back] {$go_back};
-        };
-        #case {"to_shop"} {
-            #if {"$mshop[vnum]" == "$mshop[room]"} {
-                #var mshop[state] buying;
-                _mage_shop_buy;
-                #delay {mshop_walk} {
-                    #var mshop[state] to_back;
-                    #format mshop[since] {%T};
-                    #var go_back {$mshop[back]};
-                    go_back;
-                } {4};
-            };
-            #elseif {$mshop[now] - $mshop[since] > $mshop[walk_max]} {
-                _mage_shop_abort {didn't reach the mage shop};
-            };
-        };
-        #case {"to_back"} {
-            #if {"$mshop[vnum]" == "$mshop[back]"} {
-                #var mshop[state] idle;
-                _mage_shop_gem_check;
-                _mage_shop_echo {done, back where the bot paused. Resuming.};
-                ..;
-            };
-            #elseif {$mshop[now] - $mshop[since] > $mshop[walk_max]} {
-                _mage_shop_abort {didn't get back to the bot};
-            };
-        };
+        #return;
+    };
+    #if {"$bot[paused]" == "1"} {
+        #return;
+    };
+    #var mshop[area] {};
+    #map get roomarea mshop[area];
+    #if {"$trip_nopath" != "" && "$mshop[area]" == "$trip_nopath"} {
+        #return;
+    };
+    #var mshop[noted] 0;
+    #format mshop[last] {%T};
+    _mage_shop_echo {$mshop[why], buying it at the mage shop.};
+    .trip {the mage shop} {mage_shop} {_mage_shop_buy} {4} {_mage_shop_home};
+};
+
+#alias {_mage_shop_home} {
+    _mage_shop_gem_check;
+    #if {"$trip[bot]" == "1" && "$bot[active]" == "1"} {
+        _mage_shop_echo {done, back where the bot paused. Resuming.};
+        ..;
     };
 };
 

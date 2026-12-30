@@ -3,7 +3,7 @@
 **Fantasy**, mob class 14k to 27M
 
 - **Creator:** Tramane, Thyros, Kend
-- **Align:** Good - 17 (abrevis the white, guardian of the order, aris the luminant, guardian of the order, calian, apprentice conjurer, catlen the morose, guardian of the order, destaul the venerable, guardian of the order, dostavel the wolf, guardian of the order, ...) Evil - 47 (adamantine hulk (bloody), anaxcleos the mad, fallen titan lord of ambragon, angelia, the water nymph, canacryla, the water nymph, craxolmx, field marshal of the infernal armies, disgusting jumbler, ...) Neutral - 7 (air elemental, arlane, supreme sorceress of the shining star, fire elemental, giant slug, giant stone warrior, water elemental, ...)
+- **Align:** Good - 17 (abrevis the white, guardian of the order, aris the luminant, guardian of the order, calian, apprentice conjurer, catlen the morose, guardian of the order, destaul the venerable, guardian of the order, dostavel the wolf, guardian of the order, ...) Evil - 48 (adamantine hulk (bloody), anaxcleos the mad, fallen titan lord of ambragon, angelia, the water nymph, canacryla, the water nymph, craxolmx, field marshal of the infernal armies, disgusting jumbler, ...) Neutral - 7 (air elemental, arlane, supreme sorceress of the shining star, fire elemental, giant slug, giant stone warrior, water elemental, ...)
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 49
 - **Reset:** Natural, usually 30-50 minutes
@@ -18,7 +18,7 @@
 
 ## Counted kills
 
-One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bonus eternal gxp was seen.
+One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,600 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
@@ -74,6 +74,7 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bon
 | A gargantuan jumbler | 147,656 to 151,851 | 0 | 0 | 5 |  |
 | An ice yeti | 143,348 to 145,656 | 0 | 0 | 102 |  |
 | Zqylyfzzit, Apprentice Sorceress | 126,941 to 128,735 | 0 | 0 | 102 | Aluminum flask (sepia liquid), Moonstone (Glowing) |
+| Giant squid | 50,055 to 120,238 | 0 | 0 | 101 |  |
 | Abrevis the White, Guardian of the Order | 119,206 to 119,649 | 0 | 0 | 101 |  |
 | Velar the Bear, Guardian of the Order | 113,103 to 117,069 | 0 | 0 | 101 | Crystalline Breastplate (Pulsing faintly) |
 | Kelianna, Apprentice Thaumaturge | 110,231 to 110,327 | 0 | 0 | 102 | topaz dust, A bloody, platinum main gauche (enchanted) |
@@ -85,7 +86,7 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bon
 | Earth Elemental (Huge) | 73,318 to 82,354 | 0 | 0 | 4 | heart of an earth elemental, Steel ring, Jasper ring, black gemstone, Moonstone (Glowing), Zinc ring |
 | A disgusting jumbler | 71,712 to 76,178 | 0 | 0 | 102 |  |
 | Water elemental | 64,129 to 74,114 | 0 | 0 | 4 | heart of a water elemental |
-| Earth elemental | 14,231 to 73,343 | 305 | 1,291 | 3 | heart of an earth elemental, Aluminum ring, Quartz ring |
+| Earth elemental | 14,231 to 73,343 | 305 | 1,291 | 3 | heart of an earth elemental, Aluminum ring, Quartz ring, Malachite ring |
 | Grey Earth Elemental | 37,577 to 70,192 | 0 | 0 | 4 | heart of an earth elemental, Scroll of Fortitude, A gnarled oakwood wand |
 | Water Weird | 46,389 to 67,660 | 183 | 835 | 4 | heart of a water elemental |
 | Canacryla, the Water Nymph | 59,005 to 65,317 | 965 | 1,164 | 1 |  |
@@ -103,13 +104,13 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bon
 | Hewileria, the Water Nymph | 57,721 to 58,594 | 1,024 | 1,051 | 1 |  |
 | Angelia, the Water Nymph | 58,247 to 58,342 | 834 | 868 | 2 |  |
 | Roseanra, the Water Nymph | 58,167 | 1,089 | 1,089 | 1 |  |
+| Hubraelie, the Water Nymph | 57,113 to 58,086 | 823 | 823 | 1 |  |
 | Inelacie, the Water Nymph | 57,897 | 1,195 | 1,195 | 1 |  |
 | Dracelia, the Water Nymph | 57,636 | 928 | 928 | 0 |  |
 | Frannale, the Water Nymph | 57,202 | 924 | 924 | 2 |  |
 | Ovelis, the Water Nymph | 57,195 | 806 | 806 | 1 |  |
 | Sandraya, the Water Nymph | 57,195 | 943 | 943 | 1 |  |
-| Hubraelie, the Water Nymph | 57,113 | 823 | 823 | 1 |  |
-| Earth Elemental (Short) | 43,577 to 47,405 | 0 | 0 | 2 | heart of an earth elemental, Amethyst ring, Scroll of Grace, Peridot ring, Oak ring |
+| Earth Elemental (Short) | 43,577 to 47,573 | 0 | 0 | 2 | heart of an earth elemental, Amethyst ring, Scroll of Grace, Peridot ring, Oak ring |
 
 ## Mob info
 

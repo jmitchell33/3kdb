@@ -61,11 +61,31 @@
     #if {"$ix_bot" != ""} {
         #var ix_from {$ix_from, bot $ix_bot};
     };
+    #NOP -- idTrip_<key>: where this look came from since the last box trip, or many when it was more than one place.;
+    #if {!&{idTrip_$ixKey}} {
+        #class {idata_learned} {open};
+        #var {idTrip_$ixKey} {$ix_from};
+        #class {idata_learned} {close};
+    };
+    #elseif {"${idTrip_$ixKey}" != "$ix_from"} {
+        #class {idata_learned} {open};
+        #var {idTrip_$ixKey} {many};
+        #class {idata_learned} {close};
+    };
+    .ix_seen {%1} {$ix_from};
+};
+
+#NOP -- .ix_seen <name> <from>: counts the item in idSeen_<key> and keeps up to 4 different places it came from.;
+#alias {.ix_seen} {
+    .ix_key {%1};
+    #if {"$ixKey" == ""} {
+        #return;
+    };
+    #var ix_from {%2};
     #var ix_rec {};
     #if {&{idSeen_$ixKey}} {
         #var ix_rec ${idSeen_$ixKey};
-        #math ix_rec[times] {$ix_rec[times] + 1};
-        #NOP -- Up to 4 different places are kept.;
+        #math {ix_rec[times]} {$ix_rec[times] + 1};
         #var ix_new 1;
         #foreach {$ix_rec[from][%*]} {ix_f} {
             #if {"$ix_f" == "$ix_from"} {
@@ -83,6 +103,111 @@
     #class {idata_learned} {open};
     #unvar {idSeen_$ixKey};
     #var {idSeen_$ixKey} {$ix_rec};
+    #class {idata_learned} {close};
+    .ix_save_soon;
+};
+
+#NOP -- .ix_trip_clear: the box or shop trip is over, so the next loot starts a new idTrip_.;
+#alias {.ix_trip_clear} {
+    #unvar {idTrip_%*};
+    .ix_save_soon;
+};
+
+#NOP -- .ix_place: leaves the area and room you are in in ix_here, for things that no mob dropped.;
+#alias {.ix_place} {
+    #var ix_vnum {?};
+    #var ix_area {?};
+    #map get roomvnum ix_vnum;
+    #map get roomarea ix_area;
+    #var ix_here {$ix_area (room $ix_vnum)};
+};
+
+#NOP -- A thing picked up by hand answers with the word you typed, not its name. ix_took keeps the last word and the place.;
+#NOP -- When the thing is examined, on the box trip or by hand, that place goes with its full name (.ix_took_match).;
+#alias {.ix_took} {
+    #if {"$ix_on" == "0"} {
+        #return;
+    };
+    #format {ix_w} {%l} {%1};
+    #regex {$ix_w} {{([a-z0-9-]+)$}} {
+        #var ix_w {&2};
+    };
+    .ix_place;
+    #class {idata_learned} {open};
+    #var {idTook_$ix_w} {%2 in $ix_here};
+    #class {idata_learned} {close};
+};
+
+#alias {.ix_took_match} {
+    .ix_key {%1};
+    #if {"$ixKey" == "" || &{idSeen_$ixKey}} {
+        #return;
+    };
+    #var ix_w {%1};
+    #replace ix_w {{ \(.*$}} {};
+    #format {ix_w} {%l} {$ix_w};
+    #regex {$ix_w} {{([a-z0-9-]+)$}} {
+        #var ix_w {&2};
+    };
+    #if {&{idTook_$ix_w}} {
+        .ix_seen {%1} {${idTook_$ix_w}};
+        #class {idata_learned} {open};
+        #unvar {idTook_$ix_w};
+        #class {idata_learned} {close};
+    };
+};
+
+#NOP -- The pattern is written unlike the one in duracache.tin, which would take the place of this one.;
+#action {^{[^:]+}: Taken\.$} {
+    .ix_took {%1} {the room};
+} {6};
+
+#action {^You take the %* from the %*.$} {
+    #if {"%2" != "mage box"} {
+        .ix_took {%1} {the %2};
+    };
+} {6};
+
+#action {^%* hands you %* and takes %d coins from you.$} {
+    #if {"$ix_on" != "0"} {
+        .ix_place;
+        .ix_seen {%2} {%1, who sells it for %3 coins, in $ix_here};
+    };
+} {6};
+
+#NOP -- .ix_drop <identified name> <name before>: keeps up to 4 names an identified item dropped as, in idDrop_<key>.;
+#NOP -- The mobs are saved under the name an item drops as (idSeen_), so this is the way from the identified item to its mobs.;
+#alias {.ix_drop} {
+    .ix_key {%1};
+    #var ix_dkey {$ixKey};
+    .ix_key {%2};
+    #if {"$ix_dkey" == "" || "$ixKey" == "" || "$ix_dkey" == "$ixKey"} {
+        #return;
+    };
+    #NOP -- Only one place gave this look since the last trip, so this item is from there.;
+    #if {&{idTrip_$ixKey}} {
+        #var ix_only ${idTrip_$ixKey};
+        #if {"$ix_only" != "many"} {
+            .ix_seen {%1} {$ix_only};
+        };
+    };
+    #var ix_drec {{name}{%1}{as}{{1}{%2}}};
+    #if {&{idDrop_$ix_dkey}} {
+        #var ix_drec ${idDrop_$ix_dkey};
+        #var ix_new 1;
+        #foreach {$ix_drec[as][%*]} {ix_f} {
+            #if {"$ix_f" == "%2"} {
+                #var ix_new 0;
+            };
+        };
+        #if {!$ix_new || &ix_drec[as][] >= 4} {
+            #return;
+        };
+        #list ix_drec[as] add {{%2}};
+    };
+    #class {idata_learned} {open};
+    #unvar {idDrop_$ix_dkey};
+    #var {idDrop_$ix_dkey} {$ix_drec};
     #class {idata_learned} {close};
     .ix_save_soon;
 };
@@ -310,6 +435,7 @@
         #var ix_unid {};
     };
     #class {idata_learned} {close};
+    .ix_took_match {$ix_name};
     .ix_save_soon;
     $ix_then;
 };

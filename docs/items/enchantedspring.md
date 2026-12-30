@@ -107,6 +107,11 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 - **Weight:** not too heavy
 - **Examine:** This blue bladed longsword radiates a cold white aura along its surface. Made from an unknown metal and enchanted with a very powerful demeanor of elemental magic, this weapon would most surely prove deadly to beings made of fire. Knowledge to make such a weapon as this was thought lost during the legendary Dark Mage Wars. This weapon is in perfect condition. This weapon's classifications: 15 (edged) 20 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged and ice damage. It doesn't look too heavy.
 
+### Garnet ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, garnet ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### A golden chalice
 
 - **Weight:** light
@@ -157,6 +162,9 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 ### metal shield
 
 - **Resists:** edged 10, blunt 8, fire 6
+- **Resists in game:** 10 edged, 8 blunt, 6 fire
+- **Weight:** not too heavy
+- **Examine:** A medium sized, metal shield. The shield is in perfect condition. This armor has the following resistances: 10 edged, 8 blunt, 6 fire It doesn't look too heavy.
 
 ### Mithril Battle-Axe
 
@@ -183,6 +191,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** shield
+- **Drops as:** Obsidian Body shield (other items can share this look)
 - **Level:** 10
 - **Weight:** heavy
 - **Examine:** This is a massive shield, designed to cover the wearer's entire body from an attack. In addition, in can be strapped to the back of the person for transporting or protecting oneself from rear attack. The shield is made from obsidian, a semi-precious and durable stone. The shield has been magically enchanted to provide better protection. In addition, the shield is able to absorb and deflect a significant amount of heat energy. However, the material is quite brittle to cold energy. The body shield is in pristine condition. You must be level 10 to wear this. This armor has the following resistances: 9 edged, 9 blunt, 16 fire, -5 ice, 6 acid, 6 electric, 5 radiation It looks heavy.

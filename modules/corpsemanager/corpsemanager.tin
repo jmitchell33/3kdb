@@ -81,72 +81,41 @@
 #action {You have no {corpse|remains}.} {check_corpses;} {1};
 
 #NOP -- Sell your corpses to the morgue and then go back/resuming botting;
+#NOP -- The trips themselves are in common/trip.tin. They work from anywhere and wait for every ride and step walk on the way.;
 #alias scoffin {
-	#if $bot[active] {.pause};
-	#if {"$area" == "Section Z"} {
-		pause game;
-		#var section_z 1
-	} {
-		#map get roomvnum donate_go_back;
-		#var section_z 0
-	};
+	.trip {the morgue} {morgue} {sell coffin;sell all} {3} {.coffin_home};
+};
 
-	go morgue;
-    sell coffin;sell all;
-
-	#if $section_z {
-		go sz;
-		unpause game;
-		#if $bot[active] {
-			#delay 10 {
-				i;
-				#var bot[paused] 0;
-				.bot
+#NOP -- .coffin_home: back from the morgue. i counts the corpses again, then a bot goes on.;
+#alias {.coffin_home} {
+	i;
+	#if {$trip[bot]} {
+		#delay {coffin_home} {
+			#if {"$bot[active]" == "1" && "$trip[state]" == "idle"} {
+				..;
 			};
-		};
-	} {
-		.run_to $donate_go_back;
-		#if $bot[active] {
-			#delay 10 {
-				i;
-				#var bot[paused] 0;
-				.bot
-			};
-		};
+		} {3};
 	};
 };
 
 #NOP -- Donate your corpses to the morgue and then go back/resuming botting;
 #alias dcoffin {
-	#if $bot[active] {.pause};
-    #map get roomvnum donate_go_back;
-	go morgue;
-    donate coffin;donate all;
-    .run_to $donate_go_back;
-    #if $bot[active] {
-		#delay 10 {
-			i;
-			#var bot[paused] 0;
-			.bot
-		};
-	};
+	.trip {the morgue} {morgue} {donate coffin;donate all} {3} {.coffin_home};
 };
 
 #alias dcoffin1 {
-    #if $bot[active] {.pause};
-    #map get roomvnum donate_go_back;
-	go morgue;
-    donate coffin;donate all;
+	.trip {the morgue} {morgue} {.dcoffin1_donate} {5} {.coffin_home};
+};
+
+#NOP -- .dcoffin1_donate: at the morgue, donates the coffin and then everything from the freezer and the cooler through it.;
+#alias {.dcoffin1_donate} {
+	donate coffin;donate all;
 	deslab all;
-	#${corpses[cooler]} uncooler corpse;
+	#if {$corpses[cooler] > 0} {
+		#${corpses[cooler]} {uncooler corpse};
+	};
 	#10 {wrap all;donate coffin};
 	#5 {get all;donate all};
-    .run_to $donate_go_back;
-    #if $bot[active] {
-		i;
-		#var bot[paused] 0;
-		.bot
-	};
 };
 
 #alias dcoffin2 {
@@ -477,21 +446,15 @@
 #action {^The coffin is full!$} {
 	#var corpses[coffin_max] $corpses[coffin];
 	checkStrategy {coffinDonate} {
-		.pause;
-		#NOP -- Once out of combat, donate coffin;
-		#ticker coffinDonate {#if !$$incombat {dcoffin;#unticker coffinDonate}} {2};
+		.trip_full {dcoffin};
 	};
 
 	checkStrategy {coffinSell} {
-		.pause;
-		#NOP -- Once out of combat, donate coffin;
-		#ticker coffinSell {#if !$$incombat {scoffin;#unticker coffinSell}} {2};
+		.trip_full {scoffin};
 	};
 
 	checkStrategy {donate_water1} {
-		.pause;
-		#NOP -- Once out of combat, donate coffin;
-		#ticker waterRun {#if !$$incombat {donate_water2;#unticker waterRun}} {2};
+		.trip_full {donate_water2};
 	};
 
 	checkStrategy {fai_water} {
@@ -505,14 +468,10 @@
 #action {^All your corpses are already bigger than what is here.$} {
 	#var corpses[coffin_max] $corpses[coffin];
 	checkStrategy {coffinDonate} {
-		.pause;
-		#NOP -- Once out of combat, donate coffin;
-		#ticker coffinDonate {#if !$$incombat {dcoffin;#unticker coffinDonate}} {2};
+		.trip_full {dcoffin};
 	};
 	checkStrategy {coffinSell} {
-		.pause;
-		#NOP -- Once out of combat, donate coffin;
-		#ticker coffinSell {#if !$$incombat {scoffin;#unticker coffinSell}} {2};
+		.trip_full {scoffin};
 	};
 } {2};
       

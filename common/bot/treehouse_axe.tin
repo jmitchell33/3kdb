@@ -13,17 +13,9 @@
 #action {^You have no axe.$} {
     #if {"$th_axe[state]" == "asked"} {
         #var th_axe[state] {smithy};
-        #var th_axe[tries] 0;
         #echo {<ffa>TREEHOUSE: no axe, off to the smithy for one<088>};
-        go smithy;
-        #NOP -- .stop clears bot, so the ticker ends itself then instead of sending the check to the game;
-        #ticker {th_axe} {
-            #if {"$bot[active]" == "1"} {
-                .th_axe_check;
-            } {
-                #unticker {th_axe};
-            };
-        } {1};
+        #NOP -- The trip pauses the bot and comes back here (common/trip.tin);
+        .trip {the smithy} {smithy} {buy axe;keep axe} {3} {.th_axe_home};
     };
 } {4};
 
@@ -34,28 +26,12 @@
     };
 } {4};
 
-#NOP -- One check a second: at the smithy buy and keep the axe, back in the start room the bot carries on;
-#alias {.th_axe_check} {
-    #math th_axe[tries] {$th_axe[tries] + 1};
-    #map get roomvnum th_axe_vnum;
-    #if {"$th_axe[state]" == "smithy" && "$th_axe_vnum" == "67"} {
-        #var th_axe[state] {back};
-        buy axe;
-        keep axe;
-        go treehouse;
-    } {
-        #if {"$th_axe[state]" == "back" && "$th_axe_vnum" == "$th_axe[start]"} {
-            #unticker {th_axe};
-            #var th_axe[state] {};
-            .unpause;
-            .th_axe_go;
-        } {
-            #if {$th_axe[tries] >= 300} {
-                #unticker {th_axe};
-                #var th_axe[state] {};
-                #echo {<faa>TREEHOUSE: the axe trip never got back, the bot stays paused<088>};
-            };
-        };
+#NOP -- Back in the start room with the axe, so the bot carries on;
+#alias {.th_axe_home} {
+    #var th_axe[state] {};
+    #if {"$bot[active]" == "1"} {
+        .unpause;
+        .th_axe_go;
     };
 };
 

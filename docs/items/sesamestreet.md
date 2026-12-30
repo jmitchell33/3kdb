@@ -8,7 +8,7 @@ Items from [Sesame Street](../areas/sesamestreet.md) in Chaos. In the game: `ida
 | Bert's shirt | Armour |  | Bert |
 | a chocolate chip cookie |  |  | Cookie Monster |
 | A huge pink bow | Bow |  | Alice |
-| A pair of rubber boots |  |  | Grover |
+| A pair of rubber boots | Boots |  | Grover |
 | A plastic ring | Ring |  | Super Duck |
 | A rubber duckie |  |  | Ernie |
 | A silver jack |  |  | Suzy |
@@ -38,6 +38,12 @@ Items from [Sesame Street](../areas/sesamestreet.md) in Chaos. In the game: `ida
 - **Resists in game:** 1 edged, 1 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 radiation
 - **Weight:** light
 - **Examine:** This is Alice's huge pink bow. It is so big that it will fit over the top of your small head. The bow is in pristine condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 1 ice, 1 acid, 1 electric, 1 radiation It looks light.
+
+### A pair of rubber boots
+
+- **Resists in game:** 1 edged, 1 blunt, 1 fire, 1 ice, 1 acid, 1 electric
+- **Weight:** light
+- **Examine:** These are a rubber boots. They feel slightly heavy. Maybe it's the mud caked to the bottom of them. The boots are in pristine condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 1 ice, 1 acid, 1 electric It looks light.
 
 ### A plastic ring
 

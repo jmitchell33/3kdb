@@ -43,6 +43,11 @@ Items from [Illuminati Pyramid](../areas/illuminatipyramid.md) in Chaos. In the 
 - **Weight:** light
 - **Examine:** This Pyramidical Amulet is crafted out of a silvery metal with an obsidian eye set into the top. There are thirteen steps set into the sides, and it is approximately 3 inches across. The amulet thrums with a slight energy, if you wore it, you could gaze into the amulet to find out the powers it contains. Be careful, the power within this amulet might not be easy to control at first. The amulet is in perfect condition. It has a magical glow about it. It looks light.
 
+### Pyrite ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, pyrite ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Sniper Rifle (illuminated)
 
 - **Damage:** edged 12

@@ -43,7 +43,21 @@
             #var death_text {$death_text (divine judgment)};
         };
     };
-    .notify {<faa>DEATH<ddd> $death_text};
+    #NOP -- The blacklist hides a player's deaths from the chat window like their chat. The log and Discord still get them.;
+    #var death_hidden 0;
+    #if {&{blacklist[]} > 0} {
+        #format {death_name} {%n} {%1};
+        #loop {1} {&blacklist[]} {death_bl} {
+            #if {"$death_name" == "$blacklist[$death_bl]"} {
+                #var death_hidden 1;
+            };
+        };
+    };
+    #if {$death_hidden} {
+        .notify_log {<faa>DEATH<ddd> $death_text};
+    } {
+        .notify {<faa>DEATH<ddd> $death_text};
+    };
     .discord_note {death} {DEATH: $death_text};
 };
 
