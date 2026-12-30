@@ -245,7 +245,7 @@
         #echo {<138>Shadow Prison: the walk goes on once the map has found you. To stop it, type <cfc>walkstop<088>};
     };
     #if {"$shadow_walk" != ""} {
-        #delay {shadow_tick} {.shadow_tick} {2};
+        .shadow_next;
     };
     .shadow_look;
     #echo {<138>Shadow Prison: the realm shifted and dropped you in another part of the prison. Keep walking, the map finds you again by the exits.<088>};
@@ -256,6 +256,17 @@
 #NOP -- Runs from common/room.tin on every room line while the map is looking for you.;
 #alias {.shadow_room} {
     #if {"$shadow_lost" != "1"} {
+        #return;
+    };
+    #NOP -- A nexus exit leads out of the prison and always to the dead end in the seal, so that room is known at once.;
+    #var shadow_out 0;
+    #regex {$room_short} {^{(-R-_)?}Dead End (n)} {
+        #var shadow_out 1;
+    };
+    #if {$shadow_out} {
+        #unvar shadow_lost;
+        #map goto 31897;
+        #echo {<138>Shadow Prison: you are outside the prison, at the dead end in the seal.<088>};
         #return;
     };
     #var shadow_exits @swalk_exits{$room_short};
@@ -353,8 +364,8 @@
     .shadow_keep_walk;
     #echo {<138>Shadow Prison: the map is not in this room, so the walk goes on once it has found you. To stop it, type <cfc>walkstop<088>};
     .shadow_look;
+    .shadow_next;
     #send {glance};
-    #delay {shadow_tick} {.shadow_tick} {2};
 };
 
 #NOP -- .shadow_no_way: a step walk found no path, since some parts of the prison have no way out but the next throw.;
@@ -362,8 +373,51 @@
     .shadow_keep_walk;
     #echo {<138>Shadow Prison: no way out from this part, so the walk roams until the shadows throw you to another one. To stop it, type <cfc>walkstop<088>};
     #NOP -- The next look for a way comes after a step, never at once, or the walk and this alias would call each other forever.;
+    .shadow_next;
     .shadow_wander;
-    #delay {shadow_tick} {.shadow_tick} {2};
+};
+
+#var shadow_attacked 0;
+#NOP -- @shadow_inside: 1 when the room on the screen is one of the prison. All its exits are spelled out, everywhere else they are short.;
+#function {shadow_inside} {
+    #var result 0;
+    #regex {$room_short} {{\(([a-z,]+,)?(north|south|east|west|northeast|northwest|southeast|southwest|up|down|nexus|despair|flee|blackness)[,)]}} {
+        #var result 1;
+    };
+    #regex {$room_short} {The lair of the beast (out)} {
+        #var result 1;
+    };
+};
+
+#NOP -- .shadow_go <speedrun>: a go typed while the map is still looking for you. It walks around until the map knows the room, then the walk starts.;
+#alias {.shadow_go} {
+    #var shadow_to {};
+    #local shadow_i 0;
+    #loop 1 &speedruns_name[] {shadow_i} {
+        #if {"$speedruns_name[$shadow_i]" == "%1"} {
+            #var shadow_to {$speedruns_vnum[$shadow_i]};
+        };
+    };
+    #if {"$shadow_to" == ""} {
+        #echo {Unable to find %1};
+        #return;
+    };
+    #echo {<138>Shadow Prison: the map is still looking for you, so go walks around until it has found you and then goes on to %1. To stop it, type <cfc>walkstop<088>};
+    #var shadow_go_bot {};
+    #var shadow_walk {$shadow_to};
+    #var shadow_ticks 0;
+    .shadow_next;
+    .shadow_wander;
+};
+
+#NOP -- .shadow_next: runs before a step or a glance, so .shadow_tick waits for the room it brings.;
+#var shadow_waits 0;
+#alias {.shadow_next} {
+    #var room[updated] 0;
+    #var bot[aggro-mob] 0;
+    #var shadow_attacked 0;
+    #var shadow_waits 0;
+    #delay {shadow_tick} {.shadow_tick} {0.2};
 };
 
 #NOP -- .shadow_tick: roams until the map knows the room, then the walk goes on. With no way out of this part of the prison it roams on;
@@ -373,8 +427,36 @@
         #return;
     };
     #if {"$incombat" == "1"} {
+        #delay {shadow_tick} {.shadow_tick} {0.5};
+        #return;
+    };
+    #NOP -- The next step goes out as soon as the room of the last one is here. After 2 seconds without a room it steps anyway.;
+    #if {"$room[updated]" == "0" && $shadow_waits < 10} {
+        #math shadow_waits {$shadow_waits + 1};
+        #delay {shadow_tick} {.shadow_tick} {0.2};
+        #return;
+    };
+    #if {&{shadow_lost}} {
+        #if {!@shadow_inside{}} {
+            #var shadow_walk {};
+            #unvar shadow_lost;
+            #echo {<138>Shadow Prison: you are not in the prison any more, so the walk has stopped. Type <cfc>findhere<138> to put the map right.<088>};
+            #return;
+        };
+    };
+    #NOP -- A mob in the room that attacks you is fought first. The fight itself shows a moment later, so the walk gives it 2 seconds once.;
+    #if {"$bot[aggro-mob]" == "1" && !$shadow_attacked} {
+        #var shadow_attacked 1;
         #delay {shadow_tick} {.shadow_tick} {2};
         #return;
+    };
+    #NOP -- The map can be one room off, so the exits are compared on every step.;
+    #if {!&{shadow_lost}} {
+        #map get roomname shadow_name;
+        #if {"$shadow_name" == "" || "@swalk_exits{$shadow_name}" != "@swalk_exits{$room_short}"} {
+            .shadow_look;
+            .shadow_room;
+        };
     };
     #math shadow_ticks {$shadow_ticks + 1};
     #if {$shadow_ticks > 600} {
@@ -400,8 +482,8 @@
             #return;
         };
     };
+    .shadow_next;
     .shadow_wander;
-    #delay {shadow_tick} {.shadow_tick} {2};
 };
 
 #NOP -- .shadow_wander: one step any way that is open. It doesn't turn back unless it has to. The shadowprison bot uses it too.;

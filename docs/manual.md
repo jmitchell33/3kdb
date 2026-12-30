@@ -484,6 +484,8 @@ If a bot is running, `go` pauses it first. With a bot loaded, `go_back` goes to 
 
 The maze west of the Section Z arcade (The Rejected Game) spins while you are in it, so `go` to anywhere else is blocked in there and tells you how to get out. `go maze_exit` works: it walks to the way out one room at a time and fights each mob that blocks, because you can't walk past them. The map turns along with the maze by itself. If it is wrong anyway, `rotate`, `findhere` and `findhere-auto` all find your room again. Then `exit` steps out to the arcade, and your own `brief` setting comes back as soon as you are out. The other ways out are a port, or dying to a mob.
 
+The Shadow Prison (in the Mystic Seal, `go shadowprison`) throws you to another part of it every 20 to 40 moves or so. The map is lost for a moment then, which is normal in there. Keep walking: it finds you again by the exits, mostly within 2 or 3 rooms, and a message says so. A `go` waits for that and then carries on by itself. When there is no way from the part you are in, it walks around until the next throw. `walkstop` stops it. To get out, type `go` and a place outside.
+
 Inside the Section Z game, `go` leaves by pausing the game, which doesn't work in a fight, so in a fight it waits until the fight is over. `go_back` takes you back in through the title screen with `unpause game`.
 
 In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.
