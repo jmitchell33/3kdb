@@ -13,7 +13,7 @@
 #NOP -- Each step looks at the map and takes the way to the nearest room the bot has not been in yet.;
 #NOP -- After a throw it walks on until .shadow_room (common/areas/seal.tin) knows the room again from its exits.;
 #NOP -- Once no new room came for shadow_quiet_max steps it leaves through a nexus exit.;
-#var shadow_quiet_max 120;
+#var shadow_quiet_max 250;
 
 #NOP -- The steps in the middle repeat until the bot is done, because nobody can say how many it takes.;
 #var {bot[path]} {.shadow_in;.shadow_step;.shadow_step;.shadow_step;.shadow_step;.shadow_done};
@@ -50,7 +50,9 @@
     #map get roomvnum shadow_at;
     #map get roomname shadow_name;
     #if {"$shadow_name" == "" || "@swalk_exits{$shadow_name}" != "@swalk_exits{$room_short}"} {
-        .shadow_port;
+        #NOP -- This room is on the screen already, so it is compared at once. Another look would make the bot take two steps.;
+        .shadow_look;
+        .shadow_room;
         .shadow_wander;
         #return;
     };
