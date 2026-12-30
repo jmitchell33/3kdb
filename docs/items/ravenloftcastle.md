@@ -44,7 +44,7 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 ### Black Warhammer
 
 - **Before identify:** mace
-- **Drops as:** A shining, mithril warhammer, A long, mithril warhammer (other items can share this look)
+- **Drops as:** A shining, mithril warhammer, A long, mithril warhammer, A glowing, mithril warhammer (other items can share this look)
 - **WC in game:** 16 (blunt)
 - **Level:** 10
 - **Weight:** light

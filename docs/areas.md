@@ -441,8 +441,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mount Perplexus](areas/mountperplexus.md) | 21k to 368k | Evil - 9 (jeroen gutjahr, captain of the guard, pilar galan, high priest of xaba, susan turvey, apprentice mage, white drake, wilhelm muller, acolyte of xaba, xymethilyor fighter, ...) Neutral - 1 (ice golem - guarding) |  | mountperplexus |
 | [Mount Silvermoon](areas/mountsilvermoon.md) | 6k to 187k | Good - 1 (arcadia silvermoon) Neutral - 2 (soulscorch, arcadia's phoenix, three of spades) |  | mountsilvermoon |
 | [Mountain](areas/mountain.md) | 30k to 117k |  |  | mountsilvermoon |
-| [Murus Faralain 2.0](areas/murusfaralain20.md) | 12.2M to 57.8M |  |  | murus2 |
-| [Murus Faralain](areas/murusfaralain.md) | 101 to 68k | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 8 (alhoon, barbazu, blue erinyes, gray erinyes, green erinyes, osyluth, ...) Neutral - 5 (banana spider, black panther hunting in the dark, dark jaguarundi hunting in the dark, guardian beholder, tropical fern) |  | murus1 |
+| [Murus Faralain 2.0](areas/murusfaralain20.md) | 12.2M to 57.8M | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 13 (alhoon, barbazu, black abishai, black spinagon, blue erinyes, brown spinagon, ...) Neutral - 8 (banana spider, black panther hunting in the dark, buzzard, condor, crow, dark jaguarundi hunting in the dark, ...) |  | murus2 |
+| [Murus Faralain](areas/murusfaralain.md) | 101 to 68k | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 9 (alhoon, barbazu, blue erinyes, gray erinyes, green erinyes, hamatula, ...) Neutral - 5 (banana spider, black panther hunting in the dark, dark jaguarundi hunting in the dark, guardian beholder, tropical fern) |  | murus1 |
 | [Naiad Lair](areas/naiadlair.md) | 6k to 12k | Neutral - 3 (a gorgeous naiad, a large catfish, a moving water plant) |  | naiadlair |
 | [Necromancer's Lair](areas/necromancerslair.md) | 10k to 204k | Evil Neutral Repulsive and loathsome |  | necromancerslair |
 | [Necropolis](areas/necropolis.md) | 1M to 339M |  |  |  |
@@ -494,7 +494,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Serinth: The 2nd Dimension](areas/serinththe2nddimension.md) | 2k to 568M | Good - 5 (castle guard, durantalist, poritha zican, salinsha, tanary treeheart) Evil - 3 (dorthinick autuick, satarus the lizardmen king (royal), skeletal warrior lord (extremely deadly)) |  | serinth-castle, serinth-castle-easy, serinth-wex, serinth2, lucanus |
 | [Serinth](areas/serinth.md) | 71 to 6.6M | Evil - 1 (skeletal warrior), good - 1 (sholitia nothorin the unseen thief/mage) |  | serinth |
 | [Shadow Dragon Lair](areas/shadowdragonlair.md) | 311k to 327k | Evil - 1 (ancient shadow dragon) |  | shadowdragonlair |
-| [Shadow Prison](areas/shadowprison.md) | 140k to 2.3M | Evil - 6 (detherus, mist demon, nosfentor, shadow demon, shadow serpent, shapeshifter) |  | shadowprison |
+| [Shadow Prison](areas/shadowprison.md) | 140k to 2.3M | Evil - 13 (detherus, mist demon, nosfentor, shadow ape, shadow demon-ape, shadow lord of the first circle, ...) |  | shadowprison |
 | [Shadow Tree](areas/shadowtree.md) | 28k to 35k | Evil - 1 (black mass, ripping at the fabric of reality) |  | shadowtree |
 | [Shadowborn Manor](areas/shadowbornmanor.md) |  |  |  |  |
 | [Shansabyk's Castle](areas/shansabykscastle.md) | 43k to 1.4M |  |  |  |

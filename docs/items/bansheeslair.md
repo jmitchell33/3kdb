@@ -44,7 +44,7 @@ Items from [Banshee's Lair](../areas/bansheeslair.md) in Fantasy. In the game: `
 | Ivory flask (cream liquid) |  |  | Skeleton |
 | Ivory flask (green liquid) |  |  | Skeleton |
 | Ivory flask (white liquid) |  |  | Skeleton |
-| A jagged trident |  |  | Skeleton |
+| A jagged trident | Polearm | WC 15 | Skeleton |
 | Lead flask (black liquid) |  |  | Skeleton |
 | Lead flask (yellow liquid) |  |  | Skeleton |
 | A long thin trident |  |  | Skeleton |
@@ -59,7 +59,7 @@ Items from [Banshee's Lair](../areas/bansheeslair.md) in Fantasy. In the game: `
 | Platinum flask (black liquid) |  |  | Skeleton |
 | Platinum flask (blue liquid) |  |  | Skeleton |
 | Platinum flask (clear liquid) |  |  | Skeleton |
-| A polished trident |  |  | Skeleton |
+| A polished trident | Polearm | WC 15 | Skeleton |
 | Silver Amulet |  |  | Skeleton |
 | Silver Codpiece |  |  | Skeleton |
 | Silver flask (yellow liquid) |  |  | Skeleton |
@@ -106,11 +106,23 @@ Items from [Banshee's Lair](../areas/bansheeslair.md) in Fantasy. In the game: `
 - **Special:** melee attacks
 - **Examine:** Once owned by Guyahi, the Banshee Queen, this is a finely crafted piece of true Elven craftsmanship. It appears to be crafted from fine metals with small ornate runes decorating the outer portion of the circular shaped amulet. It appears to have an opening in the middle, but you cannot physically get it opened. There is a strong magical force surrounding this piece. This item is bound to you. This item is legendary and you cannot possess more than one. The amulet is in pristine condition. It has a magical glow about it. This armor provides special defense against melee attacks. This armor has the following resistances: 5 edged, 5 blunt, 5 fire, 5 ice, 5 acid, 5 electric, 5 mind, 5 energy, 5 poison, 5 radiation It doesn't look too heavy.
 
+### A jagged trident
+
+- **WC in game:** 15 (edged)
+- **Weight:** not too heavy
+- **Examine:** This trident looks jagged. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+
 ### A long, bronze sai
 
 - **Before identify:** dagger
 - **WC in game:** 8 (edged)
 - **Weight:** light
 - **Examine:** This is a long sai made of bronze. This weapon is in perfect condition. This weapon's classifications: 8 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
+
+### A polished trident
+
+- **WC in game:** 15 (edged)
+- **Weight:** not too heavy
+- **Examine:** This trident looks polished. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 [All items](../items.md)

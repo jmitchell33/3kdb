@@ -65,7 +65,7 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,600 bon
 | Grabble the Content, Apprentice Enchantress | 302,201 to 307,378 | 0 | 0 | 103 | Bronze flask (aqua liquid), Titanium ring |
 | Zombie (stinking) | 298,780 to 305,328 | 0 | 0 | 104 |  |
 | Three-headed fire hydra | 274,156 to 292,337 | 612 | 3,060 | 104 | Ivory flask (cream liquid), topaz dust, Legendary mithril ingot, ruby dust |
-| Shadow Demon | 63,943 to 250,122 | 0 | 0 | 4 |  |
+| Shadow Demon | 63,943 to 257,775 | 0 | 0 | 4 |  |
 | Giant slug | 204,226 | 108 | 108 | 106 | iron key, A glowing white wand |
 | Zakain the Uncertain, Guardian of the Order | 162,391 to 180,839 | 0 | 0 | 102 |  |
 | Mind flayer | 104,668 to 179,589 | 0 | 0 | 102 | A ruby gem, diamond dust, Good essence of shadow |

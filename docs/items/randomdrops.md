@@ -428,7 +428,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Amulet of Water Breathing
 
 - **Before identify:** amulet
-- **Drops as:** Sapphire Amulet (other items can share this look)
+- **Drops as:** Sapphire Amulet, Amulet (other items can share this look)
 - **Resists in game:** 7 ice
 - **Weight:** light
 - **Examine:** An amulet with a large blue stone as a centerpiece. The stone appears to be hollow inside with some kind of liquid inside. The liquid swirls within the stone. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 7 ice It looks light.
@@ -713,7 +713,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Chainmail +2
 
 - **Before identify:** armour
-- **Drops as:** Steel Chainmail (other items can share this look)
+- **Drops as:** Steel Chainmail, Armour (other items can share this look)
 - **Resists in game:** 12 edged, 12 blunt, 6 fire, 6 ice, 6 poison, 6 radiation
 - **Weight:** light
 - **Examine:** Thousands upon thousand of tiny thin steel chains form this piece of lightweight armour. Offering average protection, this suit of chainmail is something that most soldiers and officers of common rank would be found wearing. Flexible and durable, and made to last this chain-mesh should deflect most pierces, jabs, bashes and stabs. The chainmail is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 12 edged, 12 blunt, 6 fire, 6 ice, 6 poison, 6 radiation It looks light.
@@ -1018,6 +1018,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A dwarven war-axe (enchanted)
 
 - **Before identify:** axe
+- **Drops as:** A finely crafted war-axe (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged)
 - **Weight:** light
 - **Examine:** A finely crafted war-axe forged in the deep depths of the mountains by the dwarves. It is a splendid weapon to admire. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your two-handed axe weapon skill. This weapon deals edged damage. It looks light.
@@ -1291,6 +1292,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Goblin Bone Shield
 
 - **Before identify:** shield
+- **Drops as:** Bone White Shield (other items can share this look)
 - **Resists in game:** 2 edged, 4 blunt, 2 acid, 4 electric, -2 mind, 2 energy, 2 poison
 - **Weight:** not too heavy
 - **Examine:** Finely moldly, whitened slivers are jointed together to form this shield. It is quite durable\\; but leaves a cool, ethereal tingle in your arm. A merging of the bones of a goblin, this variation of the Bone Shield provides a mild level of protection. The shield is in perfect condition. This armor has the following resistances: 2 edged, 4 blunt, 2 acid, 4 electric, -2 mind, 2 energy, 2 poison It doesn't look too heavy.
@@ -1356,7 +1358,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Gold Ring of Unburden
 
 - **Before identify:** ring
-- **Drops as:** Gold ring (other items can share this look)
+- **Drops as:** Gold ring, Amethyst ring (other items can share this look)
 - **Examine:** This is a tiny golden ring. It seems to weigh nothing at all. In fact, it's trying to float away! The ring is in perfect condition. It has a magical glow about it.
 
 ### Golden Mace
@@ -1377,7 +1379,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Granite mace
 
 - **Before identify:** mace
-- **Drops as:** A long thin, stone mace, A short, stone mace, A jagged, stone mace (other items can share this look)
+- **Drops as:** A long thin, stone mace, A short, stone mace, A jagged, stone mace, A bloody, stone mace (other items can share this look)
 - **WC in game:** 12 (blunt)
 - **Weight:** heavy
 - **Examine:** This mace is cut from solid granite stone. You can see lines of quartz running through the handle, which almost seem to form some sort of pattern. The mace is about half the length of your arm. This weapon is in perfect condition. This weapon's classifications: 12 (blunt) This weapon gains benefits from your mace weapon skill. This weapon deals blunt damage. It looks heavy.
@@ -1500,7 +1502,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Helmet +1
 
 - **Before identify:** helmet
-- **Drops as:** Brass Helmet, Iron Helmet, Bronze Helmet (other items can share this look)
+- **Drops as:** Brass Helmet, Iron Helmet, Bronze Helmet, Helmet (other items can share this look)
 - **Resists in game:** 2 edged, 2 blunt, 1 fire, 1 acid, 2 energy, 1 poison, 1 radiation
 - **Weight:** light
 - **Examine:** A very well crafted and sturdy helmet. It feels light and strong. The helmet is in perfect condition. This armor has the following resistances: 2 edged, 2 blunt, 1 fire, 1 acid, 2 energy, 1 poison, 1 radiation It looks light.
@@ -1997,7 +1999,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Necklace of Missiles
 
 - **Before identify:** amulet
-- **Drops as:** Metallic Amulet, A ruby necklace (other items can share this look)
+- **Drops as:** Metallic Amulet, A ruby necklace, Amulet (other items can share this look)
 - **Weight:** light
 - **Examine:** This amulet looks very curious. This is an ornate golden necklace with a single ruby encrusted in its center. Around the necklace are inscribed whirling patterns. The back of the necklace reads "hernatz". The necklace is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2358,6 +2360,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sharp Kynac
 
 - **Before identify:** dagger
+- **Drops as:** A small, bronze kynac (other items can share this look)
 - **WC in game:** 4 (edged)
 - **Weight:** light
 - **Examine:** A small kynac that looks quite sharp. This weapon is in perfect condition. This weapon's classifications: 4 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
@@ -2365,7 +2368,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sharp Machete
 
 - **Before identify:** dagger
-- **Drops as:** A small, gold machete (other items can share this look)
+- **Drops as:** A small, gold machete, A small, obsidian machete (other items can share this look)
 - **WC in game:** 3 (edged)
 - **Weight:** light
 - **Examine:** A small machete that looks quite sharp. This weapon is in perfect condition. This weapon's classifications: 3 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
@@ -2943,6 +2946,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A wand of illumination (22)
 
 - **Before identify:** wand
+- **Drops as:** A glowing white wand (other items can share this look)
 - **Weight:** light
 - **Examine:** The core of this wand is a small rod made from blue-tinted glass. The glass has been wrapped in a white fabric, the ends of which have been dyed in vibrant blue. One end of the cloth remains untied, and has the word "lumen" scribed onto it in red ink. To use this wand you must hold it. It looks light.
 

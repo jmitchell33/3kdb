@@ -21,10 +21,11 @@ Items from [Murus Faralain](../areas/murusfaralain.md) in Fantasy. In the game: 
 | Myril Aura | Other | AC 150 | Osyluth |
 | Myril Boots | Boots | AC 150 | Hamatula |
 | Myril Cloak | Cloak | AC 0 | Abishai |
-| Myril Helmet | Helmet |  | Abishai |
+| Myril Helmet | Helmet |  | Abishai, Barbazu |
 | Myril Pair of Gloves | Gloves | AC 132 | Hamatula |
 | Myril Ring | Ring | AC 100 | Barbazu |
-| A park bench |  |  | Osyluth, Spider |
+| A park bench |  |  | Osyluth, Spider, Fern |
+| A pink granite obelisk |  |  | Osyluth |
 | Rock Hammer | Mace | WC 11 | Explorer |
 | A spider leg |  |  | Spider |
 | A stone pillar |  |  | Fern, Erinyes |
@@ -105,10 +106,15 @@ Items from [Murus Faralain](../areas/murusfaralain.md) in Fantasy. In the game: 
 
 ### Myril Amulet
 
+- **Bind:** BOE, binds when you wear or wield it
 - **Mob:** Random mobs
 - **Spawns:** limited
 - **Stats:** +5 str
 - **About:** Part of the glowing blue myril set, found on random mobs throughout the demon haunted rubble.
+- **Resists in game:** 10 edged, 10 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 10 energy, 10 poison, 10 radiation
+- **Weight:** not too heavy
+- **Special:** melee attacks
+- **Examine:** A deep cobalt blue amulet. This item will bind to you when equipped. The amulet is in perfect condition. It has a magical glow about it. This armor provides special defense against melee attacks. This armor has the following resistances: 10 edged, 10 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 10 energy, 10 poison, 10 radiation It doesn't look too heavy.
 
 ### Myril Armour
 
@@ -170,9 +176,15 @@ Items from [Murus Faralain](../areas/murusfaralain.md) in Fantasy. In the game: 
 ### Myril Pair of Gloves
 
 - **Resists:** edged 10, blunt 10, fire 10, ice 12, acid 12, electric 20, mind 20, energy 12, poison 15, radiation 11
+- **Bind:** BOE, binds when you wear or wield it
 - **Spawns:** limited
 - **Stats:** +2 str
 - **About:** Part of the glowing blue myril set, found on random mobs throughout the demon haunted rubble.
+- **Resists in game:** 10 edged, 10 blunt, 10 fire, 12 ice, 12 acid, 20 electric, 20 mind, 12 energy, 15 poison, 11 radiation
+- **Level:** 10
+- **Weight:** light
+- **Special:** melee attacks
+- **Examine:** A pair of deep cobalt blue gloves. This item will bind to you when equipped. The gloves are in perfect condition. It has a magical glow about it. You must be level 10 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 10 edged, 10 blunt, 10 fire, 12 ice, 12 acid, 20 electric, 20 mind, 12 energy, 15 poison, 11 radiation It looks light.
 
 ### Myril Ring
 
@@ -189,6 +201,10 @@ Items from [Murus Faralain](../areas/murusfaralain.md) in Fantasy. In the game: 
 ### A park bench
 
 - **Examine:** An ornately carved stone park bench stands in the long grass. The edges are rounded with weathering and age, and the arms are crumbling a bit, however it still looks sturdy enough to support your weight. An industrial crane might move this behemoth.
+
+### A pink granite obelisk
+
+- **Examine:** A towering weathered obelisk stands here somewhat enigmatically. An object of obvious power, the pink granite spire shows some signs of aging but is otherwise quite beautiful and well preserved. The carved lettering on its base is still quite clear. An industrial crane might move this behemoth.
 
 ### Rock Hammer
 

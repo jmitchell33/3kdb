@@ -17,8 +17,15 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 6/6 fleecing) and 0 items.
+One bot round gave 0 coins (with 6/6 fleecing) and 1 item.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Volt | 56,989 | ? | ? | 1 |  |
+| Gorgon | 67,990 | 0 | 0 | 0 |  |
+| Dark spotted jaguar lays in wait | 62,923 | 0 | 0 | 1 | A jaguar pelt |
+| Volt | 55,903 to 56,989 | 0 | 0 | 1 |  |
+| Osyluth | 23,469 to 47,403 | 0 | 0 | 0 |  |
+| A fiendish black cloaker | 30,279 | 0 | 0 | 0 |  |
+| Xeg-Yi | 10,925 | 0 | 0 | 1 |  |
+| Hamatula | 7,210 | 0 | 0 | 0 |  |
+| Barbazu | 6,535 | 0 | 0 | 0 |  |

@@ -3,7 +3,7 @@
 **Fantasy**, mob class 140k to 2.3M
 
 - **Creator:** Kendric
-- **Align:** Evil - 6 (detherus, mist demon, nosfentor, shadow demon, shadow serpent, shapeshifter)
+- **Align:** Evil - 13 (detherus, mist demon, nosfentor, shadow ape, shadow demon-ape, shadow lord of the first circle, ...)
 - **Rewards:** Nosfentor lord of the shadow: The horn of Nosfentor, Shadow Axe (enchanted). Detherus, shadow lord of the fifth circle: The horn of Detherus, Shadow Sword (enchanted). Shadow demons and Shadow lords of the first circle: Shadowmail armour. Most mobs: gem dust, sometimes a gem
 - **Rooms:** 345
 - **Reset:** Natural, usually 30-50 minutes
@@ -23,12 +23,12 @@ One bot round gave 0 coins (with 6/6 fleecing) and 115 items, and 1,100 bonus et
 |---|---|---|---|---|---|
 | Nosfentor lord of the shadow | 2,307,192 | 0 | 0 | 111 | An emerald gem, topaz dust, The horn of Nosfentor, Shadow Axe (enchanted) |
 | Detherus, shadow lord of the fifth circle | 1,591,299 | 0 | 0 | 111 | A diamond gem, ruby dust, The horn of Detherus, Shadow Sword (enchanted) |
-| A shadow serpent | 792,961 to 858,694 | 0 | 0 | 106 | ruby dust, A diamond gem, sapphire dust, emerald dust, diamond dust, topaz dust, A topaz gem |
-| Shadow lord of the fourth circle | 691,438 to 803,474 | 0 | 0 | 108 | diamond dust, sapphire dust, topaz dust, An emerald gem, ruby dust, A topaz gem, emerald dust, A sapphire gem, A diamond gem, Shadowmail gloves, A ruby gem |
-| A mist demon | 746,982 to 795,429 | 0 | 0 | 105 | ruby dust, emerald dust, A sapphire gem, sapphire dust, diamond dust, A diamond gem, topaz dust |
-| A shadow shapeshifter | 601,757 to 657,970 | 0 | 0 | 102 | ruby dust, emerald dust, sapphire dust, topaz dust, An emerald gem, A sapphire gem |
-| A shadow demon-ape | 575,617 to 635,125 | 0 | 0 | 108 | emerald dust, sapphire dust, A ruby gem, topaz dust, diamond dust, ruby dust, Shadowmail gloves, A topaz gem, A sapphire gem |
-| Shadow lord of the third circle | 447,953 to 513,129 | 0 | 0 | 108 | ruby dust, emerald dust, A sapphire gem, topaz dust, diamond dust, A diamond gem, sapphire dust |
-| A shadow demon | 391,901 to 417,588 | 0 | 0 | 104 | ruby dust, emerald dust, diamond dust, An emerald gem, A sapphire gem, topaz dust, Shadowmail armour, Shadowmail boots |
-| Shadow lord of the second circle | 208,822 to 244,546 | 0 | 0 | 107 | topaz dust, diamond dust, A topaz gem, emerald dust, A ruby gem, ruby dust |
-| Shadow lord of the first circle | 140,557 to 152,016 | 0 | 0 | 104 | sapphire dust, emerald dust, A diamond gem, diamond dust, A topaz gem, Shadowmail armour |
+| A shadow serpent | 792,961 to 858,694 | 0 | 0 | 106 | topaz dust, A diamond gem, sapphire dust, ruby dust, diamond dust, emerald dust, A topaz gem, A ruby gem, An emerald gem, Shadow Axe (enchanted), Shadowmail armour |
+| Shadow lord of the fourth circle | 691,438 to 803,474 | 0 | 0 | 108 | sapphire dust, emerald dust, diamond dust, ruby dust, topaz dust, An emerald gem, A sapphire gem, A topaz gem, A diamond gem, Shadowmail gloves, A ruby gem, Shadowmail armour |
+| A mist demon | 746,982 to 795,429 | 0 | 0 | 105 | emerald dust, ruby dust, topaz dust, A sapphire gem, sapphire dust, diamond dust, A diamond gem, Shadowmail gloves, An emerald gem |
+| A shadow shapeshifter | 601,757 to 657,970 | 0 | 0 | 102 | sapphire dust, ruby dust, emerald dust, An emerald gem, topaz dust, A sapphire gem |
+| A shadow demon-ape | 575,617 to 645,925 | 0 | 0 | 108 | emerald dust, sapphire dust, ruby dust, A ruby gem, topaz dust, diamond dust, Shadowmail gloves, A topaz gem, A sapphire gem, A diamond gem |
+| Shadow lord of the third circle | 447,953 to 513,129 | 0 | 0 | 108 | ruby dust, emerald dust, diamond dust, A sapphire gem, topaz dust, A diamond gem, sapphire dust |
+| A shadow demon | 391,901 to 417,588 | 0 | 0 | 104 | emerald dust, ruby dust, diamond dust, topaz dust, A diamond gem, An emerald gem, A sapphire gem, Shadowmail armour, Shadowmail boots, sapphire dust |
+| Shadow lord of the second circle | 208,822 to 244,546 | 0 | 0 | 107 | topaz dust, diamond dust, A topaz gem, emerald dust, A ruby gem, ruby dust, A diamond gem |
+| Shadow lord of the first circle | 135,204 to 152,728 | 0 | 0 | 104 | sapphire dust, diamond dust, emerald dust, A topaz gem, ruby dust, A diamond gem, Shadowmail armour, A sapphire gem |

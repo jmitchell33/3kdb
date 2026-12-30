@@ -381,6 +381,13 @@
                 .id_row {$idFN} {$idG[$idFK]};
             };
         };
+        #NOP -- The same name can be other gear in another area. Each card names the other ones.;
+        #if {"$idG[also]" != ""} {
+            .id_row {version from} {$idG[area]};
+            #foreach {$idG[also]} {idF} {
+                .id_row {other version} {$idF, with other numbers};
+            };
+        };
         .id_row {examine} {$idG[text]};
     };
     #NOP -- An identified item drops under another name, and its mobs are kept under that one.;
@@ -682,8 +689,13 @@
     #var idCur[akey] {};
     #var idCur[type] {};
     #var idCur[slot] {};
+    #var idVArea {};
     #if {&{idGame_%1}} {
         .id_game_slot {$idG[text]};
+        #NOP -- A version of an item that only one area has shows the way to that area.;
+        #if {"$idG[also]" != "" && "$idG[area]" != ""} {
+            #var idVArea {$idG[area]};
+        };
     };
     .id_where;
     .id_rule;
@@ -707,7 +719,7 @@
         .id_rule;
         #return;
     };
-    .id_area_link {};
+    .id_area_link {$idVArea};
     .id_rule;
 } {2};
 
@@ -807,7 +819,11 @@
             #var idKItem {&4};
         };
         #math idShown {$idShown + 1};
-        .ix_key {$idKItem};
+        #NOP -- An item with a version of its own for this area opens that card.;
+        .ix_key {$idKItem ($idKName)};
+        #if {!&{idGame_$ixKey}} {
+            .ix_key {$idKItem};
+        };
         #list idHits add {$ixKey};
         #if {$idKNo > $listShow} {
             #continue;
@@ -840,6 +856,7 @@
     #if {&{idGame_%1}} {
         #var idG ${idGame_%1};
         #var idCur[name] {$idG[name]};
+        #var idCur[area] {$idG[area]};
         #if {"$idG[damage]" != ""} {
             #var idCur[type] {weapon};
         };
@@ -885,6 +902,14 @@
             #var idG ${idGame_$idBK};
             #if {"$idG[legendary]" != ""} {
                 #var idLegend 1;
+            };
+            #if {"$idBindNow" == ""} {
+                #regex {$idG[text]} {{This item will bind to you when equipped}} {
+                    #var idBindNow {boe};
+                };
+                #regex {$idG[text]} {{This item will bind to you when picked up}} {
+                    #var idBindNow {bop};
+                };
             };
         };
     };

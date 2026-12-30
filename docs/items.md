@@ -1,6 +1,6 @@
 # Items
 
-The 5,478 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,568 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -15,7 +15,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 - [Pinnacle](#pinnacle) (2 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (371 items)
-- [Area not known](items/noarea.md) (777 items)
+- [Area not known](items/noarea.md) (840 items)
 
 ## Chaos
 
@@ -52,7 +52,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Chaos Laundry](items/chaoslaundry.md) | 1 |
 | [Chaos Mall](items/chaosmall.md) | 27 |
 | [Chaos Museum](items/chaosmuseum.md) | 2 |
-| [Chaotic Sewers](items/chaoticsewers.md) | 215 |
+| [Chaotic Sewers](items/chaoticsewers.md) | 233 |
 | [Chicago Zoo](items/chicagozoo.md) | 6 |
 | [Chinese Checkers](items/chinesecheckers.md) | 3 |
 | [Cloud City](items/cloudcity.md) | 7 |
@@ -352,8 +352,8 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Mount Perplexus](items/mountperplexus.md) | 15 |
 | [Mount Silvermoon](items/mountsilvermoon.md) | 7 |
 | [Mountain](items/mountain.md) | 4 |
-| [Murus Faralain](items/murusfaralain.md) | 27 |
-| [Murus Faralain 2.0](items/murusfaralain20.md) | 10 |
+| [Murus Faralain](items/murusfaralain.md) | 28 |
+| [Murus Faralain 2.0](items/murusfaralain20.md) | 26 |
 | [Naiad Lair](items/naiadlair.md) | 1 |
 | [Necromancer's Lair](items/necromancerslair.md) | 40 |
 | [Neutral Dragon Realms](items/neutraldragonrealms.md) | 22 |

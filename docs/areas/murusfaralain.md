@@ -3,7 +3,7 @@
 **Fantasy**, mob class 101 to 68k
 
 - **Creator:** Bran
-- **Align:** Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 8 (alhoon, barbazu, blue erinyes, gray erinyes, green erinyes, osyluth, ...) Neutral - 5 (banana spider, black panther hunting in the dark, dark jaguarundi hunting in the dark, guardian beholder, tropical fern)
+- **Align:** Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 9 (alhoon, barbazu, blue erinyes, gray erinyes, green erinyes, hamatula, ...) Neutral - 5 (banana spider, black panther hunting in the dark, dark jaguarundi hunting in the dark, guardian beholder, tropical fern)
 - **Rewards:** Drops seen: A jaguar pelt from Black panther hunting in the dark, A jaguarundi pelt from Dark jaguarundi hunting in the dark, A huge shrubbery and A park bench from Osyluth, Fern tendril and A stone pillar and A sundial from A tropical fern, Myril Cloak from Black Abishai
 - **Rooms:** 319
 - **Reset:** Natural, usually 30-50 minutes
@@ -23,26 +23,29 @@ One bot round gave 5,314 coins (with 7/7 fleecing) and 197 items, and 100 bonus 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | A Guardian Beholder | 733,252 | 0 | 0 | 101 |  |
-| Osyluth | 22,043 to 65,494 | 0 | 0 | 2 | A park bench, A huge shrubbery, A sundial, Myril Aura |
+| Osyluth | 22,043 to 65,494 | 0 | 0 | 2 | A park bench, A huge shrubbery, A sundial, Myril Aura, A pink granite obelisk |
 | Black panther hunting in the dark | 59,195 to 63,963 | 0 | 0 | 2 | A jaguar pelt |
+| Dark spotted jaguar lays in wait | 59,973 to 63,353 | 0 | 0 | 1 | A stone pillar |
 | Alhoon | 48,370 to 56,704 | 1,478 | 1,598 | 1 | Crest Ring of the Family Masdrylai |
 | Dark jaguarundi hunting in the dark | 48,646 to 51,424 | 181 | 2,889 | 2 | A jaguarundi pelt, A jaguar pelt, Myril Armour, A sundial |
+| Red jaguarundi stalking the rubble | 49,739 to 50,664 | 0 | 0 | 1 |  |
+| Green Abishai | 18,045 to 43,387 | 0 | 0 | 0 |  |
 | Veteran adventurer | 39,976 | 590 | 590 | 1 | Long handled shovel |
-| A tropical fern | 32,918 to 37,110 | 0 | 0 | 2 | Fern tendril, A stone pillar, A sundial, A huge shrubbery |
+| A tropical fern | 32,918 to 37,110 | 0 | 0 | 2 | Fern tendril, A stone pillar, A sundial, A huge shrubbery, A park bench |
 | Blue Erinyes | 9,152 to 34,830 | 0 | 0 | 1 | A stone pillar, A sundial |
 | Red Abishai | 17,544 to 34,651 | 0 | 0 | 0 | Myril Helmet, A jaguarundi pelt, A jaguar pelt |
 | Black Abishai | 18,557 to 32,873 | 0 | 0 | 0 | Myril Cloak |
 | A Grizzled Explorer | 25,172 to 32,548 | 221 | 357 | 2 | Rock Hammer, Explorer's Pith Helmet, A white marble obelisk |
 | Gray Erinyes | 8,858 to 30,778 | 0 | 0 | 2 | A huge shrubbery, A green oxidized bronze obelisk, A striped gneiss obelisk |
 | Green Erinyes | 8,681 to 30,276 | 0 | 0 | 2 | A huge shrubbery, A stone pillar |
-| Green Abishai | 26,776 to 28,099 | 0 | 0 | 0 |  |
 | An Archaeologist | 15,537 to 24,879 | 0 | 0 | 0 | Archaeologist's Shovel, Explorer's Pith Helmet |
-| Hamatula | 8,141 to 16,875 | 0 | 0 | 0 | Myril Boots |
-| Black Spinagon | 6,835 to 16,407 | 0 | 0 | 2 |  |
-| Brown Spinagon | 6,745 to 16,113 | 0 | 0 | 0 |  |
-| Mottled green Spinagon | 6,191 to 14,852 | 0 | 0 | 0 | A hand |
-| Barbazu | 4,092 to 12,659 | 0 | 0 | 2 | A stone pillar, Myril Ring, A jaguar pelt |
+| Brown Spinagon | 6,745 to 17,757 | 0 | 0 | 0 | A sundial |
+| Hamatula | 8,141 to 16,875 | 0 | 0 | 0 | A huge shrubbery, Myril Boots |
+| Mottled green Spinagon | 6,191 to 16,728 | 0 | 0 | 0 | Fern tendril, A hand |
+| Black Spinagon | 6,271 to 16,407 | 0 | 0 | 2 | A stone pillar, A jaguar pelt |
+| Barbazu | 3,950 to 12,659 | 0 | 0 | 2 | A jaguar pelt, A stone pillar, Myril Ring, Myril Helmet |
 | Banana Spider | 10,177 to 11,277 | 0 | 0 | 0 | A spider leg, A huge shrubbery, A park bench, A stone pillar, A jaguar pelt |
+| Troll | 525 | 0 | 0 | 0 |  |
 | Starling | 117 | 0 | 0 | 0 |  |
 | A ravenous mottled brown starling | 87 | 0 | 0 | 0 |  |
 | Jaguarundi | 0 | 0 | 0 | 1 | A jaguarundi pelt |

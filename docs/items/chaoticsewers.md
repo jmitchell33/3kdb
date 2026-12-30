@@ -12,8 +12,9 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Bag of Minor Sending | Bag |  |  |
 | Bloodstone ring |  |  | Living Fungus |
 | A bloody trident |  |  | Thorn Beast, Venomous Sludge, Muck Monster and 1 more |
-| A bloody, stone mace |  |  | Grimy Beast |
+| A bloody, stone mace | Mace | WC 12 | Grimy Beast |
 | A bloody, titanium trident |  |  | Mudman, Muck Monster, Grimy Beast |
+| Blue Dragon Gloves | Gloves |  | the room |
 | A blue stone necklace |  |  | Mudman, Thorn Beast, Grimy Beast |
 | Bone Ring | Ring |  | Living Fungus |
 | A bone wand |  |  | Mudman |
@@ -26,6 +27,7 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Bronze Codpiece | Codpiece |  | Muck Monster, Venomous Sludge, Thorn Beast and 1 more |
 | Bronze flask (black liquid) |  |  | Venomous Sludge |
 | Bronze Gloves |  |  | Mudman, Venomous Sludge, Muck Monster and 1 more |
+| Bronze Green Dragon Ring | Ring |  | the room |
 | Bronze Helmet |  |  | Grimy Beast, Mudman, Thorn Beast and 1 more |
 | Bronze ring |  |  | Living Fungus |
 | Ceramic ring |  |  | Living Fungus |
@@ -45,11 +47,14 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | A dark trident |  |  | Venomous Sludge, Muck Monster, Mudman |
 | A dark, titanium trident |  |  | Thorn Beast, Grimy Beast |
 | Diamond ring |  |  | Living Fungus |
+| Dirty Cloth Cloak | Cloak |  | the room |
 | A double-bladed, obsidian shortsword |  |  | Muck Monster |
 | A double-bladed, platinum shortsword |  |  | Grimy Beast |
 | A double-bladed, sardonyx shortsword |  |  | Thorn Beast |
 | A double-bladed, silver shortsword |  |  | Venomous Sludge, Grimy Beast |
 | A dull white wand |  |  | Muck Monster, Venomous Sludge, Thorn Beast |
+| A dwarven hatchet (enchanted) | Axe | WC 10 | the room |
+| A dwarven woodsman's axe (enchanted) | Axe | WC 10 | the room |
 | Ebony flask (black liquid) |  |  | Muck Monster, Venomous Sludge, Mudman |
 | Ebony flask (deep purple liquid) |  |  | Grimy Beast |
 | Ebony ring |  |  | Living Fungus |
@@ -58,14 +63,15 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Electrum ring |  |  | Living Fungus |
 | Emerald ring |  |  | Living Fungus |
 | An extremely sharp trident |  |  | Muck Monster, Grimy Beast, Venomous Sludge |
+| An extremely sharp, mithril kynac (enchanted) | Dagger | WC 16 | the room |
 | An extremely sharp, titanium trident |  |  | Venomous Sludge |
 | A finely crafted battleaxe (enchanted) |  |  | Muck Monster, Mudman, Grimy Beast |
 | A finely crafted double-edged axe (enchanted) |  |  | Mudman, Muck Monster, Thorn Beast and 1 more |
-| A finely crafted handaxe (enchanted) |  |  | Venomous Sludge, Thorn Beast, Grimy Beast and 1 more |
-| A finely crafted hatchet (enchanted) |  |  | Thorn Beast, Mudman, Venomous Sludge and 1 more |
+| A finely crafted handaxe (enchanted) | Axe | WC 10 | Venomous Sludge, Thorn Beast, Grimy Beast and 1 more |
+| A finely crafted hatchet (enchanted) | Axe | WC 10 | Thorn Beast, Mudman, Venomous Sludge and 1 more |
 | A finely crafted pickaxe (enchanted) |  |  | Grimy Beast, Mudman |
 | A finely crafted war-axe (enchanted) |  |  | Muck Monster, Mudman, Venomous Sludge and 1 more |
-| A finely crafted woodsman's axe (enchanted) |  |  | Thorn Beast, Muck Monster, Mudman and 1 more |
+| A finely crafted woodsman's axe (enchanted) | Axe | WC 10 | Thorn Beast, Muck Monster, Mudman and 1 more |
 | Fur Boots |  |  | Grimy Beast |
 | Garnet ring |  |  | Living Fungus |
 | Glass flask (violet liquid) |  |  | Venomous Sludge |
@@ -78,9 +84,10 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Gold Cloth cloak |  |  | Venomous Sludge, Thorn Beast, Muck Monster and 1 more |
 | Gold Helmet |  |  | Mudman, Muck Monster, Venomous Sludge and 1 more |
 | Granite ring |  |  | Living Fungus |
+| green gemstone |  |  | the room |
 | Gunpowder flask (dark liquid) |  |  | Grimy Beast, Thorn Beast |
 | A hammer |  |  | Thorn Beast, Grimy Beast, Venomous Sludge and 1 more |
-| A heavy trident |  |  | Muck Monster, Grimy Beast, Thorn Beast and 1 more |
+| A heavy trident | Polearm | WC 15 | Muck Monster, Grimy Beast, Thorn Beast and 1 more |
 | A heavy, stone mace |  |  | Mudman |
 | A heavy, stone sword (enchanted) |  |  | Thorn Beast, Muck Monster |
 | A heavy, titanium trident |  |  | Venomous Sludge, Thorn Beast, Mudman and 1 more |
@@ -102,7 +109,9 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Ivory ring |  |  | Living Fungus, Muck Monster, Thorn Beast |
 | Jacinth ring |  |  | Living Fungus |
 | Jade ring |  |  | Living Fungus |
-| A jagged trident |  |  | Mudman, Muck Monster, Thorn Beast |
+| A jagged sabre | Sword | WC 17 | the room |
+| A jagged trident | Polearm | WC 15 | Mudman, Muck Monster, Thorn Beast |
+| A jagged, mithril pickaxe (enchanted) | Axe | WC 16 | the room |
 | A jagged, titanium trident |  |  | Thorn Beast |
 | Jasper ring |  |  | Living Fungus |
 | Lead flask (blue liquid) |  |  | Grimy Beast |
@@ -131,12 +140,14 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Maple ring |  |  | Living Fungus |
 | Marble ring |  |  | Living Fungus, Thorn Beast |
 | Metallic Amulet |  |  | Venomous Sludge, Thorn Beast |
+| miniature tools |  |  | Grimy Beast |
 | Mithril flask (clear liquid) |  |  | Muck Monster |
 | Moonstone ring |  |  | Living Fungus, Thorn Beast, Muck Monster |
 | A nasty trident |  |  | Muck Monster, Venomous Sludge, Mudman and 1 more |
 | A nasty, titanium trident |  |  | Muck Monster, Venomous Sludge, Thorn Beast and 1 more |
 | A nicked club |  |  | Thorn Beast |
 | A nicked trident |  |  | Muck Monster, Venomous Sludge, Thorn Beast and 1 more |
+| A nicked, obsidian nunchaku (enchanted) | Mace | WC 16 | the room |
 | A nicked, titanium trident |  |  | Grimy Beast |
 | Nickel flask (clear liquid) |  |  | Muck Monster |
 | Oak ring |  |  | Living Fungus |
@@ -153,8 +164,8 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Platinum Gloves |  |  | Grimy Beast |
 | Platinum Helmet |  |  | Muck Monster |
 | Platinum ring |  |  | Living Fungus |
-| A polished trident |  |  | Mudman, Venomous Sludge, Thorn Beast |
-| A polished, titanium trident |  |  | Muck Monster |
+| A polished trident | Polearm | WC 15 | Mudman, Venomous Sludge, Thorn Beast |
+| A polished, titanium trident | Polearm | WC 22 | Muck Monster |
 | Pyrite ring |  |  | Living Fungus |
 | Quartz ring |  |  | Living Fungus |
 | A razor-sharp, sardonyx no-dachi | Two-handed sword | WC 10 | Thorn Beast |
@@ -165,8 +176,10 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Scaley Boots |  |  | Thorn Beast, Mudman |
 | Scaley Helmet |  |  | Mudman, Thorn Beast, Grimy Beast |
 | A sharp trident |  |  | Thorn Beast, Grimy Beast, Venomous Sludge and 1 more |
-| A sharp, titanium trident |  |  | Mudman, Thorn Beast, Venomous Sludge |
+| A sharp, onyx stiletto (enchanted) | Dagger | WC 5 | the room |
+| A sharp, titanium trident | Polearm | WC 22 | Mudman, Thorn Beast, Venomous Sludge |
 | A shining trident |  |  | Thorn Beast, Venomous Sludge, Muck Monster and 1 more |
+| A shining, gold mattock (enchanted) | Mace | WC 10 | the room |
 | A shining, steel blade |  |  | Venomous Sludge |
 | A shining, stone mace |  |  | Venomous Sludge |
 | A shining, titanium jo (enchanted) |  |  | Venomous Sludge |
@@ -180,11 +193,14 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Silver Gloves |  |  | Muck Monster |
 | Silver ring |  |  | Living Fungus, Grimy Beast |
 | A slender crystal wand |  |  | Muck Monster |
+| A small, ebony dagger | Dagger | WC 5 | the room |
 | A small, mithril sai |  |  | Thorn Beast |
+| A small, obsidian machete | Dagger | WC 5 | the room |
 | A small, stone mace |  |  | Venomous Sludge |
 | Sodalite ring |  |  | Living Fungus |
 | A spiked club | Mace | WC 3 | Mudman |
 | A spiked trident |  |  | Muck Monster, Grimy Beast, Thorn Beast and 1 more |
+| A spiked, ebony katana (enchanted) | Sword | WC 10 | the room |
 | A spiked, titanium trident |  |  | Muck Monster, Grimy Beast |
 | Steel bracers | Other |  | Grimy Beast, Mudman, Thorn Beast and 1 more |
 | Steel Chainmail |  |  | Grimy Beast, Venomous Sludge |
@@ -206,8 +222,10 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 | Turquoise ring |  |  | Living Fungus |
 | A very sharp trident |  |  | Thorn Beast, Venomous Sludge, Grimy Beast and 1 more |
 | A very sharp, titanium trident |  |  | Muck Monster, Thorn Beast, Grimy Beast and 1 more |
+| White Dragon Helmet | Helmet |  | the room |
 | A wicked quarterstaff |  |  | Thorn Beast |
 | A wicked trident |  |  | Grimy Beast, Venomous Sludge, Mudman |
+| A wicked, mithril mace | Mace | WC 16 | the room |
 | A wicked, steel dagger |  |  | Grimy Beast |
 | A wicked, steel dirk |  |  | Venomous Sludge, Grimy Beast |
 | A wicked, steel knife |  |  | Mudman |
@@ -243,6 +261,20 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 
 - **Seen on:** Thorn Beast, Venomous Sludge, Muck Monster, Grimy Beast
 
+### A bloody, stone mace
+
+- **WC in game:** 12 (blunt)
+- **Weight:** heavy
+- **Examine:** This mace is made of stone and it looks bloody. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 12 (blunt) This weapon gains benefits from your mace weapon skill. This weapon deals blunt damage. It looks heavy.
+
+### Blue Dragon Gloves
+
+- **Before identify:** gloves
+- **Drops as:** Dragonscale Gloves (other items can share this look)
+- **Resists in game:** 4 edged, 4 blunt, 4 fire, 4 ice, 4 acid, 10 electric, 4 radiation
+- **Weight:** light
+- **Examine:** These blue scaley gloves will provide greater protection from the blue dragon's devastating breath weapon, and other forms of attacks which are similarly related. The gloves are in perfect condition. This armor has the following resistances: 4 edged, 4 blunt, 4 fire, 4 ice, 4 acid, 10 electric, 4 radiation It looks light.
+
 ### Bone Ring
 
 - **Spawns:** limited reset
@@ -265,6 +297,8 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### Brass Helmet
 
 - **Seen on:** Venomous Sludge, Thorn Beast, Grimy Beast, Muck Monster
+- **Weight:** light
+- **Examine:** A brass helmet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
 
 ### Bronze Codpiece
 
@@ -278,6 +312,14 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### Bronze Gloves
 
 - **Seen on:** Mudman, Venomous Sludge, Muck Monster, Thorn Beast
+
+### Bronze Green Dragon Ring
+
+- **Before identify:** ring
+- **Drops as:** Bronze ring (other items can share this look)
+- **Resists in game:** 2 mind, 6 poison
+- **Weight:** light
+- **Examine:** This magnificent ring is inlaid with a radiant green stone. It will guard and protect you while battling dragons of the green persuasion. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 2 mind, 6 poison It looks light.
 
 ### Bronze Helmet
 
@@ -301,6 +343,30 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **Spawns:** rare
 - **About:** Level 2, guarded by the sorceress. Lets you spy on your enemies. With it in your inventory type peek to see the percent of hit points your opponent has left. It is not hidden, it lies in the open guarded by the Sorceress. The ball resets before she does, so look even when she is already dead.
 
+### Dirty Cloth Cloak
+
+- **Before identify:** cloak
+- **Drops as:** Cloth Cloak (other items can share this look)
+- **Resists in game:** 1 blunt, -2 fire, 1 ice, 1 acid, 1 electric, -1 poison
+- **Weight:** light
+- **Examine:** This feculant collection of cloth will greatly impress the local swine. It stinks. You will too if you wear it. This cloak has no magical enchantments. It will, however, make you unpopular with just about anyone within a three foot radius. The cloak is in perfect condition. This armor has the following resistances: 1 blunt, -2 fire, 1 ice, 1 acid, 1 electric, -1 poison It looks light.
+
+### A dwarven hatchet (enchanted)
+
+- **Before identify:** axe
+- **Drops as:** A finely crafted hatchet (enchanted) (other items can share this look)
+- **WC in game:** 10 (edged)
+- **Weight:** light
+- **Examine:** A finely crafted hatchet forged in the deep depths of the mountains by the dwarves. It is a splendid weapon to admire. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It looks light.
+
+### A dwarven woodsman's axe (enchanted)
+
+- **Before identify:** axe
+- **Drops as:** A finely crafted woodsman's axe (enchanted) (other items can share this look)
+- **WC in game:** 10 (edged)
+- **Weight:** light
+- **Examine:** A finely crafted woodsman's axe forged in the deep depths of the mountains by the dwarves. It is a splendid weapon to admire. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It looks light.
+
 ### Electrum Helmet
 
 - **Seen on:** Venomous Sludge, Thorn Beast, Mudman, Grimy Beast
@@ -310,6 +376,13 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **Weight:** very light
 - **Examine:** A small, decorated, electrum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
 
+### An extremely sharp, mithril kynac (enchanted)
+
+- **WC in game:** 16 (edged)
+- **Level:** 10
+- **Weight:** not too heavy
+- **Examine:** This kynac is made of mithril and it looks extremely sharp. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 16 (edged) This weapon gains benefits from your dagger weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
+
 ### A finely crafted double-edged axe (enchanted)
 
 - **Seen on:** Mudman, Muck Monster, Thorn Beast, Grimy Beast
@@ -317,10 +390,16 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### A finely crafted handaxe (enchanted)
 
 - **Seen on:** Venomous Sludge, Thorn Beast, Grimy Beast, Mudman
+- **WC in game:** 10 (edged)
+- **Weight:** light
+- **Examine:** This handaxe looks finely crafted. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It looks light.
 
 ### A finely crafted hatchet (enchanted)
 
 - **Seen on:** Thorn Beast, Mudman, Venomous Sludge, Grimy Beast
+- **WC in game:** 10 (edged)
+- **Weight:** light
+- **Examine:** This hatchet looks finely crafted. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It looks light.
 
 ### A finely crafted war-axe (enchanted)
 
@@ -329,6 +408,9 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### A finely crafted woodsman's axe (enchanted)
 
 - **Seen on:** Thorn Beast, Muck Monster, Mudman, Venomous Sludge
+- **WC in game:** 10 (edged)
+- **Weight:** light
+- **Examine:** This woodsman's axe looks finely crafted. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It looks light.
 
 ### Garnet ring
 
@@ -356,6 +438,13 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### Gold Helmet
 
 - **Seen on:** Mudman, Muck Monster, Venomous Sludge, Grimy Beast
+- **Weight:** light
+- **Examine:** A gold helmet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
+
+### green gemstone
+
+- **Weight:** light
+- **Examine:** A green gemstone. It is currently unidentified. It looks light.
 
 ### A hammer
 
@@ -364,6 +453,9 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### A heavy trident
 
 - **Seen on:** Muck Monster, Grimy Beast, Thorn Beast, Venomous Sludge
+- **WC in game:** 15 (edged)
+- **Weight:** not too heavy
+- **Examine:** This trident looks heavy. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### A heavy, titanium trident
 
@@ -386,6 +478,26 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### Iron Helmet
 
 - **Seen on:** Mudman, Thorn Beast, Grimy Beast, Muck Monster
+
+### A jagged sabre
+
+- **WC in game:** 17 (edged)
+- **Level:** 10
+- **Weight:** heavy
+- **Examine:** This sabre looks jagged. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 17 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks heavy.
+
+### A jagged trident
+
+- **WC in game:** 15 (edged)
+- **Weight:** not too heavy
+- **Examine:** This trident looks jagged. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+
+### A jagged, mithril pickaxe (enchanted)
+
+- **WC in game:** 16 (edged)
+- **Level:** 10
+- **Weight:** not too heavy
+- **Examine:** This pickaxe is made of mithril and it looks jagged. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 16 (edged) This weapon gains benefits from your axe weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
 
 ### A lightly glowing trident
 
@@ -416,6 +528,13 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 
 - **Seen on:** Muck Monster, Venomous Sludge, Thorn Beast, Mudman
 
+### A nicked, obsidian nunchaku (enchanted)
+
+- **WC in game:** 16 (blunt)
+- **Level:** 10
+- **Weight:** not too heavy
+- **Examine:** This nunchaku is made of obsidian and it looks nicked. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It doesn't look too heavy.
+
 ### Old Dusty Hat
 
 - **Seen on:** Muck Monster, Venomous Sludge, Grimy Beast, Mudman
@@ -429,6 +548,19 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 
 - **Weight:** light
 - **Examine:** A small, decorated, platinum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### A polished trident
+
+- **WC in game:** 15 (edged)
+- **Weight:** not too heavy
+- **Examine:** This trident looks polished. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+
+### A polished, titanium trident
+
+- **WC in game:** 22 (edged)
+- **Level:** 10
+- **Weight:** heavy
+- **Examine:** This trident is made of titanium and it looks polished. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 22 (edged) This weapon gains benefits from your polearm weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks heavy.
 
 ### Pyrite ring
 
@@ -452,9 +584,28 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 
 - **Seen on:** Thorn Beast, Grimy Beast, Venomous Sludge, Mudman
 
+### A sharp, onyx stiletto (enchanted)
+
+- **WC in game:** 5 (edged) 5 (fire)
+- **Weight:** light
+- **Examine:** This stiletto is made of onyx and it looks sharp. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 5 (edged) 5 (fire) This weapon has extended capabilities. This weapon gains benefits from your dagger weapon skill. This weapon deals edged and fire damage. It looks light.
+
+### A sharp, titanium trident
+
+- **WC in game:** 22 (edged)
+- **Level:** 10
+- **Weight:** heavy
+- **Examine:** This trident is made of titanium and it looks sharp. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 22 (edged) This weapon gains benefits from your polearm weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks heavy.
+
 ### A shining trident
 
 - **Seen on:** Thorn Beast, Venomous Sludge, Muck Monster, Grimy Beast
+
+### A shining, gold mattock (enchanted)
+
+- **WC in game:** 10 (blunt) 4 (fire)
+- **Weight:** light
+- **Examine:** This mattock is made of gold and it looks shining. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 4 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
 
 ### A shining, titanium trident
 
@@ -474,6 +625,18 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **Weight:** light
 - **Examine:** A slender crystal wand. You may be able to use it, if you know the command word. To use this wand you must hold it. It looks light.
 
+### A small, ebony dagger
+
+- **WC in game:** 5 (edged)
+- **Weight:** light
+- **Examine:** This dagger is made of ebony and it looks small. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
+
+### A small, obsidian machete
+
+- **WC in game:** 5 (edged)
+- **Weight:** light
+- **Examine:** This machete is made of obsidian and it looks small. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
+
 ### A spiked club
 
 - **WC in game:** 3 (edged) 13 (blunt)
@@ -483,6 +646,12 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### A spiked trident
 
 - **Seen on:** Muck Monster, Grimy Beast, Thorn Beast, Mudman
+
+### A spiked, ebony katana (enchanted)
+
+- **WC in game:** 10 (edged) 4 (ice)
+- **Weight:** not too heavy
+- **Examine:** This katana is made of ebony and it looks spiked. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 4 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged and ice damage. It doesn't look too heavy.
 
 ### Steel bracers
 
@@ -505,6 +674,21 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### A very sharp, titanium trident
 
 - **Seen on:** Muck Monster, Thorn Beast, Grimy Beast, Mudman
+
+### White Dragon Helmet
+
+- **Before identify:** helmet
+- **Drops as:** Scaley Helmet (other items can share this look)
+- **Resists in game:** 1 edged, 1 blunt, 1 fire, 6 ice, 1 acid, 1 electric, 1 energy, 1 poison, 2 radiation
+- **Weight:** light
+- **Examine:** This white scaley helmet will provide greater protection from the white dragon's devasting breath weapon, and other forms of attacks which are similarly related. The helmet is in perfect condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 6 ice, 1 acid, 1 electric, 1 energy, 1 poison, 2 radiation It looks light.
+
+### A wicked, mithril mace
+
+- **WC in game:** 16 (blunt)
+- **Level:** 10
+- **Weight:** light
+- **Examine:** This mace is made of mithril and it looks wicked. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It looks light.
 
 ### A wicked, steel kynac
 

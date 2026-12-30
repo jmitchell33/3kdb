@@ -28,10 +28,10 @@ One bot round gave 191 coins (with 7/7 fleecing) and 10 items.
 | A Tyrannosaurus | 34,154 to 36,339 | 0 | 0 | 2 | a chunk of tyrannosaurus meat |
 | Yamcha | 32,612 to 32,676 | 0 | 0 | 1 |  |
 | A Pterodactyl | 29,736 to 30,235 | 0 | 0 | 1 | a chunk of pterodactyl meat |
+| A street sweeper riding a zamboni | 24,086 to 27,417 | 0 | 0 | 1 |  |
 | A Sabertooth Tiger | 23,267 to 27,038 | 0 | 0 | 1 | a chunk of tiger meat |
 | Tien | 26,409 to 26,491 | 0 | 0 | 1 |  |
 | Yajirobe | 25,607 to 26,490 | 0 | 0 | 1 |  |
-| A street sweeper riding a zamboni | 24,086 to 26,243 | 0 | 0 | 1 |  |
 | a giant scorpion | 19,383 to 21,389 | 0 | 0 | 1 |  |
 | A Brontosaurus | 17,782 to 21,362 | 0 | 0 | 1 | a chunk of brontosaurus meat |
 | a filthy vulture | 19,382 to 20,339 | 0 | 0 | 1 |  |
