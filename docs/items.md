@@ -1,6 +1,6 @@
 # Items
 
-The 5,568 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,570 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 

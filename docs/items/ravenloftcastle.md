@@ -20,7 +20,7 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 | silk cape | Cloak |  | The Vampire Lord |
 | a spider fang |  |  | Spider |
 | sword hilt |  |  | Doom Guard |
-| Valyn's Maul (enchanted) | Mace |  | Death Entity (ghostly) |
+| Valyn's Maul (enchanted) | Mace | WC 80 | Death Entity (ghostly) |
 | velvet gloves | Gloves |  | The Vampire Lord |
 | Whip of Lightning | Exotic |  | Myrra |
 | Whip of Lightning (enchanted) | Exotic | WC 50 | Myrra |
@@ -100,11 +100,14 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 
 ### Valyn's Maul (enchanted)
 
+- **Bind:** BOE, binds when you wear or wield it
 - **Mob:** Death Entity (ghostly)
 - **Mob class:** 800k
 - **Spawns:** rare
 - **Stats:** two-handed
 - **About:** Two-handed hammer, does not break, high weapon class, heals. Together with a Pledge of Valyn its blue flash heals you fully and raises sp to five times over the maximum. The Death Entity stands in the tomb of Sergei in the catacombs and does not always carry it (he had only a bag when we looked), so it can take several kills. He leaves no corpse. go death\_entity walks there. To get there kill Malfiest, go down the trap door, put the stone from hand 7 of the Ornate Room in the brazier and take centerdoor. The pledge is in Myrra's nook in the same castle, see idata pledge.
+- **WC in game:** 80 (blunt)
+- **Examine:** You see a massive war hammer of exquisite beauty. The two foot long, one and one half inch diameter handle of the weapon is made of a dark, fire-hardened oak that feels smoother than any wood you've ever felt before. Atop the sturdy brace, the head of the weapon rests securely. Forged from a strange, bluish metal you have not encountered before, the mace front is a solid cube about three inches in measurement. Tapering backward, the azure headpiece forms the image of a sharply detailed bird of prey. While extremely heavy to hold, the weapon seems divinely balanced in your grip. You turn the hammer over in your hands and see that as you do, a comet-like trail of sparkling blue energy trails behind the moving headpiece. Swinging the weapon in a soft arc above your shoulders, you see that the comet trail follows the maul like an electric shadow. You also hear and feel a slight hum welling from the hammer with every movement you make. Valyn's Maul will bind to you upon wielding. This item will bind to you when equipped. This weapon is in heightened condition. This weapon's classifications: 80 (blunt) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill.
 
 ### velvet gloves
 

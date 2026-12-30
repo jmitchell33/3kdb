@@ -4,10 +4,11 @@
 
 - **Creator:** Frank
 - **Align:** Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 13 (alhoon, barbazu, black abishai, black spinagon, blue erinyes, brown spinagon, ...) Neutral - 8 (banana spider, black panther hunting in the dark, buzzard, condor, crow, dark jaguarundi hunting in the dark, ...)
-- **Rooms:** 200
+- **Rooms:** 398
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 10n, 10w, sw, look at vines, w
 - **Getting back:** ne, portal
+- **Note:** The dying devils can gate in reinforcements, and those are much smaller than the rest (class 4k to 29k). Mobs hunt you from room to room, so finish each fight before you walk on. The blurry portal in the park pushes you back. The items have the same names as in Murus Faralain, but some have better numbers here (idata myril helmet).
 - **Bot mobs:** Hippie, Jaguarundi, Barbazu, An Archaeologist, A Grizzled Explorer, A tropical fern, Hairy Spider, Banana Spider, Brown Spinagon, Black Spinagon, Blue Erinyes, Green Erinyes, Gray Erinyes, Osyluth, Dark spotted jaguar lays in wait, Red jaguarundi stalking the rubble, Black Abishai, Green Abishai, Red Abishai, Hamatula, Green Spinagon, Black panther hunting in the dark, Starling, Alhoon, Crow, Vulture, Condor, Buzzard, Veteran adventurer, Dark jaguarundi hunting in the dark
 - **Bots:** `murus2`
 

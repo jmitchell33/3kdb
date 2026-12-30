@@ -16,9 +16,9 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 | Myril Aura | Other | AC 150 | Erinyes, Abishai |
 | Myril Boots | Boots | AC 150 |  |
 | Myril Cloak | Cloak | AC 0 | Barbazu |
-| Myril Helmet | Helmet |  | Osyluth |
+| Myril Helmet (Murus Faralain 2.0) | Helmet |  | Osyluth |
 | Myril Pair of Gloves | Gloves | AC 132 | Hamatula |
-| Myril Ring | Ring | AC 100 | Barbazu |
+| Myril Ring (Murus Faralain 2.0) | Ring |  | Barbazu |
 | Myril Shield | Shield | AC 199 | Erinyes |
 | A park bench |  |  | Fern |
 | A pink granite obelisk |  |  | Jaguar |
@@ -142,15 +142,14 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Weight:** not too heavy
 - **Examine:** A deep cobalt blue cloak. This item will bind to you when equipped. The cloak is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 edged, 1 blunt, 2 fire, 2 ice, 2 mind, 2 energy It doesn't look too heavy.
 
-### Myril Helmet
+### Myril Helmet (Murus Faralain 2.0)
 
 - **Bind:** BOE, binds when you wear or wield it
-- **Spawns:** limited
-- **Stats:** +3 wis
-- **About:** Part of the glowing blue myril set, found on random mobs throughout the demon haunted rubble.
-- **Resists in game:** 2 edged, 2 blunt, 2 fire, 2 acid, 2 mind, 2 poison
+- **Resists in game:** 20 edged, 20 blunt, 20 fire, 20 ice, 12 acid, 7 electric, 12 mind, 7 energy, 12 poison, 7 radiation
+- **Level:** 10
 - **Weight:** not too heavy
-- **Examine:** A deep cobalt blue helmet. This item will bind to you when equipped. The helmet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 2 edged, 2 blunt, 2 fire, 2 acid, 2 mind, 2 poison It doesn't look too heavy.
+- **Special:** melee attacks
+- **Examine:** A deep cobalt blue helmet. This item will bind to you when equipped. The helmet is in perfect condition. It has a magical glow about it. You must be level 10 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 20 edged, 20 blunt, 20 fire, 20 ice, 12 acid, 7 electric, 12 mind, 7 energy, 12 poison, 7 radiation It doesn't look too heavy.
 
 ### Myril Pair of Gloves
 
@@ -165,17 +164,12 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Special:** melee attacks
 - **Examine:** A pair of deep cobalt blue gloves. This item will bind to you when equipped. The gloves are in perfect condition. It has a magical glow about it. You must be level 10 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 10 edged, 10 blunt, 10 fire, 12 ice, 12 acid, 20 electric, 20 mind, 12 energy, 15 poison, 11 radiation It looks light.
 
-### Myril Ring
+### Myril Ring (Murus Faralain 2.0)
 
-- **Resists:** edged 10, blunt 10, fire 10, ice 10, acid 10, electric 10, mind 10, energy 10, poison 10, radiation 10
 - **Bind:** BOE, binds when you wear or wield it
-- **Spawns:** limited
-- **Stats:** +2 cha. +3 cha
-- **Note:** smd, +11 cha
-- **About:** Part of the glowing blue myril set, found on random mobs throughout the demon haunted rubble.
-- **Resists in game:** 1 electric, 1 mind, 1 energy, 1 poison
+- **Resists in game:** 10 edged, 10 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 10 energy, 10 poison, 10 radiation
 - **Weight:** light
-- **Examine:** A deep cobalt blue ring. This item will bind to you when equipped. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 electric, 1 mind, 1 energy, 1 poison It looks light.
+- **Examine:** A deep cobalt blue ring. This item will bind to you when equipped. The ring is in perfect condition. This armor has the following resistances: 10 edged, 10 blunt, 10 fire, 10 ice, 10 acid, 10 electric, 10 mind, 10 energy, 10 poison, 10 radiation It looks light.
 
 ### Myril Shield
 
