@@ -30,6 +30,7 @@ Nobody has written down yet where these come from.
 | An ancient vellum scroll (unrolled) |  |  |  |
 | An antique brass key |  |  |  |
 | Aquamarine Ring of Electric Shielding | Ring |  |  |
+| Aquamarine Ring of Lightning Protection | Ring |  |  |
 | Arc Welder (enchanted) | Exotic | WC 70 |  |
 | Archdemon Skull | Helmet | AC 60 |  |
 | Armadillo Skin | Heavy body | AC 24 |  |
@@ -803,7 +804,6 @@ Nobody has written down yet where these come from.
 | A wand of frost (3) |  |  |  |
 | Wand of Illumination | Light |  | Arundin |
 | A wand of illumination (26) |  |  |  |
-| A wand of illumination (29) |  |  |  |
 | A wand of stoning (11) |  |  |  |
 | The Wand of Wonder (153) |  |  |  |
 | war hammer \[Socketed\] | Mace | WC 15 |  |
@@ -976,6 +976,14 @@ Nobody has written down yet where these come from.
 - **Resists in game:** 10 electric
 - **Weight:** light
 - **Examine:** This ring is engraved with intricate swirls and lightning bolt patterns over its outside surface. It's cold to the touch, and gives you a little shock when you touch it. It will shield you from electric attacks. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 10 electric It looks light.
+
+### Aquamarine Ring of Lightning Protection
+
+- **Before identify:** ring
+- **Drops as:** Aquamarine ring (other items can share this look)
+- **Resists in game:** 6 electric
+- **Weight:** light
+- **Examine:** This ring lessens the traumic damage taken from lightning bolts. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 6 electric It looks light.
 
 ### Arc Welder (enchanted)
 
@@ -4688,11 +4696,6 @@ Nobody has written down yet where these come from.
 
 - **Before identify:** wand
 - **Drops as:** A glowing white wand (other items can share this look)
-- **Weight:** light
-- **Examine:** The core of this wand is a small rod made from blue-tinted glass. The glass has been wrapped in a white fabric, the ends of which have been dyed in vibrant blue. One end of the cloth remains untied, and has the word "lumen" scribed onto it in red ink. To use this wand you must hold it. It looks light.
-
-### A wand of illumination (29)
-
 - **Weight:** light
 - **Examine:** The core of this wand is a small rod made from blue-tinted glass. The glass has been wrapped in a white fabric, the ends of which have been dyed in vibrant blue. One end of the cloth remains untied, and has the word "lumen" scribed onto it in red ink. To use this wand you must hold it. It looks light.
 

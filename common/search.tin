@@ -726,17 +726,21 @@
     .sraListen;
     #foreach {$sra[batch][%*]} {sraBW} {
         #math sra[count] {$sra[count] + 1};
-        #NOP -- esearch is a normal search that tells the top explorers and questers more.;
+        #NOP -- esearch is a search that tells the top 5 explorers and questers more, so only toggle esearch sends it.;
+        #var sraCmd {search};
+        #if {"$toggles[esearch]" == "1"} {
+            #var sraCmd {esearch};
+        };
         #if {"$sraBW" == "plain search"} {
             #loop {1} {$sra[plain]} {sraP} {
-                #send {esearch};
+                #send {$sraCmd};
             };
         } {
             #send {examine $sraBW in room};
             #if {"$sra[floor][$sraBW]" == "1"} {
                 #send {examine $sraBW};
             };
-            #send {esearch $sraBW};
+            #send {$sraCmd $sraBW};
         };
         #send {zqsra$sra[count]};
     };

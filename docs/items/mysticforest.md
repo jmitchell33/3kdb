@@ -51,6 +51,11 @@ Items from [Mystic Forest](../areas/mysticforest.md) in Chaos. In the game: `ida
 - **Weight:** light
 - **Examine:** An empty flask made of brass. Completely worthless other than the material value of the brass. It looks light.
 
+### Gold ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, gold ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Titanium Armour
 
 - **Random drop:** yes, it can drop in other places too

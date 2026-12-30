@@ -72,6 +72,11 @@ Items from [Serinth](../areas/serinth.md) in Fantasy. In the game: `idata serint
 
 ## Details
 
+### Amethyst ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, amethyst ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### An ancient parchment scroll
 
 - **Mob class:** 1.2M

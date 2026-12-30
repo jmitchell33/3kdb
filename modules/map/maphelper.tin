@@ -1581,6 +1581,8 @@
 
 #NOP Tower of Miritar (both versions of Murus Faralain);
 #NOP -- climb ladder puts you on the outside of a tower, and it throws you off again unless someone climbs the other side too;
+#NOP -- Without a ladder in your inventory you stay on the ground;
+#action {^It would be easier if you actually HAD a ladder.$} {mapUndo} {2};
 #action {^You lie broken on the cold hard grounds of Family Miritar!$} {#map move {climb down}} {2};
 
 #NOP Camazots;
@@ -2980,8 +2982,28 @@
 #action {^overwhelms you, and you decide to sit quietly.%*$} {.map_block azra} {2};
 #action {^Azra points for you to be seated.%*$} {.map_block azra} {2};
 #action {^Azra says: You're not going anywhere, %w.%*$} {.map_block azra} {2};
+#action {^Azra smiles and gestures for you to be seated.%*$} {.map_block azra} {2};
+#action {^Azra frowns and points at you.  You stop in your tracks.%*$} {.map_block azra} {2};
+#action {^%w walks into an invisible wall and stumbles back.%*$} {
+    #if {"%1" == "$user_cap"} {
+        .map_block azra;
+    };
+} {2};
 #NOP -- The way up out of the hole only works while you fly or levitate.;
 #action {^fly, you can't simply go up!%*$} {mapUndo} {2};
+#NOP -- In 2.0 his lightning can bring the roof down. That puts you in a room of its own with no exits.;
+#action {^The ceiling caves-in on you!  Huge stones fall from the weakened%*$} {.azra_cavein} {2};
+#alias {.azra_cavein} {
+    #map get roomarea cavein_area;
+    #if {"$cavein_area" == "Azra's Tunnel 2.0"} {
+        #map goto 56434;
+    };
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        .pause;
+    };
+    #echo {<ceb>Cave-in:<088> <faa>the roof came down and buried the exits.<088> A bot that was running is paused.};
+    #echo {         The one way out found so far is an Eternal power from tier 2. Type: <cfc>(teleport to CoT<088>};
+};
 
 #NOP Masque;
 #NOP -- The graveyard gate needs a figurine on the shadow of its emblem and opens three seconds later. The masque_gate ride (rides.tin) waits for that.;
@@ -3342,7 +3364,7 @@
     #var map_closed_here {$room_short};
     #replace map_closed_here {-R-_} {};
     #format map_closed_here {%p} {$map_closed_here};
-    #if {"@mapStayedKey{$map_closed_here}" != "@mapStayedKey{$map_closed_name}"} {
+    #if {"@mapStayedKey{$map_closed_here}" !== "@mapStayedKey{$map_closed_name}"} {
         mapUndo;
     };
 };
@@ -3427,11 +3449,46 @@
 
 #NOP Symbearn Crypt;
 #NOP -- The first step east in the dark corridor springs the spike trap and you stay where you are, so the map is put back.;
-#action {^Flouting danger you proceed along the corridor, after just a few steps$} {mapUndo} {2};
+#action {^Flouting danger you proceed along the corridor, after just a few steps$} {.crypt_trap} {2};
 #NOP -- Walking east past the spikes drops you into the spike-filled pit. Climb out, then jump across to reach the hall.;
-#action {^Suddenly as you walk across the corridor towards the room, you} {#map goto 30870} {2};
+#action {^Suddenly as you walk across the corridor towards the room, you} {.crypt_pit} {2};
+#NOP -- With the pit open, going down lowers you into it unharmed.;
+#action {^and drop gently to the pit's floor skilfully avoiding the spikes.%*$} {.crypt_pit} {2};
+#NOP -- .crypt_pit: both crypts have the same pit, so the map room depends on the area.;
+#alias {.crypt_pit} {
+    #map get roomarea pit_area;
+    #if {"$pit_area" == "Symbearn Crypt 2.0"} {
+        #map goto 56415;
+    } {
+        #map goto 30870;
+    };
+};
 #NOP -- The first step east in the Hall of Farewells sets off a fire trap and you stay there too, the second one gets through.;
-#action {^Standing out in the open, you feel your flesh bubble and melt as your} {mapUndo} {2};
+#action {^Standing out in the open, you feel your flesh bubble and melt as your} {.crypt_trap} {2};
+#NOP -- .crypt_trap: each trap only stops the first step, so a step walk sends that step again at once.;
+#alias {.crypt_trap} {
+    mapUndo;
+    #if {&{swalk}} {.swalk_slipped};
+};
+#NOP -- The ancient door wants blood. With no dagger to cut your hand (too heavily loaded to take it) it hurts you and stays shut.;
+#action {^not accepted.%*every atom in your body begins to scream in%*$} {.crypt_refused} {2};
+#NOP -- .crypt_refused: puts the map back outside the door and ends a step walk, since the next try would go the same way.;
+#alias {.crypt_refused} {
+    #map get roomvnum refused_room;
+    #if {"$refused_room" == "30883"} {
+        #map goto 30882;
+    };
+    #if {"$refused_room" == "56428"} {
+        #map goto 56427;
+    };
+    #if {&{swalk}} {
+        #if {"$swalk[state]" != "idle"} {
+            .swalk_stop;
+        };
+    };
+    #echo {<ceb>Crypt door:<088> <faa>it stayed shut, because you didn't cut your hand.<088> You need the dagger from the basin for that.};
+    #echo {            If you can't carry it, drop something heavy first. Then: <cfc>exa basin<088>, <cfc>take dagger<088>, <cfc>cut hand<088>, <cfc>enter<088>.};
+};
 
 #NOP Tomb of Rutha-Al;
 #NOP -- The grate over the drain. Removing it a second time puts it back, so it is only removed after a refusal, once.;

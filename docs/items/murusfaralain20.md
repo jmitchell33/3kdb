@@ -7,14 +7,19 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 | Crest Ring of the Family Masdrylai | Ring |  | Alhoon |
 | Crest Ring of the Family Symbaern | Ring |  | Alhoon |
 | A dark purple cloak | Cloak | AC 20 | A succubus |
-| Ethereal Ring | Ring | AC 28 | A Translucent Figure |
+| Ebony Ring of Greater Regeneration |  |  | Azra |
+| Ethereal Ring (Murus Faralain 2.0) | Ring | AC 28 | A Translucent Figure |
 | Ethereal Staff (enchanted) | Polearm | WC 100 | A Translucent Figure |
+| Granite Ring of Spell Turning |  |  | Azra |
+| Isleth the Widowmaker (Murus Faralain 2.0) | Sword | WC 87 | Kathaelis |
 | A light purple cloak | Cloak | AC 136 | A succubus |
 | Long handled shovel (enchanted) |  |  | Adventurer |
+| Magical willow harp | Misc |  |  |
 | Myril Amulet | Amulet |  | Spinagon |
 | Myril Armour | Heavy body | AC 350 |  |
 | Myril Aura | Other | AC 150 | Erinyes, Abishai |
 | Myril Boots | Boots | AC 150 |  |
+| Myril Boots (Murus Faralain 2.0) | Boots |  | Erinyes |
 | Myril Cloak | Cloak | AC 0 | Barbazu |
 | Myril Helmet (Murus Faralain 2.0) | Helmet |  | Osyluth |
 | Myril Pair of Gloves | Gloves | AC 132 | Hamatula |
@@ -26,10 +31,12 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 | A rose quartz obelisk |  |  | Osyluth |
 | A rusted iron obelisk |  |  | Erinyes |
 | A statue of Galan |  |  | Spinagon |
+| A statue of Kalas |  |  | Hamatula |
 | A statue of Kyron |  |  | Spinagon |
 | A statue of Lleyanna |  |  | Alhoon |
 | A statue of Morike |  |  | Abishai |
 | A statue of Nocturnis |  |  | Erinyes |
+| A wand of fire (8) |  |  | Azra |
 
 ## Details
 
@@ -57,14 +64,21 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Weight:** not too heavy
 - **Examine:** A thick cloak, which seems to absorb all light which reflects upon it. The heavy material would likely provide adequate protection, but what really interests you is the faint golden symbols, sewn into the purple material. The cloak is obviously magical, but as to its effect, you have no idea. The cloak is in perfect condition. It has a magical glow about it. This armor has the following resistances: 10 energy, 10 radiation It doesn't look too heavy.
 
-### Ethereal Ring
+### Ebony Ring of Greater Regeneration
+
+- **Before identify:** ring
+- **Drops as:** Ebony ring (other items can share this look)
+- **Weight:** light
+- **Examine:** Magically vested amidst the enchanted forges of potent mages, these circlets were specifically crafted for prominent individuals from ancient eras. As a result, this ring may bestow temporary or even harmful effects to its owner. On occasion, a person may discover a permanent boon due to a coincidental harmony with the initial crafting of the ring. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
+### Ethereal Ring (Murus Faralain 2.0)
 
 - **Resists:** mind 15, energy 15, poison -1, radiation -1
 - **Mob:** A Translucent Figure
 - **Mob class:** 21.6m
-- **Resists in game:** 5 mind, 5 energy, -1 poison, -1 radiation
+- **Resists in game:** 15 mind, 15 energy, -1 poison, -1 radiation
 - **Weight:** light
-- **Examine:** A shimmering ring, translucent in the light. You wonder at its origin, for it seems that it exists between the material plane and some other realm. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: 5 mind, 5 energy, -1 poison, -1 radiation It looks light.
+- **Examine:** A shimmering ring, translucent in the light. You wonder at its origin, for it seems that it exists between the material plane and some other realm. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: 15 mind, 15 energy, -1 poison, -1 radiation It looks light.
 
 ### Ethereal Staff (enchanted)
 
@@ -77,6 +91,24 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Weight:** not too heavy
 - **Examine:** This large weapon shimmers before your eyes. Existing primarily in the Ethereal Plane, it's translucent and difficult to see. You shudder when you consider the force of magic required to drive an item into another plane. While there's little weight to the staff, you'd need two hands to control the long weapon. This weapon is in perfect condition. This weapon's classifications: 1 (blunt) 27 (energy) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. You must be level 17 to wield this weapon. This weapon deals blunt and magic damage. It doesn't look too heavy.
 
+### Granite Ring of Spell Turning
+
+- **Before identify:** ring
+- **Drops as:** Granite ring (other items can share this look)
+- **Weight:** light
+- **Examine:** This ring will deflect offensive spells cast by your enemies. To activate the ring, type 'turn' at the beginning of your battles. The ring is in perfect condition. It has a magical glow about it. It looks light.
+
+### Isleth the Widowmaker (Murus Faralain 2.0)
+
+- **Damage:** edged 87
+- **Bind:** BOP, binds when you pick it up
+- **Mob:** Kathaelis
+- **Note:** In the crypt under Burial Glen (go murus2\_sword), attack the robed figure in the Hall of the Ancients and kill Kathaelis. He leaves A sheathed sword in an ancient scabbard. get scabbard, then draw sword pulls Isleth out of it. Both bind to you when picked up. inspect runes shows its four runes, which stay unknown at first. By the WMT page each draw sword counts toward them: 15 draws no-break, 30 weapon class 100, 60 a heal (lifespring), 100 a stun (paralyse). A scabbard gives one draw, so each one needs a new scabbard. You can only wield it while you carry the House symbol of the Symbaern elves (idata house symbol). A transmuter of level 35 can change its type: transmute isleth type to dagger, or polearm, mace, lance or exotic. That takes 64 colours, and the sword keeps its numbers and runes. In a fight it adds extra attacks (bites once more) and now and then a tremendous swing, istats counts both. It gives no stats or skills. In Murus Faralain 1.0 it is WC 55 and level 25, in 2.0 it is WC 87 and level 61.
+- **WC in game:** 87 (edged)
+- **Level:** 61
+- **Weight:** heavy
+- **Examine:** This is Isleth the Widowmaker, an ancient elven moonblade crafted by the weaponsmiths of Myth Drannor for the elven family Symbaern. Perfectly balanced with a razor sharp edge this elven longsword, is an instrument of death in the hands of an experienced warrior. As you turn the blade over in your hands the four ancient elven runes etched into the blades silvery surface seem to sparkle with the promise of power as yet undiscovered, why not inspect them. This item is bound to you. This weapon is in perfect condition. This weapon's classifications: 87 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon has a non-standard damage range. This weapon is exceptionally balanced. This weapon penetrates \~4%. You must be level 61 to wield this weapon. This weapon deals edged damage. It looks heavy.
+
 ### A light purple cloak
 
 - **Resists:** edged 10, blunt 10, fire 10, ice 10, acid 10, electric 20, mind 20, energy 18, poison 10, radiation 18
@@ -84,6 +116,10 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Mob:** A succubus
 - **Mob class:** 36.7m
 - **Note:** (sometimes) can't be removed without quitting, so zos or string or xmute, but it regens sps when you get hit, think it's also +cha
+
+### Magical willow harp
+
+- **Note:** Found with search grounds in the south room of the House of Song, not every time. tune harp gives it a random key. In the right one you hear overwhelmingly pure and magical music, in all others the harp falls silent in disgust when you play it. Keep tuning until you hear the pure sound, then play harp. After a few plays it has to recharge, for 20 minutes or more. What it does in the right key isn't known yet. It answers to harp.
 
 ### Myril Amulet
 
@@ -130,6 +166,14 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 - **Resists in game:** 2 edged, 2 blunt, 2 ice, 2 acid, 2 electric, 2 energy
 - **Weight:** not too heavy
 - **Examine:** A deep cobalt blue pair of boots. This item will bind to you when equipped. The boots are in perfect condition. It has a magical glow about it. This armor has the following resistances: 2 edged, 2 blunt, 2 ice, 2 acid, 2 electric, 2 energy It doesn't look too heavy.
+
+### Myril Boots (Murus Faralain 2.0)
+
+- **Resists in game:** 20 edged, 20 blunt, 10 fire, 10 ice, 15 acid, 15 electric, 20 mind, 20 energy, 10 poison, 10 radiation
+- **Level:** 10
+- **Weight:** not too heavy
+- **Special:** melee attacks
+- **Examine:** A deep cobalt blue pair of boots. This item will bind to you when equipped. The boots are in perfect condition. It has a magical glow about it. You must be level 10 to wear this. This armor provides special defense against melee attacks. This armor has the following resistances: 20 edged, 20 blunt, 10 fire, 10 ice, 15 acid, 15 electric, 20 mind, 20 energy, 10 poison, 10 radiation It doesn't look too heavy.
 
 ### Myril Cloak
 
@@ -209,6 +253,10 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 
 - **Examine:** A broken statue of Galan stands here in knee-high grass. The base of the statue is lost in the deep grass, however despite the obvious weathering, this fine marble still gives a good likeness of this once powerful god of the realms. An industrial crane might move this behemoth.
 
+### A statue of Kalas
+
+- **Examine:** An intact statue of Kalas stands here in knee-high grass. The base of the statue is lost in the deep grass, however despite the obvious weathering, this fine marble still gives a good likeness of this once powerful god of the realms. An industrial crane might move this behemoth.
+
 ### A statue of Kyron
 
 - **Examine:** An intact statue of Kyron stands here in knee-high grass. The base of the statue is lost in the deep grass, however despite the obvious weathering, this fine marble still gives a good likeness of this once powerful god of the realms. An industrial crane might move this behemoth.
@@ -224,5 +272,12 @@ Items from [Murus Faralain 2.0](../areas/murusfaralain20.md) in Fantasy. In the 
 ### A statue of Nocturnis
 
 - **Examine:** A broken statue of Nocturnis stands here in knee-high grass. The base of the statue is lost in the deep grass, however despite the obvious weathering, this fine marble still gives a good likeness of this once powerful god of the realms. An industrial crane might move this behemoth.
+
+### A wand of fire (8)
+
+- **Before identify:** wand
+- **Drops as:** A bright red wand (other items can share this look)
+- **Weight:** light
+- **Examine:** This small wand appears to have been crafted from a length of pine branch, allowed to soak in red dye till the wood is flame-red. The tip of the wand is blackened and burnt, and a series of burn marks down the side spell out the word "scorch". To use this wand you must hold it. It looks light.
 
 [All items](../items.md)

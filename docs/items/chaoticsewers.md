@@ -245,6 +245,16 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **Weight:** light
 - **Examine:** This aluminum flask contains a strange yellow liquid. An identification spell or experimentation are probably your only means of uncovering its true nature. It looks light.
 
+### Amber ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, amber ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Aquamarine ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, aquamarine ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Bag
 
 - **Value:** 36 coins
@@ -325,6 +335,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 
 - **Seen on:** Grimy Beast, Mudman, Thorn Beast, Venomous Sludge
 
+### Ceramic ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ceramic ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Cloak of Blue Cloth
 
 - **Seen on:** Mudman, Muck Monster, Thorn Beast, Grimy Beast
@@ -367,6 +382,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **Weight:** light
 - **Examine:** A finely crafted woodsman's axe forged in the deep depths of the mountains by the dwarves. It is a splendid weapon to admire. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It looks light.
 
+### Ebony ring
+
+- **Weight:** very light
+- **Examine:** A small, decorated, ebony ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
+
 ### Electrum Helmet
 
 - **Seen on:** Venomous Sludge, Thorn Beast, Mudman, Grimy Beast
@@ -375,6 +395,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 
 - **Weight:** very light
 - **Examine:** A small, decorated, electrum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
+
+### Emerald ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, emerald ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### An extremely sharp, mithril kynac (enchanted)
 
@@ -441,6 +466,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **Weight:** light
 - **Examine:** A gold helmet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
 
+### Granite ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, granite ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### green gemstone
 
 - **Weight:** light
@@ -478,6 +508,16 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### Iron Helmet
 
 - **Seen on:** Mudman, Thorn Beast, Grimy Beast, Muck Monster
+
+### Ivory ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ivory ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Jade ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, jade ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### A jagged sabre
 
@@ -544,6 +584,16 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **Weight:** light
 - **Examine:** A warm, flexible pair of gloves made from animal hide. They are thick and furry, providing good protection for your hands. An identification spell may reveal more information. It looks light.
 
+### Pearl ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, pearl ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Peridot ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, peridot ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Platinum ring
 
 - **Weight:** light
@@ -574,6 +624,11 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 - **WC in game:** 10 (edged)
 - **Weight:** light
 - **Examine:** There is not anything special about this no-dachi. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It looks light.
+
+### Ruby ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ruby ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Sapphire ring
 
@@ -666,6 +721,16 @@ Items from [Chaotic Sewers](../areas/chaoticsewers.md) in Chaos. In the game: `i
 ### Steel Helmet
 
 - **Seen on:** Venomous Sludge, Mudman, Muck Monster, Grimy Beast
+
+### Titanium ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, titanium ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Turquoise ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, turquoise ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### A very sharp trident
 

@@ -1,6 +1,6 @@
 # Items
 
-The 5,570 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,598 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -228,7 +228,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Askar's Aviary](items/askarsaviary.md) | 1 |
 | [Askar's Manor](items/askarsmanor.md) | 29 |
 | [Aunt May's Cottage](items/auntmayscottage.md) | 2 |
-| [Azra's Tunnel](items/azrastunnel.md) | 2 |
+| [Azra's Tunnel](items/azrastunnel.md) | 5 |
 | [Balooga Falls](items/baloogafalls.md) | 22 |
 | [Balur's Cave](items/balurscave.md) | 1 |
 | [Bandit Hut](items/bandithut.md) | 12 |
@@ -279,7 +279,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Encampment](items/encampment.md) | 5 |
 | [Enchanted Spring](items/enchantedspring.md) | 57 |
 | [Epic](items/epic.md) | 4 |
-| [Ethereal Tower](items/etherealtower.md) | 4 |
+| [Ethereal Tower](items/etherealtower.md) | 5 |
 | [Everlynd Park Maze](items/everlyndparkmaze.md) | 10 |
 | [Excavation Site](items/excavationsite.md) | 7 |
 | [Fachan Village](items/fachanvillage.md) | 2 |
@@ -352,8 +352,8 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Mount Perplexus](items/mountperplexus.md) | 15 |
 | [Mount Silvermoon](items/mountsilvermoon.md) | 7 |
 | [Mountain](items/mountain.md) | 4 |
-| [Murus Faralain](items/murusfaralain.md) | 28 |
-| [Murus Faralain 2.0](items/murusfaralain20.md) | 26 |
+| [Murus Faralain](items/murusfaralain.md) | 34 |
+| [Murus Faralain 2.0](items/murusfaralain20.md) | 33 |
 | [Naiad Lair](items/naiadlair.md) | 1 |
 | [Necromancer's Lair](items/necromancerslair.md) | 40 |
 | [Neutral Dragon Realms](items/neutraldragonrealms.md) | 22 |
@@ -397,7 +397,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Snowbeast](items/snowbeast.md) | 5 |
 | [Snowbeast Lair](items/snowbeastlair.md) | 3 |
 | [Stormrock Castle: Dark Forest](items/stormrockcastledarkforest.md) | 3 |
-| [Symbearn Crypt](items/symbearncrypt.md) | 11 |
+| [Symbearn Crypt](items/symbearncrypt.md) | 28 |
 | [Talbo's Forest Home](items/talbosforesthome.md) | 2 |
 | [Taslen](items/taslen.md) | 2 |
 | [Teek's Island](items/teeksisland.md) | 1 |

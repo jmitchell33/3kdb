@@ -283,7 +283,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Askar's Manor](areas/askarsmanor.md) | 43 to 150k |  |  | askarsmanor |
 | [Attrition](areas/attrition.md) | 34 to 373 |  |  |  |
 | [Aunt May's Cottage](areas/auntmayscottage.md) | 373 to 8k | Good - 3 (aunt may, honey dewdrop, petal autumfall) Neutral - 4 (leaf floatingseeds, little floatingseeds, little rosethorn, sparkle summerblossom) |  | auntmay |
-| [Azra's Tunnel](areas/azrastunnel.md) | 13k to 68k | Evil - 1 (skeletal figure) |  | azrastunnel |
+| [Azra's Tunnel](areas/azrastunnel.md) | 13k to 68k | Evil - 2 (shadowy form, skeletal figure) |  |  |
 | [Azral's Tower](areas/azralstower.md) | 30k to 32k | Evil - 1 (ghost of azral) |  | azralstower |
 | [Azziruth's Lair](areas/azziruthslair.md) | 574k to 599k |  |  | azziruthslair |
 | [Balooga Falls](areas/baloogafalls.md) | 43 to 3.5M |  |  |  |
@@ -349,13 +349,13 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Encampment](areas/encampment.md) |  | Good - 1 (champion of the western hill) Evil - 1 (champion of the eastern hill) Neutral - 3 (supreme combatant, waight, warrior in training) |  | encampment |
 | [Enchanted Spring](areas/enchantedspring.md) | 14k to 1.5M | Honorable - 6 Good - 25 Neutral - 3 Evil - 3 Repulsive and Loathsome - 2 |  | enchanted-spring |
 | [Epic](areas/epic.md) | 23k to 241k | Evil - 2 (razor warrior, undead dragon) |  |  |
-| [Ethereal Tower](areas/etherealtower.md) | 9k to 73k | Evil - 3 (chained woman, translucent figure, zombie) |  | etherealtower |
+| [Ethereal Tower](areas/etherealtower.md) | 9k to 73k | Evil - 4 (chained woman, translucent figure, wraith, zombie) |  | etherealtower, etherealtower20 |
 | [Everlynd Park Maze](areas/everlyndparkmaze.md) | 92 to 47k | Good - 1 (faerie caretaker (sparkling)) Neutral - 17 (beautiful rose, bright marigold, cheery poinsettia, chirping larkspur, cute ladyfinger, dignified carnation, ...) |  | everlyndparkmaze |
 | [Excavation Site](areas/excavationsite.md) | 342 to 59k | Good - 2 (digging man) Neutral - 15 (followers, boar, crab, birds, priest, tiger, snake) Evil - 1 (dragon) |  | excavationsite |
 | [Explorer's Tomb](areas/explorerstomb.md) | 194 to 1k |  |  |  |
 | [Fachan Village](areas/fachanvillage.md) | 6k to 43k | 6 - Evil 1 - Repulsive and loathsome |  |  |
 | [Faerie Glade](areas/faerieglade.md) | 1k to 12k | 6 - Neutral |  |  |
-| [Faunist Guild](areas/faunistguild.md) | 92 to 114k | Neutral Repulsive and Loathsome |  |  |
+| [Faunist Guild](areas/faunistguild.md) | 92 to 114k | Neutral, evil - 2 (hamatula, osyluth) |  |  |
 | [Fire Giant Lair](areas/firegiantlair.md) | 4k to 130k | Evil - 5 (fire giant cub, fire giant guard, fire giant queen, large fire elemental, salamander) Neutral - 1 (fire snake) |  | fire-giants |
 | [Forest Cottage](areas/forestcottage.md) | 14k to 41k |  |  |  |
 | [Forest of Types](areas/forestoftypes.md) | 176 to 58k | Good - 9 (amber tree, iron tree, kenyu tree, magma tree, mica tree, purple, three-legged rodent, ...) Neutral - 1 (cocodryllus) |  | forestoftypes |
@@ -441,8 +441,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Mount Perplexus](areas/mountperplexus.md) | 21k to 368k | Evil - 9 (jeroen gutjahr, captain of the guard, pilar galan, high priest of xaba, susan turvey, apprentice mage, white drake, wilhelm muller, acolyte of xaba, xymethilyor fighter, ...) Neutral - 1 (ice golem - guarding) |  | mountperplexus |
 | [Mount Silvermoon](areas/mountsilvermoon.md) | 6k to 187k | Good - 1 (arcadia silvermoon) Neutral - 2 (soulscorch, arcadia's phoenix, three of spades) |  | mountsilvermoon |
 | [Mountain](areas/mountain.md) | 30k to 117k |  |  | mountsilvermoon |
-| [Murus Faralain 2.0](areas/murusfaralain20.md) | 12.2M to 57.8M | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 13 (alhoon, barbazu, black abishai, black spinagon, blue erinyes, brown spinagon, ...) Neutral - 8 (banana spider, black panther hunting in the dark, buzzard, condor, crow, dark jaguarundi hunting in the dark, ...) |  | murus2 |
-| [Murus Faralain](areas/murusfaralain.md) | 101 to 68k | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 9 (alhoon, barbazu, blue erinyes, gray erinyes, green erinyes, hamatula, ...) Neutral - 5 (banana spider, black panther hunting in the dark, dark jaguarundi hunting in the dark, guardian beholder, tropical fern) |  | murus1 |
+| [Murus Faralain 2.0](areas/murusfaralain20.md) | 12.2M to 57.8M | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 15 (alhoon, barbazu, black abishai, black spinagon, blue erinyes, brown spinagon, ...) Neutral - 8 (banana spider, black panther hunting in the dark, buzzard, condor, crow, dark jaguarundi hunting in the dark, ...) |  | murus2 |
+| [Murus Faralain](areas/murusfaralain.md) | 101 to 68k | Good - 3 (archaeologist, grizzled explorer, veteran adventurer) Evil - 14 (alhoon, barbazu, black abishai, black spinagon, blue erinyes, brown spinagon, ...) Neutral - 10 (banana spider, black panther hunting in the dark, condor, dark jaguarundi hunting in the dark, dark spotted jaguar lays in wait, guardian beholder, ...) |  | murus1 |
 | [Naiad Lair](areas/naiadlair.md) | 6k to 12k | Neutral - 3 (a gorgeous naiad, a large catfish, a moving water plant) |  | naiadlair |
 | [Necromancer's Lair](areas/necromancerslair.md) | 10k to 204k | Evil Neutral Repulsive and loathsome |  | necromancerslair |
 | [Necropolis](areas/necropolis.md) | 1M to 339M |  |  |  |
@@ -513,7 +513,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Stonemaze Pass](areas/stonemazepass2.md) |  |  |  |  |
 | [Stormbringer](areas/stormbringer.md) | 204 to 36k |  |  |  |
 | [Stormrock Castle: Dark Forest](areas/stormrockcastledarkforest.md) |  | Evil Good |  | stormrock |
-| [Symbearn Crypt](areas/symbearncrypt.md) | 35k to 309k | Good - 1 (mysterious robed figure) Evil - 1 (foul wight) Neutral - 1 (kathaelis, the master bladesinger) |  | symbearncrypt |
+| [Symbearn Crypt](areas/symbearncrypt.md) | 35k to 309k | Good - 1 (mysterious robed figure) Evil - 3 (deadly wraith, foul wight, half strength wight) Neutral - 1 (kathaelis, the master bladesinger) |  | symbearncrypt, symbearncrypt20 |
 | [Talbo's Forest Home](areas/talbosforesthome.md) | 168 to 4k | Neutral - 5 (caterpillar, eagle, fox, squirrel, talbo the hobbit) |  | talbo |
 | [Taslen](areas/taslen.md) | 92 to 418k | Good - 1 (sandman) Evil - 4 (changeling, impossibly huge whirling dust devil, large worm, vicious seeker) Neutral - 3 (giant scorpion, jackal pack leader, sleek fire asp) |  | taslen |
 | [Teek's Island](areas/teeksisland.md) | 26k to 57k | Good - 2 (gate guard, scared villager) Evil - 1 (villager (undead)) |  | teeksisland |

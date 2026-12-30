@@ -90,6 +90,11 @@ Items from [The Simpsons](../areas/simpsons.md) in Chaos. In the game: `idata si
 - **Weight:** not too heavy
 - **Examine:** This festive green garb is certainly fanciful. Its shoulder straps would help hold up a distended belly swollen from large intakes of Austrian chocolate. The garment is festooned with large yellow buttons and is embroidered with red stitchwork in various simple patterns. There is a patch on the rear that says das Property von OOTER. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 3 edged, 3 blunt, 3 ice It doesn't look too heavy.
 
+### Amethyst ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, amethyst ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Aura of Heavenly Protection
 
 - **Resists:** edged 10, blunt 10, energy 10, radiation 10

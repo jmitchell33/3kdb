@@ -4,12 +4,17 @@ Items from [Ethereal Tower](../areas/etherealtower.md) in Fantasy. In the game: 
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| An ancient tome (Ethereal Tower) | Book |  |  |
 | A dark purple cloak | Cloak | AC 20 | A Temptress |
 | Ethereal Dagger (enchanted) | Dagger | WC 1 | Wraith |
-| Ethereal Ring | Ring | AC 28 | Wraith, Spectre |
+| Ethereal Ring | Ring | AC 8 | Wraith, Spectre |
 | Ethereal Staff (enchanted) | Polearm | WC 100 | Spectre |
 
 ## Details
+
+### An ancient tome (Ethereal Tower)
+
+- **Note:** A mage spellbook with monster summoning 3, monster summoning 5 and conjure elemental. It is hidden in the top room of the tower, in both versions of the area: search scraps, then get book. It answers to ancient tome.
 
 ### A dark purple cloak
 
@@ -30,7 +35,7 @@ Items from [Ethereal Tower](../areas/etherealtower.md) in Fantasy. In the game: 
 
 ### Ethereal Ring
 
-- **Resists:** mind 15, energy 15, poison -1, radiation -1
+- **Resists:** mind 5, energy 5, poison -1, radiation -1
 - **Resists in game:** 5 mind, 5 energy, -1 poison, -1 radiation
 - **Weight:** light
 - **Examine:** A shimmering ring, translucent in the light. You wonder at its origin, for it seems that it exists between the material plane and some other realm. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: 5 mind, 5 energy, -1 poison, -1 radiation It looks light.

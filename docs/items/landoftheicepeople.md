@@ -32,6 +32,16 @@ Items from [Land of the Ice People](../areas/landoftheicepeople.md) in Fantasy. 
 - **Weight:** light
 - **Examine:** An empty flask made of ceramic. Completely worthless other than the material value of the ceramic. It looks light.
 
+### Ceramic ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ceramic ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Pearl ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, pearl ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Peridot Ring of Adornment
 
 - **Before identify:** ring
@@ -48,5 +58,10 @@ Items from [Land of the Ice People](../areas/landoftheicepeople.md) in Fantasy. 
 
 - **Weight:** light
 - **Examine:** A small, decorated, sapphire ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Titanium ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, titanium ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 [All items](../items.md)

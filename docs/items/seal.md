@@ -85,6 +85,11 @@ Items from [Seal](../areas/seal.md) in Fantasy. In the game: `idata seal`
 - **Level:** 10
 - **Examine:** This set of hulk tusks is made of adamantine, one of the strongest metals known to man and incredibly rare. Unfortunately, the tusks have been damaged in combat and will never be the superb killing implements they once were when attached to their original owner. They're very heavy, but they must be valuable to someone. This weapon is currently broken. This weapon's classifications: 20 (edged) This weapon gains benefits from your exotic weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. You'll most likely herniate a disc lifting this.
 
+### Amethyst ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, amethyst ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Arlane's true amulet
 
 - **Mob:** Arlane (true)
@@ -253,6 +258,11 @@ Items from [Seal](../areas/seal.md) in Fantasy. In the game: `idata seal`
 - **Weight:** very heavy
 - **Examine:** This blood-soaked patch of demon skin was pulled violently from the corpse of Craxolmx, Field Marshal of the Infernal Armies. The hide is the color of a sunset seeping weakly through dust kicked into the air by the dying throes of men conquered in battle. Segments of thick bone plates have grown into the hide. They're ridged with sharp knobs and spikes. You could wear the heavy hide as armor, although it's probably of greater value reworked by a skilled smith. The armour is in pristine condition. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 35 edged, 38 blunt, 25 fire, 12 ice, 20 radiation It looks very heavy.
 
+### Jade ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, jade ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Master Crafted Adamantine Halberd
 
 - **About:** Enchanted weapon from a quest in Chaurasoron.
@@ -340,5 +350,10 @@ Items from [Seal](../areas/seal.md) in Fantasy. In the game: `idata seal`
 
 - **Weight:** light
 - **Examine:** It looks light.
+
+### Turquoise ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, turquoise ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 [All items](../items.md)

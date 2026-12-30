@@ -156,6 +156,11 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 - **Weight:** not too heavy
 - **Examine:** This old sword doesn't particularly look well cared for. Its edges are dulled and the bronze engraving within the blade has all but faded away. With the glory days of this weapon long gone, it has little use as anything but a training weapon. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
+### Ceramic ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ceramic ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Cloth Armour
 
 - **Weight:** light
@@ -246,6 +251,11 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 - **Weight:** light
 - **Examine:** Blended of iron and copper, these metal gauntlets are very thin and thus extraordinarily light-weight. Not covered or coated by leather, they would probably be uncomfortable to wear. Yet despite the harsh and constricting feel of these gauntlets, they provide fair protection in melee combat. The gauntlets are in perfect condition. This armor has the following resistances: 5 edged, 5 blunt, 1 fire, 1 ice, 2 electric, 1 energy, 1 poison It looks light.
 
+### Ivory ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ivory ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Jail key
 
 - **Opens:** the castle jail where Talor sits
@@ -314,6 +324,11 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 
 - **Weight:** light
 - **Examine:** A small, decorated, pyrite ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Ruby ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ruby ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Sceptre of Maleena
 

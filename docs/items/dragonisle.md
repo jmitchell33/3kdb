@@ -77,6 +77,11 @@ Items from [Dragon Isle](../areas/dragonisle.md) in Fantasy. In the game: `idata
 
 ## Details
 
+### Amber ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, amber ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Ancient Black Dragon Scales
 
 - **Weight:** not too heavy
@@ -171,6 +176,11 @@ Items from [Dragon Isle](../areas/dragonisle.md) in Fantasy. In the game: `idata
 - **Note:** Holds 90 daggers. From Fantasy: \<portal, 7w, 8s, e, buy pass, pay serinth\> ...wait \<3se, e, 5s, w, 4s, e, 3s, 7w, 12s\> \<3w, s, se, e, s, sw, w, 3s, 2w, 2s\> \<enter town, 3s, 2w, enter traveler, push 2\> ...wait \<exit\> \<2n, leave, 3s, 5w, 2n, e, kill dragon\> 60k : Cherstil, the Green Faerie Dragon If you were not able to get a Bag of Stretching from THIS dragon, refer to the Dragon Isle map to locate other dragons in the area. Return to Fantasy: retrace your steps for 'From Fantasy Step 5', and \<enter village, 2s\> \<enter traveler, push 4, exit, 6e\> \<2n, 2e, 3n, e, ne, n, w, nw, n, 3e\> \<12n, 7e, 3n, w, 4n, e, 5n, w, 3nw\> \<board ferry\> ...wait \<w, 8n, 7e, portal\> Bag of Stretching - This is a small enchanted Bag of Stretching. It can be miraculously stretched to carry vast amounts of weight or shrunk back to its original size for those occasions when only a small bag is necessary. Because of its practicality, many adventurers have searched high and low for the location of this wonderous bag. You can put things in it. It looks light. Size Enc. \# (smallest) 1 15 (+1) 2 30 (+2) 3 45 (+3) 4 60 (+4) 5 75 (+5) 6 90 A random drop.
 - **About:** Type stretch bag to make it hold more. Can be stretched many times, each stretch also makes it heavier. Common plan: stretch it to the maximum, then have a priest use ftouch on it for the weight. Useful in noport areas where a bag of major sending does not work. Seems to turn up in the Chaos Sewers, after quite a few mobs.
 
+### Ceramic ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ceramic ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Crystal ball
 
 - **Spawns:** rare
@@ -186,6 +196,16 @@ Items from [Dragon Isle](../areas/dragonisle.md) in Fantasy. In the game: `idata
 
 - **Spawns:** every reset
 - **About:** Inadequate AC. Costs 1k gold to have made. Needs the scales of eight dragons of the same size, not necessarily of the same type, and one type is maybe not the best choice. This is Kohl's Dragon Isle, Polanna has another area with that name. Below average AC. Costs 3k gold to have made. Needs the scales of eight dragons of the same size, not necessarily of the same type, and one type is maybe not the best choice. This is Kohl's Dragon Isle, Polanna has another area with that name. Average AC. Costs 10k gold to have made. Needs the scales of eight dragons of the same size, not necessarily of the same type, and one type is maybe not the best choice. This is Kohl's Dragon Isle, Polanna has another area with that name. Can be made too, but the cost and AC are not known. Needs the scales of eight dragons of the same size, not necessarily of the same type.
+
+### Granite ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, granite ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Jade ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, jade ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Large Blue Dragon Scales
 

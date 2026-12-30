@@ -75,6 +75,11 @@ Items from [Elven Woods](../areas/elvenwoods.md) in Fantasy. In the game: `idata
 
 - **Damage:** edged 16
 
+### Gold ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, gold ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Peacekeeper's Breastplate
 
 - **Mob:** Elven peacekeeper

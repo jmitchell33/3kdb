@@ -126,6 +126,11 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 - **Weight:** heavy
 - **Examine:** This glowing longsword is nearly five feet in length. Made from an abnormally strong golden metal, it resembles more of a ceremonial weapon than a magical artifact. However judging by the sharpness of the blade and the powerful, shimmering, magical aura surrounding the entirety of this weapon, it's obviously much more than a simple ceremonial artifact. A constant drip of brown acid drools forth from the keen, razor-sharp edge of this magical weapon, adding to the fearsome might it presents. This weapon is in perfect condition. This weapon's classifications: 8 (edged) 18 (acid) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged and acid damage. It looks heavy.
 
+### Granite ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, granite ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Green Dragon Shield
 
 - **Resists:** edged 14, blunt 9, fire 11, ice 11, poison 16
@@ -205,6 +210,11 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 - **Mob:** Ashly Fae
 - **Spawns:** every reset on Ashly Fae, also random on mobs that carry random potions
 - **About:** Drinking it moves your alignment toward good at once. Each is a small shift, but they add up. Fantasy realm.
+
+### Ruby ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ruby ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Silver broadsword
 

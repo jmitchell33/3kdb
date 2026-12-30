@@ -73,6 +73,11 @@ Items from [Askar's Manor](../areas/askarsmanor.md) in Fantasy. In the game: `id
 - **Weight:** light
 - **Examine:** This powerful and unique item was made in years long gone for the lords of the dwarven realms. It looks like a broad leather belt, studded with small spikes made from mithril. A wide buckle, also made from mithril, set with two large sapphires, mounts the front of the girdle. It is rumored that whoever wears the girdle will gain the powers of the dwarven lords of old. This item will bind to you when equipped. The other is in pristine condition. It has a magical glow about it. It looks light.
 
+### Gold ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, gold ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### A large spear
 
 - **WC in game:** 16 (edged)

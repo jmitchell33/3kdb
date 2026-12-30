@@ -27,4 +27,14 @@ Items from [Snowbeast](../areas/snowbeast.md) in Fantasy. In the game: `idata sn
 - **Weight:** very light
 - **Examine:** A small, decorated, electrum ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
 
+### Peridot ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, peridot ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Turquoise ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, turquoise ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 [All items](../items.md)

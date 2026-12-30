@@ -156,4 +156,9 @@ Items from [Necromancer's Lair](../areas/necromancerslair.md) in Fantasy. In the
 - **Weight:** not too heavy
 - **Examine:** Made from the trunk of a mighty oak tree, this huge spiked club is the weapon of choice of the Orc Armies. Huge metal spikes have been embedded into the end of the club, making it an especially dangerous weapon. This weapon is in perfect condition. This weapon's classifications: 3 (edged) 13 (blunt) This weapon gains benefits from your mace weapon skill. This weapon deals edged and blunt damage. It doesn't look too heavy.
 
+### Titanium ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, titanium ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 [All items](../items.md)

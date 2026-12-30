@@ -96,6 +96,9 @@
 #NOP --   NASTAR: guards on the second, fourth and fifth floors hold you in the room until they are dead.;
 #NOP --   Death Taco: the way out drops to the floor under the slide, and roaches and the Rabid Chihuahua there keep you in until they are dead.;
 #NOP --   Mirrindar under the Grand Hall of Rohm Giddor: the mirror walls shift as you walk, so each step takes a way that is open now.;
+#NOP --   Symbearn Crypt: the spike trap and the fire trap each stop the first step, so that step is sent again.;
+#NOP --   Murus Faralain 2.0 with its Faunist Guild, crypt, tunnel and tower: mobs hunt you from room to room, so each one that attacks is killed before the next step.;
+#NOP --   A room where another player is already fighting is walked through.;
 #NOP --   Rejected Game: resistors, transistors and capacitors block the halls until they are dead. The maze turns now and then, and the next step is picked from the turned map.;
 #NOP -- A bot start (+bot, a bot cycle) whose start room is in a zone walks there the same way, see .swalk_hold_bot.;
 #NOP -- go (maphelper.tin) uses it too.;
@@ -137,6 +140,7 @@
 #NOP -- listed <names> in a zone (a regex) are rooms where only the exits in the room line are open right now.;
 #NOP -- The walk leaves the others out when it picks the next step.;
 #NOP -- turns 1 in a zone is for a place that turns with its map (the Rejected Game). The names on the map keep the old exits, so only the real exits are compared.;
+#NOP -- pass_player 1 next to wait walks on from a fight when another player was in the room first. Players on your whitelist don't count.;
 #NOP -- compass 1 in a zone compares only compass exits, for rooms with an exit the room line leaves out.;
 #NOP -- A ride on the speedwalk to the start room (a door code, a ferry) can take minutes, so that time isn't counted.;
 #var swalk_zone {
@@ -197,6 +201,8 @@
     {Military Bunker}{{area}{Military Bunker}{start}{20076}{names}{}{out}{1}{wait}{1}{sometimes}{d}}
     {NASTAR}{{area}{NASTAR}{start}{42303}{names}{}{out}{1}{wait}{1}}
     {Death Taco}{{area}{Death Taco}{start}{6508}{names}{}{out}{1}{wait}{1}{sometimes}{w}}
+    {Symbearn Crypt}{{area}{Symbearn Crypt}{start}{48496}{names}{}{out}{1}{sometimes}{enter}}
+    {Murus Faralain 2.0}{{area}{Murus Faralain 2.0|Faunist Guild 2.0|Symbearn Crypt 2.0|Azra's Tunnel 2.0|Ethereal Tower 2.0}{start}{30808}{names}{}{out}{1}{wait}{1}{settle}{4}{pass_player}{1}{sometimes}{enter}}
     {Ancient Dolmen}{{area}{Ancient Dolmen}{start}{30361}{names}{}{out}{1}{wait}{1}}
     {Innerspace}{{area}{Innerspace}{start}{41181}{names}{}{out}{1}{wait}{1}}
     {Vago's Stronghold}{{area}{Vago's Stronghold}{start}{30280}{names}{}{out}{1}{wait}{1}{sometimes}{n}}
@@ -226,6 +232,9 @@
 #var swalk[block_max] 10;
 #NOP -- ticks to stand in each new room of a wait zone before the next step (0 steps on at once);
 #var swalk[settle_max] 0;
+#NOP -- ghost counts the ticks of a fight, ghost_room is the room it walked on from because nothing in it was fighting;
+#var swalk[ghost] 0;
+#var swalk[ghost_room] {};
 
 #NOP -- The walk ends in a plain speedwalk, so a held bot start goes back to the delay +bot gives a speedwalk.;
 #NOP -- A ride on that speedwalk holds it again (common/map/rides.tin);
@@ -454,13 +463,13 @@
     };
     #NOP -- The game cuts a room line off after 60 letters, so a long exit list has no closing bracket. Then the name before the exits decides.;
     #elseif {$swo_in == 1 && @swalk_cut{$room_short}} {
-        #if {"@swalk_title{$swo_name}" == "@swalk_title{$room_short}"} {
+        #if {"@swalk_title{$swo_name}" === "@swalk_title{$room_short}"} {
             #var swo_ok 1;
         };
     };
     #NOP -- In a listed room some exits are shut, so every exit in the room line only has to be on the map.;
     #elseif {$swo_in == 1 && @swalk_listed{}} {
-        #if {"@swalk_title{$swo_name}" == "@swalk_title{$room_short}"} {
+        #if {"@swalk_title{$swo_name}" === "@swalk_title{$room_short}"} {
             #var swo_ok 1;
             #map get roomexits swo_map;
             #var swo_open {@swalk_exits{$room_short}};
@@ -497,7 +506,7 @@
         } {
             #var swo_line {$room_short};
             #regex {$room_short} {{^(?:-R-_)?(.*?)(?: \([a-z,]+\))?\s*(?:-R-_)?$}} {#var swo_line {&2}};
-            #if {"$swo_line" == "$swo_name"} {
+            #if {"$swo_line" === "$swo_name"} {
                 #var swo_ok 1;
             };
         };
@@ -804,6 +813,8 @@
     #var swalk[blocks] 0;
     #var swalk[block_room] {};
     #var swalk[claimed] {};
+    #var swalk[ghost] 0;
+    #var swalk[ghost_room] {};
     #var swalk[calm] 0;
     #var swalk[settle] 0;
     #var swalk[wait] 0;
@@ -932,7 +943,7 @@
         };
     };
     #if {$swalk[wait]} {
-        #if {"$incombat" == "1" || @swalk_new_round{}} {
+        #if {!@swalk_pass_on{} && "$swalk[ghost_room]" != "$swalk[vnum]" && ("$incombat" == "1" || @swalk_new_round{})} {
             .swalk_echo {attacked, waiting out the fight before the next step.};
             .swalk_hint;
             #var swalk[state] fight;
@@ -953,6 +964,9 @@
     #if {"$swalk[vnum]" != "$swalk[block_room]"} {
         #var swalk[block_room] {$swalk[vnum]};
         #var swalk[blocks] 0;
+        #if {"$swalk[ghost_room]" != "$swalk[vnum]"} {
+            #var swalk[ghost_room] {};
+        };
     };
     #if {"$swalk[mode]" == "out" && "@swalk_zone{$swalk[vnum]}" != "$swalk[zone]"} {
         #NOP -- out of the zone, start again from here: a speedwalk, or a step walk into the target's zone;
@@ -1083,18 +1097,33 @@
 #function {swalk_player_here} {
     #var result 0;
     #if {"$swalk_zone[$swalk[zone]][player_back]" != "" && "$swalk[claimed]" != "$swalk[vnum]"} {
-        #foreach {$room[players][%*]} {swk_player} {
-            #var swk_known 0;
-            #format {swk_low} {%l} {$swk_player};
-            #foreach {$whitelist[%*]} {swk_friend} {
-                #format {swk_friend} {%l} {$swk_friend};
-                #regex {$swk_low} {%*$swk_friend%*} {
-                    #var swk_known 1;
-                };
+        #var result {@swalk_strangers{}};
+    };
+};
+
+#NOP -- @swalk_pass_on{}: 1 when the zone has pass_player and another player was in this room before you.;
+#NOP -- Once a fight has started here the room is yours, so a player who comes in later doesn't count.;
+#function {swalk_pass_on} {
+    #var result 0;
+    #if {"$swalk_zone[$swalk[zone]][pass_player]" == "1"} {
+        #var result {@swalk_strangers{}};
+    };
+};
+
+#NOP -- @swalk_strangers{}: 1 when a player who is not on your whitelist is in the room.;
+#function {swalk_strangers} {
+    #var result 0;
+    #foreach {$room[players][%*]} {swk_player} {
+        #var swk_known 0;
+        #format {swk_low} {%l} {$swk_player};
+        #foreach {$whitelist[%*]} {swk_friend} {
+            #format {swk_friend} {%l} {$swk_friend};
+            #regex {$swk_low} {%*$swk_friend%*} {
+                #var swk_known 1;
             };
-            #if {!$swk_known} {
-                #var result 1;
-            };
+        };
+        #if {!$swk_known} {
+            #var result 1;
         };
     };
 };
@@ -1154,6 +1183,10 @@
     #if {"$incombat" == "1" || @swalk_new_round{}} {
         #var swalk[calm] 0;
         .swalk_mark_round;
+        .swalk_ghost;
+        #if {"$swalk[state]" != "fight"} {
+            #return;
+        };
     } {
         #math swalk[calm] {$swalk[calm] + 1};
     };
@@ -1162,10 +1195,35 @@
     };
 };
 
+#NOP -- .swalk_ghost: a mob that lost you can keep hitting you from another room, so the fight never ends although nothing is here.;
+#NOP -- After 5 seconds of fighting it looks at the room. With no mob in it, it stops the hunt and walks on.;
+#alias {.swalk_ghost} {
+    #math swalk[ghost] {$swalk[ghost] + 1};
+    #if {$swalk[ghost] == 25} {
+        #var room[updated] 0;
+        glance;
+        #return;
+    };
+    #if {$swalk[ghost] < 30 || !$room[updated]} {
+        #return;
+    };
+    #NOP -- With a real mob here it looks again after 20 seconds.;
+    #if {&{room[mobs][]} > 0} {
+        #var swalk[ghost] -75;
+        #return;
+    };
+    #var swalk[ghost] 0;
+    .swalk_echo {nothing in this room is fighting you, going on.};
+    stop;
+    #var swalk[ghost_room] {$swalk[vnum]};
+    .swalk_fight_over;
+};
+
 #NOP -- .swalk_fight_over: the walk goes on after a fight. It looks again first in a room where every blocker has to be dead.;
 #alias {.swalk_fight_over} {
     #undelay {swalk_died};
     #var swalk[state] walk;
+    #var swalk[ghost] 0;
     #var swalk[settle] 0;
     #if {"$swalk_zone[$swalk[zone]][kill_rooms]" != "" && @swalk_kill_here{}} {
         #var room[updated] 0;

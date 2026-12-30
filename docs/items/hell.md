@@ -89,6 +89,16 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 
 ## Details
 
+### Amber ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, amber ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Aquamarine ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, aquamarine ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Blade of the Damned (enchanted)
 
 - **Damage:** fire 90
@@ -151,6 +161,16 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 - **Weight:** light
 - **Examine:** There is not anything special about this two-handed sword. This weapon is in perfect condition. This weapon's classifications: 7 (edged) This weapon gains benefits from your two-handed sword weapon skill. This weapon deals edged damage. It looks light.
 
+### Ebony ring
+
+- **Weight:** very light
+- **Examine:** A small, decorated, ebony ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
+
+### Emerald ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, emerald ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Garnet ring
 
 - **Weight:** light
@@ -200,6 +220,11 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 - **Legendary:** yes
 - **Weight:** light
 - **Examine:** A horrible black rod made of ebonite. It wells with dark energies. This item is legendary and you cannot possess more than one. This weapon is in perfect condition. This weapon's classifications: 70 (blunt) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. You must be level 30 to wield this weapon. This weapon deals blunt damage. It looks light.
+
+### Ruby ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, ruby ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Sapphire Studded Sceptre
 

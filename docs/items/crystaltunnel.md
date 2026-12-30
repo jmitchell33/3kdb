@@ -29,6 +29,11 @@ Items from [Crystal Tunnel](../areas/crystaltunnel.md) in Fantasy. In the game: 
 - **Weight:** light
 - **Examine:** This is a fist sized lump of hazy crystal. It seems completely rigid, yet when touched, it seems to shift slightly, like something alive. It is heavier than its size would lead you to expect. Perhaps you could wear it. The other is in perfect condition. It has a magical glow about it. This armor has the following resistances: 12 edged, 12 blunt, -1 acid, -1 electric, 10 energy It looks light.
 
+### Emerald ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, emerald ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Rod of the Overseer (enchanted)
 
 - **Mob:** Onyxx the Crystalline Overseer

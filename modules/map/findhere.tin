@@ -158,8 +158,14 @@
 	#var findbase {@findhere_base{$findname}};
 	#NOP -- A long exit list comes cut off with no closing bracket, e.g. "Swirling Mists (yonder,thatway,";
 	#regex {$findbase} {{^(.*?) *\([^()]*$}} {#var findbase {&2}};
-	#NOP -- Matches the bare name or the name followed by any (exits);
-	#var findpattern {@findhere_safe{$findbase}{| \(.*\)}};
+	#NOP -- Matches the bare name or the name followed by any (exits). A long list can be cut off on the map too, so the closing bracket is not needed.;
+	#var findpattern {@findhere_safe{$findbase}{| *\(.*}};
+	#NOP -- tt++ reads a star right before a brace as its own code, so a name like that can come in as just a star, and that would match every room on the map.;
+	#NOP -- With no letter or number left, the exits are searched instead. Without exits only the description can find the room.;
+	#regex {$findbase} {{[A-Za-z0-9]}} {#nop} {
+		#var findpattern {no name to search for};
+		#regex {$findname} {{\(([A-Za-z0-9, ]+)\)$}} {#var findpattern {%*\(&2\)}};
+	};
 	#NOP -- In the Night of Colour the light and the dark take turns, so a light forest on the map can be a dark forest now. Both names are searched.;
 	#regex {$findbase} {{^(A|Beside a|Beside the) (light|dark) (forest|chasm|ocean)$}} {
 		#var findpattern {&2 {light|dark} &4{| \(.*\)}};
@@ -168,11 +174,11 @@
 
 #NOP -- @findhere_safe{text}: text that #map list can search for. A room name with braces in it keeps them as;
 #NOP -- backslash codes, which #map list reads as pattern code. It found nothing and once crashed tt++.;
-#NOP -- So when the text has a star or a backslash, each run of other symbols becomes a %* wildcard.;
+#NOP -- So when the text has a star, a brace or a backslash, each run of other symbols becomes a %* wildcard.;
 #NOP -- That matches a few more rooms, and the exit checks pick the right one;
 #function {findhere_safe} {
 	#var result {%0};
-	#regex {%0} {{[*\\\\]}} {
+	#regex {%0} {{[*\\\\\x7B\x7D]}} {
 		#replace result {{[^A-Za-z0-9 ,.'-]+}} {%*};
 	};
 };
@@ -265,7 +271,7 @@
 
 #NOP -- Keep the candidates in findroom[$find_count] whose standard exits match this room's;
 #alias {.findhere_exitfilter} {
-	#if {"$findsig" == "" && !$findshuffle} {#return};
+	#if {"$findfull" == "" && !$findshuffle} {#return};
 	#local fv {};
 	#var findkeep {};
 	#var findfit_std 0;
@@ -343,6 +349,20 @@
 	.findhere_exitfilter;
 };
 
+#NOP -- The outside walls of the black towers in Murus Faralain get a new name with every look (Evil Black Tower, Miritar Tower and so on).;
+#NOP -- Only the side in the name and the height in the text say which room it is.;
+#alias {.findhere_wall_search} {
+	#var findwall 0;
+	#var findwall_side {};
+	#var findwall_high {};
+	#regex {$findname} {{^(?:(?:\w+ )?Black Tower|Miritar Tower|Tower of Miritar) +\((East|West|North|South) Side\)}} {#var findwall_side {&2}};
+	#regex {$room[long]} {{(ten|twenty|thirty|forty) metres above the ground}} {#var findwall_high {&2}};
+	#if {"$findwall_side" == "" || "$findwall_high" == ""} {#return};
+	#var findwall 1;
+	#var findroom[$find_count] {};
+	#map list {roomname} {%*$findwall_side Side%*} {roomdesc} {%*$findwall_high metres above the ground%*} {variable} {findroom[$find_count]};
+};
+
 #NOP -- Search strictest first: area, name and description, then drop the area, then the description alone,;
 #NOP -- then the name without the description.;
 #NOP -- If no room's exits match (e.g. a hidden exit), fall back to the first rooms the name search found;
@@ -362,6 +382,11 @@
 	.findhere_exitsig;
 	#var finddone 0;
 	#var findfirst {};
+	.findhere_wall_search;
+	#if {$findwall} {
+		.findhere_result;
+		#return;
+	};
 	.findhere_shuffle_search;
 	#if {$findshuffle} {
 		.findhere_result;

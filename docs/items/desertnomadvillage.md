@@ -43,11 +43,21 @@ Items from [Desert Nomad Village](../areas/desertnomadvillage.md) in Fantasy. In
 - **Weight:** light
 - **Examine:** This mirror is rumored to have great mystical powers which allows the user to send magical energy from one to another mirror of sending. It looks light.
 
+### Peridot ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, peridot ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Superior Sword (enchanted)
 
 - **WC in game:** 26 (edged)
 - **Level:** 17
 - **Weight:** not too heavy
 - **Examine:** Extremely long and sharp, this sword would rival any longsword in its class. This weapon is in perfect condition. This weapon's classifications: 26 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 17 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
+
+### Titanium ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, titanium ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 [All items](../items.md)
