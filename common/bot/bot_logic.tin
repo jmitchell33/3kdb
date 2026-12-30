@@ -176,17 +176,19 @@
             #local bk_like {$bk_like $botlist_alias[$bk_i]};
         };
     };
+    .none_top;
     #if {"$bk_want" == ""} {
-        #echo {<faa>Which bot? Type its name right after the + or -, like <cfc>+taslen<faa>.<088>};
+        #echo {  <faa>Which bot? Type its name right after the + or -, like <cfc>+taslen<faa>.<088>};
     } {
         #format bk_want {%p} {%1};
-        #echo {<faa>There is no bot named %s.<088>} {$bk_want};
+        #echo {  <faa>There is no bot named %s.<088>} {$bk_want};
     };
     #if {"$bk_like" != ""} {
         #format bk_like {%p} {$bk_like};
         #echo {  <ccc>Did you mean:<088> %s} {$bk_like};
     };
     #echo {  <ccc>Type <cfc>botlist<ccc> to see every bot, or <cfc>botlist <words><ccc> to search.<088>};
+    .none_end;
 } {2};
 
 #NOP -- .bot_let_go: a bot started on top of one that still runs. The running one never reached its end, where bot_release lets go;
@@ -460,7 +462,8 @@
 };
 
 #NOP -- .botlist_show <types> <realm> <words>: shows the bots that match all three, sorted by alias. Any of them;
-#NOP -- can be empty, and more than one type can be given with a space between. Leaves how many it showed in botlistCount;
+#NOP -- can be empty, and more than one type can be given with a space between. Leaves how many match in botlistCount.;
+#NOP -- Past the first 100 the rest only shows after all (.list_cap in common/keywords.tin).;
 #alias .botlist_show
 {
     #local bl_i 0;
@@ -468,7 +471,15 @@
     #local bl_low {};
     #local bl_area {};
     #var botlistCount 0;
-    #list bl_sorted copy botlist_alias;
+    #list bl_rows create {};
+    #list bl_rows clear;
+    #NOP -- Each row is an alias and its number in botlist_alias, so the number needn't be searched for again.;
+    #list bl_sorted create {};
+    #list bl_sorted clear;
+    #loop 1 &botlist_alias[] bl_i
+    {
+        #list bl_sorted add {{$botlist_alias[$bl_i] $bl_i}};
+    };
     #list bl_sorted sort;
     #var bl_here {};
     #if {" %1 " == "%* here %*"}
@@ -497,7 +508,8 @@
     };
     #loop 1 &bl_sorted[] bl_i
     {
-        #list botlist_alias find {$bl_sorted[$bl_i]} bl_k;
+        #local bl_k {$bl_sorted[$bl_i]};
+        #replace bl_k {{^.* }} {};
         #if {"%3" != ""}
         {
             #format bl_low {%l} {$botlist_alias[$bl_k] $botlist_desc[$bl_k]};
@@ -510,9 +522,12 @@
         {
             #continue;
         };
-        #if {" %1 " == "%* dungeon %*" && !@botlist_is_dungeon{$bl_k}}
+        #if {" %1 " == "%* dungeon %*"}
         {
-            #continue;
+            #if {!@botlist_is_dungeon{$bl_k}}
+            {
+                #continue;
+            };
         };
         #if {" %1 " == "%* {thief|nothief} %*"}
         {
@@ -541,13 +556,27 @@
                 #continue;
             };
         };
-        #if {"%2" != "" && "@botlist_realm{$bl_k}" != "%2"}
+        #NOP -- A function in an #if always runs, also when the part before it is false, so the map is only asked inside its own #if.;
+        #if {"%2" != ""}
         {
-            #continue;
+            #if {"@botlist_realm{$bl_k}" != "%2"}
+            {
+                #continue;
+            };
         };
-        format_botlist {$botlist_alias[$bl_k]} {$botlist_desc[$bl_k]};
-        #math botlistCount {$botlistCount + 1};
+        #list bl_rows add {$bl_k};
     };
+    #var botlistCount {&bl_rows[]};
+    .list_cap {$botlistCount};
+    #loop 1 &bl_rows[] bl_k
+    {
+        #if {$bl_k > $listShow}
+        {
+            #break;
+        };
+        format_botlist {$botlist_alias[$bl_rows[$bl_k]]} {$botlist_desc[$bl_rows[$bl_k]]};
+    };
+    #unvar bl_rows;
     #unvar bl_sorted;
     #unvar bl_here;
 };
@@ -563,7 +592,10 @@
     #local bl_word {};
     #local bl_k 0;
     #local bl_title {};
-    #format bl_text {%l} {%0};
+    #local bl_ask {};
+    .list_ask {%0};
+    #local bl_ask {$listRest};
+    #format bl_text {%l} {$bl_ask};
     #replace bl_text { } {;};
     #list bl_words create {$bl_text};
     #loop 1 &bl_words[] bl_k
@@ -615,17 +647,27 @@
     #echo {<ccf>     Alias                     Description        <088>};
     .botlist_show {$bl_type} {$bl_realm} {$bl_search};
     #NOP -- A word that was read as a filter but found nothing is searched for as a word instead.;
-    #if {$botlistCount == 0 && "$bl_search" == "" && "%0" != ""}
+    #if {$botlistCount == 0 && "$bl_search" == "" && "$bl_ask" != ""}
     {
-        #format bl_search {%l} {%0};
+        #format bl_search {%l} {$bl_ask};
         .botlist_show {} {} {$bl_search};
     };
     #echo {<ccf>  ---------------------------------------    <088>};
     #if {$botlistCount == 0}
     {
-        #echo {<ccf>  No bots match <eed>%0<ccf>.    <088>};
+        .none_top;
+        #echo {<ccf>  No bots match <eed>$bl_ask<ccf>.    <088>};
+        .none_end;
     };
-    #elseif {"%0" == ""}
+    #elseif {$listShow < $botlistCount}
+    {
+        #if {"$bl_ask" != ""}
+        {
+            #local bl_ask { $bl_ask};
+        };
+        .list_foot {$botlistCount} {bots} {botlist$bl_ask};
+    };
+    #elseif {"$bl_ask" == ""}
     {
         #echo {<ccf>  <fff>$botlistCount<ccf> bots.    <088>};
     };

@@ -643,7 +643,7 @@ Every item is also in [items.md](items.md), to read or search outside the game. 
 
 `idata wc 100` lists the weapons with WC 100 and up, and `idata ac 50` the armour with AC 50 and up, lowest first. A range works too (`idata wc 50-100`), and so do slots, words and realms with them: `idata sword wc 100`, `idata fantasy ring ac 10`. `idata wc` or `idata ac` with no number starts with the highest. The number is the one in the WC/AC column, all damage or resist types added up.
 
-Long lists in `idata` and `adata` stop after 100 rows, so they come up fast. The line at the bottom says how many there are in all, and `all` at the end of the same search shows every row: `idata all`, `idata sword all`, `idata fantasy all`, `adata bonus all`, `adata mob coins all`. The number of a row that wasn't shown still opens its card.
+Long lists in `idata`, `adata`, `botlist` and `speedruns` stop after 100 rows, so they come up fast. The line at the bottom says how many there are in all, and `all` at the end of the same search shows every row: `idata all`, `idata sword all`, `idata fantasy all`, `adata bonus all`, `adata mob coins all`, `botlist all`, `speedruns fantasy all`. In `idata` the number of a row that wasn't shown still opens its card.
 
 `idata cards` lists the items somebody has examined in game and `idata nocards` the ones nobody has. `idata unknown` lists the items with no area, mob or stats, and `idata unknown area` (or `mob`, `stats`) just one of those. A realm name keeps the items from that realm and `thief` the ones from areas with a mob that steals. All of them mix with a kind, a slot or words, like `idata fantasy nocards swords`.
 
