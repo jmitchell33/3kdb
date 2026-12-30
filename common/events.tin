@@ -72,8 +72,13 @@
     #if {"$toggles[input_echo]" == "0"} {
         #return;
     };
-    #delay 0 #line ignore #showme {<ccf><FFF><788>%0<088>} {-1};
-    #var last_input {%0}
+    #var last_input {%0};
+    #NOP -- A key pressed before this draws has already cleared the line, and nothing would remove the text again.;
+    #delay {input_echo_draw} {
+        #if {{$last_input} !== {}} {
+            #line ignore #showme {<ccf><FFF><788>%0<088>} {-1};
+        };
+    } {0};
 };
 
 #event {PROCESSED KEYPRESS} {
