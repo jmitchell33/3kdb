@@ -82,6 +82,7 @@ This is the full guide to 3kdb: what it is, how to use it, and how to add your o
   - [Making decisions](#making-decisions)
   - [Colour, hide or change text](#colour-hide-or-change-text)
   - [Check something every round](#check-something-every-round)
+  - [Keep it fast in fights](#keep-it-fast-in-fights)
   - [Bot hooks](#bot-hooks)
   - [The deadman alias](#the-deadman-alias)
   - [Load your changes](#load-your-changes)
@@ -1928,6 +1929,22 @@ Your `heartbeat.tin` runs over and over during play, every couple of seconds or 
 ```
 
 This example shows its message again and again while your health is low, which is why anything in this file needs care. You could use your own command in place of `#echo`, such as drinking a potion, but check the file's notes first for how to run something only once per round. **Replace** the file's existing `_player_heartbeat` with your version instead of adding a second one, because only the last one counts.
+
+### Keep it fast in fights
+
+3kdb has about 2,700 aliases. Each time one is used, TinTin++ goes down the whole list until it finds it, which takes about 0.4 ms. You never notice that for a command you type. But an alias that an action or the heartbeat runs many times in a big fight adds up, and the client can fall behind the game.
+
+If your alias **runs by itself many times in a fight**, give it priority 1. TinTin++ looks at those first, so finding it takes almost no time. The priority is a third `{ }` at the end:
+
+```text
+#alias {counthit}
+{
+    #math hits_taken {$hits_taken + 1};
+} {1};
+```
+
+- **Commands you type don't need it.** If every alias had priority 1, none of them would be found first.
+- **It works the same as before.** The priority only changes how soon TinTin++ finds the alias.
 
 ### Bot hooks
 
