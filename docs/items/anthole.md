@@ -12,6 +12,7 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 | Bee honey |  |  | Giant Worker Bee, Giant Honey Bee |
 | Bee mandibles |  |  | Giant Honey Bee, Giant Worker Bee, Huge Bee |
 | Bee stinger |  |  | Giant Worker Bee, Huge Bee, Giant Honey Bee |
+| A bluish, crystallite shard |  |  | Sapphire Crystal |
 | Bottle |  |  | Spider Creature, Ant Creature |
 | A cannon |  |  | Ant Guard |
 | Centipedal amulet of ice | Amulet |  | Centipedes |
@@ -24,7 +25,13 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 | Centipedal ring of ash/smoke | Ring |  | Centipedes |
 | Centipedal shield of radiance | Shield | AC 140 | Centipedes |
 | A crimson, crystallite shard |  |  | Garnet Beast |
-| Crystal casing (greenish) |  |  | Creature of Jade |
+| Crystal casing (amber) |  |  | Amber Crystal |
+| Crystal casing (bluish) |  |  | Sapphire Crystal |
+| Crystal casing (crimson) |  |  | Ruby Beast |
+| Crystal casing (greenish) |  |  | Creature of Jade, Creature of Emerald |
+| Crystal casing (ice blue) |  |  | Kyanite Adamant |
+| Crystal casing (pinkish) | Breastplate | AC 75 | Spinel Entity |
+| Crystal casing (violet) | Breastplate | AC 77 | Amethyst Entity |
 | Crystal casing (whitish) | Breastplate | AC 75 | Quartz Creature |
 | Crystal Chip | Light |  |  |
 | Giant bee exoskeleton |  |  | Giant Honey Bee, Huge Bee, Giant Worker Bee |
@@ -34,18 +41,26 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 | Goldleaf |  |  | Spider Creature |
 | A greenish, crystallite shard |  |  | Creature of Jade |
 | Honey |  |  | Giant Worker Bee, Giant Honey Bee, Huge Bee |
+| A ice blue, crystallite shard |  |  | Kyanite Adamant |
 | Ivory |  |  | Spider Creature |
+| kyanite shard |  |  | Kyanite Adamant |
 | Large bee stinger |  |  | Giant Drone Bee |
 | Lava |  |  | Ant Creature |
 | Mandibles of Arachnus (enchanted) | Exotic | WC 50 | Arachnus the Arach Daemon |
 | Mantidal talisman of water | Amulet |  | Hydronius, Guardinal Mantid of Water |
+| A pinkish, crystallite shard |  |  | Spinel Entity |
 | Proboscis of Corrinsyl (enchanted) | Polearm | WC 50 | Corrinsyl the Mosquito Daemoness |
 | quartz crystal |  |  | Nurse |
 | Razor of Scythius (enchanted) | Dagger | WC 55 | Spawn of Scythius |
 | Rod of Lordly Might | Mace | WC 100 | Prysmyia, Goddess of Light |
+| sapphire shard |  |  | Sapphire Crystal |
+| A shard of aquamarine crystal |  |  | Aquamarine Creature |
 | Shard of Crystal | Misc |  | Crystals |
+| A shard of emerald crystal |  |  | Creature of Emerald |
+| a shard of red crystal |  |  | Vizier of Radiance |
 | A shard of sapphire crystal |  |  | Sapphire Crystal |
 | A shard of spinel crystal |  |  | Spinel Entity |
+| a shard of yellow crystal |  |  | Vizier of Radiance |
 | Spider Mandibles | Exotic | WC 12 | Spider Creature |
 | spider scale mail | Heavy body | AC 50 | Spider Creature |
 | Stinger of Toxylia (enchanted) | Polearm | WC 70 | Hellswarm |
@@ -142,6 +157,14 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 - **Mob class:** 987k-2.2M
 - **Spawns:** random reset
 - **About:** Excellent protection, does not break. Part of the ten piece Centipedal Set. The centipedes are very strong, and some are immune to certain spells. While Mistral, Vacuual, Sinder or Wistana live, filaments block the way out of the area.
+
+### Crystal casing (pinkish)
+
+- **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 8, electric 8, mind 17, energy 8, poison 8, radiation 8
+
+### Crystal casing (violet)
+
+- **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 19, electric 8, mind 8, energy 8, poison 8, radiation 8
 
 ### Crystal casing (whitish)
 

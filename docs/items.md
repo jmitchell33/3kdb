@@ -1,6 +1,6 @@
 # Items
 
-The 5,423 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,436 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -15,7 +15,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 - [Pinnacle](#pinnacle) (2 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (371 items)
-- [Area not known](items/noarea.md) (760 items)
+- [Area not known](items/noarea.md) (758 items)
 
 ## Chaos
 
@@ -222,7 +222,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Alizarian Tower](items/alizariantower.md) | 1 |
 | [Alley](items/alley.md) | 1 |
 | [Ancient Dolmen](items/ancientdolmen.md) | 1 |
-| [Ant Hole](items/anthole.md) | 49 |
+| [Ant Hole](items/anthole.md) | 64 |
 | [Arcanarton](items/arcanarton.md) | 38 |
 | [Around the Town of Angelo](items/aroundthetownofangelo.md) | 112 |
 | [Askar's Aviary](items/askarsaviary.md) | 1 |

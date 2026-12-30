@@ -142,8 +142,6 @@ Nobody has written down yet where these come from.
 | Crimson Cloak of the Dark Mystic | Skin |  |  |
 | A crimson red gem |  |  |  |
 | Crystal casing (light bluish) | Breastplate |  |  |
-| Crystal casing (pinkish) | Breastplate | AC 75 |  |
-| Crystal casing (violet) | Breastplate | AC 77 |  |
 | Crystalline Cloak of Topaz | Cloak |  |  |
 | A Curious Diving Helmet | Helmet |  |  |
 | Cutlass of Power (enchanted) | Sword | WC 5 |  |
@@ -1404,14 +1402,6 @@ Nobody has written down yet where these come from.
 - **Level:** 10
 - **Weight:** not too heavy
 - **Examine:** A crystalline breastplate. It sparkles in the light with a faint cyan sheen. Seemingly fragile to crushing blows, but superior in other forms of protection, the shards form a powerful casing which you could wear comfortably. The breastplate is in perfect condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 10 edged, -8 blunt, 8 fire, 8 ice, 8 acid, 8 electric, 8 mind, 8 energy, 8 poison, 17 radiation It doesn't look too heavy.
-
-### Crystal casing (pinkish)
-
-- **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 8, electric 8, mind 17, energy 8, poison 8, radiation 8
-
-### Crystal casing (violet)
-
-- **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 19, electric 8, mind 8, energy 8, poison 8, radiation 8
 
 ### Crystalline Cloak of Topaz
 

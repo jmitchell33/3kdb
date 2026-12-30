@@ -3,7 +3,7 @@
 **Fantasy**, mob class 20k to 1.3M
 
 - **Creator:** Tensor
-- **Align:** Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 12 (arachnid beast, arachnid soldier, arachnid warrior, arachnus the arachdaemon (deity), corrinsyl the mosquito daemoness (horrid), hive queen, ...) Neutral - 31 (adamant of jade, adamant of quartz, adamant of spinel, amethyst entity, ant guard, ant nurse, ...)
+- **Align:** Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 12 (arachnid beast, arachnid soldier, arachnid warrior, arachnus the arachdaemon (deity), corrinsyl the mosquito daemoness (horrid), hive queen, ...) Neutral - 67 (adamant of amber, adamant of amethyst, adamant of aquamarine, adamant of emerald, adamant of garnet, adamant of jade, ...)
 - **Rewards:** Quest - #69 Scavenger Hunt
 - **Rooms:** 4075
 - **Reset:** Natural, usually 30-50 minutes
@@ -18,58 +18,89 @@
 
 ## Counted kills
 
-One bot round gave 34,036 coins (with 6/6 fleecing) and 338 items, and 1,700 bonus eternal gxp was seen.
+One bot round gave 107,721 coins (with 6/6 fleecing) and 338 items, and 2,600 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Arachnus the Arachdaemon (deity) | 3,855,388 | ? | ? | 151 |  |
 | Crysmal, Prismatic God of Crystals | 2,537,310 | 1,614 | 1,614 | 281 |  |
-| Adamant of kyanite | 2,049,769 | 0 | 0 | 107 |  |
-| living kyanite (crystalline) | 2,039,980 | 0 | 0 | 8 |  |
-| an amethyst creature | 1,613,934 | 0 | 0 | 4 |  |
+| living kyanite (crystalline) | 2,039,980 to 2,231,015 | 355 | 888 | 8 | Ruby ring, kyanite shard |
+| kyanite creature (shining) | 2,211,802 | 402 | 402 | 8 |  |
+| Adamant of kyanite | 2,049,769 to 2,185,114 | 619 | 1,117 | 107 |  |
+| kyanite entity | 2,067,188 to 2,174,916 | 664 | 972 | 7 | Crystal casing (ice blue) |
+| crystal kyanite (living) | 2,039,974 to 2,149,890 | 725 | 1,221 | 106 | A ice blue, crystallite shard, Crystal casing (ice blue) |
+| an amethyst creature | 1,433,467 to 1,632,098 | 307 | 539 | 105 | Crystal casing (violet) |
+| amethyst creature (shining) | 1,618,481 | 96 | 96 | 5 |  |
 | amethyst entity | 1,561,279 | 0 | 0 | 105 |  |
+| Adamant of amethyst | 1,516,956 | 466 | 466 | 5 |  |
+| crystal amethyst (living) | 1,468,267 to 1,488,349 | 773 | 1,161 | 6 |  |
+| living amethyst (crystalline) | 1,478,823 | 30 | 30 | 5 |  |
 | Scythius, Primordial Scorpion of Duality (glowing) | 1,265,528 | 0 | 0 | 26 |  |
+| Adamant of emerald | 1,106,772 to 1,193,356 | 603 | 902 | 105 | A shard of emerald crystal |
+| a emerald creature | 1,151,152 | 1,212 | 1,212 | 5 | Platinum ring |
+| crystal emerald (living) | 1,140,125 | 917 | 917 | 5 |  |
+| emerald creature (shining) | 1,129,651 | 585 | 585 | 5 | Crystal casing (greenish) |
+| Adamant of amber | 1,045,978 to 1,051,365 | 778 | 1,203 | 5 |  |
+| an amber creature | 1,029,119 | 803 | 803 | 4 |  |
 | amber entity | 1,015,897 | 0 | 0 | 104 |  |
+| living amber (crystalline) | 969,227 to 987,692 | 855 | 1,221 | 105 |  |
+| crystal amber (living) | 876,371 to 953,324 | 518 | 677 | 4 | Crystal casing (amber) |
 | Corrinsyl the Mosquito Daemoness (horrid) | 940,305 | 0 | 0 | 103 | Proboscis of Corrinsyl (enchanted) |
-| living aquamarine (crystalline) | 866,211 to 866,475 | 0 | 0 | 104 |  |
-| aquamarine entity | 866,439 | 475 | 475 | 104 |  |
-| aquamarine creature (shining) | 835,108 | 0 | 0 | 6 |  |
+| amber creature (shining) | 913,867 | 528 | 528 | 4 |  |
+| crystal aquamarine (living) | 804,481 to 874,121 | 412 | 743 | 5 | A shard of aquamarine crystal |
+| living aquamarine (crystalline) | 757,849 to 866,475 | 360 | 1,256 | 104 |  |
+| aquamarine entity | 844,600 to 866,439 | 560 | 646 | 104 |  |
+| aquamarine creature (shining) | 835,108 to 854,652 | 420 | 970 | 6 |  |
+| Adamant of aquamarine | 845,773 | 745 | 745 | 5 |  |
+| an aquamarine creature | 807,764 to 834,415 | 744 | 1,229 | 5 | Oak ring |
+| a ruby creature | 513,629 to 533,414 | 887 | 1,229 | 4 |  |
 | Scorpanite (primal) | 528,499 to 533,341 | 1,724 | 1,893 | 1 | Razor of Scythius (enchanted) |
+| living ruby (crystalline) | 457,421 to 504,125 | 1,240 | 1,287 | 104 | Crystal casing (crimson) |
+| ruby entity | 496,582 | 411 | 411 | 4 |  |
+| crystal ruby (living) | 482,746 | 583 | 583 | 4 |  |
 | Royal ant guard | 447,428 to 461,004 | 61 | 63 | 102 | ant scale mail, Ant cutter, A cannon, A glowing white wand, Bone ring, A light blue wand |
-| a spinel creature | 355,731 to 404,991 | 204 | 341 | 4 |  |
+| spinel creature (shining) | 371,828 to 413,055 | 788 | 1,291 | 103 | Tin ring |
+| living spinel (crystalline) | 396,824 to 407,499 | 876 | 1,009 | 3 |  |
+| a spinel creature | 355,731 to 404,991 | 274 | 677 | 4 | A pinkish, crystallite shard, Crystal casing (pinkish) |
 | spinel entity | 388,899 to 394,158 | 721 | 1,086 | 4 |  |
-| Adamant of spinel | 379,841 | 1,124 | 1,124 | 3 | A shard of spinel crystal |
-| spinel creature (shining) | 371,828 | 255 | 255 | 103 |  |
-| jade creature (shining) | 325,681 | 924 | 924 | 3 |  |
-| Adamant of jade | 280,677 to 311,068 | 797 | 968 | 3 | Crystal casing (greenish) |
-| a jade creature | 281,276 to 299,214 | 561 | 1,009 | 4 |  |
-| jade entity | 281,263 to 296,970 | 641 | 719 | 4 |  |
-| crystal jade (living) | 294,839 | 1,293 | 1,293 | 102 | A greenish, crystallite shard |
+| Adamant of spinel | 379,841 to 392,387 | 949 | 1,124 | 3 | A shard of spinel crystal |
+| crystal spinel (living) | 354,878 to 370,957 | 656 | 877 | 4 |  |
+| jade creature (shining) | 285,620 to 325,681 | 578 | 924 | 3 |  |
+| living jade (crystalline) | 261,876 to 323,917 | 623 | 1,025 | 3 | Crystal casing (greenish) |
+| crystal jade (living) | 294,839 to 315,795 | 888 | 1,293 | 102 | A greenish, crystallite shard |
+| Adamant of jade | 277,787 to 311,068 | 867 | 1,078 | 4 | Crystal casing (greenish) |
+| a jade creature | 274,639 to 299,214 | 552 | 1,009 | 4 |  |
+| jade entity | 281,263 to 296,970 | 551 | 719 | 4 |  |
 | The Hive Queen | 198,822 | 0 | 0 | 105 |  |
+| Vizier of Radiance (glowing) | 186,731 to 198,689 | 1,175 | 2,248 | 102 | a shard of red crystal, a shard of yellow crystal |
 | minerals pedelisk (gold) | 192,773 | 3,060 | 3,060 | 102 |  |
 | mandible brute (enormous) | 169,248 | 2,842 | 2,842 | 101 | spider scale mail, Copper ring, A strong wooden staff |
-| crystal sapphire (living) | 130,955 to 155,447 | 859 | 1,311 | 103 |  |
-| sapphire creature (shining) | 144,263 to 151,805 | 890 | 1,212 | 3 |  |
-| a sapphire creature | 134,818 to 144,419 | 655 | 796 | 3 |  |
-| living sapphire (crystalline) | 144,410 | 1,049 | 1,049 | 2 |  |
-| sapphire entity | 143,017 | 415 | 415 | 3 | A shard of sapphire crystal |
+| crystal sapphire (living) | 130,955 to 155,447 | 778 | 1,311 | 103 |  |
+| sapphire creature (shining) | 141,265 to 151,805 | 834 | 1,212 | 3 | sapphire shard |
+| living sapphire (crystalline) | 142,588 to 146,698 | 640 | 1,172 | 4 | Jade ring, Crystal casing (bluish) |
+| a sapphire creature | 134,818 to 144,419 | 487 | 796 | 3 |  |
+| sapphire entity | 142,722 to 143,017 | 655 | 895 | 3 | A shard of sapphire crystal |
+| Adamant of sapphire | 132,189 | 600 | 600 | 3 | Crystal casing (bluish), A bluish, crystallite shard |
 | minerals pedelisk (silver) | 119,529 | 0 | 0 | 106 |  |
-| quartz creature (shining) | 77,597 to 116,937 | 585 | 1,113 | 102 | Crystal casing (whitish) |
-| Adamant of quartz | 100,668 to 115,836 | 482 | 635 | 3 | Granite ring |
-| living quartz (crystalline) | 106,836 | 272 | 272 | 3 |  |
-| crystal quartz (living) | 105,032 | 435 | 435 | 3 | A whitish, crystallite shard |
+| quartz creature (shining) | 77,597 to 116,937 | 583 | 1,181 | 102 | Crystal casing (whitish), Maple ring |
+| Adamant of quartz | 100,668 to 115,836 | 803 | 1,108 | 3 | A whitish, crystallite shard, Crystal casing (whitish), Granite ring |
+| living quartz (crystalline) | 104,368 to 110,878 | 368 | 578 | 4 | A whitish, crystallite shard |
+| crystal quartz (living) | 103,564 to 105,032 | 790 | 1,144 | 3 | A whitish, crystallite shard |
 | minerals pedelisk (copper) | 103,920 | 240 | 240 | 1 |  |
+| quartz entity | 103,587 | 770 | 770 | 3 |  |
 | spider beast | 46,292 to 102,996 | 129 | 228 | 2 | spider scale mail, Spider mandibles, Lava, quartz crystal, Bottle, ant splint mail |
 | spider creature | 43,478 to 100,181 | 128 | 217 | 106 | Spider mandibles, spider scale mail, quartz crystal, Bottle, Ivory |
 | arachnid beast | 44,125 to 99,804 | 122 | 209 | 1 | Spider mandibles, spider scale mail, Lava, quartz crystal |
 | man-spider | 43,779 to 97,240 | 131 | 288 | 2 | spider scale mail, Spider mandibles, Lava, quartz crystal, Bottle |
 | arachnid soldier | 43,612 to 97,070 | 122 | 209 | 2 | Spider mandibles, spider scale mail, Lava, Bottle, quartz crystal, Ant cutter |
-| a quartz creature | 96,740 | 773 | 875 | 4 | Crystal casing (whitish) |
+| a quartz creature | 77,289 to 96,740 | 647 | 875 | 4 | Crystal casing (whitish) |
 | arachnid warrior | 43,777 to 95,723 | 119 | 209 | 2 | spider scale mail, Spider mandibles, Bottle, quartz crystal, Lava, Ivory, Goldleaf |
+| Adamant of garnet | 81,960 to 82,401 | 575 | 1,029 | 2 |  |
 | garnet creature (shining) | 80,344 to 82,360 | 542 | 1,203 | 2 | A crimson, crystallite shard |
+| living garnet (crystalline) | 82,154 | 136 | 136 | 2 |  |
+| garnet entity | 80,070 to 82,115 | 1,020 | 1,053 | 2 |  |
 | crystal garnet (living) | 81,912 | 1,025 | 1,025 | 2 |  |
 | a garnet creature | 79,980 to 80,953 | 470 | 629 | 2 |  |
-| garnet entity | 80,070 to 80,686 | 1,044 | 1,053 | 2 |  |
 | man-ant | 22,202 to 43,662 | 229 | 426 | 1 | quartz crystal, Ant cutter, Ant blade, Bottle, ant scale mail, Lava, ant splint mail, spider scale mail |
 | guardian ant | 27,350 to 43,325 | 184 | 382 | 2 | Bottle, ant splint mail, ant scale mail, Lava, Ant cutter, Ant blade, spider scale mail, Spider mandibles |
 | ant warrior | 21,043 to 43,216 | 230 | 371 | 2 | quartz crystal, Bottle, ant splint mail, ant scale mail, Ant cutter, Lava, Ant blade, spider scale mail, Spider mandibles |
@@ -91,6 +122,7 @@ One bot round gave 34,036 coins (with 6/6 fleecing) and 338 items, and 1,700 bon
 | Giant Worker Bee | 0 | 0 | 0 | 0 | Giant bee honey, Giant bee exoskeleton |
 | Ant Creature | 0 | 324 | 365 | 1 | ant splint mail, Ant blade, Lava |
 | Chain devil | 0 | 0 | 0 | 2 |  |
+| Sapphire Crystal | 0 | 653 | 653 | 3 | Crystal casing (bluish) |
 
 ## Mob info
 
