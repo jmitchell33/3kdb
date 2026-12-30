@@ -2793,7 +2793,11 @@
         #if {$craft_farming[data][go_toggle] == 0} {
             #var craft_farming[data][go_toggle] 1;
             #NOP -- The trip waits until you are really in the store, so rides on the way work (common/trip.tin);
-            .trip {the farm store} {farm_store} {.farm_store_there} {stay}
+            .trip {the farm store} {farm_store} {.farm_store_there} {stay};
+            #NOP -- Refused: you are on another trip, or in a place with no way out for one.;
+            #if {"$trip[work]" != ".farm_store_there" || "$trip[state]" == "idle"} {
+                .farm_store_off;
+            };
         }
     };
     #else {
@@ -2803,6 +2807,16 @@
             auto_buy_supplies
         } {5}
     }
+};
+
+#NOP -- .farm_store_off: the trip to the farm store didn't start or was called off (.trip_abort in common/trip.tin), so farming ends here.;
+#alias {.farm_store_off} {
+    #if {$craft_farming[data][go_toggle] == 0} {
+        #return;
+    };
+    #var craft_farming[data][go_toggle] 0;
+    #var craft_farming[data][auto_active] 0;
+    #echo {<faa>Farming stopped, since there is no trip to the farm store now. Start it again when you are ready.<088>};
 };
 
 #alias {.farm_store_there} {

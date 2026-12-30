@@ -1,6 +1,6 @@
 # Items
 
-The 5,475 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,478 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -10,7 +10,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 ## Realms
 
 - [Chaos](#chaos) (184 areas)
-- [Fantasy](#fantasy) (234 areas)
+- [Fantasy](#fantasy) (235 areas)
 - [Science](#science) (90 areas)
 - [Pinnacle](#pinnacle) (2 areas)
 - [Newbieland](#newbieland) (4 areas)
@@ -284,6 +284,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Excavation Site](items/excavationsite.md) | 7 |
 | [Fachan Village](items/fachanvillage.md) | 2 |
 | [Faerie Glade](items/faerieglade.md) | 1 |
+| [Faunist Guild](items/faunistguild.md) | 3 |
 | [Fire Giant Lair](items/firegiantlair.md) | 7 |
 | [Forest of Types](items/forestoftypes.md) | 8 |
 | [Fort in the Woods](items/fortinthewoods.md) | 2 |

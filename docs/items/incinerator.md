@@ -6,7 +6,7 @@ Items from [Incinerator](../areas/incinerator.md) in Science. In the game: `idat
 |---|---|---|---|
 | Heavy boots | Boots |  | Incinerator Worker |
 | A piece of paper |  |  | Incinerator Foreman |
-| A protective suit |  |  | Incinerator Worker |
+| A protective suit | Armour |  | Incinerator Worker |
 | Vulture Talons | Exotic | WC 8 | Vulture |
 
 ## Details
@@ -24,6 +24,7 @@ Items from [Incinerator](../areas/incinerator.md) in Science. In the game: `idat
 
 ### A protective suit
 
+- **Resists in game:** 1 edged, 1 blunt, 5 fire, -2 ice
 - **Weight:** not too heavy
 - **Examine:** A sturdy plastic protective suit. You should try it on, it's probably your size. The plastic suit is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 1 edged, 1 blunt, 5 fire, -2 ice It doesn't look too heavy.
 

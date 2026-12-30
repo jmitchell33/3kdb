@@ -76,6 +76,7 @@ Items from [R'lyeh](../areas/rlyeh.md) in Chaos. In the game: `idata r'lyeh`
 
 ### A pair of hip-wader boots
 
+- **Resists in game:** 3 edged, 3 blunt, -1 fire, 3 acid, 5 electric
 - **Weight:** light
 - **Examine:** A big pair of rubber hip-waders, probably recycled. The boots are in perfect condition. This armor has the following resistances: 3 edged, 3 blunt, -1 fire, 3 acid, 5 electric It looks light.
 

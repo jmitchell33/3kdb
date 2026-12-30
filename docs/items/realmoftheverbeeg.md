@@ -26,6 +26,7 @@ Items from [Realm of the Verbeeg](../areas/realmoftheverbeeg.md) in Fantasy. In 
 
 ### An animal cloak
 
+- **Resists in game:** 11 edged, 10 blunt, -4 fire, 13 ice, 3 acid, 3 electric
 - **Weight:** light
 - **Examine:** A collection of animal furs and hides have been put together to form this cloak. The stiff cloak drapes down to your feet and it looks thick enough to keep you warm. The cloak is in pristine condition. This armor has the following resistances: 11 edged, 10 blunt, -4 fire, 13 ice, 3 acid, 3 electric It looks light.
 
@@ -62,6 +63,7 @@ Items from [Realm of the Verbeeg](../areas/realmoftheverbeeg.md) in Fantasy. In 
 
 ### Ice Boots
 
+- **Resists in game:** 7 edged, 7 blunt, -4 fire, 9 ice, 2 acid
 - **Weight:** light
 - **Examine:** This pair of boots are made out of solid ice. The boots are well made and don't show any signs of melting. The boots are in pristine condition. This armor has the following resistances: 7 edged, 7 blunt, -4 fire, 9 ice, 2 acid It looks light.
 
@@ -74,6 +76,7 @@ Items from [Realm of the Verbeeg](../areas/realmoftheverbeeg.md) in Fantasy. In 
 
 ### Ice Gloves
 
+- **Resists in game:** 5 edged, 5 blunt, -3 fire, 9 ice, 2 acid
 - **Weight:** light
 - **Examine:** These gloves have been sewn together with fibers made out of ice. You don't know how it was made but they seem very sturdy and protective. The gloves are in pristine condition. This armor has the following resistances: 5 edged, 5 blunt, -3 fire, 9 ice, 2 acid It looks light.
 

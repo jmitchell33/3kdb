@@ -44,6 +44,7 @@ Items from [Phantom of the Opera](../areas/phantomoftheopera.md) in Chaos. In th
 
 ### A white mask
 
+- **Resists in game:** -1 blunt, 1 fire, 1 acid
 - **Weight:** light
 - **Examine:** A white mask molded in the likeness of a face. It's smooth features are eerie and its luminous finish only adds to the strange presence the mask brings. The helmet is in perfect condition. This armor has the following resistances: -1 blunt, 1 fire, 1 acid It looks light.
 

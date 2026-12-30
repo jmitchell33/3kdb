@@ -27,6 +27,7 @@ Items from [The City of Westersea](../areas/cityofwestersea.md) in Fantasy. In t
 
 - **Resists:** edged 30, blunt 30, acid 70, poison 70, radiation 70
 - **Mob:** sac spider
+- **Resists in game:** -1 electric
 - **Level:** 30
 - **Legendary:** yes
 - **Set:** Zosimus Accoutrements \[Max: 1\]

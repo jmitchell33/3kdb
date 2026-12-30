@@ -279,6 +279,7 @@ Items from [Seal](../areas/seal.md) in Fantasy. In the game: `idata seal`
 
 ### Rocont's Helm
 
+- **Resists in game:** 12 edged, 8 blunt, 4 fire, 10 acid, -5 electric, 12 poison
 - **Weight:** light
 - **Examine:** This light metal helm is made of dull bronze leaf hammered over steel. Scorpions with oversized pincers and tails ready to strike are rendered in detailed relief in the bronze on either side of the helm. The steel nosepiece curves out to a point, and the peak of the helm is swept forward into a point like a scorpion tail. The helm is padded with quilted cloth. The helmet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 12 edged, 8 blunt, 4 fire, 10 acid, -5 electric, 12 poison It looks light.
 

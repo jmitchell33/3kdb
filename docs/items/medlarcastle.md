@@ -19,6 +19,7 @@ Items from [Medlar Castle](../areas/medlarcastle.md) in Fantasy. In the game: `i
 
 ### Bolt Shield
 
+- **Resists in game:** 10 edged, 10 blunt, 5 fire, -5 ice, -20 electric
 - **Examine:** A huge shield that covers almost all of your body when you hold it up to yourself. It has an etching of a lightning bolt on its face. The shield is in perfect condition. This armor has the following resistances: 10 edged, 10 blunt, 5 fire, -5 ice, -20 electric It would take considerable effort to lift this.
 
 ### A celestial cape
@@ -51,6 +52,7 @@ Items from [Medlar Castle](../areas/medlarcastle.md) in Fantasy. In the game: `i
 ### Hurricane Helmet
 
 - **Resists:** edged 5, blunt 5, fire 5, electric -10
+- **Resists in game:** 5 edged, 5 blunt, 5 fire, -10 electric
 - **Examine:** This helmet is very large. It must belong to someone who has a very big head. There are hazy gray black clouds that move slowly around the outside of the helmet. The helmet is in perfect condition. This armor has the following resistances: 5 edged, 5 blunt, 5 fire, -10 electric It would take considerable effort to lift this.
 
 ### Lightning Blade
@@ -67,6 +69,7 @@ Items from [Medlar Castle](../areas/medlarcastle.md) in Fantasy. In the game: `i
 
 ### Medlar Guard Armour
 
+- **Resists in game:** 20 edged, 20 blunt, 20 fire, -30 electric
 - **Level:** 10
 - **Examine:** This is a very large piece of platemail armour. It looks like it would only fit a giant. On its face is etched the emblem of the house of medlar. The armour is in perfect condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 20 edged, 20 blunt, 20 fire, -30 electric An industrial crane might move this behemoth.
 

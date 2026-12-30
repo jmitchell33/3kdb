@@ -61,6 +61,7 @@ Items from [Chaos Mall](../areas/chaosmall.md) in Chaos. In the game: `idata cha
 
 ### A bright red face
 
+- **Resists in game:** -1 mind
 - **Weight:** light
 - **Examine:** This face is bright red, obviously the face of someone who has been utterly embarrased by accompaning his girlfriend into Victoria's Secret. The other is in perfect condition. This armor has the following resistances: -1 mind It looks light.
 

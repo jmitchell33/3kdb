@@ -57,6 +57,7 @@ Items from [Catacombs 2.0](../areas/catacombs20.md) in Fantasy. In the game: `id
 - **Resists:** edged 6, blunt 6, fire -1, ice 4, acid -1, electric 5, energy 5, poison 3, radiation 2
 - **Spawns:** every reset
 - **About:** Breakable. Good vs edged and blunt, not very good vs other damage types. Mid-level armour. Since the catacombs changed, only the Duke of Vampires is believed to carry it.
+- **Resists in game:** 36 edged, 36 blunt, -9 fire, 24 ice, -9 acid, 32 electric, 32 energy, 23 poison, 12 radiation
 - **Level:** 17
 - **Examine:** A finely crafted suit of platemail made from solid gold. It appears to have been crafted by a dwarven master, of such high quality is the workmanship. You wonder about its effectiveness in battle though, such a large suit of solid gold weighs quite a lot and may slow you down as much as it protects you. The armour is in perfect condition. It appears to be medium armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 36 edged, 36 blunt, -9 fire, 24 ice, -9 acid, 32 electric, 32 energy, 23 poison, 12 radiation It would take considerable effort to lift this.
 
@@ -79,6 +80,7 @@ Items from [Catacombs 2.0](../areas/catacombs20.md) in Fantasy. In the game: `id
 ### Silver Platemail (glowing)
 
 - **Resists:** edged 26, blunt 26, fire 18, ice 18, acid 18, electric -9, energy 20, poison 20
+- **Resists in game:** 26 edged, 26 blunt, 18 fire, 18 ice, 18 acid, -9 electric, 20 energy, 20 poison
 - **Level:** 17
 - **Weight:** heavy
 - **Examine:** A sturdy suit of platemail made of tarnished silver. The breastplate shows signs of many battles, dented and nicked from numerous beatings. The armour is in perfect condition. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 26 edged, 26 blunt, 18 fire, 18 ice, 18 acid, -9 electric, 20 energy, 20 poison It looks heavy.

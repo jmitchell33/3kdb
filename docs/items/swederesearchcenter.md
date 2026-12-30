@@ -23,6 +23,7 @@ Items from [Swede Research Center](../areas/swederesearchcenter.md) in Science. 
 
 ### Lars wrestling t-shirt
 
+- **Resists in game:** -2 fire, 1 ice
 - **Weight:** light
 - **Examine:** This is Lars' wrestling t-shirt. He got it from his great grandfather who was also a wrestler. Some letters on the back spell 'I WRESTLED LARS AND WON!'! The other is in perfect condition. This armor has the following resistances: -2 fire, 1 ice It looks light.
 
@@ -48,6 +49,7 @@ Items from [Swede Research Center](../areas/swederesearchcenter.md) in Science. 
 
 ### A white scientist labcoat
 
+- **Resists in game:** -2 fire, 10 ice, 11 acid, 6 poison
 - **Weight:** light
 - **Examine:** This is a pure white labcoat. The scientists use this to protect themselves against their biological experiments. The cloak is in pristine condition. This armor has the following resistances: -2 fire, 10 ice, 11 acid, 6 poison It looks light.
 

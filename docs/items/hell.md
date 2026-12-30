@@ -130,6 +130,7 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 ### Devil Armor
 
 - **Resists:** edged 11, blunt 19, fire 23, ice -8, radiation 13
+- **Resists in game:** 11 edged, 19 blunt, 23 fire, -8 ice, 13 radiation
 - **Level:** 10
 - **Weight:** heavy
 - **Examine:** A very strong looking Splint Mail armor, it feels evil. The armour is in perfect condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 11 edged, 19 blunt, 23 fire, -8 ice, 13 radiation It looks heavy.

@@ -42,6 +42,7 @@ Items from [Durhal's Ant Caves](../areas/durhalsantcaves.md) in Fantasy. In the 
 
 ### Durhal's cloak
 
+- **Resists in game:** 2 edged, 2 blunt, -2 mind, 4 energy
 - **Weight:** light
 - **Examine:** This is a blue cloak that reflects light in an unnatural way: it sometimes seems more green than blue, and sometimes it seems purple. It is very smooth to the touch, almost like silk. The fabric is however much tougher than silk, it feels metallic yet very flexible. The cloak is in perfect condition. This armor has the following resistances: 2 edged, 2 blunt, -2 mind, 4 energy It looks light.
 
@@ -76,6 +77,7 @@ Items from [Durhal's Ant Caves](../areas/durhalsantcaves.md) in Fantasy. In the 
 ### A pearl necklace
 
 - **Stats:** +3 int
+- **Resists in game:** -5 edged, 1 mind
 - **Weight:** light
 - **Examine:** This is a beautiful pearl necklace, with a thin gold chain running through the delicate pearls. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: -5 edged, 1 mind It looks light.
 
@@ -91,6 +93,7 @@ Items from [Durhal's Ant Caves](../areas/durhalsantcaves.md) in Fantasy. In the 
 
 ### A wolf hide
 
+- **Resists in game:** 11 edged, 11 blunt, -1 fire, 14 ice
 - **Weight:** light
 - **Examine:** This is the skin of what must have been a very big grey wolf in winter pelt. The skin has long brownish grey hairs on one side and a soft light brown tan on the other. The cloak is in perfect condition. This armor has the following resistances: 11 edged, 11 blunt, -1 fire, 14 ice It looks light.
 

@@ -80,6 +80,7 @@ Items from [Alien Ship](../areas/alienship.md) in Science. In the game: `idata a
 - **Spawns:** unique
 - **Stats:** +2 dex
 - **About:** Breakable. Part of the Power set, spread over the four biggest monsters in the ship, all heavy fights.
+- **Resists in game:** -1 edged, -1 blunt, -1 mind
 - **Legendary:** yes
 - **Weight:** not too heavy
 - **Examine:** Dark blue boots that radiate wildly with power. This item is legendary and you cannot possess more than one. The boots are in pristine condition. This armor has the following resistances: -1 edged, -1 blunt, -1 mind It doesn't look too heavy.
@@ -91,6 +92,7 @@ Items from [Alien Ship](../areas/alienship.md) in Science. In the game: `idata a
 - **Spawns:** unique
 - **Stats:** +2 con
 - **About:** Breakable. Part of the Power set, spread over the four biggest monsters in the ship, all heavy fights.
+- **Resists in game:** -1 edged, -1 blunt, -1 poison
 - **Legendary:** yes
 - **Weight:** heavy
 - **Examine:** A Dark blue cloak that radiates wildly with power. This item is legendary and you cannot possess more than one. The cloak is in pristine condition. This armor has the following resistances: -1 edged, -1 blunt, -1 poison It looks heavy.

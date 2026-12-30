@@ -62,6 +62,7 @@ Items from [Zith-el](../areas/zithel.md) in Fantasy. In the game: `idata zith-el
 - **About:** Light and unbreakable. Sufficient vs edged and blunt, fair vs mind, good vs energy, negative vs radiation, poor vs all else. Identifies as a robe but is worn as main armour, not as a cloak or light body.
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** armour
+- **Resists in game:** 20 edged, 20 blunt, 10 mind, 40 energy, -10 radiation
 - **Level:** 17
 - **Weight:** not too heavy
 - **Examine:** A pitch-black robe with gold and silver glyphs upon the sleeves and bottom edge. You detect an unusual strength about this robe, probably a very good protective garment. The armour is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 20 edged, 20 blunt, 10 mind, 40 energy, -10 radiation It doesn't look too heavy.
@@ -86,6 +87,7 @@ Items from [Zith-el](../areas/zithel.md) in Fantasy. In the game: `idata zith-el
 - **About:** Unbreakable. Sufficient vs some schools, poor to negative in several others. Koh can be wimpied from, hits five times a round, moderately dangerous.
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** gloves
+- **Resists in game:** 5 edged, 5 blunt, 5 ice, -5 acid, 7 electric, -2 energy, -2 poison
 - **Weight:** not too heavy
 - **Examine:** These leather gloves are soft and warm to the touch. The edges are embroidered with swirls and flourishes, and opposite each palm is a stylized picture of a hummingbird. The gloves are in perfect condition. It has a magical glow about it. This armor has the following resistances: 5 edged, 5 blunt, 5 ice, -5 acid, 7 electric, -2 energy, -2 poison It doesn't look too heavy.
 

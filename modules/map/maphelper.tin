@@ -212,6 +212,17 @@
                 #return;
             };
         };
+        #NOP -- A name that isn't on the list is told before anything else, so a typo doesn't pause the bot;
+        #var roomfound 0;
+        #loop 1 &speedruns_name[] tmpItem {
+            #if {"%1" == "$speedruns_name[$tmpItem]"} {
+                #var roomfound 1;
+            };
+        };
+        #if {!$roomfound} {
+            #echo {Unable to find %1};
+            #return;
+        };
         #if {$bot[active] && !$bot[paused]} {#echo {Bot Paused!};.pause};
         #NOP -- a heartbeat resting the bot mustn't start it again while you're off somewhere;
         #if {"$bot[active]" == "1"} {#var bot[autopause] 0};
@@ -1136,7 +1147,6 @@
 
 #NOP Military Bunker;
 #action {^A trooper stands in the way.$} {.map_block outpost trooper} {2};
-#action {^A trooper shoves you back.$} {.map_block outpost trooper} {2};
 #NOP -- The outpost troopers keep you off the hatch down to the underground corridor until they are killed.;
 #action {^A trooper shoves you back.$} {.map_block trooper} {2};
 
@@ -1543,6 +1553,23 @@
 #action {^appropriately dressed to go swimming right now.$} {.mapStayed} {2};
 #NOP -- Pushing the boulder only gets you into the fissure when your feet slip, which is up to chance.;
 #action {^You heave on the boulder, it starts to go but settles back into place.$} {.mapSlip 100} {2};
+
+#NOP Faunist Guild (both versions);
+#NOP -- In the dark pools a stroke often gets you nowhere, and this line is all you see of it.;
+#action {^You move slowly %w through the murky black water.$} {.mapSlip 30} {2};
+#action {^but slip and fall back in.$} {.mapSlip 30} {2};
+#NOP -- The hole at the bottom of one pool and the pipe out of the other are shut by a portcullis.;
+#action {^discover a hole blocked by a portcullis.  You run out of oxygen and$} {mapUndo} {2};
+#action {^You bump into a closed portcullis.$} {mapUndo} {2};
+#NOP -- touch mirror in the rooms with someone just to the north that looks exactly like you, a mirror, drops you in a random;
+#NOP -- place of the city above, so findhere places the map after the landing;
+#action {^You reach out and touch the mirror gate.$} {
+    #delay {faunist_mirror} {findhere} {2};
+} {2};
+
+#NOP Tower of Miritar (both versions of Murus Faralain);
+#NOP -- climb ladder puts you on the outside of a tower, and it throws you off again unless someone climbs the other side too;
+#action {^You lie broken on the cold hard grounds of Family Miritar!$} {#map move {climb down}} {2};
 
 #NOP Camazots;
 #NOP -- The one armed old man keeps you out of his tent (the distillery) until he is dead.;
@@ -2520,8 +2547,7 @@
 #NOP Petting Zoo: the vendor lets nobody in without a cup of feed, and sells only a few of them per reset.;
 #action {^Vendor says: Before you enter the zoo, please buy a cup of feed.$} {.map_block vendor} {5};
 
-#NOP Snake Pit: the sidewinders at the hole don't let you in while they live.;
-#action {^A snake will not let you pass.$} {.map_block snake} {5};
+#NOP Snake Pit: the sidewinders at the hole don't let you in while they live. Their line is handled in common/areas/westersea.tin.;
 
 #NOP -- swim <direction>: the map's own swim exits (Temple of Drackonus) send this too, and the map follows by itself then.;
 #NOP -- Typed by hand the map stood still, so .swim_follow moves it when it is still in the old room a moment later.;

@@ -27,6 +27,7 @@ Items from [Rabbit Fields](../areas/rabbitfields.md) in Fantasy. In the game: `i
 
 ### Rabbit Armor
 
+- **Resists in game:** 5 edged, 6 blunt, -4 fire, 12 ice, 3 acid, 1 electric, 4 poison
 - **Weight:** light
 - **Examine:** A suit of furry white rabbit hide armor. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 5 edged, 6 blunt, -4 fire, 12 ice, 3 acid, 1 electric, 4 poison It looks light.
 

@@ -41,17 +41,20 @@
 
 #NOP -- .cyb_door: the bot's step at the steel door. The door is opened with the key, or it is still open from before.;
 #NOP -- When it stays shut, step 18 is the next one after the file room.;
+#NOP -- The empty braces in the text keep this apart from the Tower of Frost action with the same text (common/areas/catacombs.tin).;
 #alias {.cyb_door} {
     #var cyb_in 0;
-    #line oneshot {#action {^With a turn of the key, the door unlocks.$} {
+    #class {cyb_door} {kill};
+    #class {cyb_door} {open};
+    #action {^{}With a turn of the key, the door unlocks.$} {
         .cyb_enter;
-    } {1}};
-    #line oneshot {#action {^It's not locked.$} {
+    } {1};
+    #action {^{}It's not locked.$} {
         .cyb_enter;
-    } {1}};
+    } {1};
+    #class {cyb_door} {close};
     #delay {cyb_door_wait} {
-        #unaction {^With a turn of the key, the door unlocks.$};
-        #unaction {^It's not locked.$};
+        #class {cyb_door} {kill};
         #if {"$cyb_in" == "0"} {
             #var bot[await] 0;
             #var bot[move_sent] 0;
@@ -69,8 +72,7 @@
     };
     #var cyb_in 1;
     #undelay {cyb_door_wait};
-    #unaction {^With a turn of the key, the door unlocks.$};
-    #unaction {^It's not locked.$};
+    #class {cyb_door} {kill};
     .cyb_release;
     w;
 };

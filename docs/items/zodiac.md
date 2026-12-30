@@ -51,6 +51,7 @@ Items from [The Zodiac](../areas/zodiac.md) in Chaos. In the game: `idata zodiac
 ### Shield of Libra
 
 - **Resists:** edged 14, blunt 14, fire 9, ice 9, acid 8, electric -1, energy 5
+- **Resists in game:** 14 edged, 14 blunt, 9 fire, 9 ice, 8 acid, -1 electric, 5 energy
 - **Weight:** light
 - **Examine:** A flat round shield. It is made of some metal you have never before seen. It is unadorned except for the small symbol of a pair of scales engraved in the center. The shield is in perfect condition. This armor has the following resistances: 14 edged, 14 blunt, 9 fire, 9 ice, 8 acid, -1 electric, 5 energy It looks light.
 
@@ -62,6 +63,7 @@ Items from [The Zodiac](../areas/zodiac.md) in Chaos. In the game: `idata zodiac
 ### A Thick Golden Cloak
 
 - **Resists:** edged 5, blunt 5, fire -1, ice 5, electric 5, energy 5
+- **Resists in game:** 5 edged, 5 blunt, -1 fire, 5 ice, 5 electric, 5 energy
 - **Weight:** light
 - **Examine:** An amazing shock of thick golden fleece. It must have come from a truly magnificent animal. The cloak is in perfect condition. This armor has the following resistances: 5 edged, 5 blunt, -1 fire, 5 ice, 5 electric, 5 energy It looks light.
 
@@ -75,6 +77,7 @@ Items from [The Zodiac](../areas/zodiac.md) in Chaos. In the game: `idata zodiac
 ### A Water Urn
 
 - **Resists:** edged 10, blunt 10, fire 5, ice 5, acid 2, electric -1, radiation 5
+- **Resists in game:** 10 edged, 10 blunt, 5 fire, 5 ice, 2 acid, -1 electric, 5 radiation
 - **Weight:** light
 - **Examine:** An urn made of some unearthly metal. It has an image of a man drawing water into an urn just like this one painted on its side. Though it would look silly, you could probably wear it as a helmet, the metal is very resilient. The helmet is in perfect condition. This armor has the following resistances: 10 edged, 10 blunt, 5 fire, 5 ice, 2 acid, -1 electric, 5 radiation It looks light.
 

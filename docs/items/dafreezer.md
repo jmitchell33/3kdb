@@ -17,22 +17,26 @@ Items from [Da Freezer!](../areas/dafreezer.md) in Chaos. In the game: `idata da
 
 ### Crisp armour
 
+- **Resists in game:** 10 edged, 15 blunt, -20 fire, 30 ice
 - **Level:** 17
 - **Weight:** heavy
 - **Examine:** The popsicles were wearing this for protection. You wonder if the wrapper will protect you. The armour is in perfect condition. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 10 edged, 15 blunt, -20 fire, 30 ice It looks heavy.
 
 ### Frost amulet
 
+- **Resists in game:** -4 fire, 9 ice
 - **Weight:** light
 - **Examine:** This frosty chain is usually worn by the Ice Cube head honcho. How did you get ahold of it bozo? Chances are though, that this chilly little necklace is a powerful defense item. The amulet is in pristine condition. It has a magical glow about it. This armor has the following resistances: -4 fire, 9 ice It looks light.
 
 ### Frost boots
 
+- **Resists in game:** 4 edged, 4 blunt, -5 fire, 10 ice
 - **Weight:** not too heavy
 - **Examine:** These boots are standard issue of the ice cube army. Chances are, it will defend quite effectively against frosty attacks. The boots are in perfect condition. This armor has the following resistances: 4 edged, 4 blunt, -5 fire, 10 ice It doesn't look too heavy.
 
 ### Frost cloak
 
+- **Resists in game:** 3 edged, 3 blunt, -8 fire, 8 ice
 - **Weight:** light
 - **Examine:** This cloak is standard issue of the ice cube army. Chances are, it will defend quite effectively against frosty attacks. The cloak is in pristine condition. This armor has the following resistances: 3 edged, 3 blunt, -8 fire, 8 ice It looks light.
 

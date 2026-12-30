@@ -1437,6 +1437,7 @@ Some toggles let other 3kdb players ask you for things with a soul, like `jc <na
 | `sound_bot` | off | Plays a sound (common/sounds/bot.wav) when a bot finishes and doesn't loop |
 | `sound_chat` | off | Plays a sound (common/sounds/chat.wav) for each channel line, like party, clan and guild |
 | `sound_tell` | off | Plays a sound (common/sounds/tell.wav) for tells in place of the terminal bell. Off: tells ring the bell as before |
+| `specials` | on | Counts the special attacks of mobs for defstats, dstats and 3kreport. Off: each game line is handled faster, those reports only count melee and what you dodged or blocked, and damage you take is one row. Gags still hide specials |
 | `sessionlog` | off | Saves everything you see to a log file, one per day |
 | `sz_dev` | on | Section Z: after Brain the bots visit the Developer and finish in the arcade. Off: they pause game out to the arcade and finish there |
 | `teleport` | on | Pulls the rope when someone offers you a teleport |
@@ -1466,11 +1467,12 @@ A hidden line still does its work: actions, bots and trackers read it as before,
 
 #### Mob specials
 
-3kdb knows the special attacks of mobs in 162 areas. You see their lines as they happen, unless `combat_area` or `combat_generic` hides them:
+3kdb knows the special attacks of mobs in 214 areas. You see their lines as they happen, unless `combat_area` or `combat_generic` hides them:
 
 - `gag- combat_area` and `gag- combat_generic` show them.
 - `gag+ combat_area` hides them.
 - `defstats` shows how many you took, by damage type where the text gives it away. Hidden ones are counted too.
+- `toggle specials` turns the counting off. 3kdb then checks less text on every line, which makes big fights faster. `defstats` and `dstats` still work: melee, dodges, blocks and damage are counted as before, but specials are left out and all damage you take is one row. The gag groups still hide the lines.
 
 The gags are in `common/gags/`. There's a small file for each area (`common/gags/area/`) and guild (`common/gags/guild/`), and the specials are in `modules/defense_tracker/specials/`, also one file for each area. A new file needs a `#read` line in the `index.tin` next to it. `gags_area.tin` and `gags_combat_guild.tin` are copies for clients like dankclient, which look for those names. After changing an area or guild file, run `python3 scripts/gag_lists.py` to update them.
 

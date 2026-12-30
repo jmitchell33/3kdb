@@ -21,6 +21,7 @@ Items from [The Plane of Fire](../areas/planeoffire.md) in Fantasy. In the game:
 - **Spawns:** three resets
 - **Stats:** heals sp when you are hit
 - **About:** Fair vs fire, poor vs everything else. Worn because being struck in combat makes it heal your spell points. The elemental is a tough fight.
+- **Resists in game:** 3 fire, -2 ice
 - **Weight:** light
 - **Examine:** Made from blackened basalt, this amulet has 15 diamonds and rubies set in an alternating pattern around it. You can feel the heat of a thousand fires coursing through it, yet you feel no discomfort. This item will bind to you when equipped. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 3 fire, -2 ice It looks light.
 

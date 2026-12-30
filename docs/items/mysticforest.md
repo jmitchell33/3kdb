@@ -55,6 +55,7 @@ Items from [Mystic Forest](../areas/mysticforest.md) in Chaos. In the game: `ida
 
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** armour
+- **Resists in game:** 14 edged, 14 blunt, 6 fire, 7 ice, 2 acid, -1 electric, 4 energy
 - **Legendary:** yes
 - **Weight:** not too heavy
 - **Examine:** A light-weight armour composed of a silvery metal. This strange armour is made of one of the strongest metals ever known, Titanium. The strength of this armour is said to be legendary. As you examine it, you find that its weight is rather substantial. You briefly wonder if movement will be hampered if you don this suit of fine armour. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 14 edged, 14 blunt, 6 fire, 7 ice, 2 acid, -1 electric, 4 energy It doesn't look too heavy.

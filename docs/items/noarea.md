@@ -1344,6 +1344,7 @@ Nobody has written down yet where these come from.
 
 ### Cloak of Obliquity
 
+- **Resists in game:** -2 edged, -2 blunt
 - **Weight:** light
 - **Examine:** This soft, velvety cloak is composed of a light, durable material. Though currently a dull shade of brown, this cloak will revert to a painful blend of obscene colors when worn. It is not an adviseable device in a good fight. It'd be rather difficult for your enemies to not notice you. The cloak is in perfect condition. This armor has the following resistances: -2 edged, -2 blunt It looks light.
 
@@ -1436,12 +1437,14 @@ Nobody has written down yet where these come from.
 
 ### Crystal casing (light bluish)
 
+- **Resists in game:** 10 edged, -8 blunt, 8 fire, 8 ice, 8 acid, 8 electric, 8 mind, 8 energy, 8 poison, 17 radiation
 - **Level:** 10
 - **Weight:** not too heavy
 - **Examine:** A crystalline breastplate. It sparkles in the light with a faint cyan sheen. Seemingly fragile to crushing blows, but superior in other forms of protection, the shards form a powerful casing which you could wear comfortably. The breastplate is in perfect condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 10 edged, -8 blunt, 8 fire, 8 ice, 8 acid, 8 electric, 8 mind, 8 energy, 8 poison, 17 radiation It doesn't look too heavy.
 
 ### Crystalline Cloak of Topaz
 
+- **Resists in game:** 2 edged, 3 blunt, 4 fire, -2 electric, 5 mind, 5 energy, 6 radiation
 - **Weight:** light
 - **Examine:** The fabric of this cloak is deeply embedded with overlapping, sherry-hued crystals. Altering your point of view creates a radiant dazzle of light. The crystals ornamenting this cloak are topazes. These enchanted stones derive from the chrysolite family. A term which literally translates to 'sun stone'. True to its designation, the Topaz Cloak will provide the wearer with significant illumination. Additionally, Topaz crystals are rumored to enhance a person's wisdom. The cloak is in perfect condition. This armor has the following resistances: 2 edged, 3 blunt, 4 fire, -2 electric, 5 mind, 5 energy, 6 radiation It looks light.
 
@@ -1555,6 +1558,7 @@ Nobody has written down yet where these come from.
 
 ### A dirty red amulet
 
+- **Resists in game:** 1 edged, 1 blunt, -2 mind
 - **Legendary:** yes
 - **Weight:** light
 - **Examine:** This red marble amulet is rather heavy. You can feel it pulsating at regular intervals in your hand, seeming to draw energy from you yet doing no apparent damage, similar to the way one feels the pull of two magnets held in their hands. The amulet doesn't appear to be of much use, but looks can be deceiving. This item is legendary and you cannot possess more than one. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 edged, 1 blunt, -2 mind It looks light.
@@ -1863,6 +1867,7 @@ Nobody has written down yet where these come from.
 
 ### Goblin Bone Armour
 
+- **Resists in game:** 6 edged, 8 blunt, 6 acid, 7 electric, -5 mind, 6 energy, 6 poison
 - **Weight:** not too heavy
 - **Examine:** Finely molded, whitened slivers are joined together to form this armour. It is quite durable\\; but leaves a cool, ethereal tingle in your torso. A merging of the bones of a goblin, this variation of the Bone Armour provides a mild level of protection. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 6 edged, 8 blunt, 6 acid, 7 electric, -5 mind, 6 energy, 6 poison It doesn't look too heavy.
 
@@ -2319,6 +2324,7 @@ Nobody has written down yet where these come from.
 
 ### Kobold Bone Armour
 
+- **Resists in game:** 5 edged, 5 blunt, 5 acid, 6 electric, -4 mind, 5 energy, 5 poison
 - **Weight:** not too heavy
 - **Examine:** Finely molded, whitened slivers are joined together to form this armour. It is quite durable\\; but leaves a cool, ethereal tingle in your torso. A merging of the bones of a kobold, this variation of the Bone Armour provides a minimal level of protection. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 5 edged, 5 blunt, 5 acid, 6 electric, -4 mind, 5 energy, 5 poison It doesn't look too heavy.
 
@@ -3359,6 +3365,7 @@ Nobody has written down yet where these come from.
 
 ### Scalemail +1
 
+- **Resists in game:** 13 edged, 15 blunt, 4 fire, 3 ice, -2 electric, 2 energy
 - **Weight:** not too heavy
 - **Examine:** This is a complicated suit of overlapping metal plates which provides excellent protection, but is extremely heavy. This suit in particular looks very well made and lighter than normal. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 13 edged, 15 blunt, 4 fire, 3 ice, -2 electric, 2 energy It doesn't look too heavy.
 
@@ -4106,6 +4113,7 @@ Nobody has written down yet where these come from.
 
 ### Vidarian FireAura (ensorcelled)
 
+- **Resists in game:** 15 fire, -5 ice, 5 energy, 5 poison
 - **Weight:** light
 - **Examine:** The magical mist swirls about in a chaotic and untamed fashion. It glows brightly and you feel it radiate off a certain warm sensation. The Vidarians always had such skill when it came to fire. This small aura proves they might hone a greater skill in magic. The fireaura is in perfect condition. It has a magical glow about it. This armor has the following resistances: 15 fire, -5 ice, 5 energy, 5 poison It looks light.
 

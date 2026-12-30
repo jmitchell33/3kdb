@@ -77,6 +77,7 @@ Items from [Outlaw's Train](../areas/outlawstrain.md) in Science. In the game: `
 - **Spawns:** every reset
 - **Stats:** +4 cha
 - **About:** Breakable, not much protection. Found in a small area in the swamps of Science. The captain is safe to wimpy from and is guarded by two lesser cohorts. Same description as the Mask of Guise.
+- **Resists in game:** -3 edged, -3 blunt
 - **Weight:** light
 - **Examine:** A mask that enhances its wearer's looks. The mask is in pristine condition. This armor has the following resistances: -3 edged, -3 blunt It looks light.
 

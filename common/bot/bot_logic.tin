@@ -10,8 +10,12 @@
 
 #NOP -- The Section Z bots (but sectionz-arcade) resume through .sz_resume (common/areas/sectionz.tin), which;
 #NOP -- unpauses and checks the room and step the same way starting the bot does;
+#NOP -- lastBot can still be the bot before this one, since the abyss and the sewers are not saved in it;
 #alias {.resume} {
-    #if {"$lastBot[alias]" == "{sectionz|sectionz-fast|sectionz-20|sectionz-40}"} {
+    #if {"$bot[active]" == "1" && "$bot[alias]" != "$lastBot[alias]"} {
+        .resume_here;
+    };
+    #elseif {"$lastBot[alias]" == "{sectionz|sectionz-fast|sectionz-20|sectionz-40}"} {
         .sz_resume;
     };
     #elseif {"$lastBot[area]" == "Section Z"} {
@@ -31,6 +35,22 @@
 
 
 
+#NOP -- .resume for a bot that lastBot doesn't know. It goes on from the room it was paused in.;
+#NOP -- The sewers bot is walked back there (common/areas/chaos_sewers.tin). Any other one waits until you are back.;
+#alias {.resume_here} {
+    #map get roomvnum resume_v;
+    #if {"$bot[pause_here]" == "{|0|$resume_v}"} {
+        #echo {Going on with the $bot[alias] bot.};
+        ..;
+    };
+    #elseif {"$bot[alias]" == "sewers"} {
+        .sewers_in {$bot[pause_here]} {..};
+    };
+    #else {
+        #echo {<faa>The $bot[alias] bot was paused in room $bot[pause_here], and you are in room $resume_v. Walk back there and type .. to go on.<088>};
+    };
+};
+
 #NOP -- @bot_notrip{}: 1 where a walk out of the bot (a donate, sell or bank trip) can't start. That is while a map ride is;
 #NOP -- under way (common/map/rides.tin), or in a room the bot file lists in bot_notrip_rooms, like a shuttle in flight.;
 #NOP -- A bot_notrip_rooms of all holds trips for the whole run. The bot file's #class bot drops the list with the bot.;
@@ -42,6 +62,14 @@
     #NOP -- The Rejected Game maze can't be left and walked back into.;
     #if {&{rej_area_name}} {
         #if {@rej_inside{}} {
+            #return 1;
+        };
+        #var result 0;
+    };
+    #NOP -- The Shadow Prison throws you around, so nothing could walk back to the same place in there (common/areas/seal.tin).;
+    #map get roomarea bot_notrip_area;
+    #if {"$bot_notrip_area" == "Mystic Seal - Shadow Prison"} {
+        #if {@shadow_inside{}} {
             #return 1;
         };
         #var result 0;

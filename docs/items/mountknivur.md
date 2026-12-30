@@ -95,6 +95,7 @@ Items from [Mount Knivur](../areas/mountknivur.md) in Fantasy. In the game: `ida
 - **Spawns:** unique, random reset
 - **Stats:** +3 to +6 int. +3 int
 - **About:** Kaleen is no easy kill, three 15k councilmen join in when he is attacked.
+- **Resists in game:** -1 edged, -1 blunt
 - **Legendary:** yes
 - **Weight:** light
 - **Examine:** The medallion is made from the purest gold found throughout the realm. The surface of the decorated necklace is as smooth as ice, and oddly cold as ice as well. Within the center of the artifact lies a full moon with a shiny sledgehammer inlaid into it. There is no other heirloom within Knivur as crafted and designed with such perfection. This item is legendary and you cannot possess more than one. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt It looks light.

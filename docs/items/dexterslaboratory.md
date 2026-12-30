@@ -60,6 +60,7 @@ Items from [Dexter's Laboratory](../areas/dexterslaboratory.md) in Chaos. In the
 
 ### a pair of rubber cleaning gloves
 
+- **Resists in game:** -2 edged, 1 blunt, 10 acid, 10 electric, 1 poison
 - **Weight:** light
 - **Examine:** These thick rubber cleaning gloves have stood up to grime and grease for years. You rarely saw Dexter's mother without them on. They could probably hold up quite well against some corrosive filth. The gloves are in perfect condition. This armor has the following resistances: -2 edged, 1 blunt, 10 acid, 10 electric, 1 poison It looks light.
 

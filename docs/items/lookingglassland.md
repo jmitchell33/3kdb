@@ -28,6 +28,7 @@ Items from [Looking-Glass Land](../areas/lookingglassland.md) in Chaos. In the g
 
 ### Willow Cloak
 
+- **Resists in game:** 5 edged, 8 blunt, -2 fire, 5 ice
 - **Weight:** light
 - **Examine:** A long cloak that is a blanket of willow leaves, ribbed with branches. The wood is dried and tough, gnarled into a hard shell. The cloak is in perfect condition. This armor has the following resistances: 5 edged, 8 blunt, -2 fire, 5 ice It looks light.
 

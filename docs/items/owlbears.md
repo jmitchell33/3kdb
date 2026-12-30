@@ -45,6 +45,7 @@ Items from [Owlbears](../areas/owlbears.md) in Fantasy. In the game: `idata owlb
 ### Shield of Cold
 
 - **About:** Moderate protection. Reward from the ice caves below the owlbear cave.
+- **Resists in game:** 7 edged, 7 blunt, -7 fire, 15 ice
 - **Weight:** heavy
 - **Examine:** Made from the lining of Serthemon's pool of darkness, this shield glows with an azure light. Tinged with a black hue, the light seems to repel some of the cold. The shield is in pristine condition. It has a magical glow about it. This armor has the following resistances: 7 edged, 7 blunt, -7 fire, 15 ice It looks heavy.
 

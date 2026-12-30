@@ -138,6 +138,7 @@ Items from [Catacombs](../areas/catacombs.md) in Fantasy. In the game: `idata ca
 - **Resists:** edged 6, blunt 6, fire -1, ice 4, acid -1, electric 5, energy 5, poison 3, radiation 2
 - **Spawns:** every reset
 - **About:** Breakable. Good vs edged and blunt, not very good vs other damage types. Mid-level armour. Since the catacombs changed, only the Duke of Vampires is believed to carry it.
+- **Resists in game:** 36 edged, 36 blunt, -9 fire, 24 ice, -9 acid, 32 electric, 32 energy, 23 poison, 12 radiation
 - **Level:** 17
 - **Examine:** A finely crafted suit of platemail made from solid gold. It appears to have been crafted by a dwarven master, of such high quality is the workmanship. You wonder about its effectiveness in battle though, such a large suit of solid gold weighs quite a lot and may slow you down as much as it protects you. The armour is in perfect condition. It appears to be medium armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 36 edged, 36 blunt, -9 fire, 24 ice, -9 acid, 32 electric, 32 energy, 23 poison, 12 radiation It would take considerable effort to lift this.
 
@@ -195,6 +196,7 @@ Items from [Catacombs](../areas/catacombs.md) in Fantasy. In the game: `idata ca
 ### A suit of battered chainmail
 
 - **Resists:** edged 4, blunt 4, fire 2, ice 2, acid 2, electric -1, poison 2
+- **Resists in game:** 4 edged, 4 blunt, 2 fire, 2 ice, 2 acid, -1 electric, 2 poison
 - **Weight:** light
 - **Examine:** A suit of chainmail that's seen better days. Tarnished and battered, links missing or bent in places, this armour certainly has seen battle, and survived many. It's fairly light, and if you took care of it, it might last you a few more fights. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 4 edged, 4 blunt, 2 fire, 2 ice, 2 acid, -1 electric, 2 poison It looks light.
 

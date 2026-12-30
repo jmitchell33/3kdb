@@ -61,6 +61,7 @@ Items from [Masque](../areas/masque.md) in Fantasy. In the game: `idata masque`
 ### Ruinic Cloak of the Triad (ensorcelled)
 
 - **Resists:** edged 1, blunt 1, fire 3, ice 3, acid -3, electric 9, mind -2, energy 9
+- **Resists in game:** 1 edged, 1 blunt, 3 fire, 3 ice, -3 acid, 9 electric, -2 mind, 9 energy
 - **Weight:** light
 - **Examine:** The ruinic cloak is adorned with blood colored runes that have been embedded within the fabric. The material is coarse and not entirely light weight, however, it will still provide rather decent protection against the elements of nature. The symbols upon the apparel vary in design and you surmize that their presence marks this piece of clothing as one with magical properties. The cloak is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 edged, 1 blunt, 3 fire, 3 ice, -3 acid, 9 electric, -2 mind, 9 energy It looks light.
 

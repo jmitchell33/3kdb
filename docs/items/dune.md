@@ -74,6 +74,7 @@ Items from [Dune](../areas/dune.md) in Science. In the game: `idata dune`
 
 ### Heavy Black Robe
 
+- **Resists in game:** 8 edged, 15 blunt, -4 fire, 4 ice, 1 acid
 - **Weight:** not too heavy
 - **Examine:** This is one of the heavy black robes worn by the servants of the Spacing Guild. It is made from a thick leathery material and may be good protection in battle. The cloak is in perfect condition. This armor has the following resistances: 8 edged, 15 blunt, -4 fire, 4 ice, 1 acid It doesn't look too heavy.
 

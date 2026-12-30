@@ -101,6 +101,7 @@ Items from [GenCorps](../areas/gencorps.md) in Science. In the game: `idata genc
 - **Spawns:** unique
 - **Stats:** minor dex loss
 - **About:** Unbreakable, somewhat bulky. Very protective vs physical damage, negative vs fire. The Battlemaster can be safely wimpied from, not too hard to get.
+- **Resists in game:** 55 edged, 55 blunt, -10 fire, 55 electric, 55 radiation
 - **Level:** 25
 - **Legendary:** yes
 - **Weight:** very heavy

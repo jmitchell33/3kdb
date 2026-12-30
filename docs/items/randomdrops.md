@@ -226,7 +226,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 | Nickel Flask of Urine (yellow liquid) |  |  |  |
 | No-dachi of Cold (enchanted) | Two-handed sword | WC 10 |  |
 | Oak Ring of Adornment |  |  |  |
-| An Obsidian body shield +1 |  |  |  |
+| An Obsidian body shield +1 | Armour |  |  |
 | Obsidian Ring of Adornment |  |  |  |
 | Ogre club | Weapon | WC 21 |  |
 | Onyx Ring of Levitation |  |  |  |
@@ -317,7 +317,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 | Stone Ring of Slow Digestion |  |  |  |
 | Stone Stone boots of Levitation | Boots |  |  |
 | Storm Sword | Sword | WC 18 |  |
-| A suit of ringmail armor (+2) |  |  |  |
+| A suit of ringmail armor (+2) | Armour |  |  |
 | Supple Leather Gloves | Gloves | AC 14 |  |
 | The Swamp Wand (19) |  |  |  |
 | The Sword of Insults | Sword | WC 12 |  |
@@ -382,6 +382,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** shield
 - **Drops as:** Shield (other items can share this look)
+- **Resists in game:** 13 edged, 15 blunt, -5 fire, 5 acid, 5 mind, 5 radiation
 - **Weight:** not too heavy
 - **Examine:** A very strong shield made with adamant. Adamant is one of the strongest metals known to civilization. This shield will provide excellent protection in combat. The shield is in pristine condition. This armor has the following resistances: 13 edged, 15 blunt, -5 fire, 5 acid, 5 mind, 5 radiation It doesn't look too heavy.
 
@@ -675,6 +676,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** ring
 - **Drops as:** Bronze ring (other items can share this look)
+- **Resists in game:** 1 fire, -1 mind
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 fire, -1 mind It looks light.
 
@@ -696,6 +698,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** ring
 - **Drops as:** Ceramic ring (other items can share this look)
+- **Resists in game:** 1 fire, -1 mind
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 fire, -1 mind It looks light.
 
@@ -795,6 +798,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** ring
 - **Drops as:** Coral ring (other items can share this look)
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, -1 mind, -1 energy, -1 poison, -1 radiation
 - **Weight:** light
 - **Examine:** This ring will allow you to summon up to two magical swords to assist you in combat. To summon up a blade, type \<rsummon blade\>, this will consume one charge. The ring contains 6 charge(s) and can only be recharged by time. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, -1 mind, -1 energy, -1 poison, -1 radiation It looks light.
 
@@ -816,6 +820,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** cloak
 - **Drops as:** Crystalline Cloak (other items can share this look)
+- **Resists in game:** 5 edged, 6 blunt, 5 fire, 5 ice, 7 mind, -6 energy, 9 poison, -5 radiation
 - **Weight:** light
 - **Examine:** The fabric of this cloak is deeply embedded with overlapping, purple-hued crystals. Altering your point of view creates a radiant dazzle of light. The crystals ornamenting this cloak are amethysts. These enchanted stones provide additional protection from the ravages of poisoning. In addition, the cloak's inseption is rumored to be the work of the God of Wine. The cloak is in perfect condition. This armor has the following resistances: 5 edged, 6 blunt, 5 fire, 5 ice, 7 mind, -6 energy, 9 poison, -5 radiation It looks light.
 
@@ -824,6 +829,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Resists:** edged -2, ice 2, electric -3, energy -4, radiation -4
 - **Before identify:** cloak
 - **Drops as:** Crystalline Cloak (other items can share this look)
+- **Resists in game:** -2 edged, 2 ice, -3 electric, -4 energy, -4 radiation
 - **Weight:** light
 - **Examine:** Occasionally, when a crystal cloak is created, inherent flaws in the crystals cause the beneficial enchantments to go awry. Unfortunately without careful investigation, it is difficult to determine if particular crystals possess malignant fractures. The results are cloaks that are anathema to survival. May the Gods have mercy on your soul if you don an item such as this. The cloak is in perfect condition. It has a magical glow about it. This armor has the following resistances: -2 edged, 2 ice, -3 electric, -4 energy, -4 radiation It looks light.
 
@@ -1206,6 +1212,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **About:** Cursed and deadly. Any fire attack on you sets your head on fire and kills you quickly.
 - **Before identify:** helmet
 - **Drops as:** Leather Helmet (other items can share this look)
+- **Resists in game:** 4 edged, 4 blunt, -25 fire, 4 ice, 4 acid, 4 electric, 4 mind, 4 energy, 4 poison, 4 radiation
 - **Weight:** light
 - **Examine:** A sturdy looking helmet which appears to be continually bleeding a peculiar clear liquid. A well fitting leather helmet soaked in gasoline. How strange. The helmet is in perfect condition. This armor has the following resistances: 4 edged, 4 blunt, -25 fire, 4 ice, 4 acid, 4 electric, 4 mind, 4 energy, 4 poison, 4 radiation It looks light.
 
@@ -1284,6 +1291,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Goblin Bone Shield
 
 - **Before identify:** shield
+- **Resists in game:** 2 edged, 4 blunt, 2 acid, 4 electric, -2 mind, 2 energy, 2 poison
 - **Weight:** not too heavy
 - **Examine:** Finely moldly, whitened slivers are jointed together to form this shield. It is quite durable\\; but leaves a cool, ethereal tingle in your arm. A merging of the bones of a goblin, this variation of the Bone Shield provides a mild level of protection. The shield is in perfect condition. This armor has the following resistances: 2 edged, 4 blunt, 2 acid, 4 electric, -2 mind, 2 energy, 2 poison It doesn't look too heavy.
 
@@ -1294,6 +1302,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **About:** Breakable. Good protection vs all physical damage and a little vs most other types.
 - **Before identify:** boots
 - **Drops as:** Hide boots, Boots (other items can share this look)
+- **Resists in game:** 4 edged, 4 blunt, 1 ice, 1 acid, 1 electric, 1 energy, -1 poison, 1 radiation
 - **Weight:** light
 - **Examine:** These ragged little boots seem to be made out of some type of animal hide. They are dull orange in color and have a texture that is a cross between rough leather and burlap. They smell pretty rank. The boots are in perfect condition. This armor has the following resistances: 4 edged, 4 blunt, 1 ice, 1 acid, 1 electric, 1 energy, -1 poison, 1 radiation It looks light.
 
@@ -1301,6 +1310,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** gloves
 - **Drops as:** Bronze Gloves, Brass Gloves, Obsidian Gloves, Ruby Gloves (other items can share this look)
+- **Resists in game:** 1 edged, 1 blunt, 1 fire, 1 acid, 1 electric, 1 energy, -1 poison
 - **Weight:** light
 - **Examine:** Ugly to look at and uncomfortable to wear. They serve their purpose through...protection. The gloves are in perfect condition. This armor has the following resistances: 1 edged, 1 blunt, 1 fire, 1 acid, 1 electric, 1 energy, -1 poison It looks light.
 
@@ -1308,6 +1318,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** helmet
 - **Drops as:** Bronze Helmet, Brass Helmet, Iron Helmet, Steel Helmet (other items can share this look)
+- **Resists in game:** 1 edged, 1 blunt, -1 radiation
 - **Weight:** light
 - **Examine:** A sturdy little helmet depicting the Goblin god, Maglubiyet on the front. It is a very ugly helmet. The helmet is in perfect condition. This armor has the following resistances: 1 edged, 1 blunt, -1 radiation It looks light.
 
@@ -1331,6 +1342,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** cloak
 - **Drops as:** Gold Cloth cloak (other items can share this look)
+- **Resists in game:** 1 edged, 3 blunt, 1 fire, 2 ice, -1 electric, -2 mind
 - **Weight:** very heavy
 - **Examine:** This cloak is extremely cumbersome. Even the slightest movement results in an impressive clinking sound -- as if it were filled entirely with coinage. Not too surprisingly, this cloak is indeed packed with gold. Unfortunately, you've no clue how to procure the elusive metal hidden within the folds. The cloak appears to resist any self- inflicted damage as well. This is obviously a cruel joke of some sort. The cloak is in perfect condition. This armor has the following resistances: 1 edged, 3 blunt, 1 fire, 2 ice, -1 electric, -2 mind It looks very heavy.
 
@@ -1551,6 +1563,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** ring
 - **Drops as:** Iron ring (other items can share this look)
+- **Resists in game:** 1 fire, -1 mind
 - **Weight:** light
 - **Examine:** Ring. You see nothing special. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 1 fire, -1 mind It looks light.
 
@@ -1995,6 +2008,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Spawns:** unique
 - **About:** Light and unbreakable. Sufficient vs edged and blunt, fair vs mind, good vs energy, negative vs radiation, poor vs all else. Identifies as a robe but is worn as main armour, not as a cloak or light body.
 - **Before identify:** armour
+- **Resists in game:** 20 edged, 20 blunt, 10 mind, 40 energy, -10 radiation
 - **Level:** 17
 - **Weight:** not too heavy
 - **Examine:** A pitch-black robe with gold and silver glyphs upon the sleeves and bottom edge. You detect an unusual strength about this robe, probably a very good protective garment. The armour is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 20 edged, 20 blunt, 10 mind, 40 energy, -10 radiation It doesn't look too heavy.
@@ -2054,6 +2068,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** shield
 - **Drops as:** Obsidian Body shield (other items can share this look)
+- **Resists in game:** 9 edged, 9 blunt, 16 fire, -5 ice, 6 acid, 6 electric, 5 radiation
 - **Level:** 10
 - **Weight:** heavy
 - **Examine:** This is a massive shield, designed to cover the wearer's entire body from an attack. In addition, in can be strapped to the back of the person for transporting or protecting oneself from rear attack. The shield is made from obsidian, a semi-precious and durable stone. The shield has been magically enchanted to provide better protection. In addition, the shield is able to absorb and deflect a significant amount of heat energy. However, the material is quite brittle to cold energy. The body shield is in pristine condition. You must be level 10 to wear this. This armor has the following resistances: 9 edged, 9 blunt, 16 fire, -5 ice, 6 acid, 6 electric, 5 radiation It looks heavy.
@@ -2612,6 +2627,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Spiked Shield
 
 - **Before identify:** shield
+- **Resists in game:** 7 edged, 7 blunt, -1 fire, 4 ice, 2 electric, 3 energy, 3 poison
 - **Weight:** not too heavy
 - **Examine:** A fine crafted shield made of treated wood, with steel bands. The steel bands have several spikes protruding out from them, and it looks as if you could 'bash' your opponent with them. The shield is in pristine condition. This armor has the following resistances: 7 edged, 7 blunt, -1 fire, 4 ice, 2 electric, 3 energy, 3 poison It doesn't look too heavy.
 
@@ -2721,6 +2737,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 - **Before identify:** armour
 - **Drops as:** A suit of armor (other items can share this look)
+- **Resists in game:** 11 edged, 13 blunt, 5 fire, 6 ice, -2 electric, 4 energy
 - **Weight:** not too heavy
 - **Examine:** This suit of armor is made up of large metal rings that have been sewn into leather armor providing good protection from slashing and bashing attacks at the expense of weight and bulk. This particular suit of ringmail armor glows as if it has little extra added to it. The suit of ringmail is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 11 edged, 13 blunt, 5 fire, 6 ice, -2 electric, 4 energy It doesn't look too heavy.
 
@@ -2733,6 +2750,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Stats:** +2 dex
 - **About:** Unbreakable. Sufficient vs some schools, poor to negative in several others. Koh can be wimpied from, hits five times a round, moderately dangerous.
 - **Before identify:** gloves
+- **Resists in game:** 5 edged, 5 blunt, 5 ice, -5 acid, 7 electric, -2 energy, -2 poison
 - **Weight:** not too heavy
 - **Examine:** These leather gloves are soft and warm to the touch. The edges are embroidered with swirls and flourishes, and opposite each palm is a stylized picture of a hummingbird. The gloves are in perfect condition. It has a magical glow about it. This armor has the following resistances: 5 edged, 5 blunt, 5 ice, -5 acid, 7 electric, -2 energy, -2 poison It doesn't look too heavy.
 
@@ -2763,7 +2781,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 - **Before identify:** misc
 - **Drops as:** Miniature tools (other items can share this look)
 - **Weight:** light
-- **Examine:** These little tools representing the calling card of any self- respecting thief. With a little skill and quite a bit of luck, it's possible that you may be able to utilize them for surmounting the inevitable lock preventing your continued enjoyment as an adventurer. Be wary, however, as these trinkets are not indestructible. Forceful mishandling will result in their destruction. To use the picks just type 'pick \<object\>' It looks light.
+- **Examine:** These little tools representing the calling card of any self-respecting thief. With a little skill and quite a bit of luck, it's possible that you may be able to utilize them for surmounting the inevitable lock preventing your continued enjoyment as an adventurer. Be wary, however, as these trinkets are not indestructible. Forceful mishandling will result in their destruction. To use the picks just type 'pick \<object\>' It looks light.
 
 ### Tiger Skin Boots
 
@@ -2797,6 +2815,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Titanium Armour
 
 - **Before identify:** armour
+- **Resists in game:** 14 edged, 14 blunt, 6 fire, 7 ice, 2 acid, -1 electric, 4 energy
 - **Legendary:** yes
 - **Weight:** not too heavy
 - **Examine:** A light-weight armour composed of a silvery metal. This strange armour is made of one of the strongest metals ever known, Titanium. The strength of this armour is said to be legendary. As you examine it, you find that its weight is rather substantial. You briefly wonder if movement will be hampered if you don this suit of fine armour. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 14 edged, 14 blunt, 6 fire, 7 ice, 2 acid, -1 electric, 4 energy It doesn't look too heavy.

@@ -290,6 +290,7 @@ Items from [The Drow Kingdom of fe dar Shad](../areas/drowkingdomoffedarshad.md)
 
 - **Resists:** edged 13, blunt 17, fire 50, ice -20, acid 3, electric 2, poison 34
 - **Note:** lvl 25
+- **Resists in game:** 13 edged, 17 blunt, 50 fire, -20 ice, 3 acid, 2 electric, 34 poison
 - **Level:** 25
 - **Weight:** heavy
 - **Examine:** A very strong looking Banded Mail armor, it feels evil. The armour is in pristine condition. It appears to be light armour for a player of your level. You must be level 25 to wear this. This armor has the following resistances: 13 edged, 17 blunt, 50 fire, -20 ice, 3 acid, 2 electric, 34 poison It looks heavy.
@@ -306,6 +307,7 @@ Items from [The Drow Kingdom of fe dar Shad](../areas/drowkingdomoffedarshad.md)
 ### Demon Hide Armor
 
 - **Resists:** edged 42, blunt 37, fire 29, ice -10, radiation 23
+- **Resists in game:** 42 edged, 37 blunt, 29 fire, -10 ice, 23 radiation
 - **Level:** 17
 - **Weight:** heavy
 - **Examine:** This was once the skin of a grotesque and powerful creature. It is a deep, dark black, with the interior being a shiny, somewhat slimy surface that sticks to your clothing and your skin. The exterior is diamond-hard and impervious to cuts and scrapes. It seems a suitable protective device, tho it almost radiates evil. The armour is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 42 edged, 37 blunt, 29 fire, -10 ice, 23 radiation It looks heavy.

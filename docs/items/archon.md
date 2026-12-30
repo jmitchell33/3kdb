@@ -23,6 +23,7 @@ Items from [Archon](../areas/archon.md) in Chaos. In the game: `idata archon`
 
 ### a heavy bronze buckler
 
+- **Resists in game:** 15 edged, 13 blunt, -5 acid, -5 electric, 1 poison
 - **Weight:** light
 - **Examine:** This bronze shield looks worse for wear with dents and scratches on its surface. It also could use a good polishing. The buckler is in pristine condition. This armor has the following resistances: 15 edged, 13 blunt, -5 acid, -5 electric, 1 poison It looks light.
 

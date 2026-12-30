@@ -61,6 +61,7 @@ Items from [NASTAR](../areas/nastar.md) in Science. In the game: `idata nastar`
 
 ### Super Conducting Dog Collar
 
+- **Resists in game:** -10 edged, -10 blunt, -10 fire, -10 ice, -10 acid, -10 electric, -10 mind, -10 energy, -10 poison, -10 radiation
 - **Weight:** very heavy
 - **Examine:** Inlaid with circuits and wires so tiny that even the most powerful microscope could not decipher the code of its functionality, this incredibly complex-looking dog collar is the choice accessory for a distinguished pup. It is large enough to be worn by a human, although the consequences of such action would be unknown. The other is in perfect condition. This armor has the following resistances: -10 edged, -10 blunt, -10 fire, -10 ice, -10 acid, -10 electric, -10 mind, -10 energy, -10 poison, -10 radiation It looks very heavy.
 

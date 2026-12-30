@@ -31,6 +31,7 @@ Items from [Ethereal Tower](../areas/etherealtower.md) in Fantasy. In the game: 
 ### Ethereal Ring
 
 - **Resists:** mind 15, energy 15, poison -1, radiation -1
+- **Resists in game:** 5 mind, 5 energy, -1 poison, -1 radiation
 - **Weight:** light
 - **Examine:** A shimmering ring, translucent in the light. You wonder at its origin, for it seems that it exists between the material plane and some other realm. The ring is in pristine condition. It has a magical glow about it. This armor has the following resistances: 5 mind, 5 energy, -1 poison, -1 radiation It looks light.
 

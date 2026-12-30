@@ -41,7 +41,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 | A new scroll |  |  | Unis |
 | A nicked, ebony mace (enchanted) |  |  | Farra |
 | Obsidian Body shield |  |  | Gev |
-| An Obsidian body shield +1 |  |  | Gev Cass, the Centaur Guard |
+| An Obsidian body shield +1 | Armour |  | Gev Cass, the Centaur Guard |
 | Potion of Righteousness | Potion |  | Ashly Fae |
 | Quartz ring |  |  | Ashly |
 | red gemstone |  |  | Zandra |
@@ -72,6 +72,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 ### Cyan Sash (Furry)
 
 - **Resists:** fire -2, ice 8
+- **Resists in game:** -2 fire, 8 ice
 - **Weight:** light
 - **Examine:** This colorful sash is about the size of two human arm-lengths. Made out of what appears to be mink fur and dyed to a light blue colour, this sash can be comfortably worn around one's neck. It should help to keep you nice and toasty. The amulet is in pristine condition. This armor has the following resistances: -2 fire, 8 ice It looks light.
 
@@ -149,6 +150,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 ### Iron breastplate
 
 - **Resists:** edged 12, blunt 11, acid 9, electric -10, radiation 15
+- **Resists in game:** 14 edged, 13 blunt, 9 acid, -10 electric, 15 radiation
 - **Weight:** not too heavy
 - **Examine:** This sturdy iron breastplate was forged to allow a great many different types of species to comfortably wear it. While it's indented and chiseled to fit a male physique, it could still 'somewhat comfortably' fit a female. A rough leather is melded into its inseam, offering greater protection versus both normal attacks and the cold. The breastplate is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 14 edged, 13 blunt, 9 acid, -10 electric, 15 radiation It doesn't look too heavy.
 
@@ -178,6 +180,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 - **Resists:** edged 25, blunt 30, fire 10, electric -10, energy 10, radiation 25
 - **Spawns:** every reset
 - **About:** Unbreakable, good protection. Two 46k guards protect the king to the death, so it is hard to do alone.
+- **Resists in game:** 25 edged, 30 blunt, 10 fire, -10 electric, 10 energy, 25 radiation
 - **Level:** 17
 - **Weight:** very heavy
 - **Examine:** This suit of shining chainmail is made from a dull green-grey metal. Hundreds of tiny ring-like chains compose this suit of incredibly strong armour. Made for humanoids who possess a small stature, it doesn't look like it would comfortably fit those who have a large frame or who are extremely muscular. The armour is in pristine condition. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 25 edged, 30 blunt, 10 fire, -10 electric, 10 energy, 25 radiation It looks very heavy.
@@ -192,6 +195,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** shield
 - **Drops as:** Obsidian Body shield (other items can share this look)
+- **Resists in game:** 9 edged, 9 blunt, 16 fire, -5 ice, 6 acid, 6 electric, 5 radiation
 - **Level:** 10
 - **Weight:** heavy
 - **Examine:** This is a massive shield, designed to cover the wearer's entire body from an attack. In addition, in can be strapped to the back of the person for transporting or protecting oneself from rear attack. The shield is made from obsidian, a semi-precious and durable stone. The shield has been magically enchanted to provide better protection. In addition, the shield is able to absorb and deflect a significant amount of heat energy. However, the material is quite brittle to cold energy. The body shield is in pristine condition. You must be level 10 to wear this. This armor has the following resistances: 9 edged, 9 blunt, 16 fire, -5 ice, 6 acid, 6 electric, 5 radiation It looks heavy.
@@ -228,6 +232,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 - **Spawns:** every reset
 - **Stats:** light +1 once polished
 - **About:** Can be polished to make it glowing. Polished, it has much better AC, mainly edged and blunt, is unbreakable and is a +1 light source. The Aboleth is not too hard, but her room hurts you by drowning and freezing. Breakable. Very good vs edged and a variety of other defenses, good for most physical attacks. Found all around the area.
+- **Resists in game:** 12 edged, 14 blunt, 10 ice, -5 electric, 14 radiation
 - **Weight:** not too heavy
 - **Examine:** Made from solid stainless steel, this heavy breastplate is very dense, and because of this it offers superb protection. While its weight might slow down the weaker warrior, for those with an above average strength it shouldn't prove to be any burden. A silver crest of a thunderbolt has been chiseled into the center of this life-saving armour. The breastplate is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 12 edged, 14 blunt, 10 ice, -5 electric, 14 radiation It doesn't look too heavy.
 
@@ -241,6 +246,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 ### White Robes (Glimmering)
 
 - **Resists:** edged 3, blunt 4, fire -2, ice 13, energy 10
+- **Resists in game:** 3 edged, 4 blunt, -2 fire, 13 ice, 10 energy
 - **Weight:** light
 - **Examine:** The cloth of this glimmering robe is the purest white you've ever seen, whiter then even the coldest snowflake. A glimmering shroud surrounds this robe with a halo of magical energy, providing a dim luminance to light your way. Magical symbols representing energy and light are sewn into the collar and sleeves of this white mage robe. The cloak is in perfect condition. This armor has the following resistances: 3 edged, 4 blunt, -2 fire, 13 ice, 10 energy It looks light.
 

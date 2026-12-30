@@ -22,6 +22,7 @@ Items from [Isle of Equinity](../areas/isleofequinity.md) in Fantasy. In the gam
 ### Iron breastplate
 
 - **Resists:** edged 12, blunt 11, acid 9, electric -10, radiation 15
+- **Resists in game:** 14 edged, 13 blunt, 9 acid, -10 electric, 15 radiation
 - **Weight:** not too heavy
 - **Examine:** This sturdy iron breastplate was forged to allow a great many different types of species to comfortably wear it. While it's indented and chiseled to fit a male physique, it could still 'somewhat comfortably' fit a female. A rough leather is melded into its inseam, offering greater protection versus both normal attacks and the cold. The breastplate is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 14 edged, 13 blunt, 9 acid, -10 electric, 15 radiation It doesn't look too heavy.
 

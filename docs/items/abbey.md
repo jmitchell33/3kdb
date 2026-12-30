@@ -118,11 +118,13 @@ Items from [Abbey](../areas/abbey.md) in Fantasy. In the game: `idata abbey`
 
 - **Resists:** edged 5, blunt 5, fire -10, ice -10, acid -10, electric -10, mind -10, energy -10, poison -10, radiation -10
 - **Note:** When worn, item turns into the Polished Mithril Breastplate
+- **Resists in game:** 5 edged, 5 blunt, -10 fire, -10 ice, -10 acid, -10 electric, -10 mind, -10 energy, -10 poison, -10 radiation
 - **Weight:** not too heavy
 - **Examine:** This is a tarnished breastplate caked with damp dark earth, the kind of armour most commonly found in graves of fallen warriors. The plate is so tarnished it's almost impossible to detect that this breastplate was any colour other than its current dark grey dull colour. Occasionally you notice the odd glint of polished mithril, hinting at the glory and splendor that this suit of armour had. Perhaps with loving care you might be able to restore it. Curiously, as you look at the armour, you are overwhelmed by a sense of rejection. The breastplate is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. This armor has the following resistances: 5 edged, 5 blunt, -10 fire, -10 ice, -10 acid, -10 electric, -10 mind, -10 energy, -10 poison, -10 radiation It doesn't look too heavy.
 
 ### Tarnished shield
 
+- **Resists in game:** -10 edged, -10 blunt, -10 fire, -10 ice, -10 acid, -10 electric, -10 mind, -10 energy, -10 poison, -10 radiation
 - **Weight:** light
 - **Examine:** This is a tarnished kite shield coated with rotted flesh. After years of resting in a grave, the shield has become tarnished and dented. At odd moments, you can see a glint of polished mithril, hinting at the past glory and splendor it once possessed. Curiously, as you look at the shield, you feel a definite sense of rejection. The shield is in perfect condition. It has a magical glow about it. This armor has the following resistances: -10 edged, -10 blunt, -10 fire, -10 ice, -10 acid, -10 electric, -10 mind, -10 energy, -10 poison, -10 radiation It looks light.
 

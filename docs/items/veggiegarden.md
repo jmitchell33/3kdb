@@ -5,7 +5,7 @@ Items from [Veggie Garden](../areas/veggiegarden.md) in Chaos. In the game: `ida
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
 | Corn Husk Armor | Armour |  | Carnivorous Corn |
-| Crazy Carrot Top |  |  | Crazy Carrot |
+| Crazy Carrot Top | Armour |  | Crazy Carrot |
 | Cruel Cabbage Shield | Shield | AC 5 | Cruel Cabbage |
 | Demented Farmer Pipe | Exotic | WC 5 | Frenzied Farmer |
 | Demented Farmer's Pipe | Misc |  | Farmer |
@@ -20,6 +20,7 @@ Items from [Veggie Garden](../areas/veggiegarden.md) in Chaos. In the game: `ida
 
 ### Crazy Carrot Top
 
+- **Resists in game:** -1 edged, 2 blunt, 1 radiation
 - **Weight:** light
 - **Examine:** Crazy Carrot Top Green leaves sit on top of the carrot. The carrot used this as protection. The carrot top is in perfect condition. This armor has the following resistances: -1 edged, 2 blunt, 1 radiation It looks light.
 

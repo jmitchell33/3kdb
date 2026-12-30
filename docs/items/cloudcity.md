@@ -37,6 +37,7 @@ Items from [Cloud City](../areas/cloudcity.md) in Chaos. In the game: `idata clo
 - **Spawns:** limited resets
 - **Stats:** +3 wis
 - **About:** Worn together with the Ring of Right Brain Control it gives an extra +3 int.
+- **Resists in game:** -3 edged, -3 blunt, -3 fire, -3 ice, -3 acid, -3 electric, -3 mind, -3 energy, -3 poison, -3 radiation
 - **Legendary:** yes
 - **Weight:** light
 - **Examine:** This ring seems like a normal looking ring. It has a simple band, and it would seem to fit your finger okay. Curiously though, it appears to make everything around you seem more clear. This item is legendary and you cannot possess more than one. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: -3 edged, -3 blunt, -3 fire, -3 ice, -3 acid, -3 electric, -3 mind, -3 energy, -3 poison, -3 radiation It looks light.
@@ -47,6 +48,7 @@ Items from [Cloud City](../areas/cloudcity.md) in Chaos. In the game: `idata clo
 - **Spawns:** limited resets
 - **Stats:** +3 cha
 - **About:** Worn together with the Ring of Left Brain Control it gives an extra +3 int.
+- **Resists in game:** -3 edged, -3 blunt, -3 fire, -3 ice, -3 acid, -3 electric, -3 mind, -3 energy, -3 poison, -3 radiation
 - **Legendary:** yes
 - **Weight:** light
 - **Examine:** This ring gives off many colors when exposed to light. The myriad of colors inspires many emotions inside you. Perhaps it would have an even greater effect if it was worn. This item is legendary and you cannot possess more than one. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: -3 edged, -3 blunt, -3 fire, -3 ice, -3 acid, -3 electric, -3 mind, -3 energy, -3 poison, -3 radiation It looks light.

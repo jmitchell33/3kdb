@@ -194,6 +194,7 @@ Items from [Myth Area](../areas/mytharea.md) in Chaos. In the game: `idata myth 
 
 ### Ruby Helmet
 
+- **Resists in game:** -2 edged, -2 blunt, -2 fire, -2 ice, -2 acid, -2 electric, -2 mind, -2 energy, -2 poison, -2 radiation
 - **Weight:** light
 - **Examine:** This is a small, golden helmet encrusted with precious rubies. The rubies are large and round, and shine a bright blood red. You feel the urge to wear it, then TOUCH a ruby or gem. The helmet is in pristine condition. It has a magical glow about it. This armor has the following resistances: -2 edged, -2 blunt, -2 fire, -2 ice, -2 acid, -2 electric, -2 mind, -2 energy, -2 poison, -2 radiation It looks light.
 

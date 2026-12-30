@@ -32,6 +32,7 @@ Items from [Bandit Hut](../areas/bandithut.md) in Fantasy. In the game: `idata b
 
 ### Chainmail
 
+- **Resists in game:** 11 edged, 11 blunt, 4 fire, 4 ice, 4 acid, -4 electric, 4 radiation
 - **Weight:** not too heavy
 - **Examine:** Chain metal loops linked end over end, this piece of armour protects your body well from the blades of your enemies. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 11 edged, 11 blunt, 4 fire, 4 ice, 4 acid, -4 electric, 4 radiation It doesn't look too heavy.
 

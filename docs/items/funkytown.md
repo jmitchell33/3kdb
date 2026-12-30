@@ -23,11 +23,13 @@ Items from [Funkytown](../areas/funkytown.md) in Chaos. In the game: `idata funk
 
 ### A GIGANTIC AFRO
 
+- **Resists in game:** 10 blunt, -5 fire, 5 ice
 - **Weight:** not too heavy
 - **Examine:** This is the biggest dang afro that you have ever seen in your life. You bet that various animals have made their homes inside of it by now. It has got to be the size of a small room. The helmet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 10 blunt, -5 fire, 5 ice It doesn't look too heavy.
 
 ### A Leisure Suit
 
+- **Resists in game:** 6 edged, 6 blunt, -10 fire, 10 ice
 - **Weight:** not too heavy
 - **Examine:** Wow! A genuine leisure suit. These things are only worn by the hippest of the hip and the coolest of the cool. This particular one is blue in color with a large collar. These things are resistant to pretty much everything in the known universe. The exception to the fact is of course fire, which will melt the fabric faster than you can blink. The armour is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. This armor has the following resistances: 6 edged, 6 blunt, -10 fire, 10 ice It doesn't look too heavy.
 
