@@ -33,24 +33,26 @@
     .hpbar_soon;
 } {1};
 
-#NOP -- .hpbar_soon: draws the hpbar now instead of waiting for the 2 s heartbeat, but at most 4 times a second.;
+#NOP -- .hpbar_soon: draws the hpbar at once on every change, instead of waiting for the 2 s heartbeat.;
 #NOP -- With many mobs hitting you the game sends these lines without end, and a bar drawn for each one made the client;
-#NOP -- fall minutes behind the game. The last line always gets drawn, a quarter of a second later at most.;
+#NOP -- fall minutes behind the game. So after 3 changes within a tenth of a second the rest share one draw right after it.;
 #VAR {hpbar_wait} {0};
 #VAR {hpbar_due} {0};
 #ALIAS {.hpbar_soon} {
-    #if {$hpbar_wait} {
+    #if {$hpbar_wait >= 3} {
         #var hpbar_due 1;
         #return;
     };
-    #var hpbar_wait 1;
+    #if {$hpbar_wait == 0} {
+        #delay {hpbar_soon} {
+            #var hpbar_wait 0;
+            #if {$hpbar_due} {
+                .hpbar_soon;
+            };
+        } {.1};
+    };
+    #math hpbar_wait {$hpbar_wait + 1};
     #var hpbar_due 0;
-    #delay {hpbar_soon} {
-        #var hpbar_wait 0;
-        #if {$hpbar_due} {
-            .hpbar_soon;
-        };
-    } {.25};
     .hpbar_now;
 } {1};
 
