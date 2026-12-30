@@ -54,12 +54,10 @@ Nobody has written down yet where these come from.
 | A beanbag bean |  |  |  |
 | Belt of Insects | Other | AC 108 |  |
 | Beret of Poodle | Helmet | AC 150 |  |
-| A Beretta Pistol | Gun | WC 14 |  |
 | A black briefcase |  |  |  |
 | Black Dragon Ring | Ring | AC 8 |  |
 | A black licorice rope |  |  |  |
 | Black Pick | Mace | WC 16 |  |
-| A Blackjack | Gloves | AC 12 |  |
 | Blood Red Amulet | Amulet |  |  |
 | Blood Red Armour | Heavy body | AC 150 | Crimson Gods |
 | Blood red boots | Boots | AC 42 |  |
@@ -71,6 +69,9 @@ Nobody has written down yet where these come from.
 | Blue Dragon Ring | Ring | AC 8 |  |
 | Blue Dragon Shield | Shield |  |  |
 | Blue moon charm |  |  |  |
+| Bonds |  |  |  |
+| Bone Ring of Lightning Protection | Ring |  |  |
+| A book entitled 'The Art of Hope' |  |  |  |
 | Book of Good Looks | Book |  |  |
 | Book of Reset |  |  |  |
 | Book of Satori | Book |  |  |
@@ -140,9 +141,9 @@ Nobody has written down yet where these come from.
 | Crelbane | Sword | WC 20 |  |
 | Crimson Cloak of the Dark Mystic | Skin |  |  |
 | A crimson red gem |  |  |  |
+| Crystal casing (light bluish) | Breastplate |  |  |
 | Crystal casing (pinkish) | Breastplate | AC 75 |  |
 | Crystal casing (violet) | Breastplate | AC 77 |  |
-| Crystal casing (whitish) | Breastplate | AC 75 |  |
 | Crystalline Cloak of Topaz | Cloak |  |  |
 | A Curious Diving Helmet | Helmet |  |  |
 | Cutlass of Power (enchanted) | Sword | WC 5 |  |
@@ -255,6 +256,7 @@ Nobody has written down yet where these come from.
 | Graphite Marble |  |  |  |
 | A gravedigger's shovel |  |  |  |
 | Grease ball |  |  |  |
+| Green Chair |  |  |  |
 | Green Dragon Ring | Ring | AC 8 |  |
 | Green Dragonscale Armour | Heavy body | AC 68 |  |
 | A grey jumpsuit | Armour |  |  |
@@ -394,6 +396,7 @@ Nobody has written down yet where these come from.
 | A Megatech Taser Stick ™ (enchanted) | Exotic | WC 52 |  |
 | Merle's galley clock |  |  |  |
 | The Mescalada Sword (enchanted) | Sword | WC 65 |  |
+| A message scroll |  |  |  |
 | MH-360 Assault Rifle (enhanced) | Gun | WC 15 |  |
 | A Mil-Tech FJB-81000 conventional hand-gun | Gun | WC 10 |  |
 | A military style duffle |  |  |  |
@@ -411,6 +414,7 @@ Nobody has written down yet where these come from.
 | No-dachi of Power (enchanted) | 2h Sword | WC 5 |  |
 | Obsidian Ring of Pickling |  |  |  |
 | Ocher heater | Shield | AC 54 |  |
+| An offering plate |  |  |  |
 | An Ogre Crown | Helmet | AC 27 |  |
 | Oil of Armour Dissolving | Misc |  |  |
 | An Old-Fashioned Oak Paddle 2.0 | Misc | WC 46 |  |
@@ -542,6 +546,7 @@ Nobody has written down yet where these come from.
 | a round kidney stone |  |  |  |
 | A round, magical bean |  |  |  |
 | Royal Jamaica cigar |  |  |  |
+| A Rube Goldberg Contraption | Weapon | WC 13 |  |
 | Rubik's Cube(tm) | Misc |  |  |
 | Ruby gem |  |  |  |
 | Ruby tinted cloak | Cloak | AC 106 |  |
@@ -560,6 +565,8 @@ Nobody has written down yet where these come from.
 | A sea urchin |  |  |  |
 | Sepia Marble |  |  |  |
 | A set of chainmail armour | Heavy body | AC 40 |  |
+| The Shadow Sword (restored) (enchanted) | Two-handed sword | WC 35 |  |
+| A shard of kyanite crystal | Sword | WC 30 |  |
 | Sharp Pollaxe | Axe | WC 50 |  |
 | A sheathed sword in an ancient scabbard |  |  |  |
 | Shield of the Spirit | Shield | AC 41 |  |
@@ -574,6 +581,7 @@ Nobody has written down yet where these come from.
 | Shining Amulet | Amulet |  |  |
 | A shining sword (ancient) | Sword | WC 8 |  |
 | A shiny belt of testing |  |  |  |
+| A Shiny Black Amulet | Amulet |  |  |
 | a shiny blue stone |  |  |  |
 | A shiny titanium roboglove | Gloves | AC 40 |  |
 | Shivering great axe (enchanted) | 2h Axe | WC 24 |  |
@@ -640,10 +648,10 @@ Nobody has written down yet where these come from.
 | Storm Cloak | Cloak |  |  |
 | Storm Gloves | Gloves |  |  |
 | storm inc. tu-580 laser rifle | Gun | WC 11 |  |
+| storm inc. va-98 impulse cannon | Gun | WC 11 |  |
 | stranger ring (dark) | Ring | AC 40 |  |
 | studded leather armour \[Socketed\] | Heavy body | AC 67 |  |
 | A sugar ball |  |  |  |
-| A Sunlamp | Misc | WC 10 |  |
 | Sunsword (enchanted) | Sword | WC 18 |  |
 | Superior 2-handed phasemetal axe | 2h Axe | WC 55 |  |
 | Superior amulet | Amulet | AC 4 |  |
@@ -672,7 +680,6 @@ Nobody has written down yet where these come from.
 | Swisher Sweet cigar |  |  |  |
 | The Sword of Lucanus (enchanted) | Sword | WC 90 |  |
 | Sword of Spirit (enchanted) | Sword | WC 35 |  |
-| A syringe |  |  |  |
 | Taasa | Cloak | AC 36 |  |
 | Talisman of the Moon | Amulet |  |  |
 | Talisman of the Runemaster | Amulet | AC 14 |  |
@@ -687,6 +694,7 @@ Nobody has written down yet where these come from.
 | Tensor Marble |  |  |  |
 | thick black rubber chest shield | Heavy body | AC 85 |  |
 | A thick, dusty tome |  |  |  |
+| This wooden torch is covered in black pitch on one end and |  |  |  |
 | A throbbing rod |  |  |  |
 | A Tin Can |  |  |  |
 | a tiny crystal key |  |  |  |
@@ -718,6 +726,7 @@ Nobody has written down yet where these come from.
 | A wallchart of Constellations |  |  |  |
 | A wand of frost (3) |  |  |  |
 | Wand of Illumination | Light |  | Arundin |
+| A wand of illumination (26) |  |  |  |
 | A wand of illumination (29) |  |  |  |
 | war hammer \[Socketed\] | Mace | WC 15 |  |
 | Weapons of Knowledge | Misc |  |  |
@@ -982,10 +991,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 25, blunt 25, fire 25, ice 5, acid 5, electric 5, mind 25, energy 25, poison 5, radiation 5
 
-### A Beretta Pistol
-
-- **Damage:** energy 14
-
 ### A black briefcase
 
 - **Weight:** light
@@ -998,10 +1003,6 @@ Nobody has written down yet where these come from.
 ### Black Pick
 
 - **Damage:** blunt 16
-
-### A Blackjack
-
-- **Resists:** edged 4, blunt 4, ice 4
 
 ### Blood Red Amulet
 
@@ -1061,6 +1062,23 @@ Nobody has written down yet where these come from.
 
 - **Weight:** very light
 - **Examine:** The charm takes on the form of a serene, glowing blue moon. Its surface exudes an otherworldly luminescence, casting a shadowy, captivating light reminiscent of a moonlit night. Though made of smooth metal and dichroic glass, the charm is fashioned from a material that feels as cool and comforting as a gentle breeze under the night sky. It looks very light.
+
+### Bonds
+
+- **Weight:** light
+- **Examine:** A sheaf of bonds. These things might just be worth something! It looks light.
+
+### Bone Ring of Lightning Protection
+
+- **Before identify:** ring
+- **Resists in game:** 6 electric
+- **Weight:** light
+- **Examine:** This ring lessens the traumic damage taken from lightning bolts. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 6 electric It looks light.
+
+### A book entitled 'The Art of Hope'
+
+- **Weight:** light
+- **Examine:** This rather large book is surprisingly light. Its cover is a bluish grey, and it exhibits an almost ghostly appearance. The book's title, 'The Art of Hope', is embellished boldly in silver lettering. No indication of the author or any other type of marking is on the cover. It looks light.
 
 ### Book of Good Looks
 
@@ -1238,6 +1256,10 @@ Nobody has written down yet where these come from.
 ### Chainmail +3
 
 - **Resists:** edged 13, blunt 13, fire 8, ice 8, poison 8, radiation 8
+- **Before identify:** armour
+- **Resists in game:** 13 edged, 13 blunt, 8 fire, 8 ice, 8 poison, 8 radiation
+- **Weight:** light
+- **Examine:** Thousands upon thousand of tiny thin steel chains form this piece of lightweight armour. Offering superb protection, this suit of chainmail is something that most soldiers and officers of high rank would be found wearing. Surrounded by a glowing aura, this chainmail is not only durable and flexible, but has been made to last. It should deflect most pierces, slashes, stabs, bashes and jabs. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 13 edged, 13 blunt, 8 fire, 8 ice, 8 poison, 8 radiation It looks light.
 
 ### a chalky white shield (glowing)
 
@@ -1377,6 +1399,12 @@ Nobody has written down yet where these come from.
 - **Weight:** light
 - **Examine:** A crimson red translation gem. It allows you to gaze through it at a cryptic message and translate it to a language you understand. It looks light.
 
+### Crystal casing (light bluish)
+
+- **Level:** 10
+- **Weight:** not too heavy
+- **Examine:** A crystalline breastplate. It sparkles in the light with a faint cyan sheen. Seemingly fragile to crushing blows, but superior in other forms of protection, the shards form a powerful casing which you could wear comfortably. The breastplate is in perfect condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 10 edged, -8 blunt, 8 fire, 8 ice, 8 acid, 8 electric, 8 mind, 8 energy, 8 poison, 17 radiation It doesn't look too heavy.
+
 ### Crystal casing (pinkish)
 
 - **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 8, electric 8, mind 17, energy 8, poison 8, radiation 8
@@ -1384,10 +1412,6 @@ Nobody has written down yet where these come from.
 ### Crystal casing (violet)
 
 - **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 19, electric 8, mind 8, energy 8, poison 8, radiation 8
-
-### Crystal casing (whitish)
-
-- **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 8, electric 8, mind 8, energy 17, poison 8, radiation 8
 
 ### Crystalline Cloak of Topaz
 
@@ -1894,6 +1918,11 @@ Nobody has written down yet where these come from.
 ### Grease ball
 
 - **Examine:** A sickly little ball of grease covered with hair, dirt and general grime. Wow, this must be your lucky day.
+
+### Green Chair
+
+- **Weight:** light
+- **Examine:** This is a pretty ugly and weird looking chair. But it's been following you for some time now and seems a bit tired. It may be time for you to take it and carry it awhile! It looks light.
 
 ### Green Dragon Ring
 
@@ -2538,6 +2567,11 @@ Nobody has written down yet where these come from.
 - **Damage:** edged 65
 - **Note:** reward for completing Ballooga Falls
 
+### A message scroll
+
+- **Weight:** light
+- **Examine:** A small message scroll sealed with wax. It looks light.
+
 ### MH-360 Assault Rifle (enhanced)
 
 - **Damage:** edged 15
@@ -2614,6 +2648,11 @@ Nobody has written down yet where these come from.
 ### Ocher heater
 
 - **Resists:** edged 6, blunt 6, fire 5, ice 5, acid 5, electric 7, mind 5, energy 5, poison 5, radiation 5
+
+### An offering plate
+
+- **Weight:** light
+- **Examine:** A large wooden offering plate. With a deep bottom. It's holding 0 of a max 5000 coins. It looks light.
 
 ### An Ogre Crown
 
@@ -3173,6 +3212,12 @@ Nobody has written down yet where these come from.
 
 - **Examine:** This cigar is hand wrapped in dark, almost black, leaves. A bit larger than other cigars you have heard it has a wonderfully deep, rich flavour. It is neatly trimmed. It is unlit. It is about 0% used.
 
+### A Rube Goldberg Contraption
+
+- **WC in game:** 13 (mind)
+- **Weight:** not too heavy
+- **Examine:** This is a very odd-looking contraption with many arms and other unlikely buttons, joints, and even pop tarts. It just might be a decent weapon. Give it a try. This weapon is in perfect condition. This weapon's classifications: 13 (mind) This weapon has extended capabilities. This weapon deals mind damage. It doesn't look too heavy.
+
 ### Rubik's Cube(tm)
 
 - **Spawns:** random world drop, extremely rare
@@ -3248,6 +3293,21 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 20, blunt 20
 
+### The Shadow Sword (restored) (enchanted)
+
+- **WC in game:** 35 (edged)
+- **Level:** 17
+- **Legendary:** yes
+- **Weight:** very heavy
+- **Examine:** This is the legendary Shadow Sword. Forged from the ether centuries ago, the sword draws its power from a rippling black shadow which surrounds the crimson metal of the blade. From the enormous size of the sword, it look as if it was designed for a very large being. The shadow which encompasses the steel is dense and powerful. It holds as much power as it did when it was first forged. This item is legendary and you cannot possess more than one. This weapon is in perfect condition. This weapon's classifications: 35 (edged) This weapon has extended capabilities. This weapon gains benefits from your two-handed sword weapon skill. You must be level 17 to wield this weapon. This weapon deals edged damage. It looks very heavy.
+
+### A shard of kyanite crystal
+
+- **WC in game:** 30 (ice)
+- **Level:** 17
+- **Weight:** not too heavy
+- **Examine:** You see a shard made of pure kyanite. The weapon has a very powerful edge and is razor sharp. It gleams in the light, flickering beams of blue all around the room in a myriad of colors. This weapon is in perfect condition. This weapon's classifications: 30 (ice) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 17 to wield this weapon. This weapon deals ice damage. It doesn't look too heavy.
+
 ### Sharp Pollaxe
 
 - **Damage:** edged 50
@@ -3306,6 +3366,12 @@ Nobody has written down yet where these come from.
 ### A shiny belt of testing
 
 - **Bind:** BOP, binds when you pick it up
+
+### A Shiny Black Amulet
+
+- **Resists in game:** 5 edged, 5 blunt
+- **Weight:** not too heavy
+- **Examine:** This obviously magical amulet is made of some strange black volcanic stone. It glows with an unearthly light! The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 5 edged, 5 blunt It doesn't look too heavy.
 
 ### a shiny blue stone
 
@@ -3597,6 +3663,13 @@ Nobody has written down yet where these come from.
 - **Weight:** not too heavy
 - **Examine:** A Storm Inc. TU-580 laser rifle The TU-580 laser rifle, manufactured by Storm Inc., has a long, metal barrel attached to a carbon-fiber butt and grip. Extending from the grip, is a short trigger. This weapon creates a highly focused beam of light that can burn a hole through some of the strongest materials. This weapon is in perfect condition. This weapon's classifications: 11 (radiation) This weapon has extended capabilities. This weapon gains benefits from your gun weapon skill. This weapon deals radiation damage. The rifle is currently not loaded. It doesn't look too heavy.
 
+### storm inc. va-98 impulse cannon
+
+- **Before identify:** gun
+- **WC in game:** 11 (electric)
+- **Weight:** heavy
+- **Examine:** A Storm Inc. VA-98 impulse cannon The VA-98 impulse cannon, manufactured by Storm Inc., has a long, thick, metal barrel with a shoulder strap connected at either end. Extending from the top, is a squeeze-grip that acts as the trigger. This hi-tech weapon chemically alters the air within the barrel and gives it a high electrical charge. This electrically charged pseudo-matter is then expelled towards the target, giving it a nasty zap. This weapon is in perfect condition. This weapon's classifications: 11 (electric) This weapon has extended capabilities. This weapon gains benefits from your gun weapon skill. This weapon deals electric damage. The cannon is currently not loaded. It looks heavy.
+
 ### stranger ring (dark)
 
 - **Resists:** edged 10, blunt 10, fire 20
@@ -3608,10 +3681,6 @@ Nobody has written down yet where these come from.
 ### A sugar ball
 
 - **Examine:** This mutant sugar cube is actually a sugar sphere. How amazing. You wonder if it tastes like a normal sugar cube.
-
-### A Sunlamp
-
-- **Damage:** radiation 10
 
 ### Sunsword (enchanted)
 
@@ -3734,11 +3803,6 @@ Nobody has written down yet where these come from.
 - **Stats:** +2 wis
 - **About:** Shows as A hilt.
 
-### A syringe
-
-- **Weight:** light
-- **Examine:** A syringe filled with an unidentified liquid. You see nothing special. It looks light.
-
 ### Taasa
 
 - **Resists:** fire 18, ice 18
@@ -3803,6 +3867,11 @@ Nobody has written down yet where these come from.
 
 - **Weight:** light
 - **Examine:** This thick tome contains hundreds of pages but only a handful that are decipherable. The remainder are written in some sort of pseudo-mystical shorthand. It appears the author spent years researching, experimenting, and failing before gathering a workable set of hypotheses. The book is closed. Use "help book" to see usage. It looks light.
+
+### This wooden torch is covered in black pitch on one end and
+
+- **Weight:** light
+- **Examine:** splattered in dried blood on the other. It's rather crude, but it serves its purpose. It looks light.
 
 ### A throbbing rod
 
@@ -3949,6 +4018,12 @@ Nobody has written down yet where these come from.
 - **Spawns:** common, sold in a shop
 - **Note:** Light source. From Fantasy: \<portal, 12n, leave, 11n, 3e, 9n, portal\> Return to Fantasy: \<portal, 4n, portal\> Location: Fantasy, Catacombs Cost: 1500 coins From Fantasy: \<portal, 12n, leave, 8n, 4e, 6n, 2w, n, d, sw\> Return to Fantasy: \<ne, u, s, 7w, portal\> Location: Pinnacle, Pinnacle Magic Shop Cost: 2424 coins From Center of Town: \<n, 2w, s, 4w, n\> Return to Center of Town: \<s, 4e, n, 2e, s\> Location: Fantasy, Land of the Ice People Cost: N/A (random drop item that needs to be ID'd)
 - **About:** Costs 5000 coins at Arundin's store in Pinnacle. Hold it and type lumen. Each lumen makes a torch that lasts a short time and adds to your light.
+
+### A wand of illumination (26)
+
+- **Before identify:** wand
+- **Weight:** light
+- **Examine:** The core of this wand is a small rod made from blue-tinted glass. The glass has been wrapped in a white fabric, the ends of which have been dyed in vibrant blue. One end of the cloth remains untied, and has the word "lumen" scribed onto it in red ink. To use this wand you must hold it. It looks light.
 
 ### A wand of illumination (29)
 

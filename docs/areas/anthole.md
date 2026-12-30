@@ -3,34 +3,94 @@
 **Fantasy**, mob class 20k to 1.3M
 
 - **Creator:** Tensor
-- **Align:** Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 3 (loderia, primal centipede of density, mistral, primal centipede of steam, salinaal, primal centipede of salt)
+- **Align:** Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 12 (arachnid beast, arachnid soldier, arachnid warrior, arachnus the arachdaemon (deity), corrinsyl the mosquito daemoness (horrid), hive queen, ...) Neutral - 31 (adamant of jade, adamant of quartz, adamant of spinel, amethyst entity, ant guard, ant nurse, ...)
 - **Rewards:** Quest - #69 Scavenger Hunt
-- **Rooms:** 2893
+- **Rooms:** 4075
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 9e, 7n, 5e, 2n, e, d
 - **Getting back:** u, w, 2s, 16w, 4s, 3w, portal
 - **Bot mobs:** Garnet, Quartz, Sapphire, Jade, Ruby, Spinel, Aquamarine, Amber, Emerald, Amethyst, Kyanite, Diamond, Spider beast, Arachnid soldier, Arachnid warrior, Arachnid beast, Spider creature, Mandible brute, Man-spider, Guardian ant, Warrior ant, Ant guard, Ant warrior, Man-ant, , Primal Centipede of, Centipede, Mantid, Spawn of Scythius, Scorpanite, Scythius, Primordial Scorpion, Toxylia, Hellswarm, Hellwasp, Swarm
 - **Bots:** `crystals1`, `crystals4`, `crystals-all`, `ants`, `pedes`, `big_pedes`, `swarms`
-- **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675. The Crystal Gateway (speedrun crystal_gateway) leads to Prysmyia, and prys_exit or go gets you out again.
+- **Note:** Unable to hmflee. The 12 primal centipedes around the hub (speedrun pedes) bar its ways up and down with threads while any is alive, kill or rift them all first (bot pedes). The big centipedes grow over a boot, area rating class 34 to 1,894,675. The ants bot leaves out the crystal level, which has the crystal bots. The four corners with a flame on the crystal level lead on differently after every reboot, so no bot goes in there. Crysmal on the crystal level shatters your summons, comes back in several forms, and radiation works well on him. The Crystal Gateway (speedrun crystal_gateway) leads to Prysmyia, and prys_exit or go gets you out again.
 - **More:** Ant Caves: A cave in the northeastern part of Fantasy, do not mistake Tiamat's cave for it. Huge area, no teleport anywhere, many twists, so map it. If you start to fall down a hole, climb quickly to get out. Plenty of decent equipment to use or sell. The first 3 levels suit prepared mid to high levels, bigger monsters live deep down. Also seen there: ants.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 3,448 coins (with 7/7 fleecing) and 3 items, and 200 bonus eternal gxp was seen.
+One bot round gave 34,036 coins (with 6/6 fleecing) and 338 items, and 1,700 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
+| Arachnus the Arachdaemon (deity) | 3,855,388 | ? | ? | 151 |  |
+| Crysmal, Prismatic God of Crystals | 2,537,310 | 1,614 | 1,614 | 281 |  |
+| Adamant of kyanite | 2,049,769 | 0 | 0 | 107 |  |
+| living kyanite (crystalline) | 2,039,980 | 0 | 0 | 8 |  |
+| an amethyst creature | 1,613,934 | 0 | 0 | 4 |  |
+| amethyst entity | 1,561,279 | 0 | 0 | 105 |  |
 | Scythius, Primordial Scorpion of Duality (glowing) | 1,265,528 | 0 | 0 | 26 |  |
+| amber entity | 1,015,897 | 0 | 0 | 104 |  |
+| Corrinsyl the Mosquito Daemoness (horrid) | 940,305 | 0 | 0 | 103 | Proboscis of Corrinsyl (enchanted) |
+| living aquamarine (crystalline) | 866,211 to 866,475 | 0 | 0 | 104 |  |
+| aquamarine entity | 866,439 | 475 | 475 | 104 |  |
+| aquamarine creature (shining) | 835,108 | 0 | 0 | 6 |  |
 | Scorpanite (primal) | 528,499 to 533,341 | 1,724 | 1,893 | 1 | Razor of Scythius (enchanted) |
+| Royal ant guard | 447,428 to 461,004 | 61 | 63 | 102 | ant scale mail, Ant cutter, A cannon, A glowing white wand, Bone ring, A light blue wand |
+| a spinel creature | 355,731 to 404,991 | 204 | 341 | 4 |  |
+| spinel entity | 388,899 to 394,158 | 721 | 1,086 | 4 |  |
+| Adamant of spinel | 379,841 | 1,124 | 1,124 | 3 | A shard of spinel crystal |
+| spinel creature (shining) | 371,828 | 255 | 255 | 103 |  |
+| jade creature (shining) | 325,681 | 924 | 924 | 3 |  |
+| Adamant of jade | 280,677 to 311,068 | 797 | 968 | 3 | Crystal casing (greenish) |
+| a jade creature | 281,276 to 299,214 | 561 | 1,009 | 4 |  |
+| jade entity | 281,263 to 296,970 | 641 | 719 | 4 |  |
+| crystal jade (living) | 294,839 | 1,293 | 1,293 | 102 | A greenish, crystallite shard |
+| The Hive Queen | 198,822 | 0 | 0 | 105 |  |
 | minerals pedelisk (gold) | 192,773 | 3,060 | 3,060 | 102 |  |
+| mandible brute (enormous) | 169,248 | 2,842 | 2,842 | 101 | spider scale mail, Copper ring, A strong wooden staff |
+| crystal sapphire (living) | 130,955 to 155,447 | 859 | 1,311 | 103 |  |
+| sapphire creature (shining) | 144,263 to 151,805 | 890 | 1,212 | 3 |  |
+| a sapphire creature | 134,818 to 144,419 | 655 | 796 | 3 |  |
+| living sapphire (crystalline) | 144,410 | 1,049 | 1,049 | 2 |  |
+| sapphire entity | 143,017 | 415 | 415 | 3 | A shard of sapphire crystal |
 | minerals pedelisk (silver) | 119,529 | 0 | 0 | 106 |  |
+| quartz creature (shining) | 77,597 to 116,937 | 585 | 1,113 | 102 | Crystal casing (whitish) |
+| Adamant of quartz | 100,668 to 115,836 | 482 | 635 | 3 | Granite ring |
+| living quartz (crystalline) | 106,836 | 272 | 272 | 3 |  |
+| crystal quartz (living) | 105,032 | 435 | 435 | 3 | A whitish, crystallite shard |
 | minerals pedelisk (copper) | 103,920 | 240 | 240 | 1 |  |
+| spider beast | 46,292 to 102,996 | 129 | 228 | 2 | spider scale mail, Spider mandibles, Lava, quartz crystal, Bottle, ant splint mail |
+| spider creature | 43,478 to 100,181 | 128 | 217 | 106 | Spider mandibles, spider scale mail, quartz crystal, Bottle, Ivory |
+| arachnid beast | 44,125 to 99,804 | 122 | 209 | 1 | Spider mandibles, spider scale mail, Lava, quartz crystal |
+| man-spider | 43,779 to 97,240 | 131 | 288 | 2 | spider scale mail, Spider mandibles, Lava, quartz crystal, Bottle |
+| arachnid soldier | 43,612 to 97,070 | 122 | 209 | 2 | Spider mandibles, spider scale mail, Lava, Bottle, quartz crystal, Ant cutter |
+| a quartz creature | 96,740 | 773 | 875 | 4 | Crystal casing (whitish) |
+| arachnid warrior | 43,777 to 95,723 | 119 | 209 | 2 | spider scale mail, Spider mandibles, Bottle, quartz crystal, Lava, Ivory, Goldleaf |
+| garnet creature (shining) | 80,344 to 82,360 | 542 | 1,203 | 2 | A crimson, crystallite shard |
+| crystal garnet (living) | 81,912 | 1,025 | 1,025 | 2 |  |
+| a garnet creature | 79,980 to 80,953 | 470 | 629 | 2 |  |
+| garnet entity | 80,070 to 80,686 | 1,044 | 1,053 | 2 |  |
+| man-ant | 22,202 to 43,662 | 229 | 426 | 1 | quartz crystal, Ant cutter, Ant blade, Bottle, ant scale mail, Lava, ant splint mail, spider scale mail |
+| guardian ant | 27,350 to 43,325 | 184 | 382 | 2 | Bottle, ant splint mail, ant scale mail, Lava, Ant cutter, Ant blade, spider scale mail, Spider mandibles |
+| ant warrior | 21,043 to 43,216 | 230 | 371 | 2 | quartz crystal, Bottle, ant splint mail, ant scale mail, Ant cutter, Lava, Ant blade, spider scale mail, Spider mandibles |
+| warrior ant | 21,227 to 35,860 | 229 | 409 | 2 | ant scale mail, Lava, Bottle, Ant cutter, Ant blade, quartz crystal, spider scale mail |
+| ant guard | 23,181 to 32,236 | 246 | 404 | 1 | Bottle, Ant blade, ant splint mail, quartz crystal |
+| worker bee (giant) | 1,867 to 5,187 | 0 | 0 | 0 | Bee honey, Bee mandibles, Giant bee honey, Giant bee scales, Giant bee exoskeleton, Honey, Bee stinger |
+| huge bee (giant) | 2,770 to 5,181 | 0 | 0 | 0 | Honey, Giant bee exoskeleton, Giant bee scales, Bee stinger, Giant bee honey, Bee mandibles, Bee honey |
+| giant honeybee | 1,517 to 5,176 | 0 | 0 | 0 | Giant bee honey, Giant bee scales, Bee honey, Bee stinger, Bee mandibles, Giant bee exoskeleton, Honey |
+| honey bee (huge) | 2,086 to 5,034 | 0 | 0 | 0 | Bee honey, Bee stinger, Giant bee scales, Honey, Bee mandibles, Giant bee honey |
+| worker bee (huge) | 1,538 to 5,030 | 0 | 0 | 0 | Bee stinger, Honey, Giant bee exoskeleton, Bee honey, Giant bee scales, Giant bee honey, Bee mandibles |
+| huge bee (working) | 1,515 to 4,922 | 0 | 0 | 0 | Honey, Bee mandibles, Bee stinger, Giant bee exoskeleton, Giant bee honey, Bee honey, Giant bee scales |
+| giant bee (drone) | 4,861 | 0 | 0 | 0 | Giant bee scales, Giant bee exoskeleton, Large bee stinger |
+| ant nurse | 2,418 to 2,874 | 0 | 0 | 0 | quartz crystal, ant egg |
 | wasp (hellswarm) | 1,573 to 2,300 | 0 | 0 | 0 |  |
 | swarm | 1,562 to 2,148 | 0 | 0 | 4 |  |
 | hellwasp | 1,572 to 2,147 | 0 | 0 | 2 |  |
 | Hellswarm | 0 | 0 | 0 | 0 | Stinger of Toxylia (enchanted) |
+| Giant Honey Bee | 0 | 0 | 0 | 0 | Giant bee honey |
+| Giant Worker Bee | 0 | 0 | 0 | 0 | Giant bee honey, Giant bee exoskeleton |
+| Ant Creature | 0 | 324 | 365 | 1 | ant splint mail, Ant blade, Lava |
+| Chain devil | 0 | 0 | 0 | 2 |  |
 
 ## Mob info
 

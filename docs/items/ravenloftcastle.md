@@ -33,6 +33,10 @@ Items from [Ravenloft Castle](../areas/ravenloftcastle.md) in Fantasy. In the ga
 - **Weight:** light
 - **Examine:** A bottle of Chateau de' Barov. It looks light.
 
+### an ancient iron key
+
+- **Examine:** A very old key made of a heavy, cast iron. The head of the key is in the shape of a lion.
+
 ### a black cube (pulsing)
 
 - **Examine:** A very dark cube about one inch in size. There is a word etched into the side 'engulf'

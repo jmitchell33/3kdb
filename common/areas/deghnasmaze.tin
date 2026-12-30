@@ -1,0 +1,145 @@
+#class {deghnasmaze} {kill};
+#class {deghnasmaze} {open};
+
+#NOP -- Maze (Fantasy), Deghna's Maze: two levers, a room that turns and a crack with an invisible wall in it.;
+#NOP -- Both levers down opens the gate to the wheel. Both levers up opens the stairs to the lower halls.;
+#NOP -- The wall in the crack is gone for one jump after you throw a kobold's wooden spear at it. The spear lands on the plateau.;
+
+#NOP -- .mz_cross <jumpwest|jumpeast>: throw, jump, take the spear back and jump on, for the maze_west and maze_east rides (common/map/rides.tin).;
+#alias {.mz_cross} {
+    #var mz_jump {%1};
+    #class {mz_cross} {kill};
+    #class {mz_cross} {open};
+    #action {^You skillfully aim at the upper part of the wall, and throw away$} {
+        #send {jump over crack};
+    } {3};
+    #action {^safely on the plateau!$} {
+        #send {get spear};
+        #send {keep spear};
+        #send {$mz_jump};
+        #delay {mz_cross} {#class {mz_cross} {kill}} {3};
+    } {3};
+    #action {^No spear in your inv.} {
+        .mz_no_spear;
+    } {3};
+    #class {mz_cross} {close};
+    #undelay {mz_cross};
+    #send {throw spear at wall};
+};
+
+#NOP -- Without a spear nobody jumps, so the map goes back to this side of the crack.;
+#alias {.mz_no_spear} {
+    #class {mz_cross} {kill};
+    #echo {<fca>Maze: you need a wooden spear to get over the crack, the kobolds in the tunnels carry one.<088>};
+    #if {"$ride[state]" == "wait"} {
+        #var ride[boarded] 0;
+        .ride_giveup;
+    };
+};
+
+#NOP -- Corpse step (common/corpsetrig.tin): keep one kobold's spear, only while the maze bot runs.;
+#alias {.mz_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "maze" || "$mz_spear" == "1"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Kobold%*"} {
+        #return;
+    };
+    #class {mz_hold} {kill};
+    #class {mz_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the spear in between. The keep line proves it is yours.;
+    #action {^You keep %*wooden spear.$} {
+        #class {mz_hold} {kill};
+        #undelay {mz_hold};
+        #var mz_spear 1;
+    } {3};
+    #class {mz_hold} {close};
+    #delay {mz_hold} {#class {mz_hold} {kill}} {5};
+    get spear from corpse;
+    keep spear;
+};
+
+#NOP -- Bot step in the wheel: the sign names the one side that is open, and the bot goes there.;
+#alias {.mz_wheel} {
+    #var mz_side {};
+    #class {mz_wheel} {kill};
+    #class {mz_wheel} {open};
+    #action {^To get the wheel to turn, you need my trust to earn. The path is now {north|south|east|west}.$} {
+        #class {mz_wheel} {kill};
+        #var mz_side {%%1};
+        #var mz_seen[%%1] 1;
+        #format mz_go {%.1s} {%%1};
+        $mz_go;
+    } {3};
+    #class {mz_wheel} {close};
+    #send {read sign};
+};
+
+#NOP -- Bot step after it: back into the wheel, which turns one side on each time you walk in.;
+#NOP -- South is the way out. The bot goes on from there once it has been in all three chambers, or after eight tries.;
+#alias {.mz_back} {
+    #math mz_tries {$mz_tries + 1};
+    #if {"$mz_side" == "south" && (&{mz_seen[]} >= 4 || $mz_tries >= 8)} {
+        glance;
+        #return;
+    };
+    #list bot[steps] find {.mz_wheel} mz_i;
+    #if {$mz_i > 0} {
+        #math mz_i {$mz_i - 1};
+        #var bot[step] $mz_i;
+    };
+    #switch {"$mz_side"} {
+        #case {"north"} {s};
+        #case {"west"} {e};
+        #case {"east"} {w};
+        #case {"south"} {n};
+        #default {glance};
+    };
+};
+
+#NOP -- Bot step at the crack. The keep line shows whether you carry a spear, one you brought along counts too.;
+#NOP -- Without a spear the bot leaves out the dragon queen and walks back.;
+#alias {.mz_over} {
+    #class {mz_over} {kill};
+    #class {mz_over} {open};
+    #action {^You keep %*wooden spear.$} {
+        #class {mz_over} {kill};
+        #undelay {mz_over};
+        #var mz_spear 1;
+        .ride maze_west;
+    } {3};
+    #class {mz_over} {close};
+    #delay {mz_over} {.mz_turn_back} {3};
+    #send {keep spear};
+};
+
+#alias {.mz_turn_back} {
+    #class {mz_over} {kill};
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "maze"} {
+        #return;
+    };
+    #echo {<fca>Maze: no wooden spear from a kobold, the bot turns back at the crack.<088>};
+    #list bot[steps] find {.mz_end} mz_i;
+    #if {$mz_i > 0} {
+        #math bot[step] {$mz_i + 1};
+    };
+    glance;
+};
+
+#NOP -- Bot step that marks the east side of the crack on the way back.;
+#alias {.mz_end} {
+    glance;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the spear.;
+#alias {.mz_release} {
+    #class {mz_wheel} {kill};
+    #class {mz_over} {kill};
+    #undelay {mz_over};
+    #if {"$mz_spear" == "1"} {
+        unkeep spear;
+    };
+    #var mz_spear 0;
+};
+
+#class {deghnasmaze} {close};

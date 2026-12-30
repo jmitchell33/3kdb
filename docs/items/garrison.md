@@ -4,6 +4,7 @@ Items from [Garrison](../areas/garrison.md) in Fantasy. In the game: `idata garr
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| A double-bladed, sardonyx shortsword |  |  | Lieutenant |
 | Lieutenant's scroll | Scroll |  | lieutenant |
 
 ## Details

@@ -1,0 +1,64 @@
+#class {ninjaturtles} {kill};
+#class {ninjaturtles} {open};
+
+#NOP -- Teenage Mutant Turtles (Chaos): two doors in the sewers need a key.;
+#NOP -- The Rat King's dirty iron key opens the grating of the pipe, the golden key of a Foot member opens the cell of April.;
+
+#var tmt_keys {};
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep both keys, only while the ninjaturtles bot runs.;
+#alias {.tmt_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "ninjaturtles"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*{Rat King|Foot}%*"} {
+        #return;
+    };
+    #class {tmt_hold} {kill};
+    #class {tmt_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the key in between. The keep line proves it is yours.;
+    #action {^You keep %*dirty iron key.$} {
+        #var tmt_keys[1] 1;
+    } {3};
+    #action {^You keep %*golden key.$} {
+        #var tmt_keys[2] 1;
+    } {3};
+    #class {tmt_hold} {close};
+    #delay {tmt_hold} {#class {tmt_hold} {kill}} {5};
+    get key from corpse;
+    keep key;
+};
+
+#NOP -- .tmt_door <1 or 2> <steps>: bot step in front of the grating (1) or the cell (2). With its key the bot goes in.;
+#NOP -- Without it the bot leaves out that many steps and carries on where the way comes back out.;
+#alias {.tmt_door} {
+    .pause;
+    #if {"$tmt_keys[%1]" != "1"} {
+        #echo {<faa>Ninja Turtles:<088> no key for this door, the part behind it is skipped.};
+        #math bot[step] {$bot[step] + %2};
+    };
+    #delay {tmt_door} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the two keys.;
+#NOP -- The game only knows them as key, so unkeep key can hit one of your own. Then every key is kept again.;
+#alias {.tmt_release} {
+    #undelay {tmt_door};
+    #var tmt_left {&tmt_keys[]};
+    #var tmt_keys {};
+    #if {$tmt_left > 0} {
+        #class {tmt_unkeep} {kill};
+        #class {tmt_unkeep} {open};
+        #action {^You unkeep %*.$} {
+            #if {"%%1" != "%*{dirty iron key|golden key}"} {
+                #class {tmt_unkeep} {kill};
+                keep all key;
+            };
+        } {1};
+        #class {tmt_unkeep} {close};
+        #delay {tmt_unkeep} {#class {tmt_unkeep} {kill}} {5};
+        #$tmt_left #send {unkeep key};
+    };
+};
+
+#class {ninjaturtles} {close};

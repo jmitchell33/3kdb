@@ -1012,11 +1012,9 @@
     {
         #return 1;
     };
-    #path destroy;
-    #line quiet {#map find {%1}};
-    #path get length bbox_path_len;
-    #path destroy;
-    #if {$bbox_path_len > 0}
+    #NOP -- .map_path_len (modules/map/maphelper.tin) also finds a way across the map_pass_avoid rooms.;
+    .map_path_len {%1};
+    #if {$map_path_len > 0}
     {
         #return 1;
     };
@@ -1604,7 +1602,13 @@
     {
         #var bbox[spill_area] {};
         #map get roomarea bbox[spill_area] $coins_spill_room;
-        #if {"$bbox[spill_area]" != "Chaotic Sewers"}
+        #NOP -- A room that is no longer on the map gives 0 or nothing here, there is no way back to it;
+        #if {"$bbox[spill_area]" == "{|0}"}
+        {
+            #var coins_spilled 0;
+            .bbox_echo {<faa>coins spilled in room $coins_spill_room, which is not on the map any more. They were left there.<088>};
+        };
+        #elseif {"$bbox[spill_area]" != "Chaotic Sewers"}
         {
             .bbox_echo {going to room $coins_spill_room for the coins that spilled there.};
             #var bbox[state] to_box;
@@ -2683,6 +2687,7 @@
         _party_shelter_tick;
         _mfocus_tick;
         _golem_tank_tick;
+        .srooms_tick;
         .bbox_tick;
         .brolm_strategy_check;
         .bpmo_strategy_check;

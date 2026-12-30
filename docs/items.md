@@ -1,6 +1,6 @@
 # Items
 
-The 5,317 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,423 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -9,13 +9,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 
 ## Realms
 
-- [Chaos](#chaos) (183 areas)
-- [Fantasy](#fantasy) (230 areas)
+- [Chaos](#chaos) (184 areas)
+- [Fantasy](#fantasy) (232 areas)
 - [Science](#science) (89 areas)
 - [Pinnacle](#pinnacle) (2 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (371 items)
-- [Area not known](items/noarea.md) (751 items)
+- [Area not known](items/noarea.md) (760 items)
 
 ## Chaos
 
@@ -70,6 +70,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Diablo II](items/diabloii.md) | 2 |
 | [Disney World](items/disneyworld.md) | 2 |
 | [Dog Pound](items/dogpound.md) | 1 |
+| [Dr. Seuss' Hunches](items/drseusshunches.md) | 9 |
 | [Dragonball Z](items/dragonballz.md) | 6 |
 | [Dragonlance Solace](items/dragonlancesolace.md) | 1 |
 | [Easter Bunny Academy](items/easterbunnyacademy.md) | 2 |
@@ -172,7 +173,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Tao Te Cheng](items/taotecheng.md) | 5 |
 | [Teenage Mutant Turtles](items/teenagemutantturtles.md) | 23 |
 | [Terra's Terrific Treehouse](items/terrasterrifictreehouse.md) | 2 |
-| [The Chronicles of Thomas Covenant](items/chroniclesofthomascovenant.md) | 2 |
+| [The Chronicles of Thomas Covenant](items/chroniclesofthomascovenant.md) | 24 |
 | [The Dragonbone Chair](items/dragonbonechair.md) | 18 |
 | [The Land](items/land.md) | 67 |
 | [The Land v2.0](items/landv20.md) | 77 |
@@ -221,7 +222,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Alizarian Tower](items/alizariantower.md) | 1 |
 | [Alley](items/alley.md) | 1 |
 | [Ancient Dolmen](items/ancientdolmen.md) | 1 |
-| [Ant Hole](items/anthole.md) | 22 |
+| [Ant Hole](items/anthole.md) | 49 |
 | [Arcanarton](items/arcanarton.md) | 38 |
 | [Around the Town of Angelo](items/aroundthetownofangelo.md) | 112 |
 | [Askar's Aviary](items/askarsaviary.md) | 1 |
@@ -258,7 +259,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Deep Mountain](items/deepmountain.md) | 34 |
 | [Demon Summoners](items/demonsummoners.md) | 1 |
 | [Der'Thalas](items/derthalas.md) | 32 |
-| [Desert Keep](items/desertkeep.md) | 2 |
+| [Desert Keep](items/desertkeep.md) | 4 |
 | [Desert Nomad Village](items/desertnomadvillage.md) | 10 |
 | [Desert Palace](items/desertpalace.md) | 7 |
 | [Desert Psionicist Tents](items/desertpsionicisttents.md) | 2 |
@@ -291,7 +292,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Gamal Island](items/gamalisland.md) | 18 |
 | [Gargoyle Den](items/gargoyleden.md) | 3 |
 | [Gargoyle Lair](items/gargoylelair.md) | 1 |
-| [Garrison](items/garrison.md) | 1 |
+| [Garrison](items/garrison.md) | 2 |
 | [Geloe's Cottage](items/geloescottage.md) | 2 |
 | [Giant Camp](items/giantcamp.md) | 4 |
 | [Gnoll Outpost](items/gnolloutpost.md) | 8 |
@@ -316,7 +317,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Isle of Ao](items/isleofao.md) | 13 |
 | [Isle of Bones](items/isleofbones.md) | 1 |
 | [Isle of Equinity](items/isleofequinity.md) | 6 |
-| [Isle of Kimlark](items/isleofkimlark.md) | 3 |
+| [Isle of Kimlark](items/isleofkimlark.md) | 24 |
 | [Isle of Vilanthia](items/isleofvilanthia.md) | 11 |
 | [Jaffa's Lair](items/jaffaslair.md) | 4 |
 | [Javelin's Tower](items/javelinstower.md) | 4 |
@@ -337,6 +338,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Mage Tower](items/magetower.md) | 6 |
 | [Marble Plinths](items/marbleplinths.md) | 1 |
 | [Masque](items/masque.md) | 11 |
+| [Maze](items/maze.md) | 4 |
 | [Medlar Castle](items/medlarcastle.md) | 10 |
 | [Menhirs](items/menhirs.md) | 7 |
 | [Mine](items/mine.md) | 3 |
@@ -367,10 +369,11 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Rabbit Fields](items/rabbitfields.md) | 4 |
 | [Ravenloft](items/ravenloft.md) | 25 |
 | [Ravenloft Castle](items/ravenloftcastle.md) | 21 |
-| [Realm of the Verbeeg](items/realmoftheverbeeg.md) | 4 |
+| [Realm of the Verbeeg](items/realmoftheverbeeg.md) | 16 |
 | [Rich Mansion](items/richmansion.md) | 2 |
 | [Rilian's Alchemy Academy](items/riliansalchemyacademy.md) | 10 |
 | [Roc Nest](items/rocnest.md) | 1 |
+| [Rock Pile](items/rockpile.md) | 3 |
 | [Rocky Hill](items/rockyhill.md) | 2 |
 | [Ruined Dovaron School of Dark Magic](items/ruineddovaronschoolofdarkmagic.md) | 1 |
 | [Ruins of an Old City](items/ruinsofanoldcity.md) | 11 |
@@ -500,7 +503,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Mega-Tokyo](items/megatokyo.md) | 74 |
 | [MicroTech](items/microtech.md) | 4 |
 | [Military Bunker](items/militarybunker.md) | 2 |
-| [Military Camp](items/militarycamp.md) | 2 |
+| [Military Camp](items/militarycamp.md) | 5 |
 | [Mortimer's Church](items/mortimerschurch.md) | 2 |
 | [Mos Eisley Cantina](items/moseisleycantina.md) | 9 |
 | [NASTAR](items/nastar.md) | 9 |

@@ -1,0 +1,67 @@
+#class {drseusshunches} {kill};
+#class {drseusshunches} {open};
+
+#NOP -- Dr. Seuss' Hunches: two of the riddles need something you carry, a chair and a hat.;
+#NOP -- grab chair in the Nowhere Hunch's room gives the chair. The hat is the one the Down Hunch wears, other hunch hats do not work.;
+#NOP -- The drseusshunches bot keeps both at once, so no corpse action bags them, and lets go of them when it ends.;
+
+#NOP -- Bot step in the Nowhere Hunch's room. The way up on the map (east) grabs the chair, keeps it and goes up with it.;
+#alias {.ds_chair} {
+    #var ds_chair 1;
+    e;
+};
+
+#NOP -- Corpse step (common/corpsetrig.tin): take the hat off the Down Hunch's corpse, only while the drseusshunches bot runs.;
+#alias {.ds_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "drseusshunches" || "$ds_hat" == "1"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Down Hunch%*"} {
+        #return;
+    };
+    #class {ds_hold} {kill};
+    #class {ds_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the item in between. The keep line proves it is yours.;
+    #action {^You keep %*Hunch Hat.$} {
+        #class {ds_hold} {kill};
+        #undelay {ds_hold};
+        #var ds_hat 1;
+    } {3};
+    #class {ds_hold} {close};
+    #delay {ds_hold} {#class {ds_hold} {kill}} {5};
+    get hunch hat from corpse;
+    keep hunch hat;
+};
+
+#NOP -- Bot step in the Down Hunch's room. Without his hat there is no way over the abyss, so the bot goes back to the start.;
+#alias {.ds_abyss} {
+    #if {"$ds_hat" == "1"} {
+        place hat over abyss;
+        #return;
+    };
+    #echo {<fca>Dr. Seuss' Hunches: no hat from the Down Hunch, the bot turns back here.<088>};
+    #list bot[steps] find {.ds_end} ds_i;
+    #if {$ds_i > 0} {
+        #var bot[step] $ds_i;
+    };
+    glance;
+};
+
+#NOP -- Bot step that marks the end of the way in. The step after it walks back to the start.;
+#alias {.ds_end} {
+    glance;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of what it kept.;
+#alias {.ds_release} {
+    #if {"$ds_chair" == "1"} {
+        unkeep green chair;
+    };
+    #if {"$ds_hat" == "1"} {
+        unkeep hunch hat;
+    };
+    #var ds_chair 0;
+    #var ds_hat 0;
+};
+
+#class {drseusshunches} {close};

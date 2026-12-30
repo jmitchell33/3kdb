@@ -1,0 +1,70 @@
+#class {isleofkimlark} {kill};
+#class {isleofkimlark} {open};
+
+#NOP -- Isle of Kimlark (Fantasy): the ship lies at one of its two docks and sails when you tell the captain on the bridge where to go.;
+#NOP -- Off the fore deck is the Kimlark dock, off the aft deck is the mainland dock.;
+
+#NOP -- .km_sail <kimlark|mainland> <fore|aft>: gets off on that side, for the kimlark_ship and kimlark_ship_back rides (common/map/rides.tin).;
+#NOP -- When the ship lies at the other dock it goes to the bridge, sends the ship across and gets off there.;
+#alias {.km_sail} {
+    #var km_place {%1};
+    #var km_side {%2};
+    #class {km_sail} {kill};
+    #class {km_sail} {open};
+    #action {^You can't disembark, there's only water here!$} {
+        .km_bridge;
+    } {3};
+    #action {^Captain says: We have arrived at {kimlark|the mainland}.$} {
+        #if {"%%1" == "%*$km_place"} {
+            .km_off;
+        };
+    } {3};
+    #class {km_sail} {close};
+    #undelay {km_sail};
+    #delay {km_sail} {#class {km_sail} {kill}} {60};
+    #send {disembark};
+};
+
+#NOP -- The captain is only spoken to once he shows in the room, looked for up to 5 times.;
+#alias {.km_bridge} {
+    #if {"$km_side" == "fore"} {
+        #send {aft};
+    };
+    #else {
+        #send {fore};
+    };
+    #send {bridge};
+    #var km_looks 0;
+    #delay {km_look} {.km_look} {1.5};
+};
+
+#alias {.km_look} {
+    #var km_here 0;
+    #foreach {$room[mobs][%*]} {km_mob} {
+        #if {"$km_mob[name]" == "%*Sea Captain%*"} {
+            #var km_here 1;
+        };
+    };
+    #if {$km_here} {
+        #send {tell captain $km_place};
+        #return;
+    };
+    #math km_looks {$km_looks + 1};
+    #if {$km_looks < 5} {
+        #send {glance};
+        #delay {km_look} {.km_look} {1.5};
+        #return;
+    };
+    #echo {<faa>Kimlark ship: the captain is not on the bridge, so the ship stays where it is.<088>};
+};
+
+#alias {.km_off} {
+    #class {km_sail} {kill};
+    #undelay {km_sail};
+    #undelay {km_look};
+    #send {deck};
+    #send {$km_side};
+    #send {disembark};
+};
+
+#class {isleofkimlark} {close};

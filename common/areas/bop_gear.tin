@@ -13,6 +13,38 @@
     {Ravenloft Castle} {{Myrra} {pledge}}
 };
 
+#NOP -- Areas where binding gear drops often or from many mobs. One of each piece is taken per login, so copies don't fill you up.;
+#NOP -- To add an area: put its map area name here and in areaToggles (common/toggles.tin). No mob or word is needed.;
+#list bopOnceAreas create {
+    {Abbey}
+    {Aiden's Crypt}
+    {Ant Hole}
+    {Catacombs}
+    {Catacombs 2}
+    {Celestial Zodiacs}
+    {CowVille}
+    {Detroit}
+    {Duke Nukem}
+    {Fallout Shelter}
+    {Halo}
+    {Hell}
+    {Jag's Bar}
+    {Neutral Dragon Realms}
+    {Pandaemonium}
+    {Pandaemonium 2.0}
+    {Portal of Life}
+    {Portal of Life v2.0}
+    {Portal of Life v3.0}
+    {Simpsons}
+    {Symbearn Crypt}
+    {The Land}
+    {The Land v2.0}
+    {Whorehouse}
+};
+#NOP -- Things that bind but are not gear, by the last word of the name. They stay in the corpse in those areas;
+#var bopNotGear {scroll|parchment|pill|key|card|cards|matrix|component|reset|bell|stone};
+#var bopTaken {};
+
 #NOP -- .bop_hold: a listed mob died. Its gear is taken before any corpse action uses up the corpse (common/corpsetrig.tin).;
 #alias {.bop_hold} {
     #if {"$toggles[bop_gear]" == "0"} {
@@ -30,20 +62,45 @@
     };
 };
 
-#NOP -- .bop_skipped <item>: a get all left this in the corpse. In a listed area it is taken, whatever it is.;
+#NOP -- .bop_skipped <item>: a get all left this in the corpse. In an area of bopGear it is taken, whatever it is.;
+#NOP -- In an area of bopOnceAreas gear is taken when none with that word was taken since you logged in.;
 #alias {.bop_skipped} {
     #if {"$toggles[bop_gear]" == "0"} {
         #return;
     };
     #var bopArea {};
     #map get roomarea bopArea;
-    #if {"$bopArea" == "" || !&{bopGear[$bopArea]}} {
+    #if {"$bopArea" == ""} {
         #return;
     };
+    #var bopOnce 0;
+    #if {!&{bopGear[$bopArea]}} {
+        #list bopOnceAreas find {$bopArea} bopOnce;
+        #if {!$bopOnce} {
+            #return;
+        };
+    };
     #NOP -- The word is the last one in the name, without the tags in brackets.;
+    #NOP -- In "Mandibles of Arachnus" or "a sword in an old scabbard" it is the last one before the "of" or "in".;
+    #NOP -- "A pair of boots" and "A suit of armour" keep the last word, since nobody gets those by pair or suit.;
     #var bopWord {@worldDropBaseName{%1}};
+    #replace bopWord {{^(?:(?:a|an|the) )?(?:pair|suit|set) of }} {};
+    #replace bopWord {{ (?:of|in) .*$}} {};
     #replace bopWord {{[^a-z' -]}} {};
+    #replace bopWord {{ +(?:empowered|radiating|fluctuating) *$}} {};
+    #replace bopWord {{ +$}} {};
     #replace bopWord {{^.* }} {};
+    #if {"$bopWord" == ""} {
+        #return;
+    };
+    #if {$bopOnce} {
+        #if {&{bopTaken[$bopWord]}} {
+            #return;
+        };
+        #regex {$bopWord} {^{$bopNotGear}$} {
+            #var bopWord {};
+        };
+    };
     #if {"$bopWord" != ""} {
         .bop_get {$bopWord};
     };
@@ -59,6 +116,7 @@
     #class {bop_get_%1} {open};
     #action {{(?i)^.*%1.* flashes brilliantly when picked up!$}} {
         keep %1;
+        #var bopTaken[%1] 1;
     } {1};
     #NOP -- The answers when it didn't drop are hidden.;
     #action {{^There is no (?:%1 (?:in the corpse|here)|corpse here)\.$}} {

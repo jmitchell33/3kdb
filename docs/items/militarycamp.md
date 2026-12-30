@@ -4,10 +4,25 @@ Items from [Military Camp](../areas/militarycamp.md) in Science. In the game: `i
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
-| an M16 assault rifle |  |  | Soldier |
-| An MP Passcard |  |  | Soldier |
+| a .357 Magnum | Gun | WC 11 | Officer |
+| a bullet proof vest | Armour |  | Officer |
+| an M16 assault rifle |  |  | Soldier, Sergeant Rogers |
+| An MP Passcard |  |  | Soldier, Officer, Sergeant Rogers |
+| a sturdy looking riot-baton |  |  | Policeman |
 
 ## Details
+
+### a .357 Magnum
+
+- **WC in game:** 11 (edged) 5 (blunt)
+- **Weight:** not too heavy
+- **Examine:** Whoa! It's a real .357 Magnum, left over from the times before the war. This weapon is in perfect condition. This weapon's classifications: 11 (edged) 5 (blunt) This weapon has extended capabilities. This weapon gains benefits from your gun weapon skill. This weapon deals edged and blunt damage. A quick check of the clip reveals 100 rounds left. It doesn't look too heavy.
+
+### a bullet proof vest
+
+- **Resists in game:** 10 edged, 10 blunt, 7 energy, 7 poison, 7 radiation
+- **Weight:** light
+- **Examine:** This is a bullet proof vest of the kind that was used by elite forces before the war. It sure offers great protection. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 10 edged, 10 blunt, 7 energy, 7 poison, 7 radiation It looks light.
 
 ### An MP Passcard
 

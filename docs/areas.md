@@ -83,7 +83,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Diablo II](areas/diabloii.md) | 34 to 1.6M | Evil |  |  |
 | [Disney World](areas/disneyworld.md) | 92 to 27k |  |  | disneyworld |
 | [Dog Pound](areas/dogpound.md) | 373 to 7k | Good - 6 (cocker spaniel, collie, dachshund, fox terrier, german shepherd, retriever) |  | dogpound |
-| [Dr. Seuss' Hunches](areas/drseusshunches.md) | 3k to 9k |  |  |  |
+| [Dr. Seuss' Hunches](areas/drseusshunches.md) | 3.4k to 8.6k | Good - 14 (better hunch, down hunch, fourway hunch, happy hunch, little doggie, munch hunch, ...) |  | drseusshunches |
 | [Dragonball Z](areas/dragonballz.md) | 92 to 61k | Good - 7 (goku, krillin, scientist, street sweeper riding a zamboni, tien, yajirobe, ...) Evil - 1 (piccolo) Neutral - 4 (brontosaurus, filthy vulture, pterodactyl, sabertooth tiger) |  | dbz |
 | [Dragonlance Solace](areas/dragonlancesolace.md) | 92 to 6k | Good - 1 (tasslehoff burfoot) Evil - 1 (a rat) |  |  |
 | [Dundee Poachers](areas/dundeepoachers.md) | 751k to 16.8M | Neutral |  | dundee8, dundee63, dundee64, dundee65, dundee73, dundee83, dundee87, dundee1, dundee2, dundee12, dundee3, dundee13, dundee4, dundee14, dundee5, dundee6, dundee7, dundee15, dundee16, dundee17, dundee18 |
@@ -211,7 +211,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Teenage Mutant Turtles](areas/teenagemutantturtles.md) | 2k to 32k | Good - 2 (sewer rat, spider) Evil - 1 (evil shredder) Neutral - 14 (april o'neil, ace reporter, beebop, casey jones, donatello, foot clan member, horrible sewer monster, ...) |  |  |
 | [Tencho](areas/tencho.md) |  |  |  |  |
 | [Terra's Terrific Treehouse](areas/terrasterrifictreehouse.md) | 8k to 720M | Neutral | yes | treehouse, treehouse-easy, treehouse-blue, treehouse-red, treehouse-green, treehouse-white, treehouse-hammer, treehouse-purple, treehouse-poop |
-| [The Chronicles of Thomas Covenant](areas/chroniclesofthomascovenant.md) | 92 to 9k |  |  |  |
+| [The Chronicles of Thomas Covenant](areas/chroniclesofthomascovenant.md) | 71 to 80.7k | Good - 13 (beggar boy, counter girl, frightened boy, frightened man, frightened mom, frightened woman, ...) Evil - 21 (angry bill payer, baby mutant rattlesnake, bodyguard, deputy, disgruntled ex-postal worker, doomsday beggar, ...) Neutral - 2 (husband, tirosan the shopkeeper (sunburned)) |  | covenant |
 | [The Dragonbone Chair](areas/dragonbonechair.md) | 2k to 113k | 5 - Good 4 - Neutral 2 - Evil |  | dragonbonechair |
 | [The Enchanged Kingdom](areas/enchangedkingdom.md) | 35 to 23k |  |  |  |
 | [The Land v2.0](areas/landv20.md) | 33k to 5.6M | Good - 30 (atiaran, first mark bardol, healthy dog, healthy fox, healthy hedgehog, healthy mole, ...) Evil - 17 (big cavewight warrior, demondim fox, demondim hedgehog, demondim mole, demondim rabbit, demondim rat, ...) Neutral - 14 (binas, the unfettered one, eastron wind, ghost of bannor, ghost of elena, ghost of saltheart foamfollower, northron wind, ...) |  | land2 |
@@ -275,7 +275,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Altar of the Elements](areas/altaroftheelements.md) |  |  |  |  |
 | [An Amethyst Tower](areas/anamethysttower.md) |  |  |  |  |
 | [Ancient Dolmen](areas/ancientdolmen.md) | 156 to 6k | Evil - 3 (bandits) Good - 2 (children) |  | ancientdolmen |
-| [Ant Hole](areas/anthole.md) | 20k to 1.3M | Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 3 (loderia, primal centipede of density, mistral, primal centipede of steam, salinaal, primal centipede of salt) |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
+| [Ant Hole](areas/anthole.md) | 20k to 1.3M | Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 12 (arachnid beast, arachnid soldier, arachnid warrior, arachnus the arachdaemon (deity), corrinsyl the mosquito daemoness (horrid), hive queen, ...) Neutral - 31 (adamant of jade, adamant of quartz, adamant of spinel, amethyst entity, ant guard, ant nurse, ...) |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
 | [Arcanarton](areas/arcanarton.md) | 204 to 49k | Evil - 2 (dark bishop of arcanarton, follower of arcanarton) |  | arcanarton |
 | [Around the Town of Angelo](areas/aroundthetownofangelo.md) | 74 to 153k | Good - 3 (off-duty guard, town guard of angelo, town peasant) Evil - 7 (goliath, kargile, off duty tower guard, tower guard of the bronze order, tower guard of the golden order, tower guard of the silver order, ...) Neutral - 1 (castle servant) |  | angelo, angelo-elves, angelo-caves, angelo-forest, monteswell |
 | [Aruwin's Windmill](areas/aruwinswindmill.md) | 81 to 389 | Good - 1 (apprentice miller) Neutral - 1 (journeyman apprentice miller) |  | windmill |
@@ -324,10 +324,10 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Deep Mountain](areas/deepmountain.md) | 326 to 257M | Evil - 21 (aranow, carrion crawler (black), carrion crawler (blue), carrion crawler (green), carrion crawler (red), carrion crawler (white), ...) Neutral - 1 (enormous, vicious purple worm) |  | deepmountain |
 | [Demon Summoners](areas/demonsummoners.md) | 9k to 74k | Evil - 1 (rathanon, master summoner of the seventh circle) |  | demonsummoners |
 | [Der'Thalas](areas/derthalas.md) | 9k to 3.7M | Evil - 38 (dark treant (adult), dark treant (elder), dark treant (young), dark wraith (elven), deer (undead), der'thalas guard (ghostly), ...) Neutral - 2 (will o' wisp (hovering), young dark treant) |  | derthalas, derthalas-easy |
-| [Desert Keep](areas/desertkeep.md) | 11k to 42k |  |  |  |
+| [Desert Keep](areas/desertkeep.md) | 12k to 40.8k | Evil - 2 (reptus, the reptilian creature, sand devil) Neutral - 1 (wandering spirit) |  | desertkeep |
 | [Desert Nomad Village](areas/desertnomadvillage.md) | 18k to 48k | Good - 5 (nomadic man, nomadic woman, said (scholarly), shepherd, young girl) Neutral - 1 (goat) |  | nomads |
 | [Desert Palace](areas/desertpalace.md) | 8k to 73k | 2 - Evil 4 - Neutral 3 - Good |  | desertpalace |
-| [Desert Psionicist Tents](areas/desertpsionicisttents.md) | 19k |  |  |  |
+| [Desert Psionicist Tents](areas/desertpsionicisttents.md) | 19.4k to 24.9k | Good - 2 (mia, the desert psionicist, rilord, the desert psionicist) |  | taslen |
 | [Desert Tomb](areas/deserttomb.md) | 72k to 154k |  |  | deserttomb |
 | [Desert Tomb](areas/deserttomb2.md) |  |  |  |  |
 | [Devourer Cavern](areas/devourercavern.md) | 13k to 72k | Evil - 1 (superior mind flayer) |  | devourercavern |
@@ -366,7 +366,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Gargoyle Den](areas/gargoyleden.md) | 4k to 26k |  |  | gargoyleden |
 | [Gargoyle Lair](areas/gargoylelair.md) |  | Evil - 1 (gargoyle (sharp)) |  | gargoylelair |
 | [Garou Cave](areas/garoucave.md) | 360 to 4k | Good - 2 (shirokane, the guardian, silver wolf) |  | garoucave |
-| [Garrison](areas/garrison.md) | 73 to 9k | Good - 1 (soldier) |  |  |
+| [Garrison](areas/garrison.md) | 73 to 9k | Good - 3 (groom, lieutenant, soldier) Evil - 1 (sergeant) Neutral - 1 (horsefly) |  | garrison |
 | [Geloe's Cottage](areas/geloescottage.md) | 73 to 9k |  |  |  |
 | [Giant Camp](areas/giantcamp.md) | 3k to 47k | Evil - 1 (stone giant) Good - 1 (cave giant) Neutral - 1 (stone fish) |  | giantcamp |
 | [Gnoll Outpost](areas/gnolloutpost.md) | 374 to 46k | Evil - 3 (enslaved hobgoblin, gnoll acolyte, scrawny gnoll commander) |  | gnolloutpost |
@@ -400,7 +400,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Isle of Ao](areas/isleofao.md) | 29k to 181k | Evil - 11 (aasgeier, faelst, gesundheit, krug, mollig, phester, ...) |  | isleofao |
 | [Isle of Bones](areas/isleofbones.md) | 3k to 16k | Neutral - 4 (crab, seagull chick, skeletal guard, skeletal sailor) |  | isleofbones |
 | [Isle of Equinity](areas/isleofequinity.md) | 846 to 64k | Good - 9 (black mustang, brown haflinger, golden palomino, gray andalusian, light dun, red deer, ...) Evil - 2 (maugwolf, tyberius, dark knight of the iron lance) |  | isleofequinity |
-| [Isle of Kimlark](areas/isleofkimlark.md) | 156 to 427k* |  |  |  |
+| [Isle of Kimlark](areas/isleofkimlark.md) | 156 to 3.5M | Good - 20 (beautiful butterfly, brash seagull, cool crab, enormous salamander, fast sand spider, fat clam, ...) Evil - 8 (black knight, black pawn, black rook, gnome warlord, gnomish warrior, huge dragon, ...) Neutral - 1 (cursed minotaur) |  | kimlark |
 | [Isle of Vilanthia](areas/isleofvilanthia.md) | 92 to 44k | Neutral - 5 (large brown bear, large crab, small firenewt, tree viper, vilanthia, the witch) |  | isleofvilanthia |
 | [Jaffa's Lair](areas/jaffaslair.md) | 11k to 28k | Evil - 1 (devolgue demon) Neutral - 1 (arch mage jaffa) |  | jaffa |
 | [Javelin's Tower](areas/javelinstower.md) | 29k to 91k | Evil - 1 (flame giant (searing)) |  | javelinstower |
@@ -428,7 +428,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Marble Plinths](areas/marbleplinths.md) | 2M to 201M | Neutral - 1 (aspirant for the queen's favor) |  |  |
 | [Marsh Goblins](areas/marshgoblins.md) | 13k to 16k |  |  | marshgoblins |
 | [Masque](areas/masque.md) | 92k to 272k | Good - 1 (lost and bewildered knight) Evil - 4 (crysania, mistress of the dark waters, ghoul of the damned, phantom, shade) |  | masque |
-| [Maze](areas/maze.md) | 6k to 29k |  |  |  |
+| [Maze](areas/maze.md) | 5.5k to 75.5k | Evil - 3 (feron, the necromancer, small gnome, wandering kobold) Neutral - 5 (deghna, the ancient red dragon queen, pandar, guardian of the ancient halls, pandor, guardian of the ancient halls, rygophyr, ancient guardian, slimy amoeba) |  | maze |
 | [Medlar Castle](areas/medlarcastle.md) | 175 to 877k | Good - 3 (medlar guard captain (empowered), storm giant guard, wandering storm giant) Evil - 1 (celestial sorceress (darkened)) Neutral - 2 (rat, snowcat) |  | medlarcastle |
 | [Menhirs](areas/menhirs.md) | 34 to 78k | Evil - 1 (dark cleric) Neutral - 4 (horned owl, small deer, small furry vole, small gray mouse) |  | menhirs |
 | [Mine](areas/mine.md) | 34k to 119k | Good - 3 (dwarven miner, enslaved giant, troll prisoner) |  | mine |
@@ -470,14 +470,14 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Ravenloft Castle](areas/ravenloftcastle.md) | 151 to 12.8M | Evil - 31 (cracked skeleton, dark wraith, deadly wraith, doom guard, dusty skeleton, evil skeleton, ...) Neutral - 3 (death entity (ghostly), golem, skeleton guard) |  | rcastle |
 | [Ravenloft of the Past](areas/ravenloftofthepast.md) |  |  |  |  |
 | [Ravenloft](areas/ravenloft.md) | 39 to 494k | Neutral - 1 (nightmare), good - 1 (george weathermay), evil - 2 (coffer corpse, vampire bat) |  | ravenloft |
-| [Realm of the Verbeeg](areas/realmoftheverbeeg.md) | 3k to 262k |  |  |  |
+| [Realm of the Verbeeg](areas/realmoftheverbeeg.md) | 1.4k to 243k | Evil - 1 (azalin (lich)) Neutral - 9 (biggrin, bulky verbeeg, cave bat, dangerous verbeeg sentinel, ice golem, larva, ...) |  | verbeeg |
 | [Rich Mansion](areas/richmansion.md) | 12k to 32k | Neutral - 1 (red caped guard) |  | richmansion |
 | [Rilian's Alchemy Academy](areas/riliansalchemyacademy.md) | 3k to 29k | Neutral |  | rilians |
 | [Rimalkin Cave 2.0](areas/rimalkincave20.md) | 13M to 95M | Neutral |  | rimalkins |
 | [Rimalkin Cave](areas/rimalkincave.md) | 2k to 5k | Neutral - 2 (large rimalkin, small rimalkin) |  | rimalkin |
 | [Roc Nest](areas/rocnest.md) | 395 to 86k |  |  | rocnest |
 | [Roc's Nest](areas/rocsnest.md) | 71k to 74k |  |  |  |
-| [Rock Pile](areas/rockpile.md) | 24k to 24k |  |  |  |
+| [Rock Pile](areas/rockpile.md) | 22.9k to 23.5k | Neutral - 2 (fire lizard, sandling) |  | taslen |
 | [Rocky Hill](areas/rockyhill.md) | 3k to 41k | 8 - Evil |  | rockyhill |
 | [Ruined Dovaron School of Dark Magic](areas/ruineddovaronschoolofdarkmagic.md) |  |  |  |  |
 | [Ruins of an Old City](areas/ruinsofanoldcity.md) | 180 to 30k | Neutral |  | ruinsofanoldcity |
@@ -513,7 +513,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Stormrock Castle: Dark Forest](areas/stormrockcastledarkforest.md) |  | Evil Good |  | stormrock |
 | [Symbearn Crypt](areas/symbearncrypt.md) | 35k to 309k | Good - 1 (mysterious robed figure) Evil - 1 (foul wight) Neutral - 1 (kathaelis, the master bladesinger) |  | symbearncrypt |
 | [Talbo's Forest Home](areas/talbosforesthome.md) | 168 to 4k | Neutral - 5 (caterpillar, eagle, fox, squirrel, talbo the hobbit) |  | talbo |
-| [Taslen](areas/taslen.md) | 92 to 418k |  |  | taslen |
+| [Taslen](areas/taslen.md) | 92 to 418k | Good - 1 (sandman) Evil - 4 (changeling, impossibly huge whirling dust devil, large worm, vicious seeker) Neutral - 3 (giant scorpion, jackal pack leader, sleek fire asp) |  | taslen |
 | [Teek's Island](areas/teeksisland.md) | 26k to 57k | Good - 2 (gate guard, scared villager) Evil - 1 (villager (undead)) |  | teeksisland |
 | [Temple of Alythra](areas/templeofalythra.md) | 19k to 40k | Evil - 2 (apprentice cultist, junior cultist) |  | templeofalythra |
 | [Temple of Drackonus](areas/templeofdrackonus.md) | 156 to 99k | Good - 6 (egamarian high priest, pixie chef, pixie guard, pixie sweeper, ren ar of tredor, tran of tredor) Evil - 3 (death guardian, sinner, vulture) Neutral - 22 (bartender, black stallion, black stone gargoyle, blood general, blood shark, bouncer, ...) |  | templeofdrackonus |
@@ -676,7 +676,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [MicroTech](areas/microtech.md) | 6k to 40k | Good - 3 (beautiful secretary, microtech employee, microtech janitor) Evil - 4 (bill gates, microtech assembly worker, microtech dock worker, microtech guard) |  | microtech |
 | [Midways Space Station](areas/midwaysspacestation.md) |  | Good - 15 (burly looking man, chirping sparrow, corporate wage slave, drunken station worker, genetic engineer, iguana lounging on a branch, ...) Evil - 6 (angela myers, the midways station exec, haggard looking traveler, lynx stalking its prey, primly dressed secretary, python lying in ambush, weary station worker) Neutral - 2 (kirsten the midways barkeep, rastafarian) |  | midwaysspacestation, betterlate |
 | [Military Bunker](areas/militarybunker.md) | 827 to 90k | Neutral Evil |  | bunker |
-| [Military Camp](areas/militarycamp.md) | 3k to 31k |  |  |  |
+| [Military Camp](areas/militarycamp.md) | 3k to 31k | Good - 1 (secretary) Evil - 2 (commander princkutt, sergeant rogers) |  | militarycamp |
 | [MK ][ Machine](areas/mkmachine.md) | 15k to 807k | Good - 4 (cage, jax, liu, raiden) Evil - 3 (kintaro, shang, shao) |  |  |
 | [Mortimer's Church](areas/mortimerschurch.md) | 12k to 17k | Evil - 1 (lizard man (mutated)) |  | mortimer |
 | [Mos Eisley Cantina](areas/moseisleycantina.md) | 73 to 4k | Neutral - 9 (brown robed jawa, hammerhead ithorian, human, max rebo, rodian, shiny new stormtrooper, ...) |  | moseisleycantina |

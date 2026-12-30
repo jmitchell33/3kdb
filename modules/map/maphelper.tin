@@ -175,9 +175,10 @@
 #NOP -- rest of the walk would go from the wrong room. So in a fight there, go waits until it is over (the;
 #NOP -- arcade 24785 and title screen 24786 are outside the game);
 #alias {go} {
-    #NOP -- go with the flow is the game's own way out of the Aquarium's filtration pump, not a speedrun;
-    #if {"%0" == "with the flow"} {
-        #send {go with the flow};
+    #NOP -- These are the game's own ways on, not speedruns: with the flow leads out of the Aquarium's filtration pump,;
+    #NOP -- the others answer the riddles of Dr. Seuss' Hunches.;
+    #if {"%0" == "{with the flow|to barber shop|to bathroom|four ways|nowhere|up}"} {
+        #send {go %0};
         #return;
     };
     #if {$bloodarc_active} {
@@ -1393,6 +1394,8 @@
 #NOP Garrison;
 #NOP -- A soldier at the Guardpost turns you back until he is dead or has walked off.;
 #action {^The soldier will not let you pass!$} {.map_block soldier} {2};
+#NOP -- The sergeant in the office guards the lieutenant's door the same way.;
+#action {^The sergeant will not let you pass!$} {.map_block sergeant} {2};
 #NOP -- The crank (lower rope does the same) raises the rope when it is down, and without it nobody can climb out of the well.;
 #NOP -- .garrison_well is the map's way into the well. It looks at the rope first and only turns the crank when the rope is up.;
 #alias {.garrison_well}
@@ -1711,6 +1714,14 @@
 #action {^Spellbound, you stop and stare.$} {.map_block thammuz} {2};
 
 #NOP Ant Hole;
+#NOP -- The slide at the end of the long tunnel. The game does not show the room you land in, so a bot would wait there for good.;
+#NOP -- A look shows it and the bot goes on;
+#action {^your twisting and turning brings you to an abrupt halt!$}
+{
+    look;
+} {2};
+#NOP -- The magic wall to the encampment rejects you unless it knows you, the map had already moved in;
+#action {^You try to pass through the eastern wall, but bounce off!$} {mapUndo} {2};
 #NOP -- Scythius below the centipede hub, and the two spawn he splits into, bar the way down until they are dead.;
 #action {^Scythius blocks the path down.$} {.map_block spawn} {2};
 
@@ -1837,6 +1848,43 @@
 #action {^You lose your grip and tumble down the hill.} {.mapSlip} {2};
 #NOP -- A ruby-hued hummingbird guards the grate (smell rust, the way down to the Haywood Annex) until it is killed.;
 #action {^The bird flutters in front of the grate, blocking you from sniffing it.$} {.map_block hummingbird} {2};
+
+#NOP The Chronicles of Thomas Covenant;
+#NOP -- Sheriff Lytton on the County Highway (34914) keeps you out of the town until he is killed.;
+#action {^The Sheriff places his hand on your chest and pushes you backwards.$} {.map_block sheriff} {2};
+#NOP -- The deputies in the town do the same in the street they stand in.;
+#action {^The deputy places his hand on your chest and pushes you backwards.$} {.map_block deputy} {2};
+#NOP -- The deputy in the Road House (34912) keeps you out of the room behind him.;
+#action {^try to pass him but he pushes you back against a table.$} {.map_block deputy} {2};
+#NOP -- Moneybags keeps you out of the vault behind the bank (34969).;
+#action {^Moneybags angrily pushes you away.$} {.map_block banker} {2};
+#NOP -- The deacon keeps you from the altar behind the crack in the church (34945).;
+#action {^The deacon hisses in your direction: `Fool.} {.map_block deacon} {2};
+#NOP -- A Mutant Rattler in the snake warren guards the crack in its room.;
+#action {^The mutant doesn't let you!$} {.map_block mutant rattler} {2};
+#NOP -- The bodyguard at the RV park (34899) keeps you away from the motor homes.;
+#action {^{ *}The bodyguard sneers and shoves you back on your heels.$} {.map_block bodyguard} {2};
+
+#NOP Maze (Deghna);
+#NOP -- The small gnome at the top of the stairs (36165) lets nobody down until he is killed.;
+#action {^The gnome growls: NO! You can't go down!!$} {.map_block small gnome} {2};
+#NOP -- The gate to the wheel (36161) opens once the levers in both control rooms (36159 and 36162) point down.;
+#action {^You bump into the closed gate.$} {mapUndo} {2};
+#NOP -- The stairs behind the gnome work the other way round: magic closes them until both levers point up again.;
+#action {^You try to go down the stairs, but some magic prevents you from doing that.$} {mapUndo} {2};
+#NOP -- Pandor in the guard post (36169) keeps you out of the ancient halls until he is killed.;
+#action {^Pandor says: No, no one is allowed to go there.$} {.map_block pandor} {2};
+#NOP -- Pandar does the same in the other guard post (36170).;
+#action {^Pandar says: No, no one is allowed to go there.$} {.map_block pandar} {2};
+#NOP -- Rygophyr keeps you out of the hall of the dragon queen (36180).;
+#action {^Rygophyr roars: NO ONE CAN SEE DEGHNA!$} {.map_block rygophyr} {2};
+#NOP -- Without the jump the crack only turns you back.;
+#action {^You can't go {east|west}, since you would fall down into the crack.$} {mapUndo} {2};
+
+#NOP Dr. Seuss' Hunches;
+#NOP -- Two riddles need something you carry: the chair from the Nowhere Hunch's room and the Down Hunch's own hat.;
+#NOP -- Without it you stay where you are. The way over the abyss has weight 20 on the map, so walks out flee back instead.;
+#action {^Where's the {chair|hat}?!  Cuss if you don't have it, you're doomed!$} {mapUndo} {2};
 
 #NOP Haywood Annex;
 #NOP -- A large metal door south of the basement tunnels (52241) keeps you out of the room with the pods and the cell.;
@@ -3449,6 +3497,44 @@
 #NOP Ice Fishing;
 #action {^You are unable to climb the bank here.  It is very steep, and with all} {mapUndo}
 #action {^You can't go through a solid wall.  Try going around the shack, and} {mapUndo}
+
+#NOP Desert Keep;
+#NOP -- A sand devil wakes up on the first step north from the dark corners, and that step never happens.;
+#action {^The sand below you rises up and organizes into a creature right before$} {mapUndo} {2};
+
+#NOP Realm of the Verbeeg;
+#NOP -- The Ice Golem in the hidden alcove (36536) stands on the stairs down until he is killed.;
+#action {^The Ice Golem blocks your path.$} {.map_block ice golem} {2};
+#NOP -- The crawl to the lava pocket (53039) needs the glow stick from one of the bodies in room 1810, bent so it glows.;
+#action {^Why would you want to crawl around in the dark?$} {mapUndo} {2};
+
+#NOP Dragon Lair;
+#NOP -- The opening above the lair (18135) is only reached by flying.;
+#action {^There is no way for you to get up there.$} {mapUndo} {2};
+
+#NOP Isle of Kimlark;
+#NOP -- These ways show no room, so glance to get it, walks and bots wait for one.;
+#NOP -- They are the creek, the courtyard wall, the painting and its rent, the cottage door, the grate, the great door and the cleft.;
+#action {^You clench your teeth against the aching cold from the crystal$} {#send {glance}} {2};
+#action {^You are in the Good King's Forest!$} {#send {glance}} {2};
+#action {^the painting and find yourself%*elsewhere!$} {#send {glance}} {2};
+#action {^to the pleasant peasant cottage, and walk inside.$} {#send {glance}} {2};
+#action {^picture gallery, staring up at an odd-looking oil!$} {#send {glance}} {2};
+#action {^You wedge open the drain grate and climb down.  The grate$} {#send {glance}} {2};
+#action {^You head through the great door with fear and trembling!$} {#send {glance}} {2};
+#action {^from here!  That's for sure.$} {#send {glance}} {2};
+#NOP -- The White Knight and the Black Knight in the gallery (27347) guard both doorways until they are dead.;
+#action {^A Knight, who is really an Ass, waves you away from the opening.$} {.map_block knight} {2};
+#NOP -- The Huge Dragon in the cellar (27362) blocks the three passages until it is dead.;
+#action {^The dragon's great snout prevents any attempt to go in that$} {.map_block dragon} {2};
+#NOP -- A Very Big Gnome in the labyrinth (27397) holds the tunnel west until it is dead.;
+#action {^The Amulet glows and STILL the Big Gnome refuses to move aside!$} {.map_block gnome} {2};
+#NOP -- The throne (27348) lets nobody through to the treasure trove without the crystal from the labyrinth quest.;
+#action {^You try to sit on the throne but its wood repels you!$} {mapUndo} {2};
+#NOP -- The Very Big Gnome at the caldera (27319) lets nobody into the cave until it is dead.;
+#action {^The Big Gnome smacks you upside the head.  'No one', he$} {.map_block gnome} {2};
+#NOP -- The Forest Thief in the glade (27316) pushes you back on the way to the cone until he is dead.;
+#action {^The thief sneers and slaps you back and into the middle of the glen!$} {.map_block thief} {2};
 
 #NOP Ice Mountains (Verbeeg);
 #action {^The magical barrier is impenetrable.$} {mapUndo};

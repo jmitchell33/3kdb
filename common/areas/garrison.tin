@@ -1,0 +1,60 @@
+#class {garrison} {kill};
+#class {garrison} {open};
+
+#NOP -- Garrison (Fantasy): the armoury east of the office is locked.;
+#NOP -- The lieutenant, west of the office, drops the emerald key. The map's e exit at the door unlocks it, opens it and goes in.;
+
+#var gar_key 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the key off the lieutenant, only while the garrison bot runs.;
+#alias {.gar_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "garrison"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*ieutenant%*"} {
+        #return;
+    };
+    #class {gar_hold} {kill};
+    #class {gar_hold} {open};
+    #NOP -- The get and the keep go out together, or a corpse action bags the key in between. The keep line proves it is yours.;
+    #action {^You keep %*merald key.$} {
+        #var gar_key 1;
+    } {3};
+    #class {gar_hold} {close};
+    #delay {gar_hold} {#class {gar_hold} {kill}} {5};
+    get key from corpse;
+    keep key;
+};
+
+#NOP -- .gar_door <steps>: bot step in front of the armoury door. With the key the bot goes in.;
+#NOP -- Without it the bot leaves out that many steps, into the armoury and back, and carries on.;
+#alias {.gar_door} {
+    .pause;
+    #if {"$gar_key" != "1"} {
+        #echo {<faa>Garrison:<088> no emerald key, the armoury is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    #delay {gar_door} {..} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the key.;
+#NOP -- unkeep key takes the newest key, which can be one of your own. Then every key is kept again.;
+#alias {.gar_release} {
+    #undelay {gar_door};
+    #if {"$gar_key" == "1"} {
+        #class {gar_unkeep} {kill};
+        #class {gar_unkeep} {open};
+        #action {^You unkeep %*.$} {
+            #class {gar_unkeep} {kill};
+            #if {"%%1" != "%*merald key"} {
+                keep all key;
+            };
+        } {1};
+        #class {gar_unkeep} {close};
+        #delay {gar_unkeep} {#class {gar_unkeep} {kill}} {5};
+        unkeep key;
+    };
+    #var gar_key 0;
+};
+
+#class {garrison} {close};

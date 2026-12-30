@@ -3,6 +3,7 @@
 **Fantasy**, mob class 92 to 418k
 
 - **Creator:** Tensor
+- **Align:** Good - 1 (sandman) Evil - 4 (changeling, impossibly huge whirling dust devil, large worm, vicious seeker) Neutral - 3 (giant scorpion, jackal pack leader, sleek fire asp)
 - **Rewards:** About 60 coins a desert kill and about 2.6k from the undead scarecrow (with 7/7 fleecing), a sparkling ring from the undead scarecrow, the Ebony marble in the hay storage room
 - **Rooms:** 409
 - **Reset:** Natural, usually 30-50 minutes
@@ -21,13 +22,13 @@ One bot round gave 720 coins (with 7/7 fleecing) and 0 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A vicious seeker | 44,766 to 68,247 | 0 | 0 | 2 |  |
-| A jackal pack leader | 45,661 to 50,406 | 0 | 0 | 1 |  |
-| A large worm | 19,950 to 47,700 | 0 | 0 | 2 |  |
+| A vicious seeker | 41,491 to 68,247 | 0 | 0 | 2 |  |
+| A jackal pack leader | 44,999 to 50,406 | 0 | 0 | 1 |  |
+| A large worm | 19,950 to 48,091 | 0 | 0 | 2 |  |
 | A changeling | 18,748 to 37,102 | 53 | 60 | 2 |  |
-| A sleek fire asp | 18,686 to 31,785 | 0 | 0 | 1 |  |
-| A Giant Scorpion | 10,721 to 24,386 | 0 | 0 | 2 |  |
-| A sandman | 1,341 to 2,015 | 0 | 0 | 2 |  |
+| A sleek fire asp | 18,686 to 31,785 | 0 | 0 | 2 |  |
+| A Giant Scorpion | 10,721 to 25,400 | 0 | 0 | 2 |  |
+| A sandman | 1,341 to 2,108 | 0 | 0 | 2 |  |
 | A impossibly huge whirling dust devil | 14 to 16 | 0 | 0 | 2 |  |
 
 ## Mob info

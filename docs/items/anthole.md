@@ -4,6 +4,16 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| Ant blade |  |  | Ant Creature |
+| Ant cutter | Sword | WC 20 | Ant Guard, Ant Creature |
+| ant egg |  |  | Nurse |
+| ant scale mail | Armour |  | Ant Guard, Ant Creature |
+| ant splint mail |  |  | Ant Creature |
+| Bee honey |  |  | Giant Worker Bee, Giant Honey Bee |
+| Bee mandibles |  |  | Giant Honey Bee, Giant Worker Bee, Huge Bee |
+| Bee stinger |  |  | Giant Worker Bee, Huge Bee, Giant Honey Bee |
+| Bottle |  |  | Spider Creature, Ant Creature |
+| A cannon |  |  | Ant Guard |
 | Centipedal amulet of ice | Amulet |  | Centipedes |
 | Centipedal boots of steam | Boots | AC 80 | Centipedes |
 | Centipedal cloak of thunder | Cloak | AC 140 | Centipedes |
@@ -13,21 +23,55 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 | Centipedal lightning bands | Heavy body | AC 220 | Centipedes |
 | Centipedal ring of ash/smoke | Ring |  | Centipedes |
 | Centipedal shield of radiance | Shield | AC 140 | Centipedes |
+| A crimson, crystallite shard |  |  | Garnet Beast |
+| Crystal casing (greenish) |  |  | Creature of Jade |
+| Crystal casing (whitish) | Breastplate | AC 75 | Quartz Creature |
 | Crystal Chip | Light |  |  |
+| Giant bee exoskeleton |  |  | Giant Honey Bee, Huge Bee, Giant Worker Bee |
+| Giant bee honey |  |  | Giant Honey Bee, Huge Bee |
+| Giant bee scales |  |  | Giant Honey Bee, Giant Worker Bee, Huge Bee |
 | The Glass Boots | Boots | AC 150 | Crysmal |
+| Goldleaf |  |  | Spider Creature |
+| A greenish, crystallite shard |  |  | Creature of Jade |
+| Honey |  |  | Giant Worker Bee, Giant Honey Bee, Huge Bee |
+| Ivory |  |  | Spider Creature |
+| Large bee stinger |  |  | Giant Drone Bee |
+| Lava |  |  | Ant Creature |
 | Mandibles of Arachnus (enchanted) | Exotic | WC 50 | Arachnus the Arach Daemon |
 | Mantidal talisman of water | Amulet |  | Hydronius, Guardinal Mantid of Water |
 | Proboscis of Corrinsyl (enchanted) | Polearm | WC 50 | Corrinsyl the Mosquito Daemoness |
+| quartz crystal |  |  | Nurse |
 | Razor of Scythius (enchanted) | Dagger | WC 55 | Spawn of Scythius |
 | Rod of Lordly Might | Mace | WC 100 | Prysmyia, Goddess of Light |
 | Shard of Crystal | Misc |  | Crystals |
+| A shard of sapphire crystal |  |  | Sapphire Crystal |
+| A shard of spinel crystal |  |  | Spinel Entity |
+| Spider Mandibles | Exotic | WC 12 | Spider Creature |
 | spider scale mail | Heavy body | AC 50 | Spider Creature |
 | Stinger of Toxylia (enchanted) | Polearm | WC 70 | Hellswarm |
-| Valor of Arachnus | Heavy body | AC 210 | Arachnus the Arch Daemon |
+| Valor of Arachnus | Heavy body | AC 210 | Arachnus the Arachdaemon |
 | Valor of Arachnus (bp) | Breastplate | AC 119 | Arachnus the Arch Daemon |
 | Whetstone | Misc |  |  |
+| A whitish, crystallite shard |  |  | Quartz Creature |
 
 ## Details
+
+### Ant cutter
+
+- **WC in game:** 20 (edged)
+- **Level:** 10
+- **Weight:** light
+- **Examine:** A very sharp blade weapon made of quartz crystal. The serrated blade feels like a razor. This weapon is in perfect condition. This weapon's classifications: 20 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks light.
+
+### ant egg
+
+- **Examine:** This is an egg of the ant folk. Later on, the egg will hatch into a larva, then grow into an adult. It would take considerable effort to lift this.
+
+### ant scale mail
+
+- **Resists in game:** 14 edged, 14 blunt
+- **Weight:** not too heavy
+- **Examine:** A suit of ant scales fitted together to form a protective suit of armour. This suit is of higher quality and protection than others you've seen. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 14 edged, 14 blunt It doesn't look too heavy.
 
 ### Centipedal amulet of ice
 
@@ -99,6 +143,10 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 - **Spawns:** random reset
 - **About:** Excellent protection, does not break. Part of the ten piece Centipedal Set. The centipedes are very strong, and some are immune to certain spells. While Mistral, Vacuual, Sinder or Wistana live, filaments block the way out of the area.
 
+### Crystal casing (whitish)
+
+- **Resists:** edged 10, blunt -8, fire 8, ice 8, acid 8, electric 8, mind 8, energy 17, poison 8, radiation 8
+
 ### Crystal Chip
 
 - **Note:** Light source. From Fantasy: \<portal, 12n, leave, 8n, 4e, 10n, 10e, 2n, e, d, in\> Return to Fantasy: \<u, w, 2s, 16w, 4s, 3w, portal\> Once you're in the area, travel \<3n, w, n, 2w, s, w, 3n, 2e, n, e, s, e, d\> \<4s, 3e, 2n, e, s, e, 2s, e, s, e\> \<s, w, 2s, e, s, 3e, n, d\> Beyond this point there will be blocking mobs (in the 30k range). \<kill warrior\> to clear. \<4s, sw, s, 2se, sw, se, s, sw, 2s, w\> \<n, 2nw, 2w, 2s, sw, search rubble, get chip\> (+1 permanent light) from anthole's crystal warrior sub-area. Return to Fantasy: \<ne, 2n, 2e, 2se, s, e, 2n, ne, n, nw\> \<ne, 2nw, n, ne, 4n, up, s, 3w, n, w\> \<2n, e, n, w, n, w, 2n, w, n, w, 2s\> \<3w, 4n, up, w, n, w, s, 2w, 3s, e, n\> \<2e, s, e, 4s, up, w, 2s, 10w, 10s\> \<4w, 8s, enter, 12s, portal\>
@@ -129,9 +177,13 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 ### Proboscis of Corrinsyl (enchanted)
 
 - **Damage:** acid 50
-- **Mob:** Corrinsyl the Mosquito Daemoness
 - **Mob class:** 1.6M
 - **About:** Excellent acid damage. Has a special, not known what it does. Corrinsyl is very dangerous, do not fight her alone.
+
+### quartz crystal
+
+- **Weight:** light
+- **Examine:** A clear crystal made of shining quartz. The ant folk mine these crystals for food. It looks light.
 
 ### Razor of Scythius (enchanted)
 
@@ -165,13 +217,22 @@ Items from [Ant Hole](../areas/anthole.md) in Fantasy. In the game: `idata ant h
 - **Weight:** heavy
 - **Examine:** This slender crystal glows softly with an inner light which casts forth a soft pink glow. The shard has many fractures at one end which appear to have been engraved carefully into the shard. It looks heavy.
 
+### Spider Mandibles
+
+- **WC in game:** 12 (edged)
+- **Weight:** heavy
+- **Examine:** A large set of spider mandibles, taken from a giant spider. Although awkward due to their size, they might serve as a decent weapon\\; they are quite sharp. They might also have some minor cosmetic value. This weapon is in perfect condition. This weapon's classifications: 12 (edged) This weapon has extended capabilities. This weapon gains benefits from your exotic weapon skill. This weapon deals edged damage. It looks heavy.
+
 ### spider scale mail
 
 - **Resists:** edged 25, blunt 25
-- **Mob:** Spider Creature
 - **Mob class:** 100k-200k
 - **Spawns:** every reset
 - **About:** Breakable. Sufficient vs edged and blunt, poor in all else. Fairly easy to get. Decent armour, can break. Not every spider creature carries it.
+- **Resists in game:** 25 edged, 25 blunt
+- **Level:** 10
+- **Weight:** heavy
+- **Examine:** A suit of chitinous scales fitted together to form a very protective suit of armour. This suit is of greater quality and protection than others you have seen. The armour is in perfect condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 25 edged, 25 blunt It looks heavy.
 
 ### Stinger of Toxylia (enchanted)
 

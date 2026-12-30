@@ -9,7 +9,7 @@
 - **Rooms:** 11
 - **Getting there:** portal, 7w, 8s, e, charter vilanthia, swim, s, se
 - **Getting back:** 2nw, w, 6n, 2e, enter, 12e, portal
-- **Note:** While exploring the Seacave, don't forget to 'gather' along the way, especially if you're looking for the swimming trunks. You can 'gather' multiple times in each of the rooms 'On the Rocks'. Once you find The freshly slain corpse of A swimmer, 'search corpse' and 'get all from corpse'. The game's arealist calls this area Sea Cliffs. Swimming to the small cave needs the trunks, the bot leaves it out. Bartek lives at the far end of the sea cave past the boulder, his tentacles hit on the way.
+- **Note:** While exploring the Seacave, don't forget to 'gather' along the way, especially if you're looking for the swimming trunks. You can 'gather' multiple times in each of the rooms 'On the Rocks'. Once you find The freshly slain corpse of A swimmer, 'search corpse' and 'get all from corpse'. The game's arealist calls this area Sea Cliffs. Swimming to the small cave needs the trunks, the bot leaves it out. Bartek lives at the far end of the sea cave past the boulder, his tentacles hit on the way. Push boulder until your feet slip to get down there, and search cave behind him for the snow shovel Seahaven needs.
 - **Bot mobs:** A Sea Snake, A Fur Seal, A Sea Lion, A Carpet Anemone, Tentacle of Bartek, Head of Bartek
 - **Bots:** `seacave`
 - **More:** Sea Cliffs: Beach with furry, cuddly looking animals. More dangerous than it looks. Sea Cliffs: Southwest of Wayhaven. Beach with furry, cuddly looking animals. More dangerous than it looks.

@@ -648,6 +648,7 @@
     #var bid[potions] 0;
     #var bid[smuggled] 0;
     #var bid[newbags] 0;
+    #var bid[pocketed] 0;
     #foreach {*bid_inv[]} {bid_i} {
         #if {!$bid_inv[$bid_i][kept]} {
             #var bid_n {$bid_inv[$bid_i][name]};
@@ -657,7 +658,12 @@
             #regex {$bid_n} {{(?i)potion of experience}} {
                 #math bid[potions] {$bid[potions] + $bid_inv[$bid_i][qty]};
             };
-            #if {"$smug[on]" == "1"} {
+            #var bid_pk {@bid_pocket_name{$bid_n}};
+            #if {"$bid_pk" != ""} {
+                #send {keep $bid_pk};
+                #math bid[pocketed] {$bid[pocketed] + 1};
+            };
+            #elseif {"$smug[on]" == "1"} {
                 .bid_smuggle_one {$bid_n};
             };
             #elseif {"$bid[state]" != "floor" && "$bid[state]" != "box" && @bid_protected{$bid_n}} {
@@ -675,17 +681,34 @@
         keep all bag;
         .bid_echo {kept $bid[newbags] new loot bags, bagcount counts them in.};
     };
+    #if {$bid[pocketed] > 0} {
+        .bid_echo {kept $bid[pocketed] of the things from your pocket.};
+    };
     #if {$bid[smuggled] > 0} {
         .bid_echo {smuggling $bid[smuggled] world drops and artifacts.};
     };
     .bid_sync {$bid[check_next]};
 };
 
+#NOP -- @bid_pocket_name{<item>}: the words to keep it by when it may never leave with a trip, even out of the deep pocket, else nothing.;
+#NOP -- Every trip empties the pocket, so .bid_check_inv keeps it before anything is dropped, donated or sold.;
+#function {bid_pocket_name} {
+    #var result {};
+    #regex {%1} {{(?i)^(?:(?:a|an|the) )?(celestial satchel of balance)}} {
+        #format result {%l} {&2};
+    };
+};
+
 #NOP -- 1 for what is never sold or disposed of: potions of experience, loot bags, world drops and artifacts;
 #function {bid_protected} {
     #var bid_pr {%1};
+    #NOP -- Things that live in the deep pocket. Asked first, since a function called in here sets result itself.;
+    #var bid_pr_pocket {@bid_pocket_name{$bid_pr}};
     #var result 0;
     #regex {$bid_pr} {{(?i)potion of experience|chaos mall shopping bag|bag of honey nut clusters|[a-z]+ flask [(]purple liquid[)]|phylactery|zot boon}} {
+        #var result 1;
+    };
+    #if {"$bid_pr_pocket" != ""} {
         #var result 1;
     };
     #if {!$result && &worldDropNames && "$worldDropNames" != ""} {

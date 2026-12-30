@@ -1,0 +1,117 @@
+#class {realmoftheverbeeg} {kill};
+#class {realmoftheverbeeg} {open};
+
+#NOP -- Realm of the Verbeeg (Fantasy): the platforms in the ether behind the summoning circle.;
+#NOP -- They are a grid of 3 by 4 that goes around at every edge. Which jumps are open changes with every reset, and so do the descriptions.;
+#NOP -- The map has every jump, and one that is not open now is refused with the plain line for a missing exit.;
+
+#NOP -- .vb_start: the bot forgets the platforms of the last lap when it steps into the ether.;
+#alias {.vb_start} {
+    #unvar vb_seen;
+    #list vb_back clear;
+    .ride verbeeg_ether;
+};
+
+#NOP -- .vb_jump: one bot step in the ether. It jumps to a platform not seen yet that the room line shows as open, else one jump back.;
+#NOP -- Back on the first platform with nothing left it takes the rip, and the bot goes on after its own rip step.;
+#alias {.vb_jump} {
+    #var vb_exits {};
+    #regex {$room_short} {{\(([a-z,]+)\)}} {
+        #var vb_exits {,&2,};
+    };
+    #map get roomvnum vb_here;
+    #map get roomexits vb_links;
+    #var vb_seen[$vb_here] 1;
+    #var vb_go {};
+    #foreach {n;e;s;w} {vb_dir} {
+        #if {"$vb_go" == "" && "$vb_exits" == "%*,$vb_dir,%*" && !&{vb_seen[$vb_links[$vb_dir]]}} {
+            #var vb_go {$vb_dir};
+        };
+    };
+    #if {"$vb_go" != ""} {
+        #list vb_back insert 1 {@oppositeDir{$vb_go}};
+        $vb_go;
+        #return;
+    };
+    #if {&vb_back[] > 0} {
+        #var vb_go {$vb_back[1]};
+        #list vb_back delete 1;
+        $vb_go;
+        #return;
+    };
+    #list bot[steps] find {rip} vb_i;
+    #if {$vb_i > 0} {
+        #var bot[step] {$vb_i};
+    };
+    rip;
+};
+
+#NOP -- The bot in the dark part of the ice cave. No room line comes there and no light helps, so the dark line counts as the room.;
+#NOP -- What lives there attacks at once. The kill makes the bot look again, and that look gives a dark line too.;
+#alias {.vb_dark} {
+    #delay {vb_dark} {.vb_dark_room} {1};
+};
+
+#alias {.vb_dark_room} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "verbeeg" || "$bot[paused]" == "1"} {
+        #return;
+    };
+    #if {$incombat} {
+        .vb_dark;
+        #return;
+    };
+    #var bot[foundmob] 0;
+    .determineBotAction;
+};
+
+#NOP -- .vb_stick: the bot takes the glow stick from the second body. There is one each reset, and it only works in this cave.;
+#NOP -- The keep line shows whether you carry one, a stick you had before counts too.;
+#alias {.vb_stick} {
+    #var vb_stick 0;
+    #class {vb_stick} {kill};
+    #class {vb_stick} {open};
+    #action {^You keep %*glow stick.$} {
+        #class {vb_stick} {kill};
+        #var vb_stick 1;
+    } {3};
+    #class {vb_stick} {close};
+    #send {search body 2};
+    #send {keep glow stick};
+    #delay {vb_stick} {#class {vb_stick} {kill};glance} {2};
+};
+
+#NOP -- .vb_crawl: the bot lights the stick and crawls into the lava pocket. Without a lit stick nobody gets in, so it leaves the pocket out.;
+#alias {.vb_crawl} {
+    #if {"$vb_stick" != "1"} {
+        #delay {vb_crawl} {.vb_no_crawl} {0.5};
+        #return;
+    };
+    #send {bend glow stick};
+    #delay {vb_crawl} {crawl} {1};
+};
+
+#NOP -- The step after .vb_crawl crawls back out, so it is skipped when the bot never got in.;
+#alias {.vb_no_crawl} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "verbeeg"} {
+        #return;
+    };
+    #echo {<fca>Verbeeg: no lit glow stick, the bot leaves out the lava pocket.<088>};
+    #math bot[step] {$bot[step] + 1};
+    glance;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin).;
+#alias {.vb_release} {
+    #undelay {vb_dark};
+    #undelay {vb_stick};
+    #undelay {vb_crawl};
+    #class {vb_stick} {kill};
+    #if {"$vb_stick" == "1"} {
+        unkeep glow stick;
+    };
+    #var vb_stick 0;
+    #unvar vb_seen;
+    #unvar vb_back;
+};
+
+#class {realmoftheverbeeg} {close};
