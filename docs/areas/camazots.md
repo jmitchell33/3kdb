@@ -5,7 +5,7 @@
 - **Creator:** Mischief
 - **Align:** 2 Good, 3 Evil
 - **Reset:** Natural reset (30m - 1h)
-- **Rewards:** Quest - #61 Pub Crawl
+- **Rewards:** Quest - #68 Pub Crawl
 - **Rooms:** 19
 - **Getting there:** enter, u, 4n, d, 11n, 2e, enter
 - **Getting back:** leave, 2w, 11s, u, 4s, d, out
@@ -18,12 +18,12 @@
 
 ## Counted kills
 
-One bot round gave 6,232 coins (with 7/7 fleecing) and 8 items.
+One bot round gave 6,232 coins (with 7/7 fleecing) and 8 items, and 100 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Icodileies | 125,968 to 144,529 | 2,271 | 2,340 | 3 |  |
-| Demon Guard | 42,059 to 43,960 | 1,659 | 2,234 | 1 | Energy cell, Laser Sword, Camazot Armour |
+| Icodileies | 125,968 to 144,529 | 2,271 | 2,340 | 101 |  |
+| Demon Guard | 42,059 to 43,960 | 1,659 | 2,234 | 2 | Energy cell, Laser Sword, Camazot Armour |
 | One armed old man | 5,067 to 5,315 | 734 | 806 | 0 | Vibrobat |
 | Scared little old woman | 92 | 180 | 180 | 0 | Camazots Flyer |
 

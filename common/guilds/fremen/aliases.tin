@@ -91,62 +91,86 @@
 #NOP -- donate corpses to shimoom;
 #var go_donate_water 0;
 #alias {donate_water1} {
-    #if $go_donate_water {#NOP} {
-        #map get roomvnum donate_go_back;
-            #if {"$area" == "Chaotic Sewers"} {.stop;#var sewer_winch 1} {#var sewer_winch 0};
-            go fremen_shimoom;
-            #line oneshot #action {The Wisdom Board containing %*} {
-                #math tmpTotal {$corpses[total] - 1};
-                unwrap all;
-                deslab all;
-                #if {$corpses[cooler] > 0} {
-                    #${corpses[cooler]} {uncooler corpse};
-                };
-                #action {eyes glow bright green upon the fallen} {
-                    #math tmpTotal {$tmpTotal + 1};
-                } {1};
-                #delay 4 {.calcLJDonate $tmpTotal;#unaction {eyes glow bright green upon the fallen}};
-            } {1};
-        #var go_donate_water 1;
+    #if {$go_donate_water && "$trip[state]" != "idle"} {
+        #return;
+    };
+    #var go_donate_water 1;
+    #if {"$area" == "Chaotic Sewers"} {
+        .stop;
+        #var sewer_winch 1;
+    } {
+        #var sewer_winch 0;
+    };
+    #NOP -- .calcLJDonate goes back (.trip_back) once it is done.;
+    .trip {Shimoom} {fremen_shimoom} {.donate_water1_work} {hold} {.donate_water1_home};
+};
+
+#alias {.donate_water1_work} {
+    #math tmpTotal {$corpses[total] - 1};
+    unwrap all;
+    deslab all;
+    #if {$corpses[cooler] > 0} {
+        #${corpses[cooler]} {uncooler corpse};
+    };
+    #action {eyes glow bright green upon the fallen} {
+        #math tmpTotal {$tmpTotal + 1};
+    } {1};
+    #delay {donate_water1} {
+        .calcLJDonate $tmpTotal;
+        #unaction {eyes glow bright green upon the fallen};
+    } {4};
+};
+
+#alias {.donate_water1_home} {
+    #var go_donate_water 0;
+    #if {$trip[bot] && "$bot[active]" == "1"} {
+        ..;
     };
 };
 
 #NOP -- This donate restarts bot from entrance, since some areas will result in running through aggros;
 #alias {donate_water2} {
-    #if $bot[active] {#var bot_resume 1;.pause} {#var bot_resume 0};
-    #map get roomvnum donate_go_back;
-    #if {"$area" == "Chaotic Sewers"} {.stop;#var sewer_winch 1} {#var sewer_winch 0};
-    #if {"$area" == "Section Z"} {pause game;#var section_z 1} {#var section_z 0;};
+    #if {"$area" == "Chaotic Sewers"} {
+        .stop;
+        #var sewer_winch 1;
+    } {
+        #var sewer_winch 0;
+    };
+    #if {"$area" == "Section Z"} {
+        #var section_z 1;
+    } {
+        #var section_z 0;
+    };
     #if {"$lastbot[area]" == "Dundee Swamp"} {
         #map run 3148;give all to hunter
     };
-    go fremen_shimoom;
-    #line oneshot #action {The Wisdom Board containing %*} {
-        unwrap all;
-        deslab all;
-        #if {$corpses[cooler] > 0} {
-            #${corpses[cooler]} {uncooler corpse};
+    .trip {Shimoom} {fremen_shimoom} {.donate_water2_work} {hold};
+};
+
+#alias {.donate_water2_work} {
+    unwrap all;
+    deslab all;
+    #if {$corpses[cooler] > 0} {
+        #${corpses[cooler]} {uncooler corpse};
+    };
+    #delay {donate_water2} {
+        #300 {#3 {fill all;donate all};reclaim};
+        #NOP -- A Section Z bot goes back into its game. Any other bot starts over from its entrance.;
+        #if {$trip[bot] && !$section_z} {
+            #var trip[bot] 0;
+            #var trip[state] idle;
+            .trip_portals_back;
+            #delay {donate_water_bot} {
+                touch cairn rune;
+                reclaim;
+                reclaim;
+                reclaim;
+                +${lastBot[alias]};
+            } {20};
+        } {
+            .trip_back;
         };
-        #delay 4 {
-            #300 {#3 {fill all;donate all};reclaim};
-            #if $bot_resume {
-                .pause;
-                #if $section_z {
-                    go sz;
-                    unpause game;
-                    .unpause;
-                } {
-                    #delay 20 {
-                        touch cairn rune;
-                        reclaim;
-                        reclaim;
-                        reclaim;
-                        +${lastBot[alias]};
-                    };
-                };
-            };
-        };
-    } {1};
+    } {4};
 };
 
 #alias {.calcLJDonate} {
@@ -166,14 +190,15 @@
                 #NOP -- should be at least 1 corpse left on the ground to get water back;
                 #3 reclaim;
                 wrap all;
-                go fremen_back;
-                #line oneshot #action {A rocky plateau (w,board spacecraft)} {
+                #if {$sewer_winch} {
+                    #NOP -- Out of the sewers the way back is the winch rune, from the bank.;
+                    #var trip[state] idle;
                     #var go_donate_water 0;
-                    #if {$sewer_winch} {
-                        #line oneshot #action {Dead End (s)} {#delay 4 {-sewers}};
-                        go bank;deposit all;touch winch rune
-                    } {#map run $donate_go_back};
-                } {1};
+                    #line oneshot #action {Dead End (s)} {#delay 4 {-sewers}};
+                    .trip {the bank} {bank} {deposit all;touch winch rune} {stay};
+                } {
+                    .trip_back;
+                };
             };
         };
     };

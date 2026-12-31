@@ -4,14 +4,14 @@
 
 - **Creator:** Jeffo
 - **Align:** 3 : Evil 1 : Neutral 1 : Good
+- **Rewards:** Submachine Gun (enhanced), Body Armour and high capacity ammo clips (guards), Modified Body Armour (bar guard), Greasy Wrench (mechanic), homemade flamethrower (enhanced) and steel fuel pod (attendant) Coins - none, the mobs carry no gold
 - **Rooms:** 5
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 5n, 7w, road
 - **Getting back:** road, 7e, 5s, u, 4s, d, out
-- **Rewards:** Submachine Gun (enhanced), Body Armour and high capacity ammo clips (guards), Modified Body Armour (bar guard), Greasy Wrench (mechanic), homemade flamethrower (enhanced) and steel fuel pod (attendant) Coins - none, the mobs carry no gold
-- **Note:** The gatehouse guard blocks enter until he is killed. Inside are the courtyard, a garage (the mechanic sells ammo from the cabinet: buy high, anti, pod or reg), the recharging station and the bar. No coins.
 - **Bot mobs:** A well armed guard, A grimy mechanic, A recharging attendant
-- **Bots:** lastchancetruckstop
+- **Bots:** `lastchancetruckstop`
+- **Note:** The gatehouse guard blocks enter until killed. Gatehouse, courtyard, garage (mechanic sells ammo from the cabinet), recharging station and bar. 3 guards, a mechanic and an attendant, no coins.
 - **More:** Small, with a good amount of gear to sell. Mobs are 13k to 48k with a lot of hp, not aggressive, and do not hunt.
 
 [All areas](../areas.md)

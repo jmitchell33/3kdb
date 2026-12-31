@@ -5,7 +5,7 @@
 - **Creator:** Bran
 - **Align:** Evil - 1 (skeletal warrior), good - 1 (sholitia nothorin the unseen thief/mage)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #1 Marbles Quest - #61 Pub Crawl
+- **Rewards:** Quest - #1 Marbles Quest - #68 Pub Crawl
 - **Rooms:** 32
 - **Getting there:** portal, 7w, 8s, e, charter serinth
 - **Getting back:** board ferry, w, 8n, 7e, portal

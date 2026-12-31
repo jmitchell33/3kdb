@@ -28,8 +28,8 @@ One bot round gave 75,477 coins (with 7/7 fleecing) and 70 items, and 2,500 bonu
 | Candi the PleasureMaster | 274,255 to 277,569 | 1,414 | 1,480 | 102 |  |
 | Netta the CyberWhore | 231,229 to 247,657 | 1,446 | 1,449 | 102 | CyberBitch Dermal Plating |
 | A mentally disturbed homeless man | 223,385 to 231,827 | 84 | 84 | 3 | A Purple Heart Medallion |
+| A male midget whore | 198,480 to 213,099 | 1,471 | 1,536 | 103 | Midget Bitchmail |
 | A cheap-looking whore | 189,246 to 207,415 | 653 | 751 | 102 | Bitch Hide, Bitch Boots |
-| A male midget whore | 198,480 to 198,956 | 1,471 | 1,536 | 103 | Midget Bitchmail |
 | A midget whore | 185,861 to 198,379 | 1,190 | 1,488 | 3 | Midget Bitchmail |
 | A big fat whore | 178,213 to 198,105 | 1,443 | 1,536 | 101 | Bitch Plate, Bitch Boots |
 | Nigel Grant | 191,393 to 197,545 | 2,221 | 2,263 | 101 |  |
@@ -38,7 +38,7 @@ One bot round gave 75,477 coins (with 7/7 fleecing) and 70 items, and 2,500 bonu
 | A skinny whore | 152,746 to 164,540 | 1,678 | 1,761 | 103 | Bitch Boots, Bitch Blade |
 | An undressed male customer | 72,710 to 144,938 | 915 | 1,070 | 101 | Bitch Plate, Bitch Boots, Skoal |
 | An old, wrinkled whore | 122,897 to 134,487 | 866 | 1,063 | 101 | Skoal, Bitch Boots |
-| A bitter homeless man | 91,792 to 105,301 | 21 | 38 | 102 |  |
+| A bitter homeless man | 91,792 to 107,589 | 21 | 38 | 102 | A Purple Heart Medallion |
 | A naked female customer | 76,092 to 78,183 | 1,318 | 1,533 | 1 | Bitch Plate |
 | A rich customer | 54,906 to 55,676 | 2,048 | 2,160 | 1 |  |
-| A New York pigeon | 25,056 to 26,226 | 0 | 0 | 1 |  |
+| A New York pigeon | 24,783 to 26,226 | 0 | 0 | 2 |  |

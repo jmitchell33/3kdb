@@ -1,0 +1,70 @@
+#class {bot} {kill};
+#class {bot} {open};
+
+#var check_room 0;
+
+#var bot_message_1 '---- TREEHOUSE STEPPER ----';
+#var bot_message_2 '---- POOP MARBLE ----';
+#show $bot_message_1;#show $bot_message_2;
+
+#var bot[path] {n;w;w;w;ne;ne;n;n;nw;sw;sw;nw;nw;nw;ne;ne;ne;ne;se;se;se;s;{get hammer;keep hammer;n};nw;nw;nw;ne;ne;e;{bow;.tp_plant}};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A Root Warrior} {target} {warrior}}};
+#list botmobs add {{{long} {An Earthen Spirit} {target} {spirit}}};
+#list botmobs add {{{long} {A Guardian Branch} {target} {guardian}}};
+#list botmobs add {{{long} {Tree Guardian} {target} {guardian}}};
+#list botmobs add {{{long} {Earth Elemental} {target} {elemental}}};
+#list botmobs add {{{long} {Earth Elemental Lord} {target} {elemental}}};
+#list botmobs add {{{long} {Minor Earth Elemental} {target} {elemental}}};
+#list botmobs add {{{long} {Terra, Knight of Earth} {target} {terra}}};
+
+
+#NOP -- .tp_plant: in the garden at the end both pieces of bark go into the hammer, and each next step waits for the game's line.;
+#NOP -- It has its own class, since the bot is done as soon as the garden is reached. Without two pieces nothing is planted.;
+#alias {.tp_plant}
+{
+    #class {tp_plant} {kill};
+    #class {tp_plant} {open};
+    #var tp_bark 0;
+    #action {^You put the iridescent bark up to the hole in the hammer and it is sucked in!$}
+    {
+        #math tp_bark {$tp_bark + 1};
+        #if {$tp_bark == 2}
+        {
+            #undelay {tp_short};
+            plant hammer;
+            shake tree;
+        };
+    };
+    #NOP -- The dog follows you out of the garden, it does not show up in there.;
+    #action {^Okay, not that surprising, it was a dogwood tree.$}
+    {
+        n;
+    };
+    #action {^A barking dog bounds happily into the room.$}
+    {
+        shoo barky;
+    };
+    #action {^The dog looks disappointed.%*$}
+    {
+        clean poop;
+    };
+    #action {^You hold your nose and clean up the poop!%*$}
+    {
+        keep poop marble;
+        #echo {<ffa>Poop Marble: you have it, return it to Lena.<088>};
+        #delay {tp_end} {#class {tp_plant} {kill}} {1};
+    };
+    #class {tp_plant} {close};
+    #delay {tp_short}
+    {
+        #echo {<faa>Poop Marble: two pieces of bark are needed, so the hammer is not planted.<088>};
+        #class {tp_plant} {kill};
+    } {5};
+    insert bark;
+    insert bark;
+};
+
+#class {bot} {close};
+#read common/bot/generic.tin;

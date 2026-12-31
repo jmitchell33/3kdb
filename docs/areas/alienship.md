@@ -4,7 +4,7 @@
 
 - **Creator:** Distortion
 - **Align:** 16 : Neutral 1 : Good, evil - 1 (ragnok aspian)
-- **Rewards:** Stat boosting gear Quest - #102 Durskaen, A Laser Rifle, A Laser Cartridge, Power Bar (the aliens), A Scalpel (Surgeon), about 500 coins a kill (up to 1300) Items - A Laser Cartridge (Sectoid, Despian, Floater), A Laser Rifle (Sectoid, Despian, Floater), Power Bar (Sectoid, Floater, Muton), A Scalpel (Surgeon)
+- **Rewards:** Stat boosting gear Quest - #110 Durskaen, A Laser Rifle, A Laser Cartridge, Power Bar (the aliens), A Scalpel (Surgeon), about 500 coins a kill (up to 1300) Items - A Laser Cartridge (Sectoid, Despian, Floater), A Laser Rifle (Sectoid, Despian, Floater), Power Bar (Sectoid, Floater, Muton), A Scalpel (Surgeon)
 - **Rooms:** 58
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 21n, 11w, enter

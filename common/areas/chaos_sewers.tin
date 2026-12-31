@@ -45,7 +45,7 @@
     #map get roomarea swm_area;
     #map get roomvnum swm_vnum;
     #if {"$swm_area" == "Chaotic Sewers" && !$sewin[lost]} {
-        #if {"@bot_room_key{@bot_vnum_name{$swm_vnum}}" == "@bot_room_key{$room_short}"} {
+        #if {"@bot_room_key{@bot_vnum_name{$swm_vnum}}" === "@bot_room_key{$room_short}"} {
             #var swm_ok 1;
         };
     };
@@ -110,6 +110,8 @@
         .sewin_echo {already in the sewers, finding the room with findhere-auto first.};
         #var sewin[state] find;
         #var sewin[finds] 1;
+        #NOP -- A findhere that never finished would be carried on with its old rooms, so they go first.;
+        #unvar findroom;
         findhere-auto;
     };
     #elseif {"$sewin[area]" == "Chaotic Sewers"} {
@@ -132,6 +134,10 @@
         #return;
     };
     #math sewin[ticks] {$sewin[ticks] + 1};
+    #NOP -- A ride or a step walk on the way to the entrance can take minutes, so that time does not count.;
+    #if {"$sewin[state]" == "to_entrance" && ("$swalk[state]" != "idle" || "$ride[state]" != "" || "$finding_here" == "on")} {
+        #var sewin[ticks] 0;
+    };
     #switch {"$sewin[state]"} {
         #case {"to_entrance"} {
             #NOP -- the map can sit in the wrong mouse trail room at the end of the walk, so a mouse trail;
@@ -247,6 +253,8 @@
     #var sewin[lost] 1;
     #var sewin[found] 0;
     #var sewin[state] find;
+    #NOP -- A findhere that never finished would be carried on with its old rooms, so they go first.;
+    #unvar findroom;
     findhere-auto;
 };
 
@@ -273,6 +281,8 @@
     #if {"$sewin[state]" == "bowl"} {
         #var sewin[state] find;
         #var sewin[finds] 1;
+        #NOP -- A findhere that never finished would be carried on with its old rooms, so they go first.;
+        #unvar findroom;
         findhere-auto;
     };
 } {2};

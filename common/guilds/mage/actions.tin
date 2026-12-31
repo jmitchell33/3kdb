@@ -105,6 +105,7 @@
 
 #ACTION {^%* darts out of the room.$} {#var go_fetch 1} {1};
 #ACTION {^%* darts into the room.$} {
+    #var _mfam_refetch 0;
     #NOP -- When your familiar comes back, give it 2 rounds to update your stat lines before sending it out again if necessary;
     #var _mfam_away 0;
     #delay 5 {#var go_fetch 0};
@@ -192,6 +193,12 @@
     #if {$_mfam_calling} {
         #line gag;
     };
+    #NOP -- A materials fetch that found it away goes out again right now, before a walk can leave it behind once more.;
+    #if {"$_mfam_refetch" == "1"} {
+        #var _mfam_refetch 2;
+        #var ffetch_materials 1;
+        _mage_mat_fetch;
+    };
 } {1};
 
 #ACTION {^You already have a familiar!$} {
@@ -211,7 +218,16 @@
 #NOP -- until the familiar is back (it shows in the room or answers find familiar) or 10 minutes have passed.;
 #NOP -- If find familiar can't bring it back, that is one fetch and one cast every 10 minutes, not every round.;
 #NOP -- _mfam_away stays 1 until the familiar is back, so toggle shop_fetch buys instead (shopfetch.tin);
+#NOP -- _mfam_refetch is 1 while a materials fetch waits for the familiar to come back, and 2 once it was sent again.;
+#NOP -- Only that one extra try is made, so a place it can't fetch from doesn't call it over and over.;
+#var _mfam_refetch 0;
 #ACTION {^There is no reason to 'ffetch' here.$} {
+    #if {"$_mfam_refetch" == "2"} {
+        #var _mfam_refetch 0;
+    };
+    #elseif {!$ffetch_materials} {
+        #var _mfam_refetch 1;
+    };
     #var go_fetch 1;
     #var _mfam_away 1;
     #delay {mage_fetch_retry} {

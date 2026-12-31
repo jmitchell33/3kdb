@@ -107,8 +107,11 @@
     #var lucanus_worn[$luc_wp] 1;
     #var lucanus_$luc_wp 1;
     #NOP -- Saved lists come back without their index, so it is set before the find;
-    #list strategyActive indexate name;
-    #list strategyActive find lucanus luc_si;
+    #var luc_si 0;
+    #if {&strategyActive[] > 0} {
+        #list strategyActive indexate name;
+        #list strategyActive find lucanus luc_si;
+    };
     #if {!$luc_si} {
         strategy lucanus;
         #var lucanus_strat_auto 1;
@@ -120,8 +123,11 @@
     #if {"$lucanus_worn[amulet]" != "1" && "$lucanus_worn[ring]" != "1" && "$lucanus_strat_auto" == "1"} {
         #var lucanus_strat_auto 0;
         #NOP -- Saved lists come back without their index, so it is set before the find;
-        #list strategyActive indexate name;
-        #list strategyActive find lucanus luc_si;
+        #var luc_si 0;
+        #if {&strategyActive[] > 0} {
+            #list strategyActive indexate name;
+            #list strategyActive find lucanus luc_si;
+        };
         #if {$luc_si} {
             strategy lucanus;
         };
@@ -139,8 +145,11 @@
         #NOP -- After a lost connection the worn flag is still set, but the strategy can be off (saved every 10 minutes).;
         #NOP -- A strategy that is already on counts as turned on by the piece, so it goes off once no piece is worn.;
         #NOP -- Saved lists come back without their index, so it is set before the find;
-        #list strategyActive indexate name;
-        #list strategyActive find lucanus luc_si;
+        #var luc_si 0;
+        #if {&strategyActive[] > 0} {
+            #list strategyActive indexate name;
+            #list strategyActive find lucanus luc_si;
+        };
         #if {!$luc_si} {
             strategy lucanus;
         };
@@ -193,7 +202,8 @@
 #NOP -- The ident and sell row readers (ident.tin) get them while they are reading.;
 #NOP -- The Lucanus and bear wear checks and the Mount Knivur items get them during an i.;
 #NOP -- It runs before the shared actions on the cooler line (corpsemanager.tin) and the satchel line (common actions.tin), so it sets their flags too.;
-#action {{^\s*\d+ (.+)$}} {
+#NOP -- A mob's name can start with a number too (The 7 of Hearts), so card names, death lines and killing blows are left for the corpse trigger.;
+#action {{^\s*\d+ (?!of [A-Z])(?!.*(?:slumps into death|falls to the ground, dead|as (?:he dies|she dies|it dies|they die)|dealt the killing blow to .+)\.$)(.+)$}} {
     #if {"$bid[reading]" == "1"} {
         .bid_row {%0};
     };
@@ -284,9 +294,38 @@
         #delay {leftover_%1} {.leftover_toss {%1}} {10};
     };
 } {2};
+#NOP -- Acorns always go, picked up by hand or by a bot. The game's own autodispose list is full.;
+#action {^{An acorn|Acorn}: {Ok|Taken}.$} {
+    #delay {acorn_toss} {.leftover_toss {acorn}} {3};
+} {2};
+#NOP -- These always go too, picked up by hand or by a bot. No quest, ride or bot needs them. Each has the words that throw it away.;
+#NOP -- Keep one within 10 seconds to hold on to it, since dispose never takes a kept item.;
+#var badger_junk {{A pint of water}{pint}{A small brown tab}{brown tab}{Healing Brew}{healing brew}{A chocolate easter egg}{chocolate easter egg}{A leather vial case}{vial case}{A chunk of raw meat}{raw meat}{Honeycomb}{honeycomb}{Milkshake}{milkshake}{Licorice}{licorice}};
+#action {^{A pint of water|A small brown tab|Healing Brew|A chocolate easter egg|A leather vial case|A chunk of raw meat|Honeycomb|Milkshake|Licorice}: {Ok|Taken}.$} {
+    #delay {junk_%1} {.leftover_toss {$badger_junk[%1]}} {10};
+} {2};
+#NOP -- The pills of the Shady Oaks nurses come many at a time, so each one gets its own timer.;
+#var pill_n 0;
+#action {^{Valium|Darvocet}: {Ok|Taken}.$} {
+    #math pill_n {$pill_n + 1};
+    #delay {pill_$pill_n} {.leftover_toss {%1}} {10};
+} {2};
+#NOP -- The squirrels and rabbits of the Thomas Covenant park drop nuts, several at a time, and those can't go in a bag either.;
+#var nut_n 0;
+#action {^A Nut: {Ok|Taken}.$} {
+    #math nut_n {$nut_n + 1};
+    #delay {nut_$nut_n} {.leftover_toss {nut}} {10};
+} {2};
+#NOP -- Food from the Thomas Covenant lands, several at a time and it spoils in a bag. Each has the word that throws it away.;
+#var badger_food {{Green Moss}{green moss}{A Bunch of Herbs}{herbs}{A Roasted Pheasant}{pheasant}};
+#var food_n 0;
+#action {^{Green Moss|A Bunch of Herbs|A Roasted Pheasant}: {Ok|Taken}.$} {
+    #math food_n {$food_n + 1};
+    #delay {food_$food_n} {.leftover_toss {$badger_food[%1]}} {10};
+} {2};
 #NOP -- Grocery Store snacks can't go in a bag either. Each has the word that throws it away, once idata has its examine.;
-#var badger_snacks {{Blue Diamond Marshmallow}{marshmallow}{Chicken Noodle}{noodle}{glass of milk}{milk}{Can of Diet Pepsi}{pepsi}{tall glass of cherry Kool-Aid}{kool-aid}{Klondike Bar}{klondike}{chocolate easter egg}{chocolate egg}};
-#action {^{An?} {Blue Diamond Marshmallow|Chicken Noodle|glass of milk|Can of Diet Pepsi|tall glass of cherry Kool-Aid|Klondike Bar|chocolate easter egg}: Ok.$} {
+#var badger_snacks {{Blue Diamond Marshmallow}{marshmallow}{Chicken Noodle}{noodle}{glass of milk}{milk}{Can of Diet Pepsi}{pepsi}{tall glass of cherry Kool-Aid}{kool-aid}{Klondike Bar}{klondike}};
+#action {^{An?} {Blue Diamond Marshmallow|Chicken Noodle|glass of milk|Can of Diet Pepsi|tall glass of cherry Kool-Aid|Klondike Bar}: Ok.$} {
     #if {"$bot[active]" == "1"} {
         #delay {snack_%2} {.leftover_toss {$badger_snacks[%2]}} {10};
     };
@@ -319,4 +358,29 @@
 #NOP -- The shop explaining why it pays a mage less only fills the screen.;
 #gag {^Due to the inherant uselessness of that object to a mage, its value$};
 #gag {^has been modified downward %d fold.$};
+#NOP -- Some kind of string can lie in the vents of the alien ships. It is picked up when it shows, and kept when it binds (common/areas/bop_gear.tin).;
+#NOP -- The game marks items on the floor with -a- in front, and the room item reader (common/room.tin) would take the line first.;
+#NOP -- Only a marked line counts, and only one try every 10 seconds, so the answer to the get can never set it off again.;
+#var string_wait 0;
+#action {{^-[iwao]-([\w' -]*\bstring\b[\w' ()-]*)\.$}} {
+    #var string_area {};
+    #map get roomarea string_area;
+    #if {"$string_area" == "{Alien/Alpha|Alpha Team and Alien Ship 2.0}" && "$string_wait" != "1"} {
+        #var string_wait 1;
+        #delay {string_wait} {#var string_wait 0} {10};
+        #echo {<ffa>Alien Ship: found %2, picking it up.<088>};
+        .bop_arm {string};
+        get string;
+    };
+} {1};
+#NOP -- Scuba gear whose air stopped answers every put with this line, so nothing goes in the bags or the pocket any more.;
+#NOP -- Dropping the gear once and picking it up again makes put work.;
+#action {^Something keeps the cylinder from working...$} {
+    #if {"$cylinder_told" == "1"} {
+        #return;
+    };
+    #var cylinder_told 1;
+    #delay {cylinder_told} {#var cylinder_told 0} {60};
+    #echo {<ceb>Scuba gear:<088> it blocks every put, so NOTHING is being bagged. Unkeep it, drop it, then get and keep it again.};
+} {2};
 #class {badger_leftovers} {close};

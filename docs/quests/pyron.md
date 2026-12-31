@@ -1,4 +1,4 @@
-# 99. Pyron
+# 100. Pyron
 
 Destroy the evil Fire Lich, known to you as Pyron. His lair is filled with deadly traps and puzzles sure to delight even the most cocky of adventurers.
 

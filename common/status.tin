@@ -183,6 +183,11 @@
 };
 
 #alias _variable_export {
+    #NOP -- A session that never loaded the saved settings, like one cut off in the middle of its login, has only empty;
+    #NOP -- ones. Saving those would wipe vars.tin, so nothing is saved until _variable_import has run;
+    #if {"$vars_loaded" != "1"} {
+        #return;
+    };
     #if {"$guild" != ""} {
         #var strategyGuild[$guild] {$strategyActive};
         #var corpseGuild[$guild] {$corpseActions};
@@ -213,6 +218,12 @@
     #var xdeadmanIdleTimeout $deadmanIdleTimeout;
     #NOP -- The bot cycle's wait before the next bot (bcy delay, bot_cycle.tin);
     #var xcycleDelay {@cycleDelay{}};
+    #NOP -- Whether the cycle's bots repeat their lap (bcy loop, bot_cycle.tin);
+    #var xcycleLoop {@cycleLoop{}};
+    #var xcycleLaps {};
+    #if {&{cycleLaps[]} > 0} {
+        #var xcycleLaps $cycleLaps;
+    };
     #NOP -- Minutes of warning before Sally's missions reset, and the reset already warned about (common/event_notes.tin);
     #var xsallyWarn {@sallyWarn{}};
     #var xsallyWarned {$sallyWarned};
@@ -256,6 +267,7 @@
 
 #alias _variable_import {
     #read chars/$user/vars.tin;
+    #var vars_loaded 1;
     #var curvnum $xcurvnum;
     #var strategyActive $xstrategyActive;
     #var corpseActions $xcorpseActions;
@@ -306,6 +318,16 @@
     #NOP -- The bot cycle's wait before the next bot. Missing from an older vars.tin it is the default (bot_cycle.tin);
     #if {&{xcycleDelay}} {
         #format {cycleDelay} {%d} {$xcycleDelay};
+    };
+    #NOP -- Whether the cycle's bots repeat their lap. Missing from an older vars.tin each bot keeps its own setting;
+    #var cycleLoop default;
+    #if {&{xcycleLoop} && "$xcycleLoop" == "{on|off}"} {
+        #var cycleLoop $xcycleLoop;
+    };
+    #NOP -- The bots with their own number of laps (bcy loop <bot> <laps>);
+    #unvar cycleLaps;
+    #if {&{xcycleLaps[]} > 0} {
+        #var cycleLaps $xcycleLaps;
     };
     #NOP -- The warning time before Sally's missions reset. Missing from an older vars.tin it is the default (event_notes.tin);
     #if {&{xsallyWarn}} {
@@ -425,7 +447,7 @@
         #NOP -- Multiply before dividing, whole number division drops the remainder (9.9/rnd would show as 9);
         #math my[gxp][t30_per_hr] {$my[gxp][t30_total] * 30 * 60 / &my[gxp][t30][]};
         #format my[gxp][str_t30_per_hr] {%M} {$my[gxp][t30_per_hr]};
-    };
+    } {1};
 
     #alias .gxp_time {
         #format {my[gxp][report-time]} {%T} {};
@@ -437,7 +459,7 @@
             #math my[gxp][delta-time] {$my[gxp][delta-time] / 60 * 1.00};
             #var my[gxp][str_time] ($my[gxp][delta-time] Mins);
         };
-    };
+    } {1};
 
     #alias reset_gxp {
         #list my[gxp][t30] clear;
@@ -473,7 +495,7 @@
         #math my[gxp][t30_average] {$my[gxp][t30_total] / &my[gxp][t30][]};
         #math my[gxp][t30_per_hr] {$my[gxp][t30_average] * 30 * 60};
         #format my[gxp][str_t30_per_hr] {%M} {$my[gxp][t30_per_hr]};
-    };
+    } {1};
 
     #alias .gxp_time {
         #format {my[gxp][report-time]} {%T} {};
@@ -485,11 +507,11 @@
             #math my[gxp][delta-time] {$my[gxp][delta-time] / 60 * 1.00};
             #var my[gxp][str_time] ($my[gxp][delta-time] Mins);
         };
-    };
+    } {1};
 
     #alias .gxp_total_add {
         #format my[gxp][current_gxp] {%d} $my[fremen][gxp][total];
-    };
+    } {1};
 
     #alias reset_gxp {
         #var my[gxp][hour] 0;

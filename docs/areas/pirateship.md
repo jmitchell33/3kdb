@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 11n, 7e, 13n, climb
 - **Getting back:** overboard, s, 4w, n, portal
-- **Note:** Climb down from the deck. Two skeletal pirates on deck, two zombie pirates in the east cabin and two skeletal pirates in the west cabin. The first mate in the south hallway and the Ghostly Captain past him attack on sight. The captain drops the iron key for the cargo hold north of the ladder (unlock door, open door, n), where the treasure is. The captain's desk is empty and search finds nothing there.
-- **Mobs:** A skeletal pirate, A zombie pirate, The spectral form of the first mate, The ghostly form of the captain
-- **Bots:** pirateship
-- **More:** Ancient Pirate Ship: Ship stuck in the ice deep in the Northlands with an undead crew. Some are aggressive and many hunt until you leave the ship.
 - **Bot mobs:** A skeletal pirate, A zombie pirate, The spectral form of the first mate, The ghostly form of the captain
+- **Bots:** `pirateship`
+- **Note:** Climb down from the deck. Two skeletal pirates on deck, two zombie pirates in the east cabin and two skeletal pirates in the west cabin. The first mate in the south hallway and the Ghostly Captain past him attack on sight. The captain drops the iron key for the cargo hold north of the ladder (unlock door, open door, n), where the treasure is. The captain's desk is empty and search finds nothing there.
+- **More:** Ancient Pirate Ship: Ship stuck in the ice deep in the Northlands with an undead crew. Some are aggressive and many hunt until you leave the ship.
+- **Mobs:** A skeletal pirate, A zombie pirate, The spectral form of the first mate, The ghostly form of the captain
 
 [All areas](../areas.md)
 

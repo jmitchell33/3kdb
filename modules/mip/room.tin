@@ -1,26 +1,19 @@
 #class {miproom} {open};
 
-#NOP ***** Room Number (BAH) *****;
+#NOP ***** Room Name With Exits (BAH) *****;
 #NOP -- The game started sending BAH in December 2026. It looks like 15481~In a dark catacomb (s,n);
-#NOP -- The first part is the number the game itself has for the room, the rest is the room name with its exits.;
-#NOP -- room[game_roomnum] = that number. Rooms with the same name have different numbers, so it tells them apart.;
-#NOP -- room[gamename] = the name that came with it, normally the same text as room[name].;
-#NOP -- It is NOT the room number of our own map. That one is roomvnum, and the two do not match.;
+#NOP -- The first part is the number the game itself has for the room, which is not used. The rest is the room name with its exits.;
+#NOP -- room[gamename] = that name, normally the same text as room[name].;
 #NOP -- It comes the moment you are in a new room, before the room text, and for every room when several moves go out at once.;
 #NOP -- The BAD line with the room name is slower and can come only once, for the last room. A look sends neither of them.;
-#NOP -- When BAD names another room than BAH did, that room sent no number, so room[game_roomnum] is emptied instead of being wrong.;
-#VAR {room[game_roomnum]} {};
+#NOP -- When BAD names another room than BAH did, that room sent no BAH, so room[gamename] is emptied instead of being wrong.;
 #VAR {room[gamename]} {};
 #ALIAS {.mipProcessBAH} {
-	#VAR {room[game_roomnum]} {};
 	#VAR {room[gamename]} {};
 	#REGEX {%1} {^{[0-9]+}~{.*}$} {
-		#VAR {room[game_roomnum]} {&1};
 		#VAR {room[gamename]} {&2};
-		#NOP -- Only for a character that collects room numbers, see modules/map/roomnum.tin for what they are used for;
-		#IF {&{room_learn}} {.rl_seen};
 	};
-};
+} {1};
 
 #NOP -- The names are compared without the exits at the end, because a door that opens can change those.;
 #ALIAS {.mipProcessBAD} {
@@ -29,12 +22,11 @@
 	#REPLACE {mip_bad_name} {{\s*\([^()]*\)$}} {};
 	#REPLACE {mip_bah_name} {{\s*\([^()]*\)$}} {};
 	#IF {"$mip_bad_name" !== "$mip_bah_name"} {
-		#VAR {room[game_roomnum]} {};
 		#VAR {room[gamename]} {};
 	};
     #VAR {room[name]} {%1};
 	#var mip_room_name 1;
-};
+} {1};
 
 #ALIAS {.mipProcessDDD} {
     #var {exitStr} {%1};
@@ -42,7 +34,7 @@
 		#replace exitStr {~} {,};
     	#var {room[exits]} {%1};
 	};
-};
+} {1};
 
 #NOP ***** Room Nouns Handling *****;
 #NOP -- The game sends one HAB line for each thing in the room you can examine, all together as you;
@@ -59,13 +51,13 @@
 			#list room[mipnouns] add {&3};
 		};
 	};
-};
+} {1};
 
 #list room[mipnouns] create;
 
 #alias update_room {
     #if {"$draw[room][active]" == "on"} {draw_room};
-};
+} {1};
 
 
 #NOP List all Roomnotes for 'go' alias

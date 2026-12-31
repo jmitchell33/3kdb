@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 10e, n, hole
 - **Getting back:** out, s, 10w, enter, 15w, portal
-- **Note:** To find the secrets of the tunnel, it is best to visit the Aramathean Library in Wayhaven. Travel upstairs and you'll come across Carid the Scholar (lovesick). He's trying to find a love potion for Terela, and you'll need to make him one. In the tunnels, search corpse in the room where the tunnel splits (w, ne, s) finds a note that points to the scholar in the Wayhaven library. At the west dead end, push ground opens a hole down to an underground river (more Bukken). The climb back up the hole fails now and then, so just try again. The bot covers the river and every tunnel
-- **Mobs:** Bukken, Bukken Pack, Amphibious Bukken
 - **Bot mobs:** Bukken
-- **Bots:** bukkentunnels
-- **More:** In the eastern forests. Completely dark, one torch may not be enough. Avoid being caught in a dead end: once cornered you cannot leave until one side is dead.
+- **Bots:** `bukkentunnels`
+- **Note:** To find the secrets of the tunnel, it is best to visit the Aramathean Library in Wayhaven. Travel upstairs and you'll come across Carid the Scholar (lovesick). He's trying to find a love potion for Terela, and you'll need to make him one. In the tunnels, search corpse in the room where the tunnel splits (w, ne, s) finds a note that points to the scholar in the Wayhaven library. At the west dead end, push ground opens a hole down to an underground river (more Bukken). The climb back up the hole fails now and then, so just try again. The bot covers the river and every tunnel
+- **More:** In the eastern forests. Completely dark, one torch may not be enough. Avoid being caught in a dead end: once cornered you cannot leave until one side is dead. Wayhaven library: The books say the light mages burned the Bukken out of these tunnels from the great east forest.
+- **Mobs:** Bukken, Bukken Pack, Amphibious Bukken
 - **Wayhaven library:** The books say the light mages burned the Bukken out of these tunnels from the great east forest.
 
 [All areas](../areas.md)

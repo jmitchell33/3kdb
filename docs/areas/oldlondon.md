@@ -4,7 +4,7 @@
 
 - **Creator:** Samiel
 - **Align:** Good - 8 (chief constable adolphus williamson, inspector fred aberline, p.c. charlie baker, p.c. james harvey, p.c. shaun o'flaherty, p.c. william jones, ...) Evil - 5 (aaron kosminski, francis tumblety, frederick deeming, joseph barnett, prince albert victor)
-- **Rewards:** Quest - #35 Jack the Ripper
+- **Rewards:** Quest - #41 Jack the Ripper
 - **Rooms:** 32
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 3n

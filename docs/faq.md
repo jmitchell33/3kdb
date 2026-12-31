@@ -478,6 +478,8 @@ In `logs/<your system username>/chatlogs/`, inside your `3kdb` folder, one file 
 blacklist+ <name>
 ```
 
+For example, `blacklist+ bink` hides what Bink says, and the NOTE when Bink dies. `blacklist- bink` shows it again, and `blacklist` lists who is hidden.
+
 ### How do I get sounds for tells, chat and bots?
 
 Tells ring the terminal bell. For real sounds, turn on any of these:

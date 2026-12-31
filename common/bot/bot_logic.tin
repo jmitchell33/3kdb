@@ -10,8 +10,12 @@
 
 #NOP -- The Section Z bots (but sectionz-arcade) resume through .sz_resume (common/areas/sectionz.tin), which;
 #NOP -- unpauses and checks the room and step the same way starting the bot does;
+#NOP -- lastBot can still be the bot before this one, since the abyss and the sewers are not saved in it;
 #alias {.resume} {
-    #if {"$lastBot[alias]" == "{sectionz|sectionz-fast|sectionz-20|sectionz-40}"} {
+    #if {"$bot[active]" == "1" && "$bot[alias]" != "$lastBot[alias]"} {
+        .resume_here;
+    };
+    #elseif {"$lastBot[alias]" == "{sectionz|sectionz-fast|sectionz-20|sectionz-40}"} {
         .sz_resume;
     };
     #elseif {"$lastBot[area]" == "Section Z"} {
@@ -31,6 +35,22 @@
 
 
 
+#NOP -- .resume for a bot that lastBot doesn't know. It goes on from the room it was paused in.;
+#NOP -- The sewers bot is walked back there (common/areas/chaos_sewers.tin). Any other one waits until you are back.;
+#alias {.resume_here} {
+    #map get roomvnum resume_v;
+    #if {"$bot[pause_here]" == "{|0|$resume_v}"} {
+        #echo {Going on with the $bot[alias] bot.};
+        ..;
+    };
+    #elseif {"$bot[alias]" == "sewers"} {
+        .sewers_in {$bot[pause_here]} {..};
+    };
+    #else {
+        #echo {<faa>The $bot[alias] bot was paused in room $bot[pause_here], and you are in room $resume_v. Walk back there and type .. to go on.<088>};
+    };
+};
+
 #NOP -- @bot_notrip{}: 1 where a walk out of the bot (a donate, sell or bank trip) can't start. That is while a map ride is;
 #NOP -- under way (common/map/rides.tin), or in a room the bot file lists in bot_notrip_rooms, like a shuttle in flight.;
 #NOP -- A bot_notrip_rooms of all holds trips for the whole run. The bot file's #class bot drops the list with the bot.;
@@ -38,6 +58,21 @@
     #var result 0;
     #if {"$ride[state]" != ""} {
         #return 1;
+    };
+    #NOP -- The Rejected Game maze can't be left and walked back into.;
+    #if {&{rej_area_name}} {
+        #if {@rej_inside{}} {
+            #return 1;
+        };
+        #var result 0;
+    };
+    #NOP -- The Shadow Prison throws you around, so nothing could walk back to the same place in there (common/areas/seal.tin).;
+    #map get roomarea bot_notrip_area;
+    #if {"$bot_notrip_area" == "Mystic Seal - Shadow Prison"} {
+        #if {@shadow_inside{}} {
+            #return 1;
+        };
+        #var result 0;
     };
     #if {&{bot_notrip_rooms} && "$bot[active]" == "1"} {
         #if {"$bot_notrip_rooms" == "all"} {
@@ -141,22 +176,37 @@
             #local bk_like {$bk_like $botlist_alias[$bk_i]};
         };
     };
+    .none_top;
     #if {"$bk_want" == ""} {
-        #echo {<faa>Which bot? Type its name right after the + or -, like <cfc>+taslen<faa>.<088>};
+        #echo {  <faa>Which bot? Type its name right after the + or -, like <cfc>+taslen<faa>.<088>};
     } {
         #format bk_want {%p} {%1};
-        #echo {<faa>There is no bot named %s.<088>} {$bk_want};
+        #echo {  <faa>There is no bot named %s.<088>} {$bk_want};
     };
     #if {"$bk_like" != ""} {
         #format bk_like {%p} {$bk_like};
         #echo {  <ccc>Did you mean:<088> %s} {$bk_like};
     };
     #echo {  <ccc>Type <cfc>botlist<ccc> to see every bot, or <cfc>botlist <words><ccc> to search.<088>};
+    .none_end;
 } {2};
+
+#NOP -- .bot_let_go: a bot started on top of one that still runs. The running one never reached its end, where bot_release lets go;
+#NOP -- of what it kept for its run (common/bot/generic.tin), so that happens here before the new bot file is read.;
+#alias {.bot_let_go}
+{
+    #if {&{bot_release} && "$bot_release" != ""}
+    {
+        $bot_release;
+    };
+    #unvar bot_release;
+};
 
 #alias {+%1} {
     .bot_known {%1};
     #if {!$bot_known} {
+        #var cycle_start_now 0;
+        #var cycle_laps_now 0;
         #return;
     };
     #NOP -- This assumes your 3k location and the map location are in sync;
@@ -170,9 +220,12 @@
             #var bot[start_vnum] $botlist_start_vnum[$index];
             #var bot[file] $botlist_file[$index];
             #var bot[avoid_mobs] {};
-            .bot_run_start;
+            #NOP -- The bcy loop setting, for a bot the cycle starts (common/bot/bot_cycle.tin).;
+            .cycle_loop_apply {$index};
         };
     };
+    #NOP -- Outside the loop, so a bot that is in the list twice still walks to its start room only once.;
+    .bot_run_start;
     
     #NOP -- .stop only exists once a bot is loaded, so until then it cancels this start instead;
     #if {"$bot[active]" != "1"} {
@@ -189,6 +242,7 @@
         };
     };
     #delay {bot_start} {
+        .bot_let_go;
         #read common/bot/bots/$bot[file].tin;
         update_xp start;
         .pre_bot_check;
@@ -207,6 +261,7 @@
     #macro {1} {
         .bot_run_start;
         #delay {bot_start} {
+            .bot_let_go;
             #read common/bot/bots/$bot[file].tin;
             update_xp start;
             .pre_bot_check;
@@ -220,6 +275,7 @@
     #macro {2} {
         #map goto $bot[start_vnum];
         #delay {bot_start} {
+            .bot_let_go;
             #read common/bot/bots/$bot[file].tin;
             update_xp start;
             .pre_bot_check;
@@ -254,6 +310,7 @@
     };
 
     #delay .2 {#if {$curvnum == $bot[start_vnum]} {
+        .bot_let_go;
         #read common/bot/bots/$bot[file].tin;
         update_xp start;
         .pre_bot_check;
@@ -265,6 +322,7 @@
         #if $cycle {
             .bot_run_start;
             #delay {bot_start} {
+                .bot_let_go;
                 #read common/bot/bots/$bot[file].tin;
                 update_xp start;
                 .pre_bot_check;
@@ -404,7 +462,8 @@
 };
 
 #NOP -- .botlist_show <types> <realm> <words>: shows the bots that match all three, sorted by alias. Any of them;
-#NOP -- can be empty, and more than one type can be given with a space between. Leaves how many it showed in botlistCount;
+#NOP -- can be empty, and more than one type can be given with a space between. Leaves how many match in botlistCount.;
+#NOP -- Past the first 100 the rest only shows after all (.list_cap in common/keywords.tin).;
 #alias .botlist_show
 {
     #local bl_i 0;
@@ -412,7 +471,15 @@
     #local bl_low {};
     #local bl_area {};
     #var botlistCount 0;
-    #list bl_sorted copy botlist_alias;
+    #list bl_rows create {};
+    #list bl_rows clear;
+    #NOP -- Each row is an alias and its number in botlist_alias, so the number needn't be searched for again.;
+    #list bl_sorted create {};
+    #list bl_sorted clear;
+    #loop 1 &botlist_alias[] bl_i
+    {
+        #list bl_sorted add {{$botlist_alias[$bl_i] $bl_i}};
+    };
     #list bl_sorted sort;
     #var bl_here {};
     #if {" %1 " == "%* here %*"}
@@ -441,7 +508,8 @@
     };
     #loop 1 &bl_sorted[] bl_i
     {
-        #list botlist_alias find {$bl_sorted[$bl_i]} bl_k;
+        #local bl_k {$bl_sorted[$bl_i]};
+        #replace bl_k {{^.* }} {};
         #if {"%3" != ""}
         {
             #format bl_low {%l} {$botlist_alias[$bl_k] $botlist_desc[$bl_k]};
@@ -454,9 +522,12 @@
         {
             #continue;
         };
-        #if {" %1 " == "%* dungeon %*" && !@botlist_is_dungeon{$bl_k}}
+        #if {" %1 " == "%* dungeon %*"}
         {
-            #continue;
+            #if {!@botlist_is_dungeon{$bl_k}}
+            {
+                #continue;
+            };
         };
         #if {" %1 " == "%* {thief|nothief} %*"}
         {
@@ -485,13 +556,27 @@
                 #continue;
             };
         };
-        #if {"%2" != "" && "@botlist_realm{$bl_k}" != "%2"}
+        #NOP -- A function in an #if always runs, also when the part before it is false, so the map is only asked inside its own #if.;
+        #if {"%2" != ""}
         {
-            #continue;
+            #if {"@botlist_realm{$bl_k}" != "%2"}
+            {
+                #continue;
+            };
         };
-        format_botlist {$botlist_alias[$bl_k]} {$botlist_desc[$bl_k]};
-        #math botlistCount {$botlistCount + 1};
+        #list bl_rows add {$bl_k};
     };
+    #var botlistCount {&bl_rows[]};
+    .list_cap {$botlistCount};
+    #loop 1 &bl_rows[] bl_k
+    {
+        #if {$bl_k > $listShow}
+        {
+            #break;
+        };
+        format_botlist {$botlist_alias[$bl_rows[$bl_k]]} {$botlist_desc[$bl_rows[$bl_k]]};
+    };
+    #unvar bl_rows;
     #unvar bl_sorted;
     #unvar bl_here;
 };
@@ -507,7 +592,10 @@
     #local bl_word {};
     #local bl_k 0;
     #local bl_title {};
-    #format bl_text {%l} {%0};
+    #local bl_ask {};
+    .list_ask {%0};
+    #local bl_ask {$listRest};
+    #format bl_text {%l} {$bl_ask};
     #replace bl_text { } {;};
     #list bl_words create {$bl_text};
     #loop 1 &bl_words[] bl_k
@@ -559,17 +647,27 @@
     #echo {<ccf>     Alias                     Description        <088>};
     .botlist_show {$bl_type} {$bl_realm} {$bl_search};
     #NOP -- A word that was read as a filter but found nothing is searched for as a word instead.;
-    #if {$botlistCount == 0 && "$bl_search" == "" && "%0" != ""}
+    #if {$botlistCount == 0 && "$bl_search" == "" && "$bl_ask" != ""}
     {
-        #format bl_search {%l} {%0};
+        #format bl_search {%l} {$bl_ask};
         .botlist_show {} {} {$bl_search};
     };
     #echo {<ccf>  ---------------------------------------    <088>};
     #if {$botlistCount == 0}
     {
-        #echo {<ccf>  No bots match <eed>%0<ccf>.    <088>};
+        .none_top;
+        #echo {<ccf>  No bots match <eed>$bl_ask<ccf>.    <088>};
+        .none_end;
     };
-    #elseif {"%0" == ""}
+    #elseif {$listShow < $botlistCount}
+    {
+        #if {"$bl_ask" != ""}
+        {
+            #local bl_ask { $bl_ask};
+        };
+        .list_foot {$botlistCount} {bots} {botlist$bl_ask};
+    };
+    #elseif {"$bl_ask" == ""}
     {
         #echo {<ccf>  <fff>$botlistCount<ccf> bots.    <088>};
     };

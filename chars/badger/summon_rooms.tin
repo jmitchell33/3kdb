@@ -1,0 +1,222 @@
+#NOP -- Summon rooms: some rooms kill your summons at once, and new ones would be cast there again and again.;
+#NOP -- So the summon configs and the golem strategies are switched off on the way in, and back on once you are out.;
+#NOP -- The heartbeat calls .srooms_tick every two seconds (heartbeat.tin).;
+
+#class {summon_rooms} {kill};
+#class {summon_rooms} {open};
+
+#NOP -- The rooms by map number: Crysmal, the Crystal Gateway goddess and the Crystal Singularity behind her;
+#var {summon_rooms} {11171|28879|47311};
+
+#NOP -- srooms_seen is a room that is not in the list but where the game was seen shattering summons;
+#var {srooms_seen} {0};
+
+#NOP -- my[srooms_off] is 1 while the configs are switched off from here. It is saved, so a new login switches them back on.;
+#NOP -- srooms_wait counts the heartbeats until the command may be sent again when the game gave no answer.;
+#NOP -- srooms_golem holds the golem strategies that were on, to put them back;
+#var {srooms_wait} {0};
+#var {srooms_golem} {};
+
+#NOP -- mysummons: auto switches them by room, off keeps them off everywhere, on keeps them on in every room.;
+#NOP -- The choice is saved in my[srooms_mode], and nothing saved means auto;
+#alias {mysummons}
+{
+    #switch {"%0"}
+    {
+        #case {"off"}
+        {
+            #var my[srooms_mode] off;
+            #var srooms_wait 0;
+            .srooms_tick;
+        };
+        #case {"on"}
+        {
+            #var my[srooms_mode] on;
+            #var srooms_wait 0;
+            #NOP -- Always sent, so it also brings back configs that were switched off by hand;
+            #var my[srooms_off] 1;
+            .srooms_tick;
+        };
+        #case {"auto"}
+        {
+            #var my[srooms_mode] auto;
+            #var srooms_wait 0;
+            .srooms_tick;
+        };
+        #case {""}
+        {
+            #nop;
+        };
+        #default
+        {
+            #echo {<faa>mysummons: unknown choice '%0'.<088>};
+        };
+    };
+    #switch {"$my[srooms_mode]"}
+    {
+        #case {"off"}
+        {
+            #echo {<ffa>Summons: off, no new summons or golems anywhere until you change it.<088>};
+        };
+        #case {"on"}
+        {
+            #echo {<ffa>Summons: on, also in rooms where they die.<088>};
+        };
+        #default
+        {
+            #echo {<ffa>Summons: auto, off in rooms where they die and on everywhere else.<088>};
+        };
+    };
+    #echo {<bec>mysummons off, mysummons on or mysummons auto changes it.<088>};
+};
+
+#alias {.srooms_tick}
+{
+    .castmob_tick;
+    #var srooms_here {};
+    #var srooms_in 0;
+    #map get roomvnum srooms_here;
+    #regex {$srooms_here} {^{$summon_rooms|$srooms_seen}$}
+    {
+        #var srooms_in 1;
+    };
+    #if {"$my[srooms_mode]" == "off"}
+    {
+        #var srooms_in 1;
+    };
+    #if {"$my[srooms_mode]" == "on"}
+    {
+        #var srooms_in 0;
+    };
+    #if {$srooms_in}
+    {
+        .srooms_golem_off golem_assist;
+        .srooms_golem_off golem_defend;
+    };
+    #elseif {"$srooms_golem" != ""}
+    {
+        .srooms_golem_on;
+    };
+    #if {$srooms_wait > 0}
+    {
+        #math srooms_wait {$srooms_wait - 1};
+        #return;
+    };
+    #if {$srooms_in && "$my[srooms_off]" != "1"}
+    {
+        #var srooms_wait 5;
+        cast summon config deactivate;
+    };
+    #if {!$srooms_in && "$my[srooms_off]" == "1"}
+    {
+        #var srooms_wait 5;
+        cast summon config activate;
+    };
+};
+
+#NOP -- Mobs fought with another perform spell than mind warp. Each one is the start of the mob's name with its castper damage type.;
+#NOP -- castper mind comes back once the fight has been over for three heartbeats, since a mob with several lives drops combat in between.;
+#NOP -- my[castmob_on] holds the damage type in use. It is saved, so a new login goes back to mind too;
+#var {castmob_list} {{Crysmal} {radiation}};
+#var {castmob_calm} {0};
+
+#alias {.castmob_tick}
+{
+    #var castmob_want {};
+    #if {"$incombat" == "1"}
+    {
+        #foreach {*castmob_list[]} {castmob_name}
+        {
+            #regex {$enemy[name]} {^$castmob_name}
+            {
+                #var castmob_want {$castmob_list[$castmob_name]};
+            };
+        };
+    };
+    #if {"$castmob_want" != ""}
+    {
+        #var castmob_calm 0;
+        #if {"$my[castmob_on]" != "$castmob_want"}
+        {
+            #var my[castmob_on] {$castmob_want};
+            castper $castmob_want;
+        };
+        #return;
+    };
+    #if {"$my[castmob_on]" == "" || "$my[castmob_on]" == "0"}
+    {
+        #return;
+    };
+    #math castmob_calm {$castmob_calm + 1};
+    #if {$castmob_calm >= 3}
+    {
+        #var castmob_calm 0;
+        #var my[castmob_on] 0;
+        castper mind;
+    };
+};
+
+#NOP -- .srooms_active <strategy>: srooms_on becomes 1 when that strategy is on, else 0;
+#alias {.srooms_active}
+{
+    #var srooms_on 0;
+    #if {&strategyActive[] > 0}
+    {
+        #list strategyActive indexate name;
+        #list strategyActive find {%0} srooms_on;
+    };
+};
+
+#alias {.srooms_golem_off}
+{
+    .srooms_active %0;
+    #if {$srooms_on}
+    {
+        strategy %0;
+        #list srooms_golem add {%0};
+    };
+};
+
+#NOP -- A strategy that is on again already (a bot start sets them all) stays as it is;
+#alias {.srooms_golem_on}
+{
+    #foreach {$srooms_golem[%*]} {srooms_item}
+    {
+        .srooms_active $srooms_item;
+        #if {!$srooms_on}
+        {
+            strategy $srooms_item;
+        };
+    };
+    #var {srooms_golem} {};
+};
+
+#NOP -- The room of a mob that shatters your summons counts as a summon room until this file is read again;
+#action {^%+ shatters %+ apart into hundreds of razor-sharp shards!$}
+{
+    #map get roomvnum srooms_seen;
+    .srooms_tick;
+} {4};
+
+#NOP -- Only an answer to a command sent from here counts, so configs you switch by hand are left alone;
+#action {^Summon config deactivated.$}
+{
+    #if {$srooms_wait > 0}
+    {
+        #var srooms_wait 0;
+        #var my[srooms_off] 1;
+        #echo {<faa>Summon configs are off.<088>};
+    };
+} {4};
+
+#action {^Summon config activated.$}
+{
+    #if {"$my[srooms_off]" == "1"}
+    {
+        #var srooms_wait 0;
+        #var my[srooms_off] 0;
+        #echo {<ffa>Summon configs are on again.<088>};
+    };
+} {4};
+
+#class {summon_rooms} {close};

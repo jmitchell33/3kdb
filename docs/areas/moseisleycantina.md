@@ -4,7 +4,7 @@
 
 - **Creator:** Gerin
 - **Align:** Neutral - 9 (brown robed jawa, hammerhead ithorian, human, max rebo, rodian, shiny new stormtrooper, ...)
-- **Rewards:** Quest - #61 Pub Crawl Coins - about 900 from 21 kills (5/5 fleecing) Items - Jawa Cloak (Jawa), Smugglers Gloves (Rodian), Sporting Blaster (Sullustan), Smugglers Boots (Human), Senate Amulet (Ithorian), Bowcaster (Wookiee), Blast Helmet (Stormtrooper), Blast Shield (Stormtrooper), Stormtrooper Armour (Stormtrooper)
+- **Rewards:** Quest - #68 Pub Crawl Coins - about 900 from 21 kills (5/5 fleecing) Items - Jawa Cloak (Jawa), Smugglers Gloves (Rodian), Sporting Blaster (Sullustan), Smugglers Boots (Human), Senate Amulet (Ithorian), Bowcaster (Wookiee), Blast Helmet (Stormtrooper), Blast Shield (Stormtrooper), Stormtrooper Armour (Stormtrooper)
 - **Rooms:** 28
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2u, board shuttle ...wait exit, 4w, 2d, w, n, enter pod ...wait n

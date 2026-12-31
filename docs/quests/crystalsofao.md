@@ -1,4 +1,4 @@
-# 102. Crystals of Ao
+# 103. Crystals of Ao
 
 Four Crystals. Four Dragons. One Queen. One Quest. Are you the Hero she seeks?
 

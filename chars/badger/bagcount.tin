@@ -19,6 +19,8 @@
 #NOP -- .bagcount_watch: count the bag lines of the next inventory listing, until .bagcount_done;
 #alias {.bagcount_watch} {
     #var bagc[total] 0;
+    #var bagc[mall] 0;
+    #var bagc[honey] 0;
     #var bagc[satchel] 0;
     #var bagc[holding] 0;
     #var bagc[cloud] 0;
@@ -33,6 +35,12 @@
         };
         #NOP -- This takes the satchel line before common's action can, so it sets inventory[satchel] (toggle eat_pride) too;
         #math bagc[total] {$bagc[total] + $bagc_n};
+        #regex {%%4} {Chaos Mall shopping bag} {
+            #math bagc[mall] {$bagc[mall] + $bagc_n};
+        };
+        #regex {%%4} {Honey Nut Clusters} {
+            #math bagc[honey] {$bagc[honey] + $bagc_n};
+        };
         #regex {%%4} {Celestial Satchel} {
             #var bagc[satchel] 1;
             #var inventory[satchel] 1;
@@ -48,6 +56,12 @@
     #action {^{\d+}{\s+}: {\*}{a Chaos Mall shopping bag|Bag of Honey Nut Clusters|Celestial Satchel of Balance|Satchel of Holding|[^ ]+'s Cloud}{ \(open\)|}{\s+}{keeping|\d+}{\s*}$} {
         #NOP -- This takes the satchel line before common's action can, so it sets inventory[satchel] (toggle eat_pride) too;
         #math bagc[total] {$bagc[total] + 1};
+        #regex {%%4} {Chaos Mall shopping bag} {
+            #math bagc[mall] {$bagc[mall] + 1};
+        };
+        #regex {%%4} {Honey Nut Clusters} {
+            #math bagc[honey] {$bagc[honey] + 1};
+        };
         #regex {%%4} {Celestial Satchel} {
             #var bagc[satchel] 1;
             #var inventory[satchel] 1;
@@ -184,6 +198,7 @@
 #NOP -- The satchel pushing back means a bag pulled out of another bag or a looted one went above it.;
 #NOP -- bag1 then puts loot in the satchel, so count again once, which puts the satchel back on top.;
 #action {^A gentle force pushes back, the satchel accepts only sustenance and} {
+    #var bagrun[left] 1;
     #if {&{bagc_fixing}} {
         #return;
     };
@@ -218,7 +233,10 @@
     } {10};
 };
 
-#NOP -- @bagId{n}: what bag number n answers to, like bag 2.;
+#NOP -- @bagId{n}: what bag number n answers to, like shopping bag 2.;
+#NOP -- Every bag goes by its own name, shopping bags first, then the Bags of Honey Nut Clusters. Plain bag is not safe.;
+#NOP -- Other things answer to bag as well (a Pouch of moon-rocks, a Gnomish Pack). Each one shifts the numbers, and the last bag is never opened.;
+#NOP -- A bag got since the last count has no name yet and goes by its plain number.;
 #NOP -- The Satchel of Holding and the Cloud don't answer to bag. They are the last ones (bagcount counts them),;
 #NOP -- in the order of bag_named, and go by name.;
 #NOP -- The satchel goes by its full name, since plain satchel would pick whichever satchel is on top.;
@@ -232,6 +250,16 @@
     #math bagid_at {$bagid_n - ($bagid_max - $bagid_named)};
     #if {$bagid_at >= 1 && $bagid_at <= $bagid_named} {
         #return $bag_named[$bagid_at];
+    };
+    #if {&{bagc[mall]} && &{bagc[honey]}} {
+        #math bagid_k {$bagid_n - @bag_first{} + 1};
+        #if {$bagid_k >= 1 && $bagid_k <= $bagc[mall]} {
+            #return shopping bag $bagid_k;
+        };
+        #math bagid_k {$bagid_k - $bagc[mall]};
+        #if {$bagid_k >= 1 && $bagid_k <= $bagc[honey]} {
+            #return bag of honey nut clusters $bagid_k;
+        };
     };
     #return bag $bagid_n;
 };

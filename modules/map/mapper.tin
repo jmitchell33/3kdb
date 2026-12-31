@@ -66,7 +66,7 @@
 	#if {"$room_long_fresh" == "1"} {#format mapc_long {%p} {$room[long]}};
 	#NOP -- A map room named differently from the game's room is renamed when its description matches this room;
 	#NOP -- When the description doesn't match either, the map is a room off and nothing is written to it;
-	#if {"$mapc_name" != "" && "$map_game_base" != "" && "@findhere_base{$mapc_name}" != "$map_game_base"} {
+	#if {"$mapc_name" != "" && "$map_game_base" != "" && "@findhere_base{$mapc_name}" !== "$map_game_base"} {
 		#if {"$mapc_long" != "" && "$mapc_desc" == "$mapc_long"} {
 			#map set roomname {$map_game_name};
 			#echo {<fca>Map: room $mapc_vnum was named $mapc_name, renamed to $map_game_name.<088>};
@@ -91,7 +91,7 @@
 		#map set roomname {$map_game_name};
 	};
 	#NOP -- A room saved with its name but without the exits gets the exits the game shows;
-	#if {"$mapc_name" != "" && "$mapc_name" != "%*)" && "$map_game_name" == "%*)" && "@findhere_base{$mapc_name}" == "$map_game_base"} {
+	#if {"$mapc_name" != "" && "$mapc_name" != "%*)" && "$map_game_name" == "%*)" && "@findhere_base{$mapc_name}" === "$map_game_base"} {
 		#map set roomname {$map_game_name};
 	};
 	#if {"$mapc_area" == ""} {
@@ -156,10 +156,21 @@
 	#var area %1;
 	#var room[area] %1;
 	#delay {area_banner} {
-		.rooms_mapped %1;
+		#NOP -- Some areas have a longer name in the game than on the map (Diablo2 Normal 20+ ... is Diablo2), so these lines go by the map's name.;
+		#var area_game {$area};
+		#var area_map {};
+		#map get roomarea area_map;
+		#var area_rooms {};
+		#map list {roomarea} {$area_game} {variable} {area_rooms};
+		#if {"$area_map" != "" && &area_rooms[] == 0 && "$area_game" == "$area_map %*"} {
+			#var area {$area_map};
+		};
+		.rooms_mapped $area;
 		.area_speedruns;
 		.area_bots;
 		.area_toggles;
+		#var area {$area_game};
+		#unvar area_rooms;
 		#if {"$guild" == "mage"} {
 			.mage_align_auto area;
 		};

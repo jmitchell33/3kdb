@@ -3,7 +3,7 @@
 **Chaos**, mob class 2.3M to 216M
 
 - **Creator:** Revelation
-- **Align:** Evil - 15 (baal, black guard \x7bhellfire\x7d, daemon guard \x7bempowered\x7d, daemon guard empowered, dagon, huge demon \x7bblood-soaked\x7d, ...)
+- **Align:** Evil - 15 (baal, black guard (hellfire), daemon guard (empowered), daemon guard empowered, dagon, huge demon (blood-soaked), ...)
 - **Reset:** Natural, usually 30-50 minutes
 - **Rewards:** Coins - about 500 a clear Items - Mulcifer's Hammer, Mask of Isis, Fire Ring, Black Chain, Black Gauntlets, Blood Plate, Daemon plate, Beating heart, Hellhound Claws
 - **Rooms:** 28
@@ -17,7 +17,7 @@
 
 ## Counted kills
 
-One bot round gave 720 coins (with 7/7 fleecing) and 23 items, and 700 bonus eternal gxp was seen.
+One bot round gave 720 coins (with 7/7 fleecing) and 23 items, and 800 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|

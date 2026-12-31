@@ -8,11 +8,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 12e, 7n, w, n, portal ...wait se, sw, s, e, 2se, s, e, enter
 - **Getting back:** s, w, n, 2nw, w, n, ne, nw, portal, 3s, portal
-- **Note:** Samantha's Cathedral, a monumental shrine built to honor the gods of Overlands. Be warned, not all statues are merely statues.
-- **More:** Samantha's Cathedral: Church of Samantha, chief goddess of the Overlands. Nearly nothing to fight. Teaches the religion of the Overlands and ties in with the half-god Javelin and his tower.
-- **Casaria library:** Samantha's great white fountain is where Javelin threw in a coin and prayed.
 - **Bot mobs:** A statue of Kovan, King of the Gods
 - **Bots:** `cathedral`
+- **Note:** Samantha's Cathedral, a monumental shrine built to honor the gods of Overlands. Be warned, not all statues are merely statues.
+- **More:** Samantha's Cathedral: Church of Samantha, chief goddess of the Overlands. Nearly nothing to fight. Teaches the religion of the Overlands and ties in with the half-god Javelin and his tower. Casaria library: Samantha's great white fountain is where Javelin threw in a coin and prayed.
+- **Casaria library:** Samantha's great white fountain is where Javelin threw in a coin and prayed.
 
 [All areas](../areas.md)
 

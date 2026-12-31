@@ -3,17 +3,17 @@
 **Chaos**, mob class 2k to 23k
 
 - **Creator:** Mithrandir
+- **Align:** Good - 3 (rudolph the red nosed reindeer, santa claus, toy soldier) Neutral - 1 (santa claus's little elf)
 - **Rewards:** Drops seen: A magical bag and Santa Claus' Red Cloak from Santa Claus, A beautiful flower and A yo-yo from Santa Claus's little elf, A rifle from A toy soldier
 - **Rooms:** 11
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 2e, 2n, e, s, enter sleigh
 - **Getting back:** back, 2n, w, s, 2w, n, e, n, 2w, 3e, vortex
-- **Note:** Pull handle at the doll machine in the first chamber and a toy teddybear drops out, once for each pull. Santa Claus drops a magical bag and his red cloak. The chocolate marble is in the Christmas tree (qdata marbles chocolate).
-- **Mobs:** Santa Claus's little elf, A toy soldier, Rudolph the red nosed reindeer, Santa Claus
-- **Bots:** toyfactory
-- **Align:** Good - 3 (rudolph the red nosed reindeer, santa claus, toy soldier) Neutral - 1 (santa claus's little elf)
-- **More:** Difficulty among Chaos areas: easy. Santa's factory, reached by his sleigh. Suits low to mid levels.
 - **Bot mobs:** Santa Claus's little elf, A toy soldier, Rudolph the red nosed reindeer, Santa Claus
+- **Bots:** `toyfactory`
+- **Note:** Pull handle at the doll machine in the first chamber and a toy teddybear drops out, once for each pull. Santa Claus drops a magical bag and his red cloak. The chocolate marble is in the Christmas tree (qdata marbles chocolate).
+- **More:** Difficulty among Chaos areas: easy. Santa's factory, reached by his sleigh. Suits low to mid levels.
+- **Mobs:** Santa Claus's little elf, A toy soldier, Rudolph the red nosed reindeer, Santa Claus
 
 [All areas](../areas.md)
 

@@ -5,7 +5,7 @@
 - **Creator:** Polanna
 - **Align:** Good - 4 (iguana lizard, leader of the tapan natives, temple guard, toucan bird) Evil - 5 (anaconda snake, boa constrictor, caiman crocodile, snake demon, tarantula) Neutral - 3 (basilisk lizard, mosquito, spider monkey)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #90 Mira
+- **Rewards:** Quest - #98 Mira
 - **Rooms:** 118
 - **Getting there:** portal, 7w, 8s, e, charter tapan
 - **Getting back:** board ferry, w, 8n, 7e, portal

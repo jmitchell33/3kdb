@@ -17,13 +17,13 @@
 
 ## Counted kills
 
-One bot round gave 98,258 coins (with 7/7 fleecing) and 118 items.
+One bot round gave 98,258 coins (with 7/7 fleecing) and 364 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Venomous sludge | 14,641 to 62,391 | 849 | 1,857 | 1 | wand, helmet, trident, ring, cloak, amulet, armour, axe, gloves, staff, codpiece, mace |
-| Thorn beast | 19,872 to 56,128 | 923 | 1,857 | 2 | shield, girdle, helmet, codpiece, gloves, armour, ball, wand, stiletto, blade, Crystal ball, boots |
-| Grimy Beast | 12,749 to 53,171 | 885 | 1,823 | 1 | armour, amulet, club, wand, axe, boots, scroll, pickaxe, flask, girdle, ball, Steel bracers |
-| Muck Monster | 11,991 to 52,850 | 837 | 1,197 | 2 | club, boots, scroll, flask, ring, necklace, staff, shield, amulet, cloak, wand, Steel Shield |
-| Mudman | 12,102 to 52,075 | 108 | 1,166 | 2 | armour, axe, scroll, wand, ring, flask, amulet, hammer, helmet, staff, codpiece, rapier |
-| Living Fungus | 6,087 to 51,842 | 854 | 1,982 | 2 | ring, gauntlets, Sodalite ring, Copper ring, Peridot ring, Zirconian ring, Maple ring, Brass ring, gloves, shield |
+| Venomous sludge | 13,228 to 66,270 | 849 | 1,857 | 2 | ring, shield, trident, wand, armour, scroll, amulet, axe, helmet, cloak, staff, codpiece |
+| Thorn beast | 16,200 to 66,229 | 923 | 1,857 | 2 | girdle, flask, armour, ring, trident, shield, helmet, gloves, boots, codpiece, wand, cloak |
+| Muck Monster | 11,991 to 54,458 | 837 | 1,197 | 2 | ring, cloak, shield, boots, flask, helmet, club, scroll, trident, girdle, A magic scroll, necklace |
+| Grimy Beast | 12,749 to 54,112 | 885 | 1,823 | 2 | armour, ring, boots, cloak, wand, axe, flask, scroll, amulet, shield, trident, necklace |
+| Mudman | 12,102 to 52,075 | 108 | 1,166 | 2 | ring, axe, scroll, wand, armour, trident, A magic scroll, hammer, helmet, flask, ball, amulet |
+| Living Fungus | 6,040 to 51,842 | 854 | 1,982 | 2 | ring, shield, armour, Ebony ring, gauntlets, Sodalite ring, Copper ring, Peridot ring, Zirconian ring, Maple ring, Brass ring, gloves |

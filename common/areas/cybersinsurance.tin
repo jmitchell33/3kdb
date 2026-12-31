@@ -1,0 +1,86 @@
+#NOP -- Cybers Insurance: Rich the Office Manager carries a tiny key for the drawer of his desk. The steel key in the drawer opens the file room.;
+#NOP -- corpse_trig (common/corpsetrig.tin) calls .cyb_key_hold before any corpse action, so the tiny key is kept and not bagged.;
+#NOP -- All of it works only while the cybersinsurance bot runs.;
+#var cyb_key 0;
+
+#alias {.cyb_key_hold} {
+    #if {"$bot[alias]" != "cybersinsurance"} {
+        #return;
+    };
+    #map get roomvnum cyb_vnum;
+    #if {"$cyb_vnum" != "16124"} {
+        #return;
+    };
+    #NOP -- The newest thing you carry comes first, so key means the one just picked up.;
+    #line oneshot {#action {^key: Taken.$} {
+        .cyb_key_got;
+    } {1}};
+    #line oneshot {#action {^A tiny key: %*} {
+        .cyb_key_got;
+    } {1}};
+    #delay {cyb_key_wait} {
+        #unaction {^key: Taken.$};
+        #unaction {^A tiny key: %*};
+    } {4};
+    get key from corpse;
+    get key;
+};
+
+#alias {.cyb_key_got} {
+    #var cyb_key 1;
+    #var bot_release {.cyb_release};
+    keep key;
+};
+
+#NOP -- The game puts the steel key straight into your hands when the drawer opens.;
+#action {^Looking into the drawer, you notice a shiny key and decide$} {
+    #if {"$bot[alias]" == "cybersinsurance"} {
+        .cyb_key_got;
+    };
+};
+
+#NOP -- .cyb_door: the bot's step at the steel door. The door is opened with the key, or it is still open from before.;
+#NOP -- When it stays shut, step 18 is the next one after the file room.;
+#NOP -- The empty braces in the text keep this apart from the Tower of Frost action with the same text (common/areas/catacombs.tin).;
+#alias {.cyb_door} {
+    #var cyb_in 0;
+    #class {cyb_door} {kill};
+    #class {cyb_door} {open};
+    #action {^{}With a turn of the key, the door unlocks.$} {
+        .cyb_enter;
+    } {1};
+    #action {^{}It's not locked.$} {
+        .cyb_enter;
+    } {1};
+    #class {cyb_door} {close};
+    #delay {cyb_door_wait} {
+        #class {cyb_door} {kill};
+        #if {"$cyb_in" == "0"} {
+            #var bot[await] 0;
+            #var bot[move_sent] 0;
+            #var bot[step] 18;
+            #echo {<faa>Cybers Insurance: no steel key for the file room, so it is skipped.<088>};
+            glance;
+        };
+    } {3};
+    unlock door;
+};
+
+#alias {.cyb_enter} {
+    #if {"$cyb_in" == "1"} {
+        #return;
+    };
+    #var cyb_in 1;
+    #undelay {cyb_door_wait};
+    #class {cyb_door} {kill};
+    .cyb_release;
+    w;
+};
+
+#NOP -- Lets the key go again, after the door or at the end of the bot.;
+#alias {.cyb_release} {
+    #if {"$cyb_key" == "1"} {
+        #var cyb_key 0;
+        unkeep key;
+    };
+};

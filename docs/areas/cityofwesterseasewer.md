@@ -1,6 +1,6 @@
 # The City of Westersea (Sewer)
 
-**Fantasy**, mob class 997 to ?
+**Fantasy**, mob class 997
 
 - **Creator:** Ink
 - **Reset:** Natural, usually 30-50 minutes

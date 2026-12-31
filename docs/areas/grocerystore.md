@@ -4,12 +4,12 @@
 
 - **Creator:** Sioux
 - **Align:** Neutral - 33 (annoying little girl, bill cosby, blonde, booming voice, brawny, the paper towel giant, brunette, ...)
-- **Rewards:** Quest - #1 Marbles (Teal) Quest - #62, Scavenger Hunt (A Box of Trix Cereal) Mission - Eliminate the Competition
+- **Rewards:** Quest - #1 Marbles (Teal) Quest - #69 Scavenger Hunt (A Box of Trix Cereal) Mission - Eliminate the Competition
 - **Rooms:** 30
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3n
 - **Getting back:** 3s, vortex
-- **Bot mobs:** An annoying little girl, The Trix Rabbit, A Thirsty Girl, The Kool-Aid Man, The famous Ray Charles, A very health conscious cow, A Keebler Elf, Frito Bandito, Jay Leno, A Blonde, A Brunette, Kelly Lebrock, A Screaming Baby, A Booming Voice, A Lady who wishes she were Madge, Madge, Mr. Clean, A Cute Little Boy, A Really Fat Man, A Rather Slim Lady, A Chorus, Northern Bath Tissue Girl, Brawny, the Paper Towel Giant, Mr. Whipple, Polar Bear, A Weight Watcher's Lady, Bill Cosby, Campbell's Soup Kid, Chef Boyardee, Sprout, Jolly Green Giant, Mr. Lucky Charm, Snuggles the Bear, The Cashier
+- **Bot mobs:** Toucan Sam, An annoying little girl, The Trix Rabbit, A Thirsty Girl, The Kool-Aid Man, The famous Ray Charles, A very health conscious cow, A Keebler Elf, Frito Bandito, Jay Leno, A Blonde, A Brunette, Kelly Lebrock, A Screaming Baby, A Booming Voice, A Lady who wishes she were Madge, Madge, Mr. Clean, A Cute Little Boy, A Really Fat Man, A Rather Slim Lady, A Chorus, Northern Bath Tissue Girl, Brawny, the Paper Towel Giant, Mr. Whipple, Polar Bear, A Weight Watcher's Lady, Bill Cosby, Campbell's Soup Kid, Chef Boyardee, Sprout, Jolly Green Giant, Mr. Lucky Charm, Snuggles the Bear, The Cashier
 - **Bots:** `groceries`
 - **More:** Difficulty among Chaos areas: very easy, among the best for the lowest levels. Newbie area for levels 1 to 10. Mobs are mostly under class 300, with a few near 2k. The Teal marble is in the tabloids at the Check-Out Lane (search tabloids). Pull tab in the cereal aisle leads to the House of Trix and enter box in the meats aisle to the Para-Elemental Plane of Soy. The freezer in the frozen foods aisle has a Klondike Bar (open freezer, enter).
 

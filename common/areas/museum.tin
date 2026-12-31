@@ -1,0 +1,54 @@
+#NOP -- The Pinnacle Museum behind the Gallery Atrium: its silvery archways lead somewhere else from time to time.;
+#NOP -- The links drawn on the map are wrong most of the time in there, so the map finds you by the name of the room.;
+
+#NOP -- Every room name of the Museum with its room number, letters only, so signs and braces in a name do no harm.;
+#alias {.museum_look} {
+    #var museum_in 1;
+    #var museum_index {};
+    #map list {roomarea} {Museum} {variable} {museum_rooms};
+    #foreach {*museum_rooms[]} {museum_one} {
+        #map get roomname museum_name $museum_one;
+        #var museum_key @museumKey{$museum_name};
+        #NOP -- Rooms that share a name count once. The first one stands for all of them.;
+        #if {"$museum_key" != "" && !&{museum_index[$museum_key]}} {
+            #var museum_index[$museum_key] $museum_one;
+        };
+    };
+    #unvar museum_rooms;
+};
+
+#NOP -- The name of a room without its exits, as plain letters. The small map can stand behind the exits.;
+#function {museumKey} {
+    #var museum_text {%0};
+    #replace museum_text {-R-_} {};
+    #regex {$museum_text} {{^(.*?) \([a-z, ]+\)}} {
+        #var museum_text {&2};
+    };
+    #replace museum_text {{[^a-zA-Z]+}} {};
+    #return {$museum_text};
+};
+
+#NOP -- Runs from common/room.tin on every room line, from the Gallery Atrium on until you are out of the Museum.;
+#alias {.museum_room} {
+    #var museum_key @museumKey{$room_short};
+    #if {"$museum_key" == "PinnacleMuseum"} {
+        #unvar museum_in;
+        #return;
+    };
+    #map get roomvnum museum_at;
+    #if {&{museum_index[$museum_key]}} {
+        #if {"$museum_at" != "$museum_index[$museum_key]"} {
+            #map get roomname museum_name;
+            #NOP -- A room that shares its name with the one the map shows is left alone.;
+            #if {"@museumKey{$museum_name}" != "$museum_key"} {
+                #map goto $museum_index[$museum_key];
+            };
+        };
+        #return;
+    };
+    #NOP -- A room with an unknown name while the map is in another area means you left some other way.;
+    #map get roomarea museum_area;
+    #if {"$museum_area" != "Museum"} {
+        #unvar museum_in;
+    };
+};

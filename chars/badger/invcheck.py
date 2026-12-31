@@ -174,7 +174,9 @@ def main():
     if sys.argv[2:] == ['raw']:
         # The hidden check: only the item lines and the coins line, without the header
         try:
-            with open(os.path.join(OUT, char + '.raw'), errors='replace') as handle:
+            # The game can split its text after a carriage return. Only a newline ends a line here,
+            # or that return would look like the blank line at the end of the listing.
+            with open(os.path.join(OUT, char + '.raw'), errors='replace', newline='\n') as handle:
                 now = read_table([ANSI.sub('', x).rstrip('\n') for x in handle], False)
         except OSError:
             now = None

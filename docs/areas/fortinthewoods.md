@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay serinth ...wait 3se, e, 5s, w, 4s, e, 3s, 7w, 9s, 7e, s, enter fort
 - **Getting back:** s, n, 7w, 9n, 7e, 3n, w, 4n, e, 5n, w, 3nw, board ferry ...wait w, 8n, 7e, portal
+- **Bot mobs:** Fort Guard, Horse
+- **Bots:** `fortinthewoods`
 - **Note:** Fort Guards at the guard post stop anyone who is not a knight going through the tower door, kill them first. Hidden side rooms off the inner fort: w and e of the north room (Commander Smith's Office, Sleep Easy Inn), w and e of the south room (Rosewood Pub, Murdoch Smithing).
-- **Mobs:** Fort Guard, Horse, Commander Smith, Robert Morrison, Murdoch the smithy, Katrina Rosewood
-- **Bot mobs:** Fort Guard, Horse (the commander, innkeeper, smith and pub keeper are left alone)
-- **Bots:** fortinthewoods
 - **More:** Fort of Torrin Forest: Lone military outpost in the Torrin Woods of Serinth. Has a blacksmith shop with repairs and a tavern. Attacking the people brings Fort Guards. The prison part holds mobs of 30k to 40k that hit hard.
+- **Mobs:** Fort Guard, Horse, Commander Smith, Robert Morrison, Murdoch the smithy, Katrina Rosewood
 
 [All areas](../areas.md)
 

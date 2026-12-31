@@ -8,6 +8,8 @@ Area/Rating: Fantasy, Jigokudani \[Indium\], Monster class: 996 to 2k
 
 #### Marble Instructions
 
+The climb has to start in the right field: the one right next to the portal back, not the one further northeast, where you only slide back down. Going down takes about 35 seconds. The search only works on the bottom, and after about 25 seconds there you swim up by yourself, so it can take several dives.
+
 Note: Sadly only one of the several entrances are known at the time. If you're unable to gain access to Jigokudani with this entrance, try to find another way up (and then let us know).
 
 1. Once you're in the area, travel `dive largest pool` ...wait

@@ -44,17 +44,11 @@
 #alias dblib_help {
     #echo {};
     #echo {<ccf>  ---------------------------------------    <088>};
-    #echo {<ceb>       For more info: dbinfo <alias> <088>};
-    #echo {<cfc>  Sort using filters: dblib <filter> <088>};
-    #echo {    <fff>Filters:  <eaf>eternal rolm crafting mapping<088>};
-    #echo {                <eaf>chaos fantasy science guild misc<088>};
-    #echo {                   <eaf>corpse combat profession debug<088>};
-    #echo {                      <eaf>trackers bot mip<088>};
-    #echo {<cfc>  Short filters work too: <eaf>dblib cra<cfc> (any 3+ letters of a filter)<088>};
-    #echo {<cfc>  Guild aliases: <eaf>dblib jug<cfc> (any 3+ letters of a guild)<088>};
-    #echo {<cfc>  Search alias names: <eaf>dblib bag<cfc> (any letters in the name)<088>};
-    #echo {<ccf>  ---------------------------------------    <088>};
-    #echo {<ceb> Use <bca>%1<ceb> for all aliases %2<088>};
+    #echo {<fff>  Filters: <eaf>eternal rolm crafting mapping chaos fantasy science guild misc<088>};
+    #echo {<eaf>           corpse combat profession debug trackers bot mip<088>};
+    #echo {<cfc>  Use:     <eaf>dblib cra<cfc> (3+ letters of a filter)  <eaf>dblib jug<cfc> (or of a guild)<088>};
+    #echo {<cfc>           <eaf>dblib bag<cfc> (letters in the name)     <eaf>dbinfo <alias><cfc> (more info)<088>};
+    #echo {<cfc>           <bca>%1<cfc> for all aliases %2<088>};
 };
 
 #NOP Pick how to search for word %1. An exact filter lists that filter.
@@ -278,7 +272,10 @@
         };
     };
     #if !$alias_found {
-        #echo {<fff>Alias not found: <088>%0};
+        .none_top;
+        #echo {%s} {  <fab>No alias called <efc>%0<fab> in the library.<088>};
+        #echo {  <fff>dblib <word><fab> searches them, a few letters are enough<088>};
+        .none_end;
     };
 };
 
@@ -324,7 +321,7 @@
 #NOP -------------------------- Rolm Aliases ----------------------------------;
 
 .add_library {rolm} {rolm} {switch rolm damage by damage type or weapon type} {rolm <dmgtype/wpntype>} {common/eq/rolm.tin};
-.add_library {setport} {rolm} {sets an anchor to your current room} {'setport'} {common/eq/rolm.tin};
+.add_library {setport} {rolm} {sets an anchor to your current room, the map remembers it for port} {'setport'} {common/eq/rolm.tin};
 .add_library {port} {rolm} {teleport to saved anchor point} {'port'} {common/eq/rolm.tin};
 .add_library {dove} {rolm} {stops all combat in room} {'dove'} {common/eq/rolm.tin};
 
@@ -380,17 +377,20 @@
 .add_library {mapoff} {mapping} {stop live mapping: your brief setting back, static on} {'mapoff'} {modules/map/mapper.tin};
 .add_library {mapsearch} {mapping} {search map rooms by name and note text} {mapsearch <text>} {modules/map/mapper.tin};
 .add_library {ridestop} {mapping} {stop a ride (truck, shuttle, boat, or the search for the Chaos TV and the like), the rest of the walk is dropped} {ridestop} {common/map/rides.tin};
+.add_library {walkstop} {mapping} {stop a step walk (the careful walk that goes one room at a time) where you are} {walkstop} {common/areas/stepwalk.tin};
+.add_library {tripstop} {mapping} {call off a trip that goes somewhere and comes back (dcoffin, scoffin, curenow, the full coffin strategies)} {tripstop} {common/trip.tin};
+.add_library {cdsing} {mapping} {MP3 CD: sing the song of the scene you are in, which takes you to the next one} {cdsing} {common/areas/mp3cd.tin};
 .add_library {tvsearch} {mapping} {stop looking for the roaming Chaos TV on the way into Dexter's Laboratory or Dragonball Z} {tvsearch} {common/areas/chaos_tv.tin};
 .add_library {artdata} {misc} {lists every guild artifact with its guild, what it does and notes. A word after it keeps only the rows that have it, like a guild or an effect. artdata help explains it} {artdata, artdata <word> or artdata help} {common/eq/item_info.tin};
 .add_library {wddata} {misc} {lists every world drop with what it does and notes. A word after it keeps only the rows that have it. wddata help explains it} {wddata, wddata <word> or wddata help} {common/eq/item_info.tin};
-.add_library {idata} {misc} {looks up gear in 3kdb's own item data (weapons, armour, bags, light sources, potions and other items) plus what was learned in game: resists or damage by type, total, eq slot, binding, the area, mob and room it comes from and how to get there, and the full examine. On its own it lists every item in a table. Words find items by name, area, mob or note, a kind or slot word lists that one, kills 100k lists what drops from mobs of 100k class and up, random lists the identified items that are random drops and where those drop most, keys lists the keys and passcards with what they open and where they come from, cards and nocards list the items somebody examined or nobody did, unknown the ones with no area, mob or stats, a realm name or thief keeps the items from those areas, a number shows a row of the last list. idata help explains it} {idata, idata <words>, idata <slot>, idata kills <class, area or mob>, idata random <kind or words>, idata keys <words>, idata cards|nocards|unknown|thief|<realm> <words>, idata <number> or idata help} {common/eq/idata.tin};
+.add_library {idata} {misc} {looks up gear in 3kdb's own item data (weapons, armour, bags, light sources, potions and other items) plus what was learned in game: resists or damage by type, total, eq slot, binding, the area, mob and room it comes from and how to get there, and the full examine. On its own it lists the first items in a table, and all at the end of any search shows every row. Words find items by name, area, mob or note, a kind or slot word lists that one, wc 100 and ac 50 the weapons or armour with that much and up (or a range, wc 50-100), kills 100k lists what drops from mobs of 100k class and up, random lists the identified items that are random drops and where those drop most, keys lists the keys and passcards with what they open and where they come from, cards and nocards list the items somebody examined or nobody did, unknown the ones with no area, mob or stats, bop and boe what binds on pickup or when equipped, legendary the legendary ones, a realm name or thief keeps the items from those areas, a number shows a row of the last list. idata help explains it} {idata, idata <words>, idata <slot>, idata wc|ac <number or range>, idata <search> all, idata kills <class, area or mob>, idata random <kind or words>, idata keys <words>, idata cards|nocards|unknown|thief|bop|boe|legendary|<realm> <words>, idata <number> or idata help} {common/eq/idata.tin};
 .add_library {emotes} {misc} {lists the souls (tap, jc, acp, club and the guild ones) that make other 3kdb players do something for you, which guild answers, and the toggle they need on} {'emotes'} {common/emotes.tin};
-.add_library {findhere} {misc} {finds where you are on the mud to correct map. It goes by the game's own room number first when that room is known, and otherwise by the room's name, description and exits} {'findhere'} {modules/map/findhere.tin};
+.add_library {findhere} {misc} {finds where you are on the mud to correct map. It goes by the room's name, description and exits} {'findhere'} {modules/map/findhere.tin};
 .add_library {findhere2} {mapping} {narrow findhere by walking one exit direction} {findhere2 <direction>} {modules/map/findhere.tin};
 .add_library {findhere-auto} {mapping} {findhere, then walk the exits that narrow it down until the room is found} {findhere-auto [steps] / findhere-auto stop} {modules/map/findhere.tin};
 .add_library {mapexplore} {mapping} {walk and map every unvisited room of an area, then save} {mapexplore [area] / mapexplore stop} {modules/map/mapper.tin};
 .add_library {loadmap} {mapping} {load mapper and maphelper then goto cursor vnum} {'loadmap'} {modules/map/map.tin};
-.add_library {rotate} {mapping} {Rejected Game: line the map and inductor/crack path up with the room you are in} {'rotate'} {common/map/rej_rotate.tin};
+.add_library {rotate} {mapping} {Rejected Game: line the map and the inductor or crack path up with the room you are in. go maze_exit then walks you out} {'rotate'} {common/map/rej_rotate.tin};
 .add_library {hidemap} {mapping} {hide the map and give its space to the side panel, go and bots still work, saved per character} {'hidemap'} {common/draw.tin};
 .add_library {showmap} {mapping} {show the map again after hidemap} {'showmap'} {common/draw.tin};
 .add_library {mapgo} {mapping} {move the map cursor to a speedrun without moving you} {mapgo <speedrun>} {modules/map/maphelper.tin};
@@ -488,6 +488,7 @@
 .add_library {hell} {fantasy} {Rastafan Hell: plane and this week's learned exit names. In the mists, n e s w u d send them (u n e head toward the mountain)} {'hell'} {common/areas/rastafan_hell.tin};
 .add_library {hellbot} {fantasy} {Rastafan Hell: start the hell stepper where you stand in the mists (+hell starts it from outside)} {'hellbot'} {common/areas/rastafan_hell.tin};
 .add_library {hellplane} {fantasy} {Rastafan Hell: say which plane you are on if hnext lost count} {hellplane <1-5>} {common/areas/rastafan_hell.tin};
+.add_library {templecrystals} {fantasy} {Temple of Light: solves the crystal puzzle from the red platform, templecrystals stop ends it} {templecrystals / templecrystals stop} {common/areas/templeoflight.tin};
 .add_library {hellclear} {fantasy} {Rastafan Hell: put n e s w u d and the exit words back to normal now (leaving the mists does it by itself)} {'hellclear'} {common/areas/rastafan_hell.tin};
 .add_library {hellreset} {fantasy} {Rastafan Hell: forget the learned exit names and learn them again} {'hellreset'} {common/areas/rastafan_hell.tin};
 
@@ -710,8 +711,8 @@
 
 #NOP -------------------------- Gentech Guild Aliases ----------------------------------;
 #if {"$guild" == "gentech"} {
-.add_library {fill_cpc} {guild} {transfer item to CPC and return} {fill_cpc <item name>} {common/guilds/gentech/aliases.tin};
-.add_library {heal_up} {guild} {run to gentech infirmary admit flow} {'heal_up'} {common/guilds/gentech/aliases.tin};
+.add_library {fill_cpc} {guild} {go to the Central Power Core, transfer that much power and come back} {fill_cpc <amount>} {common/guilds/gentech/aliases.tin};
+.add_library {heal_up} {guild} {go to the Gentech infirmary, get healed and come back} {'heal_up'} {common/guilds/gentech/aliases.tin};
 .add_library {shields} {guild} {gentech shields routine} {'shields'} {common/guilds/gentech/aliases.tin};
 .add_library {gt-repair} {guild} {repair twice stabilize tactical on self or named target} {gt-repair optional target name} {common/guilds/gentech/aliases.tin};
 .add_library {timescan} {guild} {timescan clear set query then estimate minutes to reset from flux} {'timescan'} {common/guilds/gentech/aliases.tin};
@@ -793,7 +794,7 @@
 .add_library {gag-clear} {misc} {disable every gag group in the list} {'gag-clear'} {common/gags/gags.tin};
 .add_library {.gswap} {misc} {reload 3kdb's scripts for another guild without swapping in the game, and switch to that guild's saved strategies, mob kill actions and corpse actions. gswap runs it for you after a swap} {.gswap <guild>} {common/aliases.tin};
 .add_library {gswap} {misc} {swap guild in game (needs the gswap perk), then load its scripts once the game confirms and save it for next login. Strategies, mob kill actions and corpse actions are kept per guild. Reflexes, ktrig, panic and repeat are saved for the old guild before the swap and the new guild's set is sent after it} {gswap <guild>} {startmenu.tin};
-.add_library {prys_exit} {misc} {exit prysmyia room} {'prys_exit'} {common/areas/misc_common.tin};
+.add_library {prys_exit} {misc} {get out of Prysmyia's room in the Ant Hole} {'prys_exit'} {common/areas/misc_common.tin};
 .add_library {dcup} {misc} {Hockey Hall of Fame: duplicate Mike Bolt, kill the copy and keep the cup, the original lives} {'dcup'} {common/areas/hockey.tin};
 .add_library {beepon} {misc} {turn on terminal beep on events (toggle beep)} {'beepon'} {common/aliases.tin};
 .add_library {beepoff} {misc} {turn off terminal beep on events (toggle beep)} {'beepoff'} {common/aliases.tin};
@@ -852,7 +853,7 @@
 .add_library {qdata} {misc} {short form of 3kdb_quest_data} {qdata help} {common/quests/quest_data.tin};
 .add_library {curenow} {misc} {walks to the Disease Control Center doctor above the Pinnacle Hospital, pays to cure any disease he finds (like rabies), then walks back} {curenow} {common/cure.tin};
 .add_library {getmarble} {misc} {walks to a marble from anywhere and sends the commands to get it, and says what to do first when a key or a kill is needed. getmarble alone lists the marbles it knows} {getmarble <name>} {common/quests/marbles.tin};
-.add_library {3kdb_area_data} {misc} {area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix} {3kdb_area_data <name|size|class|realm|align|creator|mob|mob good, evil or neutral|reward|find|coins|items|mob coins|kills|bonus|bags|dungeons|bots|nobot|roaming [realm]|rides [words]|thief|unknown [class, directions, align, creator, mobs or parts]|realms|help>, nothing for the area you are in} {common/areas/area_data.tin};
+.add_library {3kdb_area_data} {misc} {area info for every realm: class range, alignment, directions, bot mobs and notes, with filters you can mix. Long lists stop after 100 rows, all at the end shows every row} {3kdb_area_data <name|size|class|realm|align|creator|mob|mob good, evil or neutral|reward|find|coins|items|mob coins|kills|bonus|bags|dungeons|bots|nobot|roaming [realm]|rides [words]|thief|unknown [class, directions, align, creator, mobs or parts]|realms|all|help>, nothing for the area you are in} {common/areas/area_data.tin};
 .add_library {adata} {misc} {short form of 3kdb_area_data} {adata help} {common/areas/area_data.tin};
 .add_library {arealist} {misc} {the game's area list in columns: area, realm, its go speedrun, whether a bot runs there (yes or no, botlist names them) whether adata has it (yes, or no dirs when it has no walk there), and whether qdata has a quest there and ddata has it as a dungeon (yes or no), with a key, totals and the filters at the bottom. Filters by realm (chaos, fantasy, science, pinnacle, newbieland) or column (go, bot, adata, dirs, qdata, ddata, or nobot and the like, roaming for a way in that moves around, thief for a mob that steals) mix with words, a few letters are enough. arealist <word> shows one area with its rooms on the map. The game's own options (of:, by:, -fixed) go to the game untouched. toggle arealist turns it off} {arealist [filters] [words]} {common/areas/arealist.tin};
 .add_library {3kdb_dungeon_data} {misc} {dungeon mob class sizes by scaler with filters} {3kdb_dungeon_data <dungeon|scaler n|class size|town name|realm name|unknown|jumps|fixed|bonus|help>} {common/areas/dungeon_data.tin};
@@ -868,7 +869,7 @@
 .add_library {rohavoid} {misc} {the mudwide skills you never want on a Ring of Hearts, saved per character} {rohavoid [add|remove] <skill, skill> or rohavoid clear} {common/eq/rohscan.tin};
 .add_library {rohwear} {misc} {wears a Ring of Hearts by its number in rohscan, or the best one, also out of the box} {rohwear <number>|box <number>|best} {common/eq/rohscan.tin};
 .add_library {rohget} {misc} {takes a Ring of Hearts out of the box in the room by its number in rohscan box} {rohget <number>|best} {common/eq/rohscan.tin};
-.add_library {cove_gems} {misc} {cove gems pickup run} {'cove_gems'} {common/areas/misc_common.tin};
+.add_library {cove_gems} {misc} {cove of the three: present the warlocks gems to velica} {'cove_gems'} {common/areas/misc_common.tin};
 .add_library {aoeon} {misc} {armour of elements on} {'aoeon'} {common/eq/armour_of_elements.tin};
 .add_library {aoeoff} {misc} {armour of elements off} {'aoeoff'} {common/eq/armour_of_elements.tin};
 .add_library {aoeimmolate} {misc} {send immolate corpse once} {'aoeimmolate'} {common/eq/armour_of_elements.tin};
@@ -900,7 +901,7 @@
 
 #NOP -------------------------- MIP Aliases ----------------------------------;
 
-.add_library {blacklist} {mip} {block names from MIP chat window (still logged and Discord)} {blacklist / blacklist+ name / blacklist- name / blacklist-clear} {modules/mip/blacklist.tin};
+.add_library {blacklist} {mip} {block names from MIP chat window, their chat and their deaths (still logged and Discord)} {blacklist / blacklist+ name / blacklist- name / blacklist-clear} {modules/mip/blacklist.tin};
 
 .add_library {sayhist} {mip} {check your say history} {'sayhist'} {modules/mip/chatlog.tin};
 
@@ -922,8 +923,9 @@
 .add_library {corpsetrig++} {corpse} {raise an action priority in queue} {corpsetrig++ action name} {common/corpsetrig.tin};
 .add_library {corpsetrig--} {corpse} {lower an action priority in queue} {corpsetrig-- action name} {common/corpsetrig.tin};
 .add_library {corpsetrig-kb} {corpse} {toggle killing-blow only versus all blows} {'corpsetrig-kb'} {common/corpsetrig.tin};
-.add_library {dcoffin} {corpse} {auto run to morgue and donate coffin} {'dcoffin'} {modules/corpsemanager/corpsemanager.tin};
-.add_library {dcoffin1} {corpse} {donate coffin variant one} {'dcoffin1'} {modules/corpsemanager/corpsemanager.tin};
+.add_library {dcoffin} {corpse} {go to the morgue from anywhere, donate the coffin and come back, a running bot goes on by itself} {'dcoffin'} {modules/corpsemanager/corpsemanager.tin};
+.add_library {scoffin} {corpse} {go to the morgue from anywhere, sell the coffin and come back, a running bot goes on by itself} {'scoffin'} {modules/corpsemanager/corpsemanager.tin};
+.add_library {dcoffin1} {corpse} {like dcoffin, and also donates what is in the freezer and the cooler} {'dcoffin1'} {modules/corpsemanager/corpsemanager.tin};
 .add_library {dcoffin2} {corpse} {donate coffin variant two} {'dcoffin2'} {modules/corpsemanager/corpsemanager.tin};
 .add_library {check_corpses} {corpse} {refresh corpse inventory state} {'check_corpses'} {modules/corpsemanager/corpsemanager.tin};
 .add_library {corpse_select} {corpse} {unwrap deslab or uncooler next corpse by priority} {'corpse_select'} {modules/corpsemanager/corpsemanager.tin};
@@ -964,7 +966,7 @@
 .add_library {..} {bot} {tells the bot to walk if it stopped and you don't know why} {'..'} {common/bot/generic.tin};
 .add_library {.skip} {bot} {leave the mob in this room alone and walk on, the bot fights the next mob it finds} {'.skip'} {common/bot/generic.tin};
 .add_library {3kdb} {bot} {share current bot status on party line} {'3kdb'} {common/party.tin};
-.add_library {bcy} {bot} {the next 30 bots in the cycler, how many are left, and the wait before the next bot} {bcy, bcy all (every bot), bcy delay <seconds> (3 or more, default 8, saved)} {common/bot/bot_cycle.tin};
+.add_library {bcy} {bot} {the next 30 bots in the cycler, how many are left, and the wait before the next bot} {bcy, bcy all (every bot), bcy delay <seconds> (3 or more, saved), bcy delay default (back to 8), bcy loop on (the cycle's bots repeat until a lap finds nothing to kill, dungeon bots do one lap), bcy loop off (one lap each), bcy loop default (each bot's own setting), bcy loop <bot> <laps> (that many laps for one bot, or on, off, default)} {common/bot/bot_cycle.tin};
 .add_library {bcy+} {bot} {add bot to cycler list} {bcy+ <botalias> - Ex: bcy+ smurfs} {common/bot/bot_cycle.tin};
 .add_library {bcy-} {bot} {remove bot from cycler list} {bcy+ <botalias> - Ex: bcy- smurfs} {common/bot/bot_cycle.tin};
 .add_library {botclear} {bot} {clears bot cycler} {'botclear'} {common/bot/bot_cycle.tin};

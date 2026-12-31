@@ -1,7 +1,52 @@
+#class {bot} {kill}
 #class {bot} {open}
-#nop Room VNUM 32427;
-#nop Skips 2 mobs, Keith because he pushes you out of the room in his fight, and the Radiation God because hes gated behind a search that takes 15-20 seconds to "resolve".;
-#var bot[path] {n;n;e;s;n;n;e;d;w;e;s;s;w;e;e;w;s;s;w;e;e;w;s;s;w;e;e;w;s;s;w;e;e;w;s;s;w;e;e;w;s;e;d;u;w;n;n;n;n;n;n;n;n;n;n;n;u;w;s;s;w;s};
+
+#var {area} {Bombfreaks' Abbey};
+#var check_room 0;
+
+#var bot_message_1 '----  BOMBFREAKS ABBEY STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts and ends outside the abbey. The button behind the shrine in Robert's room opens the stairs to the caverns below, and the map pushes it.;
+#NOP -- The Radiation God comes out of the barrels in the last cavern about 20 seconds after you look at them, and attacks at once.;
+#NOP -- Keith on the dais can push you out of the room, so the dais comes last, where that can't upset the rest of the walk.;
+#var {bot[path]} {n;n;e;s;n;n;e;d;w;e;s;s;w;e;e;w;s;s;w;e;e;w;s;s;w;e;e;w;s;s;w;e;e;w;s;s;w;e;e;w;s;e;d;d;e;.bf_barrels;w;u;u;w;n;n;n;n;n;n;n;n;n;n;n;u;w;s;w;n;s;s;s};
+
+#NOP -- .bf_barrels: wakes the god and waits until he is dead. When nothing stirs within 15 seconds he is not there, and the bot walks on.;
+#alias {.bf_barrels} {
+    .pause;
+    #send {examine barrels};
+    #delay {bf_go_on} {.bf_go_on} {15};
+};
+
+#alias {.bf_go_on} {
+    #undelay {bf_go_on};
+    #if {"$bot[active]" == "1" && "$bot[paused]" == "1"} {
+        ..;
+    };
+};
+
+#action {^The leaders, they told you not to fear this Thing...$} {
+    #delay {bf_go_on} {.bf_go_on} {60};
+} {2};
+
+#action {^lurch out of the pyramid and begin its destruction of your$} {
+    #delay {bf_go_on} {.bf_watch} {4};
+} {2};
+
+#NOP -- .bf_watch: goes on once the fight with him is over.;
+#alias {.bf_watch} {
+    #if {"$bot[active]" != "1"} {
+        #return;
+    };
+    #if {"$incombat" == "1"} {
+        #delay {bf_go_on} {.bf_watch} {2};
+        #return;
+    };
+    .bf_go_on;
+};
 
 #list botmobs clear;
 #list botmobs add {{{long} {A worshipper} {target} {worshipper}}};
@@ -12,6 +57,8 @@
 #list botmobs add {{{long} {Anti-Technologist Elite Guard} {target} {guard}}};
 #list botmobs add {{{long} {Police Chief Bailey} {target} {bailey}}};
 #list botmobs add {{{long} {Robert, High Priest of the Bomb Worshippers} {target} {robert}}};
+#list botmobs add {{{long} {The Radiation God} {target} {god}}};
+#list botmobs add {{{long} {Keith, the Altar Keeper} {target} {keith}}};
 
 #class {bot} {close}
 #read common/bot/generic.tin;

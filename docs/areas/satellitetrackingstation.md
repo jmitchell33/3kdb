@@ -5,13 +5,13 @@
 - **Creator:** Quicksilver
 - **Align:** Good Neutral
 - **Rewards:** Drops seen: a microchip keycard and A .45 calibre magazine and a .45-cal M1911 (enhanced) from Colonel Aaron Daniels, a blue beret and A 5.56mm magazine and a M4A1 assault carbine (enhanced) from Sergeant Philips, A pool cue from Airman Jeff Stotts, a headset from Airman Peter Davies
-- **Reset:** Natural, usually 30-50 minutes
 - **Rooms:** 19
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 7n, 12e, enter
 - **Getting back:** leave, 12w, 7s, path, w, u, 3w, d, out
-- **Note:** The gate: kill Lieutenant Johnson, 'push blue button', go north. It shuts again. To leave, 'swipe card' with a guard's keycard. Going north from the hangar wakes the Apache, which hits hard. 'x ordnance' in the storage depot gives a missile launcher. The operations suite is locked: 'push green button' in the generator room opens it for about 4 seconds, so go e and n at once. In the operations suite 'acquire' gives satellite codes. The headset off the airman in communications lets you 'answer' the call with the day's authorization for 'input \<code\>'.
 - **Bot mobs:** Lieutenant Johnson, Sergeant Philips, A snarling German Shepherd, Airman Johanna Murrey, Airman Jeff Stotts, AH-64D Apache Longbow, Master Sergeant Logan Macalister, Colonel Aaron Daniels, Airman Peter Davies, Senior Airman Andrews
 - **Bots:** `satellite`
+- **Note:** The gate: kill Lieutenant Johnson, 'push blue button', go north. It shuts again. To leave, 'swipe card' with a guard's keycard. Going north from the hangar wakes the Apache, which hits hard. 'x ordnance' in the storage depot gives a missile launcher. The operations suite is locked: 'push green button' in the generator room opens it for about 4 seconds, so go e and n at once. In the operations suite 'acquire' gives satellite codes. The headset off the airman in communications lets you 'answer' the call with the day's authorization for 'input <code>'.
 
 [All areas](../areas.md)
 

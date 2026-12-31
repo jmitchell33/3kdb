@@ -9,7 +9,7 @@
 #echo $bot_message_1;
 #echo $bot_message_2;
 
-#NOP -- Starts in the Alien Ship 2.0 docking bay (go aliens) and walks every room of the ship, the air ducts, labs and the reactor too.;
+#NOP -- Starts in the Alien Ship 2.0 docking bay (go aliens2) and walks every room of the ship, the air ducts, labs and the reactor too.;
 #NOP -- It leaves by the west escape pod, which lands somewhere new each time (the alpha_pod ride in common/map/rides.tin).;
 #NOP -- The bot finishes once the ride has found the room, so a loop or bot cycle starts from the right place.;
 #var bot_finish_on {found where you landed.};
@@ -20,8 +20,9 @@
 #NOP -- After the console, .atCore opens the reactor and goes in for the Mutant Alien, then out leads back.;
 #NOP -- The button and the core burn you with radiation, and the mutant explodes when it dies, so it leaves no corpse.;
 #NOP -- Its exo-skeleton is kept (common/areas/alpha_team.tin) for Amy in the small room behind the crack.;
-#NOP -- .atAmy examines her. With Freeway, her teddy bear, still on her, she gets the exo-skeleton and gives you the bear.;
-#NOP -- Without the bear she is killed and the exo-skeleton stays kept.;
+#NOP -- .atAmy looks at what you carry and at Amy. Without the exo-skeleton she is skipped.;
+#NOP -- With it, and with Freeway, her teddy bear, still on her, she gets the exo-skeleton, you get the bear, and then she is killed.;
+#NOP -- With it but without the bear she is killed, and the exo-skeleton stays kept for another run.;
 #var bot_release {.alpha_release};
 #NOP -- amy is set in Amy's room, so each run starts without it.;
 #unvar amy;
@@ -42,14 +43,23 @@
     core;
 };
 
-#NOP -- .atAmy: pauses the bot and examines Amy. .amyDecide runs once the examine has come in.;
+#NOP -- .atAmy: pauses the bot, keeps the exo-skeleton again to see if you have one, and examines Amy.;
+#NOP -- .amyDecide runs once both answers have come in.;
 #alias {.atAmy}
 {
     .pause;
-    #var amy {{here}{0}{carry}{0}{bear}{0}};
+    #var amy {{exo}{0}{here}{0}{carry}{0}{bear}{0}};
+    keep exo-skeleton;
     examine amy;
     #delay {amy_decide} {.amyDecide} {2};
 };
+
+#action {^You keep {\*?}Hideously mutated alien exo-skeleton%*.$}
+{
+    #if {&{amy}} {
+        #var amy[exo] 1;
+    };
+} {4};
 
 #action {^Amy, a frightened girl$}
 {
@@ -65,24 +75,55 @@
     };
 } {4};
 
-#action {^A little bear named Freeway%*.$}
+#NOP -- The game marks items with -a- in front, and the room item reader (common/room.tin) would take the line first.;
+#action {{^\s*(?:-[iwao]-)?A little bear named,? Freeway.*$}}
 {
     #if {&{amy} && "$amy[carry]" == "1"} {
         #var amy[bear] 1;
     };
-} {4};
+} {1};
 
-#NOP -- Amy is freezing, the exo-skeleton keeps her warm and she gives you the bear.;
-#NOP -- Not here (killed this reset) means nothing to do. Without the bear she joins the bot's targets.;
-#NOP -- The glance from .. then has the bot fight her like any other mob, and it walks on after.;
+#NOP -- Amy is freezing, the exo-skeleton keeps her warm and she lets you have the bear.;
+#NOP -- .bop_get takes the bear off the floor if she drops it, and keeps it when it binds (common/areas/bop_gear.tin).;
+#NOP -- When she has to die she joins the bot's targets, and the glance from .. has the bot fight her like any other mob.;
 #alias {.amyDecide}
 {
-    #if {"$amy[here]" == "1" && "$amy[bear]" == "1"} {
+    #if {"$amy[exo]" == "0"} {
+        #echo {<ffa>Alien Ship: no exo-skeleton to give, so Amy is skipped.<088>};
+    };
+    #elseif {"$amy[here]" == "1" && "$amy[bear]" == "1"} {
+        .bop_arm {freeway};
+        #NOP -- A kept item cannot be given away. .amyDone keeps it again when she did not take it.;
+        unkeep exo-skeleton;
         give exo-skeleton to amy;
-    } {
-        #if {"$amy[here]" == "1"} {
-            #list bot[mobs] add {{{long} {Amy, a frightened girl} {target} {amy}}};
-        };
+        #delay {amy_bear} {.amyBear} {2};
+        #return;
+    };
+    #elseif {"$amy[here]" == "1"} {
+        #list bot[mobs] add {{{long} {Amy, a frightened girl} {target} {amy}}};
+    };
+    ..;
+};
+
+#NOP -- .amyBear: takes the bear and looks at Amy again. .amyDone has the bot kill her once the bear is off her.;
+#NOP -- If she still has it she is left alone, since the bear comes to life when she is killed while holding it.;
+#alias {.amyBear}
+{
+    #if {"$toggles[bop_gear]" != "0"} {
+        .bop_get {freeway};
+    };
+    #var amy {{exo}{0}{here}{0}{carry}{0}{bear}{0}};
+    examine amy;
+    #delay {amy_done} {.amyDone} {2};
+};
+
+#alias {.amyDone}
+{
+    #if {"$amy[here]" == "1" && "$amy[bear]" == "0"} {
+        #list bot[mobs] add {{{long} {Amy, a frightened girl} {target} {amy}}};
+    };
+    #else {
+        keep exo-skeleton;
     };
     ..;
 };

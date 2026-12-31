@@ -4,7 +4,7 @@
 
 - **Creator:** Salrylia
 - **Align:** Good - 2 (glossy blue-black bower bird, hovering protectively, tiny faerie, fluttering above your head)
-- **Rewards:** Quest - #1 Marbles Quest - #62 Scavenger Hunt
+- **Rewards:** Quest - #1 Marbles Quest - #69 Scavenger Hunt
 - **Rooms:** 6
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 17e, 6n. HM Directions: portal eforest, 6e, n

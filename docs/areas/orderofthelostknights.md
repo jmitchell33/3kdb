@@ -3,6 +3,7 @@
 **Fantasy**
 
 - **Creator:** Revelation
+- **Align:** Good - 1 (aspiring knight \x7bpage-in-training\x7d)
 - **Rewards:** Mission - A Knight's Ale Mission - See The Town Mission - Roses are Red Mission - Knight's Tournament
 - **Reputation:** The Order of the Lost Knights
 - **Rooms:** 38
@@ -13,3 +14,11 @@
 - **Bots:** `knights`
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 6/6 fleecing) and 0 items, and 100 bonus eternal gxp was seen.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| An Aspiring Knight (Page-in-Training) | 151,599 to 255,036 | 0 | 0 | 103 |  |

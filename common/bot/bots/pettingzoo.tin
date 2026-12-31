@@ -1,0 +1,36 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Petting Zoo};
+#var check_room 0;
+
+#var bot_message_1 '----  PETTING ZOO STEPPER  ----';
+#var bot_message_2 '----  DON'T FEED THE FOX  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- The animals only come out for feed. One cup is two handfuls, and the vendor sells just a few cups per reset.;
+#NOP -- Without a cup nobody gets in. The vendor is a map block then (maphelper.tin), and the bot finishes at the entrance.;
+#var {bot[path]} {w;{feed animals;glance};n;{feed animals;glance};nw;w;e;e;n;n;s;s;s;s;e};
+
+#alias {.pzBlocked} {
+    #if {"%1" == "vendor"} {
+        #echo {<ffa>Petting Zoo:<088> no feed for sale right now, so the zoo is closed. Try again after the area resets.};
+        #var bot[finish_wait] 1;
+        .botFinishArrived;
+    };
+};
+#var bot[on_block] {.pzBlocked};
+
+#list botmobs clear;
+#list botmobs add {{{long} {A fox} {target} {fox}}};
+#list botmobs add {{{long} {A peacock} {target} {peacock}}};
+#list botmobs add {{{long} {A Team of Ducks} {target} {ducks}}};
+#list botmobs add {{{long} {A Flock of Chickens} {target} {chickens}}};
+#list botmobs add {{{long} {A Team of Rabbits} {target} {rabbits}}};
+#list botmobs add {{{long} {A Herd of Goats} {target} {goats}}};
+#list botmobs add {{{long} {A Flock of Sheep} {target} {sheep}}};
+#list botmobs add {{{long} {A Herd of Sheep} {target} {sheep}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

@@ -3,17 +3,17 @@
 **Science**, mob class 4k to 22k
 
 - **Creator:** Morin
+- **Align:** Neutral - 3 (a hard-faced guard, a naked worker, julio ginelli)
 - **Rewards:** Drops seen: An ugly silk tie and A white leisure suit from Julio Ginelli, A strong Kevlar vest and A wooden truncheon (enchanted) from A hard-faced guard
 - **Rooms:** 3
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 9n, 13e, 12n, 2e, enter, 10e, 17ne, w
 - **Getting back:** e, 17sw, 10w, s, 2w, 12s, 13w, 9s, u, 4s, d, out
-- **Note:** Three rooms off Jefferson Ave. in Detroit, by bullet train from the Houston hub. The hard-faced guard in the examination room keeps you off the stairs until he is dead, Julio Ginelli sits in the office upstairs. The cabinets and the desk drawers stay locked, none of the mobs carries a key. The guard drops a strong Kevlar vest and a wooden truncheon, Julio his white leisure suit and ugly silk tie, no coins.
-- **Mobs:** A hard-faced guard, A naked worker, Julio Ginelli
-- **Bots:** druglab
-- **Align:** Neutral - 3 (a hard-faced guard, a naked worker, julio ginelli)
-- **More:** Mini-area. Some of the drugs made here can be found and used.
 - **Bot mobs:** A hard-faced guard, A naked worker, Julio Ginelli
+- **Bots:** `druglab`
+- **Note:** Three rooms off Jefferson Ave. in Detroit, by bullet train from the Houston hub. The hard-faced guard in the examination room keeps you off the stairs until he is dead, Julio Ginelli sits in the office upstairs. The cabinets and the desk drawers stay locked, none of the mobs carries a key. The guard drops a strong Kevlar vest and a wooden truncheon, Julio his white leisure suit and ugly silk tie, no coins.
+- **More:** Mini-area. Some of the drugs made here can be found and used.
+- **Mobs:** A hard-faced guard, A naked worker, Julio Ginelli
 
 [All areas](../areas.md)
 

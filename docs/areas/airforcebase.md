@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 11n, 18e, road
 - **Getting back:** road, 18w, 11s, path, w, u, 3w, d, out
+- **Bot mobs:** A lean member of the Talons, A lanky Talon gang member, A Talon gang chick, The leader of the Talons, An agitated snake, A snarling guard dog
+- **Bots:** `airforcebase`
 - **Note:** The hangar side door at the end of the road is locked. Search desks in the crumbling building turns up a small brass key that opens it. The hangar leads to the old hangars, the runways, the midfield and the wrecked planes. The control tower door at the bend of the road needs another key, not found yet, so the tower with its conduit cables is not reached. The Talons gang holds the officers club and the hangars. The airforcebase bot starts and ends at the guardpost.
-- **Mobs:** A lean member of the Talons, A lanky Talon gang member, A Talon gang chick, The leader of the Talons, An agitated snake
-- **Bots:** airforcebase
 - **More:** In the Coastal Wastelands of the East. Looks small and empty, but a thorough search finds more. At least two locked doors, and the means to open them are in the area. A gang has taken the base over. Good for mid levels.
-- **Bot mobs:** A lean member of the Talons, A lanky Talon gang member, A Talon gang chick, The leader of the Talons, An agitated snake
+- **Mobs:** A lean member of the Talons, A lanky Talon gang member, A Talon gang chick, The leader of the Talons, An agitated snake
 
 [All areas](../areas.md)
 

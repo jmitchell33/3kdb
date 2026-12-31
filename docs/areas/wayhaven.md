@@ -5,7 +5,7 @@
 - **Creator:** Tiro
 - **Align:** Mixed (guards and sergeants good, citizens evil), neutral - 8 (beggar, gambler, rube, sailor, servant, taxpayer, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Stat boost item
+- **Rewards:** Quest - #1 Marbles (Turquoise) Stat boost item
 - **Rooms:** 331
 - **Getting there:** portal (bam, you're there)
 - **Getting back:** portal

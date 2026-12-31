@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, w, s, 2e, 2n, d
 - **Getting back:** u, w, s, 2w, n, e, n, 2w, 3e, vortex
-- **Note:** The huge demon at the bottom of the pit, Orus in the Vast Tunnel and two daemon guards on each hazy tunnel step block the way until killed. The sanctum out exit leads to a random Inner Circle room.
-- **Mobs:** A huge demon, A Hellhound, Orus, Daemon guard, Dagon, Kardaak, Baal, Peor, Isis, Thammuz, Rimmon, Mulcifer, Black Guard, Lucifer
-- **Bots:** panda1
-- **More:** Difficulty among Chaos areas: fairly hard. Entered by a whirlpool in western Chaos. Dangerous, many mobs are aggressive and hunt, but not outside the area. Two safe no hunt rooms. You can teleport everywhere except in the safe rooms. Some Inner Circle mobs carry unique items after boot, and there is good armour that resets. The Hellpit west of the tunnel entrance is a separate area.
 - **Bot mobs:** A huge demon, A Hellhound, Orus, Daemon guard, Dagon, Kardaak, Baal, Peor, Isis, Thammuz, Rimmon, Mulcifer, Black Guard, Lucifer
+- **Bots:** `panda1`
+- **Note:** The huge demon at the bottom of the pit, Orus in the Vast Tunnel and two daemon guards on each hazy tunnel step block the way until killed. The sanctum out exit leads to a random Inner Circle room.
+- **More:** Difficulty among Chaos areas: fairly hard. Entered by a whirlpool in western Chaos. Dangerous, many mobs are aggressive and hunt, but not outside the area. Two safe no hunt rooms. You can teleport everywhere except in the safe rooms. Some Inner Circle mobs carry unique items after boot, and there is good armour that resets. The Hellpit west of the tunnel entrance is a separate area.
+- **Mobs:** A huge demon, A Hellhound, Orus, Daemon guard, Dagon, Kardaak, Baal, Peor, Isis, Thammuz, Rimmon, Mulcifer, Black Guard, Lucifer
 
 [All areas](../areas.md)
 

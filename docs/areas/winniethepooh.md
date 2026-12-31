@@ -3,15 +3,39 @@
 **Chaos**, mob class 407 to 109k
 
 - **Creator:** Tuesdai
+- **Align:** Good - 11 (ant, chipmunk, christopher robin, eeyore, honey bee, kanga, ...)
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 47
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, open chest
 - **Getting back:** out, 2w, 3e, vortex
-- **Note:** Once inside the area, make sure to locate Tigger (he's climbed up a branch). He's got a great ring of speed.
+- **Bot mobs:** Honey Bee, Rabbit, Roo, Snake, Christopher Robin, Tigger, Eeyore, Kanga, Winnie the Pooh, Piglet, Robin, Squirrel, Chipmunk
+- **Bots:** `pooh`
+- **Note:** Once inside the area, make sure to locate Tigger. He is up the oak in A Clearing in the Forest: climb branch. He's got a great ring of speed.
 - **More:** Difficulty among Chaos areas: fairly hard. 100 Aker Wood. None of the big Pooh characters are aggressive, but they are tough. Level 30 and up should be fine with the robins, squirrels and chipmunks, level 40 with some named ones, level 50 for the biggest. Tigger and Piglet take some looking to find. You may be able to play Poohsticks. Also seen there: Tigger, Piglet.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 719 coins (with 6/6 fleecing) and 7 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Eeyore | 91,233 | 0 | 0 | 1 | Eeyore's Tail |
+| Tigger | 32,137 | 0 | 0 | 1 | Lead ring |
+| Kanga | 26,988 | 0 | 0 | 1 | Kanga's pouch |
+| Winnie the Pooh | 26,853 | 0 | 0 | 1 | Pooh's Red Shirt |
+| P-p-p-piglet | 21,130 | 169 | 169 | 1 |  |
+| Rabbit | 20,969 | 0 | 0 | 2 | Rabbit's Hoe |
+| Roo | 19,843 | 0 | 0 | 2 |  |
+| Christopher Robin | 18,038 | 550 | 550 | 1 |  |
+| Red-breasted Robin | 12,920 to 13,052 | 0 | 0 | 0 |  |
+| Snake | 12,839 to 13,011 | 0 | 0 | 1 |  |
+| Squirrel | 7,391 to 7,877 | 0 | 0 | 0 |  |
+| Chipmunk | 6,997 to 7,277 | 0 | 0 | 0 |  |
+| Ant | 2,906 to 3,051 | 0 | 0 | 0 |  |
+| Honey Bee | 438 to 835 | 0 | 0 | 0 | Honeycomb |
 
 ## Mob info
 

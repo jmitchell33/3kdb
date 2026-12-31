@@ -3,7 +3,7 @@
 **Fantasy**, mob class 7k to 922k
 
 - **Creator:** Polanna
-- **Rewards:** Quest - #87 Prismatic Jewel
+- **Rewards:** Quest - #95 Prismatic Jewel
 - **Rooms:** 257
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, (buy pass), pay tapan ...wait 3s, 3e, 4s, e, climb, cave, take coins ...wait

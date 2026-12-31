@@ -79,7 +79,7 @@
             #echo {$newBest $dmgDisplay};
         };
     };
-};
+} {1};
 
 
 #alias dmgFormat {
@@ -395,7 +395,7 @@ dreset;
         .dmgLateLine $li;
         #math li {$li - 1};
     };
-};
+} {1};
 
 #NOP -- .dmgLateLine <n>: move line n's damage from this round to the stats;
 #alias .dmgLateLine {
@@ -419,7 +419,7 @@ dreset;
     #math mob[damage_dealt] {$mob[damage_dealt] - $ld};
     #math cmbt[late][lines] {$cmbt[late][lines] + 1};
     #math cmbt[late][dmg] {$cmbt[late][dmg] + $ld};
-};
+} {1};
 
 #NOP -- The round is over once the dmg_round_reset delay fires;
 #alias .dmg_round_flush {
@@ -476,7 +476,7 @@ dreset;
         };
     };
     #var cmbt[round][lines] {};
-};
+} {1};
 
 #NOP -- One line under the round's hit lines with the total;
 #alias .dmgRoundTotalEcho {
@@ -486,7 +486,7 @@ dreset;
     #format tmpTotalDmg {%g} {$cmbt[round][cat][total][dmg]};
     #format tmpTotalTimes {%g} {$cmbt[round][cat][total][times]};
     #echo {<efb>[TOTAL]:<088> You hit $tmpMobs monsters $tmpTotalTimes times for $tmpTotalDmg damage.};
-};
+} {1};
 
 #alias .dmg_round_reset {
     #delay {dmg_round_reset} {
@@ -517,7 +517,7 @@ dreset;
             };
         };
     } {.3};
-};
+} {1};
 
 #action {^%* hits you for %d damage!$} {
     #var incombat 1;
@@ -749,7 +749,13 @@ dreset;
         .dmgEchoRow {none} {$dmgSummary};
         #unvar dmgTakenRows[$dmgTakenBest];
     };
-    #echo {   <888>Everything except Melee is a special. Raw hits, before your defenses reduce them.<088>};
+    #if {"$toggles[specials]" == "0"} {
+        #echo {   <888>Specials are not told apart while toggle specials is off.<088>};
+        #echo {   <888>Raw hits, before your defenses reduce them.<088>};
+    };
+    #else {
+        #echo {   <888>Everything except Melee is a special. Raw hits, before your defenses reduce them.<088>};
+    };
 };
 
 #alias {dstats} {

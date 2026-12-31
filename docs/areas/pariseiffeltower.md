@@ -9,10 +9,10 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, pick paris
 - **Getting back:** exit, s, 3w, s, 2w, 2n, 3w, vortex
-- **Note:** The tower is up from its entrance, `climb tower`. You may fall on the way down, for about 130 damage. See also Paris: Theatre des Vampires
-- **More:** Difficulty among Chaos areas: medium. Paris full of mimes, fine for mid levels. Also holds the entrance to the Theatre Des Vampires, where mobs hit a lot harder.
 - **Bot mobs:** Happy Mime, Quick Mime, Sad Mime, Angry Mime, Drunk, Jacko, Marcel Marceau, Black Pigeon, Spotted Pigeon, A beautiful woman, Werewolf
 - **Bots:** `pariseiffeltower`
+- **Note:** The tower is up from its entrance, climb tower. You may fall on the way down, for about 130 damage. See also Paris: Theatre des Vampires
+- **More:** Difficulty among Chaos areas: medium. Paris full of mimes, fine for mid levels. Also holds the entrance to the Theatre Des Vampires, where mobs hit a lot harder.
 
 [All areas](../areas.md)
 

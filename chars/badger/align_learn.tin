@@ -15,8 +15,16 @@
 } {1};
 #action {^%* struck, but did no damage to you.$} {
     .pmoSeen {%1};
-    .mob_align_seen {%1};
-    .align_want {%1};
+    #NOP -- The game can split a line in two, and the second half would give a piece of a name. A whole one starts with a capital or a number;
+    #NOP -- A line split inside a colour code leaves the end of that code in front of the name, so those are left out as well;
+    #regex {%1} {{^([a-z]|[^A-Za-z]*[0-9]m[A-Z])}}
+    {
+        #NOP;
+    }
+    {
+        .mob_align_seen {%1};
+        .align_want {%1};
+    };
     mobAttackTrack melee;
 } {4};
 
@@ -396,7 +404,8 @@
         .align_cast;
     };
 } {2};
-#action {^You attack %*.$} {.align_want {%1}} {3};
+#NOP -- Last in line, since a bot can have its own action on its mob's attack line.;
+#action {^You attack %*.$} {.align_want {%1}} {8};
 
 #NOP -- Names that end in a furniture word (sign, table, stools and the like) are never listed.;
 #NOP -- Room furniture answers the detect spells as well. Once kill gets the not a living thing answer, every name;

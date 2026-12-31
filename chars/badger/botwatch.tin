@@ -36,6 +36,7 @@
 #ticker {bw_ticker} {.bw_tick} {5};
 
 #alias {.bw_tick} {
+    .bcy_loop_cleared;
     #var bw_new {};
     #if {&{bot} && "$bot[active]" == "1"} {
         #var bw_new {$bot[alias] $bot[start-time]};
@@ -61,7 +62,54 @@
     };
 };
 
+#NOP -- bcycle-donates runs its bots with bcy loop off, one lap each, and this puts it back to default at the end.;
+#NOP -- my[bcy_loop] is 1 while that list runs and 2 once its last bot is on. It is saved, so a relog halfway still puts it back.;
+#alias {.bcy_loop_once} {
+    #var my[bcy_loop] 1;
+    #var cycle_cleared 0;
+    bcy loop off;
+};
+
+#NOP -- The list is empty a few seconds before its last bot starts, so the last bot is marked when it starts, not when the list runs out.;
+#alias {.bcy_loop_last} {
+    #if {"$my[bcy_loop]" == "1" && &{botcycle[]} == 0} {
+        #var my[bcy_loop] 2;
+    };
+};
+
+#alias {.bcy_loop_back} {
+    #if {"$my[bcy_loop]" == "2"} {
+        .bcy_loop_reset {The last bot of the cycle is done.};
+    };
+};
+
+#NOP -- .bcy_loop_reset <why>: bcy loop goes back to default, with a line that says why.;
+#alias {.bcy_loop_reset} {
+    #var my[bcy_loop] 0;
+    #var cycleLoop default;
+    _variable_export;
+    .cycle_say {%1} {bcy loop is back to default.};
+};
+
+#NOP -- botclear or bcy clear while that list was loaded: the setting goes back too. One set by hand stays as it is.;
+#alias {.bcy_loop_cleared} {
+    #if {"$cycle_cleared" == "1"} {
+        #var cycle_cleared 0;
+        #if {"$my[bcy_loop]" == "{1|2}"} {
+            .bcy_loop_reset {The bot cycle was cleared.};
+        };
+    };
+};
+
+#NOP -- After a login the list is gone, so a setting left from it goes back.;
+#delay {bcy_loop_login} {
+    #if {"$vars_loaded" == "1" && "$my[bcy_loop]" == "{1|2}" && &{botcycle[]} == 0 && "$bot[active]" != "1"} {
+        .bcy_loop_reset {The bot cycle ended with your last login.};
+    };
+} {20};
+
 #alias {.bw_ended} {
+    .bcy_loop_back;
     #delay {bw_inv} {.ic_silent} {2};
     #if {"$bw_old_alias" == "lucanus" && "$bw_id" == ""} {
         .bw_luc_ended;

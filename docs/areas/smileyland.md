@@ -4,14 +4,14 @@
 
 - **Creator:** Joker
 - **Align:** Primarily good, evil - 3 ( d:), :1, p))
-- **Rooms:** 16
 - **Rewards:** Coins - about 1,122 from 13 kills (5/5 fleecing) Items - Glasses of Nerd Smiley (8)), Halo of Angel Smiley (O:)), Smiley(tm) pocket knife (D:)), Smiley cake (8=:))
+- **Rooms:** 16
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, w, s, smile
 - **Getting back:** frown, n, e, vortex
+- **Bot mobs:** :), 8), P), (::), :P, :>, :(, :1, x7B, %), _0-, ~~~8
+- **Bots:** `smileyland`
 - **Note:** Every mob shows only as a face and all answer to smiley: :) Lord Smiley (entrance), 8) Nerd, P) Pirate (coast), (::) Siamese (suburbia), Marge Simpson (square, five curly brackets then :)), :P Tongue, :> Midget and 8=:) Chef (restaurant), d:) homey (alley), :1 (downtown), :( Sad (shanty town), O:) Angel (shrine, also answers to angel), :) (undead) Undead Smiley (cave). Use smiley 2, smiley 3 for the others in a room.
-- **Bot mobs:** all 13 smileys (Lord, Nerd, Pirate, Siamese, Marge Simpson, Tongue, Midget, Chef, homey, :1, Sad, Angel, Undead), :), 8), P), (::), :P, :>, :(, {, %), _0-, ~~~8
-- **Bots:** smileyland
 - **More:** Difficulty among Chaos areas: medium. Good for low to mid levels, monsters from 4k to 20k. Smile gets you in, frown gets you out. A smiley drawn as a row of waves followed by an 8 is 4k.
 
 [All areas](../areas.md)
@@ -46,5 +46,5 @@ Not all of this was checked in game yet. In game: `adata mobinfo smileyland`
 |---|---|---|---|---|
 | 8=:) | 616 to 3,403 | good |  |  |
 | P) | 3,897 to 4,124 | evil |  |  |
-| \_o-/ | 3,363 to 3,994 |  |  |  |
+| _o-| | 3,363 to 3,994 |  |  |  |
 | Undead Smiley | 20k |  |  | 2 to 3 attacks per round, hunts. |

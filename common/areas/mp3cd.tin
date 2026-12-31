@@ -1,0 +1,97 @@
+#class {mp3cd} {kill};
+#class {mp3cd} {open};
+
+#NOP -- MP3 CD (Chaos): 17 scenes, each one a song, then the end of the music. Singing the song of the scene takes you to the next one.;
+#NOP -- The CD plays its songs in a shuffled order, so the map has no exits from scene to scene. The room line says which one you are in.;
+
+#NOP -- The song of each scene, by its map room.;
+#var cd_songs {
+    {46216}{superman}
+    {48589}{house of fun}
+    {48590}{absolutely everybody}
+    {48591}{shape of my heart}
+    {48592}{several species of small furry animals gathered together in a cave and grooving with a pict}
+    {48593}{devil went down to georgia}
+    {48594}{always look on the bright side of life}
+    {48595}{blue}
+    {48596}{blister in the sun}
+    {48597}{the lion sleeps tonight}
+    {48598}{why does it always rain on me}
+    {48599}{monster mash}
+    {48600}{joy to the world}
+    {48601}{99 red balloons}
+    {48602}{in the ghetto}
+    {48603}{drops of jupiter}
+    {48604}{the riddle}
+};
+
+#NOP -- .cd_room <room line>: puts the map on the scene you are in. Called from .mapRoomLine (modules/map/maphelper.tin) while the map is in MP3 CD.;
+#alias {.cd_room} {
+    #var cd_vnum 0;
+    #switch {"%1"} {
+        #case {"A one way street%*"} {#var cd_vnum 46216};
+        #case {"A Strange, Strange Shop%*"} {#var cd_vnum 48589};
+        #case {"Argh!%*"} {#var cd_vnum 48590};
+        #case {"A heart-shaped room%*"} {#var cd_vnum 48591};
+        #case {"A cave%*"} {#var cd_vnum 48592};
+        #case {"The Peach State%*"} {#var cd_vnum 48593};
+        #case {"Emptiness%*"} {#var cd_vnum 48594};
+        #case {"Outside a house%*"} {#var cd_vnum 48595};
+        #case {"An endless pink expanse%*"} {#var cd_vnum 48596};
+        #case {"In a jungle%*"} {#var cd_vnum 48597};
+        #case {"Floating in mid-air%*"} {#var cd_vnum 48598};
+        #case {"In a lab%*"} {#var cd_vnum 48599};
+        #case {"A swamp%*"} {#var cd_vnum 48600};
+        #case {"Beneath a summer sky%*"} {#var cd_vnum 48601};
+        #case {"On a shabby street%*"} {#var cd_vnum 48602};
+        #case {"Floating in a starry sky%*"} {#var cd_vnum 48603};
+        #case {"Beside a River%*"} {#var cd_vnum 48604};
+        #case {"The end of the music%*"} {#var cd_vnum 48605};
+    };
+    #if {$cd_vnum == 0} {
+        #return;
+    };
+    #map get roomvnum cd_here;
+    #if {"$cd_here" != "$cd_vnum"} {
+        #map goto $cd_vnum;
+    };
+};
+
+#NOP -- cdsing: sings the song of the scene you are in. The bot steps through the CD with it.;
+#alias {cdsing} {
+    #map get roomvnum cd_here;
+    #if {"$cd_songs[$cd_here]" != ""} {
+        #send {sing $cd_songs[$cd_here]};
+    } {
+        #if {"$cd_here" != "48605"} {
+            #echo {<ffa>cdsing only works inside the MP3 CD.<088>};
+        } {
+            #echo {<ffa>This is the end of the music, out takes you back to the road.<088>};
+        };
+        #NOP -- The bot goes on when a room line comes in, so it still gets one.;
+        #if {"$bot[active]" == "1"} {
+            #send {glance};
+        };
+    };
+};
+
+#NOP -- The Devil can't be hurt. Attacked, she throws you out to the center of Chaos, and until the area resets she attacks you on sight.;
+#NOP -- A bot goes straight to its last step then, .cd_leave walks back to the road from there.;
+#action {^The Devil boots you out for interfaring!$} {
+    #map goto 196;
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "mp3cd"} {
+        #var bot[step] &bot[steps][];
+    };
+} {2};
+
+#NOP -- .cd_leave: last bot step, back to the road next to the CD from any scene or from outside.;
+#alias {.cd_leave} {
+    #map get roomarea cd_area;
+    #if {"$cd_area" == "MP3 CD"} {
+        out;
+    } {
+        .run_to 22733;
+    };
+};
+
+#class {mp3cd} {close};

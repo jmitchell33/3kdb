@@ -146,7 +146,7 @@
 		#REGEX {%0} {gnotify~Notify~%*~[Gen-Nofity]: } {#var mipgag 1};
 
 	#IF {$mipgag == 0} {.mipProcessCAA %0};
-};
+} {1};
 
 #alias {.handleCommLine} {
 	#var tmpCommLine %0;
@@ -396,7 +396,7 @@
 			};
 		};
 	};
-};
+} {1};
 
 #NOP -- The explorer channel (Exp) comes as a plain game line, not through MIP,;
 #NOP -- so it is put in the chat window, the chat log and Discord general here like the other channel lines.;
@@ -426,8 +426,15 @@
 #NOP -- This toggle will allow you to log just tells or emotes + tells;
 #NOP -- Flag specifically if it's a tell using action;
 #NOP -- If it matches the MIP sender, we'll log it so mobs/echo's don't get logged;
-#action {^%w tells you: %*} {#var chat[act_tell][from] %1;#delay 10 {#unvar chat[act_tell][from]}} {2};
-#action {^%w tells you (%*): %*} {#var chat[act_tell][from] %1;#var chat[group] %2;#delay 10 {#unvar chat[act_tell][from];#unvar chat[group]}} {2};
+#NOP -- The first word of the tell is kept too, so an act that comes right behind it (Green slashes at the hide) is told apart from it.;
+#NOP -- .tell_first {<who>} {<text>}: notes who told you something and the first word of it, empty when it starts with a sign.;
+#alias {.tell_first} {
+	#var tell_first[who] {%1};
+	#var tell_first[word] {};
+	#regex {%2} {{^[A-Za-z0-9]+}} {#var tell_first[word] {&1}};
+};
+#action {^%w tells you: %*} {#var chat[act_tell][from] %1;.tell_first {%1} {%2};#delay 10 {#unvar chat[act_tell][from]}} {2};
+#action {^%w tells you (%*): %*} {#var chat[act_tell][from] %1;.tell_first {%1} {%3};#var chat[group] %2;#delay 10 {#unvar chat[act_tell][from];#unvar chat[group]}} {2};
 #action {^You tell %w:} {#var chat[act_tell][from] $userCap};
 
 #NOP -- Linktells;
@@ -564,6 +571,13 @@
 		.altTellNext;
 	} {
 		.processAltTell;
+	};
+};
+
+#NOP -- .tell_sound <who>: mobs send tells too, some over and over. A player's name is one word, so a name with a space makes no sound.;
+#alias {.tell_sound} {
+	#if {"%0" == "{\S+}"} {
+		.sound tell;
 	};
 };
 
@@ -841,7 +855,7 @@
 	#REGEX {$tempString} { stumbles in confusion as the headband hypnotizes } {#var mipgag 1};
 
 	#IF {$mipgag == 0} {.mipProcessBAB %0;};
-};
+} {1};
 
 #ALIAS {.mipProcessBAB} {
 	#REGEX {%1} {{(.*)\~(.*)\~(.*)}} {
@@ -903,10 +917,15 @@
 								} {
 									update_chat <178>$mip[comm][source] + $chat[group]<088>: $mip[comm][data];
 								};
-								.sound tell;
+								.tell_sound {$mip[comm][source]};
 							};
 						} {
-							#if {"$chat[act_tell][from]" == "$mip[comm][source]"} {
+							#var tf_same 1;
+							#if {"$tell_first[who]" == "$mip[comm][source]" && "$tell_first[word]" != ""} {
+								#var tf_same 0;
+								#regex {$mip[comm][data]} {{^$tell_first[word]\b}} {#var tf_same 1};
+							};
+							#if {"$chat[act_tell][from]" == "$mip[comm][source]" && $tf_same} {
 								#var mip[comm][twoway] {from};
 								#var discordChannel $webhook[url][tells];
 								#var chatCategory tells;
@@ -924,7 +943,7 @@
 									} {
 										update_chat <178>$mip[comm][source] + $chat[group]<088>: $mip[comm][data];
 									};
-									.sound tell;
+									.tell_sound {$mip[comm][source]};
 								};
 							} {
 								#NOP -- The tell action did not register this sender, so the tell was dropped here;
@@ -1004,6 +1023,12 @@
 		#var tf_group {$chat[tell_wait][$tf_i][group]};
 		#var tf_hit 0;
 		#regex {$chat[tell_text]} {{[|\] ]}$tf_src {tells you|LTs }} {#var tf_hit 1};
+		#NOP -- A mob can talk and act in the same moment. When the message stands right behind the name, it is the act and no tell.;
+		#var tf_first {};
+		#regex {$tf_data} {{^[A-Za-z0-9]+}} {#var tf_first {&1}};
+		#if {$tf_hit && "$tf_first" != ""} {
+			#regex {$chat[tell_text]} {{[|\] ]}$tf_src {$tf_first\b}} {#var tf_hit 0};
+		};
 		#if {$tf_hit} {
 			#NOP -- update_chat posts these to discord, and another message may have changed them since;
 			#var mip[comm][source] {$tf_src};
@@ -1013,7 +1038,7 @@
 			} {
 				update_chat <178>$tf_src + $tf_group<088>: $tf_data;
 			};
-			.sound tell;
+			.tell_sound {$tf_src};
 		};
 	};
 	#var chat[tell_wait] {};
@@ -1101,6 +1126,14 @@
 	#elseif {"$draw[chat][header]" == "1"} {
 		#draw $theme[chatbox] calign jeweled line 1 1 1 $chat[right]  {    $tellString    $partyString    $clanString    $guildString    $hmString    };
 	};
+} {1};
+
+#NOP -- .notify_log <text>: writes a NOTE to the chat log only, not to the chat window;
+#ALIAS {.notify_log} {
+	#format {timestamp_save} {%t} {[%H:%M] };
+	#format {datestamp} {%t} {%Y-%m-%d.log};
+	#line log {$chatlogDir/$datestamp} {$timestamp_save\};
+	#line log {$chatlogDir/$datestamp} {<edc>NOTE ($user_cap): <ddd>%1<088>};
 };
 
 #NOP -- For notifications we'll put these into the general chat log but won't post to discord;
@@ -1112,16 +1145,13 @@
 	#NOP -- Called as .notify {text}, %0 would show the braces too;
 	#if {"%2" == ""} {#var notifyLine {%1}} {#var notifyLine {%0}};
 	#var chat[text]  <edc>NOTE: <ddd>$notifyLine<088>;
-	#format {timestamp_save} {%t} {[%H:%M] };
-	#format {datestamp} {%t} {%Y-%m-%d.log};
-	#line log {$chatlogDir/$datestamp} {$timestamp_save\};
-	#line log {$chatlogDir/$datestamp} {<edc>NOTE ($user_cap): <ddd>$notifyLine<088>};
+	.notify_log {$notifyLine};
 
 	#var chat[entry] ${timestamp}${chat[text]};
 	#list chat[general] ins -1 $chat[entry];
 	#if {"$chatCategory" != "general"} {postChatCategory};
 	draw_chat;
-};
+} {1};
 
 #ALIAS {update_chat} {
 	#format {timestamp} {%t} {<108>[<268>%H<108>:<268>%M<108>]<088> };
@@ -1142,7 +1172,7 @@
 	#if {"$chatCategory" != "general"} {postChatCategory};
 	filterSpam;
 	draw_chat;
-};
+} {1};
 
 #ALIAS {chatup} {
 	#if {"$chat[scroll]" == "page"} {

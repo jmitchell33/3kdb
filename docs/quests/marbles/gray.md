@@ -8,6 +8,8 @@ Area/Rating: Pinnacle, Village Smithy \[Mud\], Monster class: - to -
 
 #### Marble Instructions
 
+Only the first player each boot gets the iron rod. After that the smithy throws you out when you search the bin.
+
 1. From Center of Town - `s, e, s, search east bin`
     > You search through the scrap bin and find a small rod of iron.
 2. `say iron`

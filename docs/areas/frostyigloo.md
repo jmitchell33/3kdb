@@ -3,15 +3,26 @@
 **Chaos**, mob class 42k to 46k
 
 - **Creator:** Slister
+- **Align:** Evil - 1 (bad mr. frosty)
+- **Rewards:** Coins and items - Special earmuffs with the initals B.M.F
 - **Rooms:** 1
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, n, e
 - **Getting back:** w, s, 3w, s, 2w, 2n, 3w, vortex
-- **Note:** When you kill Bad Mr. Frosty, you can receive a pair of earmuffs that will block the shout line. Special earmuffs with the initals B.M.F You have in your possession the sacred earmuffs of Mr. Frosty, they have the unique power to block shouts just like the bigwigs do! type earmuff 'level' ie. earmuff 750 -- Max level!
-- **Rewards:** Items - earmuffs
+- **Bot mobs:** Bad Mr. Frosty
+- **Bots:** `frostyigloo`
+- **Note:** Bad Mr. Frosty is alone in here and shouts for a fight, but he only fights when you attack him. He drops the Special earmuffs with the initals B.M.F, and earmuff <level> with them blocks shouts (earmuff 750 is the highest).
 - **More:** Difficulty among Chaos areas: hard. Mr. Frosty lives here. Dangerous for its size.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 6/6 fleecing) and 1 item.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| Bad Mr. Frosty | 42,740 | ? | ? | 1 | Special earmuffs with the initals B.M.F |
 
 ## Mob info
 

@@ -5,7 +5,7 @@
 - **Creator:** Artex
 - **Align:** Neutral - 4 (funk on the move, funkmonk, purple splotted four legged bush, wadded up lump of pure funk)
 - **Rooms:** 49
-- **Rewards:** Coins - about 3,264 from 39 kills (5/5 fleecing) Items - A funky yellow orb (Funk on the Move, Chunkfunk, Bush), A funky green orb (Chunkfunk, Funk on the Move), A funky white orb (Funk on the Move, Chunkfunk, Bush), A funky black orb (Chunkfunk, Funkmonk, Funk on the Move), A funky blue orb (Chunkfunk, Funk on the Move, Funkmonk), A funky red orb (Funk on the Move, Chunkfunk, Funkmonk)
+- **Rewards:** Quest - #1 Marbles (Tangerine) Coins - about 3,264 from 39 kills (5/5 fleecing) Items - A funky yellow orb (Funk on the Move, Chunkfunk, Bush), A funky green orb (Chunkfunk, Funk on the Move), A funky white orb (Funk on the Move, Chunkfunk, Bush), A funky black orb (Chunkfunk, Funkmonk, Funk on the Move), A funky blue orb (Chunkfunk, Funk on the Move, Funkmonk), A funky red orb (Funk on the Move, Chunkfunk, Funkmonk)
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, n, enter fog
 - **Getting back:** 4s, 10e, defunkt (spits you out somewhere in chaos)

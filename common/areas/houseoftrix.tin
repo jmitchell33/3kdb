@@ -21,11 +21,18 @@
 };
 
 #NOP -- .ht_rabbit: bot step in the rabbit's room. Gives the bowl and eats the cereal it hands back.;
-#NOP -- With no bowl or no rabbit the game just says no, and the bot goes on after a few seconds.;
+#NOP -- With no bowl or no rabbit there is no trade, and the bot goes on at once.;
 #alias {.ht_rabbit} {
     .pause;
+    #if {"$ht_bowl" != "1"} {
+        .ht_done;
+        #return;
+    };
     #class {ht_wait} {kill};
     #class {ht_wait} {open};
+    #action {{^There is no [Rr]abbit here\.$}} {
+        .ht_done;
+    } {2};
     #action {^Trix rabbit hands you a piece of Trix cereal.$} {
         eat cereal;
     } {3};
@@ -49,11 +56,14 @@
     #delay {ht_step} {..} {1};
 };
 
-#NOP -- .ht_kill: bot step after the trade. A rabbit that is still there is killed, and with none there the bot goes on after 5 seconds.;
+#NOP -- .ht_kill: bot step after the trade. A rabbit that is still there is killed, and with none there the bot goes on at once.;
 #alias {.ht_kill} {
     .pause;
     #class {ht_wait} {kill};
     #class {ht_wait} {open};
+    #action {{^There is no [Rr]abbit here\.$}} {
+        .ht_done;
+    } {2};
     #action {^You attack Rabbit.$} {
         #delay {ht_wait} {.ht_done} {60};
     } {2};

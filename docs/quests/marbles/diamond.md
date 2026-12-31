@@ -10,6 +10,6 @@ Area/Rating: Pinnacle, The Pinnacle Casino \[Stu\], Monster class: 97 to 98
 
 1. Once inside the area, travel `5n, d, 2s`
 2. `look at wall, search hole` - you should now have A beautiful multi-colored little ball in your inventory
-3. Important Note: Original quest info indicates to move slowly or the marble will jump from your hands. I counted 5 seconds between each move and it did not jump from my hands.
+3. Move slowly, or the ball jumps out of your hands. One step every 5 seconds is slow enough. `#map run {15457} {5}` walks to Lena that way.
 
 [All marbles](../marbles.md) · [All quests](../../quests.md)

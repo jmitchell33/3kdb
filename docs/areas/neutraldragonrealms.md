@@ -5,7 +5,7 @@
 - **Creator:** Rastafan
 - **Align:** Good - 1 (tinranor, guardian of the future) Evil - 1 (small opal dragon) Neutral - 47 (dhulia, princess of the neutral dragons, enormous emerald dragon, felsieran, council member of the neutral dragons, gaadaan, high lord of the neutral dragons, hoofaralig, titan portal warden, huvele, council member of the neutral dragons, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Items - A scale from the hide of a dragon, one kind for each gem, for the Dragon Shell quest (knocked loose now and then while you fight that dragon), a piece of dragon bone (any dragon) Quest - #1 Marbles Quest - #74 Dragon Shell
+- **Rewards:** Items - A scale from the hide of a dragon, one kind for each gem, for the Dragon Shell quest (knocked loose now and then while you fight that dragon), a piece of dragon bone (any dragon) Quest - #1 Marbles Quest - #82 Dragon Shell
 - **Rooms:** 218
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, ne, d, 4e, s, e, s, e, s, 2e, 3s, search, vortex, kill dragon
 - **Getting back:** climb, ne, vortex, 3n, 2w, n, w, n, w, n, 4w, u, sw, 3s, 3u, out, 2e, 9n, 11w, enter, 15w, portal

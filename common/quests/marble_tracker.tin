@@ -11,6 +11,7 @@
 
 #var {qdMarbleLoaded} {0};
 #var {qdMarbleGrab} {0};
+#var {qdMarbleQuiet} {0};
 #var {qdMarblesDone} {};
 #var {qdMarbleCount} {};
 
@@ -97,6 +98,12 @@
     #var {qdMarbleGrab} {0};
     .qd_marble_save;
     .qd_marble_left;
+    #if {$qdMarbleQuiet}
+    {
+        #var {qdMarbleQuiet} {0};
+        #echo {%s} {  <cfc>Marble list updated, <fff>$qdMarbleLeft<cfc> marbles with walkthroughs to go. <fff>qdata marbles todo<cfc> lists them<088>};
+        #return;
+    };
     #echo {%s} {  <cfc>qdata knows <fff>$qdMarbleLeft<cfc> more marbles with walkthroughs that you still need. <fff>qdata marbles todo<cfc> lists them<088>};
 }
 
@@ -117,6 +124,10 @@
 #NOP -- The game's marbles command. The list comes in one go, so a second later it is done.;
 #action {^You've returned %d marble%*:$}
 {
+    #if {$qdMarbleQuiet}
+    {
+        #line gag;
+    };
     .qd_marble_load;
     #var {qdMarbleGrab} {1};
     #var {qdMarbleNew} {};
@@ -132,8 +143,24 @@
 {
     #if {$qdMarbleGrab}
     {
+        #if {$qdMarbleQuiet}
+        {
+            #line gag;
+        };
         .qd_marble_words {%1};
     };
 } {9}
+
+#NOP -- Lena took a marble, so the saved list is brought up to date without showing the whole list.;
+#NOP -- Several marbles handed in after each other are looked up once, two seconds after the last one.;
+#action {^Lena says: You have now recovered %d of Peeron's lost marbles!$}
+{
+    #delay {qd_marble_refresh}
+    {
+        #var {qdMarbleQuiet} {1};
+        #send {marbles};
+        #delay {qd_marble_quiet_off} {#var {qdMarbleQuiet} {0}} {10};
+    } {2};
+}
 
 #class {quest_marble_tracker} {close};

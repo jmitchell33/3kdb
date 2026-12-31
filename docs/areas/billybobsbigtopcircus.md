@@ -4,14 +4,14 @@
 
 - **Creator:** Koronin
 - **Align:** Good - 4 (elephant follower, elephant leader, horse trainer, motorcycle daredevil) Evil - 5 (albino tiger, dancing poodle, human cannonball, juggler, tightrope walker) Neutral - 2 (prancing horse, ring master)
+- **Rewards:** about 1k coins, coin piles, Tiger Whip, diamond studded tiger collar, red noses, sack on a stick, balancing pole
 - **Rooms:** 16
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, w
 - **Getting back:** e, 2n, 3w, vortex
-- **Rewards:** about 1k coins, coin piles, Tiger Whip, diamond studded tiger collar, red noses, sack on a stick, balancing pole
-- **Note:** Buy a ticket at the booth (n, buy ticket) to get in. The albino tiger keeps you in its cage until it dies, and Elephant Followers throw you back from the exits. Walk cable in the Tightrope Ring crosses the act, and a fall slides you down a chute to the entrance. The cracking noise in the Elephant Ring is unsolved.
-- **Bot mobs:** A Dancing Poodle, A Happy Clown, A Hobo Clown, A Juggler, A Midget Clown, A Prancing Horse, A Ring Master, A Tightrope Walker, An albino tiger, An Elephant Follower, An Elephant Leader, The Horse trainer, The Human Cannonball, The Motorcycle Daredevil
-- **Bots:** bigtop
+- **Bot mobs:** A Happy Clown, A Hobo Clown, A Midget Clown, A Dancing Poodle, The Horse trainer, A Prancing Horse, A Juggler, A Ring Master, The Human Cannonball, A Tightrope Walker, An Elephant Follower, An Elephant Leader, The Motorcycle Daredevil, An albino tiger
+- **Bots:** `bigtop`
+- **Note:** Buy a ticket at the booth (n, buy ticket) to get in. The albino tiger keeps you in its cage until it dies, and Elephant Followers throw you back from the exits. Walk cable in the Tightrope Ring crosses the act, a fall slides you down a chute to the entrance. The Elephant Ring cracking noise is unsolved. bigtop walks every ring.
 - **More:** Buy a ticket and go through the turnstile. Deadly for low levels. Clowns wander and greet you at the entrance. With several aggressive monsters, the last person in tanks the one being hit and the first person tanks all the others. Performers hit hard, with many hp and several attacks. Three animals split into 2 or 3 summoned monsters of 11-14k when they die, which attack the last person to enter. Difficulty among Chaos areas: fairly hard.
 
 [All areas](../areas.md)

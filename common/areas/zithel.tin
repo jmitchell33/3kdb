@@ -210,4 +210,128 @@
     #delay {zith_enter} {.zith_stop {the ritual did not work, go again.}} {40};
 };
 
+#NOP -- The locked part of the stronghold, for the zithel bot. One of the five ghost servants carries a dark blue key, and they wander.;
+#NOP -- It opens the door to the throne room of Kumahl, who carries the strangely glowing key of his office.;
+#NOP -- In the office the dark sphere on the desk holds Kalandra. She attacks when it is touched and leaves the Mace of Disruption;
+#NOP -- and a drop of ectoplasm, which is the Ectoplasm marble.;
+#var zith_blue 0;
+#var zith_glow 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin), only while the zithel bot runs. The get and the keep go out together,;
+#NOP -- before a corpse action can bag the key. Only the keep line proves it was that servant who had it.;
+#alias {.zith_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "zithel"} {
+        #return;
+    };
+    #if {"$zith_blue" == "1" || "$deathReport[mob_killed]" != "%*{S|s}ervant%*"} {
+        #return;
+    };
+    .zith_take {dark blue key} {zith_blue} {from corpse};
+};
+
+#NOP -- .zith_take <item> <variable> <where it is> <word>: takes and keeps it, and sets the variable to 1 once it is kept.;
+#NOP -- The word is only needed when the game does not know the item by its full name.;
+#alias {.zith_take} {
+    #var zith_item {%1};
+    #var zith_flag {%2};
+    #class {zith_hold} {kill};
+    #class {zith_hold} {open};
+    #action {^You keep %*.$} {
+        #if {"%%1" == "{|A |\*A }$zith_item"} {
+            #class {zith_hold} {kill};
+            #undelay {zith_hold};
+            #var {$zith_flag} {1};
+        };
+    } {3};
+    #class {zith_hold} {close};
+    #delay {zith_hold} {#class {zith_hold} {kill}} {5};
+    #var zith_word {%1};
+    #if {"%4" != ""} {
+        #var zith_word {%4};
+    };
+    #send {get $zith_word %3};
+    #send {keep $zith_word};
+};
+
+#NOP -- .zith_skip <bot step> <reason>: the bot goes on with the step after that one.;
+#alias {.zith_skip} {
+    .pause;
+    #var bot[move_sent] 0;
+    .zith_echo {%2};
+    #list bot[steps] find {%1} zith_skip_i;
+    #if {$zith_skip_i > 0} {
+        #var bot[step] $zith_skip_i;
+    };
+    #delay {zith_step} {..} {1};
+};
+
+#NOP -- Bot step below the throne room. A key you already carry counts too.;
+#alias {.zith_tower} {
+    #if {"$zith_blue" != "1"} {
+        .zith_take {dark blue key} {zith_blue};
+        #delay {zith_step} {.zith_tower_go} {1.5};
+        #return;
+    };
+    .zith_tower_go;
+};
+#alias {.zith_tower_go} {
+    #if {"$zith_blue" != "1"} {
+        .zith_skip {.zith_tower_end} {you have no dark blue key and no servant with one came by, the throne room is skipped.};
+        #return;
+    };
+    glance;
+};
+#alias {.zith_tower_end} {
+    glance;
+};
+
+#NOP -- Bot step in the throne room. Kumahl leaves no corpse, so his key lies on the floor.;
+#alias {.zith_glow} {
+    .zith_take {strangely glowing key} {zith_glow} {} {glowing key};
+    #delay {zith_step} {glance} {1};
+};
+
+#NOP -- Bot step outside the office.;
+#alias {.zith_office} {
+    #if {"$zith_glow" != "1"} {
+        .zith_take {strangely glowing key} {zith_glow} {} {glowing key};
+        #delay {zith_step} {.zith_office_go} {1.5};
+        #return;
+    };
+    .zith_office_go;
+};
+#alias {.zith_office_go} {
+    #if {"$zith_glow" != "1"} {
+        .zith_skip {.zith_office_end} {no strangely glowing key, the office is skipped.};
+        #return;
+    };
+    glance;
+};
+#alias {.zith_office_end} {
+    glance;
+};
+
+#NOP -- Bot steps in the office: let Kalandra out, then pick up her mace. The glance waits until she has appeared.;
+#alias {.zith_sphere} {
+    #send {touch sphere};
+    #delay {zith_step} {glance} {2};
+};
+#alias {.zith_mace} {
+    #send {get mace of disruption};
+    #delay {zith_step} {glance} {1};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of both keys.;
+#alias {.zith_release} {
+    #undelay {zith_step};
+    #if {"$zith_blue" == "1"} {
+        #send {unkeep dark blue key};
+    };
+    #if {"$zith_glow" == "1"} {
+        #send {unkeep glowing key};
+    };
+    #var zith_blue 0;
+    #var zith_glow 0;
+};
+
 #class {area_zithel} {close};

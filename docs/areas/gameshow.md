@@ -3,7 +3,7 @@
 **Chaos**, mob class 43 to 4k
 
 - **Creator:** Kohl
-- **Rewards:** Quest - #19 Gameshow Coins - about 300 from 10 kills (5/5 fleecing) Items - Green Price Tag (Holly), Blue Price Tag (Holly), Red Price Tag (Holly), Tacky Jacket (Rod Roddy), Flamboyant Tie (Rod Roddy), Golf Club (Janice), White gown (Vanna White), Ray Combs's Toupee (Ray Combs)
+- **Rewards:** Quest - #25 Gameshow Coins - about 300 from 10 kills (5/5 fleecing) Items - Green Price Tag (Holly), Blue Price Tag (Holly), Red Price Tag (Holly), Tacky Jacket (Rod Roddy), Flamboyant Tie (Rod Roddy), Golf Club (Janice), White gown (Vanna White), Ray Combs's Toupee (Ray Combs)
 - **Rooms:** 19
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2e, 3n

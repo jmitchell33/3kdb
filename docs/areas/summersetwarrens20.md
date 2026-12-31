@@ -8,10 +8,10 @@
 - **Rooms:** 142
 - **Getting there:** enter, 4w, e, n, w, pull fence
 - **Getting back:** pull fence, e, s, 2w, 3e, vortex
+- **Bot mobs:** Rabbit, Cow, Sheep, Duck, Duckling, Chestnut, Hainthinnang, Silfthan, Puffball, Nyreem, Centany, Hlessinen
+- **Bots:** `summerset2`
 - **Note:** Note titled 'A strange tale... (Someone, Sat May 20 16:47:58 2023): An adventurer has returned from the Realms of Chaos, with tales of a magical place where the cows and rabbits are life-threatening. Hidden ways: search brambles in the meadow with the cherry tree and a hole leads down to three tiny burrows. The barn on the farm opens with lift bar, then pull door, then barn. The barn puzzle works like the apple marble in Summerset 1.0: reposition hay and a horse steps out, beat blankets in the south part of the barn for a horse brush, then brush horse and it drops a saddle bag. The bag was empty for a player who already had the apple marble. The river crossing to the east is search reeds, then swim. The hill to the east is reached through the pasture to the northeast.
 - **Mobs:** Rabbit, Cow, Sheep, Duck, Duckling, Chestnut, Hainthinnang, Silfthan, Puffball, Nyreem, Centany, Hlessinen
-- **Bots:** summerset2
-- **Bot mobs:** Rabbit, Cow, Sheep, Duck, Duckling, Chestnut, Hainthinnang, Silfthan, Puffball, Nyreem, Centany, Hlessinen
 
 [All areas](../areas.md)
 

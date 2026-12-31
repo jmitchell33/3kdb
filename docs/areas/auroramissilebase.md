@@ -4,15 +4,15 @@
 
 - **Creator:** Skeet
 - **Align:** Good
+- **Rewards:** Items - missile launcher
 - **Rooms:** 17
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 10n, 13w, clear rubble, nw
 - **Getting back:** se, 13e, 10s, u, 4s, d, out
-- **Rewards:** Items - missile launcher
-- **More:** Hidden in the Rocky Mountains of the South West. For low levels. Small quest: find the parts of a missile launcher and put them together, the finished launcher does a fair amount of damage.
-- **Note:** The entrance opens with 'swipe card', a guard's Security Card. The office door opens with 'push button'. The three numbered doors take 'enter \<code\>', and the mainframe has the codes. 'smash panel' opens the storage room. The elevator: 'press button', wait for the doors, 'elevator', then 'press b' or 'press 1'.
 - **Bot mobs:** Aurora Sector's Security Guard, Aurora Sector's Technician, Sergeant of the Guard, Captain of the Guard
 - **Bots:** `auroramissilebase`
+- **Note:** The entrance opens with 'swipe card', a guard's Security Card. The office door opens with 'push button'. The three numbered doors take 'enter <code>', and the mainframe has the codes. 'smash panel' opens the storage room. The elevator: 'press button', wait for the doors, 'elevator', then 'press b' or 'press 1'.
+- **More:** Hidden in the Rocky Mountains of the South West. For low levels. Small quest: find the parts of a missile launcher and put them together, the finished launcher does a fair amount of damage.
 
 [All areas](../areas.md)
 

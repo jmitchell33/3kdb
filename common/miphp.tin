@@ -3,7 +3,7 @@
 
 #alias {_update_status} {
     _update_health;
-};
+} {1};
 
 #alias {tickhp} {
     #TICKER {update_status} {
@@ -14,6 +14,8 @@
 		_update_server;
     } {1};
     #TICKER {heartbeat} {
+		#NOP -- In case the delay that opens the hpbar again got lost (.hpbar_soon in modules/mip/stats.tin).;
+		#var hpbar_wait 0;
 		#if !$idle_flag {
 			_player_miphp;
 			#NOP -- In the middle of a swim the game refuses every command, so these wait until you are out of the water.;
@@ -73,14 +75,14 @@
 	} {
 		#var fight_string <dfc> === NOT IN COMBAT === <edb>(Last: $enemy[last][name])<088>;
 	};	
-};
+} {1};
 
 #alias {_update_server} {
 	#format {reboot_cap}	{%+5s}	{$session[reboot]};
 	#format {uptime_cap}	{%+5s}	{$session[uptime]};
 	#format {lag_cap}		{%+4s}	{$session[lag]};
 	#var server_string {<fff>Uptime: <aff>$session[uptime] <fff>Reboot: <aff>$session[reboot] <fff>Lag: <aff>$session[lag] <088>};
-};
+} {1};
 
 #alias {_update_idle} {
 	#math   {idle_hr}       {$idle / 3600};
@@ -103,14 +105,11 @@
 		#if     {$deadManTimeLeft_sec < 10}{#var deadManTimeLeft_sec 0$deadManTimeLeft_sec};
 		#format {deadManTimeLeft_cap}      {%+4s}  {<268>[<128>$deadManTimeLeft_hr<268>:<128>$deadManTimeLeft_min<268>:<128>$deadManTimeLeft_sec<268>]<088>};
 	};
-};
+} {1};
 
+#NOP -- MIP runs this on every stats line, so it only holds the numbers scripts read ($hp, $sp).;
+#NOP -- The graphs of the bar are made when it is drawn (.hpbar_now in modules/mip/stats.tin).;
 #alias {_update_health} {
-    #var	{my[hp][graph]}		{@graph{$my[hp][current];${my[hp][max]}}};
-	#var	{my[sp][graph]}		{@graph{$my[sp][current];$my[sp][max]}};
-	#var	{my[gp1][graph]}	{@graph{$my[gp1][current];$my[gp1][max]}};
-	#var	{my[gp2][graph]}	{@graph{$my[gp2][current];$my[gp2][max]}};
-	#var	{enemy[graph]}		{@graph{$enemy[hp];100}};
 	#format {hp}			{%+4s} {$my[hp][current]};
 	#format {hp_max}		{%+4s} {$my[hp][max]};
 	#format {sp}			{%+4s} {$my[sp][current]};
@@ -120,7 +119,15 @@
 	#format {gp2}			{%+4s} {$my[gp2][current]};
 	#format {gp2_max}		{%+4s} {$my[gp2][max]};
 	#format {ehealth}		{%+7s} {$enemy[hp]%};
-};
+} {1};
+
+#alias {_update_health_graphs} {
+	#var	{my[hp][graph]}		{@graph{$my[hp][current];${my[hp][max]}}};
+	#var	{my[sp][graph]}		{@graph{$my[sp][current];$my[sp][max]}};
+	#var	{my[gp1][graph]}	{@graph{$my[gp1][current];$my[gp1][max]}};
+	#var	{my[gp2][graph]}	{@graph{$my[gp2][current];$my[gp2][max]}};
+	#var	{enemy[graph]}		{@graph{$enemy[hp];100}};
+} {1};
 
 
 

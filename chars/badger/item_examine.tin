@@ -61,11 +61,42 @@
     #if {"$ix_bot" != ""} {
         #var ix_from {$ix_from, bot $ix_bot};
     };
+    #NOP -- idTrip_<key>: where this look came from since the last box trip, or many when it was more than one place.;
+    #if {!&{idTrip_$ixKey}} {
+        #class {idata_learned} {open};
+        #var {idTrip_$ixKey} {$ix_from};
+        #class {idata_learned} {close};
+    };
+    #elseif {"${idTrip_$ixKey}" != "$ix_from"} {
+        #class {idata_learned} {open};
+        #var {idTrip_$ixKey} {many};
+        #class {idata_learned} {close};
+    };
+    #NOP -- idArea_<key>: the area this look came from since the last box trip, or many when it was more than one.;
+    #if {"$ix_area" != "" && "$ix_area" != "?"} {
+        #class {idata_learned} {open};
+        #if {!&{idArea_$ixKey}} {
+            #var {idArea_$ixKey} {$ix_area};
+        };
+        #elseif {"${idArea_$ixKey}" != "$ix_area"} {
+            #var {idArea_$ixKey} {many};
+        };
+        #class {idata_learned} {close};
+    };
+    .ix_seen {%1} {$ix_from};
+};
+
+#NOP -- .ix_seen <name> <from>: counts the item in idSeen_<key> and keeps up to 4 different places it came from.;
+#alias {.ix_seen} {
+    .ix_key {%1};
+    #if {"$ixKey" == ""} {
+        #return;
+    };
+    #var ix_from {%2};
     #var ix_rec {};
     #if {&{idSeen_$ixKey}} {
         #var ix_rec ${idSeen_$ixKey};
-        #math ix_rec[times] {$ix_rec[times] + 1};
-        #NOP -- Up to 4 different places are kept.;
+        #math {ix_rec[times]} {$ix_rec[times] + 1};
         #var ix_new 1;
         #foreach {$ix_rec[from][%*]} {ix_f} {
             #if {"$ix_f" == "$ix_from"} {
@@ -87,6 +118,112 @@
     .ix_save_soon;
 };
 
+#NOP -- .ix_trip_clear: the box or shop trip is over, so the next loot starts a new idTrip_.;
+#alias {.ix_trip_clear} {
+    #unvar {idTrip_%*};
+    #unvar {idArea_%*};
+    .ix_save_soon;
+};
+
+#NOP -- .ix_place: leaves the area and room you are in in ix_here, for things that no mob dropped.;
+#alias {.ix_place} {
+    #var ix_vnum {?};
+    #var ix_area {?};
+    #map get roomvnum ix_vnum;
+    #map get roomarea ix_area;
+    #var ix_here {$ix_area (room $ix_vnum)};
+};
+
+#NOP -- A thing picked up by hand answers with the word you typed, not its name. ix_took keeps the last word and the place.;
+#NOP -- When the thing is examined, on the box trip or by hand, that place goes with its full name (.ix_took_match).;
+#alias {.ix_took} {
+    #if {"$ix_on" == "0"} {
+        #return;
+    };
+    #format {ix_w} {%l} {%1};
+    #regex {$ix_w} {{([a-z0-9-]+)$}} {
+        #var ix_w {&2};
+    };
+    .ix_place;
+    #class {idata_learned} {open};
+    #var {idTook_$ix_w} {%2 in $ix_here};
+    #class {idata_learned} {close};
+};
+
+#alias {.ix_took_match} {
+    .ix_key {%1};
+    #if {"$ixKey" == "" || &{idSeen_$ixKey}} {
+        #return;
+    };
+    #var ix_w {%1};
+    #replace ix_w {{ \(.*$}} {};
+    #format {ix_w} {%l} {$ix_w};
+    #regex {$ix_w} {{([a-z0-9-]+)$}} {
+        #var ix_w {&2};
+    };
+    #if {&{idTook_$ix_w}} {
+        .ix_seen {%1} {${idTook_$ix_w}};
+        #class {idata_learned} {open};
+        #unvar {idTook_$ix_w};
+        #class {idata_learned} {close};
+    };
+};
+
+#NOP -- The pattern is written unlike the one in duracache.tin, which would take the place of this one.;
+#action {^{[^:]+}: Taken\.$} {
+    .ix_took {%1} {the room};
+} {6};
+
+#action {^You take the %* from the %*.$} {
+    #if {"%2" != "mage box"} {
+        .ix_took {%1} {the %2};
+    };
+} {6};
+
+#action {^%* hands you %* and takes %d coins from you.$} {
+    #if {"$ix_on" != "0"} {
+        .ix_place;
+        .ix_seen {%2} {%1, who sells it for %3 coins, in $ix_here};
+    };
+} {6};
+
+#NOP -- .ix_drop <identified name> <name before>: keeps up to 4 names an identified item dropped as, in idDrop_<key>.;
+#NOP -- The mobs are saved under the name an item drops as (idSeen_), so this is the way from the identified item to its mobs.;
+#alias {.ix_drop} {
+    .ix_key {%1};
+    #var ix_dkey {$ixKey};
+    .ix_key {%2};
+    #if {"$ix_dkey" == "" || "$ixKey" == "" || "$ix_dkey" == "$ixKey"} {
+        #return;
+    };
+    #NOP -- Only one place gave this look since the last trip, so this item is from there.;
+    #if {&{idTrip_$ixKey}} {
+        #var ix_only ${idTrip_$ixKey};
+        #if {"$ix_only" != "many"} {
+            .ix_seen {%1} {$ix_only};
+        };
+    };
+    #var ix_drec {{name}{%1}{as}{{1}{%2}}};
+    #if {&{idDrop_$ix_dkey}} {
+        #var ix_drec ${idDrop_$ix_dkey};
+        #var ix_new 1;
+        #foreach {$ix_drec[as][%*]} {ix_f} {
+            #if {"$ix_f" == "%2"} {
+                #var ix_new 0;
+            };
+        };
+        #if {!$ix_new || &ix_drec[as][] >= 4} {
+            #return;
+        };
+        #list ix_drec[as] add {{%2}};
+    };
+    #class {idata_learned} {open};
+    #unvar {idDrop_$ix_dkey};
+    #var {idDrop_$ix_dkey} {$ix_drec};
+    #class {idata_learned} {close};
+    .ix_save_soon;
+};
+
 #NOP -- .ix_examine <target> <then>: examine an item you carry once per name, then run <then>.;
 #NOP -- A caller can set ix_src to the name it knows the item by, .ix_done <name> then says if it was examined.;
 #NOP -- A caller that identified the item first can set ix_unid to the name it had before, idata shows it as before identify.;
@@ -95,6 +232,143 @@
     #var result 0;
     #if {&{idGame_$ixKey} || &{ixDone_$ixKey}} {
         #var result 1;
+        #NOP -- The same name can be other gear in another area, so it is looked at once for every area it comes from.;
+        #var ix_dk {$ixKey};
+        .ix_area_of {%1};
+        #if {"$ix_ver" != ""} {
+            .ix_key {$ix_ver};
+            #if {!&{ixDone_${ix_dk}x$ixKey}} {
+                #var result 0;
+            };
+        };
+    };
+};
+
+#NOP -- .ix_area_of <name>: leaves the area that look came from in ix_ver, or nothing when that is unknown or more than one.;
+#alias {.ix_area_of} {
+    #var ix_ver {};
+    .ix_key {%1};
+    #if {"$ixKey" != "" && &{idArea_$ixKey}} {
+        #var ix_ver {${idArea_$ixKey}};
+        #if {"$ix_ver" == "many"} {
+            #var ix_ver {};
+        };
+    };
+};
+
+#NOP -- .ix_mark <name>: that item needs no other look, also not for the area it came from.;
+#alias {.ix_mark} {
+    .ix_area_of {%1};
+    #if {"$ixKey" == ""} {
+        #return;
+    };
+    #var ix_dk {$ixKey};
+    #class {idata_learned} {open};
+    #var {ixDone_$ix_dk} {1};
+    #if {"$ix_ver" != ""} {
+        .ix_key {$ix_ver};
+        #var {ixDone_${ix_dk}x$ixKey} {1};
+    };
+    #class {idata_learned} {close};
+};
+
+#NOP -- .ix_sum <numbers>: adds up every number in a line like 20 edged, 12 acid and leaves it in ix_sum.;
+#alias {.ix_sum} {
+    #var ix_sum 0;
+    #var ix_st {%1};
+    #replace {ix_st} {{[^0-9]+}} {+};
+    #replace {ix_st} {{^\++|\++$}} {};
+    #if {"$ix_st" != ""} {
+        #math {ix_sum} {$ix_st};
+    };
+};
+
+#NOP -- .ix_version: the item just examined is in ix_g, its key in ixKey. When idata has that name from another area with;
+#NOP -- clearly other numbers, this one becomes an item of its own with the area in its name, and both cards name the other.;
+#NOP -- Small differences are the same item, since wear and enchanting change the numbers a little.;
+#alias {.ix_version} {
+    #var ix_vkey {$ixKey};
+    .ix_area_of {$ix_src};
+    #if {"$ix_ver" == ""} {
+        .ix_area_of {$ix_name};
+    };
+    #if {"$ix_ver" == ""} {
+        .ix_area_of {$ix_g[unid]};
+    };
+    #if {"$ix_ver" == ""} {
+        #var ixKey {$ix_vkey};
+        #if {&{idGame_$ix_vkey}} {
+            #var ix_vo ${idGame_$ix_vkey};
+            .ix_keep_links;
+        };
+        #return;
+    };
+    #var ix_varea {$ix_ver};
+    .ix_mark {$ix_src};
+    .ix_key {$ix_varea};
+    #class {idata_learned} {open};
+    #var {ixDone_${ix_vkey}x$ixKey} {1};
+    #class {idata_learned} {close};
+    #var ixKey {$ix_vkey};
+    #if {!&{idGame_$ix_vkey}} {
+        #var ix_g[area] {$ix_varea};
+        #return;
+    };
+    #var ix_vo ${idGame_$ix_vkey};
+    #if {"$ix_vo[area]" == "$ix_varea"} {
+        .ix_keep_links;
+        #return;
+    };
+    #var ix_vdiff 0;
+    #foreach {res;wc;level} {ix_vf} {
+        .ix_sum {$ix_vo[$ix_vf]};
+        #var ix_va {$ix_sum};
+        .ix_sum {$ix_g[$ix_vf]};
+        #var ix_vb {$ix_sum};
+        #if {$ix_va > $ix_vb} {
+            #var ix_vb {$ix_va};
+            #var ix_va {$ix_sum};
+        };
+        #if {$ix_va > 0 && $ix_vb - $ix_va >= 5 && $ix_vb * 4 >= $ix_va * 5} {
+            #var ix_vdiff 1;
+        };
+    };
+    #if {!$ix_vdiff} {
+        .ix_keep_links;
+        #return;
+    };
+    #var ix_vname {$ix_name ($ix_varea)};
+    #NOP -- The first one learned names every other version, and each of those names the first.;
+    #var ix_vnew 1;
+    #foreach {$ix_vo[also]} {ix_vf} {
+        #if {"$ix_vf" == "$ix_vname"} {
+            #var ix_vnew 0;
+        };
+    };
+    #if {$ix_vnew} {
+        #if {"$ix_vo[also]" == ""} {
+            #var ix_vo[also] {$ix_vname};
+        } {
+            #var ix_vo[also] {$ix_vo[also];$ix_vname};
+        };
+        #class {idata_learned} {open};
+        #unvar {idGame_$ix_vkey};
+        #var {idGame_$ix_vkey} {$ix_vo};
+        #class {idata_learned} {close};
+    };
+    #var ix_g[also] {$ix_vo[name]};
+    #var ix_g[name] {$ix_vname};
+    #var ix_g[area] {$ix_varea};
+    .ix_key {$ix_vname};
+};
+
+#NOP -- .ix_keep_links: the item is written again, so the area and the other versions it had (ix_vo) stay with it.;
+#alias {.ix_keep_links} {
+    #if {"$ix_vo[area]" != ""} {
+        #var ix_g[area] {$ix_vo[area]};
+    };
+    #if {"$ix_vo[also]" != ""} {
+        #var ix_g[also] {$ix_vo[also]};
     };
 };
 #NOP -- The answer is every line between two markers, get ixexstart<n> and get ixexend<n>, numbered so a late one from an;
@@ -180,6 +454,20 @@
     };
 };
 
+#NOP -- .ix_keep_numbers: a line of the answer can get lost, and an item can be read before it is identified.;
+#NOP -- When the new reading has no numbers and the saved one does, the saved numbers and text stay.;
+#alias {.ix_keep_numbers} {
+    #if {!&{idGame_$ixKey}} {
+        #return;
+    };
+    #var ix_kn ${idGame_$ixKey};
+    #foreach {res;wc} {ix_kf} {
+        #if {"$ix_g[$ix_kf]" == "" && "$ix_kn[$ix_kf]" != ""} {
+            #var ix_g[$ix_kf] {$ix_kn[$ix_kf]};
+            #var ix_g[text] {$ix_kn[text]};
+        };
+    };
+};
 #NOP -- Reads the examine lines into idGame_<key>.;
 #alias {.ix_parse} {
     #class {ix_cap} {kill};
@@ -234,7 +522,7 @@
             #var ix_text {$ix_text $ix_l};
         };
         #if {$ix_inres} {
-            #regex {$ix_l} {{^[0-9a-z ,]+$}} {
+            #regex {$ix_l} {{^[-0-9a-z ,]+$}} {
                 #var ix_res {$ix_res $ix_l};
             } {
                 #var ix_inres 0;
@@ -297,6 +585,8 @@
         #var ixKey {$ix_gkey};
         #var ix_unid {};
     };
+    .ix_keep_numbers;
+    .ix_version;
     #NOP -- Made again in idata_learned, like in .ix_loot, so it is written even when item_data_game.tin has it.;
     #class {idata_learned} {open};
     #unvar {idGame_$ixKey};
@@ -310,6 +600,7 @@
         #var ix_unid {};
     };
     #class {idata_learned} {close};
+    .ix_took_match {$ix_name};
     .ix_save_soon;
     $ix_then;
 };

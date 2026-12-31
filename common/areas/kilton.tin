@@ -1,0 +1,74 @@
+#NOP -- Kilton Research Inc. 1.0 and 2.0: the upper floors are behind three doors that each take a key card.;
+#NOP -- The magenta card lies in the open crate, the cyan one in the crushed box, and the Frantic Researcher carries the yellow one.;
+#class {kilton} {kill};
+#class {kilton} {open};
+
+#var kr_magenta 0;
+#var kr_cyan 0;
+#var kr_yellow 0;
+
+#NOP -- .kr_active: kr_on is 1 while one of the two Kilton bots runs.;
+#alias {.kr_active} {
+    #var kr_on 0;
+    #if {"$bot[active]" == "1" && "$bot[alias]" == "{kiltonresearch|kiltonresearch20}"} {
+        #var kr_on 1;
+    };
+};
+
+#NOP -- The keep line proves a card is in your inventory. A star in front means it was kept already.;
+#action {^You keep {|\*}A {Magenta|Cyan|Yellow} Key Card{| \(v2.0\)}.$} {
+    .kr_active;
+    #if {"$kr_on" == "1"} {
+        #format kr_color {%l} {%2};
+        #var kr_$kr_color 1;
+    };
+} {4};
+
+#NOP -- .kr_hold: runs at the top of corpse_trig (common/corpsetrig.tin), before any corpse action can bag the researcher's card.;
+#alias {.kr_hold} {
+    .kr_active;
+    #if {"$kr_on" != "1" || "$kr_yellow" == "1"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Researcher%*"} {
+        #return;
+    };
+    get yellow key card from corpse;
+    keep yellow key card;
+};
+
+#NOP -- .kr_door1: a bot step at the magenta door. Without that card the bot leaves out everything behind it, 25 steps.;
+#alias {.kr_door1} {
+    #if {"$kr_magenta" != "1"} {
+        #math bot[step] {$bot[step] + 25};
+        #echo {<fca>Kilton: no magenta key card, so the bot leaves out the labs upstairs.<088>};
+    };
+    glance;
+};
+
+#NOP -- .kr_door2: a bot step at the cyan door. The top floor needs the cyan and the yellow card, without both the bot turns back, 18 steps less.;
+#alias {.kr_door2} {
+    #if {"$kr_cyan" != "1" || "$kr_yellow" != "1"} {
+        #math bot[step] {$bot[step] + 18};
+        #echo {<fca>Kilton: the cyan or yellow key card is missing, so the bot leaves out the top floor.<088>};
+    };
+    glance;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the cards it held.;
+#alias {.kr_release} {
+    #if {"$kr_magenta" == "1"} {
+        unkeep magenta key card;
+    };
+    #if {"$kr_cyan" == "1"} {
+        unkeep cyan key card;
+    };
+    #if {"$kr_yellow" == "1"} {
+        unkeep yellow key card;
+    };
+    #var kr_magenta 0;
+    #var kr_cyan 0;
+    #var kr_yellow 0;
+};
+
+#class {kilton} {close};

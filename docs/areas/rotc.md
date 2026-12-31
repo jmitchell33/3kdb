@@ -8,11 +8,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, w, n
 - **Getting back:** out, e, n, 3w, s, 2w, 2n, 3w, vortex
-- **Note:** THIEF: Admiral Rogers. He robs you the moment you attack him, takes the keeps off and makes you drop things. Warning: enemies in this area will steal items from your inventory. Increasing your Streetsmarts mskill can help you keep an eye on such things! It is Admiral Rogers: the moment you attack him he takes the keeps off what you carry and makes you drop things. The cadets, Sergeant Stark and the captains don't steal.
-- **Mobs:** Cadet Daniels, Cadet Tolzmann, Cadet Smith, Cadet Piccolo, Cadet Jones, Cadet Godfrey, Sergeant Stark, Captain Pope, Captain Meyer, Captain Truebenbach, Admiral Rogers
-- **Bots:** rotc
-- **More:** Difficulty among Chaos areas: fairly hard. Small but hard. Nothing is aggressive, but once attacked most mobs hunt you as far as the entrance.
 - **Bot mobs:** Cadet Daniels, Cadet Tolzmann, Cadet Smith, Cadet Piccolo, Cadet Jones, Cadet Godfrey, Sergeant Stark, Captain Pope, Captain Meyer, Captain Truebenbach, Admiral Rogers
+- **Bots:** `rotc`
+- **Note:** THIEF: Admiral Rogers. He robs you the moment you attack him, takes the keeps off and makes you drop things. Warning: enemies in this area will steal items from your inventory. Increasing your Streetsmarts mskill can help you keep an eye on such things! It is Admiral Rogers: the moment you attack him he takes the keeps off what you carry and makes you drop things. The cadets, Sergeant Stark and the captains don't steal.
+- **More:** Difficulty among Chaos areas: fairly hard. Small but hard. Nothing is aggressive, but once attacked most mobs hunt you as far as the entrance.
+- **Mobs:** Cadet Daniels, Cadet Tolzmann, Cadet Smith, Cadet Piccolo, Cadet Jones, Cadet Godfrey, Sergeant Stark, Captain Pope, Captain Meyer, Captain Truebenbach, Admiral Rogers
 
 [All areas](../areas.md)
 

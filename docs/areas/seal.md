@@ -3,22 +3,22 @@
 **Fantasy**, mob class 14k to 27M
 
 - **Creator:** Tramane, Thyros, Kend
-- **Align:** Good - 17 (abrevis the white, guardian of the order, aris the luminant, guardian of the order, calian, apprentice conjurer, catlen the morose, guardian of the order, destaul the venerable, guardian of the order, dostavel the wolf, guardian of the order, ...) Evil - 47 (adamantine hulk (bloody), anaxcleos the mad, fallen titan lord of ambragon, angelia, the water nymph, canacryla, the water nymph, craxolmx, field marshal of the infernal armies, disgusting jumbler, ...) Neutral - 7 (air elemental, arlane, supreme sorceress of the shining star, fire elemental, giant slug, giant stone warrior, water elemental, ...)
-- **Reset:** Natural, usually 30-50 minutes
+- **Align:** Good - 17 (abrevis the white, guardian of the order, aris the luminant, guardian of the order, calian, apprentice conjurer, catlen the morose, guardian of the order, destaul the venerable, guardian of the order, dostavel the wolf, guardian of the order, ...) Evil - 48 (adamantine hulk (bloody), anaxcleos the mad, fallen titan lord of ambragon, angelia, the water nymph, canacryla, the water nymph, craxolmx, field marshal of the infernal armies, disgusting jumbler, ...) Neutral - 7 (air elemental, arlane, supreme sorceress of the shining star, fire elemental, giant slug, giant stone warrior, water elemental, ...)
 - **Rewards:** Quest - #1 Marbles
 - **Rooms:** 49
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 4n, 4ne, 5n, nw, 12w, 2n, climb
 - **Getting back:** leave, 2s, 4e, portal
+- **Bot mobs:** Targothia, Lord of the Shadow Demons, Titan Legionnaire, Rocont the Scorpion, Apprentice Magician, fire hydra, Earth elemental, Leyopan, Apprentice Prestidigitator, Shadow Demon, Earth Elemental (Short), Earth Elemental (Huge), Grey Earth Elemental, Velar the Bear, Guardian of the Order, Abrevis the White, Guardian of the Order, Piee Enat, Imp Apprentice, Air elemental, A jumbler, Water elemental, Water Weird, , the Water Nymph, Bazna'ad, Apprentice Mage, Zqylyfzzit, Apprentice Sorceress, Mind flayer, Adamantine Hulk (Bloody), Elder Brain, Illithid merchant, Zakain the Uncertain, Guardian of the Order, Kelianna, Apprentice Thaumaturge, Krastella the Feathered, Guardian of the Order, Aris the Luminant, Guardian of the Order, Calian, Apprentice Conjurer, Hablaes the Arcane, Guardian of the Order, Zombie Hulk, Skeleton Warrior, Heliosponte the Arch-Lich, Zombie (stinking), Shadow lord of the, A shadow serpent, Dostavel the Wolf, Guardian of the Order, Jaraa, Apprentice Illusionist, Incubus, Doom lord, Giant horned demon, Spined demon, fiend, Haddxlar, the Infernal Prince (demonic), Fire elemental, Oceshal the Mad, Guardian of the Order, Catlen the Morose, Guardian of the Order, Destaul the Venerable, Guardian of the Order, Marcus, Apprentice mage, Arlane, Supreme Sorceress of The Shining Star, Titan Gladiator, Giant stone warrior, Anaxcleos the Mad, Fallen Titan Lord of Ambragon, Titan Myrmidon, Giant slug, Craxolmx, Field Marshal of the Infernal Armies, March the Uncanny, Guardian of the Order, Grabble the Content, Apprentice Enchantress
+- **Bots:** `seal`
 - **Note:** Note titled 'Mystic Seal Expansion (Thyros, Tue Oct 10 20:07:42 2006): Arlane the Sorceress has been devoting her considerable intellectual faculties toward the study of a crystal matrix hidden in the hills of the Realm of Fantasy. It would seem she's finally close to cracking the enchantments protecting it.
-- **Bot mobs:** Targothia, Lord of the Shadow Demons, Titan Legionnaire, Rocont the Scorpion, Apprentice Magician, fire hydra, Earth elemental, Leyopan, Apprentice Prestidigitator, Shadow Demon, Earth Elemental (Short), Earth Elemental (Huge), Grey Earth Elemental, Velar the Bear, Guardian of the Order, Abrevis the White, Guardian of the Order, Piee Enat, Imp Apprentice, Air elemental, A jumbler, Water elemental, Water Weird, the Water Nymph, Bazna'ad, Apprentice Mage, Zqylyfzzit, Apprentice Sorceress, Mind flayer, Adamantine Hulk (Bloody), Elder Brain, Illithid merchant, Zakain the Uncertain, Guardian of the Order, Kelianna, Apprentice Thaumaturge, Krastella the Feathered, Guardian of the Order, Aris the Luminant, Guardian of the Order, Calian, Apprentice Conjurer, Hablaes the Arcane, Guardian of the Order, Zombie Hulk, Skeleton Warrior, Heliosponte the Arch-Lich, Zombie (stinking), Shadow lord of the, A shadow serpent, Dostavel the Wolf, Guardian of the Order, Jaraa, Apprentice Illusionist, Incubus, Doom lord, Giant horned demon, Spined demon, fiend, Haddxlar, the Infernal Prince (demonic), Fire elemental, Oceshal the Mad, Guardian of the Order, Catlen the Morose, Guardian of the Order, Destaul the Venerable, Guardian of the Order, Marcus, Apprentice mage, Arlane, Supreme Sorceress of The Shining Star, Titan Gladiator, Giant stone warrior, Anaxcleos the Mad, Fallen Titan Lord of Ambragon, Titan Myrmidon, March the Uncanny, Guardian of the Order, Grabble the Content, Apprentice Enchantress, A huge elven skeleton, A nimble elven archer (undead)
-- **Bots:** `seal`, `banshees3`
 - **More:** Crevice of the Mystic Seal: Small at first look but with its sub-areas said to be the largest area on 3K. Entrance mobs are safe to wimpy from. To enter the dungeon, Chaurasoron, talk to and help Arlane rather than kill her. Inside is no teleport except for the Fire Swamps on the lowest level. The exit is not at the entrance and is a hard puzzle, so ask the mages inside where it is and how to use it, and allow time for it. Chaurasoron, the Ancient Planar Prison: Five main levels plus special ones. No teleport in the prison and nearly all pockets, no followers. Very dark, +6 or more light in most rooms. Bring fly or levitate, a waterfall near the entrance can drop you with no way back. Seals lead to planar pockets: open ones use touch matrix to enter and nexus to leave. Forcefield ones need say and the password, which opens the field for a few rounds. Hidden ones: search, mostly the walls, until an illusion shows, then dismiss illusion. Many seals are said to be closed for good. A party does not follow in through a seal, each enters alone, but can follow out. Chaurasoron Level One and Two: Level one is only 3 rooms, the third has stairs to levels two and three..
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bonus eternal gxp was seen.
+One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,600 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
@@ -65,7 +65,7 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bon
 | Grabble the Content, Apprentice Enchantress | 302,201 to 307,378 | 0 | 0 | 103 | Bronze flask (aqua liquid), Titanium ring |
 | Zombie (stinking) | 298,780 to 305,328 | 0 | 0 | 104 |  |
 | Three-headed fire hydra | 274,156 to 292,337 | 612 | 3,060 | 104 | Ivory flask (cream liquid), topaz dust, Legendary mithril ingot, ruby dust |
-| Shadow Demon | 63,943 to 250,122 | 0 | 0 | 4 |  |
+| Shadow Demon | 63,943 to 257,775 | 0 | 0 | 4 |  |
 | Giant slug | 204,226 | 108 | 108 | 106 | iron key, A glowing white wand |
 | Zakain the Uncertain, Guardian of the Order | 162,391 to 180,839 | 0 | 0 | 102 |  |
 | Mind flayer | 104,668 to 179,589 | 0 | 0 | 102 | A ruby gem, diamond dust, Good essence of shadow |
@@ -74,6 +74,7 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bon
 | A gargantuan jumbler | 147,656 to 151,851 | 0 | 0 | 5 |  |
 | An ice yeti | 143,348 to 145,656 | 0 | 0 | 102 |  |
 | Zqylyfzzit, Apprentice Sorceress | 126,941 to 128,735 | 0 | 0 | 102 | Aluminum flask (sepia liquid), Moonstone (Glowing) |
+| Giant squid | 50,055 to 120,238 | 0 | 0 | 101 |  |
 | Abrevis the White, Guardian of the Order | 119,206 to 119,649 | 0 | 0 | 101 |  |
 | Velar the Bear, Guardian of the Order | 113,103 to 117,069 | 0 | 0 | 101 | Crystalline Breastplate (Pulsing faintly) |
 | Kelianna, Apprentice Thaumaturge | 110,231 to 110,327 | 0 | 0 | 102 | topaz dust, A bloody, platinum main gauche (enchanted) |
@@ -85,7 +86,7 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bon
 | Earth Elemental (Huge) | 73,318 to 82,354 | 0 | 0 | 4 | heart of an earth elemental, Steel ring, Jasper ring, black gemstone, Moonstone (Glowing), Zinc ring |
 | A disgusting jumbler | 71,712 to 76,178 | 0 | 0 | 102 |  |
 | Water elemental | 64,129 to 74,114 | 0 | 0 | 4 | heart of a water elemental |
-| Earth elemental | 14,231 to 73,343 | 305 | 1,291 | 3 | heart of an earth elemental, Aluminum ring, Quartz ring |
+| Earth elemental | 14,231 to 73,343 | 305 | 1,291 | 3 | heart of an earth elemental, Aluminum ring, Quartz ring, Malachite ring |
 | Grey Earth Elemental | 37,577 to 70,192 | 0 | 0 | 4 | heart of an earth elemental, Scroll of Fortitude, A gnarled oakwood wand |
 | Water Weird | 46,389 to 67,660 | 183 | 835 | 4 | heart of a water elemental |
 | Canacryla, the Water Nymph | 59,005 to 65,317 | 965 | 1,164 | 1 |  |
@@ -103,13 +104,13 @@ One bot round gave 59,707 coins (with 7/7 fleecing) and 136 items, and 5,500 bon
 | Hewileria, the Water Nymph | 57,721 to 58,594 | 1,024 | 1,051 | 1 |  |
 | Angelia, the Water Nymph | 58,247 to 58,342 | 834 | 868 | 2 |  |
 | Roseanra, the Water Nymph | 58,167 | 1,089 | 1,089 | 1 |  |
+| Hubraelie, the Water Nymph | 57,113 to 58,086 | 823 | 823 | 1 |  |
 | Inelacie, the Water Nymph | 57,897 | 1,195 | 1,195 | 1 |  |
 | Dracelia, the Water Nymph | 57,636 | 928 | 928 | 0 |  |
 | Frannale, the Water Nymph | 57,202 | 924 | 924 | 2 |  |
 | Ovelis, the Water Nymph | 57,195 | 806 | 806 | 1 |  |
 | Sandraya, the Water Nymph | 57,195 | 943 | 943 | 1 |  |
-| Hubraelie, the Water Nymph | 57,113 | 823 | 823 | 1 |  |
-| Earth Elemental (Short) | 43,577 to 47,405 | 0 | 0 | 2 | heart of an earth elemental, Amethyst ring, Scroll of Grace, Peridot ring, Oak ring |
+| Earth Elemental (Short) | 43,577 to 47,573 | 0 | 0 | 2 | heart of an earth elemental, Amethyst ring, Scroll of Grace, Peridot ring, Oak ring |
 
 ## Mob info
 

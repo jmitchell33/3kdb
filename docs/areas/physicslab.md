@@ -4,14 +4,14 @@
 
 - **Creator:** Blizzard
 - **Align:** Neutral - 8 (atom, down quark, electron, gluon, molecule, neutron, ...)
-- **Rewards:** Quest - #6 Free Cho
+- **Rewards:** Quest - #10 Free Cho
 - **Rooms:** 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 4w, e, s, e, turn knob, flip switch, push button
 - **Getting back:** out, n, 2e, 2w, 3e, vortex
-- **Note:** `turn knob`, `flip switch` and `push button` start the accelerator, which sucks you into Sub Space. The molecule there breaks into atoms and they break into smaller particles. Once they are all dead, `free cho` and `search ion beam` to get back to the lab.
-- **Bot mobs:** Molecule, Atom, Proton, Neutron, Electron, Gluon, Down Quark, Up Quark, A Molecule, An Atom, A Proton, A Neutron, An Electron, A Gluon, A Down Quark, An Up Quark
+- **Bot mobs:** A Molecule, An Atom, A Proton, A Neutron, An Electron, A Gluon, A Down Quark, An Up Quark
 - **Bots:** `physicslab`
+- **Note:** The knob and switch light the panel so the button starts the accelerator, which sucks you into Sub Space. The molecule there breaks into atoms and smaller particles. Sub Space has no exits. Once the molecule and every particle are dead, search the ion beam to get back to the lab, before that the particles block the search
 - **More:** Difficulty among Chaos areas: medium. Looks like only a particle accelerator, but there may be more hidden. Monsters leave no corpses, and you cannot leave, wimpy or teleport out of a fight.
 
 [All areas](../areas.md)

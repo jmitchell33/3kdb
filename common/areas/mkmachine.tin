@@ -1,0 +1,38 @@
+#class {mkmachine} {kill};
+#class {mkmachine} {open};
+
+#NOP -- MK ][ Machine (Science): Khan's Bone Armour comes from the last fighter, and its opal turns into the Tektite marble.;
+#NOP -- It is kept at once, so no corpse action bags it or uses up the corpse first, and let go of when the bot ends.;
+#NOP -- Corpse step (common/corpsetrig.tin), only while the mkmachine bot runs.;
+#var mk_kept {0};
+#alias {.mk_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "mkmachine"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" != "%*Shao%*"} {
+        #return;
+    };
+    #NOP -- The keep line proves it is yours, the get can fail when you already own one.;
+    #class {mk_hold} {kill};
+    #class {mk_hold} {open};
+    #action {^You keep Khan's Bone Armour.$} {
+        #class {mk_hold} {kill};
+        #undelay {mk_hold};
+        #var mk_kept {1};
+    } {3};
+    #class {mk_hold} {close};
+    #delay {mk_hold} {#class {mk_hold} {kill}} {5};
+    #send {get armour from corpse};
+    #send {get khan's bone armour};
+    #send {keep khan's bone armour};
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the armour.;
+#alias {.mk_release} {
+    #if {"$mk_kept" == "1"} {
+        #send {unkeep khan's bone armour};
+    };
+    #var mk_kept {0};
+};
+
+#class {mkmachine} {close};

@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 15e, 7n, ne
 - **Getting back:** nw, 2s, 4w, portal
+- **Bot mobs:** Harpy, Acid Cloud, Wandering Adventurer
+- **Bots:** `harpyforest`
 - **Note:** Note: You'll need at least one light source within this area. Once you reach the Harpy Challenge Area, you can 'challenge', and harpies will come out to fight you to the death. They will progressively become stronger as you continue to 'challenge' a new one. The harpy guards at the stronghold (enter fortress) and at the arena crevice keep you out until they are dead. In the Harpy Challenge Area, challenge brings down one harpy at a time: Baby, Small, Teenage, Large, Furious, Two-Headed, Demon, then the Queen Harpy, who calls more harpies. After her it says there are no more harpies to be challenged. The bot does the forest, the fortress and every challenge
-- **Mobs:** Harpy, Harpy Guard, Harpy Warrior, Acid Cloud, Wandering Adventurer, Baby Harpy, Small Harpy, Teenage Harpy, Large Harpy, Furious Harpy, Two-Headed Harpy, Demon Harpy, Queen Harpy
-- **Bot mobs:** Harpy (every harpy), Acid Cloud, Wandering Adventurer
-- **Bots:** harpyforest
 - **More:** Harpy Arena: Two parts. All harpies assist each other. Search the first part for the way to the second. Kill the two guards to enter the fortress, go up over the acid pit, climb down the other side and kill the guard to reach the arena. In the arena each challenge brings a bigger harpy, first alone, then the same one again with a couple of the smaller ones. Once a fight starts there you cannot leave, but peace spells may work. If you leave after a kill the challenge goes on where you stopped.
+- **Mobs:** Harpy, Harpy Guard, Harpy Warrior, Acid Cloud, Wandering Adventurer, Baby Harpy, Small Harpy, Teenage Harpy, Large Harpy, Furious Harpy, Two-Headed Harpy, Demon Harpy, Queen Harpy
 
 [All areas](../areas.md)
 

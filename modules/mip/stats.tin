@@ -14,7 +14,7 @@
 	#REGEX {%1} {^{[0-9-]*}~{[0-9-]*}~{[0-9-]*}~{[0-9]+}$} {
 		#VAR {mipxp} {{total}{&1}{start}{&2}{next}{&3}{level}{&4}};
 	};
-};
+} {1};
 
 #NOP ***** Combined Stats Data *****;
 #ALIAS {.mipProcessFFF} {
@@ -30,7 +30,34 @@
 	};
     #if {$bot[active] && $incombat} {checkStrategy {tickler} {.ticklerRound}};
     _update_status;
-    #NOP -- Rebuild and draw the hpbar now instead of waiting for the 2 s heartbeat;
+    .hpbar_soon;
+} {1};
+
+#NOP -- .hpbar_soon: draws the hpbar at once on every change, instead of waiting for the 2 s heartbeat.;
+#NOP -- With many mobs hitting you the game sends these lines without end, and a bar drawn for each one made the client;
+#NOP -- fall minutes behind the game. So after 3 changes within a tenth of a second the rest share one draw right after it.;
+#VAR {hpbar_wait} {0};
+#VAR {hpbar_due} {0};
+#ALIAS {.hpbar_soon} {
+    #if {$hpbar_wait >= 3} {
+        #var hpbar_due 1;
+        #return;
+    };
+    #if {$hpbar_wait == 0} {
+        #delay {hpbar_soon} {
+            #var hpbar_wait 0;
+            #if {$hpbar_due} {
+                .hpbar_soon;
+            };
+        } {.1};
+    };
+    #math hpbar_wait {$hpbar_wait + 1};
+    #var hpbar_due 0;
+    .hpbar_now;
+} {1};
+
+#ALIAS {.hpbar_now} {
+    _update_health_graphs;
     #if !$idle_flag {
         _player_miphp;
         #if {$guild_miphp} {_guild_miphp};
@@ -38,7 +65,7 @@
     #if $draw[initiated] {
         #if {"$draw[hpbar][active]" == "on"} {draw_hpbar};
     };
-};
+} {1};
 
 #NOP ***** Separated Stats Data *****;
 #NOP Current/max for hp,sp,gp1,gp2 set here from MIP FFF (A/B=hp C/D=sp E/F=gp1 G/H=gp2). Only update when %2 non-empty to avoid clearing display;
@@ -155,7 +182,7 @@
 		#NOP Unhandled FFF sub-flag;
 		#DEFAULT {};
 	};
-};
+} {1};
 
 #NOP ***** Combat Mob Name *****;
 #ALIAS {.mipProcessFFFK} {
@@ -185,7 +212,7 @@
         #VAR {enemy[graph]} {};
         #VAR {enemy[hp]} {};
     };
-};
+} {1};
 
 #NOP ***** Guild Stats Line 1/2 *****;
 #ALIAS {.mipProcessGline} {
@@ -215,7 +242,7 @@
 			#CASE {"sii"}			{.mipProcessGlineSii {%1}};
 		};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineChangeling} {
 	#IF {%1 == 1} {
@@ -241,7 +268,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineCyborg} {
     #IF {%1 == 1} {
@@ -260,7 +287,7 @@
     }; #ELSE {
         #ECHO {<171> Invalid Gline Number <088>};
     };
-};
+} {1};
 
 
 #ALIAS {.mipProcessGlineMage} {
@@ -304,7 +331,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineElemental} {
 	#IF {%1 == 1} {
@@ -337,7 +364,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineGentech} {
 	#NOP Default CPC max for percentage display;
@@ -358,7 +385,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineFremen} {
 	#IF {%1 == 1} {
@@ -400,7 +427,7 @@
 			#ECHO {<171> Invalid Gline Number <088>};
 		};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineJuggernaut} {
 	#IF {%1 == 1} {
@@ -454,7 +481,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineKnight} {
 	#IF {%1 == 1} {
@@ -483,7 +510,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #alias .recordKstatGXP {
 	#if {"%1" == "start" || "%1" == "reset"} {
@@ -571,7 +598,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineMonk} {
     #IF {%1 == 1} {
@@ -598,7 +625,7 @@
     }; #ELSE {
         #ECHO {<171> Invalid Gline Number <088>};
     };
-};
+} {1};
 
 #ALIAS {.mipProcessGlinePriest} {
 	#IF {%1 == 1 || %1 == 2} {
@@ -616,7 +643,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineBard} {
 	#IF {%1 == 1} {
@@ -662,7 +689,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlinePsicorps} {
 	#IF {%1 == 1} {
@@ -672,7 +699,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #ALIAS {.mipProcessGlineSii} {
 	#IF {%1 == 1} {
@@ -689,7 +716,7 @@
 	}; #ELSE {
 		#ECHO {<171> Invalid Gline Number <088>};
 	};
-};
+} {1};
 
 #NOP ***** Guild Stats Line Colour Handling *****;
 #FUNCTION {fMipColourConv} {
@@ -761,6 +788,6 @@
     };
     #var round_carry[peak] $mip[round];
     #math mip[total_round] {$round_carry[base] + $mip[round] - $round_carry[start]};
-};
+} {1};
 
 #class {mipstats} {close};

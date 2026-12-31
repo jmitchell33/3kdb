@@ -43,7 +43,21 @@
             #var death_text {$death_text (divine judgment)};
         };
     };
-    .notify {<faa>DEATH<ddd> $death_text};
+    #NOP -- The blacklist hides a player's deaths from the chat window like their chat. The log and Discord still get them.;
+    #var death_hidden 0;
+    #if {&{blacklist[]} > 0} {
+        #format {death_name} {%n} {%1};
+        #loop {1} {&blacklist[]} {death_bl} {
+            #if {"$death_name" == "$blacklist[$death_bl]"} {
+                #var death_hidden 1;
+            };
+        };
+    };
+    #if {$death_hidden} {
+        .notify_log {<faa>DEATH<ddd> $death_text};
+    } {
+        .notify {<faa>DEATH<ddd> $death_text};
+    };
     .discord_note {death} {DEATH: $death_text};
 };
 
@@ -69,36 +83,176 @@
     #delay {death_%1} {.death_note {%1} {%2}} {3};
 };
 
-#NOP -- Without the death channel a death still shows as the Grim Reaper taking the corpse, over two or three lines:;
-#NOP --   You see the Grim Reaper drift over to the corpse of <name>.  The dark;
-#NOP --   wraith expresses gratitude to <killer> for providing it with the <guild>'s soul.;
-#NOP -- The name comes first and the killer on the next line. If the killer's line never matches (a long name wrapped), the note says something.;
-#action {{^You see the Grim Reaper drift over to the corpse of (\w+)\.}} {
-    #var death_reaper_name {%2};
-    #delay {death_reaper} {.death_note {$death_reaper_name} {something}} {2};
+#NOP -- Without the death channel a death still shows as a message of a few lines, and each guild has its own. The Grim Reaper;
+#NOP -- is in most of them. The names decide where the lines wrap, so no single line can be counted on. One sure word starts;
+#NOP -- .death_read half a second later, which takes the whole message out of the buffer and reads it as one line.;
+#NOP -- A new message needs a line in .death_find, and a word in this action if the Grim Reaper is not in it.;
+#NOP -- Players can die in the same moment, so death_waiting counts the sure words and .death_read reads that many messages.;
+#var death_waiting {0};
+#action {{^(?!.*(?:shouts|says|tells you|>):)(?:.*\bGrim Reaper\b(?! appear before)|Reaper,? (?:rises|appears|has|melts|reaches|to|drift|gives|and|who|chortles|carrying|mutters)\b|\s+FINISH H\w+!|You see a flock of buzzards|Dark tendrils burst from|.*\bheart out!|.* body is blown high)}} {
+    #math death_waiting {$death_waiting + 1};
+    #delay {death_read} {.death_read} {0.5};
 } {4};
 
-#action {{^wraith expresses gratitude to (.+?) for providing}} {
-    #if {"$death_reaper_name" != ""} {
-        #undelay {death_reaper};
-        .death_note {$death_reaper_name} {%2};
-        #var death_reaper_name {};
+#alias {.death_read} {
+    #local death_count {$death_waiting};
+    #var death_waiting {0};
+    #if {"$toggles[death_notify]" == "0"} {
+        #return;
     };
-} {4};
+    #local death_buf {};
+    #local death_hits {};
+    #local death_line {};
+    #local death_msg {};
+    #local death_at {0};
+    #local death_from {0};
+    #local death_to {0};
+    #local death_i {0};
+    #buffer get death_buf -120 -1;
+    #NOP -- Only the newest lines with a sure word, as many as came in, so a death from earlier is not read again.;
+    #loop {&death_buf[]} {1} {death_i} {
+        #regex {$death_buf[$death_i]} {{\bGrim Reaper\b(?! appear before)|\bReaper,? (?:rises|appears|has|melts|reaches|to|drift|gives|and|who|chortles|carrying|mutters)\b|FINISH H\w+!|flock of buzzards|Dark tendrils burst from|\bheart out!|body is blown high}} {
+            #list death_hits insert {1} {$death_i};
+        };
+        #if {&death_hits[] >= $death_count} {
+            #break;
+        };
+    };
+    #foreach {$death_hits[]} {death_at} {
+        .death_read_one;
+    };
+};
 
-#NOP -- Other deaths show as buzzards eating the corpse, with the name and the killer on the second line:;
-#NOP --   You see a flock of buzzards fly over and descend upon the tattered;
-#NOP --   corpse of <name>, courtesy of <killer>.  The buzzards feed like piranhas ...;
-#NOP -- A long killer name can wrap, then the note has as much of it as that line holds.;
-#action {{^corpse of ([A-Z]\w+), courtesy of (.+?)(?:\.\s.*|\.)?$}} {
-    .death_note {%2} {%3};
-} {4};
+#NOP -- .death_read_one: reads the message around line death_at of death_buf. A message with two sure words is read twice, and .death_note drops the second one.;
+#alias {.death_read_one} {
+    #var death_msg {};
+    #NOP -- The message starts after an empty line, at most 9 lines up. A Mortal Kombat finish has empty lines in it and starts 4 lines up.;
+    #math death_from {$death_at - 1};
+    #math death_to {$death_at - 9};
+    #regex {$death_buf[$death_at]} {{FINISH H}} {
+        #math death_from {$death_at - 4};
+        #var death_to {$death_from};
+    };
+    #while {$death_from > $death_to && $death_from > 1} {
+        #var death_line {$death_buf[$death_from]};
+        .death_strip;
+        #regex {$death_line} {{\S}} {#NOP} {
+            #break;
+        };
+        #math death_from {$death_from - 1};
+    };
+    #if {$death_from < 1} {
+        #var death_from {1};
+    };
+    #math death_to {$death_at + 12};
+    #if {$death_to > &death_buf[]} {
+        #var death_to {&death_buf[]};
+    };
+    #loop {$death_from} {$death_to} {death_i} {
+        #var death_line {$death_buf[$death_i]};
+        .death_strip;
+        #var death_msg {$death_msg $death_line};
+    };
+    #replace death_msg {{ {2,}}} { };
+    .death_find {$death_msg};
+};
+
+#NOP -- .death_strip: takes the color codes and the spaces around it off death_line.;
+#alias {.death_strip} {
+    #replace death_line {{\e\[[0-9;]+m}} {};
+    #replace death_line {{\e\[m}} {};
+    #format death_line {%p} {$death_line};
+};
+
+#NOP -- .death_find <text>: finds the dead player and the killer in a death message.;
+#alias {.death_find} {
+    #NOP -- The usual message;
+    #regex {%0} {{over to the corpse of (\w+)\. .*?gratitude to (.+?) for providing}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- The buzzards;
+    #regex {%0} {{corpse of (\w+), courtesy of (.+?)\. The buzzards}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Necromancer;
+    #regex {%0} {{Once again, (\w+)'s corpse becomes lifeless, the blows of (.+?) being too much}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Mage;
+    #regex {%0} {{Although (\w+) had several spells set into motion, .*? attack, (.+?)'s ferocity eventually}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Priest;
+    #regex {%0} {{falls on (\w+) as (.+?)'s last attack extinguishes}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Juggernaut;
+    #regex {%0} {{([A-Z][^.!]*?) finally rips through (\w+)'s battle armour}} {
+        .death_note {&3} {&2};
+    };
+    #NOP -- Fremen;
+    #regex {%0} {{([A-Z][^.!]*?) rips through (\w+)'s stillsuit}} {
+        .death_note {&3} {&2};
+    };
+    #NOP -- Jedi;
+    #regex {%0} {{([A-Z]\w+)'s lightsaber falls dark as (.+?)'s final attack lands}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Changeling;
+    #regex {%0} {{As ([A-Z][^.!]*?) strikes the final blow upon (\w+), }} {
+        .death_note {&3} {&2};
+    };
+    #NOP -- Gentech;
+    #regex {%0} {{([A-Z]\w+)'s scientific skills can do nothing to prevent (.+?) from landing}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Bard;
+    #regex {%0} {{([A-Z]\w+)'s voice cries out a final note as (.+?) tears through}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Elemental;
+    #regex {%0} {{([A-Z][^.!]*?) tears through (\w+) with such force}} {
+        .death_note {&3} {&2};
+    };
+    #NOP -- Knight;
+    #regex {%0} {{([A-Z]\w+) throws a good parry, .*?opening, (.+?) lands a solid blow}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Monk;
+    #regex {%0} {{([A-Z]\w+)'s concentration on \w+ chi breaks as (.+?) breaks through forms}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- A player who refuses to go quietly;
+    #regex {%0} {{undefended, (\w+) stands \w+ ground .*?defiance as (.+?) delivers the blow}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- Dark tendrils;
+    #regex {%0} {{Dark tendrils burst from the chest cavity of (\w+), .*?envelops the realms\. (.+?) turns towards}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- A heart torn out;
+    #regex {%0} {{([A-Z]\w+) screams as (.+?) tears \w+ heart out!}} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- A Mortal Kombat finish;
+    #regex {%0} {{As (\w+) reels from the last blow, .*?FINISH \w+! ([A-Z][\w-]*(?: [A-Z][\w-]*)*) }} {
+        .death_note {&2} {&3};
+    };
+    #NOP -- The endless abyss;
+    #regex {%0} {{([A-Z]\w+) screams with utter boredom as}} {
+        .death_note {&2} {the endless abyss};
+    };
+    #NOP -- An explosion;
+    #regex {%0} {{in the distance\. (\w+)'s body is blown high into}} {
+        .death_note {&2} {an explosion};
+    };
+};
 
 #NOP -- Divine judgment kills a player on the spot and everyone in the game sees it, with no death channel line.;
 #NOP -- It can come many times in a row, and the NOTE comes once, for the first:;
 #NOP --   Faced with divine judgment for his trespasses against the people of;
 #NOP --   3Kingdoms, <name> looks up towards the sky, searching, fearful of;
-#NOP -- The killer's own death message comes next, the Grim Reaper or buzzards lines above, and its NOTE says (divine judgment).;
+#NOP -- The killer's own death message comes next, one of those above, and its NOTE says (divine judgment).;
 #NOP -- With no such line in 2 seconds the NOTE says the player died to divine judgment.;
 #var death_judged {};
 #action {{^3Kingdoms, (\w+) looks up towards the sky, searching, fearful of}} {
@@ -113,63 +267,6 @@
         .death_note {$death_judged_name} {divine judgment};
     };
 };
-
-#NOP -- Another killer's death message, over several lines. The name ends the first line and the killer is on the fourth:;
-#NOP --   Dark tendrils burst from the chest cavity of <name>,;
-#NOP --   laughter envelops the realms. <killer> turns towards the;
-#NOP -- If the killer's line never matches, the note says something.;
-#action {{^Dark tendrils burst from the chest cavity of (\w+),\s*$}} {
-    #var death_tendrils_name {%2};
-    #delay {death_tendrils} {.death_tendrils_end {something}} {2};
-} {4};
-
-#action {{^laughter envelops the realms\. (.+?) turns towards the\s*$}} {
-    #undelay {death_tendrils};
-    .death_tendrils_end {%2};
-} {4};
-
-#alias {.death_tendrils_end} {
-    #var death_tendrils_by {$death_tendrils_name};
-    #var death_tendrils_name {};
-    #if {"$death_tendrils_by" != ""} {
-        .death_note {$death_tendrils_by} {%1};
-    };
-};
-
-#NOP -- A necromancer who dies again gets a different message, and the killer's name can wrap onto the second line:;
-#NOP --   Once again, <name>'s corpse becomes lifeless, the blows of <killer>;
-#NOP --   being too much on his form.  Before the soul can be laid to;
-#NOP -- If the second line never matches, the note has the part of the killer's name the first line holds.;
-#action {{^Once again, (\w+)'s corpse becomes lifeless, the blows of\s*(.*?)\s*$}} {
-    #var death_again_name {%2};
-    #var death_again_by {%3};
-    #replace {death_again_by} {{\s*being\b.*$}} {};
-    #delay {death_again} {.death_again_end {$death_again_by}} {2};
-} {4};
-
-#action {{^(.*?)\s*being too much on (?:his|her|its|their) form\.}} {
-    #undelay {death_again};
-    .death_again_end {$death_again_by %2};
-} {4};
-
-#alias {.death_again_end} {
-    #var death_again_now {$death_again_name};
-    #var death_again_killer {%1};
-    #format death_again_killer {%p} {$death_again_killer};
-    #var death_again_name {};
-    #if {"$death_again_killer" == ""} {
-        #var death_again_killer {something};
-    };
-    #if {"$death_again_now" != ""} {
-        .death_note {$death_again_now} {$death_again_killer};
-    };
-};
-
-#NOP -- Another killer's death message, all on one line:;
-#NOP --   <name> screams as <killer> tears his heart out! (c) Castle Arg;
-#action {{^([A-Z]\w+) screams as (.+?) tears (?:his|her|its) heart out!}} {
-    .death_note {%2} {%3};
-} {4};
 
 #NOP -- A fall, a death trap or anything else without a killer gives none of the lines above for your own death.;
 #NOP -- .death_own <room number>: the You die action (maphelper.tin) calls it, and after 5 seconds with no NOTE yet it writes one with the room.;

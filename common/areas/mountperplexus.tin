@@ -115,6 +115,56 @@
     };
 } {4};
 
+#NOP -- The blue field past the guards is shut until you say penetrate there. It stays open for you for some days, then it shuts again.;
+#NOP -- It opens a moment after the word, so the way east is only tried again once the game says so.;
+#NOP -- A scroll in the inn of Angelo gives away the word. The field may stay shut for someone who has not read it.;
+#var mp_field {};
+#alias {.mp_field} {
+    #if {"$bot[active]" == "1" && "$bot[paused]" != "1"} {
+        #var mp_field {bot};
+        #var bot[await] 0;
+        #var bot[move_sent] 0;
+        #math bot[step] {$bot[step] - 1};
+        .pause;
+        #map undo;
+    };
+    #else {
+        #var mp_field {walk};
+        mapUndo;
+    };
+    #send {say penetrate};
+    #delay {mp_field} {.mp_field_shut} {6};
+};
+#action {^You feel a surge of power rush through you, and somehow you instinctively$} {
+    #if {"$mp_field" != ""} {
+        #undelay {mp_field};
+        #var mp_field_for {$mp_field};
+        #var mp_field {};
+        #if {"$mp_field_for" == "bot"} {
+            .mp_go;
+        };
+        #else {
+            #echo {<fca>Mount Perplexus: the blue field is open for you now, go on east.<088>};
+        };
+    };
+} {2};
+#NOP -- No answer to the word. A bot leaves out the rooms behind the field and goes on with the se after them.;
+#alias {.mp_field_shut} {
+    #var mp_field_for {$mp_field};
+    #var mp_field {};
+    #echo {<fca>Mount Perplexus: the blue field stays shut. Read the scroll in the inn of Angelo<088>};
+    #echo {<fca>(<fff>search stairs<fca>, <fff>get scroll<fca>, <fff>read scroll<fca>), then try again.<088>};
+    #if {"$mp_field_for" != "bot" || "$bot[active]" != "1"} {
+        #return;
+    };
+    #echo {<fca>The bot skips the rooms behind the field.<088>};
+    #list bot[steps] find {.mp_down} mp_i;
+    #if {$mp_i > 0} {
+        #math bot[step] {$mp_i + 6};
+    };
+    .mp_go;
+};
+
 #NOP -- Bot steps: up to the wyrm, take some of the gold once the wyrm is dead, and back down.;
 #alias {.mp_go} {
     #var bot[await] 0;
@@ -152,7 +202,7 @@
     .mp_land;
     #list bot[steps] find {.mp_down} mp_i;
     #if {$mp_i > 0} {
-        #var bot[step] $mp_i;
+        #math bot[step] {$mp_i + 1};
     };
     #map goto 35605;
     .mp_go;
@@ -172,6 +222,8 @@
     .mp_drop;
 };
 #alias {.mp_release} {
+    #undelay {mp_field};
+    #var mp_field {};
     #undelay {mp_go};
     #undelay {mp_drop};
     #var mp_drop 0;

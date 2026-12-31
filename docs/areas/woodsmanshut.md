@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 10n, 2w, look at crater, climb into hollow
 - **Getting back:** climb, 8w, portal
+- **Bot mobs:** A woodsman, A gray jay, A red-breasted robin, A snake, Squirrel
+- **Bots:** `woodsmanshut`
 - **Note:** One north from entrance, 'search pool' and you'll find a brass key! Travel into the hut and 'search pallet', you find a chest. When you unlock and get all from the chest, you'll be able to read the Woodsman's journal. Searching the wood pile in the clearing lets out a snake. The chest under the pallet opens with unlock chest once you carry the key from the pool.
-- **Mobs:** A woodsman, A gray jay, A red-breasted robin, A snake
-- **Bots:** woodsmanshut
 - **More:** Woodsman's Cottage: Little cottage with two mobs. Extremely hard to find. Meet the woodsman and you may find a journal about a young man exiled from Wayhaven. Following his footsteps may lead to another small area, the Icy Grave.
-- **Bot mobs:** A woodsman, A gray jay, A red-breasted robin, A snake
+- **Mobs:** A woodsman, A gray jay, A red-breasted robin, A snake
 
 [All areas](../areas.md)
 

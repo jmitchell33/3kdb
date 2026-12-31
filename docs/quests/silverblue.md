@@ -118,6 +118,12 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
 
 ### Awesome Armour Opportunity
 
+**All of this is in the original Night of Colour, not in 2.0.** `go nightofcolour` takes you there. Hunter Green lives only here, and he wants pieces from here only. The ones from 2.0 (`go nightofcolour20`) can have the same name, but he keeps them and gives nothing back.
+
+Type `hide armour` in full. A bare `armour` could be something you wear. Give one piece, then the hide armour, and wait until you have it back.
+
+Green walks on all the time, so follow him. He is often beside the chasm near the balloon dock, and in the dark forest north of it. Light doesn't always drop its prism, so it can take more than one kill.
+
 1. Instead of returning to Chaos, choose your option based on your initial alignment
     (choose options 1 for good alignment, and options 2 for evil alignment):
     1. visit Silver - `n, exit, ne, nw, 2n, 9w, n, 10w, enter, say phase`
@@ -165,7 +171,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     2. `give tail to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the timorous tail.\
         > Green tells you: All done! Here you go.\
@@ -177,7 +183,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     3. `give horn to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the radiance horn.\
         > Green tells you: All done! Here you go.\
@@ -190,7 +196,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     4. `give feather to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the paragon feather.\
         > Green tells you: All done! Here you go.\
@@ -202,7 +208,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     5. `give eye to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the swoop eye.\
         > Green tells you: All done! Here you go.\
@@ -215,7 +221,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     6. `give branch to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the impediment branch.\
         > Green tells you: All done! Here you go.\
@@ -228,7 +234,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     7. `give globe to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the glimmer globe.\
         > Green tells you: All done! Here you go.\
@@ -241,7 +247,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     8. `give feather to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the peace feather.\
         > Green tells you: All done! Here you go.\
@@ -254,7 +260,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     9. `give soul to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the dismal soul.\
         > Green tells you: All done! Here you go.\
@@ -267,7 +273,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     10. `give mud to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the snare mud.\
         > Green tells you: All done! Here you go.\
@@ -280,7 +286,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     11. `give material to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the shadow material.\
         > Green tells you: All done! Here you go.\
@@ -293,7 +299,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     12. `give wing to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the gloom wing.\
         > Green tells you: All done! Here you go.\
@@ -306,7 +312,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     13. `give pelt to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the hostile pelt.\
         > Green tells you: All done! Here you go.\
@@ -319,7 +325,7 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     14. `give rapid horn to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the rapid horn.\
         > Green tells you: All done! Here you go.\
@@ -332,7 +338,8 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > It doesn't look too heavy.
     15. `give prism to green`
         > Green tells you: Interesting, now if you had some of my hide armour, I could combine the two.
-        `give armour to green`
+        `give hide armour to green`
+        > Green tells you: Ooo, I haven't seen this in a while. Once I combine it, the armour will have some strange powers. You'll be able to 'engage' several types of energy from it, 'heal', 'glow' and 'peace'. Just be warned, it'll try and claim the energy back.\
         > Green tells you: Ok, let's see what we can do.\
         > Green slashes at the hide armour, deftly adding the prism.\
         > Green tells you: All done! Here you go.\
@@ -344,5 +351,22 @@ Return to Chaos: `n, ne, nw, 3n, 10w, s, board balloon` Once you see The balloon
         > incredible edged, incredible blunt, impressive fire, impressive ice, good acid, 10 electric, impressive mind, 10 energy, good poison, good radiation\
         > You must be level 25 to wear this.\
         > It doesn't look too heavy.
+
+### Commands
+
+| Command | What it does |
+|---|---|
+| `follow green` | Walk along with Green |
+| `say hide` | He tells what he can make |
+| `give hide to green` | Starts the armour |
+| `give <piece> to green` | One piece at a time |
+| `give hide armour to green` | He adds the piece and gives the armour back |
+| `unfollow ALL` | Stop following, ALL in capitals |
+| `rock`, `backward` | In and out of the room behind the rock |
+| `phase` | To the island of light and back |
+| `climb` | Up to Rapid and Bronze |
+| `engage` | Green says the finished armour has heal, glow and peace energy to engage |
+
+Mages can not wear the finished armour.
 
 [All quests](../quests.md)

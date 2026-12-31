@@ -28,8 +28,8 @@
     };
     #if {"$kn_has[pick]" != "1"} {
         #var kn_hold_wait[pick] 1;
-        get pick from corpse;
-        keep pick;
+        get steel pick from corpse;
+        keep steel pick;
     };
     #NOP -- The "You keep" line for a get that worked comes within a few seconds;
     #delay {kn_hold_wait} {#var kn_hold_wait {}} {10};
@@ -45,10 +45,23 @@
         unkeep gold key;
     };
     #if {"$kn_kept[pick]" == "1"} {
-        unkeep pick;
+        unkeep steel pick;
     };
     #var kn_kept {};
     #var kn_hold_wait {};
+};
+
+#NOP -- .kn_inv_note <steel|gold|pick> <row>: only a kept one (with the star) counts as carried, since a loose one can go into a bag before its door.;
+#NOP -- While the hold waits for its keep, the one it just kept is noted too, so it can be let go later.;
+#alias {.kn_inv_note} {
+    #if {"$kn_hold_wait[%1]" == "1"} {
+        #var kn_has[%1] 1;
+        #var kn_kept[%1] 1;
+        #return;
+    };
+    #regex {%2} {{^\*}} {
+        #var kn_has[%1] 1;
+    };
 };
 
 #NOP -- .kn_inv_row <row>: one inventory row, kept or not.;
@@ -56,22 +69,13 @@
 #NOP -- The action below does it for everyone else.;
 #alias {.kn_inv_row} {
     #regex {%1} {{^\*?A steel key\.?$}} {
-        #var kn_has[steel] 1;
-        #if {"$kn_hold_wait[steel]" == "1"} {
-            #var kn_kept[steel] 1;
-        };
+        .kn_inv_note {steel} {%1};
     };
     #regex {%1} {{^\*?A gold key\.?$}} {
-        #var kn_has[gold] 1;
-        #if {"$kn_hold_wait[gold]" == "1"} {
-            #var kn_kept[gold] 1;
-        };
+        .kn_inv_note {gold} {%1};
     };
     #regex {%1} {{^\*?A dwarven steel pick\.?$}} {
-        #var kn_has[pick] 1;
-        #if {"$kn_hold_wait[pick]" == "1"} {
-            #var kn_kept[pick] 1;
-        };
+        .kn_inv_note {pick} {%1};
     };
 };
 

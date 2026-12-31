@@ -8,6 +8,8 @@ Area/Rating: Science, NYPD \[Pfunk\], Monster class: 14k to 37k
 
 #### Marble Instructions
 
+Search the toilet before you use the powder: the ball slips out of your hand onto the floor of the cell, and only the powder on it lets you pick it up.
+
 1. Once you travel to the area, `s, kill officer`.
     > **16k : Officer Richards**
 2. `search desk, get powder`

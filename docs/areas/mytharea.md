@@ -3,15 +3,17 @@
 **Chaos**, mob class 8k to 126k
 
 - **Creator:** Siona
+- **Align:** Mostly good, evil - 7 (centaur guard, chimaera, gorgon, hades, harpy, huge griffin, medusa) Neutral - 6 (the Duchess of Hyperborea, the Lord's wife, the four Seasons)
 - **Alignment:** Mostly good, evil - 7 (centaur guard, chimaera, gorgon, hades, harpy, huge griffin, medusa) Neutral - 6 (the Duchess of Hyperborea, the Lord's wife, the four Seasons)
 - **Rewards:** Quest - #1 Marbles (Topaz) Items - Jupiter's Thunderbolt (legendary exotic weapon)
 - **Rooms:** 94
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, chase fairy
 - **Way in roams:** `go mytharea` finds the way in and takes it, `chaosfind mytharea` only walks you to it (A fairy).
-- **Bots:** `mytharea`
 - **Getting back:** leave
 - **More:** Roman and Greek myths. The way in is the fairy who wanders the streets of Chaos (go mytharea finds her), then a nap in her forest. Behind the gate are the road with the cottages and the inn, the forest of the harpies, the cave of Medusa and the dock. The giant heron there flies to the gods (ride heron, a ride on the map, ring the bell if it is away). The valley leads to a lever by Tisiphone, which opens the palace courtyard. The palace door takes the gold key: move the tombstone in Proserpine's room and kill the Lost Spirit. Juno in the library has the marble key for Jupiter's throne room, and pull hatch there leads down to the treasure room with his Thunderbolt. Only the harpies, the gorgons and Medusa attack on sight, nothing hunts. Porting out works.
+- **Bot mobs:** Achilles is here, staring at the river, Aglaia is arranging the guest list, Alecto probes your mind and examines your past, Apollo is picking some herbs, Atropos is, Bacchus is on his knees, examining a grape, Calliope is sitting on the grass, listening, Castor stands away from his twin, admiring his skill, Ceres kneels here, watching over her crops, Chimaera is here, resting, Clio is telling a tale of the Trojan War, Clotho stands weaving, Cupid stands at his mother's side, Daphne is dreading a visit from Apollo, Diana stands here, eyes cast upward at the moon, The Duchess of Hyperborea, The Duke of Hyperborea, Erato is quietly composing a love song, Euphrosyne is laying out the feast for a banquet, Euterpe is, A Faun, A Gorgon, A Huge Griffin regards you carefully, A Centaur Guard, Hades sits on a tree stump, watching over the River Styx, A Harpy, Hebe is here, holding the golden cup, Hercules is here, sharpening his sword, An Innkeeper is relaxing in his chair, Juno is perusing some literature, Jupiter is pacing the room, Lachesis sits, A Lady stands at her husband's side, A Lord stands over a cart, admiring some trinkets, Mars is playing with his battle gear, Medusa is here, hissing angrily, Megaera looks at you with a piercing gaze, Melpomene is acting out a tragedy, A Merchant stands, Mercury is at his desk, writing a message, Midas touches the ground and it turns to gold, Minerva stands at the spindle, weaving some thread, Nemesis kneels here, counting softly to herself, Neptune is sitting on his throne, A Nereid sits under the shade of a tree, Niobe is on her knees, weeping, Pandora stands here, eyeing a box curiously, Penelope is here, selling some weavings, Pollux is practicing boxing on his twin, Polyhymnia is inspiring a mortal, Proserpine is praying for the dead, Psyche is praying for immortality, A Pygmy, Pyramus is standing by the wall, listening intently, A Black Raven, The Season of, Simonides is sitting here, writing a hymn, A Lost Spirit, Terpsichore is singing a love song, Thalia is laying out the linens and fine china, Themis stands here, keeping law, Thisbe is, Tisiphone cracks her whip at you, Urania is lying on her back, staring at the universe, Venus is on her knees, weeping, Vulcan is forging thunderbolts
+- **Bots:** `mytharea`
 
 [All areas](../areas.md)
 
@@ -116,3 +118,4 @@ In game: `adata mobinfo mytharea`
 | Harpy | 30k-34k | evil |  | all over the forest, attack on sight |
 | Centaur Guard | 16k | evil | Platinum Gauntlets | two at the gate, not aggressive |
 | Fairy |  |  |  | wanders the streets of Chaos, chase her to get in (go mytharea does it) |
+| Pandora | 29k | good | Pandora's Box | Do not open the box without a reason. It is used up and gives you pandora's curse, which the doctor cures (curenow, about 1500 coins) |

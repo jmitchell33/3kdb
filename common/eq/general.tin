@@ -16,21 +16,42 @@
     };
 } {2};
 
+#NOP -- @weaponWord{name}: the word that weapon answers to in eq_data, or nothing when it isn't listed.;
+#NOP -- A name that is one lowercase word, like rod or lightsaber, is already the word to use.;
+#NOP -- The game adds words like {glowing} or [Transmuted to dagger] after the name, so only the start has to match.;
+#function {weaponWord} {
+    #var wwName {%1};
+    #var result {};
+    #regex {"$wwName"} {^"{[a-z]+}"$} {
+        #var result {$wwName};
+    };
+    #local wwI 0;
+    #loop {1} {&eq_data[]} {wwI} {
+        #regex {"$wwName"} {^"{$eq_data[$wwI][long]}{| .*}"$} {
+            #var result {$eq_data[$wwI][alias]};
+        };
+    };
+};
+
 #NOP -- Disarmed: wield the same weapon again. A disarm prints no unwield, so $wielded still has it (rolm.tin sets rod;
 #NOP -- for the Rod of Lordly Might, whose forms show their own names). Nothing known yet: try rod, like the bots did.;
 #NOP -- A disarm can drop the weapon on the floor or leave it unkept, so it is picked up first and kept again after.;
 #NOP -- When it is still in your inventory the get just says it isn't here.;
+#NOP -- A known weapon that isn't in eq_data (common/eq/data.tin) is only named, so no other weapon gets wielded in its place.;
 #alias {.rewield} {
     #if {$idle_flag} {#return};
     #var rewield_id rod;
     #if {&wielded} {
-        #if {"$wielded" != "" && &{eq_data[]} > 0} {
-            #list eq_data indexate long;
-            #list eq_data find {$wielded} tmpIx;
-            #if {$tmpIx > 0} {
-                #var rewield_id {$eq_data[$tmpIx][alias]};
-            };
+        #if {"$wielded" == "none"} {
+            #return;
         };
+        #if {"$wielded" != ""} {
+            #var rewield_id {@weaponWord{$wielded}};
+        };
+    };
+    #if {"$rewield_id" == ""} {
+        #echo {<faa>REWIELD: you lost your weapon, and 3kdb doesn't know what word to wield it with. Wield it yourself.<088>};
+        #return;
     };
     get $rewield_id;
     wield $rewield_id;

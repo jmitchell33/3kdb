@@ -13,3 +13,11 @@
 - **More:** Castle of the mad wizard Peeron on the plains of Fantasy. He lost his marbles all over the three kingdoms. Visit the castle to learn his story and the task of finding them.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 0 coins (with 6/6 fleecing) and 0 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| A military policeman | 8,124 to 8,272 | 0 | 0 | 0 |  |

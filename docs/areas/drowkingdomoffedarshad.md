@@ -3,73 +3,73 @@
 **Fantasy**
 
 - **Creator:** Rastafan
-- **Align:** Good - 1 (brave elven warrior) Evil - 36 (angry drow mob (about 470 members), armored demon, bandriggan predator demon, bashnadderei, big ugly, branatharus, the death demon, ...) Neutral - 4 (ghost of a titan, jibbering slime, tieran, unconscious dwarf)
-- **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #1 Marbles Quest - #89 Kill Bahamut Quest - #94 Vole the Hateful
+- **Align:** Good - 1 (brave elven warrior) Evil - 43 (angry drow mob (about 470 members), armed demon, armored demon, arriana, drow princess, bandriggan predator demon, bashnadderei, ...) Neutral - 4 (ghost of a titan, jibbering slime, tieran, unconscious dwarf)
+- **Rewards:** Quest - #1 Marbles Quest - #97 Kill Bahamut Quest - #102 Vole the Hateful
 - **Rooms:** 252
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 2e, ne, 2e, se, e, se, 3e, 2se, 5s, 2sw
 - **Getting back:** out, 2e, 9n, 11w, enter, 15w, portal
-- **Note:** THIEF: the Sneaky Thief, in a dead end of maze level 1. He steals from your bags. Bots: drowkingdom walks the Underdark, the temple, the barracks and the school, drowmaze walks the maze, the palace and the cavern. Kill what stands above a stairs in the maze before going down, or you land in Hell. A Sneaky Thief in a dead end of maze level 1 steals from your bags. The Angry Drow Mob at the east end of the Underdark can't be hurt. In the Evil Chambers, move altar opens a passage to the Hall of Heroes, too narrow with a lot in your bags. The trap door under the Dark Throne (search throne, open door) opens only once Vasyrach is dead, and the corridor below needs the word the voices mumble in the dusty corner of the cavern (Vole the Hateful quest). The dwarf in the Dark Cell is behind a door that open door picks. A trap door can open in the secret passage south of the Underdark.
-- **Bot mobs:** Altar Guard, Drow High Priestess, High Priestess Guardian, Drow Temple Priestess, Drow Temple Guard, Guard Captain, Elite Drow warrior, Drow warrior, Drider Guard, Hell Hound, Drow Teacher, The Drow Bartender, Raving Drow, Young Drow, Drow Child, Drow Infant, Strong Drow Warrior, Drow Soldier, Drow Prison Guard, Small Black Dragon, Whip Snake, Flailing Beast, Drow Palace Guard, Arriana, Drow Princess, Sneaky Thief, Small Blue Dragon, Umber Hulk, Brave Elven Warrior, Bashnadderei, Jibbering Slime, An unconscious dwarf, Vasyrach, Demon Spider, Sword Spider, Bandriggan Predator Demon, Shook Shirek, Armored Demon, Demon Guard, Oranin Kerar, Drow Princess, Urys, Drow Princess, Drow Cleric, Drow Magistrate, Small White Dragon, Large Beholder, Big Ugly, Fire Elemental, Eleari, Drow Princess, Armed Demon, Gor Shirek, Two-Headed Troll, Branatharus, The Death Demon, Ghost of a Titan, Small Red Dragon, Small Green Dragon, Tieran
-- **Bots:** `drowkingdom`, `drowmaze`
+- **Bot mobs:** Cerberus, Devil, Lesser Devil, Large Devil, Greater Devil, Devil Prince, Devil Lord, Devil Guard, Riioul, Ibnixis, Rabsitho, Blood Beast, Haggard Beast, Demon Mite, Altar Guard, Drow High Priestess, High Priestess Guardian, Drow Temple Priestess, Drow Temple Guard, Guard Captain, Elite Drow warrior, Drow warrior, Drider Guard, Hell Hound, Drow Teacher, The Drow Bartender, Raving Drow, Young Drow, Drow Child, Drow Infant, Strong Drow Warrior, Drow Soldier, Drow Prison Guard, Small Black Dragon, Whip Snake, Flailing Beast, Drow Palace Guard, Arriana, Drow Princess, Sneaky Thief, Small Blue Dragon, Umber Hulk, Brave Elven Warrior, Bashnadderei, Jibbering Slime, An unconscious dwarf, Vasyrach, Demon Spider, Sword Spider, Bandriggan Predator Demon, Shook Shirek, Armored Demon, Demon Guard, Oranin Kerar, Drow Princess, Urys, Drow Princess, Drow Cleric, Drow Magistrate, Small White Dragon, Small Red Dragon, Small Green Dragon, Tieran, Large Beholder, Big Ugly, Fire Elemental, Eleari, Drow Princess, Armed Demon, Gor Shirek, Two-Headed Troll, Branatharus, The Death Demon, Ghost of a Titan
+- **Bots:** `hell`, `hell2`, `drowkingdom`, `drowmaze`
+- **Note:** THIEF: the Sneaky Thief, in a dead end of maze level 1. He steals from your bags. Bots: drowkingdom walks the Underdark, the temple, the barracks and the school, drowmaze walks the maze, the palace and the cavern. Kill what stands above a stairs in the maze before going down, or you land in Hell. The Angry Drow Mob at the east end of the Underdark can't be hurt. In the Evil Chambers, move altar opens a passage to the Hall of Heroes, too narrow with a lot in your bags. The trap door under the Dark Throne (search throne, open door) opens only once Vasyrach is dead, and the corridor below needs the word the voices mumble in the dusty corner of the cavern (Vole the Hateful quest). The dwarf in the Dark Cell is behind a door that open door picks. A trap door can open in the secret passage south of the Underdark. The Maul of the Titans lies in the Small Hole on maze level 4: search in the dead end for a secret door west, then search for a trapdoor down. Taking it can bring the Ghost of a Titan. It only digs in the open fields of the Rabbit Fields (Vole the Hateful quest).
 - **More:** Large underground realm of the drow. Parts: main halls with training grounds, temple, maze, Deep Mountain (also called Duergar), Rastafan's Hell and the Abyss. Deeper means more dangerous. Main halls are fairly safe for mid levels. Temple is harder and its hidden parts harder still. Deep Mountain is home to gnomes at war with the drow, looks easy but has nasty surprises, and has gambling. The maze has four levels of winding passages, and many of its mobs hunt. Underdark: Has a shop. Underdark: Factions: Deep Mountain Duergar, fe dar Shad, Illithid Enclave. Underdark: Not on the official area list. Has the challenge beasts and the drow training grounds.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 21,708 coins (with 7/7 fleecing) and 175 items, and 1,200 bonus eternal gxp was seen.
+One bot round gave 22,026 coins (with 6/6 fleecing) and 175 items, and 1,300 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Oranin Kerar, Drow Princess | 1,993,188 to 2,088,827 | 448 | 540 | 104 | potion of extra healing, Diamond Bracelet, Diamond Necklace, Dark Green Helmet, incredibly dense tome, Silver Lace, Gold ring |
-| Big Ugly | 817,489 to 1,118,416 | 426 | 852 | 104 | Bag, crystal blue stone |
-| Drow Magistrate (deadly) | 378,133 to 435,146 | 1,310 | 1,640 | 103 |  |
-| Drow Prison Guard | 221,166 to 305,761 | 119 | 225 | 152 |  |
-| Branatharus, The Death Demon | 292,818 to 297,189 | 315 | 350 | 102 |  |
-| Urys, Drow Princess | 148,808 to 150,220 | 2,494 | 2,544 | 100 | potion of extra healing, Ornate Robe, Silver Bracelet, Dark Green Aura, Peridot ring, Glass ring |
-| Eleari, Drow Princess | 129,388 to 133,114 | 1,477 | 1,872 | 101 | potion of extra healing, Golden Locket, Ornate Robe, Grand Boots, Grand Gauntlets, Platinum ring |
-| Armed Demon | 112,093 to 115,249 | 650 | 715 | 100 | A white, silver blade (enchanted), A heavy, steel cutlass (enchanted) |
-| Arriana, Drow Princess | 112,044 to 113,012 | 2,162 | 2,829 | 1 | potion of extra healing, Ornate Robe, Sapphire Pendant, A golden statue, Ring of the Sapphire Maiden, Amber ring, Pendant of the Sapphire Fist, Zinc ring |
-| Bashnadderei | 89,755 to 112,588 | 760 | 1,332 | 1 | Demon Hide Armor, Demon Blade |
+| Oranin Kerar, Drow Princess | 1,993,188 to 2,088,827 | 763 | 763 | 104 | potion of extra healing, Diamond Bracelet, Diamond Necklace, Dark Green Helmet, incredibly dense tome, Silver Lace, Gold ring, Dark Green Cloak |
+| Big Ugly | 817,489 to 1,118,416 | 787 | 787 | 104 | Bag, crystal blue stone |
+| Drow Magistrate (deadly) | 378,133 to 453,904 | 1,100 | 1,100 | 103 |  |
+| Drow Prison Guard | 221,166 to 305,761 | 114 | 182 | 152 |  |
+| Branatharus, The Death Demon | 292,818 to 297,189 | 39 | 39 | 102 |  |
+| Urys, Drow Princess | 146,691 to 150,220 | 2,239 | 2,239 | 100 | potion of extra healing, Ornate Robe, Silver Bracelet, Dark Green Aura, Peridot ring, Glass ring, Quartz ring |
+| Eleari, Drow Princess | 129,388 to 133,114 | 1,282 | 1,282 | 101 | potion of extra healing, Golden Locket, Ornate Robe, Grand Boots, Grand Gauntlets, Platinum ring, Bloodstone ring |
+| Armed Demon | 111,849 to 115,249 | 554 | 554 | 100 | A white, silver blade (enchanted), A heavy, steel cutlass (enchanted) |
+| Arriana, Drow Princess | 112,044 to 113,012 | 1,276 | 1,276 | 1 | potion of extra healing, Ornate Robe, Sapphire Pendant, A golden statue, Ring of the Sapphire Maiden, Pendant of the Sapphire Fist, Amber ring, Zinc ring |
+| Bashnadderei | 89,755 to 112,588 | 968 | 968 | 1 | Demon Hide Armor, Demon Blade, armor |
 | Tieran | 109,361 | 62 | 62 | 1 |  |
-| Vasyrach, Demon Spider | 105,176 to 105,723 | 0 | 0 | 103 |  |
-| sword spider | 104,445 to 104,903 | 2,700 | 2,700 | 102 | spider sword, Demon Spider Carapace |
-| Fire Elemental | 92,056 to 93,685 | 0 | 0 | 2 | Wand of Fireballs |
+| Vasyrach, Demon Spider | 102,341 to 105,723 | 2,475 | 2,475 | 103 | Demon Spider Carapace |
+| sword spider | 104,445 to 105,068 | 0 | 0 | 102 | spider sword, Demon Spider Carapace |
+| Fire Elemental | 91,239 to 93,685 | 0 | 0 | 2 | Wand of Fireballs |
 | Guard Captain | 90,983 to 92,583 | 1,107 | 1,216 | 1 | potion of extra healing, Long Sword |
-| Armored Demon | 72,436 to 73,009 | 0 | 0 | 1 | Ring of Peace, Dark Black Ring, Dark Black Shield, Dark Black Armor, Dark Black Boots, Dark Black Gloves, Dark Black Helmet, Dark Black Cloak, Dark Black Amulet |
+| Ghost of a Titan | 49,525 to 87,784 | 0 | 0 | 1 | coins (440), coins (198), coins (157) |
+| Armored Demon | 72,436 to 73,306 | 0 | 0 | 1 | Ring of Peace, Dark Black Ring, Dark Black Shield, Dark Black Armor, Dark Black Boots, Dark Black Gloves, Dark Black Helmet, Dark Black Cloak, Dark Black Amulet |
 | Cerberus, the guardian of the gates of Hell | 70,293 | 0 | 0 | 1 | A little silver bell |
-| Gor Shirek | 63,660 to 64,658 | 314 | 444 | 1 | Demon Armor, Demon Sword (enchanted) |
-| Drow Palace Guard | 62,700 to 64,327 | 394 | 703 | 2 | Adamantium Ring of Protection |
+| Gor Shirek | 63,660 to 64,658 | 79 | 79 | 1 | Demon Armor, Demon Sword (enchanted) |
+| Drow Palace Guard | 62,700 to 64,327 | 213 | 213 | 2 | Adamantium Ring of Protection |
 | Bandriggan Predator Demon | 57,195 to 57,713 | 0 | 0 | 1 | Small Silver Pyramid |
-| Drow Soldier | 38,413 to 56,399 | 1,057 | 1,660 | 2 | Light Blue Potion, Dark Blue Potion, A Tome of 'Forge and Hammer', Volume I |
+| Drow Soldier | 37,808 to 56,399 | 1,090 | 1,460 | 2 | Light Blue Potion, Dark Blue Potion, A Tome of 'Forge and Hammer', Volume I |
 | Jibbering Slime | 55,269 | 93 | 93 | 1 |  |
 | Two-Headed Troll | 49,649 to 51,487 | 0 | 0 | 2 | Dirty Leather Armor, Heavy Club |
-| Ghost of a Titan | 49,525 to 50,569 | 0 | 0 | 1 | coins (440), coins (198) |
-| Small Red Dragon | 48,663 | 0 | 0 | 0 | Red Dragon Tooth |
+| Small Red Dragon | 48,364 to 48,663 | 0 | 0 | 0 | Red Dragon Tooth |
 | Drow Temple Priestess | 46,410 to 48,482 | 485 | 885 | 2 | A ridged, black, adamantium Staff |
-| Shook Shirek | 42,281 to 43,121 | 0 | 0 | 1 | Demon Sword (enchanted), Demon Armor |
+| Shook Shirek | 42,281 to 43,570 | 0 | 0 | 2 | Demon Sword (enchanted), Demon Armor |
 | Drow Teacher | 32,173 to 41,574 | 308 | 936 | 1 | a flimsy light blue scroll |
-| Strong Drow Warrior | 22,164 to 39,392 | 318 | 664 | 1 | Adamant Platemail, Adamant Dagger |
+| Strong Drow Warrior | 22,164 to 39,392 | 363 | 1,452 | 1 | Adamant Platemail, Adamant Dagger |
 | Sneaky Thief | 38,164 | 0 | 0 | 0 | Poisoned Dagger, spider sword, Black Leather Armor |
 | The Drow Bartender | 37,501 | 0 | 0 | 2 |  |
-| High Priestess Guardian | 33,505 to 34,630 | 0 | 0 | 1 |  |
-| Drow Cleric | 31,464 to 32,385 | 392 | 784 | 0 | Staff of Curing (charges remaining: 6), Light Blue Potion |
-| Demon Guard | 32,316 to 32,369 | 0 | 0 | 0 | Demon Armor, Demon Sword (enchanted) |
+| High Priestess Guardian | 33,471 to 34,630 | 0 | 0 | 1 |  |
+| Drow Cleric | 31,464 to 32,385 | 0 | 0 | 1 | Staff of Curing (charges remaining: 6), Light Blue Potion |
+| Demon Guard | 32,316 to 32,369 | 0 | 0 | 1 | Demon Armor, Demon Sword (enchanted) |
 | Umber Hulk | 26,240 to 30,325 | 0 | 0 | 2 | Umber Hulk Eye |
 | Drow Temple Guard | 27,105 to 29,798 | 0 | 0 | 2 | A ridged, black, adamantium Staff |
-| Brave Elven Warrior | 23,713 to 27,235 | 261 | 837 | 1 | Magical Bastard Sword (enchanted) |
-| Whip Snake | 25,097 to 25,657 | 0 | 0 | 1 | Bone Whip |
-| Drow High Priestess | 20,126 to 22,948 | 0 | 0 | 0 | potion of extra healing, Ornate Robe, Sturdy 8-bladed Staff |
+| Brave Elven Warrior | 22,873 to 27,563 | 696 | 699 | 2 | Magical Bastard Sword (enchanted), Ring of Peace |
+| Whip Snake | 25,097 to 25,828 | 0 | 0 | 1 | Bone Whip |
+| Drow High Priestess | 20,126 to 22,948 | 0 | 0 | 1 | potion of extra healing, Ornate Robe, Sturdy 8-bladed Staff |
 | Small White Dragon | 19,251 to 19,576 | 0 | 0 | 0 | White Dragon Tooth |
 | Small Black Dragon | 19,106 to 19,427 | 0 | 0 | 0 | Black Dragon Tooth |
 | Small Blue Dragon | 18,998 to 19,370 | 0 | 0 | 0 | Blue Dragon Tooth |
 | Flailing Beast | 15,360 to 17,586 | 0 | 0 | 1 |  |
 | Hell Hound | 15,141 to 17,059 | 0 | 0 | 1 |  |
 | Wyvern | 16,545 | 0 | 0 | 0 |  |
-| Large Beholder | 14,445 to 14,792 | 870 | 931 | 0 | Beholder Eye Stalk |
+| Large Beholder | 14,445 to 14,792 | 1,038 | 1,038 | 0 | Beholder Eye Stalk |
 | Elite Drow warrior | 8,296 to 11,524 | 322 | 1,058 | 0 | Long Sword |
-| Drow warrior | 2,856 to 6,026 | 77 | 163 | 0 | Long Sword |
+| Drow warrior | 2,856 to 6,026 | 128 | 128 | 0 | Long Sword |
 | Altar Guard | 4,362 to 5,080 | 75 | 270 | 0 |  |
 | Drider Guard | 1,491 to 1,573 | 60 | 105 | 0 | Long Sword |
 | Young Drow | 385 to 785 | 146 | 1,141 | 0 | a flimsy light blue scroll |

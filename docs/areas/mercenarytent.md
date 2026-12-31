@@ -3,17 +3,17 @@
 **Science**, mob class 2k to 3k
 
 - **Creator:** Mithrandir
+- **Align:** Evil - 1 (huge mercenary soldier)
+- **Rewards:** No drops seen in 2 counted kills
 - **Rooms:** 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 4n, d, 18n, 12w, enter
 - **Getting back:** leave, 12e, 18s, u, 4s, d, out
-- **Note:** One mercenary guards the tent. The papers on the table (read papers) are the Alien Termination Plan B. The binoculars cannot be taken.
-- **Rewards:** No drops seen in 2 counted kills
-- **Mobs:** A Huge Mercenary Soldier
-- **Bots:** mercenarytent
-- **Align:** Evil - 1 (huge mercenary soldier)
-- **More:** Mini area in the Rocky Mountains of the West, with a story tie to the alien ship.
 - **Bot mobs:** A Huge Mercenary Soldier
+- **Bots:** `mercenarytent`
+- **Note:** One mercenary guards the tent. The papers on the table (read papers) are the Alien Termination Plan B. The binoculars cannot be taken.
+- **More:** Mini area in the Rocky Mountains of the West, with a story tie to the alien ship.
+- **Mobs:** A Huge Mercenary Soldier
 
 [All areas](../areas.md)
 

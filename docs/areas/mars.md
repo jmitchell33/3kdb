@@ -5,7 +5,7 @@
 - **Creator:** Nanook
 - **Align:** Good - 10 (agitated looking colonist, awed tourist, bubbly hotel clerk, burly looking colonist, cytel miner, old man minding his store, ...) Evil - 4 (dr. gnolwrite, the cytel bioengineer, smiling customs agent, steroid pumped goon, tired looking man) Neutral - 13 (alluring dark haired woman, burly barkeep, cytel minebot, cytel mining guard, drunkard, lorna greever, owner of purgatory, ...)
 - **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #82 The Project Quest - #1 Marbles
+- **Rewards:** Quest - #90 The Project Quest - #1 Marbles
 - **Rooms:** 189
 - **Getting there:** enter, u, 4n, d, n, 11w, n, nw
 - **Getting back:** se, s, 11e, s, u, 4s, d, out. Directions to area using the shuttle: From Science: enter, 2u, board shuttle ...wait exit, w, 3nw, n, board shuttle ...wait exit. Return to Science: board shuttle ...wait exit, s, 3se, e, board shuttle ...wait exit, 2d, out
@@ -24,30 +24,30 @@ One bot round gave 10,885 coins (with 7/7 fleecing) and 44 items.
 |---|---|---|---|---|---|
 | Dr. Gnolwrite, the Cytel bioengineer | 54,610 | 0 | 0 | 1 | a white lab coat |
 | Nathan Hines | 38,980 to 41,189 | 0 | 0 | 1 | A plasma pistol |
-| Lorna Greever, owner of Purgatory | 37,063 | 1,418 | 1,418 | 1 |  |
-| A burly barkeep | 28,864 to 34,623 | 0 | 0 | 1 |  |
+| Lorna Greever, owner of Purgatory | 30,239 to 37,063 | 1,418 | 1,418 | 1 |  |
+| A burly barkeep | 28,864 to 36,741 | 0 | 0 | 1 |  |
 | A Cytel MineBot | 24,709 to 32,421 | 0 | 0 | 1 |  |
 | A steroid pumped goon | 17,851 to 31,955 | 0 | 0 | 1 |  |
 | A cytel mining guard | 24,080 to 31,505 | 0 | 0 | 2 | A Cytel security bodysuit, A plasma pistol |
-| A tired looking man | 26,620 to 28,484 | 520 | 542 | 2 | An id card |
+| A tired looking man | 23,501 to 28,484 | 520 | 542 | 2 | An id card |
 | A martian dust storm | 8,559 to 25,078 | 0 | 0 | 1 |  |
 | A space marine | 19,351 to 24,745 | 0 | 0 | 1 | A suit of body armour, A pair of combat boots, A plasma rifle |
 | An agitated looking colonist | 9,187 to 23,976 | 652 | 744 | 1 | An id card, A dirty jumpsuit |
 | A cytel miner | 15,285 to 22,974 | 0 | 0 | 2 | A dirty jumpsuit |
 | A weary looking colonist | 7,526 to 21,771 | 768 | 1,087 | 1 | An id card, A pair of thick gloves, A pair of heavy boots |
 | A smiling tourist | 14,466 to 21,555 | 673 | 852 | 1 | A camcorder, A passport |
+| A smiling customs agent | 15,448 to 20,073 | 460 | 496 | 1 | A sharp business suit |
 | A wandering shutterbug | 8,701 to 19,078 | 771 | 890 | 1 | A sharp business suit, A camcorder, A passport |
-| A smiling customs agent | 15,448 to 19,032 | 460 | 496 | 0 | A sharp business suit |
-| A burly looking colonist | 11,531 to 17,885 | 709 | 1,099 | 1 | A pair of thick gloves, A pair of heavy boots, An id card |
-| An awed tourist | 14,100 to 16,917 | 898 | 902 | 1 | A camcorder, A passport |
+| A burly looking colonist | 11,531 to 17,885 | 709 | 1,099 | 1 | An id card, A pair of thick gloves, A pair of heavy boots |
+| An awed tourist | 9,820 to 16,917 | 898 | 902 | 1 | A camcorder, A passport |
 | An old man minding his store | 16,908 | ? | ? | 1 |  |
-| A drunkard | 3,026 to 14,326 | 0 | 0 | 0 |  |
-| A thunderball junkie | 8,399 to 14,079 | 0 | 0 | 0 |  |
-| An alluring dark haired woman | 11,705 | 907 | 907 | 0 |  |
-| A scantily clad woman | 11,329 | 1,000 | 1,000 | 1 |  |
+| An alluring dark haired woman | 11,705 to 16,625 | 907 | 907 | 1 |  |
+| A well built man | 10,915 to 14,833 | 818 | 818 | 0 |  |
+| A thunderball junkie | 8,399 to 14,456 | 0 | 0 | 0 |  |
+| A drunkard | 2,844 to 14,326 | 0 | 0 | 0 |  |
+| Teresa | 9,663 to 13,933 | 648 | 648 | 0 |  |
+| A scantily clad woman | 9,760 to 11,329 | 1,000 | 1,000 | 1 |  |
 | A bubbly hotel clerk | 9,484 to 11,090 | 0 | 0 | 0 |  |
-| A well built man | 10,915 | 818 | 818 | 0 |  |
-| Teresa | 9,663 | 648 | 648 | 0 |  |
 
 ## Mob info
 

@@ -4,16 +4,16 @@
 
 - **Creator:** Assassin
 - **Align:** Evil - 1 (lizard man (mutated))
+- **Rewards:** Items - H&K USP9 Handgun (Lizard Man), 9mm Hollow Point Clip (Lizard Man)
+- **Rooms:** 8
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, u, 3e, d, e, path, 9n, 5e, se
 - **Getting back:** nw, 5w, 9s, path, w, u, 3w, d, out
-- **Secret room:** pull cross at the altar, then enter gap.
-- **Rewards:** Items - H&K USP9 Handgun (Lizard Man), 9mm Hollow Point Clip (Lizard Man)
-- **Rooms:** 8
-- **Note:** The mutated lizard men push you back until they are dead
-- **Bot mobs:** Lizard Man (mutated)
+- **Bot mobs:** Lizard Man
 - **Bots:** `mortimer`
+- **Note:** The mutated lizard men push you back until they are dead
 - **More:** Abandoned Gothic church on the Desolate Plains. Find the hidden way to Mortimer, why he hides, and his parcel.
+- **Secret room:** pull cross at the altar, then enter gap.
 
 [All areas](../areas.md)
 

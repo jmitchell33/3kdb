@@ -3,7 +3,7 @@
 
 #NOP -- SECTIONZ WHITE CAPSULE;
 #action {a bright white capsule: Ok.} {
-    #if {!$idle_flag} {
+    #if {!$idle_flag && "$toggles[capsules_white]" != "0"} {
         keep white capsule;
         #if {"$toggles[area_ptells]" != "0"} {
             ptell found white capsule!;
@@ -11,7 +11,7 @@
     };
 } {2};
 #action {a dimly glowing white capsule: Ok.} {
-    #if {!$idle_flag} {
+    #if {!$idle_flag && "$toggles[capsules_white]" != "0"} {
         keep white capsule;
         #if {"$toggles[area_ptells]" != "0"} {
             ptell found white capsule!;
@@ -19,12 +19,29 @@
     };
 } {2};
 #action {white capsule: Taken.} {
-    #if {!$idle_flag} {
+    #if {!$idle_flag && "$toggles[capsules_white]" != "0"} {
         keep white capsule;
         #if {"$toggles[area_ptells]" != "0"} {
             ptell found white capsule!;
         };
     };
+} {2};
+
+#NOP -- .sz_white_hold: with toggle capsules_white on, each kill in Section Z is checked for a white capsule before the corpse is used up.;
+#NOP -- The actions above keep it. The answer when there is none is hidden.;
+#alias {.sz_white_hold} {
+    #if {"$toggles[capsules_white]" == "0"} {
+        #return;
+    };
+    #var szWhiteArea {};
+    #map get roomarea szWhiteArea;
+    #if {"$szWhiteArea" != "Section Z"} {
+        #return;
+    };
+    get white capsule from corpse;
+};
+#action {^There is no white capsule in the corpse.$} {
+    #line gag;
 } {2};
 
 #NOP -- SECTIONZ CAPSULE EATING FOR TIMED LIMITED MSKILL/REGEN/STAT BOOSTS;
@@ -170,13 +187,13 @@
     #var srv_found 0;
     #var srv_n 0;
     #map get roomvnum srv_v;
-    #if {"@bot_room_key{@bot_vnum_name{$srv_v}}" == "$srv_key"} {
+    #if {"@bot_room_key{@bot_vnum_name{$srv_v}}" === "$srv_key"} {
         #var srv_found $srv_v;
         #var srv_n 1;
     } {
         #NOP -- every room in this vnum block is in Section Z, whatever area the map has on it;
         #loop $szin[first] $szin[last] srv_i {
-            #if {"@bot_room_key{@bot_vnum_name{$srv_i}}" == "$srv_key"} {
+            #if {"@bot_room_key{@bot_vnum_name{$srv_i}}" === "$srv_key"} {
                 #var srv_found $srv_i;
                 #math srv_n {$srv_n + 1};
             };
@@ -255,7 +272,12 @@
     };
     #else {
         #var szin[state] to_title;
-        #map run {$szin[title]};
+        #NOP -- Rides and step walks on the way work too, so it goes there like go sz does.;
+        #if {@swalk_go_needed{$szin[title]}} {
+            .swalk_back $szin[title];
+        } {
+            .map_run $szin[title];
+        };
     };
     #delay {szin} {.szin_tick} {0.5};
 };
@@ -271,6 +293,10 @@
         #return;
     };
     #math szin[ticks] {$szin[ticks] + 1};
+    #NOP -- A ride or a step walk on the way to the title screen can take minutes, so that time does not count.;
+    #if {"$szin[state]" == "to_title" && @trip_busy{}} {
+        #var szin[ticks] 0;
+    };
     #switch {"$szin[state]"} {
         #case {"pause"} {
             #NOP -- pause game doesn't work in a fight, it is sent again every 2 seconds until the arcade shows;
@@ -597,7 +623,7 @@
 
 #NOP -- SECTION Z BOT FINISH;
 #NOP -- .sz_finish is the last step of the sectionz, sectionz-fast, sectionz-20 and sectionz-40 paths, run once;
-#NOP -- Brain in Section 59 is dead. It picks up and keeps the barrier shield Brain drops (toggle sz_shield, on;
+#NOP -- Brain in Section 59 is dead. It picks up and keeps the barrier shield Brain drops (toggle bop_gear, on;
 #NOP -- by default, it binds on pickup). With toggle sz_dev off it pauses the game out to the arcade and the bot;
 #NOP -- finishes there, so you aren't left in the game. With it on;
 #NOP -- (the default) it pauses the bot and goes down to the Developer. He talks, the door opens (say hostage,;
@@ -612,7 +638,7 @@
     #if {"$bot[active]" != "1"} {
         #return;
     };
-    #if {"$toggles[sz_shield]" != "0"} {
+    #if {"$toggles[bop_gear]" != "0"} {
         get barrier shield;
         keep barrier shield;
     };

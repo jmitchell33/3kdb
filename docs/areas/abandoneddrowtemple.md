@@ -3,7 +3,7 @@
 **Fantasy**, mob class  to 
 
 - **Creator:** Peeron
-- **Rewards:** Quest - #1 Marbles
+- **Rewards:** Quest - #1 Marbles (Spirit)
 - **Rooms:** 2
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 11e, 9s, 2w, s, 3d, 3n, ne, 3e, 4s, search, s. HM Directions: portal eforest, e, 8s, 1w, 6s, 2w, s, 3d, 3n, ne, 3e, 4s, search, s

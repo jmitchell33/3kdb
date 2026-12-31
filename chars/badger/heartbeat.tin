@@ -889,6 +889,8 @@
 #var bbox[calm] 0;
 #var bbox[noted] {};
 #var bbox[noted_morgue] 0;
+#var bbox[noted_xp] {};
+#var bbox[xp] 0;
 #NOP -- the mage_box speedrun room (common/map/speedruns.tin);
 #var bbox[room] 53386;
 #NOP -- heartbeats (2 seconds each) to wait for the walk back before giving up;
@@ -896,6 +898,10 @@
 #NOP -- most get all and put all in box passes, and most loads out of the bags;
 #var bbox[max_passes] 100;
 #var bbox[max_loads] 100;
+#NOP -- refilled is 1 when loot went back into the pocket or a bag at the box, redo counts the extra rounds for it.;
+#NOP -- The You put action in gypsyid.tin sets refilled.;
+#var bbox[refilled] 0;
+#var bbox[redo] 0;
 #NOP -- the trip running: box for the mage box, bank for a banknow trip (aliases.tin);
 #var bbox[kind] box;
 #NOP -- A bank trip deposits everything above keep (100 more stays for the deposit fee), or withdraws up to keep;
@@ -946,6 +952,8 @@
 #NOP -- stop the trip. A bot trip leaves the bot paused where you are;
 #alias {.bbox_abort}
 {
+    #undelay {bbox_redo};
+    #var bbox[redo] 0;
     #var bbox[state] idle;
     #NOP -- On a ride the rest of the walk is dropped too, so you stay where it lands;
     #if {&{ride} && "$ride[state]" == "wait"}
@@ -1006,11 +1014,9 @@
     {
         #return 1;
     };
-    #path destroy;
-    #line quiet {#map find {%1}};
-    #path get length bbox_path_len;
-    #path destroy;
-    #if {$bbox_path_len > 0}
+    #NOP -- .map_path_len (modules/map/maphelper.tin) also finds a way across the map_pass_avoid rooms.;
+    .map_path_len {%1};
+    #if {$map_path_len > 0}
     {
         #return 1;
     };
@@ -1030,6 +1036,11 @@
     #elseif {"$gid[state]" != "idle"}
     {
         #var bbox[hold] {gypsyid is running};
+    };
+    #NOP -- A trip of the shared kind is on, like dcoffin (common/trip.tin);
+    #elseif {"$trip[state]" != "idle"}
+    {
+        #var bbox[hold] {on a trip to $trip[words]};
     };
     #NOP -- A trip that found no map path out of this area (an island reached by boat) waits until the bot leaves it;
     #elseif {"$bbox[nopath_area]" != "" && "@bbox_area{}" == "$bbox[nopath_area]"}
@@ -1157,12 +1168,27 @@
     .bbox_tick;
 };
 
-#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the Serinth ones, every Zodiac bot;
+#NOP -- @bbox_no_donate{}: 1 while a bot runs that never donates or sells its loot (badger_nodonate_bots and badger_nodonate_areas, config.tin).;
+#NOP -- No trip to the mage box, the shops or the morgue starts from them, whatever btoggle says.;
+#function {bbox_no_donate}
+{
+    #var result 0;
+    #regex {$bot[alias]} {^{$badger_nodonate_bots}$}
+    {
+        #var result 1;
+    };
+    #regex {$badger_epw[area]} {^{$badger_nodonate_areas}$}
+    {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the badger_nodonate_bots, the Serinth ones, every Zodiac bot;
 #NOP -- and every D.C. Megatech bot, 1.0 and 2.0. The walk back up its elevators takes over ten minutes;
 #function {bbox_no_morgue}
 {
     #var result @bbox_serinth_bot{};
-    #regex {$bot[alias]} {^{czodiacs|dcmegatech}}
+    #regex {$bot[alias]} {^{czodiacs|zodiacs|dcmegatech}}
     {
         #var result 1;
     };
@@ -1230,6 +1256,11 @@
 #NOP -- Without one it walks there, does it and stays;
 #alias {.bbox_now}
 {
+    #NOP -- A walk that something blocked leaves the trip on to_box, so asking again starts it over;
+    #if {"$bbox[state]" == "to_box" && "$incombat" != "1" && "$ride[state]" != "wait"}
+    {
+        .bbox_abort {the walk was cut off, starting over};
+    };
     #if {"$bbox[state]" != "idle"}
     {
         .bbox_echo {<faa>a trip is already running ($bbox[state]), magebox-stop stops it.<088>};
@@ -1429,7 +1460,15 @@
     {
         #var gid[state] magebox;
         .bbox_echo {going to the mage box.};
+        #var go_lost 0;
         .gid_go mage_box;
+        #NOP -- go refuses to start when the map is in the wrong room, and then there is no walk to wait for.;
+        #if {"$go_lost" == "1"}
+        {
+            #var go_lost 0;
+            .bbox_abort {the map is not in the room you are in. Type findhere, then magebox again};
+            #return;
+        };
         .gid_walk $bbox[room] .bbox_at_box;
     };
 };
@@ -1585,7 +1624,13 @@
     {
         #var bbox[spill_area] {};
         #map get roomarea bbox[spill_area] $coins_spill_room;
-        #if {"$bbox[spill_area]" != "Chaotic Sewers"}
+        #NOP -- A room that is no longer on the map gives 0 or nothing here, there is no way back to it;
+        #if {"$bbox[spill_area]" == "{|0}"}
+        {
+            #var coins_spilled 0;
+            .bbox_echo {<faa>coins spilled in room $coins_spill_room, which is not on the map any more. They were left there.<088>};
+        };
+        #elseif {"$bbox[spill_area]" != "Chaotic Sewers"}
         {
             .bbox_echo {going to room $coins_spill_room for the coins that spilled there.};
             #var bbox[state] to_box;
@@ -1669,7 +1714,9 @@
         #return;
     };
     #var bbox[state] box;
+    #var bbox[refilled] 0;
     #var bbox[passes] 0;
+    #var bbox[single] 0;
     #var bbox[left] -1;
     #var bbox[stuck] 0;
     keep all worn;
@@ -1775,7 +1822,32 @@
     .gid_sync .bbox_check;
 };
 
-#NOP -- Count what is still on the floor, leaving out the box itself. Nothing left means done. Two passes in;
+#NOP -- .bbox_single: gets each thing on the floor and puts it in the box before the next one, for when you carry too much for get all.;
+#alias {.bbox_single}
+{
+    #var bbox[single] $bbox[now];
+    #math bbox[passes] {$bbox[passes] + 1};
+    .bbox_echo {too heavy to pick up all at once, putting $bbox[now] things in the box one by one.};
+    #foreach {$room[items][%*]} {bbox_item}
+    {
+        #var bbox_n 1;
+        #regex {$bbox_item} {7B{[0-9]+}} {#var bbox_n &1};
+        #NOP -- The plain name, with no marker in front, stack number, brackets, dot or article.;
+        #var bbox_name {};
+        #regex {$bbox_item} {{^(?:-i-)?(?:An? |The )?([A-Za-z' -]+?) *(?:[.(\x7B].*)?$}} {#var bbox_name {&2}};
+        #if {"$bbox_name" != "" && "$bbox_name" != "mages box" && "$bbox_name" != "Luminous Globe"}
+        {
+            #loop 1 $bbox_n bbox_i
+            {
+                #send {get $bbox_name};
+                #send {put $bbox_name in mages box};
+            };
+        };
+    };
+    .gid_sync .bbox_check;
+};
+
+#NOP -- Count what is still on the floor, leaving out the box itself and the globe of light that follows you. Nothing left means done. Two passes in;
 #NOP -- a row that leave as much as before means it won't go (too heavy to carry, or the box won't take it);
 #alias {.bbox_check}
 {
@@ -1788,7 +1860,7 @@
     #foreach {$room[items][%*]} {bbox_item}
     {
         #var bbox[fixed] 0;
-        #regex {$bbox_item} {The mages box} {#var bbox[fixed] 1};
+        #regex {$bbox_item} {{The mages box|Luminous Globe}} {#var bbox[fixed] 1};
         #if {!$bbox[fixed]}
         {
             #NOP -- a stack ({12}) counts as all of it, so taking part of one still counts as progress;
@@ -1802,8 +1874,14 @@
         .bbox_tidy {};
         #return;
     };
-    #NOP -- The first get picked up nothing at all since everything was too heavy, so more tries are no use.;
+    #NOP -- The get picked up nothing at all since it was too heavy. One thing at a time can still go, see .bbox_single.;
     #if {$bbox[passes] == 1 && $bid[full] && $bid[got] == 0}
+    {
+        .bbox_single;
+        #return;
+    };
+    #NOP -- One at a time moved nothing either, so more tries are no use.;
+    #if {$bbox[passes] == 2 && $bbox[single] > 0 && $bbox[now] >= $bbox[single]}
     {
         .bbox_abort {you carry too much to pick anything up, $bbox[now] things are still on the floor here};
         #return;
@@ -1831,6 +1909,20 @@
 #NOP -- ident.tin), but never what you carried when you got here (bbox_own). %1 is a warning to show, if any;
 #alias {.bbox_tidy}
 {
+    #NOP -- A mob that followed you here gets looted when it dies, and that puts the whole pile back in the pocket.;
+    #NOP -- So the box starts over once the fight is done. Nothing is disposed of before that, it could be loot.;
+    #if {"$incombat" == "1"}
+    {
+        #delay {bbox_redo} {#if {"$bbox[state]" == "box"} {.bbox_tidy {%1}}} {3};
+        #return;
+    };
+    #if {$bbox[refilled] && $bbox[redo] < 3}
+    {
+        #math bbox[redo] {$bbox[redo] + 1};
+        .bbox_echo {loot went back into your bags during a fight here, emptying them again.};
+        .bbox_at_box;
+        #return;
+    };
     #var bbox[msg] {%1};
     #var bid_own {$bbox_own};
     .bid_trash {.bbox_tidied};
@@ -1856,6 +1948,7 @@
     {
         #return;
     };
+    .ix_trip_clear;
     #var gid[state] idle;
     #var gid[bags_full] 0;
     #var bagsFull 0;
@@ -1891,8 +1984,11 @@
 };
 
 #NOP -- Bags are empty now. %1 is a warning to show, if any. A bot trip goes back, magebox stays here;
+#NOP -- Either way it looks at the room last, so you can see for yourself that the floor is clear;
 #alias {.bbox_done}
 {
+    .ix_trip_clear;
+    #var bbox[redo] 0;
     #var gid[state] idle;
     #var gid[bags_full] 0;
     #if {"%1" != ""}
@@ -1903,11 +1999,21 @@
     {
         #var bbox[state] idle;
         #var bbox[manual] 0;
-        .bbox_echo {done, bags donated.};
+        .bbox_echo {done, bags donated. This is the room now:};
+        #send {look};
         #return;
     };
-    .bbox_echo {bags donated, going back.};
-    .bbox_go_back;
+    .bbox_echo {bags donated. This is the room now, then going back:};
+    #send {look};
+    #NOP -- The look gets a moment to arrive, so its room line isn't taken for a step of the walk back.;
+    #NOP -- The trip has its own state meanwhile. Left at box, .bbox_tick would take the wait for a game that went silent.;
+    #var bbox[state] leaving;
+    #delay {bbox_leave} {
+        #if {"$bbox[state]" == "leaving"}
+        {
+            .bbox_go_back;
+        };
+    } {2};
 };
 
 #NOP -- Head back to the room where the bot paused. The Chaos Sewers can't be walked into, so that goes in;
@@ -2018,20 +2124,37 @@
         };
         #NOP -- coins spilled on the floor (you can't carry more): the bank first, even with the bank trip off,;
         #NOP -- but not in party mode, where you stay with the party. The coins are picked up on the way back;
-        #if {"$coins_spilled" == "1" && "$party_shelter_mode" != "1"}
+        #NOP -- With keep or less on you the coins are not the weight, the loot is. Another bank trip would change nothing,;
+        #NOP -- so the bags go to the mage box, and the coins are picked up on the way back.;
+        #var bbox[xp] @bbox_no_donate{};
+        #if {"$coins_spilled" == "1" && "$party_shelter_mode" != "1" && "$my[score][coins]" != "" && $my[score][coins] <= $bbank[keep]}
+        {
+            #if {$bbox[on] && !$bbox[xp]}
+            {
+                #var bbox[want] box;
+                #var bbox[want_why] {coins spilled on the floor, the loot is too heavy};
+                #var bbox[want_where] {the mage box};
+            };
+            #else
+            {
+                #var coins_spilled 0;
+                .bbox_echo {<faa>coins spilled in room $coins_spill_room and were left there, the loot you carry is too heavy.<088>};
+            };
+        };
+        #elseif {"$coins_spilled" == "1" && "$party_shelter_mode" != "1"}
         {
             #var bbox[want] bank;
             #var bbox[want_why] {coins spilled on the floor, you can't carry more};
             #var bbox[want_where] {the bank};
         };
-        #elseif {"$bshop_on" == "1" && "$gid[bags_full]" == "1"}
+        #elseif {!$bbox[xp] && "$bshop_on" == "1" && "$gid[bags_full]" == "1"}
         {
             #NOP -- ashopon: full bags are sold at the shops instead (ident sell in ident.tin);
             #var bbox[want] shop;
             #var bbox[want_why] {bags are full};
             #var bbox[want_where] {the shops};
         };
-        #elseif {$bbox[on] && "$gid[bags_full]" == "1"}
+        #elseif {!$bbox[xp] && $bbox[on] && "$gid[bags_full]" == "1"}
         {
             #var bbox[want] box;
             #var bbox[want_why] {bags are full};
@@ -2056,7 +2179,7 @@
             #var bbox[want_why] {$mshop[why]};
             #var bbox[want_where] {the mage shop};
         };
-        #elseif {"$bmorgue_on" == "1" && !@bbox_no_morgue{}}
+        #elseif {!$bbox[xp] && "$bmorgue_on" == "1" && !@bbox_no_morgue{}}
         {
             .bmorg_full;
             #NOP -- not while the wait after a busy morgue floor is on (morgue.tin);
@@ -2067,10 +2190,33 @@
                 #var bbox[want_where] {the morgue};
             };
         };
+        #NOP -- Said once for each of these bots, so full bags are no riddle. The next bot that donates takes them.;
+        #if {$bbox[xp] && "$gid[bags_full]" == "1" && "$bbox[noted_xp]" != "$bot[alias]"}
+        {
+            #var bbox[noted_xp] {$bot[alias]};
+            .bbox_echo {bags are full, but nothing is donated or sold during the $bot[alias] bot.};
+        };
+        #if {!$bbox[xp]}
+        {
+            #var bbox[noted_xp] {};
+        };
         #if {"$bbox[want]" == ""}
         {
             #return;
         };
+        #NOP -- Never a trip out of Tao Te Cheng, whatever is switched on. The book starts over at Book 1 once you leave it;
+        #if {"$bot[alias]" == "tao"}
+        {
+            #if {"$bbox[noted_tao]" != "$bbox[want]"}
+            {
+                #var bbox[noted_tao] {$bbox[want]};
+                #var bbox[kind] $bbox[want];
+                .bbox_echo {$bbox[want_why], but leaving the book starts it over at Book 1, so no trip while this bot runs.};
+                #var bbox[kind] box;
+            };
+            #return;
+        };
+        #var bbox[noted_tao] {};
         #NOP -- No trip starts in the rooms that end the zodiac bots: Aeonos 53914, Zephyrak 54566 and the lost souls behind them, 53915 and 54571;
         #NOP -- The bot finishes there, and the next bot or a trip you start yourself takes care of it;
         #map get roomvnum bbox[vnum];
@@ -2106,7 +2252,7 @@
                 };
                 #var bbox[kind] box;
             };
-            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1" && !@bbox_no_morgue{}}
+            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1" && !$bbox[xp] && !@bbox_no_morgue{}}
             {
                 .bmorg_full;
                 #if {$bmorg[full] && @bmorg_ready{}}
@@ -2280,6 +2426,11 @@
             #else
             {
                 #math bbox[timer] {$bbox[timer] + 1};
+                #NOP -- A ride, a step walk or a fight on the way can take minutes, so that time does not count.;
+                #if {@trip_busy{} || "$incombat" == "1"}
+                {
+                    #var bbox[timer] 0;
+                };
                 #if {$bbox[timer] > $bbox[timeout]}
                 {
                     .bbox_abort {never reached the Section Z title screen};
@@ -2325,7 +2476,7 @@
                 #var go_back $bbox[back];
                 go_back;
             };
-            #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""}
+            #elseif {@trip_busy{} || "$incombat" == "1"}
             {
                 #var bbox[timer] 0;
             };
@@ -2351,7 +2502,7 @@
             {
                 .bbox_back_done;
             };
-            #elseif {"$swalk[state]" != "idle" || "$ride[state]" != ""}
+            #elseif {@trip_busy{} || "$incombat" == "1"}
             {
                 #NOP -- still stepping, fighting a blocker on the way (common/areas/stepwalk.tin) or on a ride;
                 #var bbox[timer] 0;
@@ -2362,6 +2513,22 @@
                 #if {$bbox[timer] > $bbox[timeout]}
                 {
                     .bbox_abort {never got back to room $bbox[back]};
+                    #return;
+                };
+                #NOP -- Standing still with nothing moving you, so something blocked the walk. It starts again from here, twice at most.;
+                #if {$bbox[timer] % 15 == 0}
+                {
+                    #if {!@trip_map_ok{}}
+                    {
+                        .bbox_echo {the walk back went wrong, looking for the room with findhere.};
+                        findhere;
+                    };
+                    #elseif {"$bbox[vnum]" != "$bbox[back]"}
+                    {
+                        .bbox_echo {the walk back stopped on the way, starting it again from here.};
+                        #var go_back $bbox[back];
+                        go_back;
+                    };
                 };
             };
         };
@@ -2557,11 +2724,14 @@
     };
 };
 
-#NOP -- The polymorph strategy is on only while the Lucanus, Serinth 2.0, Zodiac, Section Z or Aegis bots run.;
+#NOP -- The polymorph strategy is on only while the Lucanus, Serinth 2.0, Zodiac, Section Z, Aegis, Tao Te Cheng or Queen of Hearts' Garden 2.0 bots run.;
 #NOP -- It is turned off again afterwards only when this turned it on, so turning it on by hand is left alone.;
 #alias {.bpmo_strategy_check} {
-    #list strategyActive indexate name;
-    #list {strategyActive} {find} {polymorph} {bpmo_i};
+    #var bpmo_i 0;
+    #if {&strategyActive[] > 0} {
+        #list strategyActive indexate name;
+        #list {strategyActive} {find} {polymorph} {bpmo_i};
+    };
     #var bpmo_want 0;
     #if {@bbox_big_serinth{}} {
         #var bpmo_want 1;
@@ -2574,6 +2744,11 @@
         };
         #NOP -- Every Section Z bot (sectionz, -fast, -20, -40, -arcade) and every Aegis bot (aegis, -14, -all and the rest);
         #regex {$bot[alias]} {^{sectionz|aegis}} {#var bpmo_want 1};
+        #NOP -- Tao Te Cheng: the further into the book, the more guardians in a room;
+        #NOP -- The hearts of the 2.0 garden wander, so several can be in one room;
+        #regex {$bot[alias]} {^{tao|queenofheartsgarden20}$} {
+            #var bpmo_want 1;
+        };
     };
     #if {$bpmo_want} {
         #if {!$bpmo_i} {
@@ -2598,6 +2773,7 @@
         _party_shelter_tick;
         _mfocus_tick;
         _golem_tank_tick;
+        .srooms_tick;
         .bbox_tick;
         .brolm_strategy_check;
         .bpmo_strategy_check;
@@ -2684,7 +2860,7 @@
     {
         #var bot_rest 0;
     };
-};
+} {1};
 
 
 #class {player_heartbeat} {close};

@@ -46,7 +46,7 @@
     #if {"$enemy[target]" != "" && "$pmo[on]" != "1"} {
         #regex {$tmpName} {$enemy[target]} {#var fakeKill 1};
     };
-};
+} {1};
 
 #NOP -- Sometimes the mob name has artifacts from gobj, etc. in it.  Common with necros;
 #alias _cleanMobKilled {
@@ -81,6 +81,8 @@
     #if {&{dmgtracker}} {.dmg_mob_died {$deathReport[mob_killed]}};
     #NOP -- toggle titan_challenge, see common/areas/deep_mountain.tin;
     #if {&{dm_titan_out}} {.dm_titan_died {$deathReport[mob_killed]}};
+    #NOP -- getmarble waiting for a mob to die, see common/quests/marbles.tin;
+    #if {"$gm_died" != ""} {.gm_mob_died {$deathReport[mob_killed]}};
     #var kbIgnore 0;
     #var fakeKill 0;
     _kbCheckIgnore;
@@ -637,6 +639,10 @@
         .lucky_charm_hold;
         #NOP -- Lost Woods: keep the Keeper's crystal before any action bags it (common/areas/lost_woods.tin);
         .lw_crystal_hold;
+        #NOP -- Prismatia's Cavern: keep the dragon skin for Glenwin, while the prismatia bot runs (common/areas/prismatia.tin);
+        .prism_hold;
+        #NOP -- Cybers Insurance: keep the key of the desk drawer, while the cybersinsurance bot runs (common/areas/cybersinsurance.tin);
+        .cyb_key_hold;
         #NOP -- Halo: the halo-belt bot keeps a gun to throw through the window (common/areas/halo.tin);
         .halo_gun_hold;
         #NOP -- Serinth 2.0: get and keep a Lucanus piece before any action bags it (common/areas/lucanus.tin);
@@ -663,12 +669,18 @@
         .gc_hold;
         #NOP -- Jag's Bar: Bullfrog's steel key, for the door of Jag's office, while the jagsbar bot runs (common/areas/jagsbar.tin);
         .jb_hold;
+        #NOP -- Garrison: the lieutenant's emerald key, for the armoury door, while the garrison bot runs (common/areas/garrison.tin);
+        .gar_hold;
+        #NOP -- Teenage Mutant Turtles: the keys of the pipe and the cell, while the ninjaturtles bot runs (common/areas/ninjaturtles.tin);
+        .tmt_hold;
         #NOP -- Tower of Vindaes: the Torture Master's key to the chamber, while the towerofvindaes bot runs (common/areas/towerofvindaes.tin);
         .tv_hold;
         #NOP -- Medlar Castle: a Storm Giant Guard's Guard Key, for the armoury door, while the medlarcastle bot runs (common/areas/medlar.tin);
         .md_hold;
         #NOP -- Satellite Tracking Station: a guard's keycard, for the gate on the way out, while the satellite bot runs (common/areas/satellite.tin);
         .st_hold;
+        #NOP -- Kilton Research: the researcher's Yellow Key Card, for the top floor, while one of the Kilton bots runs (common/areas/kilton.tin);
+        .kr_hold;
         #NOP -- Aurora Missile Base: a guard's Security Card, for the entrance, while the auroramissilebase bot runs (common/areas/aurora.tin);
         .am_hold;
         #NOP -- Gamal Island: Tho-razin's Talisman of the Dragon, for the arch to the dragon, while the gamalisland bot runs (common/areas/gamalisland.tin);
@@ -677,12 +689,22 @@
         .at_hold;
         #NOP -- The Princess Bride: two doors' keys, the chest's key and Vizzini's powder, while the princessbride bot runs (common/areas/princessbride.tin);
         .pb_hold;
+        #NOP -- MK ][ Machine: Khan's Bone Armour, for the Tektite marble, while the mkmachine bot runs (common/areas/mkmachine.tin);
+        .mk_hold;
+        #NOP -- Zith-el: keep the servant's blue key before any action bags it (common/areas/zithel.tin);
+        .zith_hold;
         #NOP -- Angelo: an off-duty guard's pool cue, for the gate of Castle Perplexus, while the angelo bot runs (common/areas/angelo.tin);
         .an_hold;
         #NOP -- Askar's Manor: the Precious Stone off the Death Beast, and Padrin's corpse, while the askarsmanor bot runs (common/areas/askarsmanor.tin);
-        .am_hold;
+        .ask_hold;
+        #NOP -- Ravenloft Castle: the icon, silver chip and hilt of the Ravenloft quest (common/areas/ravenloftcastle.tin).;
+        .rc_hold;
         #NOP -- Alpha Team and Alien Ship 2.0: the Mutant Alien's exo-skeleton, for Amy, while the alphateam2 bot runs (common/areas/alpha_team.tin);
         .alpha_hold;
+        #NOP -- Gear that binds on pickup, in the areas listed in common/areas/bop_gear.tin (toggle bop_gear);
+        .bop_hold;
+        #NOP -- Section Z: a white capsule (toggle capsules_white, common/areas/sectionz.tin);
+        .sz_white_hold;
         #NOP -- Tower of the Moon: each golem's key, for the coffin on the roof, while the towerofthemoon bot runs (common/areas/towerofthemoon.tin);
         .tm_hold;
         #NOP -- Mantle Corps: the gang members' shivs, for the Immunity Bin, while the mantlecorps bot runs (common/areas/mantlecorps.tin);
@@ -697,10 +719,26 @@
         .pm_hold;
         #NOP -- Bandit Hut: the keys to the armory and the quarters, while the bandithut bot runs (common/areas/bandithut.tin);
         .bh_hold;
+        #NOP -- Barney's Studio: the stagehand's backstage pass, while the barney bot runs (common/areas/barneysstudio.tin);
+        .bs_hold;
+        #NOP -- Bennebroek Manor: the housemaid's guest key, while the bennebroek bot runs (common/areas/bennebroekmanor.tin);
+        .bb_hold;
+        #NOP -- Midgard and Valhalla: Oden's huge iron key, while the midgard bot runs (common/areas/midgard.tin);
+        .mg_hold;
+        #NOP -- Browning Estate: the pieces of the picture, while the browning bot runs (common/areas/browningestate.tin);
+        .be_hold;
+        #NOP -- Gug City: the shovel for the graveyard, while the gug bot runs (common/areas/gugcity.tin);
+        .gug_hold;
         #NOP -- Myth Area: the keys to the palace and the throne room, while the mytharea bot runs (common/areas/mytharea.tin);
         .my_hold;
         #NOP -- Hockey Hall of Fame: Lord Stanley's Cup from the copy of Mike Bolt, after dcup (common/areas/hockey.tin);
         .hc_hold;
+        #NOP -- Wayhaven Arena: the small guard's key to the catacombs, while the wayhavenarena bot runs (common/areas/wayhavenarena.tin);
+        .wa_hold;
+        #NOP -- Dr. Seuss' Hunches: the Down Hunch's hat, while the drseusshunches bot runs (common/areas/drseusshunches.tin);
+        .ds_hold;
+        #NOP -- Maze: a kobold's spear for the crack, while the maze bot runs (common/areas/deghnasmaze.tin);
+        .mz_hold;
         #if {&corpseActions[] > 0} {
             #undelay {corpse_trig_delay};
             #var corpseTrigDelayed 0;

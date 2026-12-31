@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3w, 3n
 - **Getting back:** d, cave, 3s, 3e, vortex
-- **Note:** A relatively small area that mudders frequently travel into, simply by accident. You'll encounter one mob in the area, Shindrak the Barbarian. Upon his defeat, you can acquire a helmet, shield, or sword. This area is also an entry point for Otyugh Cave and Linux Fair if you 'squeeze through stalagmites'.
-- **Bot mobs:** Shindrak the Barbarian
+- **Bot mobs:** Shindrak
 - **Bots:** `electriccave`
+- **Note:** A relatively small area that mudders frequently travel into, simply by accident. You'll encounter one mob in the area, Shindrak the Barbarian. Upon his defeat, you can acquire a helmet, shield, or sword. This area is also an entry point for Otyugh Cave and Linux Fair if you 'squeeze through stalagmites'.
 - **More:** Difficulty among Chaos areas: medium. Small cave that leads on to other areas, among them the Linux Fair, one entrance to R'lyeh, and the Otyugh Cave.
 
 [All areas](../areas.md)

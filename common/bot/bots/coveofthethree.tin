@@ -1,0 +1,46 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Cove of the Three};
+#var check_room 0;
+
+#var bot_message_1 '----  COVE OF THE THREE STEPPER  ----';
+#var bot_message_2 '----  ALL TARGETS  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- Starts in the wood outside the cove, one warlock stands in each of its three corners.;
+#NOP -- The last step goes to the middle. The bot waits there for Velica, about two minutes, and hands her the gems (cove_gems in common/areas/misc_common.tin).;
+#NOP -- She gives a lasting stat bonus. Nobody can leave the cove before she has been there.;
+#var {bot[path]} {nw;n;n;n;s;se;e;w;w;w;w;e;e};
+#var bot_finish_on {^Velica intones: You have been granted a gift of the Moon.$};
+#var bot_finish_max 240;
+
+#NOP -- The gems are fragile. Every try to put one in a bag scratches it and the third one breaks it, so the corpse actions stay off in here.;
+#NOP -- Only the gem is taken from each corpse. They come back on as they were when the bot ends.;
+#var cove_ct {$corpsetrigStatus};
+#var corpsetrigStatus 0;
+#alias {.cove_release} {
+    #if {"$cove_ct" == "1"} {
+        #var corpsetrigStatus 1;
+    };
+};
+#var bot_release {.cove_release};
+#action {^%* dealt the killing blow to {Raqna Klaver|Tyra Janera|Brenan Ovranam}.$} {
+    .kb_line {%1};
+    #delay {cove_gem} {get gem from corpse} {0.3};
+} {4};
+
+#NOP -- A ward pushes you back the first time you go in. The second try gets through.;
+#action {^'Turn back now, or face the curse!'$}
+{
+    #delay {cove_ward} {nw} {1};
+} {2};
+
+#list botmobs clear;
+#list botmobs add {{{long} {Raqna Klaver, Warlock of the Demoniac Triad} {target} {raqna}}};
+#list botmobs add {{{long} {Tyra Janera, Warlock of the Demoniac Triad} {target} {tyra}}};
+#list botmobs add {{{long} {Brenan Ovranam, Warlock of the Demoniac Triad} {target} {brenan}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

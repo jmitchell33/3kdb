@@ -9,9 +9,9 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 4e, ne, 3e, climb left tree
 - **Getting back:** portal, 3w, sw, 4w, enter, 15w, portal
-- **Note:** The left tree leads here, the right tree to Portal of Life v3.0
-- **Bot mobs:** Wild Stag, Faerie Lizard, Baby Dragon, Rabid Wolf, Ragged Peasant, Sylvan Elf, Wyvern, Shadow Guard, Black Patrol Leader, Black Patrol Captain, Black Patrol Guard, Queen's Elite Guardswoman
+- **Bot mobs:** Wild Stag, Faerie Lizard, Baby Dragon, Rabid Wolf, Ragged Peasant, Sylvan Elf, Wyvern, Courier, Shadow Guard, Black Patrol Leader, Black Patrol Captain, Black Patrol Guard, Queen's Elite Guardswoman
 - **Bots:** `pol2`, `pol2-easy`
+- **Note:** The left tree leads here, the right tree to Portal of Life v3.0
 - **More:** Portal of Life 2.0: Harder version of Portal of Life.
 
 [All areas](../areas.md)

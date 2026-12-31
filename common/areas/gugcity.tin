@@ -1,0 +1,74 @@
+#class {gugcity} {kill};
+#class {gugcity} {open};
+
+#NOP -- Gug City (Chaos): the way in is dug in the graveyard of Darkmoore with the shovel of the graveyard caretaker.;
+
+#var gc_kept 0;
+#var gc_walk {};
+
+#NOP -- Corpse step (common/corpsetrig.tin): keep the caretaker's shovel before any corpse action bags it, only while the gug bot runs.;
+#alias {.gug_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "gug"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" == "%*aretaker%*"} {
+        #var gc_kept 1;
+        #send {get shovel from corpse};
+        #send {keep shovel};
+    };
+};
+
+#NOP -- .gc_dig: digs until the ground gives way, for the gug_dig rides (common/map/rides.tin).;
+#NOP -- A dig can turn up a vampire instead, so it waits for the fight to end and digs again.;
+#NOP -- Each spot can only be dug a few times. After that it walks on to the next one, once around the graveyard.;
+#alias {.gc_dig} {
+    #list gc_walk create {n;e;s;s;w;w;n;n};
+    #class {gc_dig} {kill};
+    #class {gc_dig} {open};
+    #action {^You have nothing to dig with!$} {
+        #echo {<faa>Gug City:<088> you need a shovel to dig here, the graveyard caretaker at the gateway carries one.};
+        #delay {gc_dig} {.gc_dig_stop} {0};
+    } {3};
+    #action {^The ground here has been completely torn up by digging.  Try somewhere else.$} {
+        #delay {gc_dig} {.gc_dig_next} {0.5};
+    } {3};
+    #class {gc_dig} {close};
+    .gc_dig_again;
+};
+
+#alias {.gc_dig_again} {
+    #if {"$ride[state]" != "wait" || "$ride[name]" != "gug_dig%*"} {
+        #class {gc_dig} {kill};
+        #return;
+    };
+    #if {!$incombat} {
+        #send {dig};
+    };
+    #delay {gc_dig} {.gc_dig_again} {3};
+};
+
+#alias {.gc_dig_next} {
+    #if {&gc_walk[] == 0} {
+        #echo {<faa>Gug City:<088> every spot in the graveyard is dug up, the way down opens again after a reset.};
+        .gc_dig_stop;
+        #return;
+    };
+    #send {$gc_walk[1]};
+    #list gc_walk delete 1;
+    #delay {gc_dig} {.gc_dig_again} {1.5};
+};
+
+#alias {.gc_dig_stop} {
+    #class {gc_dig} {kill};
+    ridestop;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of the shovel.;
+#alias {.gug_release} {
+    #if {"$gc_kept" == "1"} {
+        unkeep shovel;
+    };
+    #var gc_kept 0;
+};
+
+#class {gugcity} {close};

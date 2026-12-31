@@ -1,0 +1,133 @@
+#class {bot} {kill}
+#class {bot} {open}
+
+#var {area} {Mystic Seal - Shadow Prison};
+#var check_room 0;
+
+#var bot_message_1 '----  SHADOW PRISON STEPPER  ----';
+#var bot_message_2 '----  STARTS AT THE DEAD END IN THE MYSTIC SEAL  ----';
+#echo $bot_message_1;
+#echo $bot_message_2;
+
+#NOP -- The prison throws you into another part of it every 20 to 40 steps, so a fixed path can't work here.;
+#NOP -- Each step looks at the map and takes the way to the nearest room the bot has not been in yet.;
+#NOP -- After a throw it walks on until .shadow_room (common/areas/seal.tin) knows the room again from its exits.;
+#NOP -- Once no new room came for shadow_quiet_max steps it leaves through a nexus exit.;
+#var shadow_quiet_max 250;
+#NOP -- A coffin, morgue or sell run waits until the bot is done. A run from in here could not come back to the same part of the prison.;
+#var bot_notrip_rooms {all};
+
+#NOP -- The steps in the middle repeat until the bot is done, because nobody can say how many it takes.;
+#var {bot[path]} {.shadow_in;.shadow_step;.shadow_step;.shadow_step;.shadow_step;.shadow_done};
+
+#NOP -- Every lap starts with nothing seen.;
+#alias {.shadow_in} {
+    #var shadow_seen {};
+    #var shadow_way {};
+    #var shadow_back {};
+    #var shadow_quiet 0;
+    #var shadow_leaving 0;
+    #unvar shadow_lost;
+    touch matrix;
+};
+
+#NOP -- The last step. The nexus already took you back to the dead end in the seal.;
+#alias {.shadow_done} {
+    #echo {<fab>Shadow Prison: &shadow_seen[] rooms done.<088>};
+};
+
+#alias {.shadow_step} {
+    #if {$bot[step] >= 4} {
+        #var {bot[step]} 2;
+    };
+    #math shadow_quiet {$shadow_quiet + 1};
+    #if {$shadow_quiet > $shadow_quiet_max && !$shadow_leaving} {
+        #var shadow_leaving 1;
+        #echo {<fab>Shadow Prison: no new room for a while, the bot looks for a way out now. &shadow_seen[] rooms done.<088>};
+    };
+    #if {&{shadow_lost}} {
+        .shadow_wander;
+        #return;
+    };
+    #map get roomvnum shadow_at;
+    #map get roomname shadow_name;
+    #if {"$shadow_name" == "" || "@swalk_exits{$shadow_name}" != "@swalk_exits{$room_short}"} {
+        #NOP -- This room is on the screen already, so it is compared at once. Another look would make the bot take two steps.;
+        .shadow_look;
+        .shadow_room;
+        .shadow_wander;
+        #return;
+    };
+    #if {!&{shadow_seen[$shadow_at]}} {
+        #var shadow_seen[$shadow_at] 1;
+        #if {!$shadow_leaving} {
+            #var shadow_quiet 0;
+        };
+    };
+    .shadow_find;
+    #if {"$shadow_way" == ""} {
+        #NOP -- Nothing left to walk to from here, so any way will do until the next throw.;
+        .shadow_wander;
+        #return;
+    };
+    #var shadow_back $shadow_rev[$shadow_way];
+    #if {"$shadow_way" == "nexus"} {
+        #math {bot[step]} {&bot[steps][] - 1};
+    };
+    $shadow_way;
+};
+
+#NOP -- .shadow_find: the first move to the nearest room not seen yet, or to the nearest nexus when leaving. Empty when there is none.;
+#alias {.shadow_find} {
+    #var shadow_way {};
+    #var shadow_from {{$shadow_at}{start}};
+    #var shadow_queue {};
+    #list shadow_queue add {$shadow_at};
+    #var shadow_q 1;
+    #while {"$shadow_way" == "" && $shadow_q <= &shadow_queue[]} {
+        #var shadow_one $shadow_queue[$shadow_q];
+        #math shadow_q {$shadow_q + 1};
+        #map get roomexits shadow_links $shadow_one;
+        #foreach {*shadow_links[]} {shadow_ex} {
+            #if {"$shadow_way" != ""} {
+                #continue;
+            };
+            #var shadow_to $shadow_links[$shadow_ex];
+            #var shadow_first {$shadow_from[$shadow_one]};
+            #if {"$shadow_first" == "start"} {
+                #var shadow_first {$shadow_ex};
+            };
+            #if {"$shadow_ex" == "nexus"} {
+                #if {$shadow_leaving} {
+                    #var shadow_way {$shadow_first};
+                };
+                #continue;
+            };
+            #if {&{shadow_from[$shadow_to]}} {
+                #continue;
+            };
+            #var shadow_from[$shadow_to] {$shadow_first};
+            #map get roomname shadow_name $shadow_to;
+            #if {"$shadow_name" == ""} {
+                #continue;
+            };
+            #list shadow_queue add {$shadow_to};
+            #if {!$shadow_leaving && !&{shadow_seen[$shadow_to]}} {
+                #var shadow_way {$shadow_first};
+            };
+        };
+    };
+};
+
+#list botmobs clear;
+#list botmobs add {{{long} {\ANosfentor} {target} {nosfentor}}};
+#list botmobs add {{{long} {\ADetherus} {target} {detherus}}};
+#list botmobs add {{{long} {\AShadow lord of} {target} {lord}}};
+#list botmobs add {{{long} {\AA mist demon} {target} {demon}}};
+#list botmobs add {{{long} {\AA shadow serpent} {target} {serpent}}};
+#list botmobs add {{{long} {\AA shadow shapeshifter} {target} {shapeshifter}}};
+#list botmobs add {{{long} {\AA shadow demon-ape} {target} {ape}}};
+#list botmobs add {{{long} {\AA shadow demon} {target} {demon}}};
+
+#class {bot} {close}
+#read common/bot/generic.tin;

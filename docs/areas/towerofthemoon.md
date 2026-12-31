@@ -9,11 +9,11 @@
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 7n, 12w, nw, n
 - **Getting back:** s, se, 3e, 3n, w, portal
-- **Note:** nw from the mountain path, then search underbrush and hack bushes open the trail north. enter tower, then one golem on each floor (Flesh, Clay, Stone, Iron) drops a key. On the roof unlock coffin uses all four keys, open coffin frees Akul the Moon Mage and he gives you the Amulet of the Moon. Say coffin, not crystalline coffin (the game only knows it as coffin). The bot keeps each key and does the coffin when it has all four
-- **Mobs:** Flesh Golem, Clay Golem, Stone Golem, Iron Golem, Akul the Moon Mage
 - **Bot mobs:** Flesh Golem, Clay Golem, Stone Golem, Iron Golem
-- **Bots:** towerofthemoon (keeps each golem's key, opens the coffin for the Amulet of the Moon when it has all four)
-- **More:** Refuge of the moon mage Akul, who was on the side of the Mages of Light and animates things with moon power. You fight through four golems to reach the top.
+- **Bots:** `towerofthemoon`
+- **Note:** nw from the mountain path, then search underbrush and hack bushes open the trail north. enter tower, then one golem on each floor (Flesh, Clay, Stone, Iron) drops a key. On the roof unlock coffin uses all four keys, open coffin frees Akul the Moon Mage and he gives you the Amulet of the Moon. Say coffin, not crystalline coffin (the game only knows it as coffin). The bot keeps each key and does the coffin when it has all four
+- **More:** Refuge of the moon mage Akul, who was on the side of the Mages of Light and animates things with moon power. You fight through four golems to reach the top. Wayhaven library: The books place it in the forest covered mountains of northwest Fantasy, the resting place of a powerful Moon-Mage. Thurand is looking for it.
+- **Mobs:** Flesh Golem, Clay Golem, Stone Golem, Iron Golem, Akul the Moon Mage
 - **Wayhaven library:** The books place it in the forest covered mountains of northwest Fantasy, the resting place of a powerful Moon-Mage. Thurand is looking for it.
 
 [All areas](../areas.md)

@@ -4,14 +4,14 @@
 
 - **Creator:** Lipscom
 - **Align:** Good - 1 (ogre mage) Evil - 6 (large ogre, medium-sized ogre, monstrous ogre, small ogre, young adult ogre, young ogre) Neutral - 1 (huge ogre)
-- **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** About 14k coins for a full clear (with 7/7 fleecing), clubs and leather armour from the ogres, a large spoon from the Ogress, the Staff of the Ogre Mage from the ogre Mage
+- **Rewards:** Quest - #1 Marbles (Sepia) About 14k coins for a full clear (with 7/7 fleecing), clubs and leather armour from the ogres, a large spoon from the Ogress, the Staff of the Ogre Mage from the ogre Mage
 - **Rooms:** 38
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 3e, s, w, s
 - **Getting back:** n, e, n, 3w, s, 2w, 2n, 3w, vortex
-- **Note:** An ogre village in a swamp past the Ogre Fen, reached through the light and the void at the Xanth board. Ogres of every size wander the village and are passive, the Ogress attacks. The ogre Mage is in the ramshackle hut, the grassy knoll looks over the village. The magical path south of the entrance is an empty dead end. The large stones in the north village only give a throwing stone. The xanthswamp bot clears the whole village.
-- **Bot mobs:** A Huge Ogre, A large ogre, A medium-sized ogre, A young adult ogre, A young ogre, A small ogre, A baby ogre, An Ogress, An ogre Mage
+- **Bot mobs:** A monstrous ogre, A Huge Ogre, A large ogre, A medium-sized ogre, A young adult ogre, A young ogre, A small ogre, A baby ogre, An Ogress, An ogre Mage
 - **Bots:** `xanthswamp`
+- **Note:** An ogre village in a swamp past the Ogre Fen, reached through the light and the void at the Xanth board. Ogres of every size wander the village and are passive, the Ogress attacks. The ogre Mage is in the ramshackle hut, the grassy knoll looks over the village. The magical path south of the entrance is an empty dead end. The large stones in the north village only give a throwing stone. The xanthswamp bot clears the whole village.
 - **More:** Difficulty among Chaos areas: fairly easy. Well hidden swamp full of evil ogres. Most carry heavy weapons and armour that sell or donate for a few coins. The Staff of the Ogre Mage is unique.
 
 [All areas](../areas.md)

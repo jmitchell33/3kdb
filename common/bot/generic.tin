@@ -193,6 +193,8 @@
 #alias .pause {
     #if {"$bot[paused]" != "1"} {
         .backupBot;
+        #NOP -- .backupBot leaves out the abyss and the sewers, so .resume finds their room here (common/bot/bot_logic.tin);
+        #map get roomvnum bot[pause_here];
     };
     #var bot[autopause] 0;
     #undelay bot_kick;
@@ -207,15 +209,15 @@
 
 #NOP -- .botRideGo: a ride the bot took has landed. Normally its room sends the next step, else the bot looks.;
 #NOP -- bot[ride_held] is the step it landed with. While that step is still unsent it looks again every 4 seconds, up to 10 times,;
-#NOP -- because one look can get lost and the bot would stand there for good. A fight is waited out first.;
+#NOP -- because one look can get lost and the bot would stand there for good. A fight is waited out first and uses up none of them.;
 #alias {.botRideGo} {
     #if {!$bot[active] || $bot[paused] || @ride_waiting{} || "$bot[ride_held]" != "$bot[step]" || $bot[ride_tries] >= 10} {
         #var bot[ride_held] 0;
         #var bot[ride_tries] 0;
         #return;
     };
-    #math bot[ride_tries] {$bot[ride_tries] + 1};
     #if {!$incombat} {
+        #math bot[ride_tries] {$bot[ride_tries] + 1};
         glance;
     };
     #NOP -- The bot can be done by then, and .botRideGo is gone with it.;
@@ -307,13 +309,14 @@
 #NOP -- The last step is on its way. Finishing right here would leave a mob in the last room alive, so after a plain move the bot;
 #NOP -- waits for that room, fights what is in it and finishes on the next step. The step counter goes one past the end for that,;
 #NOP -- so a move that failed steps it back and sends the last step again like any other.;
-#NOP -- A lap that loops goes on in that room anyway, and a step that is a command of its own finishes right away.;
+#NOP -- A lap that loops from there goes on in that room anyway, and a step that is a command of its own finishes right away.;
 #alias {.botLastStep} {
     #var bot_last_wait 0;
     #regex {$bot[steps][$bot[step]]} {{^(?:[nsewud]|[ns][ew]|out|enter|leave)$}} {
         #var bot_last_wait 1;
     };
-    #if {$bot[loop] && "$bot[stats][loop][mobs]" != "0"} {
+    .botEndAway;
+    #if {$bot[loop] && "$bot[stats][loop][mobs]" != "0" && !$bot_end_away} {
         #var bot_last_wait 0;
     };
     #if {"$bot[alias]" == "{kayos|findevent|findevent2}" || "$bot[finish_wait]" != "0"} {
@@ -743,7 +746,7 @@
     #var bot_unread_here {$room_short};
     #replace bot_unread_here {-R-_} {};
     #format bot_unread_here {%p} {$bot_unread_here};
-    #if {"@mapStayedKey{$bot_unread_here}" == "@mapStayedKey{$bot_unread_name}"} {
+    #if {"@mapStayedKey{$bot_unread_here}" === "@mapStayedKey{$bot_unread_name}"} {
         #var bot[await] 0;
         ..;
     };
@@ -859,16 +862,21 @@
     };
 } {2};
 
-#NOP -- The last step is on its way. Hold until bot_finish_on shows up, or 60 seconds in case it never does;
+#NOP -- The last step is on its way. Hold until bot_finish_on shows up, or 60 seconds in case it never does.;
+#NOP -- A bot whose finish line takes longer sets bot_finish_max to its own number of seconds.;
 #alias {.botFinishWait} {
     #var bot[finish_wait] 1;
+    #var bot_finish_secs 60;
+    #if {&{bot_finish_max}} {
+        #var bot_finish_secs {$bot_finish_max};
+    };
     #echo {<ffa>Last step sent, the bot finishes once it gets there.<088>};
     #delay {bot_finish} {
         #if {"$bot[finish_wait]" == "1"} {
             #echo {<faa>The bot's finish line never came, finishing here.<088>};
             .botFinishArrived;
         };
-    } {60};
+    } {$bot_finish_secs};
 };
 
 #NOP -- bot_finish_vnum came: the room line names the same room as the map room the bot finishes in.;
@@ -941,6 +949,62 @@
     };
 };
 
+#NOP -- .botEndAway: sets bot_end_away to 1 when the lap ended in another room than the one the bot starts in.;
+#NOP -- The next lap would send its steps from the wrong room there and end up anywhere.;
+#NOP -- The bots that .bot_run_start does not walk to a start room find their own way, so they always count as back at the start.;
+#alias {.botEndAway} {
+    #var bot_end_away 0;
+    #var bot_end_vnum 0;
+    #var bot_end_area {};
+    #map get roomvnum bot_end_vnum;
+    #if {"$bot_end_vnum" == "{|0|$bot[start_vnum]}" || "$bot[start_vnum]" == "{|0}"} {
+        #return;
+    };
+    #if {"$bot[alias]" == "{sectionz|sectionz-fast|sectionz-20|sectionz-40|serinth|serinth2|lucanus|kayos|findevent|findevent2}"} {
+        #return;
+    };
+    #map get roomarea bot_end_area {$bot[start_vnum]};
+    #if {"$bot_end_area" == "Chaotic Sewers"} {
+        #return;
+    };
+    #var bot_end_away 1;
+};
+
+#NOP -- .botLoopBack: the next lap of a bot that ended away from its start. The bot is started again, which walks or rides there first.;
+#NOP -- The wait leaves time for the last kill's corpse actions, and .stop cancels it.;
+#alias {.botLoopBack} {
+    #var bot_again {$bot[alias]};
+    #NOP -- A bot the cycle started keeps the bcy loop setting on every lap.;
+    #var bot_again_cycle 0;
+    #if {"$bot[from_cycle]" == "1"} {
+        #var bot_again_cycle 1;
+    };
+    #var bot_again_laps 0;
+    #if {&{bot[laps_left]}} {
+        #var bot_again_laps $bot[laps_left];
+    };
+    #echo {<dfa>The lap ended away from the start of the bot, going back there for the next one.<088>};
+    .stop;
+    #alias {.stop} {
+        #undelay {bot_again};
+        #unalias {.stop};
+        #echo {Bot start cancelled.};
+    };
+    #delay {bot_again} {#var cycle_start_now $bot_again_cycle;#var cycle_laps_now $bot_again_laps;+$bot_again} {4};
+};
+
+#NOP -- A lap of a bot with a number of laps is done (bcy loop <bot> <laps>, bot_cycle.tin). The last one ends like that of a bot without a loop.;
+#alias {.botLapDone} {
+    #if {!&{bot[laps_left]} || "$bot[laps_left]" == "0"} {
+        #return;
+    };
+    #math bot[laps_left] {$bot[laps_left] - 1};
+    #echo {<dfa>Laps left: $bot[laps_left]<088>};
+    #if {$bot[laps_left] <= 1} {
+        #var bot[loop] 0;
+    };
+};
+
 #NOP -- Bot end actions;
 #alias {.botComplete} {
     #NOP -- We do a BOT COMPLETE here to give a pattern for kayos stepper to match and start loading;
@@ -952,8 +1016,15 @@
     #list botlist_alias find {$bot[alias]} {tmpIndex};
     #format tmpName {%n} {${botlist_desc[$tmpIndex]}};
 
+    #NOP -- A bot with bot_finish_on that ends somewhere else left its area for good, so it finishes and does not loop.;
+    .botEndAway;
+    #var bot_end_done 0;
+    #if {!$bot[loop] || ($bot_end_away && &{bot_finish_on})} {
+        #var bot_end_done 1;
+    };
+
     #if !$bot[paused] {
-        #if {!$bot[loop]} {
+        #if {$bot_end_done} {
             #echo {<dfa>\nBot finished.<088>};
             #NOP -- toggle sound_bot plays a sound here (common/sounds.tin);
             .sound bot;
@@ -969,11 +1040,22 @@
                 .stop;
             };
         } {
-            #if $bot[stats][loop][mobs] {
+            #if {$bot_end_away && "$bot[stats][loop][mobs]" != "0"} {
+                #NOP -- The bot starts over and counts from 0 again, so this lap is reported first.;
+                .xp_rate {$bot[stats][xp]} {$bot[start-time]};
+                #var xp_rate_str $xp_rate_str/hr ($xp_time_str);
+                #var temp_xp $bot[stats][xp];
+                #send {ptell $tmpName Bot Complete. Mobs Killed: $bot[stats][mobs] XP Gained: @thousandsFormatNumber{$temp_xp} ($xp_rate_str)$bot[finish_note]};
+                #echo {<dfa>Coins Earned: $bot[stats][coins]<088>};
+                .botLapDone;
+                .botLoopBack;
+            };
+            #elseif {$bot[stats][loop][mobs]} {
                 #var bot[stats][loop][mobs] 0;
                 #var bot[stats][loop][xp] 0;
                 #var bot[stats][loop][coins] 0;
                 #echo {\nLooping bot.};
+                .botLapDone;
                 #NOP -- No .bot right away. The last step's move is still on its way, and its room starts step 1.;
                 #NOP -- A glance now would show a second room, so the bot would send two moves and stay one move;
                 #NOP -- ahead for the whole loop. Then a slip or a blocked move sends the next one from the wrong room.;
@@ -989,7 +1071,8 @@
                         .bot;
                     };
                 } {2};
-            } {
+            };
+            #else {
                 #echo {\nBot finished.};
                 .sound bot;
                 .xp_rate {$bot[stats][xp]} {$bot[start-time]};

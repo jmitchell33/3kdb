@@ -306,6 +306,11 @@
     #gag {^There are no bag %* here!$};
     #NOP -- a corpse you carry, once per bag, the bags never take one;
     #gag {^The corpse is too big.$};
+    #NOP -- the small feather never leaves you, a two line answer once per bag;
+    #gag {^You find yourself unwilling to part with the feather you worked$};
+    #gag {^so hard for!$};
+    #NOP -- a bag with nothing to put in it answers with an empty line, so one kill left a gap as long as the number of bags;
+    #gag {^{\s*}$};
     #NOP -- .bget_all's drop corpse when get all took none;
     #gag {^You have no corpse.$};
     #class {bag_gag} {close};
@@ -499,6 +504,7 @@
         #class {bagget_gag} {kill};
         #if {!$bg_got} {
             #echo {<faa>bagget: no %0 in any bag, the cloud or the pocket.<088>};
+            #echo {<faa>        Some items only answer to one word of their name, like bracelet for A Magic Bracelet.<088>};
         };
     } {4};
 };
@@ -518,7 +524,7 @@
     #class {bagsearch_watch} {open};
     #NOP -- Only one action fires on a line, and item lines can have others (colours, highlights).;
     #NOP -- So this one goes first, and only on lines with the item that aren't a "You put", which the bagging code needs.;
-    #action {%i{^(?!You put|look in bag|look in satchel|look in cloud).*}$bs_item%*} {
+    #action {%i{^(?!You put|look in bag|look in shopping bag|look in satchel|look in cloud).*}$bs_item%*} {
         #if {"$bs_bag" != "0"} {
             #regex {%%0} {(worn } {
                 #var bs_worn 1;
@@ -586,6 +592,8 @@
     #NOP -- smuggle.tin: a world drop or artifact picked up after this is fetched back out of the pocket;
     .smug_bagged;
     put all in deep pocket;
+    #NOP -- .bag_run (common/aliases.tin) skips the bags when the pocket took everything;
+    #var bagrun[pocket] 1;
 };
 
 #NOP -- bag2: empty every bag onto the floor, then the deep pocket until nothing more comes out of it;
@@ -777,8 +785,14 @@
 #NOP -- magebox: donate the bags now, whatever aboxon/aboxoff say. With a bot running (paused or not) it is the;
 #NOP -- bot trip (pause, wait out the fight, donate, back, resume), otherwise it walks there, donates and stays.;
 #NOP -- banknow is the same trip to the bank: deposit down to 130k, or withdraw up to it under 100k. Both are in heartbeat.tin (.bbox_now);
+#NOP -- magebox stop is the same as magebox-stop, or it would start the walk over.;
 #alias {magebox}
 {
+    #if {"%1" == "stop"}
+    {
+        magebox-stop;
+        #return;
+    };
     .bbox_now {box};
 };
 
@@ -1603,24 +1617,6 @@ _mantle_cmd;
     kill delundar;
 };
 
-#NOP -- amy: steps to get to freeway bear;
-#alias {amy1} {s;e;ne;n;n;n};
-#alias {amy2} {u;e;n;nw;ne;n;d;d;s};
-#alias {amy3} {n;u;n;u;s;s;sw;se;s;w;d;s;s;s;sw;w;n};
-
-#alias {amy4} {
-    examine walls;
-    examine grate;
-    smash grate;
-    squeeze through grate;
-    examine walls;
-    examine crack;
-    pry crack;
-    crack;
-};
-
-#alias {amy5} {crack;u;n;u;n;u;s;s;sw;se;s;w;d;s;s;s;sw;w;n};
-
 #NOP -- Last line of the cycle lists: takes out every bot in badger_thief_bots (config.tin), so a bot whose mobs;
 #NOP -- steal can't end up in the cycle, even when a line for it gets added again;
 #alias {.bcy_no_thieves}
@@ -1640,8 +1636,10 @@ _mantle_cmd;
 
 #NOP -- Add the bots badger cycles to the bot cycle, sewers first. config.tin has them donate with no epowers.;
 #NOP -- It turns the morgue trip on once. amorgueoff after that keeps it off, bcycle-xp turns it off again;
+#NOP -- Every bot does one lap (bcy loop off), and bcy loop goes back to default when the last one ends (botwatch.tin).;
 #alias {bcycle-donates}
 {
+    .bcy_loop_once;
     bcy+ sewers;
     bcy+ alizarian;
     bcy+ alphabet;
@@ -1664,6 +1662,7 @@ _mantle_cmd;
     bcy+ catacombs;
     bcy+ catacombs2;
     bcy+ cowville;
+    bcy+ isleofcows;
     bcy+ cowville-arena;
     bcy+ crydee;
     bcy+ cubes;
@@ -1693,7 +1692,6 @@ _mantle_cmd;
     bcy+ chaoscandystore;
     bcy+ leprechaunvillage;
     bcy+ ruinedbunker;
-    bcy+ symbearncrypt;
     bcy+ tombofkingalaren;
     bcy+ tombofruthaal;
     bcy+ newaroviangraveyard;
@@ -1764,6 +1762,7 @@ _mantle_cmd;
     bcy+ pol3;
     bcy+ rimalkins;
     bcy+ seal;
+    bcy+ shadowprison;
     bcy+ seacave;
     bcy+ shadowtree;
     bcy+ solchem;
@@ -1804,7 +1803,8 @@ _mantle_cmd;
     bcy+ hiddencrevice;
     bcy+ deadoralive3;
     bcy+ gamershouse;
-    bcy+ alphateam;
+    bcy+ alphateam1;
+    bcy+ alphateam2;
     bcy+ witchcoven;
     bcy+ burdoggorge;
     bcy+ unicorns;
@@ -1835,6 +1835,7 @@ _mantle_cmd;
     bcy+ towerofthemoon;
     bcy+ bukkentunnels;
     bcy+ evilsquirreltree;
+    bcy+ excavationsite;
     bcy+ cloudcity;
     bcy+ harpyforest;
     bcy+ mantlecorps;
@@ -1879,6 +1880,7 @@ _mantle_cmd;
     bcy+ redbarchetta;
     bcy+ enchantedjungle;
     bcy+ toweroffrost;
+    bcy+ prismatia;
     bcy+ booknook;
     bcy+ phantomoftheopera;
     bcy+ robotics;
@@ -1953,6 +1955,120 @@ _mantle_cmd;
     bcy+ comstar;
     bcy+ weatherstation;
     bcy+ mytharea;
+    bcy+ mp3cd;
+    bcy+ nightofcolour;
+    bcy+ sausagedimensions;
+    bcy+ sincity;
+    bcy+ nastar;
+    bcy+ pinnaclecasino;
+    bcy+ angelgarden;
+    bcy+ druidcopse;
+    bcy+ gruecave;
+    bcy+ kiltonresearch;
+    bcy+ kiltonresearch20;
+    bcy+ siliconcaverns;
+    bcy+ missionarycamp;
+    bcy+ lemuriadream;
+    bcy+ supplyshuttle;
+    bcy+ vidaria;
+    bcy+ coveofthethree;
+    bcy+ masque;
+    bcy+ outlawstrain;
+    bcy+ genlab;
+    bcy+ hauntedmanor;
+    bcy+ greatswamp;
+    bcy+ ludditecommune;
+    bcy+ barovia;
+    bcy+ ravenloft;
+    bcy+ rcastle;
+    bcy+ lonelykeep;
+    bcy+ katin;
+    bcy+ covenant;
+    bcy+ maze;
+    bcy+ verbeeg;
+    bcy+ desertkeep;
+    bcy+ kimlark;
+    bcy+ militarycamp;
+    bcy+ garrison;
+    bcy+ drseusshunches;
+    bcy+ giantcamp;
+    bcy+ wayhavenarena;
+    bcy+ rohm;
+    bcy+ mirrindar;
+    bcy+ crevice;
+    bcy+ banyan;
+    bcy+ seaofsuff;
+    bcy+ shaolin;
+    bcy+ shadyoaks;
+    bcy+ tornado;
+    bcy+ watertower;
+    bcy+ sesame;
+    bcy+ jackshouse;
+    bcy+ trollforest;
+    bcy+ atlantis;
+    bcy+ kangas;
+    bcy+ piggies;
+    bcy+ pettingzoo;
+    bcy+ trolls;
+    bcy+ lighttemple;
+    bcy+ morden;
+    bcy+ uslopta;
+    bcy+ snakepit;
+    bcy+ gug;
+    bcy+ mansion;
+    bcy+ legoland;
+    bcy+ starbucks;
+    bcy+ inuit;
+    bcy+ jeremyswamp;
+    bcy+ desertmine;
+    bcy+ ruinedbarn;
+    bcy+ fernman;
+    bcy+ trailer;
+    bcy+ browning;
+    bcy+ ashridge;
+    bcy+ fridge;
+    bcy+ midgard;
+    bcy+ einstein;
+    bcy+ laundry;
+    bcy+ bennebroek;
+    bcy+ barney;
+    bcy+ pooh;
+    bcy+ veggie;
+    bcy+ swamptunnel;
+    bcy+ guardtower;
+    bcy+ exobiology;
+    bcy+ subway;
+    bcy+ oilcave;
+    bcy+ crashedplane;
+    bcy+ underwood;
+    bcy+ mcdonalds;
+    bcy+ macdonald;
+    bcy+ littlepeople;
+    bcy+ kandy;
+    bcy+ incinerator;
+    bcy+ hamilton;
+    bcy+ orchard;
+    bcy+ stormrock;
+    bcy+ greenhouse;
+    bcy+ owlbears;
+    bcy+ talbo;
+    bcy+ darkcavern;
+    bcy+ botsrus;
+    bcy+ mews;
+    bcy+ pinsewers;
+    bcy+ kazhirshut;
+    bcy+ rockyhill;
+    bcy+ spacesim;
+    bcy+ glaciers;
+    bcy+ vago;
+    bcy+ rimalkin;
+    bcy+ murkyswamps;
+    bcy+ redcreek;
+    bcy+ prehistoric;
+    bcy+ altlab;
+    bcy+ enterprisetng;
+    bcy+ queenofheartsgarden;
+    bcy+ newyorkcity;
     bcy+ gnomehouse;
     bcy+ scorpioncaves;
     bcy+ teeksisland;
@@ -1960,6 +2076,14 @@ _mantle_cmd;
     bcy+ orctunnel;
     bcy+ beavisandbutthead;
     bcy+ easterbunnyacademy;
+    bcy+ dragonbonechair;
+    bcy+ frostyigloo;
+    bcy+ toystore;
+    bcy+ toystore2;
+    bcy+ cybersinsurance;
+    bcy+ melvilleterrace;
+    bcy+ betterlate;
+    bcy+ ancientdolmen;
     bcy+ orc-village;
     bcy+ longshadow;
     amorgueon;
@@ -2018,13 +2142,14 @@ _mantle_cmd;
     bcy+ wsea-sewer;
     bcy+ wsea-slum;
     bcy+ zelligars;
-    bcy+ tao;
+    bcy+ queenofheartsgarden20;
     amorgueon;
     .bcy_no_thieves;
 };
 
 #NOP -- Add the xp bots to the bot cycle. Some are in it twice on purpose. config.tin gives them epowers.;
-#NOP -- It turns the morgue trip off once. amorgueon after that keeps it on, bcycle-donates turns it back on;
+#NOP -- None of these bots goes to the mage box, the shops or the morgue, whatever is switched on (badger_nodonate_bots, config.tin).;
+#NOP -- It also turns the morgue trip off, and bcycle-donates turns it back on.;
 #alias {bcycle-xp}
 {
     bcy+ mahjong;
@@ -2246,14 +2371,9 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {lucstop} {type} {areas} {desc} {Lucanus: no next round this time, the lucagain toggle stays on}}};
 #list badger3kdb add {{{name} {hell_pots} {type} {areas} {desc} {Jar puzzle: place fire/earth/water/air jars on shelves 1-4}}};
 #list badger3kdb add {{{name} {sr_holes} {type} {areas} {desc} {Put a hand in the left, centre and right holes}}};
-#list badger3kdb add {{{name} {amy1} {type} {areas} {desc} {Freeway bear (amy): walk part 1}}};
-#list badger3kdb add {{{name} {amy2} {type} {areas} {desc} {Freeway bear (amy): walk part 2}}};
-#list badger3kdb add {{{name} {amy3} {type} {areas} {desc} {Freeway bear (amy): walk part 3}}};
-#list badger3kdb add {{{name} {amy4} {type} {areas} {desc} {Freeway bear (amy): smash the grate, squeeze through, pry the crack}}};
-#list badger3kdb add {{{name} {amy5} {type} {areas} {desc} {Freeway bear (amy): go through the crack and walk the last part}}};
-#list badger3kdb add {{{name} {bcycle-donates} {type} {areas} {desc} {Bot cycle add: the donate bots, sewers first and longshadow last. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
+#list badger3kdb add {{{name} {bcycle-donates} {type} {areas} {desc} {Bot cycle add: the donate bots, sewers first and longshadow last. One lap each, unless a bot has its own number (bcy loop sewers 3). Turns the morgue trip on once, amorgueoff keeps it off after that}}};
 #list badger3kdb add {{{name} {bcycle-other} {type} {areas} {desc} {Bot cycle add: the slower donate bots. Turns the morgue trip on once, amorgueoff keeps it off after that}}};
-#list badger3kdb add {{{name} {bcycle-xp} {type} {areas} {desc} {Bot cycle add: mahjong, aegis-all, sectionz-arcade, zodiacs, zodiacs2, mahjong, aegis-all. Turns the morgue trip off once, amorgueon keeps it on after that}}};
+#list badger3kdb add {{{name} {bcycle-xp} {type} {areas} {desc} {Bot cycle add: mahjong, aegis-all, sectionz-arcade, zodiacs, zodiacs2, mahjong, aegis-all. None of them ever goes to the mage box, the shops or the morgue, whatever is on. Turns the morgue trip off, bcycle-donates turns it back on}}};
 
 #nop -- guild;
 #list badger3kdb add {{{name} {setup_gc} {type} {guild} {desc} {Setup contingency}}};
@@ -2292,6 +2412,7 @@ _mantle_cmd;
 #list badger3kdb add {{{name} {pkmf} {type} {spells} {desc} {Offensive: Toggle Casting mf on Phantasmal Killer on & off}}};
 #list badger3kdb add {{{name} {summd} {type} {spells} {desc} {defending summon config monster summoning three args}}};
 #list badger3kdb add {{{name} {summa} {type} {spells} {desc} {assisting summon config monster summoning three args}}};
+#list badger3kdb add {{{name} {mysummons} {type} {spells} {desc} {off, on or auto: auto stops summons and golems in rooms where they die at once}}};
 #list badger3kdb add {{{name} {aeqhideon} {type} {misc} {desc} {Hide the eq sent at login}}};
 #list badger3kdb add {{{name} {aeqhideoff} {type} {misc} {desc} {Show the eq sent at login}}};
 #list badger3kdb add {{{name} {asmuggleon} {type} {misc} {desc} {Smuggle world drops and artifacts when picked up}}};
@@ -2554,9 +2675,6 @@ _mantle_cmd;
 #NOP -- alignment learning for adata from protection from good and evil blocks, see align_learn.tin;
 #read chars/$user/align_learn.tin;
 
-#NOP -- Which map room each of the game's own room numbers is;
-#read chars/$user/room_learn.tin;
-
 #NOP -- item learning for idata: loot sources and examines, see item_examine.tin. ident uses it, so it is read first;
 #read chars/$user/item_examine.tin;
 
@@ -2565,3 +2683,6 @@ _mantle_cmd;
 
 #NOP -- earned: coins made this boot from mobs and selling, see cointrack.tin;
 #read chars/$user/cointrack.tin;
+
+#NOP -- summon rooms: the summon configs are off in rooms that send the summons away, see summon_rooms.tin;
+#read chars/$user/summon_rooms.tin;

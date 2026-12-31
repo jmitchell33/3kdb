@@ -1,0 +1,78 @@
+#class {barneysstudio} {kill};
+#class {barneysstudio} {open};
+
+#NOP -- Barney's Studio (Chaos): a guard who can't be fought lets you into the Green room only with a backstage pass.;
+#NOP -- The pass is in the box in the Playroom Set, on the shelves in the Prop Room or on the stagehand who walks around.;
+
+#var bs_kept 0;
+
+#NOP -- Corpse step (common/corpsetrig.tin): take and keep the pass before any corpse action bags it, only while the barney bot runs.;
+#alias {.bs_hold} {
+    #if {"$bot[active]" != "1" || "$bot[alias]" != "barney"} {
+        #return;
+    };
+    #if {"$deathReport[mob_killed]" == "%*Stagehand%*"} {
+        .bs_take {get backstage pass from corpse};
+    };
+};
+
+#NOP -- .bs_take <command>: sends the command that may turn up the pass, and keeps the pass once it is in your hands.;
+#alias {.bs_take} {
+    #class {bs_take} {kill};
+    #class {bs_take} {open};
+    #action {^{\*?}{A |a |}{B|b}ackstage pass: {Ok|Taken}.$} {
+        keep backstage pass;
+    } {3};
+    #action {^You keep {\*?}A backstage pass.$} {
+        #var bs_kept 1;
+    } {3};
+    #class {bs_take} {close};
+    #delay {bs_take} {#class {bs_take} {kill}} {5};
+    #send {%1};
+};
+
+#NOP -- .bs_search <place>: bot step that searches a place and picks up the pass if it was there.;
+#alias {.bs_search} {
+    search %0;
+    .bs_take {get backstage pass};
+};
+
+#NOP -- .bs_door <steps>: bot step in front of the guard. With the pass the bot goes on to show it.;
+#NOP -- Without it the bot leaves out that many steps, the rooms behind the guard, and carries on.;
+#alias {.bs_door} {
+    .pause;
+    #var bs_have 0;
+    #class {bs_door} {kill};
+    #class {bs_door} {open};
+    #action {^You keep {\*?}A backstage pass.$} {
+        #var bs_have 1;
+    } {3};
+    #class {bs_door} {close};
+    #send {keep backstage pass};
+    #delay {bs_door} {.bs_door_go {%1}} {2};
+};
+
+#alias {.bs_door_go} {
+    #class {bs_door} {kill};
+    #if {"$bs_have" == "1"} {
+        #NOP -- The guard takes the pass, so there is nothing left to let go of when the bot ends.;
+        #var bs_kept 0;
+    };
+    #else {
+        #echo {<faa>Barney's Studio:<088> no backstage pass turned up, so Barney's room is skipped.};
+        #math bot[step] {$bot[step] + %1};
+    };
+    ..;
+};
+
+#NOP -- The bot ended (finish or .stop, bot_release in common/bot/generic.tin): let go of a pass it still has.;
+#alias {.bs_release} {
+    #undelay {bs_door};
+    #class {bs_door} {kill};
+    #if {"$bs_kept" == "1"} {
+        unkeep backstage pass;
+    };
+    #var bs_kept 0;
+};
+
+#class {barneysstudio} {close};

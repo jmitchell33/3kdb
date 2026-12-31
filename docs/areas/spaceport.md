@@ -3,7 +3,7 @@
 **Chaos**, mob class 175 to 16k
 
 - **Creator:** Miyurachi
-- **Rewards:** Quest - #28 Spaceport
+- **Rewards:** Quest - #34 Spaceport
 - **Rooms:** 20
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 2s, ride comet

@@ -3,10 +3,11 @@
 **Fantasy**
 
 - **Creator:** Sorva
-- **Checked:** Not found in game yet, it may be closed or have another name
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** In the mountains of Northern Fantasy, just off the road, a path into mountain caves
-- **More:** Little to kill, mostly puzzles. Was closed as of June 2001, may still be closed. Appears to be closed.
+- **Note:** Closed. The way in is most likely the collapsed cave in the hills of Fantasy, map room 1670, where enter cave says it is sealed shut
+- **More:** Little to kill, mostly puzzles. Closed since at least June 2001.
+- **Checked:** Closed
 
 [All areas](../areas.md)
 

@@ -3,17 +3,17 @@
 **Fantasy**, mob class 15k to 24k
 
 - **Creator:** Orthas
+- **Align:** Evil
 - **Rewards:** Drops seen: A pearl necklace and A small letter from Sulina the drow elf temptress, Durhal's cloak and A letter from Durhal the exiled drow elf duke, A studded leather armour and A small fragranced letter from Vagramon the drow elf ranger, A funny looking hat from Trahnon the drow elf wizard, Gold ring from Tilasmana the drow elf sorceress
 - **Rooms:** 53
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 12n, leave, 10n, 10w, 2nw, enter
 - **Getting back:** leave, 2se, portal
+- **Bot mobs:** A drow elf elite guard, A drow elf guard, A big ant, A large ant, A large grey wolf, Durhal the exiled drow elf duke, Jipona the drow elf, Sulina the drow elf temptress, Telina the exiled drow elf duchess, Tilasmana the drow elf sorceress, Trahnon the drow elf wizard, Vagramon the drow elf ranger, Wartniiflium the drow elf warrior
+- **Bots:** `durhalsantcaves`
 - **Note:** An ant tunnel leads down to the halls of Durhal, an exiled drow duke, behind two closed doors (open door). Drow guards and elite guards walk the halls, and each drow noble (Durhal, Telina, Trahnon, Vagramon, Wartniiflium, Tilasmana, Sulina, Jipona) sits in their own room. Large ants and a grey wolf roam the tunnels.
-- **Mobs:** A drow elf elite guard, A drow elf guard, A large ant, A large grey wolf, Durhal the exiled drow elf duke, Jipona the drow elf, Sulina the drow elf temptress, Telina the exiled drow elf duchess, Tilasmana the drow elf sorceress, Trahnon the drow elf wizard, Vagramon the drow elf ranger, Wartniiflium the drow elf warrior
-- **Bots:** durhalsantcaves
-- **Align:** Evil
 - **More:** Looks like only a few ants, but searching shows a hidden cavern full of aggressive drow with quite a bit of money. For mid levels.
-- **Bot mobs:** A drow elf elite guard, A drow elf guard, A large ant, A large grey wolf, Durhal the exiled drow elf duke, Jipona the drow elf, Sulina the drow elf temptress, Telina the exiled drow elf duchess, Tilasmana the drow elf sorceress, Trahnon the drow elf wizard, Vagramon the drow elf ranger, Wartniiflium the drow elf warrior
+- **Mobs:** A drow elf elite guard, A drow elf guard, A large ant, A large grey wolf, Durhal the exiled drow elf duke, Jipona the drow elf, Sulina the drow elf temptress, Telina the exiled drow elf duchess, Tilasmana the drow elf sorceress, Trahnon the drow elf wizard, Vagramon the drow elf ranger, Wartniiflium the drow elf warrior
 
 [All areas](../areas.md)
 

@@ -4,14 +4,14 @@
 
 - **Creator:** Samiel
 - **Align:** Good - 15 (auntie shrew, brown hare, brutus the rat guardian, cynthia brisby, field mouse, jeremy the crow, ...) Evil - 2 (jenner the rat chancellor, sullivan the rat councillor)
-- **Rewards:** Quest - #76 The Secret of Nimh
+- **Rewards:** Quest - #84 The Secret of Nimh
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 5s, press play
 - **Getting back:** out, out2, e, vortex. Return to Chaos (if you continued your journey into the area by traveling s, enter haze): 3s, 2w, 2n, search wheat, n, touch reflection ...wait n, out, out2, e, vortex
+- **Bot mobs:** A Brown Hare, A Small Sparrow, A Large Mole, A Plump Grouse, A Field Mouse, Auntie Shrew, Jeremy the Crow, A Mill Spider, Mrs. Brisby, Cynthia Brisby, Martin Brisby, Theresa Brisby, Timothy Brisby, Mr. Ages, Brutus the Rat Guardian, Justin the Rat General, Nicodemus the Rat Leader
+- **Bots:** `secretofnimh`
 - **Note:** Take care of the quest first if you still need it: the bot kills the people you have to talk to. The kitchen, the birdcage and the stone only open during the quest.
 - **More:** Difficulty among Chaos areas: fairly hard. A grassy field in Chaos whose people are in danger and must move. Find Brisby's wife and son and learn about Nicodemus and the Plan.
-- **Bot mobs:** A Brown Hare, A Mill Spider, A Small Sparrow, A Large Mole, A Plump Grouse, A Field Mouse, Auntie Shrew, Jeremy the Crow, Mrs. Brisby, Cynthia Brisby, Martin Brisby, Theresa Brisby, Timothy Brisby, Mr. Ages, Brutus the Rat Guardian, Justin the Rat General, Nicodemus the Rat Leader
-- **Bots:** `secretofnimh`
 
 [All areas](../areas.md)
 

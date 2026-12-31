@@ -163,47 +163,8 @@
                     #var tmpMoulding $gem[gem];
                     #format tmpMoulding {%l} {$tmpMoulding};
 
-                    go enchanter_shop;
-
-                    #NOP Buy moulding and move to kiln;
-                    #delay {buy_moulding} {
-                        buy gem of $tmpMoulding;
-                        #echo {<fff>Gem of <ccd>$tmpMoulding <fff>Moulding bought — heading to kiln room.<088>};
-                        go enchanter_kiln;
-
-                        #NOP Insert materials in order they were unstashed, then fragment, then moulding;
-                        #delay {insert_materials} {
-                            #echo {<fba>-----  <efa>Inserting Components for <dce>$tmpMoulding <fba>-----<088>};
-
-                            #NOP Insert only unstashed jewels;
-                            #foreach $jewel_materials[%*] tmpmat {
-                                #if {"$tmpmat" != ""} {
-                                    insert $tmpmat;
-                                    #echo {<fff>Inserting <ffa>$tmpmat <fff>into kiln.<088>};
-                                };
-                            };
-
-                            #NOP Insert fragment/essence/heart;
-                            #if {"$fragment_to_insert" != ""} {
-                                insert $fragment_to_insert;
-                                #echo {<fff>Inserting <ffa>$fragment_to_insert <fff>into kiln.<088>};
-                            };
-
-                            insert moulding;
-                            #echo {<fff>Inserting Moulding for a gem of <ffa>$tmpMoulding <fff>into kiln.<088>};
-                            fire;
-
-                            #line oneshot #action {You have created something new!} {
-                                retrieve gem;
-                                keep gem;
-                                #echo {<fba>+++++++++++++++++++++++++++++++++++++++++<088>};
-                                #echo {<caf>   ★  <dce>Gem Created Successfully! <caf>★   <088>};
-                                #echo {<fff>Enjoy your new Legendary Gem of <dea>$tmpMoulding<fff>!<088>};
-                                #echo {<fba>+++++++++++++++++++++++++++++++++++++++++<088>};
-                                #unvar tmpMoulding;
-                            };
-                        } {5};
-                    } {5};
+                    #NOP Each trip waits until you are really there, so rides on the way work (common/trip.tin);
+                    .trip {the recipe shop} {enchanter_shop} {.enchanter_buy} {stay};
                 };
             };
         };
@@ -220,5 +181,45 @@
     };
 };
 
+
+#NOP -- .enchanter_buy: in the recipe shop, buys the moulding and goes on to the kiln;
+#alias {.enchanter_buy} {
+    buy gem of $tmpMoulding;
+    #echo {<fff>Gem of <ccd>$tmpMoulding <fff>Moulding bought — heading to kiln room.<088>};
+    .trip {the kiln} {enchanter_kiln} {.enchanter_fire} {stay};
+};
+
+#NOP -- .enchanter_fire: at the kiln, puts the materials in the order they were unstashed, then the fragment and the moulding;
+#alias {.enchanter_fire} {
+    #echo {<fba>-----  <efa>Inserting Components for <dce>$tmpMoulding <fba>-----<088>};
+
+    #NOP Insert only unstashed jewels;
+    #foreach $jewel_materials[%*] tmpmat {
+        #if {"$tmpmat" != ""} {
+            insert $tmpmat;
+            #echo {<fff>Inserting <ffa>$tmpmat <fff>into kiln.<088>};
+        };
+    };
+
+    #NOP Insert fragment/essence/heart;
+    #if {"$fragment_to_insert" != ""} {
+        insert $fragment_to_insert;
+        #echo {<fff>Inserting <ffa>$fragment_to_insert <fff>into kiln.<088>};
+    };
+
+    insert moulding;
+    #echo {<fff>Inserting Moulding for a gem of <ffa>$tmpMoulding <fff>into kiln.<088>};
+    fire;
+
+    #line oneshot #action {You have created something new!} {
+        retrieve gem;
+        keep gem;
+        #echo {<fba>+++++++++++++++++++++++++++++++++++++++++<088>};
+        #echo {<caf>   ★  <dce>Gem Created Successfully! <caf>★   <088>};
+        #echo {<fff>Enjoy your new Legendary Gem of <dea>$tmpMoulding<fff>!<088>};
+        #echo {<fba>+++++++++++++++++++++++++++++++++++++++++<088>};
+        #unvar tmpMoulding;
+    };
+};
 
 #class {enchanter} {close};

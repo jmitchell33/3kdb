@@ -21,18 +21,20 @@
 
 ## Counted kills
 
-One bot round gave 54,531 coins (with 7/7 fleecing) and 13 items, and 2,000 bonus eternal gxp was seen (every scaler added up, `ddata bonus` shows what each one paid).
+One bot round gave 54,531 coins (with 7/7 fleecing) and 15 items, and 3,800 bonus eternal gxp was seen (every scaler added up, `ddata bonus` shows what each one paid).
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A bodyguard (ex-mafia) | 77,597 to 5,467,165 | 2,322 | 2,426 | 119 |  |
+| A bodyguard (ex-mafia) | 77,597 to 5,563,742 | 2,322 | 2,426 | 119 |  |
 | An angry audience member | 98,439 to 4,798,971 | 1,776 | 2,858 | 116 | An expensive suitcoat, An expensive silk cravat, An expensive pair of stilettos |
-| An Usher | 27,286 to 2,760,267 | 714 | 1,044 | 111 | X53.6 high-voltage taser baton (enchanted) |
-| A polite audience member | 67,475 to 2,549,965 | 1,465 | 2,337 | 110 | An expensive pair of stilettos, An expensive pair of suit pants, An expensive mens wristwatch, An expensive diamond ring |
-| A sleeping audience member | 42,012 to 1,670,560 | 707 | 960 | 109 | An expensive pair of loafers, An expensive titanium ring |
-| A member of the audience hurrying to his seat | 1,663,860 | 2,407 | 2,407 | 112 |  |
-| A lady in a hurry to find her seat | 1,558,228 to 1,597,779 | 2,046 | 2,606 | 10 | An expensive pair of stilettos |
-| A New Yorker trying to find her seat | 1,575,880 | 1,843 | 1,843 | 110 |  |
-| A New Yorker trying to find his seat | 1,503,515 | 724 | 724 | 110 |  |
-| A New Yorker (waiting in line) | 22,783 to 729,317 | 480 | 960 | 108 | An expensive pearl necklace |
+| An Usher | 27,286 to 2,806,204 | 714 | 1,044 | 111 | X53.6 high-voltage taser baton (enchanted) |
+| A polite audience member | 67,475 to 2,672,487 | 1,465 | 2,337 | 110 | An expensive pair of stilettos, An expensive pair of suit pants, An expensive mens wristwatch, An expensive diamond ring, An expensive suitcoat, An expensive silk cravat, An expensive pearl necklace |
+| A lady in a hurry to find her seat | 1,558,228 to 1,814,451 | 2,046 | 2,606 | 105 | An expensive pair of stilettos |
+| A sleeping audience member | 42,012 to 1,724,272 | 707 | 960 | 109 | An expensive pair of loafers, An expensive titanium ring, An expensive pair of suit pants, An expensive silk cravat, An expensive wool pashmina |
+| A member of the audience hurrying to his seat | 1,568,938 to 1,663,860 | 2,407 | 2,407 | 112 |  |
+| An audience member rushing to get to her seat | 1,645,850 | 1,713 (9/9 fleecing) | 1,713 | 106 |  |
+| A New Yorker trying to find her seat | 1,534,839 to 1,610,481 | 1,843 | 1,843 | 110 | An expensive wool skirt |
+| A man in a hurry to find his seat | 1,592,571 | 1,741 (9/9 fleecing) | 1,741 | 5 | An expensive pair of loafers |
+| A New Yorker trying to find his seat | 1,482,773 to 1,503,515 | 724 | 724 | 110 | An expensive pair of suit pants |
+| A New Yorker (waiting in line) | 22,783 to 765,591 | 480 | 960 | 108 | An expensive pearl necklace, An expensive silk cravat, An expensive suitcoat, An expensive ladies wristwatch |
 | An audience member rushing to get to his seat | 33,982 to 38,564 | 1,200 | 1,200 | 2 |  |

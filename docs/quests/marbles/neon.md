@@ -6,6 +6,8 @@ Area/Rating: Pinnacle \[Mud\], Monster class: unknown to unknown
 
 #### Marble Instructions
 
+Gumballs can be bought ahead: put in the 25 coins and turn the crank as often as you like, use `keep all gumball`, and then `chew gum` anywhere. Each one takes about half a minute.
+
 NOTE: you will need coins in your inventory to obtain this marble. At 25 coins per attempt, it took one player 9 (225 coins) tries and another player 22 (550 coins) tries before obtaining the marble.
 
 1. From Center of Town, travel `2s, d, deposit 25 coins`

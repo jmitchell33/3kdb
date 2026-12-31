@@ -3,15 +3,29 @@
 **Fantasy**, mob class 106 to 545k
 
 - **Creator:** Tensor
+- **Align:** Evil - 5 (adult dark treant, black raven, dark treant (adult), dark treant (elder), skeletal bat)
 - **Rooms:** 140
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 15e, leave, 12e, 5n, w, 2s, sw, w, nw, enter mist, in, n, nw, n, ne, n, nw, n, ne, n, 5w, 4n
 - **Getting back:** 4s, 5e, s, sw, s, se, s, sw, s, se, s, enter mist, e, n, portal
-- **Bot mobs:** Dark treant, Skeletal bat
+- **Bot mobs:** Dark treant (young), Dark treant (adult), Dark treant (elder), Young dark treant, Adult dark treant, Elder dark treant, Skeletal bat, Shadow creature, Black raven
 - **Bots:** `treants`
+- **Note:** Every room gets a new name each time you enter, so only the exits tell the rooms apart
 - **More:** Dark forest of treants, deadly to the unprepared.
 
 [All areas](../areas.md)
+
+## Counted kills
+
+One bot round gave 32,905 coins (with 6/6 fleecing) and 58 items.
+
+| Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
+|---|---|---|---|---|---|
+| dark treant (elder) | 443,255 to 477,966 | 837 | 1,733 | 4 | a shard of treant bark |
+| dark treant (adult) | 185,687 to 211,341 | 1,584 | 1,909 | 3 | a shard of treant bark, A Tome of 'Harnessing the Chaos', Volume II, wooden hilt |
+| dark treant (young) | 76,769 to 80,537 | 625 | 1,478 | 1 | a shard of treant bark, coins (140), coins (869), A leather vial case |
+| skeletal bat | 29,316 to 29,591 | 410 | 820 | 1 |  |
+| black raven | 8,729 to 9,222 | 0 | 0 | 1 |  |
 
 ## Mob info
 

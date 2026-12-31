@@ -4,14 +4,14 @@
 
 - **Creator:** Drakacanus
 - **Align:** Good - 29 (alchemist, arachnomaniac, babette, baphomet, the baptiser, blob of living flesh, burly dockworker, ...) Evil - 11 (beautiful vampiress, cottonmouth snake, devil, evil spirit, evil-looking boggoblin, grave ghoul, ...) Neutral - 3 (barker, spider, wraith-form of cabal)
-- **Reset:** Natural, usually 30-50 minutes
-- **Rewards:** Quest - #96 Evil God Coins - none, the mobs carry no gold Items - A rattlesnake rattle (Snake), The bloated, half eaten remains of an adventurer (Boggoblin, Bat), A heavy pair of work gloves (Worker), A large crate (Worker), An amulet of the moon (Shifter), A staff with a strange holy symbol (Priest), A multicolored robe (Priest), A strange dagger (Man), A nasty, ash club (Peacekeeper), A lightly glowing, pine club (Peacekeeper)
+- **Rewards:** Quest - #1 Marbles (Saffron) Quest - #104 Evil God Coins - none, the mobs carry no gold Items - A rattlesnake rattle (Snake), The bloated, half eaten remains of an adventurer (Boggoblin, Bat), A heavy pair of work gloves (Worker), A large crate (Worker), An amulet of the moon (Shifter), A staff with a strange holy symbol (Priest), A multicolored robe (Priest), A strange dagger (Man), A nasty, ash club (Peacekeeper), A lightly glowing, pine club (Peacekeeper)
 - **Rooms:** 161
+- **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** enter, 3e, 2s, 2e, n, 4e
 - **Getting back:** 4w, s, 2w, 2n, 3w, vortex
-- **Note:** A rather unfriendly and unkept town that was previously under martial law, feel free to visit the area now though. Darkmoore is also home to the underground city, Midian. Additionally, if you go digging in the graveyard, you'll likely fall into Gug City. Midian is under the huge tree north of the swamp clearing: the shape shifter there keeps you out until it is killed. All four levels are on the map now (go midian). The child Babette is shielded by Rachel until Rachel is dead. Cabal keeps you out of the tabernacle until he is dead, and Baphomet is in the sanctum behind him. The alley well (d) leads to the Cthulhu cult's chamber, and the stairs under the statue there open only with the artifact of the Evil God quest (qdata evil god). The berserk caverns behind Narcisse carry a last warning that you may not come out alive. The Sleep Inn rents a room whose bed leads into a dream (wake to come back).
-- **Bot mobs:** Minion of Cthulhu, The Almighty Cthulhu, Baphomet, the Baptiser, A spider, The wraith-form of Cabal, A monster, Drummer, Flyer, A lady without any skin, Spectre, Dog-faced painter, A climber, A blob of living flesh, A man who's just skin and bones, A man sculpting, Arachnomaniac, A strange herbalist, Lori, Lylesburg, Narcisse, Alchemist, Devil, Shuna Sassi, Jackie, Babette, Rachel, Cabal, peacekeeper, grave ghoul, swirling chaotic, madman, Entry guard, priest, tired wife, small child, burly dockworker, ABarker, shape shifter, old hag, evil spirit, beautiful vampiress, cottonmouth snake, huge swamp bat, evil-looking boggoblin, The graveyard caretaker, The Sheriff of Darkmoore
+- **Bot mobs:** peacekeeper, grave ghoul, swirling chaotic, madman, Entry guard, priest, tired wife, small child, burly dockworker, ABarker, shape shifter, old hag, evil spirit, beautiful vampiress, cottonmouth snake, huge swamp bat, evil-looking boggoblin, The graveyard caretaker, The Sheriff of Darkmoore, A monster, Drummer, Flyer, A lady without any skin, Spectre, Dog-faced painter, A climber, A blob of living flesh, A man who's just skin and bones, A man sculpting, Arachnomaniac, A strange herbalist, Lori, Lylesburg, Narcisse, Alchemist, Devil, Shuna Sassi, Jackie, Peloquin, Rachel, Babette, The wraith-form of Cabal, Cabal, A spider, Baphomet, the Baptiser, Vampire, Gug, The Mask, Dr. Decker, A strange priest, Ghast
 - **Bots:** `darkmoore`, `darkmoore-midian`
+- **Note:** A rather unfriendly and unkept town that was previously under martial law, feel free to visit the area now though. Darkmoore is also home to the underground city, Midian. Additionally, if you go digging in the graveyard, you'll likely fall into Gug City. Midian is under the huge tree north of the swamp clearing: the shape shifter there keeps you out until it is killed. All four levels are on the map now (go midian). The child Babette is shielded by Rachel until Rachel is dead. Cabal keeps you out of the tabernacle until he is dead, and Baphomet is in the sanctum behind him. The alley well (d) leads to the Cthulhu cult's chamber, and the stairs under the statue there open only with the artifact of the Evil God quest (qdata evil god). The berserk caverns behind Narcisse carry a last warning that you may not come out alive. The Sleep Inn rents a room whose bed leads into a dream (wake to come back).
 - **More:** Difficulty among Chaos areas: easy. Lovecraft city good for low levels, mostly 2k or less, and mobs carry coins and items to donate. Cemetery in the south: ghouls, with bigger mobs in the furthest room of each direction, and an underground part mostly 150 but up to about 5k. Swamp in the north: 2-5 aggressive mobs a room, wimpy works. Midian lies north of the Swamp. Also leads to the Nightmare III part of the Chaos Cinemaplex, Darkmoore Mansion, Gug City and R'yleh. Has a shop.
 
 [All areas](../areas.md)
@@ -46,9 +46,11 @@ One bot round gave 2,336 coins (with 7/7 fleecing) and 64 items.
 | A strange herbalist | 4,933 | 0 | 0 | 0 |  |
 | Alchemist | 4,796 | 0 | 0 | 0 | Eyes |
 | Arachnomaniac | 3,486 | 0 | 0 | 0 |  |
+| A ravenous vampire | 2,980 to 3,144 | 0 | 0 | 0 |  |
 | A burly dockworker | 374 to 2,958 | 0 | 0 | 0 | A large crate, A heavy pair of work gloves |
+| A Cthonian | 2,885 | 0 | 0 | 0 |  |
 | A peacekeeper | 1,226 to 1,968 | 0 | 0 | 0 | Leather Armour, A small, oak club, A shining, pine club, A lightly glowing, ash club, A small, ash club, A long, birch club, A light, aspen club, A jagged, cedar club, A glowing, oak club, A light, birch club, A long, ash club, A short, elm club |
-| The graveyard caretaker | 1,432 to 1,782 | 0 | 0 | 0 | A bag, A new shovel |
+| The graveyard caretaker | 1,432 to 1,876 | 0 | 0 | 0 | A bag, A new shovel |
 | A blob of living flesh | 1,584 | 0 | 0 | 0 |  |
 | A priest | 950 to 1,581 | 0 | 0 | 0 | A multicolored robe, A staff with a strange holy symbol |
 | A grave ghoul | 373 to 786 | 0 | 0 | 0 |  |
@@ -58,6 +60,7 @@ One bot round gave 2,336 coins (with 7/7 fleecing) and 64 items.
 | An evil-looking boggoblin | 394 to 438 | 0 | 0 | 0 | The bloated, half eaten remains of an adventurer |
 | Drummer | 411 | 0 | 0 | 0 |  |
 | A shape shifter | 327 to 339 | 0 | 0 | 0 | An amulet of the moon |
+| A skeleton | 185 to 192 | 0 | 0 | 0 |  |
 | A man sculpting | 189 | 0 | 0 | 0 |  |
 | A lady without any skin | 183 | 0 | 0 | 0 | A thong bikini |
 | A cottonmouth snake | 84 to 85 | 0 | 0 | 0 | A rattlesnake rattle, An acorn |

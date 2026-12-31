@@ -3,11 +3,12 @@
 **Fantasy**, mob class 184 to 996k
 
 - **Creator:** Kohl and Timescape
+- **Align:** Neutral - 1 (dragon)
 - **Reset:** Natural, usually 30-50 minutes
 - **Getting there:** portal, 7w, 8s, e, charter tapan, 2e, se, 3s, se, 2s, climb cliff, cave, get coins
 - **Getting back:** out, w, out, d, sw, s, 2se, 4e, ne, e, 2ne, river, beach, climb onto raft, push off ...wait climb, 2n, nw, 3n, nw, 2w, board ferry ...wait w, 8n, 7e, portal
-- **Note:** the way in is unsolved. In the Tapan cliff cave, `get coins` (or gems) only calls a Dragon to guard its hoard, and killing it leaves you in the cave. The dragon probably carries you to its nest if it lives long enough. The Clifftop bird nest only holds a silver chain (`search nest`).
-- **More:** Two different areas share this name, one by Polanna and one by Kohl and Timescape. In Serinth. Much bigger than it looks. Outside the village are mobs of 2k to 14k. Further north is Cromm, the village of the Stone Giants, and past it cliffs and caves with dragons. Mostly good for low levels. There is another Dragon Isle by Polanna. Polanna has another area with the same name. Also seen there: Ogre, Savage warrior, Stone Giant, Large gator.
+- **Note:** Way in unsolved. In the Tapan cliff cave, get or take coins or gems only calls a Dragon to guard the hoard, and killing it leaves you in the cave. The dragon (about 9.4k HP, neutral) probably carries you to its nest if it lives long enough, so come without summons, pets or damage auras. It can be charmed. The Clifftop bird nest only holds a silver chain (search nest).
+- **More:** Two different areas share this name, one by Polanna and one by Kohl and Timescape. In Serinth. Much bigger than it looks. Outside the village are mobs of 2k to 14k. Further north is Cromm, the village of the Stone Giants, and past it cliffs and caves with dragons. Mostly good for low levels. There is another Dragon Isle by Polanna. Polanna has another area with the same name. Also seen there: Ogre, Savage warrior, Stone Giant, Large gator. Wayhaven library: The books place it south of Tapan, home of the Jeweled Dragons. They sense the prismatic jewel from far away unless it is hidden by magic.
 - **Wayhaven library:** The books place it south of Tapan, home of the Jeweled Dragons. They sense the prismatic jewel from far away unless it is hidden by magic.
 
 [All areas](../areas.md)
@@ -31,6 +32,7 @@ One bot round gave 26,003 coins (with 7/7 fleecing) and 207 items.
 | Zzylia, the Violet Faerie Dragon | 64,880 | 0 | 0 | 1 | miniature tools, Oak ring, A slender white gold wand, Ancient Green Dragon Scales, Ancient Sand Dragon Scales |
 | Cherstil, the Green Faerie Dragon | 64,326 | 0 | 0 | 1 | Amulet, Tin ring, Ceramic ring |
 | Ardis, the Ranger of Dragon Isle | 56,486 | 1,100 | 1,100 | 1 | Ardis's Longsword, Ardis's Sextachromatic Dragon Armour |
+| A Ruby Dragon | 36,867 to 38,591 | 0 | 0 | 1 |  |
 | Large green dragon | 30,430 to 34,241 | 972 | 981 | 0 | Large Green Dragon Scales, A piece of dragon bone |
 | Small green dragon | 12,545 to 25,966 | 346 | 705 | 0 | Small Green Dragon Scales |
 | Small blue dragon | 24,379 | 441 | 441 | 0 | Small Blue Dragon Scales |

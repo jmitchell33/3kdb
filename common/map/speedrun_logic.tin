@@ -165,15 +165,17 @@
     };
     .ad_get {$adKey};
     #format speedrunRealm {%l} {$adCur[realm]};
-};
+} {1};
 
 #NOP -- .speedrun_list <type> <realm> <words>: shows the speedruns that match all three, any of them can be empty.;
-#NOP -- Leaves how many it showed in speedrunCount.;
+#NOP -- Leaves how many match in speedrunCount. Past the first 100 the rest only shows after all (.list_cap in common/keywords.tin).;
 #alias .speedrun_list
 {
     #local sr_k 0;
     #local sr_low {};
     #var speedrunCount 0;
+    #list sr_rows create {};
+    #list sr_rows clear;
     #loop 1 &speedruns_name[] sr_k
     {
         #if {"%1" != "" && "$speedruns_type[$sr_k]" != "%1"}
@@ -196,9 +198,19 @@
                 #continue;
             };
         };
-        format_speedrun {$speedruns_name[$sr_k]} {$speedruns_desc[$sr_k]};
-        #math speedrunCount {$speedrunCount + 1};
+        #list sr_rows add {$sr_k};
     };
+    #var speedrunCount {&sr_rows[]};
+    .list_cap {$speedrunCount};
+    #loop 1 &sr_rows[] sr_k
+    {
+        #if {$sr_k > $listShow}
+        {
+            #break;
+        };
+        format_speedrun {$speedruns_name[$sr_rows[$sr_k]]} {$speedruns_desc[$sr_rows[$sr_k]]};
+    };
+    #unvar sr_rows;
 };
 
 #NOP -- speedruns [filters] [words]: the list of places go can walk to, with the filters and how to use them at the bottom.;
@@ -212,7 +224,10 @@
     #local sr_word {};
     #local sr_k 0;
     #local sr_title {};
-    #format sr_text {%l} {%0};
+    #local sr_ask {};
+    .list_ask {%0};
+    #local sr_ask {$listRest};
+    #format sr_text {%l} {$sr_ask};
     #replace sr_text { } {;};
     #list sr_words create {$sr_text};
     #loop 1 &sr_words[] sr_k
@@ -260,9 +275,9 @@
     #echo {<ccf>     Name                      Description        <088>};
     .speedrun_list {$sr_type} {$sr_realm} {$sr_search};
     #NOP -- A word that was read as a filter but found nothing is searched for as a word instead.;
-    #if {$speedrunCount == 0 && "$sr_search" == "" && "%0" != ""}
+    #if {$speedrunCount == 0 && "$sr_search" == "" && "$sr_ask" != ""}
     {
-        #format sr_search {%l} {%0};
+        #format sr_search {%l} {$sr_ask};
         #local sr_type {};
         #local sr_realm {};
         .speedrun_list {} {} {$sr_search};
@@ -270,9 +285,19 @@
     #echo {<ccf>  ---------------------------------------    <088>};
     #if {$speedrunCount == 0}
     {
-        #echo {<ccf>  No speedruns match <eed>%0<ccf>.    <088>};
+        .none_top;
+        #echo {<ccf>  No speedruns match <eed>$sr_ask<ccf>.    <088>};
+        .none_end;
     };
-    #elseif {"%0" == ""}
+    #elseif {$listShow < $speedrunCount}
+    {
+        #if {"$sr_ask" != ""}
+        {
+            #local sr_ask { $sr_ask};
+        };
+        .list_foot {$speedrunCount} {speedruns} {speedruns$sr_ask};
+    };
+    #elseif {"$sr_ask" == ""}
     {
         #echo {<ccf>  <fff>$speedrunCount<ccf> speedruns.    <088>};
     };

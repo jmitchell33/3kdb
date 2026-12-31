@@ -1,6 +1,17 @@
 #class {map_rides} {kill};
 #class {map_rides} {open};
 
+#NOP -- WHAT IS A RIDE?;
+#NOP --   A ride is anything that carries you and takes a while, like a shuttle, a boat, a train, an elevator or a long fall.;
+#NOP --   The problem: go sends all its moves at once. The moves after boarding would go out while you are still on the boat, and they would all fail.;
+#NOP --   The fix: at a ride, go stops, gets on, waits until you arrive, and then walks the rest by itself.;
+#NOP --   Example: go to a place across the sea walks to the dock, boards the ship, waits for the other shore and walks on.;
+#NOP --   Players don't have to do anything for it. Type ridestop to call it off (walkstop does the same for a step walk), and adata rides to see every ride.;
+#NOP --;
+#NOP -- RIDE OR STEP WALK?;
+#NOP --   Use a ride when something carries you and you have to wait.;
+#NOP --   Use a step walk (swalk, in common/areas/stepwalk.tin) when you walk yourself, but something can stop you on the way.;
+#NOP --;
 #NOP -- HOW GO AND +BOT GET ANYWHERE FROM ANYWHERE;
 #NOP --   The map finds the shortest way from the room you are in to the room you asked for.;
 #NOP --   Every connection on the way has to be an exit on the map. Two things need more than an exit.;
@@ -53,6 +64,11 @@
 #NOP -- Their boarding exits weigh 500 on the map, so a route only takes a bullet train when there is no way to walk there. The train can wait minutes, a walk is instant.;
 #NOP -- The disney monorail, the Houston to Midway shuttle, Cytel's ore shuttle and the Mega-Tokyo bullet train work that way. The monorail's emergency button puts you back where you boarded.;
 #NOP -- A craft that puts you ashore by itself, like the Wayhaven ferry, has inside (its room) and aboard (the start of the line when you get in) instead.;
+#NOP -- The nyc_shuttle rides are the subway train between Grand Central Terminal and Times Square in New York City.;
+#NOP -- The atlantis_in and atlantis_out rides are the airlock of Atlantis. It takes a few seconds to drain or fill once you breathe.;
+#NOP -- The beanstalk_up ride is the climb up the beanstalk at Jack's House. It takes about 15 seconds.;
+#NOP -- The rohm_river rides are the river in the Tunnels of the Rohm Giddor. The current takes you to the rocks under the bridge, and from there to the water wheel. The rohm_bridge ride is the jump off the bridge.;
+#NOP -- The phantom_ship ride is the swim out to the Phantom Ship. You pass out and wake up on its deck about 10 seconds later.;
 #NOP -- redbarchetta_song is the song at the CD shop of the Book Nook. It puts you on a train for a few seconds, and you leap off at the hill side.;
 #NOP -- The android_lift rides are the Android Showroom elevator. The button calls it, and the actions in maphelper.tin step in when the doors open.;
 #NOP -- cloudcity_cage is the way out through the Mouse Cage in Cloud City. The mouse runs you over and it takes about 4 seconds until you are back at the terminal.;
@@ -60,9 +76,19 @@
 #NOP -- The pegasus rides are the 10 second flight between Heaven and the clouds above it.;
 #NOP -- disney_mansion and disney_gallery are the doors of the haunted mansion and the wall of its picture gallery.;
 #NOP -- The hell_out ride is the two portals from the 6th plane out to the Portal of Evil, and it kills Cerberus when he is in the way.;
+#NOP -- The jigokudani rides are the climb up the icy mountainside to the hot springs and the slide back down.;
 #NOP -- The styx rides are the raft over the River Styx in Hell. The bell calls it, and the ferryman wants the Death Shroud worn (common/areas/rastafan_hell.tin).;
 #NOP -- A ride with fumble sends its board command again when the game says that line, since boarding can fail.;
+#NOP -- The colour_balloon rides are the silver balloon between the tower in Chaos and Night of Colour. It is boarded if it is there, and whistled for if not (modules/map/maphelper.tin).;
+#NOP -- The colour2_balloon rides are the same trip to Night of Colour 2.0, from the tower behind the loose brick.;
+#NOP -- The cow_boat rides are the HMS Pasture between the CowVille wharf and the Isle of Cows. The bell calls it, and boarding is tried again until it is in.;
+#NOP -- The cow_rocket rides are the rocket between CowVille and the Moo-n, with one map room inside it for each end. The in and back rides board it, and the button on the post calls it from the other end. The up and down rides are the launch.;
+#NOP -- The bungee rides are the jump on a vine from Hacketoff's Bridge. Flapping your arms only works after the vine has pulled you out of the river, so it is sent again until then.;
+#NOP -- prys_out is the way out of Prysmyia's room in the Ant Hole. The exits in there keep changing, so prys_exit tries until one lets you out (common/areas/misc_common.tin).;
+#NOP -- nastar_jump is the parachute jump from the NASTAR helicopter to the village. It puts the parachute on first and never jumps without one (modules/map/maphelper.tin).;
 #NOP -- deep_mountain_climb is the hidden way up in Deep Mountain. It searches until the illusionary ceiling shows, then climbs through it.;
+#NOP -- beer_boat is the racing boat in Brewery Swamp. Its button starts a trip of half a minute that throws you back onto the gazebo.;
+#NOP -- The vidaria rides are the stone arch between the Vidarian Wilds and the lava caves. A pebble jams its rod the first time, and from below the grate only slides after a search on the top step.;
 #NOP -- A ride with gone gives up at once when the game sends that line, for a craft that is not there.;
 #NOP -- mine_cart is the runaway cart in the Mine. It crashes at the bottom, and there is no cart until the area resets.;
 #NOP -- mine_chasm is the fall into the pit of the Mine, which takes about 16 seconds.;
@@ -83,6 +109,28 @@
 #NOP -- carnegie2_in is the door into Carnegie Hall 2.0. It buys the ticket first when you have none (common/areas/carnegie.tin).;
 #NOP -- The megatech rides are the D.C. Megatech elevators. A call ride steps into the car, and when its doors are shut the button by the door calls it (modules/map/maphelper.tin). A lift ride is a floor button inside the car.;
 #NOP -- The megatech chutes are the mail chutes on floor 300, a drop of a few seconds into the mailroom on the ground floor.;
+#NOP -- masque_gate is the iron gate of the graveyard in Ravenloft. It opens three seconds after the figurine is placed and stays open, so the ride also tries the plain step north (modules/map/maphelper.tin).;
+#NOP -- zodiac_arch is the archway out of the inner house of The Zodiac. It leads to any of the six houses around it, and the name of the house tells which.;
+#alias {.zodiac_house} {
+    #if {"$room_short" == "%*First House%*"} {
+        #map goto {29557};
+    };
+    #if {"$room_short" == "%*Third House%*"} {
+        #map goto {29565};
+    };
+    #if {"$room_short" == "%*Fifth House%*"} {
+        #map goto {29571};
+    };
+    #if {"$room_short" == "%*Seventh House%*"} {
+        #map goto {29577};
+    };
+    #if {"$room_short" == "%*Ninth House%*"} {
+        #map goto {29583};
+    };
+    #if {"$room_short" == "%*Eleventh House%*"} {
+        #map goto {29589};
+    };
+};
 #NOP -- roomline is the name of the room a ride ends in. The room reader takes the room line before any action here can see it,;
 #NOP -- so .rideRoomLine (modules/map/maphelper.tin) ends the ride on it. arrive can't, it only sees the lines below that one.;
 #NOP -- The tv rides find the roaming Chaos TV, the fridge rides the HUGE refrigerator, the erratio rides the Erratio Forest, the truck rides the Ice Cream Truck the pgs rides the greasy hamburger to PG's the hat rides the velvet witch hat to the Witch's Hat and the monkey rides the monkey doll to Monkeytown and the spooky rides the eighteenth hole flag to Spooky Pines and the kyoto rides the strange boy to Kyoto and the puddle rides the mud puddle to the Mud Puddle and the shoe rides the big red shoe to the Big Red Shoe and the sincity rides the chocolate cake to Sin City and the pyramid rides the Illuminati pyramid and the glass rides the magnifying glass to The Magic Fungus and the fairy rides the fairy to the Myth Area and the sausage rides the frankfurter to the Sausage Dimensions and the zodiac rides the USA Today to The Zodiac and the bingo, mist and plant rides the bingo ball, the mist and the mutant plants, see common/areas/chaos_tv.tin.;
@@ -93,6 +141,17 @@
         #delay {ride_arrived} {.ride_arrived} {0};
     } {
         #send {%0};
+    };
+};
+
+#NOP -- The carina rides are the Transporter Pod in the secret lab of Carina's Observatory. The button of the pod opens and shuts its door.;
+#NOP -- A shut door is opened first (.pod_door in modules/map/maphelper.tin). The technicians guard the way in, so they are killed.;
+#NOP -- carina_pod_back is the transponder from the souvenir stand. A flash comes after 10 seconds, but you only land in the pod after about 25.;
+#NOP -- mk_round is the minute between two rounds in the MK ][ Machine. Nothing is sent, the next round comes by itself.;
+#NOP -- The FIGHT! action in modules/map/maphelper.tin lands it and finds the room.;
+#alias {.mk_ready} {
+    #if {"$toggles[go_echo]" != "0"} {
+        #echo {<ffa>Waiting for the next round, it starts about a minute after a win.<088>};
     };
 };
 
@@ -293,6 +352,8 @@
 #NOP -- The room line comes before the arrive line there, so out glances to give a bot the room it moves on with.;
 #var ride_info {
     {rloft_mist}{{board}{enter mist}{arrive}{You find yourself }{room}{4315}{wait}{120}{appear}{Something shimmers into view.}{kill}{nightmare}{dead}{dealt the killing blow to Nightmare.}{after}{in}}
+    {jigokudani_climb}{{board}{climb}{arrive}{  You swing your leg over the ledge, pull yourself up, and arrive at}{room}{34260}{wait}{90}}
+    {jigokudani_slide}{{board}{d}{arrive}{You stumble to your feet and try to take in your new surroundings}{room}{1786}{wait}{90}}
     {glacier_climb}{{board}{climb glacier}{arrive}{You finally reach the top}{room}{37224}{wait}{60}}
     {glacier_slope}{{board}{slope}{arrive}{Exhilarated! You look back up the slope}{room}{23971}{wait}{60}}
     {hell_shaft}{{board}{d}{arrive}{You land on the hard stone ground with a}{room}{24048}{wait}{60}}
@@ -309,6 +370,7 @@
     {serinth2_trav1}{{board}{push 1}{arrive}{The traveler arrives at its destination.}{room}{28299}{wait}{30}}
     {serinth2_trav2}{{board}{push 2}{arrive}{The traveler arrives at its destination.}{room}{28300}{wait}{30}}
     {serinth2_trav3}{{board}{push 3}{arrive}{The traveler arrives at its destination.}{room}{28298}{wait}{30}}
+    {ferry_swamp}{{board}{charter swamp}{arrive}{The ferryman says: Well, }{room}{37111}{aboard}{You step into the small boat with }{inside}{15458}{wait}{150}}
     {ferry_types}{{board}{charter forest of types}{arrive}{The ferryman says: Well, }{room}{36663}{aboard}{You step into the small boat with }{inside}{15458}{wait}{150}}
     {ferry_tapan}{{board}{charter tapan}{arrive}{The ferryman says: Well, }{room}{38200}{aboard}{You step into the small boat with }{inside}{15458}{wait}{150}}
     {ferry_ryogi}{{board}{charter ryogi}{arrive}{The ferryman says: Well, }{room}{44577}{aboard}{You step into the small boat with }{inside}{15458}{wait}{150}}
@@ -322,6 +384,10 @@
     {erah_opening}{{board}{.erah_search}{arrive}{You begin searching the pathway and your magical orb glows}{room}{54471}{wait}{60}}
     {midway}{{board}{board shuttle}{dock}{Shuttlecraft}{docked}{The shuttle drops into the landing area with a loud boom!}{call}{d;u}{arrive}{The captain announces: Welcome to Midway Space Station.}{room}{8052}{wait}{360}}
     {houston}{{board}{board shuttle}{dock}{Shuttlecraft}{docked}{The shuttle drops into the landing area with a loud boom!}{call}{w;e}{arrive}{The captain announces: Welcome to Houston Transport Center.}{room}{14794}{wait}{360}}
+    {beer_boat}{{board}{push button}{arrive}{Looking down at the ground you see the small gazebo below.}{room}{17621}{wait}{60}}
+    {vidaria_down}{{board}{#send {search grate};#send {dislodge pebble};#send {turn rod}}{roomline}{(~) Vidarian Caverns}{room}{46201}{wait}{20}}
+    {vidaria_up}{{board}{#send {climb up};#send {search grate};#send {slide grate}}{arrive}{step up and out into the valley above.}{room}{34592}{wait}{20}}
+    {masque_gate}{{board}{#send {place figurine onto the silhouette};#send {n}}{roomline}{-=( A dark graveyard )=-}{room}{45402}{wait}{15}}
     {starcraft_pod}{{board}{enter}{arrive}{You feel a slight lurch as the shuttle slows down}{room}{8208}{wait}{60}}
     {calvin_comic}{{board}{read page}{arrive}{Your world is transformed! No more are you simply reading Calvin}{room}{23800}{wait}{60}}
     {phish_hole}{{board}{.phish_board}{arrive}{With the aid of your magic you succeed in climbing into the hole.}{room}{19967}{out}{glance}{wait}{90}}
@@ -335,6 +401,10 @@
     {pod_startrek}{{board}{enter}{arrive}{You gaze about as the room solidifies about you}{room}{1563}{wait}{60}}
     {pod_dune}{{board}{enter}{arrive}{You smell the faint odor of the spice as}{room}{29157}{wait}{60}}
     {pod_starwars}{{board}{enter}{arrive}{You step slightly closer to the craft}{room}{29129}{wait}{60}}
+    {mk_round}{{quiet}{1}{board}{.mk_ready}{arrive}{}{room}{48712}{wait}{100}}
+    {carina_pod_in}{{board}{#send {enter pod}}{arrive}{You walk into the metallic Pod!}{room}{34558}{wait}{120}{appear}{The technician prevents you from entering the pod chamber.}{kill}{technician}{dead}{dealt the killing blow to Technician.}{after}{#send {enter pod}}}
+    {carina_pod_out}{{board}{#send {out}}{arrive}{You exit the pod chamber and sigh in relief.}{room}{34545}{wait}{30}}
+    {carina_pod_back}{{board}{#send {swipe thumb}}{arrive}{and you now realize what that pulling force was.}{room}{34558}{wait}{60}}
     {mos_flight}{{board}{#send {n}}{arrive}{You disembark the Transport and head}{room}{29130}{wait}{60}}
     {mos_flight_back}{{board}{#send {s}}{arrive}{You disembark the Transport and shake}{room}{29129}{wait}{60}}
     {rloft_coach}{{board}{say home}{arrive}{You warily step out onto the cold, damp ground.}{room}{20756}{wait}{150}}
@@ -355,6 +425,8 @@
     {disney_station}{{board}{board}{dock}{monorail}{docked}{While you are waiting, %* monorail pulls into the station.}{arrive}{You feel the monorail lurch to a stop.}{room}{14793}{wait}{360}}
     {poobah_shuttle}{{board}{enter shuttle}{dock}{rickety shuttle}{docked}{The shuttle lands noisily into the bay.}{call}{n;s}{arrive}{The pilot coughs: Welcome to Landing pad.}{room}{29377}{leave}{out}{land}{29378}{docked_inside}{1}{wait}{360}}
     {poobah_shuttle_back}{{board}{enter shuttle}{dock}{rickety shuttle}{docked}{The shuttle lands noisily into the bay.}{call}{step platform;step platform}{arrive}{The pilot coughs: Welcome to Departure bay.}{room}{29377}{leave}{out}{land}{29376}{docked_inside}{1}{wait}{360}}
+    {nyc_shuttle}{{board}{enter}{dock}{GCT-TSQ Shuttle}{docked}{The doors on the train slide open.}{arrive}{A barely audible computer says: You have reached Times Square.}{room}{24177}{leave}{out}{land}{24181}{wait}{180}}
+    {nyc_shuttle_back}{{board}{enter}{dock}{GCT-TSQ Shuttle}{docked}{The doors on the train slide open.}{arrive}{A barely audible computer says: You have reached Grand Central Terminal.}{room}{24177}{leave}{out}{land}{24172}{wait}{180}}
     {xaxis_equinity}{{board}{board ship}{arrive}{You hop out onto the dock.}{room}{15913}{inside}{15912}{aboard}{You hop on board the giant airship}{wait}{120}}
     {equinity_xaxis}{{board}{board ship}{arrive}{You hop out onto the dock.}{room}{15875}{inside}{15912}{aboard}{You hop on board the giant airship}{wait}{120}}
     {pegasus_up}{{board}{mount pegasus}{arrive}{You dismount the pegasus.}{room}{45987}{inside}{45986}{aboard}{You mount the pegasus and it soars into the air.}{wait}{60}}
@@ -366,6 +438,13 @@
     {fallout1}{{board}{.fallout_door 1}{arrive}{The door panel chimes}{room}{3051}{out}{e}{wait}{360}}
     {fallout2}{{board}{.fallout_door 2}{arrive}{The door panel chimes}{room}{3094}{out}{s}{wait}{360}}
     {redbarchetta_song}{{board}{press play}{arrive}{You scream for joy as you leap from the train}{room}{42282}{wait}{30}}
+    {atlantis_in}{{board}{#send {breathe}}{arrive}{The airlock door swings open}{room}{37954}{wait}{30}}
+    {atlantis_out}{{board}{#send {breathe}}{arrive}{The airlock door swings open}{room}{37950}{wait}{30}}
+    {beanstalk_up}{{board}{#send {climb beanstalk}}{arrive}{You stop and catch your breath then you look and see}{room}{22751}{wait}{40}}
+    {rohm_bridge}{{board}{#send {jump north}}{arrive}{You manage to pull yourself onto the rocks}{room}{45759}{wait}{30}{busy}{1}}
+    {rohm_river}{{board}{#send {jump river}}{arrive}{You manage to pull yourself onto the rocks}{room}{45759}{wait}{30}{busy}{1}}
+    {rohm_river_out}{{board}{#send {s}}{arrive}{You grab onto the water wheel and climb out onto}{room}{7856}{wait}{40}{busy}{1}}
+    {phantom_ship}{{board}{#send {swim ship}}{arrive}{You awake in a strange place}{room}{25846}{wait}{40}}
     {android_lift_up}{{board}{push button}{arrive}{The elevator jerks to a halt and the doors open.}{room}{22684}{out}{out}{wait}{60}}
     {android_lift_down}{{board}{push button}{arrive}{The elevator jerks to a halt and the doors open.}{room}{5224}{out}{out}{wait}{60}}
     {woodsman_hollow}{{board}{climb into hollow}{arrive}{You reach the bottom of the cliff face}{room}{8048}{wait}{20}}
@@ -408,8 +487,8 @@
     {erratio_out}{{board}{.tv_out enter gap}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {alizarian_slow}{{board}{recite teleuteiu}{arrive}{Suddenly everything goes black.}{room}{23544}{wait}{60}}
     {alizarian_rug}{{board}{search rug}{arrive}{Suddenly everything goes black.}{room}{1650}{wait}{60}}
-    {alizarian_slope}{{board}{search slope}{arrive}{Forest Outside the Tower}{room}{23543}{wait}{60}}
-    {alizarian_hill}{{board}{search slope}{arrive}{Bottom of the hill}{room}{30602}{wait}{60}}
+    {alizarian_slope}{{board}{search slope}{roomline}{Forest Outside the Tower}{room}{23543}{wait}{60}}
+    {alizarian_hill}{{board}{search slope}{roomline}{Bottom of the hill}{room}{30602}{wait}{60}}
     {truck}{{board}{.truck_enter}{arrive}{You enter the truck with one thing on your mind}{room}{25241}{wait}{600}}
     {truck_out}{{board}{.tv_out out}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {pgs}{{board}{.pgs_enter}{arrive}{You eat the hamburger and your environment changes!}{room}{22330}{wait}{600}}
@@ -433,6 +512,23 @@
     {spooky_out}{{board}{.tv_out wash ball}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {kanga}{{board}{.kanga_enter}{arrive}{You grab for the ticket and disappear.}{room}{46506}{wait}{600}}
     {kanga_out}{{board}{.tv_out leave}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
+    {midgard}{{board}{.midgard_enter}{arrive}{As you read the runes, you being to feel yourself being pulled}{room}{38037}{wait}{600}}
+    {gamanon}{{board}{board ship}{arrive}{After sailing about an hour, you arrive at Gamanon's island.}{room}{38056}{wait}{30}}
+    {browning_lift}{{board}{untie knot;get piece;pry panel doors open;elevator}{arrive}{Finally, the doors open into another hallway.}{room}{48465}{wait}{60}}
+    {trailer}{{board}{#send {search ground}}{roomline}{Front room of a Trailer Home}{room}{3567}{wait}{30}}
+    {lego_nest_w}{{board}{.ll_nest w}{roomline}{Lego Cockroach Nest}{room}{41129}{wait}{60}{quiet}{1}}
+    {lego_nest_e}{{board}{.ll_nest e}{roomline}{Lego Cockroach Nest}{room}{41130}{wait}{60}{quiet}{1}}
+    {gug_dig}{{board}{.gc_dig}{arrive}{Tentacles come up from the ground and you are pulled under!}{room}{29819}{wait}{400}}
+    {gug_dig_down}{{board}{.gc_dig}{arrive}{The ground collapses underneath you, and you fall down a hole.}{room}{29820}{wait}{180}}
+    {snake_bridge}{{board}{.sp_cross}{roomline}{A dark room}{room}{26554}{wait}{120}}
+    {kimlark_ship}{{board}{.km_sail kimlark fore}{roomline}{The Kimlark Dock}{room}{27201}{wait}{60}}
+    {kimlark_ship_back}{{board}{.km_sail mainland aft}{roomline}{A Strange Dock}{room}{4307}{wait}{60}}
+    {verbeeg_ether}{{board}{enter circle}{roomline}{On a platform in the ether}{room}{36542}{wait}{30}}
+    {maze_west}{{board}{.mz_cross jumpwest}{roomline}{A crack in the floor}{room}{36178}{wait}{40}}
+    {maze_east}{{board}{.mz_cross jumpeast}{roomline}{A crack in the floor}{room}{36172}{wait}{40}}
+    {maze_fall}{{board}{#send {jump over crack}}{arrive}{BAM! You land on the ground}{room}{36175}{wait}{40}}
+    {manor_pit}{{board}{#send {leftstairs};#delay {mm_pit} {.mm_pit} {1.5}}{arrive}{and find yourself elsewhere...}{room}{45160}{wait}{60}}
+    {midgard_out}{{board}{.midgard_leave}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {jazz}{{board}{.jazz_enter}{arrive}{You cautiously enter the club.}{room}{42157}{wait}{600}}
     {jazz_out}{{board}{.tv_out s}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {dbz_taxi_out}{{board}{taxi}{arrive}{The trip is quickly over as the cab drops down into a clearing.}{room}{28943}{wait}{60}}
@@ -448,6 +544,7 @@
     {sausage}{{board}{.sausage_enter}{arrive}{The frankfurter SMACKS you so hard you wake up somewhere else!}{room}{17561}{wait}{600}}
     {sausage_out}{{board}{.tv_out_quiet exit}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {zodiac}{{board}{.zodiac_enter}{arrive}{Um, something just happened.  You're not where you were!}{room}{29557}{wait}{600}}
+    {zodiac_arch}{{board}{archway}{roomline}{A Crystalline Hallway%*House}{room}{29557}{wait}{30}{find}{1}{known}{.zodiac_house}}
     {zodiac_out}{{board}{.tv_out_quiet portal}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {bingo}{{board}{.bingo_enter}{roomline}{An open field (}{room}{22486}{wait}{600}}
     {bingo_out}{{board}{.tv_out_quiet out}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
@@ -457,6 +554,8 @@
     {plant_out}{{board}{.tv_out_quiet follow trail}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {geloe}{{board}{.roam_enter geloe}{roomline}{Inside the odd cottage}{room}{36328}{wait}{600}}
     {geloe_out}{{board}{.roam_out geloe}{arrive}{Back from Geloe's Cottage.}{room}{1535}{wait}{90}}
+    {dunebuggy}{{board}{.roam_enter dunebuggy}{roomline}{Inside a Dunebuggy}{room}{56145}{wait}{1500}}
+    {dunebuggy_out}{{board}{.roam_out dunebuggy}{arrive}{Back from the Dunebuggy.}{room}{14486}{wait}{90}}
     {tv_out}{{board}{.tv_out enter door}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {tv_out_vortex}{{board}{.tv_out enter vortex}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
     {tv_out_computer}{{board}{.tv_out enter computer}{arrive}{Back at the Center of Chaos.}{room}{196}{wait}{60}}
@@ -466,14 +565,14 @@
     {tng_up}{{board}{push pad}{arrive}{The shuttle door opens.}{room}{1566}{wait}{120}}
     {tng_down}{{board}{push pad}{arrive}{The shuttle door opens.}{room}{1564}{wait}{120}}
     {tng_lift}{{board}{push button}{arrive}{{The doors of the turbolift whoosh open|The turbolift is already here}}{room}{1569}{out}{turbolift}{wait}{90}}
-    {tng_bay}{{board}{say shuttle bay}{arrive}{The doors whoosh open}{room}{1569}{wait}{60}}
-    {tng_bridge}{{board}{say main bridge}{arrive}{The doors whoosh open}{room}{1570}{wait}{60}}
-    {tng_battle}{{board}{say battle bridge}{arrive}{The doors whoosh open}{room}{1574}{wait}{60}}
-    {tng_holodeck}{{board}{say holodeck}{arrive}{The doors whoosh open}{room}{1568}{wait}{60}}
-    {tng_transporter}{{board}{say transporter room}{arrive}{The doors whoosh open}{room}{5799}{wait}{60}}
-    {tng_engineering}{{board}{say engineering}{arrive}{The doors whoosh open}{room}{5801}{wait}{60}}
-    {tng_forward}{{board}{say ten forward}{arrive}{The doors whoosh open}{room}{30866}{wait}{60}}
-    {tng_sickbay}{{board}{say sick bay}{arrive}{The doors whoosh open}{room}{56139}{wait}{60}}
+    {tng_bay}{{board}{.tng_say shuttle bay}{arrive}{The doors whoosh open}{room}{1569}{wait}{60}}
+    {tng_bridge}{{board}{.tng_say main bridge}{arrive}{The doors whoosh open}{room}{1570}{wait}{60}}
+    {tng_battle}{{board}{.tng_say battle bridge}{arrive}{The doors whoosh open}{room}{1574}{wait}{60}}
+    {tng_holodeck}{{board}{.tng_say holodeck}{arrive}{The doors whoosh open}{room}{1568}{wait}{60}}
+    {tng_transporter}{{board}{.tng_say transporter room}{arrive}{The doors whoosh open}{room}{5799}{wait}{60}}
+    {tng_engineering}{{board}{.tng_say engineering}{arrive}{The doors whoosh open}{room}{5801}{wait}{60}}
+    {tng_forward}{{board}{.tng_say ten forward}{arrive}{The doors whoosh open}{room}{30866}{wait}{60}}
+    {tng_sickbay}{{board}{.tng_say sick bay}{arrive}{The doors whoosh open}{room}{56139}{wait}{60}}
     {styx_in}{{board}{.styx_raft}{arrive}{light you find yourself in another place}{room}{50756}{wait}{180}}
     {styx_out}{{board}{.styx_raft}{arrive}{light you find yourself in another place}{room}{50755}{wait}{180}}
     {hell_out}{{board}{.hell_climb_out}{arrive}{being.$}{room}{10377}{wait}{180}}
@@ -481,6 +580,20 @@
     {deep_mountain_climb}{{board}{search;climb wall}{arrive}{You climb up through the ceiling}{room}{37445}{fumble}{Whom do you wish to climb}{wait}{120}}
     {alpha_pod}{{board}{operate controls}{arrive}{Luckily you safely land here}{room}{823}{fumble}{{Nervously you fumble as you try to operate the controls!|You can't operate the controls with an alien present!}}{wait}{240}{find}{1}}
     {unicorn_swim}{{board}{swim}{arrive}{{washed up on a shore|and unusual place}}{room}{43474}{wait}{30}{find}{1}{again}{1}}
+    {colour_balloon}{{board}{board balloon}{arrive}{You step out of the basket, into forest.}{room}{16359}{fumble}{There is no reason to 'board' here}{wait}{180}}
+    {colour_balloon_back}{{board}{board balloon}{arrive}{You step out of the basket, into chaos.}{room}{16307}{fumble}{There is no reason to 'board' here}{wait}{180}}
+    {colour2_balloon}{{board}{board balloon}{arrive}{You step out of the basket, into forest.}{room}{16530}{fumble}{There is no reason to 'board' here}{wait}{180}}
+    {colour2_balloon_back}{{board}{board balloon}{arrive}{You step out of the basket, into chaos.}{room}{16527}{fumble}{There is no reason to 'board' here}{wait}{180}}
+    {cow_boat}{{board}{#send {ring bell};#send {board}}{arrive}{The boat pulls up at the Isle of Cows.}{room}{43750}{out}{exit}{fumble}{There is no reason to 'board' here.}{aboard}{-D-_Painted a gleaming green, the HMS Pasture}{inside}{30762}{wait}{240}}
+    {cow_boat_back}{{board}{#send {ring bell};#send {board}}{arrive}{The boat pulls up at the Cowville Wharf.}{room}{30761}{out}{exit}{fumble}{There is no reason to 'board' here.}{aboard}{-D-_Painted a gleaming green, the HMS Pasture}{inside}{30762}{wait}{240}}
+    {cow_rocket_in}{{board}{enter}{dock}{small rocket}{docked}{A rocket touches down!}{call}{push button}{arrive}{-D-_The inside of the rocket is quite small}{room}{53016}{wait}{120}}
+    {cow_rocket_up}{{board}{launch}{arrive}{The rocket bounces lightly as it touches down on the moo-n.}{room}{53018}{out}{exit}{wait}{60}}
+    {cow_rocket_back}{{board}{enter}{dock}{small rocket}{docked}{A rocket touches down!}{call}{push button}{arrive}{-D-_The inside of the rocket is quite small}{room}{22671}{wait}{120}}
+    {cow_rocket_down}{{board}{launch}{arrive}{The rocket touches down heavily on the landing pad.}{room}{53015}{out}{exit}{wait}{60}}
+    {bungee_down}{{board}{say interested}{arrive}{Hacketoff picks you up and throws you off the bridge}{room}{19948}{gone}{Hacketoff says: Sorry, you have tried to fly recently{.*}}{wait}{40}}
+    {bungee_up}{{board}{flap arms}{arrive}{Your feet hit the bottom of the bridge}{room}{19945}{fumble}{Whom do you wish to flap}{wait}{120}}
+    {prys_out}{{board}{prys_exit}{room}{12050}{wait}{300}}
+    {nastar_jump}{{board}{.nastar_jump}{inside}{42359}{aboard}{You leap out of the helicopter}{arrive}{You land in a village...}{room}{42364}{wait}{90}}
     {vilanthia_swim}{{board}{swim}{arrive}{You struggle onto the sandy beach of the island}{room}{36408}{wait}{60}{busy}{1}}
     {vilanthia_swim_back}{{board}{swim}{arrive}{You struggle onto the sandy beach of the mainland}{room}{14086}{wait}{60}{busy}{1}}
     {rutha_down}{{board}{.rutha_board pull arm}{arrive}{The stones of the floor somehow reform}{out}{stairs}{room}{30058}{wait}{20}}
@@ -525,6 +638,7 @@
     {megatech_lift_33225}{{board}{#send {push button 300}}{arrive}{The elevator slows down and stops}{room}{33225}{wait}{120}}
     {megatech_lift_33224}{{board}{#send {push button 250}}{arrive}{The elevator slows down and stops}{room}{33224}{wait}{120}}
     {megatech_call_33331}{{board}{#send {s};#send {look}}{arrive}{%*in the elevator.}{roomline}{An elevator}{room}{33331}{wait}{300}}
+    {megatech_call_33332}{{board}{#send {s};#send {look}}{arrive}{%*in the elevator.}{roomline}{An elevator}{room}{33332}{wait}{300}}
     {megatech_call_33468}{{board}{#send {w};#send {look}}{arrive}{%*in the elevator.}{roomline}{An elevator}{room}{33468}{wait}{300}}
     {megatech_call_33469}{{board}{#send {w};#send {look}}{arrive}{%*in the elevator.}{roomline}{An elevator}{room}{33469}{wait}{300}}
     {megatech_call_33556}{{board}{#send {e};#send {look}}{arrive}{%*in the elevator.}{roomline}{An elevator}{room}{33556}{wait}{300}}
@@ -788,8 +902,11 @@
     } {
         .ride_brief_off;
     };
-    .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
-    .ride_echo {type <cfc>ridestop<088> to stop it and drop the rest of the walk.};
+    #NOP -- A ride with quiet says something of its own when it is boarded, like the wait between two rounds in the MK ][ Machine.;
+    #if {"$ride_info[%1][quiet]" == ""} {
+        .ride_echo {boarding the $ride[name] ride, the rest of the walk goes on when it arrives.};
+        .ride_echo {type <cfc>ridestop<088> to stop it and drop the rest of the walk.};
+    };
     #if {"$ride_info[%1][docked]" != ""} {
         .ride_echo {waiting for it to come in.};
         #send {glance};
@@ -844,9 +961,15 @@
     #send !brief $brief_user;
 };
 
+#var ride_again_said {};
 #alias {.ride_board_again} {
     #if {"$ride[state]" == "wait"} {
-        .ride_echo {that did not work, trying again.};
+        #NOP -- Said once a ride, since aliens or other company can keep a board from working for a while.;
+        #if {"$ride_again_said" != "$ride[name]"} {
+            #var ride_again_said {$ride[name]};
+            .ride_echo {that did not work, trying again until it does.};
+            #delay {ride_again_said} {#var ride_again_said {}} {60};
+        };
         #NOP -- A board can be more than one command, like a search and then the climb, and send would join them into one.;
         #NOP -- The boarding mark keeps a board that is also a map exit from starting the ride over.;
         #var ride[boarding] {$ride[name]};
@@ -923,7 +1046,7 @@
     #if {"$ride[state]" != "wait" || "$ride[boarded]" != "0"} {
         #return;
     };
-    .ride_echo {stepping out and back in to call it.};
+    .ride_echo {calling it.};
     #list ride_call_steps create {$ride_info[$ride[name]][call]};
     #foreach {$ride_call_steps[%*]} {ride_call_one} {
         #send {$ride_call_one};
@@ -1044,7 +1167,7 @@
         };
     };
     #NOP -- A ride with no walk after it says so too, so anything waiting on it knows it landed.;
-    #if {"$ride[rest]" == ""} {
+    #if {"$ride[rest]" == "" && "$ride_info[$ride[name]][quiet]" == ""} {
         .ride_echo {arrived.};
     };
     #if {"$ride[rest]" != ""} {
@@ -1085,6 +1208,12 @@
         #var ride[find_rest] {$ride[rest]};
     };
     #var ride[rest] {};
+    #NOP -- A ride with known has an alias that knows the room by its name, so nothing has to be searched.;
+    #if {"$ride_info[$ride[name]][known]" != ""} {
+        $ride_info[$ride[name]][known];
+        .ride_found;
+        #return;
+    };
     #var ride_find_tries 1;
     #class {map_ride_find} {kill};
     #class {map_ride_find} {open};
@@ -1234,6 +1363,7 @@
 };
 
 #alias {.ride_giveup} {
+    #undelay {ride_timeout};
     .ride_brief_back;
     #undelay {ride_dock};
     #undelay {ride_call};
@@ -1251,6 +1381,9 @@
     };
     #elseif {"%1" == "stop"} {
         .ride_echo {<faa>the $ride[name] ride is stopped, and so is the walk. Use findhere if the map is off, then go again.<088>};
+    };
+    #elseif {"%1" == "blocked"} {
+        .ride_echo {<faa>you did not get to the $ride[name] ride, so it is off and the walk stops.<088>};
     };
     #else {
         .ride_echo {<faa>the $ride[name] ride never arrived, walk stopped. Use findhere and go again.<088>};
@@ -1285,6 +1418,7 @@
     #var roam_now[state] {idle};
     #undelay {roam_tick};
     #undelay {roam_try};
+    #class {roam_chase} {kill};
     #class {erah_open_wait} {kill};
     .ride_giveup {stop};
 };
