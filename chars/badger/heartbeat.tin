@@ -889,6 +889,8 @@
 #var bbox[calm] 0;
 #var bbox[noted] {};
 #var bbox[noted_morgue] 0;
+#var bbox[noted_xp] {};
+#var bbox[xp] 0;
 #NOP -- the mage_box speedrun room (common/map/speedruns.tin);
 #var bbox[room] 53386;
 #NOP -- heartbeats (2 seconds each) to wait for the walk back before giving up;
@@ -1166,12 +1168,27 @@
     .bbox_tick;
 };
 
-#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the Serinth ones, every Zodiac bot;
+#NOP -- @bbox_no_donate{}: 1 while a bot runs that never donates or sells its loot (badger_nodonate_bots and badger_nodonate_areas, config.tin).;
+#NOP -- No trip to the mage box, the shops or the morgue starts from them, whatever btoggle says.;
+#function {bbox_no_donate}
+{
+    #var result 0;
+    #regex {$bot[alias]} {^{$badger_nodonate_bots}$}
+    {
+        #var result 1;
+    };
+    #regex {$badger_epw[area]} {^{$badger_nodonate_areas}$}
+    {
+        #var result 1;
+    };
+};
+
+#NOP -- @bbox_no_morgue{}: 1 while a bot runs that never goes to the morgue, the badger_nodonate_bots, the Serinth ones, every Zodiac bot;
 #NOP -- and every D.C. Megatech bot, 1.0 and 2.0. The walk back up its elevators takes over ten minutes;
 #function {bbox_no_morgue}
 {
     #var result @bbox_serinth_bot{};
-    #regex {$bot[alias]} {^{czodiacs|dcmegatech}}
+    #regex {$bot[alias]} {^{czodiacs|zodiacs|dcmegatech}}
     {
         #var result 1;
     };
@@ -2109,9 +2126,10 @@
         #NOP -- but not in party mode, where you stay with the party. The coins are picked up on the way back;
         #NOP -- With keep or less on you the coins are not the weight, the loot is. Another bank trip would change nothing,;
         #NOP -- so the bags go to the mage box, and the coins are picked up on the way back.;
+        #var bbox[xp] @bbox_no_donate{};
         #if {"$coins_spilled" == "1" && "$party_shelter_mode" != "1" && "$my[score][coins]" != "" && $my[score][coins] <= $bbank[keep]}
         {
-            #if {$bbox[on]}
+            #if {$bbox[on] && !$bbox[xp]}
             {
                 #var bbox[want] box;
                 #var bbox[want_why] {coins spilled on the floor, the loot is too heavy};
@@ -2129,14 +2147,14 @@
             #var bbox[want_why] {coins spilled on the floor, you can't carry more};
             #var bbox[want_where] {the bank};
         };
-        #elseif {"$bshop_on" == "1" && "$gid[bags_full]" == "1"}
+        #elseif {!$bbox[xp] && "$bshop_on" == "1" && "$gid[bags_full]" == "1"}
         {
             #NOP -- ashopon: full bags are sold at the shops instead (ident sell in ident.tin);
             #var bbox[want] shop;
             #var bbox[want_why] {bags are full};
             #var bbox[want_where] {the shops};
         };
-        #elseif {$bbox[on] && "$gid[bags_full]" == "1"}
+        #elseif {!$bbox[xp] && $bbox[on] && "$gid[bags_full]" == "1"}
         {
             #var bbox[want] box;
             #var bbox[want_why] {bags are full};
@@ -2161,7 +2179,7 @@
             #var bbox[want_why] {$mshop[why]};
             #var bbox[want_where] {the mage shop};
         };
-        #elseif {"$bmorgue_on" == "1" && !@bbox_no_morgue{}}
+        #elseif {!$bbox[xp] && "$bmorgue_on" == "1" && !@bbox_no_morgue{}}
         {
             .bmorg_full;
             #NOP -- not while the wait after a busy morgue floor is on (morgue.tin);
@@ -2171,6 +2189,16 @@
                 #var bbox[want_why] {corpse storage is full};
                 #var bbox[want_where] {the morgue};
             };
+        };
+        #NOP -- Said once for each of these bots, so full bags are no riddle. The next bot that donates takes them.;
+        #if {$bbox[xp] && "$gid[bags_full]" == "1" && "$bbox[noted_xp]" != "$bot[alias]"}
+        {
+            #var bbox[noted_xp] {$bot[alias]};
+            .bbox_echo {bags are full, but nothing is donated or sold during the $bot[alias] bot.};
+        };
+        #if {!$bbox[xp]}
+        {
+            #var bbox[noted_xp] {};
         };
         #if {"$bbox[want]" == ""}
         {
@@ -2224,7 +2252,7 @@
                 };
                 #var bbox[kind] box;
             };
-            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1" && !@bbox_no_morgue{}}
+            #if {"$bbox[want]" != "morgue" && "$bmorgue_on" == "1" && "$bbox[noted_morgue]" != "1" && !$bbox[xp] && !@bbox_no_morgue{}}
             {
                 .bmorg_full;
                 #if {$bmorg[full] && @bmorg_ready{}}

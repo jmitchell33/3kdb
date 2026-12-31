@@ -4,6 +4,7 @@ Items from [Atlantis](../areas/atlantis.md) in Chaos. In the game: `idata atlant
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| Collar of Rauthgar |  |  | Dog |
 | A huge trident |  |  | Guard |
 | Slippery Scale Armour |  |  | Cro-magnon Man |
 | A trident | Weapon | WC 15 | Cro-magnon Man |

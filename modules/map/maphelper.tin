@@ -449,6 +449,7 @@
 #NOP -- A walk sends all its steps at once, so the check waits until two seconds after the last step that failed.;
 #NOP -- A running bot, a step walk and a ride look after their own steps.;
 #var walk_check_on 0;
+#var walk_block_room {};
 #alias {.walk_blocked} {
     #if {!&{map_run_dest} || "$map_run_dest" == ""} {
         #return;
@@ -463,6 +464,9 @@
     #if {!&{map_run_time} || $walk_now - $map_run_time > 10} {
         #return;
     };
+    #if {!$walk_check_on} {
+        #var walk_block_room {$room_short};
+    };
     #var walk_check_on 1;
     #delay {walk_check} {.walk_check} {2};
 };
@@ -474,8 +478,14 @@
 #alias {.walk_check} {
     #var walk_check_on 0;
     #var walk_dest {$map_run_dest};
+    #NOP -- A step was refused before you got to the ride, so it can never arrive. A boat or shuttle that docks looks after itself.;
+    #var walk_ride_off 0;
     #if {&{ride[state]} && "$ride[state]" == "wait"} {
-        #return;
+        #if {"$ride_info[$ride[name]][dock]$ride_info[$ride[name]][docked]" != "" || "$room_short" != "$walk_block_room"} {
+            #return;
+        };
+        #var walk_ride_off 1;
+        .ride_giveup {blocked};
     };
     #if {&{swalk[state]} && "$swalk[state]" != "idle"} {
         #return;
@@ -493,6 +503,12 @@
         #var run_then_vnum {};
     };
     #undelay {run_then_go};
+    #NOP -- The map had already gone through the ride, so it is put back in the room you are in.;
+    #if {$walk_ride_off && $go_lost} {
+        #echo {<faa>The walk stopped here: something is in the way. The lines above say what it is.<088>};
+        findhere-auto;
+        #return;
+    };
     #if {$go_lost} {
         #echo {<faa>The walk went wrong: something blocked the way, and the map is not in the room you are in.<088>};
         #if {"$walk_why" != ""} {
@@ -1098,7 +1114,10 @@
 
 #NOP Atlantis;
 #NOP -- The palace turns you back at the gates once you have done the Atlantis quest.;
-#action {^You fondly remember your adventures in Atlantis, and decide to leave$} {mapUndo} {2};
+#action {^You fondly remember your adventures in Atlantis, and decide to leave$} {
+    #var walk_why {the palace is closed to you, since you have done the Atlantis quest};
+    mapUndo;
+} {2};
 #NOP -- The guard at the pool only lets you dive with a magic bracelet from the cyclops treasure room.;
 #action {^The guard steps in front of you and says, 'You do not have the symbol$} {
     mapUndo;
@@ -3714,6 +3733,16 @@
 #action {^The Warrior will not let you invade her home any further.} {mapUndo}
 #action {^The warrior will not let you pass.} {mapUndo}
 
+#NOP Spaceport;
+#NOP -- The lever that takes you past Space Port Alpha is only there while you do the quest.;
+#NOP -- After it the game takes pull for the emote and asks for a name, like in the maze of the Drow Kingdom of fe dar Shad when its lever is missing.;
+#action {^Perform pull at whom?$} {
+    #if {"$room_short" == "%*Space Port Alpha%*"} {
+        #var walk_why {you can only get past Space Port Alpha while you do the Spaceport quest};
+    };
+    .mapStayed;
+} {2};
+
 #NOP Knight Training Arena;
 #NOP -- Once you enter a stage, every exit stays shut until all its challengers are beaten;
 #action {^You wouldn't want to disrespect the arena by leaving without facing your} {
@@ -4750,13 +4779,7 @@
 #action {^The guardian stands in your way!$} {.map_block guardian} {2};
 #action {^The guardian grabs you and pulls you back!$} {.map_block guardian} {2};
 #action {^You can't go that way.$} {.mapStayed} {2};
-#NOP -- The lever of the first maze level isn't always there, and pull is a soul without it.;
-#action {^Perform pull at whom?$} {
-    #map get roomarea pull_area;
-    #if {"$pull_area" == "The Drow Kingdom of fe dar Shad"} {
-        .mapStayed;
-    };
-};
+#NOP -- The lever of the first maze level isn't always there. That line is handled under Spaceport.;
 #NOP -- The passage behind the altar there (move altar) is too narrow for anyone with a lot in their bags.;
 #action {^You are carrying far too much to get through.$} {mapUndo} {2};
 #action {^The troll will not let you pass.} {mapUndo};

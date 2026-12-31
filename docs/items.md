@@ -1,6 +1,6 @@
 # Items
 
-The 5,669 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,670 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -33,7 +33,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Aquarium](items/aquarium.md) | 2 |
 | [Archon](items/archon.md) | 7 |
 | [Ashridge Acres](items/ashridgeacres.md) | 4 |
-| [Atlantis](items/atlantis.md) | 3 |
+| [Atlantis](items/atlantis.md) | 4 |
 | [Barney's Studio](items/barneysstudio.md) | 4 |
 | [BBN Planet](items/bbnplanet.md) | 3 |
 | [Beavis and Butthead](items/beavisandbutthead.md) | 4 |
