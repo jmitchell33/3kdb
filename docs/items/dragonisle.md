@@ -207,6 +207,11 @@ Items from [Dragon Isle](../areas/dragonisle.md) in Fantasy. In the game: `idata
 - **Weight:** light
 - **Examine:** A small, decorated, jade ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
+### Jasper ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, jasper ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Large Blue Dragon Scales
 
 - **Weight:** not too heavy
@@ -242,6 +247,16 @@ Items from [Dragon Isle](../areas/dragonisle.md) in Fantasy. In the game: `idata
 - **Seen on:** Baby Blue Dragon, Baby Black Dragon, Baby Red Dragon, Baby Cave Dragon
 - **Weight:** light
 - **Examine:** The sharp bone is about one foot in length. It still has some residue of the dragon left on it making the whole thing rather gruesome to look at. The material itself is strong, much like iron but are much more easily broken down to work with. Dragon bone is used primarily in jewelry but there are other more exotic uses such as potions. Since this is a reagent, you could study it for more information. It looks light.
+
+### Scaley Armour
+
+- **Weight:** not too heavy
+- **Examine:** A scaley armour. You cannot surmise what powers it may possess. An identification spell may reveal more information. It doesn't look too heavy.
+
+### Scaley Helmet
+
+- **Weight:** light
+- **Examine:** A scaley helmet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
 
 ### A slender crystal wand
 
@@ -283,5 +298,10 @@ Items from [Dragon Isle](../areas/dragonisle.md) in Fantasy. In the game: `idata
 - **WC in game:** 8 (edged)
 - **Weight:** not too heavy
 - **Examine:** This is the huge hammer with which Bron, the Smith of Dragonport, forges his wonderful creations. It is wonderful for pounding steel, however, it doesn't look like it would be a very effective weapon, due to its awkward size and weight. This weapon is in perfect condition. This weapon's classifications: 8 (edged) This weapon gains benefits from your mace weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+
+### Tin ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, tin ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 [All items](../items.md)

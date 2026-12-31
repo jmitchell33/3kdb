@@ -4,6 +4,7 @@ Items from [D.C. Megatech](../areas/dcmegatech.md) in Science. In the game: `ida
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| Average fragment of light |  |  | Enforcer |
 | The ghostly remnant of a powerful artifact |  |  | Enforcer |
 | The ghostly remnant of A visored helmet |  |  | Enforcer |
 | The ghostly remnant of Silver Megatech Security Armour |  |  | Enforcer |
@@ -13,6 +14,7 @@ Items from [D.C. Megatech](../areas/dcmegatech.md) in Science. In the game: `ida
 | Silver Megatech Security Armour | Heavy body | AC 180 | Enforcer |
 | A Tome of 'A Farmer's Journey', Volume II |  |  | Enforcer |
 | A Tome of 'Deep Delving', Volume II |  |  | Enforcer |
+| A Tome of 'Forge and Hammer', Volume II |  |  | Scout |
 | A Tome of 'Harnessing the Chaos', Volume I |  |  | Enforcer |
 | A visored helmet | Helmet | AC 97 | Enforcer |
 
@@ -55,6 +57,11 @@ Items from [D.C. Megatech](../areas/dcmegatech.md) in Science. In the game: `ida
 
 - **Weight:** light
 - **Examine:** This small notebook has the words 'Deep Delving II' scribbled on the cover, and a sketch of what might be a xorn with very big teeth. The name 'Daniel' is barely legible in the lower right hand corner. Inside are many notes and sketches about spelunking for minerals. Perhaps you can read it? Tradeskill : Miner Minimum Skill: 33 Trivial Skill: 66 It looks light.
+
+### A Tome of 'Forge and Hammer', Volume II
+
+- **Weight:** light
+- **Examine:** This heavy book is covered by an intricate and elegantly wrought metal framework, composed of gold and adamantium, with Cores of Frost embedded at each corner. The name 'Yvon' is only barely visible in the lower right hand corner of the framework, engraved so lightly that it is almost imperceptible. Perhaps you can read the tome? Tradeskill : Blacksmith Minimum Skill: 33 Trivial Skill: 66 It looks light.
 
 ### A visored helmet
 

@@ -1,6 +1,6 @@
 # Items
 
-The 5,670 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,849 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -15,7 +15,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 - [Pinnacle](#pinnacle) (3 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (371 items)
-- [Area not known](items/noarea.md) (841 items)
+- [Area not known](items/noarea.md) (942 items)
 
 ## Chaos
 
@@ -28,10 +28,10 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [A Spectral Warehouse](items/spectralwarehouse.md) | 2 |
 | [Alphabet Land](items/alphabetland.md) | 59 |
 | [Anchorman](items/anchorman.md) | 2 |
-| [Android Showroom](items/androidshowroom.md) | 2 |
+| [Android Showroom](items/androidshowroom.md) | 3 |
 | [Antietam Battlefield](items/antietambattlefield.md) | 7 |
 | [Aquarium](items/aquarium.md) | 2 |
-| [Archon](items/archon.md) | 7 |
+| [Archon](items/archon.md) | 8 |
 | [Ashridge Acres](items/ashridgeacres.md) | 4 |
 | [Atlantis](items/atlantis.md) | 4 |
 | [Barney's Studio](items/barneysstudio.md) | 4 |
@@ -54,12 +54,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Chaos Laundry](items/chaoslaundry.md) | 1 |
 | [Chaos Mall](items/chaosmall.md) | 27 |
 | [Chaos Museum](items/chaosmuseum.md) | 2 |
-| [Chaotic Sewers](items/chaoticsewers.md) | 233 |
+| [Chaotic Sewers](items/chaoticsewers.md) | 306 |
 | [Chicago Zoo](items/chicagozoo.md) | 6 |
 | [Chinese Checkers](items/chinesecheckers.md) | 3 |
 | [Cloud City](items/cloudcity.md) | 7 |
 | [Club Chaos](items/clubchaos.md) | 13 |
-| [CowVille](items/cowville.md) | 62 |
+| [CowVille](items/cowville.md) | 69 |
 | [CowVille Moofia](items/cowvillemoofia.md) | 10 |
 | [Crydee](items/crydee.md) | 13 |
 | [Da Freezer!](items/dafreezer.md) | 8 |
@@ -222,12 +222,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Abbey](items/abbey.md) | 14 |
 | [Aiden's Crypt](items/aidenscrypt.md) | 2 |
 | [Alagon's Hill](items/alagonshill.md) | 1 |
-| [Alizarian Forest](items/alizarianforest.md) | 8 |
+| [Alizarian Forest](items/alizarianforest.md) | 9 |
 | [Alizarian Tower](items/alizariantower.md) | 1 |
 | [Alley](items/alley.md) | 1 |
 | [Ancient Dolmen](items/ancientdolmen.md) | 1 |
 | [Ant Hole](items/anthole.md) | 69 |
-| [Arcanarton](items/arcanarton.md) | 38 |
+| [Arcanarton](items/arcanarton.md) | 54 |
 | [Around the Town of Angelo](items/aroundthetownofangelo.md) | 112 |
 | [Askar's Aviary](items/askarsaviary.md) | 1 |
 | [Askar's Manor](items/askarsmanor.md) | 29 |
@@ -246,7 +246,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Bukken Tunnels](items/bukkentunnels.md) | 1 |
 | [Carnelian's Lair](items/carnelianslair.md) | 1 |
 | [Catacombs](items/catacombs.md) | 42 |
-| [Catacombs 2.0](items/catacombs20.md) | 19 |
+| [Catacombs 2.0](items/catacombs20.md) | 25 |
 | [Cathedral](items/cathedral.md) | 1 |
 | [Cave](items/cave.md) | 1 |
 | [Cave Hideout](items/cavehideout.md) | 3 |
@@ -415,7 +415,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [The Abyss](items/abyss.md) | 1 |
 | [The Angel Garden](items/angelgarden.md) | 7 |
 | [The Barbarian Plains](items/barbarianplains.md) | 7 |
-| [The City of Westersea](items/cityofwestersea.md) | 7 |
+| [The City of Westersea](items/cityofwestersea.md) | 9 |
 | [The Dragon Realms](items/dragonrealms.md) | 3 |
 | [The Drow Kingdom of fe dar Shad](items/drowkingdomoffedarshad.md) | 73 |
 | [The Graveyard](items/graveyard.md) | 2 |
@@ -474,11 +474,11 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Buried Trailer](items/buriedtrailer.md) | 2 |
 | [Camazots](items/camazots.md) | 7 |
 | [Carnegie Hall](items/carnegiehall.md) | 2 |
-| [Carnegie Hall 2.0](items/carnegiehall20.md) | 16 |
+| [Carnegie Hall 2.0](items/carnegiehall20.md) | 19 |
 | [Contention Training Grounds](items/contentiontraininggrounds.md) | 6 |
 | [CybDom Inc.](items/cybdominc.md) | 2 |
 | [Cybers Insurance](items/cybersinsurance.md) | 5 |
-| [D.C. Megatech](items/dcmegatech.md) | 11 |
+| [D.C. Megatech](items/dcmegatech.md) | 13 |
 | [D.C. Megatech 2.0](items/dcmegatech20.md) | 7 |
 | [Dead-End Alley](items/deadendalley.md) | 1 |
 | [Desert Path](items/desertpath.md) | 1 |

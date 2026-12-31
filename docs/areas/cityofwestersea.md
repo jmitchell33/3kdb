@@ -19,13 +19,13 @@
 
 ## Counted kills
 
-One bot round gave 51,880 coins (with 7/7 fleecing) and 9 items, and 200 bonus eternal gxp was seen.
+One bot round gave 51,880 coins (with 7/7 fleecing) and 9 items, and 500 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| A gigantic gelatinous cube | 28,750,337 to 29,478,128 | 1,764 | 1,999 | 113 | The mother lode of all Christmas presents |
-| A massive ochre jelly | 8,768,689 to 9,826,153 | 1,554 | 1,718 | 21 | A strong lockbox made of steel, A slimy piece of corrosive ooze, A silk wrapped Christmas present |
-| A small gelatinous cube | 1,831,597 to 1,979,478 | 875 | 1,072 | 9 | A sturdy stone lockbox, A silk wrapped Christmas present, A hard square-shaped Christmas present, A strong lockbox made of steel, A slimy piece of corrosive ooze |
+| A gigantic gelatinous cube | 28,750,337 to 29,522,867 | 1,764 | 1,999 | 123 | The mother lode of all Christmas presents, Average fragment of might |
+| A massive ochre jelly | 8,768,689 to 9,826,153 | 1,554 | 1,718 | 109 | A silk wrapped Christmas present, A strong lockbox made of steel, A slimy piece of corrosive ooze, A ruined steel helmet |
+| A small gelatinous cube | 1,831,597 to 1,979,478 | 875 | 1,072 | 104 | A sturdy stone lockbox, A hard square-shaped Christmas present, A silk wrapped Christmas present, A strong lockbox made of steel, A slimy piece of corrosive ooze |
 
 ## Mob info
 

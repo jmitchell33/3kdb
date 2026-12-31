@@ -34,7 +34,7 @@ One bot round gave 924 coins (with 7/7 fleecing) and 10 items.
 | Spider | 17,747 to 19,460 | 0 | 0 | 0 |  |
 | Blue jay | 16,998 to 18,090 | 0 | 0 | 2 | Jay claws |
 | Ferret | 17,747 to 18,005 | 0 | 0 | 0 |  |
-| Slug | 14,393 to 16,256 | 0 | 0 | 1 |  |
+| Slug | 14,205 to 16,256 | 0 | 0 | 1 |  |
 | Garden Snake | 15,178 to 16,201 | 0 | 0 | 0 |  |
 | Cockroach | 13,320 to 15,408 | 0 | 0 | 0 |  |
 | Beetle | 11,504 to 14,315 | 0 | 0 | 0 | Beetle mandibles |

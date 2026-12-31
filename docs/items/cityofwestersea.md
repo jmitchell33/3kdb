@@ -5,7 +5,9 @@ Items from [The City of Westersea](../areas/cityofwestersea.md) in Fantasy. In t
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
 | Arachnid husk | Shield | AC 185 |  |
+| Average fragment of might |  |  | A gigantic gelatinous cube |
 | A broken fang {venomous} |  |  | A Massive Anyphaenid Sac Spider |
+| A ruined steel helmet | Helmet |  | A massive ochre jelly |
 | A slimy piece of corrosive ooze |  |  | A Massive Ochre Jelly, A small gelatinous cube |
 | A sticky cocoon (unyielding) | Ring | AC 270 | sac spider |
 | A strong lockbox made of steel |  |  | A Massive Ochre Jelly, A Small Gelatinous Cube |
@@ -18,6 +20,15 @@ Items from [The City of Westersea](../areas/cityofwestersea.md) in Fantasy. In t
 
 - **Resists:** edged 25, blunt 25, fire 10, ice 10, acid 40, poison 40, radiation 35
 - **Note:** 5% block
+
+### A ruined steel helmet
+
+- **Bind:** BOP, binds when you pick it up
+- **Resists in game:** 10 fire, 10 ice, 30 acid, 30 poison, 28 radiation
+- **Level:** 17
+- **Legendary:** yes
+- **Weight:** not too heavy
+- **Examine:** The once beautiful steel helmet has long since decayed and corroded into what now is before you. There isn't a single piece of metal left of the armour and it's a small miracle that it even holds together. Your first thought is to simply throw it away but as you are about to you detect a faint humming sound coming from the chin strap. Curiosity takes over and as you start to investigate the odd piece of armour you notice that a shimmering glow emanates from it, coating it as if it was the finest paint. This item is legendary and you cannot possess more than one. The helmet is in perfect condition. It has a magical glow about it. You must be level 17 to wear this. This armor has the following resistances: 10 fire, 10 ice, 30 acid, 30 poison, 28 radiation It doesn't look too heavy.
 
 ### A slimy piece of corrosive ooze
 

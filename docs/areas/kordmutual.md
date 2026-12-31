@@ -3,7 +3,7 @@
 **Science**, mob class 18k to 22k
 
 - **Creator:** Cletus
-- **Align:** Evil - 4 (five-year-old delinquent, truck driver, typical fat driver, typical male driver) Neutral - 2 (1973 plymouth duster, back from the dead, mitsubishi nightliner driven by a couple of five-year-olds)
+- **Align:** Evil - 4 (five-year-old delinquent, truck driver, typical fat driver, typical male driver) Neutral - 5 (1973 plymouth duster, back from the dead, ares roadster, trying to kill you, bmw poleis, giant mack truck, mitsubishi nightliner driven by a couple of five-year-olds)
 - **Rewards:** Quest - #66 Shadowrun Coins - about 4,540 from 86 kills (5/5 fleecing)
 - **Rooms:** 52
 - **Reset:** Normal
@@ -18,7 +18,7 @@
 
 ## Counted kills
 
-One bot round gave 7,656 coins (with 7/7 fleecing) and 1 item.
+One bot round gave 7,656 coins (with 7/7 fleecing) and 4 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
@@ -27,10 +27,10 @@ One bot round gave 7,656 coins (with 7/7 fleecing) and 1 item.
 | A BMW Poleis | 1,573 to 1,751 | 47 | 72 | 0 |  |
 | A Volkswagon Emperor | 1,573 to 1,750 | 49 | 84 | 1 |  |
 | An Aztech Uno | 1,598 to 1,723 | 26 | 74 | 0 |  |
-| A typical fat driver | 1,000 to 1,717 | 22 | 48 | 0 |  |
+| A typical fat driver | 1,000 to 1,717 | 22 | 48 | 0 | coins (40), coins (60) |
 | A typical teenage driver | 997 to 1,717 | 14 | 36 | 0 |  |
 | A typical male driver | 998 to 1,717 | 25 | 72 | 0 |  |
-| Truck driver | 997 to 1,717 | 532 | 720 | 0 |  |
+| Truck driver | 997 to 1,717 | 532 | 720 | 0 | coins (200) |
 | A typical female driver | 998 to 1,715 | 35 | 84 | 0 |  |
 | A rich bastard driver | 997 to 1,714 | 9 | 74 | 0 | coins (300) |
 | A typical commuter | 997 to 1,661 | 13 | 72 | 0 |  |

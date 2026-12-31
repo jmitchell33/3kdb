@@ -165,6 +165,11 @@ Items from [Symbearn Crypt](../areas/symbearncrypt.md) in Fantasy. In the game: 
 - **Weight:** light
 - **Examine:** This pretty little ring has no purpose other than the aesthetic. You may be able to get a good monetary price for it at the local trading post, however. The ring is in perfect condition. It has a magical glow about it. It looks light.
 
+### Quartz ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, quartz ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Sapphire ring
 
 - **Weight:** light
@@ -179,8 +184,8 @@ Items from [Symbearn Crypt](../areas/symbearncrypt.md) in Fantasy. In the game: 
 
 ### Turquoise ring
 
-- **Weight:** light
-- **Examine:** A small, decorated, turquoise ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+- **Weight:** very light
+- **Examine:** A small, decorated, turquoise ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
 
 ### Turquoise Ring of Corpse Reanimation
 

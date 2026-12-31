@@ -6,22 +6,28 @@ Items from [Catacombs 2.0](../areas/catacombs20.md) in Fantasy. In the game: `id
 |---|---|---|---|
 | A ancient battleaxe (enchanted) |  |  | A Skeleton (dwarven) |
 | An Anti-Vampire Flail (glowing) (enchanted) | Exotic | WC 32 | Ghoul Militia |
+| Average essence of ascension |  |  | A Vampire |
+| Average heart of water |  |  | A Vampire |
 | a battered suit of platemail (glowing) |  |  | A Vampire Runner |
 | a bone sword (glowing) (enchanted) | Sword | WC 64 | A Wandering Skeleton, A Vampire Soldier |
 | A chalky white club (glowing) | Mace | WC 37 | A Goblin Warrior |
 | A crafted axe (enchanted) |  |  | A Happy Dwarf |
+| Double Attacker Blade (glowing) (enchanted) |  |  | Duke of Vampires |
 | Golden Platemail | Heavy body | AC 29 | A Vampire Soldier, Duke of Vampires |
 | A Ragged Cloak (glowing) | Cloak | AC 56 | A Ghoul |
 | a rusty sword (glowing) | Sword | WC 27 | A Goblin Warrior |
 | Silver Platemail (glowing) | Heavy body | AC 137 | A Vampire Soldier |
 | Silver Slicer (glowing) (enchanted) | Sword | WC 36 | A Vampire Soldier |
 | A small crystal key | Key |  | A Guide of Catacombs |
+| A staff (enchanted) |  |  | A Goblin Lord |
 | A suit of battered chainmail (glowing) | Heavy body | AC 115 | A Vampire |
 | A suit of crimson enameled armour (glowing) |  |  | Duke of Vampires |
 | a suit of studded leather armor (glowing) | Heavy body | AC 126 | A Vampire Soldier |
 | a suit of tattered leather armor (glowing) | Heavy body | AC 70 | A Goblin Warrior |
 | a tarnished suit of platemail (glowing) | Heavy body | AC 130 | A Skeleton (dwarven) |
+| A Tome of 'To Serve Man', Volume I |  |  | A Vampire |
 | Wand of Power (glowing) (enchanted) | Exotic | WC 39 | An Old Druid |
+| A white suit of armour (glowing) | Heavy body | AC 222 | the room |
 | a worm eaten shield (glowing) | Shield | AC 60 | A Goblin Warrior |
 
 ## Details
@@ -130,6 +136,11 @@ Items from [Catacombs 2.0](../areas/catacombs20.md) in Fantasy. In the game: `id
 - **Weight:** not too heavy
 - **Examine:** An ancient suit of platemail, dented and tarnished from years of neglect. The plates are masterfully fitted together over the fine chain tabbard, creating a nearly seamless shell of pure mithril around you. Despite the years this ancient suit of armour have seen, you feel confident that it will protect you well. The armour is in pristine condition. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 32 edged, 28 blunt, 12 fire, 12 ice, 12 acid, 12 electric, 11 mind, 11 poison It doesn't look too heavy.
 
+### A Tome of 'To Serve Man', Volume I
+
+- **Weight:** light
+- **Examine:** This recipe and picture book is the first volume in the series 'To Serve Man', penned by none other than Fritz, whose happy, beaming face gazes out at you from the cover. Next to Fritz's head is a comic strip word bubble with the words 'Anybody can cook!'. Perhaps you can read it? Tradeskill : Chef Minimum Skill: 1 Trivial Skill: 33 It looks light.
+
 ### Wand of Power (glowing) (enchanted)
 
 - **Damage:** fire 39
@@ -137,6 +148,16 @@ Items from [Catacombs 2.0](../areas/catacombs20.md) in Fantasy. In the game: `id
 - **Level:** 17
 - **Weight:** light
 - **Examine:** This is an ancient wand used by powerful mages long ago. In the proper hands this small piece of wood could be a fearsome weapon. This weapon is in perfect condition. This weapon's classifications: 39 (fire) This weapon has extended capabilities. This weapon gains benefits from your exotic weapon skill. You must be level 17 to wield this weapon. This weapon deals fire damage. It looks light.
+
+### A white suit of armour (glowing)
+
+- **Resists:** edged 35, blunt 15, fire 23, ice 46, acid 24, electric 24, energy 34, radiation 21
+- **Before identify:** armour
+- **Drops as:** Armour (other items can share this look)
+- **Resists in game:** 35 edged, 15 blunt, 23 fire, 36 ice, 24 acid, 39 electric, 34 energy, 21 radiation
+- **Level:** 17
+- **Weight:** heavy
+- **Examine:** This armour is formed from magically fusing the bones of mystical creatures. It will provide excellent protection in combat The armour feels slightly chilly to the touch. The armour is in pristine condition. It has a magical glow about it. It appears to be heavy armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 35 edged, 15 blunt, 23 fire, 36 ice, 24 acid, 39 electric, 34 energy, 21 radiation It looks heavy.
 
 ### a worm eaten shield (glowing)
 

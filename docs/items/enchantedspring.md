@@ -134,6 +134,7 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 ### Green Dragon Shield
 
 - **Resists:** edged 14, blunt 9, fire 11, ice 11, poison 16
+- **Drops as:** Bone White Shield, Dragonscale Shield (other items can share this look)
 - **Resists in game:** 14 edged, 9 blunt, 11 fire, 11 ice, 16 poison
 - **Level:** 10
 - **Weight:** not too heavy
@@ -211,10 +212,20 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 - **Spawns:** every reset on Ashly Fae, also random on mobs that carry random potions
 - **About:** Drinking it moves your alignment toward good at once. Each is a small shift, but they add up. Fantasy realm.
 
+### Quartz ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, quartz ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Ruby ring
 
 - **Weight:** light
 - **Examine:** A small, decorated, ruby ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Sapphire Amulet
+
+- **Weight:** light
+- **Examine:** A sapphire amulet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
 
 ### Silver broadsword
 
@@ -252,6 +263,11 @@ Items from [Enchanted Spring](../areas/enchantedspring.md) in Fantasy. In the ga
 - **Resists in game:** 6 edged, 8 blunt, 7 fire, 7 ice
 - **Weight:** light
 - **Examine:** This is tan brown armour made from a mix of hard boiled leather and silver attachments. It comfortably covers the neck, torso, pelvis, upper thighs and forarms, while offering meager defense against fang bludgeon, claw and the elementals. As a bonus, its semi-expanding materials would snuggly fit over most forms, giving those who like to look sexy an opportunity to show it. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 6 edged, 8 blunt, 7 fire, 7 ice It looks light.
+
+### Tin ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, tin ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### White Robes (Glimmering)
 

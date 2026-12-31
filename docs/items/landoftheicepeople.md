@@ -27,6 +27,11 @@ Items from [Land of the Ice People](../areas/landoftheicepeople.md) in Fantasy. 
 
 ## Details
 
+### Bloodstone ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, bloodstone ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Ceramic flask (empty)
 
 - **Weight:** light

@@ -443,7 +443,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### An ankh necklace
 
 - **Before identify:** amulet
-- **Drops as:** A blue stone necklace (other items can share this look)
+- **Drops as:** A blue stone necklace, Metallic Amulet (other items can share this look)
 - **Weight:** light
 - **Examine:** A gold link chain supporting a small blue stone carving. The ankh is the ancient and hallowed symbol of Life and Virtue. The necklace itself is made out of gold links, and the ankh itself is made from lapis luzi. The ankh can best be described as looking like a cross with an oval upon the top instead of a straight line. The amulet is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -704,7 +704,6 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 
 ### Chainmail +1
 
-- **Before identify:** armour
 - **Drops as:** Iron Chainmail (other items can share this look)
 - **Resists in game:** 11 edged, 11 blunt, 4 fire, 4 ice, 4 poison, 4 radiation
 - **Weight:** light
@@ -814,6 +813,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Crystal Ball of Scrying
 
 - **Before identify:** misc
+- **Drops as:** Crystal ball (other items can share this look)
 - **Examine:** This is the most common form of the scrying device, a crystal sphere of about 1/2' diameter. To view someone through it, type 'gaze \<person\>'.
 
 ### Crystalline Cloak of Amethyst
@@ -905,6 +905,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Double-edged axe of Flame (enchanted)
 
 - **Before identify:** axe
+- **Drops as:** A very sharp, onyx double-edged axe (enchanted), A nicked, mithril double-edged axe (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged) 20 (fire)
 - **Level:** 10
 - **Weight:** light
@@ -939,6 +940,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Double-Shadow Dirk
 
 - **Before identify:** dagger
+- **Drops as:** A wicked, steel dirk (other items can share this look)
 - **WC in game:** 16 (edged)
 - **Level:** 10
 - **Weight:** light
@@ -947,6 +949,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Double-Shadow Kynac
 
 - **Before identify:** dagger
+- **Drops as:** A wicked, steel kynac (other items can share this look)
 - **WC in game:** 16 (edged)
 - **Level:** 10
 - **Weight:** light
@@ -1003,6 +1006,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A dwarven double-edged axe (enchanted)
 
 - **Before identify:** axe
+- **Drops as:** A finely crafted double-edged axe (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged)
 - **Weight:** light
 - **Examine:** A finely crafted double-edged axe forged in the deep depths of the mountains by the dwarves. It is a splendid weapon to admire. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon has extended capabilities. This weapon gains benefits from your two-handed axe weapon skill. This weapon deals edged damage. It looks light.
@@ -1248,7 +1252,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Glass Ring of Acid Protection
 
 - **Before identify:** ring
-- **Drops as:** Glass ring (other items can share this look)
+- **Drops as:** Glass ring, Titanium ring (other items can share this look)
 - **Resists in game:** 20 acid
 - **Level:** 10
 - **Weight:** light
@@ -1372,6 +1376,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Gormandizer Cloak
 
 - **Before identify:** cloak
+- **Drops as:** Cloak (other items can share this look)
 - **Resists in game:** 5 edged, 5 blunt, 5 fire, 6 ice, 5 electric
 - **Weight:** not too heavy
 - **Examine:** A patchwork of pockets of varying sizes adorns this cloak. The added fabric lends to the weight of the mantle\\; yet offers an interesting addition to your carrying space. The Cloak of Pockets utilizes a magical link with the Ethereal Plane in order to increase its carrying capacity. Unfortunately, that bridge between planes is sometimes weakened by supernatural forces concentrated upon the cloak during battle. Occasionally, this stressing perverts the link -- causing it to send items to the Ethereal Plane with no means of recovery. The cloak is in perfect condition. This armor has the following resistances: 5 edged, 5 blunt, 5 fire, 6 ice, 5 electric It doesn't look too heavy.
@@ -1439,7 +1444,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Handaxe of Heat (enchanted)
 
 - **Before identify:** axe
-- **Drops as:** An engraved, platinum handaxe (enchanted) (other items can share this look)
+- **Drops as:** An engraved, platinum handaxe (enchanted), A lightly glowing, bronze handaxe (enchanted) (other items can share this look)
 - **WC in game:** 10 (edged) 15 (fire)
 - **Weight:** light
 - **Examine:** These axes are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the axe is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (edged) 15 (fire) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged and fire damage. It looks light.
@@ -1629,7 +1634,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Kindjal
 
 - **Before identify:** sword
-- **Drops as:** A double-bladed, platinum shortsword, A double-bladed, iron shortsword, A double-bladed, silver shortsword (other items can share this look)
+- **Drops as:** A double-bladed, platinum shortsword, A double-bladed, iron shortsword, A double-bladed, silver shortsword, A double-bladed, jade shortsword (other items can share this look)
 - **WC in game:** 5 (edged)
 - **Weight:** light
 - **Examine:** This is a double-bladed shortsword with a slightly curved blade designed for use in shield-fighting. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It looks light.
@@ -1999,7 +2004,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Necklace of Missiles
 
 - **Before identify:** amulet
-- **Drops as:** Metallic Amulet, A ruby necklace, Amulet (other items can share this look)
+- **Drops as:** Metallic Amulet, A ruby necklace, Amulet, A blue stone necklace (other items can share this look)
 - **Weight:** light
 - **Examine:** This amulet looks very curious. This is an ornate golden necklace with a single ruby encrusted in its center. Around the necklace are inscribed whirling patterns. The back of the necklace reads "hernatz". The necklace is in perfect condition. It has a magical glow about it. It looks light.
 
@@ -2162,7 +2167,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A piece of cloth
 
 - **Before identify:** armour
-- **Drops as:** Cloth Armour (other items can share this look)
+- **Drops as:** Cloth Armour, Armour (other items can share this look)
 - **Resists in game:** 2 edged, 2 blunt, 4 ice
 - **Weight:** light
 - **Examine:** Cut and sewn into the shape of a suit of armour, this thick piece of white cloth is a generic and weak sort of armour. In fact, the only real benefit from wearing this is that it's very lightweight. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 2 edged, 2 blunt, 4 ice It looks light.
@@ -2368,7 +2373,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sharp Machete
 
 - **Before identify:** dagger
-- **Drops as:** A small, gold machete, A small, obsidian machete (other items can share this look)
+- **Drops as:** A small, gold machete, A small, obsidian machete, A small, granite machete (other items can share this look)
 - **WC in game:** 3 (edged)
 - **Weight:** light
 - **Examine:** A small machete that looks quite sharp. This weapon is in perfect condition. This weapon's classifications: 3 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
@@ -2383,7 +2388,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Sharp Sai
 
 - **Before identify:** dagger
-- **Drops as:** A small, onyx sai, A small, steel sai (other items can share this look)
+- **Drops as:** A small, onyx sai, A small, steel sai, A small, mithril sai (other items can share this look)
 - **WC in game:** 5 (edged)
 - **Weight:** light
 - **Examine:** A small sai that looks quite sharp. This weapon is in perfect condition. This weapon's classifications: 5 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
@@ -3058,7 +3063,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### Warhammer of Heat (enchanted)
 
 - **Before identify:** mace
-- **Drops as:** A shining, sardonyx warhammer (enchanted), A wicked, ebony warhammer (enchanted) (other items can share this look)
+- **Drops as:** A shining, sardonyx warhammer (enchanted), A wicked, ebony warhammer (enchanted), A glowing, granite warhammer (enchanted) (other items can share this look)
 - **WC in game:** 10 (blunt) 4 (fire)
 - **Weight:** light
 - **Examine:** These maces are classically forged by pyromancers of considerable power. Rumor holds that the fiery mage captures a fragment of a fire elemental's essence and traps it within the metallic composition of the weapon. It is surmised that the strength of the mace is dependent upon the abundance of the entrapped creature's soul. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) 4 (fire) This weapon has extended capabilities. This weapon gains benefits from your mace weapon skill. This weapon deals blunt and fire damage. It looks light.
@@ -3076,7 +3081,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### White Dragon Boots
 
 - **Before identify:** boots
-- **Drops as:** Scaley Boots (other items can share this look)
+- **Drops as:** Scaley Boots, Boots (other items can share this look)
 - **Resists in game:** 3 edged, 3 blunt, 1 fire, 10 ice, 1 acid, 1 poison, 3 radiation
 - **Weight:** light
 - **Examine:** These white scaley boots will provide greater protection from the white dragon's devastating breath weapon, and other forms of attacks which are similarly related. The boots are in perfect condition. This armor has the following resistances: 3 edged, 3 blunt, 1 fire, 10 ice, 1 acid, 1 poison, 3 radiation It looks light.

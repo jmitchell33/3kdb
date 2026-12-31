@@ -7,13 +7,16 @@ Items from [Carnegie Hall 2.0](../areas/carnegiehall20.md) in Science. In the ga
 | a black beanie hat | Helmet | AC 36 | The Edge |
 | A black onyx ring | Ring | AC 28 | Mel Brooks |
 | An expensive diamond ring | Ring |  | A Polite Audience Member |
+| An expensive ladies wristwatch | Other | AC 20 | A New Yorker |
 | An expensive mens wristwatch | Other | AC 15 | A Polite Audience Member |
-| An expensive pair of loafers | Boots | AC 40 | A Sleeping Audience Member |
+| An expensive pair of loafers | Boots | AC 40 | A Sleeping Audience Member, An Audience Member |
 | An expensive pair of stilettos | Boots | AC 40 | A Polite Audience Member, An Audience Member, Angry Audience Member |
-| An expensive pair of suit pants | Greaves | AC 32 | A Polite Audience Member |
-| An expensive pearl necklace | Amulet | AC 12 | A New Yorker |
-| An expensive silk cravat | Amulet | AC 12 | Angry Audience Member |
+| An expensive pair of suit pants | Greaves | AC 32 | A Polite Audience Member, A Sleeping Audience Member, An Audience Member |
+| An expensive pearl necklace | Amulet | AC 12 | A New Yorker, A Polite Audience Member |
+| An expensive silk cravat | Amulet | AC 12 | Angry Audience Member, A New Yorker, A Sleeping Audience Member and 1 more |
 | An expensive titanium ring | Ring | AC 16 | A Sleeping Audience Member |
+| An expensive wool pashmina | Cloak | AC 72 | A Sleeping Audience Member |
+| An expensive wool skirt | Greaves | AC 48 | An Audience Member |
 | a pair of purple shades (scaler 130) | Other | AC 42 | Bono |
 | A seven chain diamond necklace | Amulet | AC 56 |  |
 | x53.3 high-voltage taser baton | Exotic | WC 30 | A Large Usher |
@@ -42,6 +45,13 @@ Items from [Carnegie Hall 2.0](../areas/carnegiehall20.md) in Science. In the ga
 - **Resists in game:** 6 edged, 6 blunt, 4 fire, 4 acid, 2 electric, 1 mind, 1 radiation
 - **Weight:** light
 - **Examine:** This is a very expensive white gold ring with six diamonds embedded into the middle of the band which throw out sparkles of red and green. The ring is in pristine condition. It looks more durable than other armors of its type. It looks technologically superior... This armor has the following resistances: 6 edged, 6 blunt, 4 fire, 4 acid, 2 electric, 1 mind, 1 radiation It looks light.
+
+### An expensive ladies wristwatch
+
+- **Resists:** edged 4, blunt 6, fire 1, acid 1, electric 2, mind 5, energy 1
+- **Resists in game:** 8 edged, 7 blunt, 2 fire, 2 acid, 4 electric, 4 mind, 3 poison
+- **Weight:** not too heavy
+- **Examine:** This is a very expensive delicate wristwatch with six small diamonds set into the pearl white face. The ivory leather strap has been accented with yellow and purple stitching. The time is currently seven am. The other is in pristine condition. It looks technologically superior... This armor has the following resistances: 8 edged, 7 blunt, 2 fire, 2 acid, 4 electric, 4 mind, 3 poison It doesn't look too heavy.
 
 ### An expensive mens wristwatch
 
@@ -81,6 +91,7 @@ Items from [Carnegie Hall 2.0](../areas/carnegiehall20.md) in Science. In the ga
 ### An expensive silk cravat
 
 - **Resists:** edged 2, blunt 4, ice 2, acid 2, energy 2
+- **Seen on:** Angry Audience Member, A New Yorker, A Sleeping Audience Member, A Polite Audience Member
 - **Resists in game:** 4 edged, 8 blunt, 4 ice, 1 electric, 3 mind, 2 energy, 2 radiation
 - **Weight:** light
 - **Examine:** This is a very expensive cravat made from the finest silk, printed in a paisley pattern of blue and purple. It is held in place with six gold tie pins. The amulet is in pristine condition. It looks technologically superior... This armor has the following resistances: 4 edged, 8 blunt, 4 ice, 1 electric, 3 mind, 2 energy, 2 radiation It looks light.
@@ -91,6 +102,21 @@ Items from [Carnegie Hall 2.0](../areas/carnegiehall20.md) in Science. In the ga
 - **Resists in game:** 5 edged, 7 blunt, 2 fire, 7 acid, 1 mind, 1 energy, 1 poison
 - **Weight:** light
 - **Examine:** This is a very expensive titanium ring with six gold bands running around it. An unusual green lustre to the gold is offset nicely by the slightly red sheen of the titanium. The ring is in pristine condition. It looks more durable than other armors of its type. It looks technologically superior... This armor has the following resistances: 5 edged, 7 blunt, 2 fire, 7 acid, 1 mind, 1 energy, 1 poison It looks light.
+
+### An expensive wool pashmina
+
+- **Resists:** edged 16, blunt 16, fire 7, acid 5, electric 8, energy 10, poison 5, radiation 5
+- **Resists in game:** 16 edged, 15 blunt, 12 fire, 5 acid, 6 mind, 5 energy, 9 poison, 4 radiation
+- **Level:** 10
+- **Weight:** heavy
+- **Examine:** This is a very expensive dark wool pashmina with red and dark green threads running through the fabric, and six lines of silver thread around the hem. The cloak is in pristine condition. It looks technologically superior... You must be level 10 to wear this. This armor has the following resistances: 16 edged, 15 blunt, 12 fire, 5 acid, 6 mind, 5 energy, 9 poison, 4 radiation It looks heavy.
+
+### An expensive wool skirt
+
+- **Resists:** edged 9, blunt 9, fire 1, ice 5, acid 8, electric 3, mind 5, radiation 8
+- **Resists in game:** 9 edged, 9 blunt, 7 fire, 7 ice, 1 electric, 3 mind, 9 energy, 3 poison
+- **Weight:** not too heavy
+- **Examine:** This is a very well tailored knee length skirt made from the finest quality Merino wool, with six pleats at the hemline. A slit in the side of the skirt reveals a pink silk lining hand stitched with blue thread. The greaves are in pristine condition. It looks technologically superior... It appears to be light armour for a player of your level. This armor has the following resistances: 9 edged, 9 blunt, 7 fire, 7 ice, 1 electric, 3 mind, 9 energy, 3 poison It doesn't look too heavy.
 
 ### a pair of purple shades (scaler 130)
 

@@ -9,6 +9,7 @@ Items from [Alizarian Forest](../areas/alizarianforest.md) in Fantasy. In the ga
 | Average fragment of knowledge |  |  | Undead Ghost |
 | Average fragment of the unseen |  |  | Undead Lich |
 | Average fragment of willy |  |  | Undead Mummy |
+| Legendary fragment of shadow |  |  | Undead Werebeast |
 | Necromancer Rod | Polearm | WC 5 | Undead Lich, Undead Werebeast, Undead Vampire and 1 more |
 | shred of birch bark |  |  | Undead Vampire, Undead Ghost, Undead Mummy and 1 more |
 | Tattered Robe | Cloak |  | Undead Lich, Undead Werebeast, Undead Vampire and 1 more |

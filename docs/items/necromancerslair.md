@@ -21,7 +21,7 @@ Items from [Necromancer's Lair](../areas/necromancerslair.md) in Fantasy. In the
 | A jagged, platinum hammer |  |  | Vampiric Guard |
 | A jagged, sardonyx khopesh |  |  | Vampire |
 | A Large Pike | Weapon | WC 20 | Skeletal Warrior, Rotting Zombie |
-| Leather Girdle |  |  | Vampire |
+| Leather girdle |  |  | Vampire |
 | A little hand held cross |  |  | Rotting Zombie |
 | A nasty, mithril cudgel (enchanted) |  |  | Vampire |
 | A nicked, ebony flail (enchanted) |  |  | Vampire |
@@ -91,6 +91,11 @@ Items from [Necromancer's Lair](../areas/necromancerslair.md) in Fantasy. In the
 - **Weight:** heavy
 - **Examine:** Oomph, this thing weighs a ton. It's essentially a large pointed rod of iron. If you got this thing moving it could probably do significant damage. The tip has lost most of its edge, but the sheer piercing power of its mass is formidable. This weapon is in perfect condition. This weapon's classifications: 20 (edged) 4 (blunt) You must be level 10 to wield this weapon. This weapon deals edged and blunt damage. It looks heavy.
 
+### Leather girdle
+
+- **Weight:** light
+- **Examine:** A leather girdle. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
+
 ### A little hand held cross
 
 - **Weight:** light
@@ -132,6 +137,16 @@ Items from [Necromancer's Lair](../areas/necromancerslair.md) in Fantasy. In the
 - **WC in game:** 5 (edged) 5 (blunt)
 - **Weight:** light
 - **Examine:** This handaxe is severely corroded with cakey iron oxide and the edge is quite blunt. Years in the clutches of the Undead have left it in sorry shape. This weapon is in perfect condition. This weapon's classifications: 5 (edged) 5 (blunt) This weapon deals edged and blunt damage. It looks light.
+
+### Sapphire Amulet
+
+- **Weight:** light
+- **Examine:** A sapphire amulet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
+
+### Scaley Armour
+
+- **Weight:** not too heavy
+- **Examine:** A scaley armour. You cannot surmise what powers it may possess. An identification spell may reveal more information. It doesn't look too heavy.
 
 ### A Sharp Spear
 

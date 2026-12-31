@@ -32,6 +32,11 @@ Items from [Dreamville](../areas/dreamville.md) in Fantasy. In the game: `idata 
 - **Weight:** not too heavy
 - **Examine:** A long elegantly-honed blade fashioned from some pale gold-coloured metal. The hilt is black, and inlaid with bands of ivory. This item is legendary and you cannot possess more than one. This weapon is in perfect condition. This weapon's classifications: 18 (poison) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals poison damage. It doesn't look too heavy.
 
+### Gold Amulet
+
+- **Weight:** light
+- **Examine:** A gold amulet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
+
 ### A large gold coin
 
 - **Weight:** light

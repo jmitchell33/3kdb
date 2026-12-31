@@ -181,6 +181,11 @@ Items from [Seal](../areas/seal.md) in Fantasy. In the game: `idata seal`
 - **Weight:** light
 - **Examine:** A large diamond gem. Its extreme value is prized chiefly because of its brilliance. It looks light.
 
+### Diamond ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, diamond ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Diamond Talisman (Sparkling)
 
 - **Resists in game:** 15 edged, 15 blunt, 10 fire, 10 electric, 15 mind, 15 energy
@@ -263,6 +268,11 @@ Items from [Seal](../areas/seal.md) in Fantasy. In the game: `idata seal`
 - **Weight:** light
 - **Examine:** A small, decorated, jade ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
+### Jasper ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, jasper ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Master Crafted Adamantine Halberd
 
 - **About:** Enchanted weapon from a quest in Chaurasoron.
@@ -286,6 +296,11 @@ Items from [Seal](../areas/seal.md) in Fantasy. In the game: `idata seal`
 
 - **Weight:** light
 - **Examine:** An intricate puzzle box, about a foot long and constructed of a strange silvery metal. Its top is made of sliding pieces inlaid with precious gems. The colors on the pieces look pretty, but until you manage to solve the box and open it, you won't know what they depict. It looks light.
+
+### Quartz ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, quartz ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Rocont's Helm
 
@@ -353,7 +368,7 @@ Items from [Seal](../areas/seal.md) in Fantasy. In the game: `idata seal`
 
 ### Turquoise ring
 
-- **Weight:** light
-- **Examine:** A small, decorated, turquoise ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+- **Weight:** very light
+- **Examine:** A small, decorated, turquoise ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
 
 [All items](../items.md)

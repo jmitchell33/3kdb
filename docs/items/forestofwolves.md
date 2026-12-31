@@ -15,6 +15,11 @@ Items from [Forest of Wolves](../areas/forestofwolves.md) in Chaos. In the game:
 - **Weight:** light
 - **Examine:** Found by a squirrel, this acorn looks like it would taste great! It looks light.
 
+### Gold Amulet
+
+- **Weight:** light
+- **Examine:** A gold amulet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
+
 ### A lumberjack's axe
 
 - **WC in game:** 10 (edged)

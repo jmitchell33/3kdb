@@ -7,7 +7,7 @@ Items from [Tree of Life 2.0](../areas/treeoflife20.md) in Chaos. In the game: `
 | Amulet of the Spirit (radiant) | Amulet | AC 40 | Michael |
 | Boots of the Spirit (radiant) | Boots | AC 65 | Haniel |
 | Bracers of the Spirit (radiant) | Other | AC 55 | Sandalphon |
-| Breastplate of the Spirit (radiant) | Breastplate | AC 159 |  |
+| Breastplate of the Spirit (radiant) | Breastplate | AC 159 | Ratziel |
 | Cloak of the Spirit (radiant) | Cloak | AC 95 | Raphael |
 | Gloves of the Spirit (radiant) | Gloves | AC 60 | Khamael |
 | Greaves of the Spirit (radiant) | Greaves | AC 80 | Gabriel |
@@ -51,6 +51,10 @@ Items from [Tree of Life 2.0](../areas/treeoflife20.md) in Chaos. In the game: `
 
 - **Resists:** edged 45, blunt 45, mind 45, energy 24
 - **Note:** lvl 17, nobreak
+- **Resists in game:** 45 edged, 45 blunt, 45 mind, 24 energy
+- **Level:** 17
+- **Weight:** not too heavy
+- **Examine:** This armour is the slate gray color of Chokmah. Only one who has the wisdom to comprehend the sacred truths can hope to benefit from this well crafted gift. The breastplate is in heightened condition. It appears to be light armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 45 edged, 45 blunt, 45 mind, 24 energy It doesn't look too heavy.
 
 ### Cloak of the Spirit (radiant)
 

@@ -8,18 +8,18 @@ Items from [D.C. Megatech 2.0](../areas/dcmegatech20.md) in Science. In the game
 | The ghostly remnant of a powerful artifact |  |  | Enforcer |
 | The ghostly remnant of A visored helmet |  |  | Enforcer |
 | The ghostly remnant of Silver Megatech Security Armour |  |  | Enforcer |
-| Gold Megatech Security Armour | Armour |  | Enforcer |
+| Gold Megatech Security Armour (D.C. Megatech 2.0) | Armour |  | Enforcer |
 | A Megatech Taser Stick (TM) (enchanted) |  |  | Enforcer |
 | A secure-guard SMG | Gun | WC 16 | A Bored Security Guard |
 
 ## Details
 
-### Gold Megatech Security Armour
+### Gold Megatech Security Armour (D.C. Megatech 2.0)
 
-- **Resists in game:** 25 edged, 25 blunt, 20 fire, 20 ice, 10 acid, 10 electric, 5 mind, 10 poison
-- **Level:** 10
-- **Weight:** heavy
-- **Examine:** Tough reinforced plastic security armor. The armour is in perfect condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 25 edged, 25 blunt, 20 fire, 20 ice, 10 acid, 10 electric, 5 mind, 10 poison It looks heavy.
+- **Resists in game:** 35 edged, 35 blunt, 30 fire, 30 ice, 30 acid, 10 electric, 5 mind, 10 poison
+- **Level:** 17
+- **Weight:** very heavy
+- **Examine:** Tough reinforced plastic security armor. The armour is in perfect condition. It appears to be heavy armour for a player of your level. You must be level 17 to wear this. This armor has the following resistances: 35 edged, 35 blunt, 30 fire, 30 ice, 30 acid, 10 electric, 5 mind, 10 poison It looks very heavy.
 
 ### A secure-guard SMG
 

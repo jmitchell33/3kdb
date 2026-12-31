@@ -11,6 +11,12 @@ Items from [Atlantis](../areas/atlantis.md) in Chaos. In the game: `idata atlant
 
 ## Details
 
+### Collar of Rauthgar
+
+- **Legendary:** yes
+- **Weight:** light
+- **Examine:** A hard leather dog collar, thought to have been worn by Rauthgar, faithful companion to the god Galan. The collar has a simple silver buckle and appears well worn, the gleam of the buckle the only hint at its magical nature. This item is legendary and you cannot possess more than one. The amulet is in perfect condition. It has a magical glow about it. It looks light.
+
 ### A trident
 
 - **WC in game:** 15 (edged)

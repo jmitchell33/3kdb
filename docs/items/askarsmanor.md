@@ -78,6 +78,11 @@ Items from [Askar's Manor](../areas/askarsmanor.md) in Fantasy. In the game: `id
 - **Weight:** light
 - **Examine:** A small, decorated, gold ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
+### Jasper ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, jasper ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### A large spear
 
 - **WC in game:** 16 (edged)
@@ -169,6 +174,11 @@ Items from [Askar's Manor](../areas/askarsmanor.md) in Fantasy. In the game: `id
 - **Level:** 17
 - **Weight:** heavy
 - **Examine:** This massive two handed sword bears the symbol of the God of War on its massive blade. Blood has been allowed to collect yet there is no sign of rust on the steel. The sword feels comfortable in your hands. This weapon is in perfect condition. This weapon's classifications: 26 (edged) This weapon has extended capabilities. This weapon gains benefits from your two-handed sword weapon skill. You must be level 17 to wield this weapon. This weapon deals edged damage. It looks heavy.
+
+### Tin ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, tin ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Zirconian ring
 

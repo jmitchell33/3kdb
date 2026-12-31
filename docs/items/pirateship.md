@@ -46,6 +46,7 @@ Items from [Pirate Ship](../areas/pirateship.md) in Fantasy. In the game: `idata
 
 ### Leather Armour
 
+- **Drops as:** Armour (other items can share this look)
 - **Weight:** not too heavy
 - **Examine:** This suit of leather armour looks large enough to fit two of you in it. It's crudely stitched together, patched in several places, and is caked in grime. It's bulky, ugly, and it looks heavier than it really is. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: It doesn't look too heavy.
 

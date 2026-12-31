@@ -146,6 +146,11 @@ Items from [Serinth](../areas/serinth.md) in Fantasy. In the game: `idata serint
 - **Weight:** light
 - **Examine:** This grayish cloak seem very dull and boring, but it is known that this cloak offers great protection for the wearer. It is said that the cloak makes the wearer almost totally invisible, making it very hard to see and hit the person. The cloak is in perfect condition. This armor has the following resistances: 2 edged, 2 blunt It looks light.
 
+### Cloth Cloak
+
+- **Weight:** not too heavy
+- **Examine:** A patchwork of pockets of varying sizes adorns this cloak. The added fabric lends to the weight of the mantle\\; yet offers an interesting addition to your carrying space. An identification spell may reveal more information. It doesn't look too heavy.
+
 ### Cow Hide
 
 - **Resists in game:** 1 edged, 1 fire, 1 ice, 1 acid, 1 electric, 1 poison
@@ -157,6 +162,11 @@ Items from [Serinth](../areas/serinth.md) in Fantasy. In the game: `idata serint
 - **WC in game:** 6 (edged)
 - **Weight:** light
 - **Examine:** This small dagger is really only good for close quartered combat where full swords would not be a good fit. The blade is quite sharp and it would be an ideal throwing weapon. This weapon is in perfect condition. This weapon's classifications: 6 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
+
+### Diamond ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, diamond ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Elven Chain
 
@@ -365,6 +375,11 @@ Items from [Serinth](../areas/serinth.md) in Fantasy. In the game: `idata serint
 - **Spawns:** random reset
 - **Stats:** heals about 15 hp and sp at random in combat
 - **About:** Weapon class is not high, almost anyone can wield it. Shows up as a White or Black Oak Staff, the real one has the words Staff of Nature in its description. The Sage is not difficult but sometimes calls down lightning for a sizable hit.
+
+### Steel Shield
+
+- **Weight:** light
+- **Examine:** A steel shield. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
 
 ### Stone Club
 

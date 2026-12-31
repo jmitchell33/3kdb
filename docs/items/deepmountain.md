@@ -103,6 +103,11 @@ Items from [Deep Mountain](../areas/deepmountain.md) in Fantasy. In the game: `i
 - **Weight:** not too heavy
 - **Examine:** This is a very heavy, yet compact double bladed axe. This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your axe weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
+### Maple ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, maple ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Pearl ring
 
 - **Weight:** light

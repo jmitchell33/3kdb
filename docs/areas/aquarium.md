@@ -11,7 +11,7 @@
 - **Getting back:** out, 3s, 2e, s, 3w, s, 2w, 2n, 3w
 - **Bot mobs:** French Angelfish, Queen Triggerfish, A Green Moray Eel, A Bottlenose Dolphin, A Sea Snake, A Bull Shark, Tiger Shark, Manta Ray, A Great white shark
 - **Bots:** `aquarium`
-- **Note:** SCUBA gear is stuck behind the thermometer in the top corner, one per reset. Put it on to swim down to the two lower levels, without it you bounce back up. The filtration pump knocks it off. The Pinnacle Museum has a full set too
+- **Note:** SCUBA gear is stuck behind the thermometer in the top corner, one per reboot. Put it on to swim down to the two lower levels, without it you bounce back up. The filtration pump knocks it off. The Pinnacle Museum has a full set too
 - **More:** Three levels of sea life. Diving to the lower levels may need special equipment that is found in the area. Most monsters are not aggressive. Surface fish are 6-7k, the middle level goes up to 7k, the bottom level is about 9k. Difficulty among Chaos areas: fairly easy.
 
 [All areas](../areas.md)
@@ -28,7 +28,7 @@ One bot round gave 0 coins (with 7/7 fleecing) and 1 item.
 | French Angelfish | 7,828 to 8,495 | 0 | 0 | 0 | scuba |
 | A Sea Snake | 8,159 to 8,448 | 0 | 0 | 0 |  |
 | A Bull Shark | 8,432 | 0 | 0 | 0 | Glass ring |
-| A Bottlenose Dolphin | 7,729 to 8,347 | 0 | 0 | 0 |  |
+| A Bottlenose Dolphin | 7,729 to 8,425 | 0 | 0 | 0 |  |
 
 ## Mob info
 

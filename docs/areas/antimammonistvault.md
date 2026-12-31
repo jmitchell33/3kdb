@@ -23,7 +23,7 @@ One bot round gave 54 coins (with 6/6 fleecing) and 2 items.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | A cybernetically enhanced door warden | 73,757 to 75,671 | 27 | 54 | 2 | A small datapad |
-| A tough looking cybernetically enhanced guard | 67,691 to 72,488 | 0 | 0 | 2 | A small electronic datapad |
+| A tough looking cybernetically enhanced guard | 67,691 to 72,721 | 0 | 0 | 2 | A small electronic datapad |
 | A cybernetically enhanced guard | 57,770 to 61,819 | 0 | 0 | 2 |  |
 | A cybersurgeon | 44,232 to 46,170 | 0 | 0 | 1 |  |
 

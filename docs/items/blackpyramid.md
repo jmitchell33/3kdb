@@ -44,4 +44,9 @@ Items from [Black Pyramid](../areas/blackpyramid.md) in Fantasy. In the game: `i
 
 - **Examine:** This armour is made of a substance very like black ice, although it shows no signs of melting. The armour seems strangely dead, as though something else were required to make it come alive. Your sensitive mind notices a wrongness in the fabric of space.
 
+### Tin ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, tin ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 [All items](../items.md)

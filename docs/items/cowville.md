@@ -4,6 +4,7 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
+| Average fragment of rejuvenation |  |  | Private Denis |
 | Bag | Bag |  | Chad the C.r.a.p. Cow |
 | A big, bulging udder |  |  | Buttercup the Mother Cow |
 | A black and white banjo | Exotic | WC 18 | Roland the Busking Cow |
@@ -11,6 +12,7 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 | A Black BalaCowva | Helmet |  | Chad the C.r.a.p. Cow, Chip the C.r.a.p. Cow, Flash the C.r.a.p. Cow and 1 more |
 | A Black Pair of HoofGloves | Gloves |  | Chad the C.r.a.p. Cow, Chip the C.r.a.p. Cow, Flash the C.r.a.p. Cow and 1 more |
 | Blood-Soaked Stick | Polearm | WC 47 | Chooca the Moodicine Man |
+| Bloodstone Ring of Speed |  |  | Eric the C.r.a.p. Cow |
 | Bone Amoolet | Amulet | AC 2 | Chooca the Moodicine Man |
 | Bovine Shroud of Absorption | Cloak |  | The Death Cow |
 | The Cape of Wondercow | Cloak |  | Harvey the Wondercow |
@@ -45,6 +47,7 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 | A fake british accent |  |  | Carnation the Arty Cow |
 | Feather Headdress | Helmet | AC 6 | Chooca the Moodicine Man |
 | A fluffy toy Cow |  |  | Tangerine the Calf |
+| Good essence of rejuvenation |  |  | Angus the Farming Cow |
 | Gunpowder flask (dark liquid) |  |  | Chip the C.r.a.p. Cow |
 | Helmet |  |  | Flash the C.r.a.p. Cow |
 | A Huge, Bloody Cleaver | Two-handed sword | WC 60 | Murdoc the Mad Cow |
@@ -57,6 +60,8 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 | The Mask of Wondercow | Other |  | Harvey the Wondercow |
 | Mithril flask (blue liquid) |  |  | Jon the C.r.a.p. Cow |
 | Moomoo | Cloak | AC 6 | Fa'aoso the Pagan Cow, Worshipper of Foomoo, Tuingamala the Pagan Cow, Worshipper of Foomoo, Nuala the Pagan Cow, Worshipper of Foomoo and 1 more |
+| A nasty, steel cutlass (enchanted) | Sword | WC 12 | Kevin the C.r.a.p. Cow |
+| A nasty, steel cutlass +2 (enchanted) | Sword | WC 12 | Kevin the C.r.a.p. Cow |
 | A pair of Pom-Poms |  |  | Marigold the Cheerleading Cow |
 | A police-cow's whistle |  |  | Herbert the Police Cow, Mosely the Police Cow |
 | A Rifle | Weapon | WC 10 | Private Wallace (practicing), Private Denis, Private Benjamin and 1 more |
@@ -64,8 +69,10 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 | Right Moonotaur Leg Corpse |  |  | Moonotaur (undead) |
 | A small flashlight. (off) |  |  | Honeydew the Usherette Cow |
 | A small flashlight. (on) |  |  | Honeydew the Usherette Cow |
+| Small shield +1 | Shield | AC 30 | Justin the C.r.a.p. Cow |
 | A Smith & Fresian Pistol (enhanced) | Gun | WC 20 | Cowptain Pritchard |
 | A Telescowpe |  |  | Bo the Sightseeing Cow |
+| Zinc flask (steel liquid) |  |  | Dan the C.r.a.p. Cow |
 
 ## Details
 
@@ -113,6 +120,13 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 - **Level:** 25
 - **Weight:** not too heavy
 - **Examine:** What at first appears to be a fairly standard wooden stick that has been drenched in blood is actually a lot more. A wickedly sharp point is cunningly curved to make it easier to rip the still-beating heart from the chest of the victim. The wood is strangely heavy, as if not quite natural, and the blood that soaks the entire stick seems to drip off without stopping. This weapon is in perfect condition. This weapon's classifications: 47 (edged) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. You must be level 25 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
+
+### Bloodstone Ring of Speed
+
+- **Before identify:** ring
+- **Drops as:** Bloodstone ring (other items can share this look)
+- **Weight:** light
+- **Examine:** A beautifully crafted ring with the power to enhance your reflexes. The ring is in pristine condition. It has a magical glow about it. It looks light.
 
 ### Bone Amoolet
 
@@ -182,14 +196,14 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 - **Seen on:** Private Wallace (practicing), Private Denis, Private Benjamin, The Ghost of Bruce the Drill Sergeant Cow
 - **Resists in game:** 1 edged, 1 blunt
 - **Weight:** light
-- **Examine:** This hat is pretty plain and flimsy. It is the standard issue for the Cowville Patrol military, but wouldn't do much more than keep the sun off somebodies head, certainly not offer much in the way of protection against attacks. The helmet is in perfect condition. This armor has the following resistances: 1 edged, 1 blunt It looks light.
+- **Examine:** This hat is pretty plain and flimsy. It is the standard issue for the Cowville Patrol military, but wouldn't do much more than keep the sun off somebodies head, certainly not offer much in the way of protection against attacks. The helmet is in pristine condition. This armor has the following resistances: 1 edged, 1 blunt It looks light.
 
 ### CowPat Jacket
 
 - **Seen on:** Private Wallace (practicing), Private Denis, Private Benjamin, The Ghost of Bruce the Drill Sergeant Cow
 - **Resists in game:** 5 edged, 5 blunt, 2 fire, 2 ice, 1 acid
 - **Weight:** light
-- **Examine:** This jacket is light and flimsy, but a wonderful shade of green. It is the standard issue of the Cowville Patrol military, but doesn't really offer much protection. You guess that they must have different gear that they would wear into battle. The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 5 edged, 5 blunt, 2 fire, 2 ice, 1 acid It looks light.
+- **Examine:** This jacket is light and flimsy, but a wonderful shade of green. It is the standard issue of the Cowville Patrol military, but doesn't really offer much protection. You guess that they must have different gear that they would wear into battle. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 5 edged, 5 blunt, 2 fire, 2 ice, 1 acid It looks light.
 
 ### CowPat Pants
 
@@ -369,7 +383,21 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 - **Seen on:** Fa'aoso the Pagan Cow, Worshipper of Foomoo, Tuingamala the Pagan Cow, Worshipper of Foomoo, Nuala the Pagan Cow, Worshipper of Foomoo, Chapu the Pagan Cow, Worshipper of Foomoo
 - **Resists in game:** 2 edged, 2 blunt, 1 fire, 1 ice
 - **Weight:** light
-- **Examine:** A large, loose dress-like robe, the moomoo protects from the burning sun, and yet lets in the cooling breeze - perfect for island life. This particular moomoo is mostly white with black polka-dots, obviously the preferred colours of the natives of the Isle of Cows. The cloak is in perfect condition. This armor has the following resistances: 2 edged, 2 blunt, 1 fire, 1 ice It looks light.
+- **Examine:** A large, loose dress-like robe, the moomoo protects from the burning sun, and yet lets in the cooling breeze - perfect for island life. This particular moomoo is striped black and white, obviously the preferred colours of the natives of the Isle of Cows. The cloak is in perfect condition. This armor has the following resistances: 2 edged, 2 blunt, 1 fire, 1 ice It looks light.
+
+### A nasty, steel cutlass (enchanted)
+
+- **WC in game:** 12 (edged)
+- **Weight:** not too heavy
+- **Examine:** This cutlass is made of steel and it looks nasty. You can not judge what kind of powers this weapon has. You'll have to identify it to learn more. This weapon is in perfect condition. This weapon's classifications: 12 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+
+### A nasty, steel cutlass +2 (enchanted)
+
+- **Before identify:** sword
+- **Drops as:** A nasty, steel cutlass (enchanted) (other items can share this look)
+- **WC in game:** 12 (edged)
+- **Weight:** not too heavy
+- **Examine:** This magical item has been blessed with a magical enchantment. A slight luminosity is evident upon its blade. This weapon is in perfect condition. This weapon's classifications: 12 (edged) This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### A pair of Pom-Poms
 
@@ -392,6 +420,16 @@ Items from [CowVille](../areas/cowville.md) in Chaos. In the game: `idata cowvil
 
 - **Weight:** light
 - **Examine:** This is a small black plastic flashlight, the sort used by ushers and usherettes in Moo-vie theatres. There is a small switch on one side allowing you to turn it off and on. It looks light.
+
+### Small shield +1
+
+- **Resists:** edged 8, blunt 8, fire 3, ice 5, electric 2, poison 2, radiation 2
+- **Random drop:** yes, it can drop in other places too
+- **Before identify:** shield
+- **Drops as:** Steel Shield (other items can share this look)
+- **Resists in game:** 8 edged, 8 blunt, 3 fire, 5 ice, 2 electric, 2 poison, 2 radiation
+- **Weight:** light
+- **Examine:** Made out of a lightweight steel, this small round shield is commonly used by many warriors and soldiers. Thin, yet still durable, this shield should be useful for both swift parrying and deflecting many forms of attacks. The shield is in perfect condition. This armor has the following resistances: 8 edged, 8 blunt, 3 fire, 5 ice, 2 electric, 2 poison, 2 radiation It looks light.
 
 ### A Smith & Fresian Pistol (enhanced)
 

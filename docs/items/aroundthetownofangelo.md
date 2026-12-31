@@ -187,6 +187,11 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 - **Weight:** heavy
 - **Examine:** This fine blade is made out of high polished steel with a hilt laced with crystal. It is well balanced, and feels like a quality weapon. One would think that this would be a delicate weapon, but a few trusty swings tell you otherwise. This weapon is in perfect condition. This weapon's classifications: 33 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 17 to wield this weapon. This weapon deals edged damage. It looks heavy.
 
+### Crystalline Cloak
+
+- **Weight:** light
+- **Examine:** The fabric of this cloak is deeply embedded with overlapping, purple-hued crystals. Altering your point of view creates a radiant dazzle of light. An identification spell may reveal more information. It looks light.
+
 ### Dragon guard longsword
 
 - **WC in game:** 23 (edged)
@@ -200,6 +205,11 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 - **Level:** 10
 - **Weight:** heavy
 - **Examine:** A long scimitar made of steel. The weapon is highly polished and gives off a good shine in the light. This weapon is in perfect condition. This weapon's classifications: 19 (edged) This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It looks heavy.
+
+### Gold Amulet
+
+- **Weight:** light
+- **Examine:** A gold amulet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
 
 ### Golden Armour
 
@@ -295,6 +305,11 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 - **Weight:** light
 - **Examine:** An old, brittle piece of parchment. Available Spells: \<cast spellname {options}\> (2) superheal It looks light.
 
+### Maple ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, maple ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### A nasty khopesh of wounding
 
 - **Random drop:** yes, it can drop in other places too
@@ -329,6 +344,16 @@ Items from [Around the Town of Angelo](../areas/aroundthetownofangelo.md) in Fan
 
 - **Weight:** light
 - **Examine:** A small, decorated, ruby ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
+### Sapphire Amulet
+
+- **Weight:** light
+- **Examine:** A sapphire amulet. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
+
+### Scaley Boots
+
+- **Weight:** light
+- **Examine:** A pair of scaley boots. You cannot surmise what powers it may possess. An identification spell may reveal more information. It looks light.
 
 ### Sceptre of Maleena
 

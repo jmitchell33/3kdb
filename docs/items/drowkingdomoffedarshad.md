@@ -141,6 +141,11 @@ Items from [The Drow Kingdom of fe dar Shad](../areas/drowkingdomoffedarshad.md)
 - **Weight:** light
 - **Examine:** A suit of slick black leather armor. The armour is in pristine condition. It appears to be light armour for a player of your level. You must be level 10 to wear this. This armor has the following resistances: 13 edged, 17 blunt, 5 fire, 7 ice, 2 acid, 3 electric, 1 energy, 2 radiation It looks light.
 
+### Bloodstone ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, bloodstone ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### Blue Dragon Tooth
 
 - **WC in game:** 16 (electric)

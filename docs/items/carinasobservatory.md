@@ -23,6 +23,11 @@ Items from [Carina's Observatory](../areas/carinasobservatory.md) in Chaos. In t
 
 ## Details
 
+### Bloodstone ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, bloodstone ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### A camera with someone's initials on it
 
 - **Weight:** light

@@ -15,13 +15,13 @@
 
 ## Counted kills
 
-One bot round gave 0 coins (with 7/7 fleecing) and 76 items, and 600 bonus eternal gxp was seen.
+One bot round gave 0 coins (with 7/7 fleecing) and 76 items, and 700 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Undead Reaper | 138,661 to 154,923 | 0 | 0 | 101 | Necromancer Rod, Tattered Robe, shred of birch bark, Nectar Of The Gods |
-| Undead Lich | 137,939 to 150,809 | 0 | 0 | 102 | Necromancer Rod, Tattered Robe, Average fragment of the unseen, Average essence of rage |
+| Undead Reaper | 138,661 to 155,388 | 0 | 0 | 101 | Necromancer Rod, Tattered Robe, shred of birch bark, Nectar Of The Gods |
+| Undead Lich | 137,735 to 150,809 | 0 | 0 | 102 | Necromancer Rod, Tattered Robe, Average fragment of the unseen, Average essence of rage |
 | Undead Vampire | 130,729 to 144,841 | 0 | 0 | 101 | Necromancer Rod, Tattered Robe, shred of birch bark |
-| Undead Mummy | 126,299 to 139,375 | 0 | 0 | 102 | Necromancer Rod, shred of birch bark, Average fragment of willy |
-| Undead Werebeast | 125,938 to 137,496 | 0 | 0 | 101 | Necromancer Rod, Tattered Robe |
+| Undead Mummy | 125,961 to 139,375 | 0 | 0 | 102 | Necromancer Rod, shred of birch bark, Average fragment of willy |
+| Undead Werebeast | 125,938 to 137,496 | 0 | 0 | 101 | Necromancer Rod, Tattered Robe, Legendary fragment of shadow |
 | Undead Ghost | 123,625 to 134,485 | 0 | 0 | 102 | Tattered Robe, Necromancer Rod, shred of birch bark, acorn, Average fragment of knowledge |

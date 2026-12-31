@@ -9,7 +9,7 @@
 - **Rooms:** 24
 - **Getting there:** portal, 15e, leave, 13e, 2s, enter
 - **Getting back:** leave, 2n, 13w, enter, 15w, portal
-- **Note:** Bojek Twisttale in The Shattered Spear can't be killed, and once attacked he keeps fighting. Touch the dove rune to stop it and walk on. The bot leaves him alone.
+- **Note:** Bojek Twisttale in The Shattered Spear can't be killed, and once attacked he keeps fighting. Touch the dove rune to stop it and walk on. The bot leaves him alone. The farmers and miners aren't always out, then Aika Highwalker is the only one to kill. Every villager you kill lowers your Blingden Gnomes rep slightly.
 - **Bot mobs:** A Svirfneblin farmer, A Svirfneblin miner, Aika Highwalker
 - **Bots:** `blingdenwood`
 - **More:** Small gnomish village in the southeastern forest. Monsters are 15k to 20k, not many of them. The mines on the eastern edge are closed.

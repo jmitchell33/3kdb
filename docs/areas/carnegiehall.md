@@ -18,14 +18,14 @@
 
 ## Counted kills
 
-One bot round gave 48,044 coins (with 7/7 fleecing) and 9 items.
+One bot round gave 48,044 coins (with 7/7 fleecing) and 9 items, and 100 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| An angry audience member | 97,847 to 105,454 | 1,200 | 1,200 | 4 | An expensive suitcoat |
+| An angry audience member | 97,847 to 106,182 | 1,200 | 1,200 | 101 | An expensive suitcoat |
 | A bodyguard (ex-mafia) | 78,949 to 79,238 | 1,699 | 1,886 | 1 |  |
 | A polite audience member | 67,230 to 70,401 | 1,200 | 1,200 | 3 |  |
-| A New Yorker (waiting in line) | 22,576 to 54,081 | 526 | 960 | 2 | coins (800) |
+| A New Yorker (waiting in line) | 22,137 to 54,081 | 526 | 960 | 2 | coins (800) |
 | A sleeping audience member | 41,922 to 46,949 | 960 | 960 | 3 |  |
 | An Usher | 29,216 to 41,118 | 991 | 1,760 | 2 | A Tome of 'A Farmer's Journey', Volume I |
 | An audience member rushing to get to his seat | 33,982 to 38,821 | 1,200 | 1,200 | 2 |  |

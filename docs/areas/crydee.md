@@ -23,25 +23,25 @@ One bot round gave 9,161 coins (with 7/7 fleecing) and 73 items.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Royal Crydee Guard | 9,835 to 13,687 | 96 | 96 | 0 | Blade of Crydee, A very important paper |
-| Royal House Guard | 9,446 to 11,571 | 180 | 180 | 0 | A bright colored cloak, Blade of Crydee, Royal House Armour |
-| Dungeon Guard | 6,978 to 7,341 | 480 | 480 | 0 | A sharp scimitar, cell key |
-| Crydee Guard | 4,595 to 6,665 | 84 | 84 | 0 | Shield of Crydee |
-| A very strong Guard | 4,796 to 6,590 | 456 | 456 | 0 |  |
+| Royal Crydee Guard | 9,664 to 13,687 | 96 | 96 | 0 | Blade of Crydee, A very important paper |
+| Royal House Guard | 9,438 to 11,571 | 180 | 180 | 0 | A bright colored cloak, Blade of Crydee, Royal House Armour |
+| Dungeon Guard | 6,825 to 7,341 | 480 | 480 | 0 | A sharp scimitar, cell key |
+| Crydee Guard | 4,595 to 6,668 | 84 | 84 | 0 | Shield of Crydee |
+| A very strong Guard | 4,751 to 6,590 | 456 | 456 | 0 |  |
 | A strong Guard | 5,372 to 5,757 | 456 | 456 | 0 |  |
-| Servant (sleeping) | 3,857 to 5,228 | 240 | 240 | 0 |  |
+| Servant (sleeping) | 3,852 to 5,228 | 240 | 240 | 0 |  |
 | A mage (practicing) | 375 to 4,736 | 214 | 343 | 0 | A Black Robe, An Oak Staff |
 | City Guard | 2,428 to 3,796 | 120 | 120 | 0 |  |
 | Guard | 2,845 to 3,136 | 456 | 456 | 0 |  |
+| An Elven merchant | 373 to 786 | 89 | 96 | 0 | bag, A small shortsword |
 | A tall merchant | 373 to 786 | 93 | 96 | 0 | bag, A small shortsword |
-| An Elven merchant | 373 to 785 | 89 | 96 | 0 | bag, A small shortsword |
+| A merchant | 386 to 785 | 64 | 81 | 0 | bag |
 | A cook | 385 to 784 | 456 | 456 | 0 |  |
 | Servant (working) | 373 to 784 | 0 | 0 | 0 |  |
-| A merchant | 386 to 784 | 64 | 81 | 0 | bag |
 | A mage (reading) | 390 to 391 | 240 | 240 | 0 | A Black Robe, An Oak Staff |
 | A mage (meditating) | 377 to 391 | 240 | 240 | 0 | A Black Robe, An Oak Staff |
 | A boy | 175 to 183 | 0 | 0 | 0 |  |
-| A girl | 156 | 0 | 0 | 0 |  |
+| A girl | 156 to 163 | 0 | 0 | 0 |  |
 | A large rat | 97 | 0 | 0 | 0 |  |
 | A prisoner | 78 | 0 | 0 | 0 |  |
 

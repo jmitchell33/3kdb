@@ -19,6 +19,10 @@ Items from [Mount Knivur Expansion](../areas/mountknivurexpansion.md) in Fantasy
 - **Spawns:** random, very rare. limited, 3 in the game. random, fairly common
 - **Note:** Not on the WMT bags page. Hefa drops it (it shows as Bag when picked up). He is behind the north wall of the first mole room, search north wall to open it. Sometimes for sale at the Pinnacle Trading Post too.
 - **About:** The real one that does not rot. Type bagset in a portable room, then all loot put in the bag goes to that room at once. If it was never bagset the loot is scattered around the realms. Does not work from a noport area, the bag closes when you put something in. Chaos Sewers seems to be the place to look, but it takes a great many kills. Has sold for half a million coins at auction. A common fake version exists, see the fake one. Works like the real bag of major sending: bagset it in a portable room and loot put in goes there at once, not from noport areas. This version can rot away from an owner who is link dead, said to be a risk after about two hours, and then others can get it. Looks like the real one. To tell, get all from bag: a message about illusions means it is fake. Never unkeep all and put all in it, the items are gone from you. Items put in are not destroyed.
+- **Before identify:** misc
+- **Drops as:** Bag (other items can share this look)
+- **Weight:** light
+- **Examine:** Possibly one of the most useful items ever created for the adventurer, this Bag of Major Sending will instantly teleport objects placed into its confines to a location of the holder's choosing. Be sure to 'bagset \[add\]' a location else the items will be randomly dispersed through the realms of Three Kingdoms. It looks light.
 
 ### A Parcel
 

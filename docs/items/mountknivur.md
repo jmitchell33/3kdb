@@ -40,6 +40,7 @@ Items from [Mount Knivur](../areas/mountknivur.md) in Fantasy. In the game: `ida
 
 - **Damage:** edged 35
 - **Note:** lvl 17
+- **Drops as:** A finely crafted battleaxe (enchanted) (other items can share this look)
 - **WC in game:** 35 (edged)
 - **Level:** 17
 - **Weight:** not too heavy

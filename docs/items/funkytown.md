@@ -16,6 +16,11 @@ Items from [Funkytown](../areas/funkytown.md) in Chaos. In the game: `idata funk
 
 ## Details
 
+### Diamond ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, diamond ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
+
 ### A Fro Pick
 
 - **Weight:** light

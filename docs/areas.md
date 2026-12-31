@@ -34,7 +34,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Android Showroom](areas/androidshowroom.md) | 34 to 62.8M | Neutral, good - 1 (apple fanboy) | yes | android |
 | [Antietam Battlefield](areas/antietambattlefield.md) | 8k to 30k | Neutral - 6 (confederate cavalry, confederate infantry, confederate light artillery, general george b. mcclellan, general robert e. lee, union infantry) |  | antietam |
 | [Aquarium](areas/aquarium.md) | 7k to 20k | Good - 2 (bottlenose dolphin, french angelfish) Evil - 1 (sea snake) |  | aquarium |
-| [Archon](areas/archon.md) | 209 to 4k | Good - 7 (archer, benevolent wizard, knight, phoenix, stone golem, unicorn, ...) Evil - 7 (banshee, basilisk, dragon, evil looking mage, evil sorceress, goblin, ...) |  | archon |
+| [Archon](areas/archon.md) | 209 to 4k | Good - 8 (archer, benevolent wizard, djinni, knight, phoenix, stone golem, ...) Evil - 7 (banshee, basilisk, dragon, evil looking mage, evil sorceress, goblin, ...) |  | archon |
 | [Ashridge Acres](areas/ashridgeacres.md) | 8k to 61k | Neutral - 6 (construction foreman, estate manager, guardian monchie, king monchie, queen monchie, small monchie) |  | ashridge |
 | [Atlantis](areas/atlantis.md) | 80 to 55k | Good - 1 (briareus the guard), neutral - 2 (cro-magnon man, neptunus the forger) |  | atlantis |
 | [B Sharp Jazz Club](areas/bsharpjazzclub.md) | 23k to 72k |  |  |  |
@@ -276,7 +276,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [An Amethyst Tower](areas/anamethysttower.md) |  |  |  |  |
 | [Ancient Dolmen](areas/ancientdolmen.md) | 156 to 6k | Evil - 3 (bandits) Good - 2 (children) |  | ancientdolmen |
 | [Ant Hole](areas/anthole.md) | 20k to 1.3M | Good - 1 (hydronius, guardinal mantid of water (aqueous)) Evil - 15 (arachnid beast, arachnid soldier, arachnid warrior, arachnus the arachdaemon (deity), azuria, primal centipede of ice, corrinsyl the mosquito daemoness (horrid), ...) Neutral - 72 (adamant of amber, adamant of amethyst, adamant of aquamarine, adamant of emerald, adamant of garnet, adamant of jade, ...) |  | crystals1, crystals4, crystals-all, ants, pedes, big_pedes, swarms |
-| [Arcanarton](areas/arcanarton.md) | 204 to 49k | Evil - 2 (dark bishop of arcanarton, follower of arcanarton) |  | arcanarton |
+| [Arcanarton](areas/arcanarton.md) | 204 to 49k | Evil - 8 (dark bishop of arcanarton, dark elven ghoul, dark priest of arcanarton, follower of arcanarton, massive human ghoul, orcish ghoul, ...) |  | arcanarton |
 | [Around the Town of Angelo](areas/aroundthetownofangelo.md) | 74 to 153k | Good - 3 (off-duty guard, town guard of angelo, town peasant) Evil - 7 (goliath, kargile, off duty tower guard, tower guard of the bronze order, tower guard of the golden order, tower guard of the silver order, ...) Neutral - 1 (castle servant) |  | angelo, angelo-elves, angelo-caves, angelo-forest, monteswell |
 | [Aruwin's Windmill](areas/aruwinswindmill.md) | 81 to 389 | Good - 1 (apprentice miller) Neutral - 1 (journeyman apprentice miller) |  | windmill |
 | [Askar's Aviary](areas/askarsaviary.md) | 2.7k to 60k | Good - 2 (gesten, the butler, mintak guard) Neutral - 5 (black swan, exotic flamingo, preening firebird, ruby-hued hummingbird, vorcelhawk) |  | aviary |
@@ -301,8 +301,8 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Bukken Tunnels](areas/bukkentunnels.md) | 2k to 28k | Evil - 1 (bukken) |  | bukkentunnels |
 | [Carnelian's Lair](areas/carnelianslair.md) | 37k to 41k | Neutral - 1 (carnelian the ravenous) |  | carnelianslair |
 | [Casaria](areas/casaria.md) | 9k to 800k |  |  |  |
-| [Catacombs 2.0](areas/catacombs20.md) | 64k to 2.8M | Good - 5 (guide of catacombs, happy dwarf, old druid, skeleton (dwarven), small skeleton) Evil - 14 (a vampire, ancient skeleton, cloaked figure, duke of vampires, ghoul battle master, ghoul guard, ...) Neutral - 1 (statue of a dwarf) |  | catacombs2, catacombs2-easy |
-| [Catacombs](areas/catacombs.md) | 96 to 42k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 10 (ancient skeleton, duke of vampires, ghoul battle master, ghoul militia, goblin lord, goblin warrior, ...) Neutral - 1 (statue of a dwarf) |  | catacombs |
+| [Catacombs 2.0](areas/catacombs20.md) | 64k to 2.8M | Good - 5 (guide of catacombs, happy dwarf, old druid, skeleton (dwarven), small skeleton) Evil - 16 (a vampire, ancient skeleton, cloaked figure, duke of vampires, ghoul battle master, ghoul guard, ...) Neutral - 1 (statue of a dwarf) |  | catacombs2, catacombs2-easy |
+| [Catacombs](areas/catacombs.md) | 96 to 42k | Good - 4 (guide of catacombs, happy dwarf, old druid, small skeleton) Evil - 11 (ancient skeleton, cloaked figure, duke of vampires, ghoul battle master, ghoul militia, goblin lord, ...) Neutral - 1 (statue of a dwarf) |  | catacombs |
 | [Catapult](areas/catapult.md) | 59 to 59 | Neutral - 1 (stirge) |  | catapult |
 | [Cathedral](areas/cathedral.md) | 48k to 51k | Neutral - 1 (statue of kovan, king of the gods) |  | cathedral |
 | [Cave Hideout](areas/cavehideout.md) | 18k to 45k | Evil - 1 (raszuk the changeling) |  | cavehideout |
@@ -320,7 +320,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Crevice in the Hills](areas/creviceinthehills.md) | 13k to 47k | Good - 1 (dark magus) Neutral - 1 (shade) |  | crevice |
 | [Crystal Tunnel](areas/crystaltunnel.md) | 13k to 137k | Neutral - 5 (crystalline lady, crystalline warrior, crystalline worker, onyxx, the crystalline overseer, quartz, the crystalline warleader) |  | crystaltunnel |
 | [Dark Cavern](areas/darkcavern.md) | 13k to 84k | Neutral - 1 (pit fiend) |  | darkcavern |
-| [Darklynd Park](areas/darklyndpark.md) | 3k to 9k | Good - 1 (pack of feral cats) Evil - 1 (feral dog) Neutral - 1 (red fox) |  | darklyndpark |
+| [Darklynd Park](areas/darklyndpark.md) | 3k to 9k | Good - 1 (pack of feral cats) Evil - 1 (pack of feral dogs) Neutral - 1 (red fox) |  | darklyndpark |
 | [Deep Mountain](areas/deepmountain.md) | 326 to 257M | Evil - 21 (aranow, carrion crawler (black), carrion crawler (blue), carrion crawler (green), carrion crawler (red), carrion crawler (white), ...) Neutral - 1 (enormous, vicious purple worm) |  | deepmountain |
 | [Demon Summoners](areas/demonsummoners.md) | 9k to 74k | Evil - 1 (rathanon, master summoner of the seventh circle) |  | demonsummoners |
 | [Der'Thalas](areas/derthalas.md) | 9k to 3.7M | Evil - 38 (dark treant (adult), dark treant (elder), dark treant (young), dark wraith (elven), deer (undead), der'thalas guard (ghostly), ...) Neutral - 2 (will o' wisp (hovering), young dark treant) |  | derthalas, derthalas-easy |
@@ -604,12 +604,12 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Alien/Alpha](areas/alienalpha.md) | 92 to 69k | Good - 5 (alpha team member, code name billy, alpha team member, code name nacho, alpha team member, code name sucka, alpha team member, code name travez, amy, a frightened girl) Evil - 11 (bloodthirsty alien, disgusting alien, flesh-eating alien, hideous alien, nasty alien, queen of all the aliens (deadly), ...) |  | alphateam1 |
 | [Alpha Team and Alien Ship 2.0](areas/alphateamandalienship20.md) | 48k to 92M | Good - 5 (alpha team member, code name billy, alpha team member, code name nacho, alpha team member, code name sucka, alpha team member, code name travez, amy, a frightened girl) Evil - 13 (alien queen, bloodthirsty alien, disgusting alien, flesh-eating alien, hideous alien, mutant alien, ...) Neutral - 1 (adult alien) |  | alphateam2 |
 | [Antimammonist Vault](areas/antimammonistvault.md) | 43k to 328k | Neutral |  | antimammonist |
-| [Atlanta](areas/atlanta.md) | 71 to 79k | Evil - 11 (church police, cure gang member, cyberpriest, fcccp bible-beater, five-year-old delinquent, green lightning gang member, ...) Neutral - 19 (4th reich security guard, ares roadster, trying to kill you, atlanta metro police officer, bank teller, channel 59 news reporter, channel 62 news reporter, ...) |  | atlanta |
+| [Atlanta](areas/atlanta.md) | 71 to 79k | Evil - 17 (church police, cure gang member, cyberpriest, fcccp bible-beater, five-year-old delinquent, grungy green lightning gang member, ...) Neutral - 29 (1973 plymouth duster, back from the dead, 4th reich security guard, ares roadster, trying to kill you, atlanta metro police officer, aztech uno, bank teller, ...) |  | atlanta |
 | [Aurora Missile Base](areas/auroramissilebase.md) | 347 to 14k | Good |  | auroramissilebase |
 | [Bandit Camp](areas/banditcamp.md) | 5k to 8k | 3 - Neutral |  | banditcamp |
 | [Battlestar Galactica](areas/battlestargalactica.md) | 48k to 133k |  |  |  |
 | [Bomb Shelter](areas/bombshelter.md) | 2k to 24k | Good - 2 Evil - 1 |  | bombshelter |
-| [Bombfreaks' Abbey](areas/bombfreaksabbey.md) | 179 to 51k | Neutral - 7 (anti-technologist child, anti-technologist elite guard, anti-technologist father, anti-technologist guard, anti-technologist mother, police chief bailey, ...) |  | bombfreaks |
+| [Bombfreaks' Abbey](areas/bombfreaksabbey.md) | 179 to 51k | Neutral - 8 (anti-technologist child, anti-technologist elite guard, anti-technologist father, anti-technologist guard, anti-technologist mother, keith, the altar keeper, ...) |  | bombfreaks |
 | [The Better Late](areas/betterlate.md) | 527k to 2.7M | Evil - 1 (echo) Neutral - 7 (late captain pell, late doctor quill, late merle, late oda finch, late tibbs, late young harlan, ...) |  | betterlate |
 | [Borg Cube](areas/borgcube.md) | 9k to 10k |  |  | borg |
 | [Bots 'R' Us](areas/botsrus.md) | 8k to 41k | Good - 2 (annoying salesman, security guard) Neutral - 2 (assistant manager, pleasurebot 5000) |  | botsrus |
@@ -626,7 +626,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Cybers Insurance](areas/cybersinsurance.md) | 184 to 4k | Neutral - 4 (customer service representative, cute receptionist, rich, the office manager, waiting customer) |  | cybersinsurance |
 | [Cybertron](areas/cybertron.md) |  |  |  |  |
 | [D.C. Megatech 2.0](areas/dcmegatech20.md) | 24k to 19M | Neutral, good - 1 (barney kitias (postal)), evil - 1 (bored security guard) |  | dcmegatech20-50, dcmegatech20-100, dcmegatech20-150, dcmegatech20-200, dcmegatech20-250, dcmegatech20-300, dcmegatech20-all |
-| [D.C. Megatech](areas/dcmegatech.md) | 19 to 52k | Good - 1 (barney kitias (postal)) Neutral - 3 (babbling megatech security enforcer, blind megatech security enforcer, puny megatech security enforcer) |  | dcmegatech, dcmegatech100, dcmegatech150, dcmegatech200, dcmegatech250, dcmegatech300, dcmegatech-all |
+| [D.C. Megatech](areas/dcmegatech.md) | 19 to 52k | Good - 1 (barney kitias (postal)) Neutral - 14 (babbling megatech security enforcer, blind megatech security enforcer, drunk megatech security enforcer, fat megatech security enforcer, hulking megatech security enforcer, large megatech security enforcer, ...) |  | dcmegatech, dcmegatech100, dcmegatech150, dcmegatech200, dcmegatech250, dcmegatech300, dcmegatech-all |
 | [Dan's Garage](areas/dansgarage.md) | 55 to 2k | 1 : Neutral |  | dansgarage |
 | [Dead-End Alley](areas/deadendalley.md) | 96 to 101 |  |  |  |
 | [Desert Mine](areas/desertmine.md) | 7k to 9k | Neutral - 1 (slimy slug) |  | desertmine |
@@ -664,7 +664,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Jeremy's Swamp](areas/jeremysswamp.md) | 7k to 14k | 2 - Neutral |  | jeremyswamp |
 | [Kilton Research Inc. 2.0](areas/kiltonresearchinc20.md) | 1.4M to 2.6M | Neutral - 22 (alan, a rugged teamster, amanda, a cute secretary, bill, a rugged teamster, catherine, a cute secretary, frantic researcher, gabe, a rugged teamster, ...) |  | kiltonresearch20 |
 | [Kilton Research Inc.](areas/kiltonreserachinc.md) | 18k to 724k | Neutral - 19 (amanda, a cute secretary, bill, a rugged teamster, catherine, a cute secretary, frantic researcher, john, a rugged teamster, large bright blue frog, ...) |  | kiltonresearch |
-| [Kord Mutual](areas/kordmutual.md) | 18k to 22k | Evil - 4 (five-year-old delinquent, truck driver, typical fat driver, typical male driver) Neutral - 2 (1973 plymouth duster, back from the dead, mitsubishi nightliner driven by a couple of five-year-olds) |  | kordmutual |
+| [Kord Mutual](areas/kordmutual.md) | 18k to 22k | Evil - 4 (five-year-old delinquent, truck driver, typical fat driver, typical male driver) Neutral - 5 (1973 plymouth duster, back from the dead, ares roadster, trying to kill you, bmw poleis, giant mack truck, mitsubishi nightliner driven by a couple of five-year-olds) |  | kordmutual |
 | [Last Chance Truck Stop](areas/lastchancetruckstop.md) | 15k to 60k | 3 : Evil 1 : Neutral 1 : Good |  | lastchancetruckstop |
 | [Lost City](areas/lostcity.md) | 8k to 156k | 4 - Good 10 - Neutral 13 - Evil |  | lostcity |
 | [Luddite Commune](areas/ludditecommune.md) | 19k to 26k | Neutral - 7 (clean farmer, dirty farmer, grocer, lazy weaver, sturdy blacksmith, trained medic, ...) |  | ludditecommune |

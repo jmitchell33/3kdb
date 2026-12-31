@@ -163,8 +163,8 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 
 ### Ebony ring
 
-- **Weight:** very light
-- **Examine:** A small, decorated, ebony ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks very light.
+- **Weight:** light
+- **Examine:** A small, decorated, ebony ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Emerald ring
 
@@ -207,6 +207,11 @@ Items from [Hell](../areas/hell.md) in Fantasy. In the game: `idata hell`
 - **About:** Ring it in any portable room to go to Cerberus' room, even in the middle of a fight. Ringing it also makes Cerberus come angry to see who rang, so expect to fight him.
 - **Weight:** light
 - **Examine:** This is a tiny silver bell, warm to the touch and free of defect. Infinitessimal markings encircle the base of the bell, far too small for you to read. Within the bell is the ringing mechanism, a small golden ball suspended by a pulsing blood vessel. It looks light.
+
+### Maple ring
+
+- **Weight:** light
+- **Examine:** A small, decorated, maple ring. You cannot surmise what powers it may or may not possess. Perhaps an identification spell will reveal what you wish to know. It looks light.
 
 ### Rod of Dispater (enchanted)
 

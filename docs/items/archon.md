@@ -10,6 +10,7 @@ Items from [Archon](../areas/archon.md) in Chaos. In the game: `idata archon`
 | a rusty dagger | Dagger | WC 5 | Goblin |
 | a set of leathers | Armour |  | Goblin |
 | a shiny sword | Sword | WC 6 | Knight |
+| a short spear | Polearm | WC 6 | Valkyrie |
 | a unicorn's horn |  |  | Unicorn |
 
 ## Details
@@ -50,6 +51,12 @@ Items from [Archon](../areas/archon.md) in Chaos. In the game: `idata archon`
 - **WC in game:** 6 (edged) 4 (blunt)
 - **Weight:** light
 - **Examine:** Shiny sword. You see nothing special. This weapon is in perfect condition. This weapon's classifications: 6 (edged) 4 (blunt) This weapon gains benefits from your sword weapon skill. This weapon deals edged and blunt damage. It looks light.
+
+### a short spear
+
+- **WC in game:** 6 (edged)
+- **Weight:** light
+- **Examine:** It's a finely crafted spear made of a durable, exotic wood, roughly seven foot long with a very sharp mithril tip. It could be quite a devestating weapon when used properly. This weapon is in perfect condition. This weapon's classifications: 6 (edged) This weapon gains benefits from your polearm weapon skill. This weapon deals edged damage. It looks light.
 
 ### a unicorn's horn
 

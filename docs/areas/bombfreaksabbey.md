@@ -3,7 +3,7 @@
 **Science**, mob class 179 to 51k
 
 - **Creator:** Syd
-- **Align:** Neutral - 7 (anti-technologist child, anti-technologist elite guard, anti-technologist father, anti-technologist guard, anti-technologist mother, police chief bailey, ...)
+- **Align:** Neutral - 8 (anti-technologist child, anti-technologist elite guard, anti-technologist father, anti-technologist guard, anti-technologist mother, keith, the altar keeper, ...)
 - **Rewards:** Quest - #1 Marbles Quest - #69 Scavenger Hunt Coins - 15,568
 - **Reputation:** Neutral - 1 (god)
 - **Timer:** 2 hours
@@ -29,11 +29,11 @@ One bot round gave 18,468 coins (with 7/7 fleecing) and 27 items.
 | Police Chief Bailey | 33,809 to 35,374 | 0 | 0 | 1 | An Antique Colt 45 Pistol |
 | Anti-Technologist Elite Guard | 23,299 to 24,640 | 340 | 412 | 1 | A Deputy's Badge |
 | An Anti-Technologist Guard | 17,820 to 20,821 | 915 | 1,363 | 1 | A Chunk of Depleted Uranium |
-| An Anti-Technologist Father | 15,372 to 17,999 | 196 | 398 | 1 | A Tome of 'Harnessing the Chaos', Volume I |
-| An Anti-Technologist Mother | 13,565 to 15,405 | 0 | 0 | 1 | A Chunk of Depleted Uranium |
-| Keith, the Altar Keeper | 9,786 | 55 | 55 | 1 |  |
+| An Anti-Technologist Father | 15,372 to 18,014 | 196 | 398 | 1 | A Tome of 'Harnessing the Chaos', Volume I |
+| An Anti-Technologist Mother | 13,562 to 15,405 | 0 | 0 | 1 | A Chunk of Depleted Uranium |
+| Keith, the Altar Keeper | 9,773 to 9,786 | 55 | 55 | 1 |  |
 | A Worshipper | 4,797 to 9,598 | 722 | 828 | 0 | A Chunk of Depleted Uranium |
-| An Anti-Technologist Child | 5,825 to 6,242 | 928 | 1,096 | 1 |  |
+| An Anti-Technologist Child | 5,825 to 6,244 | 928 | 1,096 | 1 | A Chunk of Depleted Uranium, A Deputy's Badge |
 | Robert, High Priest of the Bomb Worshippers | 179 to 180 | 0 | 0 | 1 |  |
 
 ## Mob info
