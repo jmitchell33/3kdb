@@ -3,7 +3,7 @@
 **Fantasy**, mob class 2k to 7.4M*
 
 - **Creator:** Keeble
-- **Align:** Good - 2 (queen's elite guardswoman, ragged peasant) Evil - 5 (baby dragon, black patrol guard, black patrol leader, shadow guard, sylvan elf) Neutral - 3 (demon mite, rabid wolf, wild stag)
+- **Align:** Good - 2 (queen's elite guardswoman, ragged peasant) Evil - 7 (baby dragon, black patrol guard, black patrol leader, evil lich, faerie lizard, shadow guard, ...) Neutral - 3 (demon mite, rabid wolf, wild stag)
 - **Rewards:** Quest - #1 Marbles Quest - #101 Dragon Knight
 - **Rooms:** 374
 - **Reset:** Natural, usually 30-50 minutes
@@ -23,6 +23,7 @@ One bot round gave 6,993 coins (with 7/7 fleecing) and 110 items.
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | Queen's Elite Guardswoman | 44,091 to 47,006 | 480 | 480 | 2 | Adamantite Dual Staff |
+| Evil Lich | 42,886 | 0 | 0 | 1 | Lich's Skin and Bones |
 | Shadow Guard | 33,199 to 38,011 | 0 | 0 | 2 | Shadow Staff |
 | Faerie Lizard | 14,780 to 29,414 | 0 | 0 | 2 | Faerie Lizard Wings |
 | Black Patrol Leader | 26,197 to 27,762 | 1,127 | 1,188 | 2 |  |

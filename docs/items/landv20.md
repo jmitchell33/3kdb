@@ -6,6 +6,8 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 |---|---|---|---|
 | Apprentice Loresrat Robe (augmented) | Cloak |  | An Old Woman, Woodhelvenin Sword Apprentice, Woodhelvenin Staff Apprentice |
 | Big Kresh Claws (augmented) | Misc | WC 26 | Kresh Pack Leader |
+| A Bunch of Herbs |  |  | A Ramen Cord Leader |
+| A Cord Rope (augmented) |  |  | A Ramen Cord Leader, A Ramen Cord |
 | Fang Fangthane | Misc |  | Fangthane |
 | A Farmer's Hoe (augmented) | Weapon | WC 10 | Stonedowner Farmer |
 | Forestal Staff | Staff |  | Forestal of Andelain, Forestal of Morrinmoss, Forestal of Garroting Deep |
@@ -26,9 +28,9 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 | Lore Harp (augmented) (enchanted) | Misc | WC 37 | Atiaran |
 | Lore Staff (augmented) |  |  | Woodhelvenin Lorestaff Master, Woodhelvenin Staff Guard |
 | Lore Staff (augmented) (enchanted) |  |  | First Mark Bardol |
-| Lore Sword | Sword | WC 15 | Woodhelvenin Loresword Master |
+| Lore Sword | Sword | WC 14 | Woodhelvenin Loresword Master |
 | Lore Sword (augmented) |  |  | Young Warhaft, Woodhelvenin Loresword Master |
-| Lorestaff | Staff |  | Woodhelvenin Lorestaff Master |
+| Lorestaff | Staff | WC 14 | Woodhelvenin Lorestaff Master |
 | Lorewarden Stave (augmented) | Polearm | WC 26 | Urvile Lorewarden |
 | Orcrest | Misc |  | Trell |
 | A Piece of Orcrest |  |  | Trell |
@@ -41,16 +43,26 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 | Spectral Staff (augmented) (enchanted) |  |  | Ghost of Elena |
 | Spectral Staff (enchanted) | Staff | WC 16 | Ghost of Elena, Ghost of Mhoram |
 | Spectre Amulet | Amulet |  | Spectre |
+| A Spectre Amulet (augmented) |  |  | A Spectre |
+| A Spectre Armor (augmented) |  |  | A Spectre |
 | Spectre Armour | Heavy body |  | Spectre |
 | Spectre Boots | Boots |  | Spectre |
+| A Spectre Boots (augmented) |  |  | A Spectre |
 | Spectre Cloak | Cloak |  | Spectre |
+| A Spectre Cloak (augmented) |  |  | A Spectre |
 | Spectre Gloves | Gloves |  | Spectre |
+| A Spectre Gloves (augmented) |  |  | A Spectre |
 | Spectre Helmet | Helmet |  | Spectre |
+| A Spectre Helmet (augmented) |  |  | A Spectre |
 | Spectre Ring | Ring |  | Spectre |
+| A Spectre Ring (augmented) |  |  | A Spectre |
 | Spectre Shield | Shield |  | Spectre |
+| A Spectre Shield (augmented) |  |  | A Spectre |
 | Spectre Visor | Other |  | Spectre |
+| A Spectre Visor (augmented) |  |  | A Spectre |
 | Spider Fangs (augmented) |  |  | Demondim Spider |
 | Spider Plate (augmented) |  |  | Demondim Spider |
+| Staff of Law (augmented) (enchanted) |  |  | Elena --green |
 | Staff of Testing | Staff |  | Revelwood Door Warden |
 | Staffmaster Ring | Ring |  | Lorestaff Master |
 | Staffmaster Ring (augmented) |  |  | Woodhelvenin Lorestaff Master |
@@ -76,6 +88,7 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 | Warhaft Class Ring (augmented) | Ring | AC 24 | Warhaft |
 | Warhaft Cloak (augmented) | Cloak | AC 78 | Warhaft |
 | Warhaft Gauntlets (augmented) | Gloves | AC 72 | Warhaft |
+| Warhaft Helmet (augmented) | Helmet | AC 62 | Warhaft |
 | Warhaft Shield (augmented) | Shield | AC 80 | Veteran Warhaft, Warhaft |
 | Warlore Sword (augmented) | Sword | WC 26 | Warhaft |
 | Warrior Stave (augmented) | Polearm | WC 24 | Urvile Warrior |
@@ -97,6 +110,11 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 - **Level:** 17
 - **Weight:** heavy
 - **Examine:** These are the long, stiletto-like claws of the kresh, servitor of Foul Despite. They will rend a human in a split second! This weapon is in perfect condition. This weapon's classifications: 26 (edged) You must be level 17 to wield this weapon. This weapon deals edged damage. It looks heavy.
+
+### A Bunch of Herbs
+
+- **Weight:** light
+- **Examine:** This is a bunch of Amanibhavam, a rich, ferny flower with a piquant odor the Ramen use to heal the Ranyhyn. It reeks of Earth power!! It looks light.
 
 ### Fang Fangthane
 
@@ -195,9 +213,9 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 - **Mob class:** 33k
 - **Spawns:** every reset
 - **About:** Serviceable damage and easy to get. Surprisingly strong together with a swordmaster ring. The holder is in the Central Plains or in Revelwood.
-- **WC in game:** 15 (edged)
+- **WC in game:** 14 (edged)
 - **Weight:** not too heavy
-- **Examine:** This is the sword given to those who successfully learn the warlore of Kevin's First Ward. Its power is dependent upon the warlore of its owner. Beware that which you do not understand! This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+- **Examine:** This is the sword given to those who successfully learn the warlore of Kevin's First Ward. Its power is dependent upon the warlore of its owner. Beware that which you do not understand! This weapon is in perfect condition. This weapon's classifications: 14 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### Lorestaff
 
@@ -205,6 +223,9 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 - **Mob class:** 33k
 - **Spawns:** every reset
 - **About:** Serviceable damage and easy to get. Surprisingly strong together with a staffmaster ring. The holder is in the Central Plains or in Revelwood.
+- **WC in game:** 14 (blunt)
+- **Weight:** not too heavy
+- **Examine:** This is the staff given to those who successfully learn the warlore of Kevin's First Ward. Its power is dependent upon the warlore of its owner. Beware that which you do not understand! This weapon is in perfect condition. This weapon's classifications: 14 (blunt) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. This weapon deals blunt damage. It doesn't look too heavy.
 
 ### Lorewarden Stave (augmented)
 
@@ -389,6 +410,9 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 - **Resists:** fire 6, ice 6, electric 8, energy 8, poison 7
 - **Spawns:** random reset
 - **About:** Unbreakable, very good protection and extremely light. Each of the four Winds can drop one or two pieces of the set. They are challenging and follow you automatically if you try to leave combat.
+- **Resists in game:** 6 fire, 6 ice, 8 electric, 8 energy, 7 poison
+- **Weight:** light
+- **Examine:** Barely visible to the naked eye, this extraordinarily powerful and resilient amulet is quite strong and is surprisingly thin. Yet it is able to resist attacks particularly well. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 6 fire, 6 ice, 8 electric, 8 energy, 7 poison It looks light.
 
 ### Translucent Amulet (augmented)
 
@@ -483,6 +507,10 @@ Items from [The Land v2.0](../areas/landv20.md) in Chaos. In the game: `idata la
 ### Warhaft Gauntlets (augmented)
 
 - **Resists:** edged 8, blunt 15, fire 8, ice 17, acid 8, energy 8, poison 8
+
+### Warhaft Helmet (augmented)
+
+- **Resists:** edged 8, blunt 16, ice 14, acid 8, energy 8, poison 8
 
 ### Warhaft Shield (augmented)
 

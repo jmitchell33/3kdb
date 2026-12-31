@@ -487,6 +487,8 @@ The maze west of the Section Z arcade (The Rejected Game) spins while you are in
 
 The Shadow Prison (in the Mystic Seal, `go shadowprison`) throws you to another part of it every 20 to 40 moves or so. The map is lost for a moment then, which is normal in there. Keep walking: it finds you again by the exits, mostly within 2 or 3 rooms, and a message says so. A `go` waits for that and then carries on by itself. When there is no way from the part you are in, it walks around until the next throw. `walkstop` stops it. To get out, type `go` and a place outside.
 
+The Museum in Pinnacle (`go gallery`) moves its archways around from time to time, so the links on the map can't be trusted in there. From the Gallery Atrium on, the map finds you by the name of the room instead. Walk by the exits the game shows, and use `go` from the Atrium to leave.
+
 Inside the Section Z game, `go` leaves by pausing the game, which doesn't work in a fight, so in a fight it waits until the fight is over. `go_back` takes you back in through the title screen with `unpause game`.
 
 In the Catacombs, a statue can block the way down, which would break a speedwalk. So `go_back` to a Catacombs room walks to the area's start room, then goes one step at a time. If a statue blocks the way, it kills the statue and keeps going. It stops if the room's exits don't match the map, if a bot starts or stops, or if you `go` somewhere else.

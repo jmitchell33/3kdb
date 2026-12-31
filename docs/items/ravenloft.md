@@ -19,12 +19,15 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 | Magical Grey Belt | Bag |  | Kaiser Stormguard |
 | Metal Gauntlets | Gloves | AC 8 | Kaiser Stormguard |
 | a pair of doeskin boots (magical) | Boots | AC 90 | George Weathermay |
+| A piece of blackrock |  |  | Behemoth |
+| A piece of ivory |  |  | Razor Warrior |
 | Ring of Undead Protection | Ring |  | Vistani Scout |
 | Scroll of Axis | Scroll |  | Leif Lipseige |
 | Shadowblade | Sword |  | Shadow Demon |
 | Shimmering Platemail | Heavy body |  |  |
 | A shiny, gold ear ring | Other |  | Vistani Scout, Vistani |
 | Splintmail | Armour |  | Vistani |
+| Staff of Freedom |  |  | Razor Warrior |
 | sturdy platemail | Heavy body | AC 55 | Vistani Scout |
 | Symbol of Ravenkind | Amulet |  | Sergei |
 | Tattered scalemail | Heavy body | AC 46 | Kaiser Stormguard |
@@ -151,6 +154,14 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 - **Spawns:** semi-unique
 - **About:** Unbreakable, very nice protection vs some damage types. Has magical powers that work only after the boots are charged, which costs whoever charges them a little magic. Weathermay is a hard fight.
 
+### A piece of blackrock
+
+- **Examine:** A small chunk of blackrock. It is shiny and smooth on its flat surface, but on the rough edge, you can see individual crystals. The mages of old insisted such rocks had magical properties.
+
+### A piece of ivory
+
+- **Examine:** A small chip of ivory, the last trace left of a once strong and powerful beast. Perhaps this bit retains something of the power from which it came...
+
 ### Ring of Undead Protection
 
 - **Mob:** Vistani Scout
@@ -188,6 +199,11 @@ Items from [Ravenloft](../areas/ravenloft.md) in Fantasy. In the game: `idata ra
 - **Resists in game:** 5 edged, 5 blunt, 2 fire, 1 ice, 5 acid, 5 electric, 3 mind, 2 energy, 2 poison, 3 radiation
 - **Weight:** not too heavy
 - **Examine:** A suit of splintmail armour. The armour is in pristine condition. It appears to be light armour for a player of your level. This armor has the following resistances: 5 edged, 5 blunt, 2 fire, 1 ice, 5 acid, 5 electric, 3 mind, 2 energy, 2 poison, 3 radiation It doesn't look too heavy.
+
+### Staff of Freedom
+
+- **Weight:** light
+- **Examine:** This magical staff allows you to complete many commands in one fell swoop. The power of this staff is so intense that it can even combat the evil entity known as Lag. Type 'action' for more information on this item. There is about 100% of magic left in the staff. It looks light.
 
 ### sturdy platemail
 

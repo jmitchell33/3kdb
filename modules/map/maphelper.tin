@@ -149,6 +149,10 @@
         #var go_lost 1;
         #return;
     };
+    #NOP -- The Museum moves its archways around, so the exits on the map are never the ones you see there.;
+    #if {"$go_map_area" == "Museum"} {
+        #return;
+    };
     #NOP -- Same name but other exits. A door changes only one of the two lists, so both must have an exit the other lacks.;
     #var go_exits_game {@findhere_exits{$go_game_room}};
     #var go_exits_map {@findhere_exits{$go_map_room}};
@@ -491,6 +495,10 @@
     #undelay {run_then_go};
     #if {$go_lost} {
         #echo {<faa>The walk went wrong: something blocked the way, and the map is not in the room you are in.<088>};
+        #if {"$walk_why" != ""} {
+            #echo {  <ccc>The reason: %s<088>} {$walk_why};
+            #var walk_why {};
+        };
         #echo {  <ccc>You are in:<088>  %s} {$go_game_room};
         #echo {  <ccc>The map has:<088> %s} {$go_map_room};
         #echo {  <ccc>Type <cfc>findhere<ccc> to put the map right, or <cfc>findhere-auto<ccc> if more than one room fits. Then start the walk again.<088>};
@@ -908,6 +916,12 @@
 #NOP -- Only Changelings may enter the protoplasm pool from its cave. The pool room is marked avoid on the map so walks go around it.;
 #action {^Only those known as Changelings may enter the pool's chaotic depths.$} {.map_block changeling} {2};
 
+#NOP The Land;
+#NOP -- A pack of skeletons in the ravine along Landsdrop, on the way to the Colossus. Kill all five of them to get by.;
+#action {^The skeletons block your passage further into the ravine!$} {.map_block skeleton} {2};
+#NOP -- Several spectres stand further along Landsdrop, each one blocks the way on until it is dead.;
+#action {^The spectre weaves a complex bane that prevents your passage!$} {.map_block spectre} {2};
+
 #NOP Knight's Guild;
 #NOP -- Sir Arruns Thelton keeps anyone who is not a knight out of the castle. You stay outside and the walk stops.;
 #NOP -- Sometimes he then takes you into the chapel, and only that line moves the map there.;
@@ -1315,6 +1329,34 @@
 #NOP -- The southeast corner of the large branch hollow opens only during the Spire quest, the move does not happen before that.;
 #action {^There doesn't appear to be anything interesting in the southeast corner.$} {mapUndo} {2};
 
+#NOP Village of New Pinnacle;
+#NOP -- The mirror in the Deputy Mayor's office leads there only once the shattered mirror is whole again.;
+#action {^You attempt to walk through the incomplete mirror, but succeed$} {
+    #var walk_why {the mirror is broken, and its pieces are scattered over Newbieland};
+    .mapStayed;
+} {2};
+
+#NOP OJ Cow;
+#NOP -- The balcony window is locked from the inside. The thief on the balcony carries the crowbar that opens it.;
+#action {^The window is closed, alas, alas.$} {
+    #var walk_why {kill the thief on the balcony, take his crowbar and jimmy window};
+    .mapStayed;
+} {2};
+
+#NOP Player houses;
+#NOP -- Only the owner and the owner's guests get in. Everybody else stays outside.;
+#action {^You may not enter that house.$} {
+    #var walk_why {that is a player's own house, and it does not let you in};
+    .mapStayed;
+} {2};
+
+#NOP Physics Lab;
+#NOP -- In Sub Space the way out is to search the ion beam, and the game refuses it until the molecule and every particle it breaks into are dead.;
+#action {^The particles block your attempt to search.$} {
+    #var walk_why {kill the molecule and every particle first, then search the ion beam};
+    .mapStayed;
+} {2};
+
 #NOP A Spectral Warehouse;
 #NOP -- The perfect panel turns you back until you have been through the flower, the window and the nail first.;
 #action {^You could not pass through this panel, as you have not experienced$} {.mapStayed} {2};
@@ -1662,7 +1704,10 @@
 	#NOP -- a NOTE for the chat window when nothing names a killer (common/deaths.tin);
 	.death_own {$bot_go_back};
 	#var my[dead] 1;
-	.pause;
+	#NOP -- .pause only exists while a bot is loaded;
+	#if {"$bot[active]" == "1"} {
+		.pause;
+	};
 	#NOP -- go_back leads back to the bot: where you died, or where it was already paused before that;
 	#if {"$bot[active]" == "1" && "$bot[pause_room]" != ""} {
 		#var go_back {$bot[pause_room]};
@@ -1776,6 +1821,19 @@
 #NOP -- The map steps back when that word is the last command of the exit it just followed. A lone word earlier in the command,;
 #NOP -- like the open in open door and north, changes nothing, the move after it still counts.;
 #action {^There is no reason to '%*' here.$} {.mapNoReason {%1}} {7};
+#NOP -- Cloud Town is reached with plant seed at the edge of the plains in the Enchanted Spring. A walk sends its later steps too,;
+#NOP -- so the map is already past the exit when this answer comes, and the walk check says what happened.;
+#action {^There is no reason to 'plant' here.$} {
+    #if {&{map_run_dest} && "$map_run_dest" != ""} {
+        #var walk_why {the way up to Cloud Town is plant seed, and it needs a seed you don't have};
+        .walk_blocked;
+    };
+} {2};
+#NOP -- The giant seeds from Terra's Treehouse do not grow there, the move does not happen.;
+#action {^You can't find anything suitable to plant } {
+    #var walk_why {the way up to Cloud Town needs another kind of seed};
+    .mapStayed;
+} {2};
 #alias {.mapNoReason} {
     #NOP -- The stepper in Rastafan's Hell keeps its own list of moves.;
     #if {&{hell[active]} && "$hell[active]" == "1"} {
@@ -2339,8 +2397,12 @@
 	};
 };
 
+#NOP Giant Camp;
+#NOP -- A stone giant in the camp stands in the way until every giant there is dead;
+#action {^The giant's toe blocks your way %w.$} {.map_block giant} {2};
+
 #NOP Stormbringer;
-#NOP -- The game refuses the dive to the wreck without something to breathe through, such as the SCUBA gear from the Aquarium;
+#NOP -- The game refuses the dive to the wreck without a way to breathe water, such as a Ring of the Seven Seas;
 #action {^Diving down sixty feet with no way to breathe might not be the best$} {
     .map_block the water;
 } {5};
@@ -3652,7 +3714,19 @@
 #action {^The Warrior will not let you invade her home any further.} {mapUndo}
 #action {^The warrior will not let you pass.} {mapUndo}
 
+#NOP Knight Training Arena;
+#NOP -- Once you enter a stage, every exit stays shut until all its challengers are beaten;
+#action {^You wouldn't want to disrespect the arena by leaving without facing your} {
+    #echo {<ceb>Arena:<088> type challenge and beat every challenger here, then you can leave. abandon challenge costs reputation.};
+    .map_block challengers;
+} {2};
+
 #NOP City of Westersea;
+#NOP -- A charter only sails with a map of the place or enough knowledge of it. The Westersea harbor has one, other harbors may answer the same;
+#action {^You can't go there without a proper map or enough knowledge of a destination.$} {
+    #echo {<ceb>Charter:<088> you need a map of that place, or enough knowledge of it. You are still where you were.};
+    .map_block charter;
+} {2};
 #action {^Immediately as your line hits the water you are caught off guard by a} {mapUndo}
 
 #NOP Detroit;

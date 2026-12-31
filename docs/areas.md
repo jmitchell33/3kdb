@@ -23,7 +23,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | Area | Class | Align | Dungeon | Bots |
 |---|---|---|---|---|
 | [11 Melville Terrace](areas/11melvilleterrace.md) | 385 to 7k | Good - 11 (andrew is locked in micro machines combat, cat is watching telly and drinking wine, doug watches while he waits for his turn, dreaded turd-grinder, ian is demonstrating a magic trick, james is here doing doug's homework, ...) |  | melvilleterrace |
-| [3Kraft Castle](areas/3kraftcastle.md) | 30k to 4.5M |  |  |  |
+| [3Kraft Castle](areas/3kraftcastle.md) | 30k to 4.5M | Neutral - 3 (archer, berserker, swordmaster) |  |  |
 | [3Kraft](areas/3kraft.md) | 35 to 269k |  |  |  |
 | [A Gigantic Bedroom](areas/giganticbedroom.md) | 392 to 27k | Neutral - 6 (big lego castle (with a pair of socks in it), centipede, demonlips, french fries, jack-in-a-box, jaguar xj220) |  | bedroom |
 | [A Spectral Warehouse](areas/spectralwarehouse.md) | 8k to 21k | Good - 2 (nail, tulip) |  | spectralwarehouse |
@@ -44,7 +44,7 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Bennebroek Manor](areas/bennebroekmanor.md) | 8k to 16k | Good - 2 (denys the gardener, lina the housemaid) Evil - 3 (lord of the manor, adriaan pauw, petrus the head cook, timothy the butler) |  | bennebroek |
 | [Big Red Shoe](areas/bigredshoe.md) | 156 to 2k | Good - 1 (big toe) |  | bigredshoe |
 | [Billy Bob's Big Top Circus](areas/billybobsbigtopcircus.md) | 8k to 103k | Good - 4 (elephant follower, elephant leader, horse trainer, motorcycle daredevil) Evil - 5 (albino tiger, dancing poodle, human cannonball, juggler, tightrope walker) Neutral - 2 (prancing horse, ring master) |  | bigtop |
-| [Black Case](areas/blackcase.md) | 23k to 37k |  |  |  |
+| [Black Case](areas/blackcase.md) | 23k to 37k | Neutral - 4 (crotchet, semi-breve, rest, treble clef) Good - 1 (miss brown) |  |  |
 | [Body Mansion](areas/bodymansion.md) | 2k to 6k | Good - 3 (col. mustard, mrs. white, prof. plum) Evil - 1 (sgt. gray) Neutral - 8 (butler, didit, ghost of mr. body, m. brunette, madame rose, miss peach, miss scarlett, ...) |  | bodymansion |
 | [Book Nook](areas/booknook.md) | 61k to 91k | Good - 1 (axl the shopkeeper) |  | booknook |
 | [Bowling City](areas/bowlingcity.md) | 118 to 4k | Good - 9 (an arcade freak, bill haney, evanda the desk clerk, jeff the janitor, port the mighty bowler, redneck bowler, scott the desk clerk, snack bar lady, snack bar patron) Evil - 2 (shady character, slut) Neutral - 2 (chinese sweat shop worker, kathy lee gifford) |  | bowlingcity |
@@ -161,12 +161,12 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [Mutations](areas/mutations.md) |  |  |  |  |
 | [Mystic Forest](areas/mysticforest.md) | 92 to 36k | Good - 6 (beautiful deer, bill the wanderer, fluffy rabbit, jumpy rabbit, majestic deer, small rabbit) Evil - 17 (ancient, clean-shaved bandit, elderly, earless bandit, grinning, square-faced bandit, huge wolf, huge, clean-shaved bandit, large wolf, ...) |  | mysticforest |
 | [Myth Area](areas/mytharea.md) | 8k to 126k | Mostly good, evil - 7 (centaur guard, chimaera, gorgon, hades, harpy, huge griffin, medusa) Neutral - 6 (the Duchess of Hyperborea, the Lord's wife, the four Seasons) |  | mytharea |
-| [NetHack](areas/nethack.md) | 37 to 78k |  |  |  |
+| [NetHack](areas/nethack.md) | 37 to 78k | Evil - 1 (house cat) Neutral - 1 (gold golem) |  |  |
 | [New Legoland](areas/newlegoland.md) | 126 to 12k | Good - 8 (eliza, the lego cat, jake, the dashing lego spaceman, lego airstrip attendant, lego babe, lego crocodile, lego hostess, ...) Evil - 3 (hairy lego pirate, ornery lego pirate, slinky lego pirate) Neutral - 8 (baby lego cockroach, huge lego cockroach, medium green lego bird, medium orange lego bird, small green lego bird, small orange lego bird, ...) |  | legoland |
 | [Night of Colour 2.0](areas/nightofcolour20.md) | 32M to 155M | Good - 8 (darting glimmer, paragon, peace, radiance, rapid, resilient, ...) Evil - 6 (bulwark, dismal, gloom, hostile, impediment, shadow) |  | colors, colors-all, colors-high, colors-safe |
 | [Night of Colour](areas/nightofcolour.md) | 14k to 88k | Good - 8 (light, paragon, peace, radiance, rapid, resilient, ...) Evil - 8 (bulwark, dismal, furtive, gloom, grey, hostile, ...) |  | nightofcolour |
 | [Northern CowVille](areas/northerncowville.md) | 3k to 1.6M | Good - 5 (biscuit the altar calf, ferdinand the minister cow, granville the priestly cow, jerome the holy cow (!), poppy the praying cow) Neutral - 1 (horatio the doctor cow) |  |  |
-| [OJ Cow](areas/ojcow.md) | 7k to 73k |  |  |  |
+| [OJ Cow](areas/ojcow.md) | 7k to 73k | Good - 1 (orange juice cow, the most powerful cow in all of france) Evil - 1 (second story thief, trying to break in) |  |  |
 | [Old London](areas/oldlondon.md) | 290 to 29k | Good - 8 (chief constable adolphus williamson, inspector fred aberline, p.c. charlie baker, p.c. james harvey, p.c. shaun o'flaherty, p.c. william jones, ...) Evil - 5 (aaron kosminski, francis tumblety, frederick deeming, joseph barnett, prince albert victor) |  | oldlondon |
 | [Old MacDonald's Farm](areas/oldmacdonaldsfarm.md) | 92 to 4k | Good - 10 (cat, chicken, cow, duck, frog, horse, ...) |  | macdonald |
 | [Old Woman in the Shoe](areas/oldwomanintheshoe.md) | 155 to 2k | Good - 1 (susie) Evil - 4 (betsy, jimmy, johnny, julie) |  | oldwomanintheshoe |
@@ -214,8 +214,8 @@ Bots that search the whole realm: `findtv`, `findhat`, `findtruck`, `findfairy`
 | [The Chronicles of Thomas Covenant](areas/chroniclesofthomascovenant.md) | 71 to 80.7k | Good - 13 (beggar boy, counter girl, frightened boy, frightened man, frightened mom, frightened woman, ...) Evil - 21 (angry bill payer, baby mutant rattlesnake, bodyguard, deputy, disgruntled ex-postal worker, doomsday beggar, ...) Neutral - 2 (husband, tirosan the shopkeeper (sunburned)) |  | covenant |
 | [The Dragonbone Chair](areas/dragonbonechair.md) | 2k to 113k | 5 - Good 4 - Neutral 2 - Evil |  | dragonbonechair |
 | [The Enchanged Kingdom](areas/enchangedkingdom.md) | 35 to 23k |  |  |  |
-| [The Land v2.0](areas/landv20.md) | 33k to 5.6M | Good - 30 (atiaran, first mark bardol, healthy dog, healthy fox, healthy hedgehog, healthy mole, ...) Evil - 17 (big cavewight warrior, demondim fox, demondim hedgehog, demondim mole, demondim rabbit, demondim rat, ...) Neutral - 14 (binas, the unfettered one, eastron wind, ghost of bannor, ghost of elena, ghost of saltheart foamfollower, northron wind, ...) |  | land2 |
-| [The Land](areas/land.md) | 2k to 73k | Good - 30 (atiaran, first mark bardol, healthy badger, healthy dog, healthy fox, healthy hedgehog, ...) Evil - 13 (big cavewight warrior, demondim badger, demondim fox, demondim hedgehog, demondim mole, demondim rabbit, ...) Neutral - 9 (binas, the unfettered one, eastron wind, ghost of bannor, ghost of elena, ghost of saltheart foamfollower, northron wind, ...) |  | land |
+| [The Land v2.0](areas/landv20.md) | 33k to 5.6M | Good - 33 (atiaran, elena --glowing emerald green, first mark bardol, healthy dog, healthy fox, healthy hedgehog, ...) Evil - 19 (big cavewight warrior, demondim fox, demondim hedgehog, demondim mole, demondim rabbit, demondim rat, ...) Neutral - 14 (binas, the unfettered one, eastron wind, ghost of bannor, ghost of elena, ghost of saltheart foamfollower, northron wind, ...) |  | land2 |
+| [The Land](areas/land.md) | 2k to 73k | Good - 34 (atiaran, elena --glowing emerald green, first mark bardol, healthy badger, healthy dog, healthy fox, ...) Evil - 18 (big cavewight warrior, demondim badger, demondim fox, demondim hedgehog, demondim mole, demondim rabbit, ...) Neutral - 12 (binas, the unfettered one, eastron wind, ghost of bannor, ghost of elena, ghost of saltheart foamfollower, northron wind, ...) |  | land |
 | [The Magic Fungus](areas/magicfungus.md) | 3k to 9k | Good - 3 (fungusect, krotok the guardian insect captain, queen verloc) |  | magicfungus |
 | [The Outhouse](areas/outhouse.md) | 1k to 7k | Good - 2 (al bundy, brown turd) |  |  |
 | [The Para-Elemental Plane of Soy](areas/paraelementalplaneofsoy.md) | 446 to 57k | Evil |  | soyplane |
@@ -332,7 +332,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Desert Tomb](areas/deserttomb2.md) |  |  |  |  |
 | [Devourer Cavern](areas/devourercavern.md) | 13k to 72k | Evil - 1 (superior mind flayer) |  | devourercavern |
 | [Djinni](areas/djinni.md) | 34 to 27k | Evil - 1 (aboleth) |  | djinni |
-| [Dragon Isle](areas/dragonisle.md) | 184 to 996k |  |  |  |
+| [Dragon Isle](areas/dragonisle.md) | 184 to 996k | Neutral - 1 (dragon) |  |  |
 | [Dragon Isle](areas/dragonisle2.md) | 7k to 922k |  |  |  |
 | [Dragon Labyrinth](areas/dragonlabyrinth.md) | 92k to 775k | Evil - 5 (ophidian general, ophidian hunter, ophidian tracker, ophidian warrior, ophidian worker) |  | dragonlabyrinth |
 | [Dragon Lair](areas/dragonlair.md) |  | Good - 1 (platinum wraith) |  |  |
@@ -380,7 +380,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Guiles Mansion](areas/guilesmansion.md) | 32k to 376k |  |  |  |
 | [Hacketoff's Bridge](areas/hacketoffsbridge.md) | 184 to 192 |  |  |  |
 | [Hall of Kings](areas/hallofkings.md) | 51k to 230k | Good - 1 (zaldaen, guardian of the obsidian shield) |  |  |
-| [Harfain](areas/harfain.md) | 34 to 76k |  |  | harfain |
+| [Harfain](areas/harfain.md) | 34 to 76k | Good - 7 (brightly dressed troubadour, chester felman, a carpenter, innkeeper's wife, older brother, rivald the ranger, young mother, ...) Evil - 4 (beastie, sly rogue, vicious rogue, wealthy merchant) Neutral - 14 (carpenter, eager merchant, farmer, gardener, harfain guard, little girl in pigtails, ...) |  | harfain |
 | [Harpy Forest](areas/harpyforest.md) | 373 to 2M | Good - 1 (wandering adventurer) Evil - 9 (baby harpy, demon harpy, furious harpy, harpy guard, harpy warrior, large harpy, ...) Neutral - 1 (small harpy) |  | harpyforest |
 | [Haunted Manor](areas/hauntedmanor.md) | 7k to 71k | Evil - 3 (ghost of a woman, ghost of a young boy, ghost of a young girl) |  | hauntedmanor |
 | [Heaven](areas/heaven.md) | 4k to 175k | Good - 20 (angel, choir conductor, choir member, dove, finch, gentle lion, ...) Neutral - 2 (adam, eve) |  | heaven |
@@ -405,7 +405,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Jaffa's Lair](areas/jaffaslair.md) | 11k to 28k | Evil - 1 (devolgue demon) Neutral - 1 (arch mage jaffa) |  | jaffa |
 | [Javelin's Tower](areas/javelinstower.md) | 29k to 91k | Evil - 1 (flame giant (searing)) |  | javelinstower |
 | [Jigokudani](areas/jigokudani.md) | 996 to 2k |  |  |  |
-| [Kalaena's Fountain](areas/kalaenasfountain.md) | 205k to 239k |  |  |  |
+| [Kalaena's Fountain](areas/kalaenasfountain.md) | 205k to 239k | Evil - 1 (orc) |  |  |
 | [Karak's Hut](areas/karakshut.md) | 86k to 102k | Good - 1 (old man) |  | karakshut |
 | [Katin](areas/katin.md) | 180 to 81k | evil, good - 1 (baitlin) |  | katin |
 | [Kazhir's Hut](areas/kazhirshut.md) | 3k to 9k | Evil - 1 (night demon) |  | kazhirshut |
@@ -453,7 +453,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Orc Tunnel](areas/orctunnel.md) | 33k to 41k | Evil - 4 (burly orc, orc bodyguard, orc commander, orc thief) |  | orctunnel |
 | [Orc Village](areas/orcvillage.md) | 7.5k to 155k | Evil |  | orc-village |
 | [Order of the Lost Knights - Knight Training Arena](areas/orderofthelostknightsknighttrainingarena.md) | 69k to 167M |  |  |  |
-| [Order of the Lost Knights](areas/orderofthelostknights.md) |  |  |  | knights |
+| [Order of the Lost Knights](areas/orderofthelostknights.md) |  | Good - 1 (aspiring knight \x7bpage-in-training\x7d) |  | knights |
 | [Overgrown Fields](areas/overgrownfields.md) |  |  |  |  |
 | [Owlbears](areas/owlbears.md) | 369 to 47k | Evil - 3 (ice deva, ice gargoyle, serthemon, the ice demon) Neutral - 2 (large owlbear, white pudding) |  | owlbears |
 | [Pegasus Port](areas/pegasusport.md) |  |  |  |  |
@@ -461,7 +461,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Pirate Ship](areas/pirateship.md) | 3k to 13k | Neutral - 2 (skeletal pirate, zombie pirate) |  | pirateship |
 | [Portal of Life v2.0](areas/portaloflifev20.md) | 46k to 969k | Good - 2 (queen's elite guardswoman, ragged peasant) Evil - 6 (baby dragon, black patrol guard, black patrol leader, shadow guard, sylvan elf, wyvern) Neutral - 2 (rabid wolf, wild stag) |  | pol2, pol2-easy |
 | [Portal of Life v3.0](areas/portaloflifev30.md) | 713k to 13M | Good - 2 (queen's elite guardswoman, ragged peasant) Evil - 4 (baby dragon, shadow guard, sylvan elf, wyvern) Neutral - 2 (rabid wolf, wild stag) |  | pol3, pol3-easy |
-| [Portal of Life](areas/portaloflife.md) | 2k to 7.4M* | Good - 2 (queen's elite guardswoman, ragged peasant) Evil - 5 (baby dragon, black patrol guard, black patrol leader, shadow guard, sylvan elf) Neutral - 3 (demon mite, rabid wolf, wild stag) |  | pol, pol-easy |
+| [Portal of Life](areas/portaloflife.md) | 2k to 7.4M* | Good - 2 (queen's elite guardswoman, ragged peasant) Evil - 7 (baby dragon, black patrol guard, black patrol leader, evil lich, faerie lizard, shadow guard, ...) Neutral - 3 (demon mite, rabid wolf, wild stag) |  | pol, pol-easy |
 | [Portentous Shoppe](areas/portentousshoppe.md) |  |  |  |  |
 | [Purana's Cave](areas/puranascave.md) |  |  |  |  |
 | [Pyron](areas/pyron.md) | 8k to 82k |  |  |  |
@@ -511,7 +511,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Spring](areas/spring.md) |  |  |  |  |
 | [St. Elmo's Grave](areas/stelmosgrave.md) |  |  |  |  |
 | [Stonemaze Pass](areas/stonemazepass2.md) |  |  |  |  |
-| [Stormbringer](areas/stormbringer.md) | 204 to 36k |  |  |  |
+| [Stormbringer](areas/stormbringer.md) | 204 to 36k | Evil - 1 (sahuagin warrior) |  |  |
 | [Stormrock Castle: Dark Forest](areas/stormrockcastledarkforest.md) |  | Evil Good |  | stormrock |
 | [Symbearn Crypt](areas/symbearncrypt.md) | 35k to 309k | Good - 1 (mysterious robed figure) Evil - 3 (deadly wraith, foul wight, half strength wight) Neutral - 1 (kathaelis, the master bladesinger) |  | symbearncrypt, symbearncrypt20 |
 | [Talbo's Forest Home](areas/talbosforesthome.md) | 168 to 4k | Neutral - 5 (caterpillar, eagle, fox, squirrel, talbo the hobbit) |  | talbo |
@@ -527,7 +527,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [The Angel Garden](areas/angelgarden.md) | 424 to 9k | Good - 1 (eseperoth) Evil - 5 (blue hatted gnome, green hatted gnome, purple hatted gnome, red hatted gnome, yellow hatted gnome) |  | angelgarden |
 | [The Barbarian Plains](areas/barbarianplains.md) | 92 to 42k | Good - 8 (dark barbarian man, fat barbarian boy, huge barbarian woman, lean barbarian woman, little barbarian boy, pesky barbarian boy, ...) Neutral - 6 (barbarian hunter, barbarian jemadar, barbarian mystical seer, groundhog, red fox, small black beetle) |  | barbarianplains |
 | [The City of Westersea (Sewer)](areas/cityofwesterseasewer.md) | 997 |  |  |  |
-| [The City of Westersea](areas/cityofwestersea.md) | 34 to 29.4M | Evil - 3 (gigantic gelatinous cube, massive ochre jelly, small gelatinous cube) Neutral - 1 (massive anyphaenid sac spider) |  | wsea-slum, wsea-sewer, wsea-reports, cubes, jellies, wsea-box |
+| [The City of Westersea](areas/cityofwestersea.md) | 34 to 29.4M | Evil - 4 (blackened awgwa, gigantic gelatinous cube, massive ochre jelly, small gelatinous cube) Neutral - 1 (massive anyphaenid sac spider) |  | wsea-slum, wsea-sewer, wsea-reports, cubes, jellies, wsea-box |
 | [The Dragon Realms](areas/dragonrealms.md) | 26k to 759k | Neutral - 1 (dragon guardian) |  |  |
 | [The Drow Kingdom of fe dar Shad](areas/drowkingdomoffedarshad.md) |  | Good - 1 (brave elven warrior) Evil - 43 (angry drow mob (about 470 members), armed demon, armored demon, arriana, drow princess, bandriggan predator demon, bashnadderei, ...) Neutral - 4 (ghost of a titan, jibbering slime, tieran, unconscious dwarf) |  | hell, hell2, drowkingdom, drowmaze |
 | [The Graveyard](areas/graveyard.md) | 44k to 240k | Evil - 2 (pytheria the gorgon monarch (medusa), shanarra the venomous (demon knight)) |  | graveyard |
@@ -792,7 +792,7 @@ Bots that search the whole realm: `findevent`, `findevent2`
 | [Pinnacle Magic Shop](areas/pinnaclemagicshop.md) |  |  |  |  |
 | [Pinnacle Mayor's Office](areas/pinnaclemayorsoffice.md) |  |  |  |  |
 | [Pinnacle Morgue](areas/pinnaclemorgue.md) |  |  |  |  |
-| [Pinnacle Museum](areas/pinnaclemuseum.md) |  |  |  |  |
+| [Pinnacle Museum](areas/pinnaclemuseum.md) |  | Neutral - 4 (old king, ana, great barracuda, drunken swede) |  |  |
 | [Pinnacle Pound](areas/pinnaclepound.md) |  |  |  |  |
 | [Pinnacle Reception Hall](areas/pinnaclereceptionhall.md) |  |  |  |  |
 | [Pinnacle Sewers](areas/pinnaclesewers.md) | 92 to 2k | Neutral |  | pinsewers |

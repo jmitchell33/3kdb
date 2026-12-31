@@ -10,6 +10,7 @@ Items from [The City of Westersea](../areas/cityofwestersea.md) in Fantasy. In t
 | A sticky cocoon (unyielding) | Ring | AC 270 | sac spider |
 | A strong lockbox made of steel |  |  | A Massive Ochre Jelly, A Small Gelatinous Cube |
 | A sturdy stone lockbox |  |  | A Small Gelatinous Cube |
+| A tattered cloak | Cloak |  | A Blackened Awgwa |
 
 ## Details
 
@@ -37,5 +38,11 @@ Items from [The City of Westersea](../areas/cityofwestersea.md) in Fantasy. In t
 
 - **Weight:** light
 - **Examine:** The strong lockbox is made from sheets of tempered steel. Few could actually manage to break it apart and those who could, would surely destroy any traces of what might have been stored within. Thick bolts are hammered along the sides and the only way you could open it would be to 'pick' the complicated contraption that you can only assume is the actual lock. It looks light.
+
+### A tattered cloak
+
+- **Resists in game:** 1 edged, 1 blunt
+- **Weight:** light
+- **Examine:** The cloak is made out of thick wool. It's stained from heavy use and wouldn't do much in its current state against harsh weather. Around the neck is a cloth strap which allows it to be fastened around the neck and doesn't look particularly comfortable. The cloak is in pristine condition. This armor has the following resistances: 1 edged, 1 blunt It looks light.
 
 [All items](../items.md)

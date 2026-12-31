@@ -23,6 +23,7 @@ Items from [Der'Thalas](../areas/derthalas.md) in Fantasy. In the game: `idata d
 | The Glass Amulet | Amulet | AC 100 |  |
 | The Glass Hauberk | Heavy body | AC 380 | Tharon |
 | gray mithril key |  |  | Elven Huntress-killer |
+| Jade Ring of Unusual Protection (bumpy) | Ring |  | Elven Hunter |
 | A little hand held cross |  |  | Elven Skeleton |
 | The Mask of Gemino Mortis | Helmet | AC 122 |  |
 | moon pendant | Amulet |  | the bed in the keep's master bedroom (look at bed) |
@@ -166,6 +167,14 @@ Items from [Der'Thalas](../areas/derthalas.md) in Fantasy. In the game: `idata d
 ### gray mithril key
 
 - **Examine:** A very old key made of dense, gray mithril. The key itself is in the rough shape of a tree.
+
+### Jade Ring of Unusual Protection (bumpy)
+
+- **Before identify:** ring
+- **Drops as:** Jade ring (other items can share this look)
+- **Resists in game:** 10 edged, 9 blunt, 8 fire, 7 ice, 6 acid, 5 electric, 4 mind, 3 energy, 12 poison, 11 radiation
+- **Weight:** light
+- **Examine:** This ring will increase your defensive protection. The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 10 edged, 9 blunt, 8 fire, 7 ice, 6 acid, 5 electric, 4 mind, 3 energy, 12 poison, 11 radiation It looks light.
 
 ### A little hand held cross
 

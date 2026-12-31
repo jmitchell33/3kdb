@@ -3,7 +3,7 @@
 **Chaos**, mob class 33k to 5.6M
 
 - **Creator:** Tiro
-- **Align:** Good - 30 (atiaran, first mark bardol, healthy dog, healthy fox, healthy hedgehog, healthy mole, ...) Evil - 17 (big cavewight warrior, demondim fox, demondim hedgehog, demondim mole, demondim rabbit, demondim rat, ...) Neutral - 14 (binas, the unfettered one, eastron wind, ghost of bannor, ghost of elena, ghost of saltheart foamfollower, northron wind, ...)
+- **Align:** Good - 33 (atiaran, elena --glowing emerald green, first mark bardol, healthy dog, healthy fox, healthy hedgehog, ...) Evil - 19 (big cavewight warrior, demondim fox, demondim hedgehog, demondim mole, demondim rabbit, demondim rat, ...) Neutral - 14 (binas, the unfettered one, eastron wind, ghost of bannor, ghost of elena, ghost of saltheart foamfollower, northron wind, ...)
 - **Rewards:** Drops seen: Unfettered Staff (augmented) (enchanted) from Binas, The Unfettered One, Translucent Cloak (augmented) and Translucent Armor (augmented) and Translucent Bracelet (augmented) from Westron Wind, Translucent Boots (augmented) from Eastron Wind, Translucent Amulet (augmented) from Southron Wind, A Sheet of Music from Vortex of Dread, Stonedown Staff (augmented) (enchanted) from Trell
 - **Rooms:** 28
 - **Reset:** Natural, usually 30-50 minutes
@@ -11,86 +11,92 @@
 - **Getting back:** portal, 4s, 2w, 2n, 3w, vortex
 - **Bot mobs:** A Sad Ghost, Vortex of Dread, Vortex of Terror, Vortex of Horror, Vortex of Trepidation, Ghost of Elena, Ghost of Bannor, Ghost of Saltheart Foamfollower, A Tornado, Northron Wind, Eastron Wind, Southron Wind, Westron Wind, A Healthy Fox, A Healthy Mole, A Healthy Hedgehog, A Healthy Badger, A Healthy Rabbit, A Healthy Dog, A Healthy Weasel, A Demondim Raven, A Demondim Rat, A Demondim Spider, A Demondim Rabbit, A Demondim Badger, A Demondim Fox, A Demondim Hedgehog, A Demondim Mole, Terrill, The Unfettered One, Binas, The Unfettered One, Saltheart Foamfollower, Seareach Giant, A Stonedowner Artisan, A Stonedowner Shepherd, A Stonedowner Farmer, A Stonedowner Herder, Triock, Lena, Atiaran, Trell, An Old Woman, A Young Warhaft, A Warhaft, A Small Kresh Pack, A Medium Kresh Pack, A Kresh Pack Leader, A Small Cavewight Warparty, A Cavewight Warrior, A Big Cavewight Warrior, An Urvile Lorewarden Wedge, An Urvile Warrior, An Urvile Lorewarden, A Griffin, A Kresh, A Hresh, A Wolf, A Small Wolf Pack, A Small Horse Herd, A Mustang, A Woodhelvenin Loresword Master, A Woodhelvenin Lorestaff Master, A Woodhelvenin Sword Apprentice, A Woodhelvenin Staff Apprentice, A Woodhelvenin Hirebrand, A Woodhelvenin Sword Guard, A Woodhelvenin Staff Guard, A Medium Eoman, A Small Eoman, A Veteran Warhaft, First Mark Bardol
 - **Bots:** `land2`
-- **Note:** Say land2 at the arch for this version, land for the first one
+- **Note:** Say land2 at the arch for this version, land for the first one. Morinmoss Forest (enter opening in the Center Hills) is pitch dark and no light works in it. The trees only let you pass on one way: e, s, w, 3s, e, 2n, e, n, e, s, e, s, ne, any other step can wake them. It comes out at the far Center Hills. From there raise ford at the river leads to the Plains of Ra and Manhome, and e leads along Landsdrop to the Colossus (climb crack). After the first two steps in the dark, ne instead of w goes to a small clearing, where climb takes you to a ledge above Treacher's Gorge and costs about 14k HP. The gorge itself is not finished.
 - **More:** Chaos Overlands: Difficulty among Chaos areas: fairly hard. Immense area made of many smaller ones, easy mobs right next to very hard ones, with many secret rooms. The aliantha bush heals. Nearly everything in the room text can be looked at. Many mobs hunt. Pack mobs leave no corpse and break into several members when killed. Many weapons work best with a power-up item worn or carried, such as Orcrest, and most weapons that use Orcrest are at least semi-unique. Armour is fairly good but mostly breaks. The 2.0 version has mobs up to 10 million, many with strong energy specials. The Land, Mithil Stonedown: First part of The Land. Mostly small mobs of 1k to 2k, but Trell, Atiaran, Lena and Triock are no easy kills for low levels. The Land, South Plains: Second main part of The Land, for mid to high levels. Harder than Mithil Stonedown. The Land, Central Plains: Full of wandering packs. Lies on both sides of a river and gives access to nearly every part of The Land: the Last Hills, Mithil Stonedown, Doriendor Corishev and Trothgard. The Land, Trothgard: Partly healed from Lord Foul's harm and partly still blasted. At least part of it is reached only by boat. The Land.
 
 [All areas](../areas.md)
 
 ## Counted kills
 
-One bot round gave 39,473 coins (with 7/7 fleecing) and 421 items, and 4,000 bonus eternal gxp was seen.
+One bot round gave 39,473 coins (with 7/7 fleecing) and 421 items, and 8,900 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Binas, The Unfettered One | 5,559,016 to 5,694,688 | 0 | 0 | 107 | Unfettered Staff (augmented) (enchanted) |
-| Ghost of Bannor | 5,012,517 | 0 | 0 | 111 | Spectral Hand (augmented) (enchanted) |
+| Binas, The Unfettered One | 5,519,099 to 5,694,688 | 0 | 0 | 107 | Unfettered Staff (augmented) (enchanted) |
+| Ghost of Bannor | 4,924,003 to 5,012,517 | 0 | 0 | 111 | Spectral Hand (augmented) (enchanted) |
 | Saltheart Foamfollower, Seareach Giant | 4,933,154 to 4,988,633 | 0 | 0 | 109 |  |
-| Ghost of Saltheart Foamfollower | 3,504,667 | 0 | 0 | 113 | Spectral Hand (augmented) (enchanted) |
-| Westron Wind | 3,458,680 to 3,475,037 | 0 | 0 | 105 | Translucent Armor (augmented), Translucent Cloak (augmented), Translucent Bracelet (augmented) |
-| Northron Wind | 3,083,070 to 3,170,373 | 0 | 0 | 105 |  |
-| Eastron Wind | 3,051,476 to 3,149,706 | 0 | 0 | 105 | Translucent Boots (augmented) |
-| Southron Wind | 3,006,752 to 3,007,454 | 0 | 0 | 106 | Translucent Amulet (augmented) |
-| Ghost of Elena | 2,674,499 | 0 | 0 | 108 | Spectral Staff (augmented) (enchanted) |
-| Terrill, The Unfettered One | 1,915,289 to 1,950,608 | 0 | 0 | 104 | Unfettered Staff (augmented) (enchanted) |
+| Kevin --Glowing Emerald Green | 4,785,586 to 4,948,976 | 0 | 0 | 106 |  |
+| Elena --Glowing Emerald Green | 4,856,966 | 0 | 0 | 107 | Staff of Law (augmented) (enchanted) |
+| Ghost of Saltheart Foamfollower | 3,446,153 to 3,504,667 | 0 | 0 | 113 | Spectral Hand (augmented) (enchanted) |
+| Westron Wind | 3,286,219 to 3,475,037 | 0 | 0 | 106 | Translucent Armor (augmented), Translucent Bracelet (augmented), Translucent Cloak (augmented) |
+| Northron Wind | 3,083,070 to 3,170,373 | 0 | 0 | 105 | shield |
+| Eastron Wind | 3,046,110 to 3,149,706 | 0 | 0 | 105 | Translucent Boots (augmented) |
+| Southron Wind | 3,006,752 to 3,044,073 | 0 | 0 | 106 | Translucent Amulet (augmented) |
+| Ghost of Elena | 2,674,499 to 2,740,500 | 0 | 0 | 108 | Spectral Staff (augmented) (enchanted) |
+| Terrill, The Unfettered One | 1,915,289 to 2,002,530 | 0 | 0 | 104 | Unfettered Staff (augmented) (enchanted) |
 | Vortex of Horror | 1,558,066 to 1,638,188 | 0 | 0 | 105 |  |
 | Vortex of Dread | 1,452,151 to 1,568,433 | 0 | 0 | 105 | A Sheet of Music |
-| Vortex of Terror | 1,499,811 to 1,522,854 | 0 | 0 | 105 |  |
+| Vortex of Terror | 1,471,349 to 1,522,854 | 0 | 0 | 105 | Spider Plate (augmented), Spider Fangs (augmented) |
+| A Spectre | 764,689 to 1,277,414 | 0 | 0 | 103 | A Spectre Ring (augmented), A Spectre Visor (augmented), A Spectre Shield (augmented), A Spectre Boots (augmented), A Spectre Gloves (augmented), A Spectre Cloak (augmented), A Spectre Helmet (augmented), A Spectre Armor (augmented), A Spectre Amulet (augmented) |
 | Vortex of Trepidation | 932,944 to 978,708 | 0 | 0 | 105 |  |
-| Trell | 774,081 to 795,855 | 0 | 0 | 103 | Stonedown Staff (augmented) (enchanted), A Piece of Orcrest |
-| A Sad Ghost | 505,963 to 510,660 | 0 | 0 | 104 | Spectral Hand (augmented) (enchanted) |
+| Trell | 763,614 to 795,855 | 0 | 0 | 103 | A Piece of Orcrest, Stonedown Staff (augmented) (enchanted) |
+| A Sad Ghost | 505,963 to 515,936 | 0 | 0 | 104 | Spectral Hand (augmented) (enchanted) |
 | A Griffin | 401,087 to 441,343 | 0 | 0 | 104 | Griffin Claws (augmented) |
-| An Urvile Lorewarden Wedge | 340,587 to 427,436 | 0 | 0 | 102 |  |
-| A Veteran Warhaft | 390,486 to 413,194 | 0 | 0 | 103 | Warhaft Shield (augmented), Warlore Sword (augmented) |
+| An Urvile Lorewarden Wedge | 340,587 to 427,838 | 0 | 0 | 102 |  |
+| A Veteran Warhaft | 369,391 to 413,194 | 0 | 0 | 103 | Warhaft Shield (augmented), Warlore Sword (augmented) |
 | First Mark Bardol | 369,789 to 382,235 | 0 | 0 | 103 | Lore Sword (augmented), Lore Staff (augmented) (enchanted) |
-| A Woodhelvenin Loresword Master | 267,405 to 299,291 | 185 | 268 | 102 | Swordmaster Ring (augmented), Warward Armor (augmented), Lore Sword (augmented) |
-| A Woodhelvenin Lorestaff Master | 275,643 to 295,231 | 264 | 343 | 102 | Staffmaster Ring (augmented), Warward Armor (augmented), Lore Staff (augmented) |
-| A Warhaft | 91,484 to 145,534 | 0 | 0 | 102 | Warlore Sword (augmented), Warhaft Boots (augmented), Warward Armor (augmented), Warhaft Class Ring (augmented), Warhaft Cloak (augmented), Warhaft Gauntlets (augmented), Hirebrand Amulet (augmented), Warhaft Shield (augmented) |
-| A Big Cavewight Warrior | 126,478 to 139,478 | 584 | 595 | 101 |  |
+| A Woodhelvenin Loresword Master | 259,295 to 301,544 | 185 | 268 | 102 | Swordmaster Ring (augmented), Warward Armor (augmented), Lore Sword (augmented) |
+| A Woodhelvenin Lorestaff Master | 268,747 to 295,231 | 264 | 343 | 102 | Staffmaster Ring (augmented), Warward Armor (augmented), Lore Staff (augmented) |
+| A Warhaft | 91,484 to 146,781 | 0 | 0 | 102 | Warlore Sword (augmented), Kresh Claws (augmented), Warhaft Boots (augmented), Warward Armor (augmented), Warhaft Cloak (augmented), Big Kresh Claws (augmented), Warhaft Class Ring (augmented), Hirebrand Amulet (augmented), Warhaft Shield (augmented), Warhaft Gauntlets (augmented), Wolf Claws (augmented), Warhaft Helmet (augmented) |
+| A Big Cavewight Warrior | 126,076 to 139,478 | 584 | 595 | 102 |  |
 | A Medium Eoman | 111,224 to 133,532 | 0 | 0 | 102 |  |
-| A Small Cavewight Warparty | 108,852 to 131,865 | 0 | 0 | 103 |  |
-| A Small Kresh Pack | 110,158 to 124,425 | 0 | 0 | 102 |  |
-| Triock | 114,561 to 119,821 | 0 | 0 | 101 | Stone Dagger (augmented) |
-| Atiaran | 116,420 to 118,572 | 0 | 0 | 101 | Lore Harp (augmented) (enchanted) |
-| Lena | 116,578 to 118,095 | 0 | 0 | 101 | A Graveling Pot |
-| A Medium Kresh Pack | 109,407 to 114,946 | 8 | 162 | 102 | Kresh Claws (augmented), Big Kresh Claws (augmented) |
+| A Small Cavewight Warparty | 108,852 to 133,496 | 0 | 0 | 103 |  |
+| A Medium Kresh Pack | 108,361 to 127,647 | 8 | 162 | 102 | Kresh Claws (augmented), Big Kresh Claws (augmented), Wolf Claws (augmented), A Horse Mane |
+| A Small Kresh Pack | 108,893 to 124,425 | 0 | 0 | 102 |  |
+| Atiaran | 116,420 to 124,361 | 0 | 0 | 101 | Lore Harp (augmented) (enchanted) |
+| Triock | 114,561 to 122,958 | 0 | 0 | 101 | Stone Dagger (augmented) |
+| Lena | 107,091 to 118,095 | 0 | 0 | 101 | A Graveling Pot |
 | A Woodhelvenin Hirebrand | 107,151 to 109,982 | 518 | 554 | 101 | Lomillialor Club (augmented) |
 | A Cavewight Warrior | 100,616 to 107,312 | 300 | 300 | 102 |  |
-| A Kresh Pack Leader | 92,475 to 104,981 | 0 | 0 | 101 | Big Kresh Claws (augmented), Kresh Coat (augmented) |
-| A Woodhelvenin Staff Guard | 75,318 to 98,769 | 219 | 230 | 3 | Warward Armor (augmented), Lore Staff (augmented) |
-| A Wolf | 68,784 to 95,145 | 0 | 0 | 3 | Wolf Claws (augmented) |
+| A Kresh Pack Leader | 85,786 to 104,981 | 0 | 0 | 101 | Big Kresh Claws (augmented), Kresh Coat (augmented), Kresh Claws (augmented) |
+| A Woodhelvenin Staff Guard | 75,318 to 99,260 | 219 | 230 | 3 | Warward Armor (augmented), Lore Staff (augmented) |
+| A Wolf | 68,784 to 95,145 | 0 | 0 | 3 | Wolf Claws (augmented), A Horse Mane, Kresh Claws (augmented), Big Kresh Claws (augmented) |
 | An Old Woman | 91,509 to 93,732 | 0 | 0 | 2 | Apprentice Loresrat Robe (augmented), A Strange Brazier, A Scroll |
 | An Urvile Lorewarden | 87,249 to 90,823 | 354 | 463 | 2 | Lorewarden Stave (augmented) |
 | A Woodhelvenin Sword Guard | 74,993 to 90,296 | 205 | 220 | 3 | Warward Armor (augmented), Lore Sword (augmented) |
-| An Urvile Warrior | 80,234 to 86,146 | 113 | 232 | 2 | Warrior Stave (augmented) |
+| An Urvile Warrior | 80,234 to 86,146 | 113 | 232 | 2 | Warrior Stave (augmented), Lorewarden Stave (augmented), A Tome of 'Deep Delving', Volume I |
 | A Young Warhaft | 76,527 to 84,291 | 315 | 595 | 3 | Lore Sword (augmented), Warward Armor (augmented), A Tome of 'Enhancing Enchanting', Volume I |
 | A Woodhelvenin Sword Apprentice | 77,246 to 80,860 | 194 | 204 | 2 | Apprentice Loresrat Robe (augmented), A Scroll |
-| A Woodhelvenin Staff Apprentice | 79,471 to 80,727 | 230 | 232 | 2 | Apprentice Loresrat Robe (augmented), A Scroll |
-| A Demondim Spider | 72,400 to 74,041 | 0 | 0 | 2 | Spider Fangs (augmented), Spider Plate (augmented) |
-| A Demondim Rat | 70,842 to 72,872 | 0 | 0 | 3 | Rat Teeth (augmented), Rat Hide (augmented) |
-| A Demondim Hedgehog | 69,141 to 71,459 | 0 | 0 | 2 | An Ur-Hide (augmented), Ur-Teeth (augmented) |
+| A Woodhelvenin Staff Apprentice | 77,958 to 80,727 | 230 | 232 | 2 | Apprentice Loresrat Robe (augmented), A Scroll |
+| A Demondim Spider | 72,400 to 74,359 | 0 | 0 | 2 | Spider Fangs (augmented), Spider Plate (augmented) |
+| A Skeleton | 71,315 to 73,267 | 0 | 0 | 2 |  |
+| A Demondim Rat | 70,089 to 72,872 | 0 | 0 | 3 | Rat Hide (augmented), Rat Teeth (augmented) |
+| A Demondim Hedgehog | 68,767 to 71,459 | 0 | 0 | 2 | An Ur-Hide (augmented), Ur-Teeth (augmented) |
+| A Ramen Cord Leader | 71,314 | 0 | 0 | 1 | A Bunch of Herbs, A Cord Rope (augmented) |
 | A Demondim Badger | 68,257 to 71,226 | 0 | 0 | 2 | An Ur-Hide (augmented), Ur-Teeth (augmented) |
 | A Demondim Fox | 68,629 to 71,093 | 0 | 0 | 2 | An Ur-Hide (augmented), Ur-Teeth (augmented) |
-| A Stonedowner Shepherd | 64,212 to 68,139 | 453 | 597 | 2 | Shepherd Croft (augmented) |
-| A Tornado | 66,952 to 67,449 | 0 | 0 | 1 |  |
-| A Small Wolf Pack | 63,102 to 67,188 | 0 | 0 | 2 |  |
-| A Stonedowner Artisan | 63,728 to 67,144 | 584 | 648 | 3 |  |
-| A Small Horse Herd | 62,207 to 66,675 | 0 | 0 | 2 |  |
-| A Small Eoman | 63,483 to 65,990 | 0 | 0 | 2 |  |
+| A Kresh | 42,108 to 68,732 | 0 | 0 | 2 | Kresh Claws (augmented), Kresh Coat (augmented), The ghostly remnant of Kresh Coat (augmented), Big Kresh Claws (augmented), A Farmer's Hoe (augmented), Apprentice Loresrat Robe (augmented), A Strange Brazier, Stonedown Staff (augmented) (enchanted), A Piece of Orcrest, Shepherd Croft (augmented), Herder Whip (augmented), A Scroll |
+| A Stonedowner Shepherd | 64,212 to 68,140 | 453 | 597 | 2 | Shepherd Croft (augmented) |
+| A Small Wolf Pack | 61,818 to 67,864 | 0 | 0 | 2 | Kresh Claws (augmented), Big Kresh Claws (augmented) |
+| A Small Horse Herd | 61,383 to 67,586 | 0 | 0 | 2 |  |
+| A Tornado | 66,566 to 67,449 | 0 | 0 | 1 |  |
+| A Stonedowner Artisan | 63,296 to 67,144 | 584 | 648 | 3 |  |
+| A Small Eoman | 61,217 to 66,117 | 0 | 0 | 2 |  |
+| A Healthy Weasel | 58,848 to 62,659 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
+| A Healthy Dog | 58,295 to 62,555 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
 | A Healthy Rabbit | 59,749 to 62,547 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
-| A Healthy Mole | 58,670 to 62,444 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
-| A Healthy Hedgehog | 58,092 to 62,351 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
+| A Healthy Mole | 58,587 to 62,444 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
+| A Healthy Hedgehog | 57,890 to 62,351 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
 | A Healthy Fox | 57,890 to 62,049 | 0 | 0 | 3 | Hide (augmented), Teeth (augmented) |
-| A Healthy Weasel | 58,848 to 61,555 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
-| A Healthy Dog | 58,295 to 61,432 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
 | A Healthy Badger | 58,683 to 61,143 | 0 | 0 | 2 | Hide (augmented), Teeth (augmented) |
 | A Demondim Mole | 54,000 to 57,153 | 0 | 0 | 2 | An Ur-Hide (augmented), Ur-Teeth (augmented) |
-| A Kresh | 42,108 to 48,213 | 0 | 0 | 2 | Kresh Claws (augmented), Kresh Coat (augmented), The ghostly remnant of Kresh Coat (augmented), A Farmer's Hoe (augmented), Apprentice Loresrat Robe (augmented), A Strange Brazier, Stonedown Staff (augmented) (enchanted), A Piece of Orcrest, Shepherd Croft (augmented), Herder Whip (augmented), A Scroll, The ghostly remnant of a powerful artifact |
-| A Mustang | 43,316 to 46,048 | 0 | 0 | 1 | A Horse Mane |
-| A Stonedowner Herder | 44,349 to 45,890 | 600 | 600 | 1 | Herder Whip (augmented) |
-| A Hresh | 43,719 to 45,240 | 0 | 0 | 1 | Hresh Claws (augmented) |
+| A Ramen Cord | 54,001 to 55,809 | 0 | 0 | 2 | A Bunch of Herbs, A Cord Rope (augmented) |
+| A Mustang | 43,195 to 46,048 | 0 | 0 | 2 | A Horse Mane |
+| A Stonedowner Herder | 43,782 to 45,890 | 600 | 600 | 1 | Herder Whip (augmented) |
+| A Hresh | 43,633 to 45,240 | 0 | 0 | 1 | Hresh Claws (augmented) |
 | A Demondim Rabbit | 41,151 to 42,732 | 0 | 0 | 1 | An Ur-Hide (augmented), Ur-Teeth (augmented) |
-| A Stonedowner Farmer | 33,123 to 36,485 | 420 | 420 | 2 | A Farmer's Hoe (augmented) |
-| A Demondim Raven | 29,109 to 30,723 | 0 | 0 | 1 |  |
+| A Stonedowner Farmer | 33,122 to 36,485 | 420 | 420 | 2 | A Farmer's Hoe (augmented) |
+| A Demondim Raven | 29,109 to 30,796 | 0 | 0 | 2 |  |
 
 ## Mob info
 

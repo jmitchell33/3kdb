@@ -1,6 +1,6 @@
 # Items
 
-The 5,598 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
+The 5,669 items 3kdb knows about, one page per area. A page has what each item is, its numbers,
 who carries it and what the game says when you examine it. The same data is in the game with
 `idata` (see `idata help`). An item found in several areas is on each of their pages.
 
@@ -9,13 +9,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 
 ## Realms
 
-- [Chaos](#chaos) (184 areas)
-- [Fantasy](#fantasy) (235 areas)
+- [Chaos](#chaos) (188 areas)
+- [Fantasy](#fantasy) (237 areas)
 - [Science](#science) (90 areas)
-- [Pinnacle](#pinnacle) (2 areas)
+- [Pinnacle](#pinnacle) (3 areas)
 - [Newbieland](#newbieland) (4 areas)
 - [Random drops](items/randomdrops.md) (371 items)
-- [Area not known](items/noarea.md) (840 items)
+- [Area not known](items/noarea.md) (841 items)
 
 ## Chaos
 
@@ -23,6 +23,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 |---|---|
 | [11 Melville Terrace](items/11melvilleterrace.md) | 11 |
 | [3Kraft](items/3kraft.md) | 1 |
+| [3Kraft Castle](items/3kraftcastle.md) | 2 |
 | [A Gigantic Bedroom](items/giganticbedroom.md) | 10 |
 | [A Spectral Warehouse](items/spectralwarehouse.md) | 2 |
 | [Alphabet Land](items/alphabetland.md) | 59 |
@@ -38,6 +39,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Beavis and Butthead](items/beavisandbutthead.md) | 4 |
 | [Bennebroek Manor](items/bennebroekmanor.md) | 4 |
 | [Billy Bob's Big Top Circus](items/billybobsbigtopcircus.md) | 13 |
+| [Black Case](items/blackcase.md) | 2 |
 | [Body Mansion](items/bodymansion.md) | 28 |
 | [Bowling City](items/bowlingcity.md) | 6 |
 | [Browning Estate](items/browningestate.md) | 1 |
@@ -131,10 +133,12 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Murky Swamps](items/murkyswamps.md) | 5 |
 | [Mystic Forest](items/mysticforest.md) | 31 |
 | [Myth Area](items/mytharea.md) | 36 |
+| [NetHack](items/nethack.md) | 2 |
 | [New Legoland](items/newlegoland.md) | 17 |
 | [Night of Colour](items/nightofcolour.md) | 18 |
 | [Night of Colour 2.0](items/nightofcolour20.md) | 9 |
 | [Northern CowVille](items/northerncowville.md) | 6 |
+| [OJ Cow](items/ojcow.md) | 2 |
 | [Old London](items/oldlondon.md) | 2 |
 | [Old MacDonald's Farm](items/oldmacdonaldsfarm.md) | 1 |
 | [Old Woman in the Shoe](items/oldwomanintheshoe.md) | 6 |
@@ -175,8 +179,8 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Terra's Terrific Treehouse](items/terrasterrifictreehouse.md) | 2 |
 | [The Chronicles of Thomas Covenant](items/chroniclesofthomascovenant.md) | 26 |
 | [The Dragonbone Chair](items/dragonbonechair.md) | 18 |
-| [The Land](items/land.md) | 67 |
-| [The Land v2.0](items/landv20.md) | 77 |
+| [The Land](items/land.md) | 80 |
+| [The Land v2.0](items/landv20.md) | 90 |
 | [The Magic Fungus](items/magicfungus.md) | 3 |
 | [The Outhouse](items/outhouse.md) | 2 |
 | [The Para-Elemental Plane of Soy](items/paraelementalplaneofsoy.md) | 3 |
@@ -258,7 +262,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Darklynd Park](items/darklyndpark.md) | 3 |
 | [Deep Mountain](items/deepmountain.md) | 34 |
 | [Demon Summoners](items/demonsummoners.md) | 1 |
-| [Der'Thalas](items/derthalas.md) | 32 |
+| [Der'Thalas](items/derthalas.md) | 33 |
 | [Desert Keep](items/desertkeep.md) | 4 |
 | [Desert Nomad Village](items/desertnomadvillage.md) | 10 |
 | [Desert Palace](items/desertpalace.md) | 7 |
@@ -304,7 +308,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Grindur](items/grindur.md) | 4 |
 | [Guiles Forest](items/guilesforest.md) | 2 |
 | [Hall of Kings](items/hallofkings.md) | 2 |
-| [Harfain](items/harfain.md) | 4 |
+| [Harfain](items/harfain.md) | 34 |
 | [Harpy Forest](items/harpyforest.md) | 3 |
 | [Heaven](items/heaven.md) | 13 |
 | [Hell](items/hell.md) | 82 |
@@ -322,6 +326,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Isle of Vilanthia](items/isleofvilanthia.md) | 11 |
 | [Jaffa's Lair](items/jaffaslair.md) | 4 |
 | [Javelin's Tower](items/javelinstower.md) | 4 |
+| [Kalaena's Fountain](items/kalaenasfountain.md) | 2 |
 | [Karak's Hut](items/karakshut.md) | 4 |
 | [Katin](items/katin.md) | 8 |
 | [Kazhir's Hut](items/kazhirshut.md) | 2 |
@@ -334,7 +339,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Larem Cemetery](items/laremcemetery.md) | 4 |
 | [Lleera's Tree](items/lleerastree.md) | 1 |
 | [Longshadow Battleground](items/longshadowbattleground.md) | 1 |
-| [Longshadow Camp](items/longshadowcamp.md) | 2 |
+| [Longshadow Camp](items/longshadowcamp.md) | 3 |
 | [Lost Woods](items/lostwoods.md) | 2 |
 | [Lovers](items/lovers.md) | 1 |
 | [Mage Tower](items/magetower.md) | 6 |
@@ -365,13 +370,13 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Order of the Lost Knights](items/orderofthelostknights.md) | 1 |
 | [Owlbears](items/owlbears.md) | 6 |
 | [Pirate Ship](items/pirateship.md) | 16 |
-| [Portal of Life](items/portaloflife.md) | 12 |
+| [Portal of Life](items/portaloflife.md) | 13 |
 | [Portal of Life v2.0](items/portaloflifev20.md) | 21 |
 | [Portal of Life v3.0](items/portaloflifev30.md) | 10 |
 | [Rabbit Fields](items/rabbitfields.md) | 4 |
-| [Ravenloft](items/ravenloft.md) | 25 |
+| [Ravenloft](items/ravenloft.md) | 28 |
 | [Ravenloft Castle](items/ravenloftcastle.md) | 21 |
-| [Realm of the Verbeeg](items/realmoftheverbeeg.md) | 17 |
+| [Realm of the Verbeeg](items/realmoftheverbeeg.md) | 19 |
 | [Rich Mansion](items/richmansion.md) | 2 |
 | [Rilian's Alchemy Academy](items/riliansalchemyacademy.md) | 10 |
 | [Roc Nest](items/rocnest.md) | 1 |
@@ -396,6 +401,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [Snake Pit](items/snakepit.md) | 1 |
 | [Snowbeast](items/snowbeast.md) | 5 |
 | [Snowbeast Lair](items/snowbeastlair.md) | 3 |
+| [Stormbringer](items/stormbringer.md) | 1 |
 | [Stormrock Castle: Dark Forest](items/stormrockcastledarkforest.md) | 3 |
 | [Symbearn Crypt](items/symbearncrypt.md) | 28 |
 | [Talbo's Forest Home](items/talbosforesthome.md) | 2 |
@@ -409,7 +415,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | [The Abyss](items/abyss.md) | 1 |
 | [The Angel Garden](items/angelgarden.md) | 7 |
 | [The Barbarian Plains](items/barbarianplains.md) | 7 |
-| [The City of Westersea](items/cityofwestersea.md) | 6 |
+| [The City of Westersea](items/cityofwestersea.md) | 7 |
 | [The Dragon Realms](items/dragonrealms.md) | 3 |
 | [The Drow Kingdom of fe dar Shad](items/drowkingdomoffedarshad.md) | 73 |
 | [The Graveyard](items/graveyard.md) | 2 |
@@ -546,6 +552,7 @@ To find one item outside the game, search this repository on GitHub, or search t
 | Area | Items |
 |---|---|
 | [Pinnacle Casino](items/pinnaclecasino.md) | 1 |
+| [Pinnacle Museum](items/pinnaclemuseum.md) | 1 |
 | [Pinnacle Sewers](items/pinnaclesewers.md) | 4 |
 
 ## Newbieland

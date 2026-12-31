@@ -18,14 +18,16 @@
 
 ## Counted kills
 
-One bot round gave 2,647 coins (with 6/6 fleecing) and 9 items, and 300 bonus eternal gxp was seen.
+One bot round gave 3,501 coins (with 6/6 fleecing) and 9 items, and 300 bonus eternal gxp was seen.
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
 | George Weathermay (ranger) (good) | 466,066 | 0 | 0 | 103 |  |
+| Undead Dragon | 459,975 | ? | ? | 2 |  |
 | skeletal horse | 121,214 | 0 | 0 | 100 |  |
 | zombie | 119,788 | 261 | 261 | 101 |  |
-| A behemoth | 19,151 | 2,647 | 2,647 | 0 | A piece of blackrock, A sprig of mistletoe, Blacklight lantern |
+| razor warrior | 106,345 | 1,275 | 1,275 | 1 | A piece of ivory, Staff of Freedom |
+| A behemoth | 19,151 to 19,999 | 2,436 | 2,647 | 1 | A piece of blackrock, A sprig of mistletoe, Blacklight lantern |
 | Coffer Corpse | 16,018 | 0 | 0 | 1 |  |
 | Vistani scout | 7,776 | 836 | 836 | 0 | A shiny, gold ear ring, A Battleaxe, sturdy platemail |
 | Vistani man | 1,797 to 1,799 | 566 | 638 | 0 | A shiny, gold ear ring, A longsword, Splintmail |

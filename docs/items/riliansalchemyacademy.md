@@ -46,6 +46,7 @@ Items from [Rilian's Alchemy Academy](../areas/riliansalchemyacademy.md) in Fant
 
 - **Random drop:** yes, it can drop in other places too
 - **Before identify:** dagger
+- **Drops as:** An old, silver knife, An old, steel knife (other items can share this look)
 - **WC in game:** 3 (edged)
 - **Weight:** light
 - **Examine:** A rusty old knife. This weapon is in perfect condition. This weapon's classifications: 3 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.

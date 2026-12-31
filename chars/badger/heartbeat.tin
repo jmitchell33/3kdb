@@ -1989,8 +1989,10 @@
     .bbox_echo {bags donated. This is the room now, then going back:};
     #send {look};
     #NOP -- The look gets a moment to arrive, so its room line isn't taken for a step of the walk back.;
+    #NOP -- The trip has its own state meanwhile. Left at box, .bbox_tick would take the wait for a game that went silent.;
+    #var bbox[state] leaving;
     #delay {bbox_leave} {
-        #if {"$bbox[state]" == "box"}
+        #if {"$bbox[state]" == "leaving"}
         {
             .bbox_go_back;
         };
@@ -2105,7 +2107,23 @@
         };
         #NOP -- coins spilled on the floor (you can't carry more): the bank first, even with the bank trip off,;
         #NOP -- but not in party mode, where you stay with the party. The coins are picked up on the way back;
-        #if {"$coins_spilled" == "1" && "$party_shelter_mode" != "1"}
+        #NOP -- With keep or less on you the coins are not the weight, the loot is. Another bank trip would change nothing,;
+        #NOP -- so the bags go to the mage box, and the coins are picked up on the way back.;
+        #if {"$coins_spilled" == "1" && "$party_shelter_mode" != "1" && "$my[score][coins]" != "" && $my[score][coins] <= $bbank[keep]}
+        {
+            #if {$bbox[on]}
+            {
+                #var bbox[want] box;
+                #var bbox[want_why] {coins spilled on the floor, the loot is too heavy};
+                #var bbox[want_where] {the mage box};
+            };
+            #else
+            {
+                #var coins_spilled 0;
+                .bbox_echo {<faa>coins spilled in room $coins_spill_room and were left there, the loot you carry is too heavy.<088>};
+            };
+        };
+        #elseif {"$coins_spilled" == "1" && "$party_shelter_mode" != "1"}
         {
             #var bbox[want] bank;
             #var bbox[want_why] {coins spilled on the floor, you can't carry more};
@@ -2681,8 +2699,11 @@
 #NOP -- The polymorph strategy is on only while the Lucanus, Serinth 2.0, Zodiac, Section Z, Aegis, Tao Te Cheng or Queen of Hearts' Garden 2.0 bots run.;
 #NOP -- It is turned off again afterwards only when this turned it on, so turning it on by hand is left alone.;
 #alias {.bpmo_strategy_check} {
-    #list strategyActive indexate name;
-    #list {strategyActive} {find} {polymorph} {bpmo_i};
+    #var bpmo_i 0;
+    #if {&strategyActive[] > 0} {
+        #list strategyActive indexate name;
+        #list {strategyActive} {find} {polymorph} {bpmo_i};
+    };
     #var bpmo_want 0;
     #if {@bbox_big_serinth{}} {
         #var bpmo_want 1;

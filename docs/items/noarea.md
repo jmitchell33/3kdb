@@ -8,6 +8,7 @@ Nobody has written down yet where these come from.
 | 6-14K2 Rifle | Gun | WC 22 |  |
 | 8mm C-7 Extremely Rare 'Stinger' Pistol (enchanted) | Gun | WC 97 |  |
 | The 9 Lives Stealer Sword (enchanted) | 2h Sword | WC 18 |  |
+| @@S box 85776 -R-\_A Cosy Closet (e)-R-\_ | Mace | WC 10 |  |
 | An ABSURDLY huge pair of scissors | Misc | WC 43 |  |
 | Adamantite Dual Staff (brightly glowing) |  |  |  |
 | Adult Chinchilla Fur | Cloak | AC 78 |  |
@@ -286,6 +287,7 @@ Nobody has written down yet where these come from.
 | Green Chair |  |  |  |
 | Green Dragon Ring | Ring | AC 8 |  |
 | Green Dragonscale Armour | Heavy body | AC 68 |  |
+| Green Moss |  |  |  |
 | Green Pyrope Garnet |  |  |  |
 | A grey jumpsuit | Armour |  |  |
 | Guild Lights: Angels | Light |  |  |
@@ -311,9 +313,6 @@ Nobody has written down yet where these come from.
 | A handful of precious gems |  |  |  |
 | Haplo's bra | Bra |  |  |
 | Hard, round wad of gum |  |  |  |
-| Harfain Armour | Heavy body | AC 18 |  |
-| Harfain Shield | Shield | AC 9 |  |
-| Harfain Sword | Sword | WC 13 |  |
 | Hattori Hanzo Samurai Sword | 2h Sword | WC 35 |  |
 | Healing Brew |  |  |  |
 | Healing Herbs |  |  |  |
@@ -476,7 +475,6 @@ Nobody has written down yet where these come from.
 | Opal Ring of Monster Suggestion | Ring |  |  |
 | Orbital Mallet Putter (17) |  |  |  |
 | Orc Captain's Shield | Shield | AC 130 |  |
-| Orc Patrol Helmet | Helmet | AC 30 |  |
 | orcish helm | Helmet | AC 9 |  |
 | An ornamental mace | Mace | WC 10 |  |
 | A pack of mentos |  |  |  |
@@ -632,6 +630,7 @@ Nobody has written down yet where these come from.
 | Sepia Marble |  |  |  |
 | A set of chainmail armour | Heavy body | AC 40 |  |
 | The Shadow Sword (restored) (enchanted) | Two-handed sword | WC 35 |  |
+| A sharp chisel | Dagger | WC 10 |  |
 | Sharp Dagger | Dagger | WC 5 |  |
 | Sharp Pollaxe | Axe | WC 50 |  |
 | A sheathed sword in an ancient scabbard |  |  |  |
@@ -678,6 +677,7 @@ Nobody has written down yet where these come from.
 | A small gold key |  |  |  |
 | A small ivory pendant | Amulet | AC 4 |  |
 | A small metal shield | Shield |  |  |
+| Small Orange Fish |  |  |  |
 | A small piece of brittle |  |  |  |
 | A small piece of rock |  |  |  |
 | A small plastic key |  |  |  |
@@ -771,6 +771,7 @@ Nobody has written down yet where these come from.
 | A thick, dusty tome |  |  |  |
 | This wooden torch is covered in black pitch on one end and |  |  |  |
 | A throbbing rod |  |  |  |
+| A ticket to see 'Hotel Transylvania' |  |  |  |
 | A Tin Can |  |  |  |
 | Tin Ring of Adornment |  |  |  |
 | a tiny crystal key |  |  |  |
@@ -864,6 +865,12 @@ Nobody has written down yet where these come from.
 ### The 9 Lives Stealer Sword (enchanted)
 
 - **Damage:** edged 9, mind 9
+
+### @@S box 85776 -R-\_A Cosy Closet (e)-R-\_
+
+- **WC in game:** 10 (blunt)
+- **Weight:** heavy
+- **Examine:** You want to die, you hurt so bad. Stone club A huge stone club. This weapon is in perfect condition. This weapon's classifications: 10 (blunt) This weapon gains benefits from your mace weapon skill. This weapon deals blunt damage. It looks heavy.
 
 ### An ABSURDLY huge pair of scissors
 
@@ -2233,6 +2240,11 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 20, blunt 20, poison 28
 
+### Green Moss
+
+- **Weight:** light
+- **Examine:** Thick and ropy, this stuff could really weigh you down! It looks light.
+
 ### Green Pyrope Garnet
 
 - **Before identify:** misc
@@ -2355,18 +2367,6 @@ Nobody has written down yet where these come from.
 ### Hard, round wad of gum
 
 - **Examine:** A gross little wad of hardened bubble gum. Interestingly enough it appears to be almost perfectly round.
-
-### Harfain Armour
-
-- **Resists:** edged 7, blunt 5, fire 2, ice 2, acid 2
-
-### Harfain Shield
-
-- **Resists:** edged 3, blunt 3, fire 1, ice 1, acid 1
-
-### Harfain Sword
-
-- **Damage:** edged 13
 
 ### Hattori Hanzo Samurai Sword
 
@@ -3196,10 +3196,6 @@ Nobody has written down yet where these come from.
 
 - **Resists:** edged 30, blunt 30, fire 15, ice 15, acid 10, electric 10, energy 10, poison 10
 
-### Orc Patrol Helmet
-
-- **Resists:** edged 10, blunt 10, fire 5, ice 5
-
 ### orcish helm
 
 - **Resists:** edged 4, blunt 2, fire 1, energy 2
@@ -3893,6 +3889,12 @@ Nobody has written down yet where these come from.
 - **Weight:** very heavy
 - **Examine:** This is the legendary Shadow Sword. Forged from the ether centuries ago, the sword draws its power from a rippling black shadow which surrounds the crimson metal of the blade. From the enormous size of the sword, it look as if it was designed for a very large being. The shadow which encompasses the steel is dense and powerful. It holds as much power as it did when it was first forged. This item is legendary and you cannot possess more than one. This weapon is in perfect condition. This weapon's classifications: 35 (edged) This weapon has extended capabilities. This weapon gains benefits from your two-handed sword weapon skill. You must be level 17 to wield this weapon. This weapon deals edged damage. It looks very heavy.
 
+### A sharp chisel
+
+- **WC in game:** 10 (edged)
+- **Weight:** light
+- **Examine:** A small looking chisel. Perhaps it was used to make the incredible statue, perhaps not. Anyway, it would make a fine tool should you ever need to carve something. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.
+
 ### Sharp Dagger
 
 - **Before identify:** dagger
@@ -4094,6 +4096,10 @@ Nobody has written down yet where these come from.
 - **Resists in game:** 8 edged, 8 blunt
 - **Weight:** light
 - **Examine:** This is a small metalic shield, which offers a little more protection than the wooden shields used by the barbarians. It has metal fasteners on the back, with leather padding to brace the arm against impact. The shield is in pristine condition. This armor has the following resistances: 8 edged, 8 blunt It looks light.
+
+### Small Orange Fish
+
+- **Examine:** This is a cute little orange fish. Probably would be cuter than it is now if were alive - how sad. Looks as though whoever caught it squeezed it a bit too hard. Now its only salvation is the dinner plate. What a tragic end for an orange fish.
 
 ### A small piece of rock
 
@@ -4534,6 +4540,10 @@ Nobody has written down yet where these come from.
 ### A throbbing rod
 
 - **Bind:** BOP, binds when you pick it up
+
+### A ticket to see 'Hotel Transylvania'
+
+- **Examine:** This ticket has a magical glow to it. This ticket grants access to one person to see: Hotel Transylvania. This ticket is not transferrable. Outside food and drinks are allowed
 
 ### A Tin Can
 

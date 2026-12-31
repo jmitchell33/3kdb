@@ -2563,6 +2563,7 @@ Random drops have no mob of their own. Most show under a plain name, like sword 
 ### A small knife
 
 - **Before identify:** dagger
+- **Drops as:** An old, silver knife, An old, steel knife (other items can share this look)
 - **WC in game:** 3 (edged)
 - **Weight:** light
 - **Examine:** A rusty old knife. This weapon is in perfect condition. This weapon's classifications: 3 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It looks light.

@@ -107,8 +107,11 @@
     #var lucanus_worn[$luc_wp] 1;
     #var lucanus_$luc_wp 1;
     #NOP -- Saved lists come back without their index, so it is set before the find;
-    #list strategyActive indexate name;
-    #list strategyActive find lucanus luc_si;
+    #var luc_si 0;
+    #if {&strategyActive[] > 0} {
+        #list strategyActive indexate name;
+        #list strategyActive find lucanus luc_si;
+    };
     #if {!$luc_si} {
         strategy lucanus;
         #var lucanus_strat_auto 1;
@@ -120,8 +123,11 @@
     #if {"$lucanus_worn[amulet]" != "1" && "$lucanus_worn[ring]" != "1" && "$lucanus_strat_auto" == "1"} {
         #var lucanus_strat_auto 0;
         #NOP -- Saved lists come back without their index, so it is set before the find;
-        #list strategyActive indexate name;
-        #list strategyActive find lucanus luc_si;
+        #var luc_si 0;
+        #if {&strategyActive[] > 0} {
+            #list strategyActive indexate name;
+            #list strategyActive find lucanus luc_si;
+        };
         #if {$luc_si} {
             strategy lucanus;
         };
@@ -139,8 +145,11 @@
         #NOP -- After a lost connection the worn flag is still set, but the strategy can be off (saved every 10 minutes).;
         #NOP -- A strategy that is already on counts as turned on by the piece, so it goes off once no piece is worn.;
         #NOP -- Saved lists come back without their index, so it is set before the find;
-        #list strategyActive indexate name;
-        #list strategyActive find lucanus luc_si;
+        #var luc_si 0;
+        #if {&strategyActive[] > 0} {
+            #list strategyActive indexate name;
+            #list strategyActive find lucanus luc_si;
+        };
         #if {!$luc_si} {
             strategy lucanus;
         };
@@ -307,6 +316,13 @@
     #math nut_n {$nut_n + 1};
     #delay {nut_$nut_n} {.leftover_toss {nut}} {10};
 } {2};
+#NOP -- Food from the Thomas Covenant lands, several at a time and it spoils in a bag. Each has the word that throws it away.;
+#var badger_food {{Green Moss}{green moss}{A Bunch of Herbs}{herbs}{A Roasted Pheasant}{pheasant}};
+#var food_n 0;
+#action {^{Green Moss|A Bunch of Herbs|A Roasted Pheasant}: {Ok|Taken}.$} {
+    #math food_n {$food_n + 1};
+    #delay {food_$food_n} {.leftover_toss {$badger_food[%1]}} {10};
+} {2};
 #NOP -- Grocery Store snacks can't go in a bag either. Each has the word that throws it away, once idata has its examine.;
 #var badger_snacks {{Blue Diamond Marshmallow}{marshmallow}{Chicken Noodle}{noodle}{glass of milk}{milk}{Can of Diet Pepsi}{pepsi}{tall glass of cherry Kool-Aid}{kool-aid}{Klondike Bar}{klondike}};
 #action {^{An?} {Blue Diamond Marshmallow|Chicken Noodle|glass of milk|Can of Diet Pepsi|tall glass of cherry Kool-Aid|Klondike Bar}: Ok.$} {
@@ -357,4 +373,14 @@
         get string;
     };
 } {1};
+#NOP -- Scuba gear whose air stopped answers every put with this line, so nothing goes in the bags or the pocket any more.;
+#NOP -- Dropping the gear once and picking it up again makes put work.;
+#action {^Something keeps the cylinder from working...$} {
+    #if {"$cylinder_told" == "1"} {
+        #return;
+    };
+    #var cylinder_told 1;
+    #delay {cylinder_told} {#var cylinder_told 0} {60};
+    #echo {<ceb>Scuba gear:<088> it blocks every put, so NOTHING is being bagged. Unkeep it, drop it, then get and keep it again.};
+} {2};
 #class {badger_leftovers} {close};

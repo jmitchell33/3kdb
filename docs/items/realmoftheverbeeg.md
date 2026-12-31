@@ -14,12 +14,14 @@ Items from [Realm of the Verbeeg](../areas/realmoftheverbeeg.md) in Fantasy. In 
 | Ice club | Mace | WC 8 | Biggrin |
 | Ice Gloves | Gloves |  | Verbeeg |
 | An ice gremlin claw |  |  | Ice Gremlin |
+| Iron ring of skill |  |  | Azalin |
 | A meat cleaver (ensharpened) | Dagger | WC 15 | Verbeeg Cook |
 | Powerstone | Misc |  | Verbeeg Shaman |
 | A roasted macaque carcass |  |  | Verbeeg Cook |
 | Shortsword of Annihilation (enchanted) | Sword | WC 40 | Ice Devil |
 | Wand of fear (3) |  |  | Azalin |
 | Wand of Ice Bolt | Wand |  | Verbeeg Shaman |
+| A wand of illumination (21) |  |  | Azalin |
 | A wooden club |  |  | Verbeeg |
 
 ## Details
@@ -84,6 +86,12 @@ Items from [Realm of the Verbeeg](../areas/realmoftheverbeeg.md) in Fantasy. In 
 
 - **Weight:** light
 - **Examine:** You are looking at a two inch long claw from an ice gremlin. The claw is very sharp and appears to be rather long for an ice gremlin. Gremlin claws have value in the market for use in spell casting. It looks light.
+
+### Iron ring of skill
+
+- **Before identify:** ring
+- **Weight:** light
+- **Examine:** This is a valuable ring that will enhance one of your skills. In this case it might benefit your Adventuring (streetsmarts) skill. It looks light.
 
 ### A meat cleaver (ensharpened)
 

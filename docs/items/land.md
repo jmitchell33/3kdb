@@ -5,7 +5,9 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 | Item | Kind | WC or AC | From |
 |---|---|---|---|
 | Apprentice Loresrat Robe | Cloak | AC 14 | An Old Woman, Woodhelvenin Sword Apprentice, Woodhelvenin Staff Apprentice |
-| Big Kresh Claws |  |  | Kresh Pack Leader |
+| Big Kresh Claws | Weapon | WC 16 | Kresh Pack Leader |
+| A Bunch of Herbs |  |  | A Ramen Cord, A Ramen Cord Leader |
+| A Cord Rope | Weapon | WC 14 | A Ramen Cord, A Ramen Cord Leader |
 | A Farmer's Hoe |  |  | Stonedowner Farmer |
 | Firestone Pot | Light |  | Stonedowner Artisan |
 | The ghostly remnant of Kresh Coat (augmented) |  |  | Kresh Pack Leader |
@@ -13,32 +15,43 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 | Granite Staff (enchanted) | Polearm | WC 30 | Foamfollower |
 | A Graveling Pot |  |  | Lena |
 | Griffin Claws |  |  | Griffin |
-| Herder Whip |  |  | Stonedowner Herder |
+| Herder Whip | Weapon | WC 4 | Stonedowner Herder |
 | Hide | Cloak |  | A Healthy Fox, A Healthy Mole, Healthy Hedgehog |
 | Hirebrand Amulet |  |  | Warhaft |
 | Hresh Claws | Weapon | WC 10 | Hresh, Wolf |
-| Kresh Claws |  |  | Kresh |
-| Kresh Coat |  |  | Kresh, Kresh Pack Leader |
+| Kresh Claws | Weapon | WC 10 | Kresh |
+| Kresh Coat | Cloak |  | Kresh, Kresh Pack Leader |
 | Lomillialor Club | Mace | WC 16 | Woodhelvenin Hirebrand |
 | Lore Harp (enchanted) |  |  | Atiaran |
 | Lore Staff (enchanted) | Polearm | WC 18 | First Mark Bardol |
-| Lore Sword | Sword | WC 15 | Hresh, Woodhelvenin Loresword Master |
-| Lorestaff | Staff |  | Woodhelvenin Lorestaff Master, Woodhelvenin Staff Guard |
+| Lore Sword | Sword | WC 14 | Hresh, Woodhelvenin Loresword Master |
+| Lorestaff | Staff | WC 14 | Woodhelvenin Lorestaff Master, Woodhelvenin Staff Guard |
 | Lorewarden Stave | Polearm | WC 16 | Urvile Warrior, Urvile Lorewarden |
 | A Piece of Orcrest |  |  | Trell |
 | Rat Hide | Cloak |  | Demondim Rat |
 | Rat Teeth | Weapon | WC 10 | Demondim Rat |
 | A Scroll |  |  | An Old Woman, Woodhelvenin Sword Apprentice, Woodhelvenin Staff Apprentice |
 | A Sheet of Music |  |  | Demondim Rat |
-| Shepherd Croft |  |  | Stonedowner Shepherd |
+| Shepherd Croft | Polearm | WC 2 | Stonedowner Shepherd |
 | Spectral Hand | Exotic | WC 32 | Sad Ghost, Ghost of Saltheart, Ghost of Bannor |
 | Spectral Hand (augmented) (enchanted) | Exotic | WC 52 | Ghost of Saltheart, Ghost of Bannor |
 | Spectral Staff (augmented) (enchanted) |  |  | Ghost of Elena |
 | Spectral Staff (enchanted) | Staff | WC 16 | Ghost of Elena |
+| A Spectre Amulet | Amulet |  | A Spectre |
+| A Spectre Armor | Armour |  | A Spectre |
+| A Spectre Boots | Boots |  | A Spectre |
+| A Spectre Cloak | Cloak |  | A Spectre |
+| A Spectre Gloves | Gloves |  | A Spectre |
+| A Spectre Helmet | Helmet |  | A Spectre |
+| A Spectre Ring | Ring |  | A Spectre |
+| A Spectre Shield | Shield |  | A Spectre |
+| A Spectre Visor | Other |  | A Spectre |
 | Spider Fangs | Weapon | WC 10 | Demondim Spider, Small Wolf Pack |
 | Spider Plate | Armour |  | Demondim Spider, Small Wolf Pack |
+| Staff of Law (enchanted) | Polearm | WC 20 | Elena --green |
 | Staffmaster Ring | Ring |  | Woodhelvenin Lorestaff Master |
-| Stone Dagger |  |  | Triock |
+| Stone Dagger | Dagger | WC 14 | Triock |
+| Stonedown Staff (enchanted) |  |  | Trell |
 | A Strange Brazier |  |  | An Old Woman |
 | Swordmaster Ring | Ring |  | Woodhelvenin Loresword Master |
 | Teeth |  |  | A Healthy Fox, Healthy Dog, A Healthy Mole and 1 more |
@@ -61,13 +74,13 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 | Warhaft Boots | Boots |  | Warhaft |
 | Warhaft Class Ring | Ring |  | Warhaft, Veteran Warhaft |
 | Warhaft Class Ring (augmented) | Ring | AC 24 | Veteran Warhaft |
-| Warhaft Cloak |  |  | Warhaft |
+| Warhaft Cloak | Cloak |  | Warhaft |
 | Warhaft Gauntlets | Gloves |  | Warhaft |
 | Warhaft Helmet | Helmet |  | Warhaft |
 | Warhaft Helmet (augmented) | Helmet | AC 62 | Warhaft |
 | Warhaft Shield | Shield |  | Veteran Warhaft, Warhaft |
 | Warhaft Shield (augmented) | Shield | AC 80 | Warhaft |
-| Warlore Sword |  |  | Warhaft |
+| Warlore Sword | Sword | WC 16 | Warhaft |
 | Warrior Stave | Polearm | WC 14 | Urvile Warrior |
 | Warward Armor | Armour |  | Hresh, Warhaft, Woodhelvenin Loresword Master and 1 more |
 | Wolf Claws | Weapon | WC 4 | Wolf |
@@ -77,6 +90,27 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 ### Apprentice Loresrat Robe
 
 - **Resists:** blunt 2, fire 3, ice 3, acid 2, energy 2, poison 2
+- **Resists in game:** 2 blunt, 3 fire, 3 ice, 2 acid, 2 energy, 2 poison
+- **Weight:** light
+- **Examine:** A well-crafted example of the craft of the shepherds of the South Plain stonedowns, it is a beautifully colored green robe. Wear it with pride. The cloak is in perfect condition. This armor has the following resistances: 2 blunt, 3 fire, 3 ice, 2 acid, 2 energy, 2 poison It looks light.
+
+### Big Kresh Claws
+
+- **WC in game:** 16 (edged)
+- **Level:** 10
+- **Weight:** heavy
+- **Examine:** These are the long, stiletto-like claws of the kresh, servitor of Foul Despite. They will rend a human in a split second! This weapon is in perfect condition. This weapon's classifications: 16 (edged) You must be level 10 to wield this weapon. This weapon deals edged damage. It looks heavy.
+
+### A Bunch of Herbs
+
+- **Weight:** light
+- **Examine:** This is a bunch of Amanibhavam, a rich, ferny flower with a piquant odor the Ramen use to heal the Ranyhyn. It reeks of Earth power!! It looks light.
+
+### A Cord Rope
+
+- **WC in game:** 14 (blunt)
+- **Weight:** not too heavy
+- **Examine:** This is the cord of a trained Ramen Ranyhyn-tender. The rope is intricately braided and very strong. You could break an enemy's neck with a well-placed throw! This weapon is in perfect condition. This weapon's classifications: 14 (blunt) This weapon has extended capabilities. This weapon deals blunt damage. It doesn't look too heavy.
 
 ### Firestone Pot
 
@@ -100,6 +134,12 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 - **Weight:** light
 - **Examine:** A small but remarkably powerful pot created the gravelingas, of a great Stonesmith. It will contain most Earthpower. It looks light.
 
+### Herder Whip
+
+- **WC in game:** 4 (edged)
+- **Weight:** not too heavy
+- **Examine:** A frayed, but still strong whip used to keep the herds of the Stonedowners in their proper place. This weapon is in perfect condition. This weapon's classifications: 4 (edged) This weapon deals edged damage. It doesn't look too heavy.
+
 ### Hide
 
 - **Resists in game:** 2 fire, 4 ice, 1 electric, 2 energy, 6 poison
@@ -111,6 +151,18 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 - **WC in game:** 10 (edged)
 - **Weight:** not too heavy
 - **Examine:** These are the massive, barbed claws of the hresh. They can dismember a body in less time than it takes to identify them. This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon deals edged damage. It doesn't look too heavy.
+
+### Kresh Claws
+
+- **WC in game:** 10 (edged)
+- **Weight:** not too heavy
+- **Examine:** These are the long, stiletto-like claws of a kresh, servitor of Foul Despite. They will rend a human in a split second! This weapon is in perfect condition. This weapon's classifications: 10 (edged) This weapon deals edged damage. It doesn't look too heavy.
+
+### Kresh Coat
+
+- **Resists in game:** 2 fire, 4 ice, 2 acid, 2 electric
+- **Weight:** light
+- **Examine:** The heavy fur coat of the demondim-spawned Kresh. It will protect you from your enemies. If you can stand the stench! The cloak is in perfect condition. This armor has the following resistances: 2 fire, 4 ice, 2 acid, 2 electric It looks light.
 
 ### Lomillialor Club
 
@@ -130,14 +182,17 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 
 - **Spawns:** every reset
 - **About:** Serviceable damage and easy to get. Surprisingly strong together with a swordmaster ring. The holder is in the Central Plains or in Revelwood.
-- **WC in game:** 15 (edged)
+- **WC in game:** 14 (edged)
 - **Weight:** not too heavy
-- **Examine:** This is the sword given to those who successfully learn the warlore of Kevin's First Ward. Its power is dependent upon the warlore of its owner. Beware that which you do not understand! This weapon is in perfect condition. This weapon's classifications: 15 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
+- **Examine:** This is the sword given to those who successfully learn the warlore of Kevin's First Ward. Its power is dependent upon the warlore of its owner. Beware that which you do not understand! This weapon is in perfect condition. This weapon's classifications: 14 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### Lorestaff
 
 - **Spawns:** every reset
 - **About:** Serviceable damage and easy to get. Surprisingly strong together with a staffmaster ring. The holder is in the Central Plains or in Revelwood.
+- **WC in game:** 14 (blunt)
+- **Weight:** not too heavy
+- **Examine:** This is the staff given to those who successfully learn the warlore of Kevin's First Ward. Its power is dependent upon the warlore of its owner. Beware that which you do not understand! This weapon is in perfect condition. This weapon's classifications: 14 (blunt) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. This weapon deals blunt damage. It doesn't look too heavy.
 
 ### Lorewarden Stave
 
@@ -172,6 +227,12 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 
 - **Examine:** As you look at the sheet of music you remember that this is the long missing music to the Forestal Song. You clear your throat and give it a try but, frankly, you obviously need something to accompany your scratchy voice.
 
+### Shepherd Croft
+
+- **WC in game:** 2 (blunt)
+- **Weight:** not too heavy
+- **Examine:** A strong, well-built croft fashioned lovingly from the wood of dead trees by the Woodhelvennin. Treat it well. This weapon is in perfect condition. This weapon's classifications: 2 (blunt) This weapon gains benefits from your polearm weapon skill. This weapon deals blunt damage. It doesn't look too heavy.
+
 ### Spectral Hand
 
 - **Damage:** mind 32
@@ -198,6 +259,60 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 - **Weight:** not too heavy
 - **Examine:** A filmy mist that squirms in your grasp, this is the magic weapon of the ghost of a once great friend of the land. This weapon is in perfect condition. This weapon's classifications: 16 (blunt) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It doesn't look too heavy.
 
+### A Spectre Amulet
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of an amulet. Its protective powers must be quite ethereal! The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
+### A Spectre Armor
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 8 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of a warrior's armor. Its protective powers must be quite ethereal! The armour is in perfect condition. It has a magical glow about it. It appears to be light armour for a player of your level. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 8 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
+### A Spectre Boots
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of a warrior's boots. Its protective powers must be quite ethereal! The boots are in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
+### A Spectre Cloak
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of a warrior's cloak. Its protective powers must be quite ethereal! The cloak is in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
+### A Spectre Gloves
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of a warrior's gloves. Its protective powers must be quite ethereal! The gloves are in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
+### A Spectre Helmet
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of a warrior's helmet. Its protective powers must be quite ethereal! The helmet is in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
+### A Spectre Ring
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of a ring. Its protective powers must be quite ethereal! The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
+### A Spectre Shield
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of a warrior's shield. Its protective powers must be quite ethereal! The shield is in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
+### A Spectre Visor
+
+- **Resists in game:** -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation
+- **Weight:** light
+- **Examine:** This is a ghostly wisp of nothingness in the shape of a warrior's visor. Its protective powers must be quite ethereal! The other is in perfect condition. It has a magical glow about it. This armor has the following resistances: -1 edged, -1 blunt, -1 fire, -1 ice, -1 acid, -1 electric, 4 mind, -1 energy, -1 poison, -1 radiation It looks light.
+
 ### Spider Fangs
 
 - **WC in game:** 10 (poison)
@@ -210,6 +325,13 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 - **Weight:** heavy
 - **Examine:** The heavy chitinous covering of the demondim-spawned spiders. It will protect you from your enemies. At a price! The armour is in perfect condition. It appears to be light armour for a player of your level. This armor has the following resistances: 3 edged, 3 blunt, 4 energy, 6 poison It looks heavy.
 
+### Staff of Law (enchanted)
+
+- **WC in game:** 20 (blunt)
+- **Level:** 10
+- **Weight:** heavy
+- **Examine:** This is a heavy staff made of a strange ash-white material and glowing with an unearthly green ichor glare. At each end of the staff you can see two blackened buckles covered with intricate and undeciferable runes. This is the most storied of all the staffs of the Land, receptacle of all the lore of the great Kevin Landwaster. Surely this is a puissant weapon! This weapon is in perfect condition. This weapon's classifications: 20 (blunt) This weapon has extended capabilities. This weapon gains benefits from your polearm weapon skill. You must be level 10 to wield this weapon. This weapon deals blunt damage. It looks heavy.
+
 ### Staffmaster Ring
 
 - **Spawns:** every reset
@@ -217,6 +339,12 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 - **Resists in game:** 2 mind, 2 energy, 2 poison
 - **Weight:** light
 - **Examine:** The owner of this ring was obviously a graduate of the Loresrat at Revelwood. Only a master of the Lorestaff is granted the honor of wearing this ring highly imbued with landpower! The ring is in perfect condition. It has a magical glow about it. This armor has the following resistances: 2 mind, 2 energy, 2 poison It looks light.
+
+### Stone Dagger
+
+- **WC in game:** 14 (edged)
+- **Weight:** not too heavy
+- **Examine:** A cunningly devised stone dagger. Clearly the result of the love and skill of an accomplished stonecrafter. This weapon is in perfect condition. This weapon's classifications: 14 (edged) This weapon gains benefits from your dagger weapon skill. This weapon deals edged damage. It doesn't look too heavy.
 
 ### A Strange Brazier
 
@@ -240,6 +368,9 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 - **Resists:** fire 6, ice 6, electric 8, energy 8, poison 7
 - **Spawns:** random reset
 - **About:** Unbreakable, very good protection and extremely light. Each of the four Winds can drop one or two pieces of the set. They are challenging and follow you automatically if you try to leave combat.
+- **Resists in game:** 6 fire, 6 ice, 8 electric, 8 energy, 7 poison
+- **Weight:** light
+- **Examine:** Barely visible to the naked eye, this extraordinarily powerful and resilient amulet is quite strong and is surprisingly thin. Yet it is able to resist attacks particularly well. The amulet is in perfect condition. It has a magical glow about it. This armor has the following resistances: 6 fire, 6 ice, 8 electric, 8 energy, 7 poison It looks light.
 
 ### Translucent Armor
 
@@ -357,6 +488,12 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 
 - **Resists:** mind 12, energy 12
 
+### Warhaft Cloak
+
+- **Resists in game:** 5 edged, 8 blunt, 3 fire, 6 ice, 1 acid, 1 energy
+- **Weight:** light
+- **Examine:** Made of a strong, wood-based fiber, this bright green cloak with white trim marks the warhaft to his friends and stops the strikes that get through his guard. The cloak is in perfect condition. This armor has the following resistances: 5 edged, 8 blunt, 3 fire, 6 ice, 1 acid, 1 energy It looks light.
+
 ### Warhaft Gauntlets
 
 - **Resists in game:** 3 edged, 5 blunt, 2 fire, 7 ice, 2 acid, 2 energy, 2 poison
@@ -382,6 +519,13 @@ Items from [The Land](../areas/land.md) in Chaos. In the game: `idata land`
 ### Warhaft Shield (augmented)
 
 - **Resists:** edged 18, blunt 18, fire 9, ice 9, electric 8, energy 18
+
+### Warlore Sword
+
+- **WC in game:** 16 (edged)
+- **Level:** 10
+- **Weight:** not too heavy
+- **Examine:** This is the sword given to those who successfully learn the warlore of Kevin's First Ward. Its power is dependent upon the warlore of its owner. Beware that which you do not understand! This weapon is in perfect condition. This weapon's classifications: 16 (edged) This weapon has extended capabilities. This weapon gains benefits from your sword weapon skill. You must be level 10 to wield this weapon. This weapon deals edged damage. It doesn't look too heavy.
 
 ### Warrior Stave
 

@@ -11,6 +11,7 @@ Items from [Portal of Life](../areas/portaloflife.md) in Fantasy. In the game: `
 | Baby Dragon Talons | Exotic | WC 15 | Baby Dragon |
 | Faerie Lizard Wings | Cloak | AC 16 | Faerie Lizard |
 | Illithid Cloak | Cloak | AC 40 | Wyvern, Illithid |
+| Lich's Skin and Bones | Cloak |  | Evil Lich |
 | Peasant's Rags (Gloves) | Gloves |  | Peasant |
 | Shadow Staff | Polearm | WC 15 | Shadow Guard |
 | Stag Antlers | Weapon | WC 12 | Stag |
@@ -64,6 +65,9 @@ Items from [Portal of Life](../areas/portaloflife.md) in Fantasy. In the game: `
 ### Faerie Lizard Wings
 
 - **Resists:** edged 8, blunt 8
+- **Resists in game:** 8 edged, 8 blunt
+- **Weight:** light
+- **Examine:** These are the gossamer wings from a small faerie lizard. They are slighty translucent, and smell slighty musty. The cloak is in perfect condition. This armor has the following resistances: 8 edged, 8 blunt It looks light.
 
 ### Illithid Cloak
 
@@ -72,6 +76,12 @@ Items from [Portal of Life](../areas/portaloflife.md) in Fantasy. In the game: `
 - **Level:** 10
 - **Weight:** light
 - **Examine:** This is a cloak commonly worn by illithids (mind flayers). It has a large hood, is made of some sort of fabric you're not familiar with, and reaches down to about mid-calf. It looks very comfortable, and seems to offer good protection. The cloak is in perfect condition. You must be level 10 to wear this. This armor has the following resistances: 10 edged, 10 blunt, 3 ice, 17 mind It looks light.
+
+### Lich's Skin and Bones
+
+- **Resists in game:** 10 edged, 10 blunt, 10 poison
+- **Weight:** light
+- **Examine:** This is a dessicated roll of skin and bones. It looks like it was originally the body of an undead lich of some sort, yet now only this empty husk remains. It looks like you may be able to wear this. The cloak is in perfect condition. This armor has the following resistances: 10 edged, 10 blunt, 10 poison It looks light.
 
 ### Peasant's Rags (Gloves)
 

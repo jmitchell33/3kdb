@@ -454,6 +454,20 @@
     };
 };
 
+#NOP -- .ix_keep_numbers: a line of the answer can get lost, and an item can be read before it is identified.;
+#NOP -- When the new reading has no numbers and the saved one does, the saved numbers and text stay.;
+#alias {.ix_keep_numbers} {
+    #if {!&{idGame_$ixKey}} {
+        #return;
+    };
+    #var ix_kn ${idGame_$ixKey};
+    #foreach {res;wc} {ix_kf} {
+        #if {"$ix_g[$ix_kf]" == "" && "$ix_kn[$ix_kf]" != ""} {
+            #var ix_g[$ix_kf] {$ix_kn[$ix_kf]};
+            #var ix_g[text] {$ix_kn[text]};
+        };
+    };
+};
 #NOP -- Reads the examine lines into idGame_<key>.;
 #alias {.ix_parse} {
     #class {ix_cap} {kill};
@@ -571,6 +585,7 @@
         #var ixKey {$ix_gkey};
         #var ix_unid {};
     };
+    .ix_keep_numbers;
     .ix_version;
     #NOP -- Made again in idata_learned, like in .ix_loot, so it is written even when item_data_game.tin has it.;
     #class {idata_learned} {open};

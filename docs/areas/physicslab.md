@@ -11,7 +11,7 @@
 - **Getting back:** out, n, 2e, 2w, 3e, vortex
 - **Bot mobs:** A Molecule, An Atom, A Proton, A Neutron, An Electron, A Gluon, A Down Quark, An Up Quark
 - **Bots:** `physicslab`
-- **Note:** The knob and switch light the panel so the button starts the accelerator, which sucks you into Sub Space. The molecule there breaks into atoms and smaller particles. Sub Space has no exits, search the ion beam to get back to the lab
+- **Note:** The knob and switch light the panel so the button starts the accelerator, which sucks you into Sub Space. The molecule there breaks into atoms and smaller particles. Sub Space has no exits. Once the molecule and every particle are dead, search the ion beam to get back to the lab, before that the particles block the search
 - **More:** Difficulty among Chaos areas: medium. Looks like only a particle accelerator, but there may be more hidden. Monsters leave no corpses, and you cannot leave, wimpy or teleport out of a fight.
 
 [All areas](../areas.md)

@@ -22,7 +22,7 @@ One bot round gave 5,139 coins (with 6/6 fleecing) and 14 items, and 100 bonus e
 
 | Mob | Class | Coins per kill | Most coins | Most eternal gxp | Drops |
 |---|---|---|---|---|---|
-| Azalin (lich) | 242,874 | 0 | 0 | 102 | Dagger of gold (enchanted), Wand of fear (3) |
+| Azalin (lich) | 216,335 to 242,874 | 0 | 0 | 102 | Dagger of gold (enchanted), Wand of fear (3), Iron ring of skill, A glowing white wand |
 | Gigantic Ice Devil (bloodthirsty) | 84,554 | 0 | 0 | 1 |  |
 | The Verbeeg Chieftain | 75,250 | 0 | 0 | 1 | An animal cloak |
 | A Monstrous Yeti | 61,167 | 0 | 0 | 1 | A heavy, stone sword (enchanted) |
@@ -30,12 +30,12 @@ One bot round gave 5,139 coins (with 6/6 fleecing) and 14 items, and 100 bonus e
 | A dangerous Verbeeg Sentinel | 59,328 | 266 | 266 | 1 | A spiked club |
 | A Colossal Pudding | 51,916 | 0 | 0 | 1 |  |
 | Verbeeg cook | 42,880 | 1,100 | 1,100 | 1 | A meat cleaver (ensharpened), A roasted macaque carcass |
-| Ice Golem | 39,528 | 0 | 0 | 1 |  |
-| Greater Ice Demon | 17,658 to 36,790 | 0 | 0 | 1 | A chunk of ice |
+| Ice Golem | 39,038 to 39,528 | 0 | 0 | 1 |  |
+| Greater Ice Demon | 17,658 to 37,054 | 301 | 902 | 1 | A chunk of ice |
 | A bulky Verbeeg | 33,053 to 34,785 | 966 | 1,018 | 1 | A wooden club, Ice Gloves |
 | A Verbeeg | 12,326 to 27,207 | 614 | 908 | 2 | A wooden club |
 | A cave bat | 20,864 to 25,000 | 0 | 0 | 1 |  |
-| Lesser Ice Demon | 15,713 to 23,712 | 370 | 770 | 1 | A chunk of ice |
+| Lesser Ice Demon | 14,522 to 23,712 | 317 | 770 | 2 | A chunk of ice |
 | A larva | 16,246 to 20,259 | 0 | 0 | 0 |  |
 | A berserking Ice Gremlin | 14,924 | 0 | 0 | 1 |  |
 | A small ice weasel | 3,565 to 3,601 | 0 | 0 | 0 |  |
